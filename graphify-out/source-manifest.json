@@ -57,6 +57,21 @@
       "lines": 116,
       "kind": "semantic"
     },
+    "artifacts/live/inbox-page-timeout-20261128.json": {
+      "sha256": "00d313585858bc5128fa2438c4a098138ba0cfe417d7c2a49012872459f8794a",
+      "lines": 123,
+      "kind": "semantic"
+    },
+    "artifacts/live/inbox-remarketing-identities-20261128.json": {
+      "sha256": "27eb24037e60270bbee3a29551745b7a27fc66a032aaed9ba325de2617185e34",
+      "lines": 112,
+      "kind": "semantic"
+    },
+    "artifacts/live/inbox-sticker-handoff-recovery-20261128.json": {
+      "sha256": "6e9544e71818fe4dd0394f9f618033fe24f884f94844046688bdd818629f94fa",
+      "lines": 112,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-campaign-launch-20261125.json": {
       "sha256": "7d67e4b272b3b383b8403d3771aaed56c3f9b8c1fd56a0c25a7a7bb922abdf66",
       "lines": 23,
@@ -113,8 +128,8 @@
       "kind": "code"
     },
     "backend/app/institutional/broadcast_inbox.py": {
-      "sha256": "a66989e24c2bed5f75d4103703c0e4b550571690a739ec9a1be8eecb4bad9231",
-      "lines": 11,
+      "sha256": "3f417e913a28b9e197824dd6946fddc448dbbe099fbef540105b249aec038788",
+      "lines": 43,
       "kind": "code"
     },
     "backend/app/institutional/broadcast_prospects.py": {
@@ -128,7 +143,7 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_api.py": {
-      "sha256": "acde6343904cdf5e889cb3b5988b70d671924f04922436faec00d5484725ec6a",
+      "sha256": "d9edb829d29a04e8a2be28845ba9c42dbb36eb75f61cc7c88b26d0d14cf02361",
       "lines": 79,
       "kind": "code"
     },
@@ -142,14 +157,19 @@
       "lines": 115,
       "kind": "code"
     },
+    "backend/app/institutional/campaign_inactivity.py": {
+      "sha256": "df32d5effaecf8cfa7a68d44d187ab7ab908cf671a6b777f8f597d3d8eecfae8",
+      "lines": 154,
+      "kind": "code"
+    },
     "backend/app/institutional/campaign_metrics.py": {
       "sha256": "6017513a2ca8e5b0f126ff35bbaf70fda5408cfb920a0a4637bee541fe3e122d",
       "lines": 59,
       "kind": "code"
     },
     "backend/app/institutional/campaign_models.py": {
-      "sha256": "2b57c69db91dee6932f65f330e9e5ff5741bc5caee315b1bb40e41a35dfc2533",
-      "lines": 307,
+      "sha256": "98a7983d42eda2affe5fbacb00ae9bf654a845a2451a086d5135da375c402d65",
+      "lines": 317,
       "kind": "code"
     },
     "backend/app/institutional/campaign_policy.py": {
@@ -158,18 +178,18 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_replacement.py": {
-      "sha256": "40b4662c59f98cb793bdd75a255514d812a2fa4eea5288d7b0690d3b013befc5",
-      "lines": 179,
+      "sha256": "7828478da36d542363c3d46309176fd6da7adaf94e69b7f3849e7f82d08cece4",
+      "lines": 235,
       "kind": "code"
     },
     "backend/app/institutional/campaign_runtime.py": {
-      "sha256": "94f873877ba76d5bcb17de79bd70d1fac775a4a89e66b4ddc79c476062f47d75",
-      "lines": 1214,
+      "sha256": "f04743b2f0c5edc7bbb49faab221b0b2c987c7bb2996b2987154493075b07bd3",
+      "lines": 1254,
       "kind": "code"
     },
     "backend/app/institutional/campaigns.py": {
-      "sha256": "05439875792467bdc61557aad0ec12420fcd1ae084a356d1a19309c9e32846fb",
-      "lines": 1249,
+      "sha256": "5aafab4287ef55eef2159bf27186e67f6f2479aa0b8030c626b816db4468063b",
+      "lines": 1269,
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
@@ -178,13 +198,18 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_events.py": {
-      "sha256": "440cf81a641fbe21b3ad336b939cf28f07220cb1d73c2574b241d5d8b77ecdaa",
-      "lines": 999,
+      "sha256": "517e2e78d4055348449dac0ba780df528f1b699ac8a64f45c23e9765aedc76b9",
+      "lines": 985,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_recovery.py": {
+      "sha256": "5c1b33d658519245939369ff1bd9e34bb911cc91a8e8e21e3bbec360387cf09d",
+      "lines": 433,
       "kind": "code"
     },
     "backend/app/institutional/channel_workers.py": {
-      "sha256": "c5966b288aadfd6455a8ea140a307b05b7ec8923c5fcec593ebf4feb1de0cb47",
-      "lines": 245,
+      "sha256": "0cb92ee5257d331e7ac3249bb5c042db469a6cfd761bf1ae491579f433244542",
+      "lines": 248,
       "kind": "code"
     },
     "backend/app/institutional/commercial_followup.py": {
@@ -207,6 +232,26 @@
       "lines": 198,
       "kind": "code"
     },
+    "backend/app/institutional/context_recovery.py": {
+      "sha256": "e7097f1e6e16165d05cf8a131170a9aed7c53bd9f90396d9b539a0ac8c1f34f0",
+      "lines": 106,
+      "kind": "code"
+    },
+    "backend/app/institutional/diagnostics.py": {
+      "sha256": "3ae354b939feebd654853b9a4b1a2d47f63f4e43e69e5ba258f61f38d9686515",
+      "lines": 74,
+      "kind": "code"
+    },
+    "backend/app/institutional/grounded_replies.py": {
+      "sha256": "28ca3d293231a2ce8231c78b63c412cd8570b756753e6d63253a5c94f3121c44",
+      "lines": 361,
+      "kind": "code"
+    },
+    "backend/app/institutional/image_inputs.py": {
+      "sha256": "674550e69a12815b991a7f547e506ec951e8cd78951b01cadfac856bb47bf7d0",
+      "lines": 65,
+      "kind": "code"
+    },
     "backend/app/institutional/postgres_dialect.py": {
       "sha256": "7a5f66a73418a45a8b1699a87cc01c6849887d95692cbd3657e4351e9298fba7",
       "lines": 328,
@@ -220,6 +265,16 @@
     "backend/app/institutional/prospect_source_status.py": {
       "sha256": "fa85206e54b67d5f79cf0f7225cc5edae1c5c5a48d7c900e2db3183092ecf079",
       "lines": 20,
+      "kind": "code"
+    },
+    "backend/app/institutional/reply_recovery.py": {
+      "sha256": "db1bee1332d73ad2488de455750603a234d0d12e8699b410933e58fa8da10d3a",
+      "lines": 158,
+      "kind": "code"
+    },
+    "backend/app/institutional/reply_turns.py": {
+      "sha256": "1a8c9622368ca3ad2238ee611e6768012440a63ab852f4d541bc45a29b736e67",
+      "lines": 165,
       "kind": "code"
     },
     "backend/app/institutional/sales_memory.py": {
@@ -262,9 +317,19 @@
       "lines": 104,
       "kind": "code"
     },
+    "backend/app/institutional/whatsapp_aliases.py": {
+      "sha256": "5d0373a1d4e32e33b42de0bff5f795dc26ca512e5c0158d2bda6cf16875237f0",
+      "lines": 59,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_gemini.py": {
+      "sha256": "eef53fdd5dd2e9e168195f9ebf179d33a2835f4e9fc18631975837cbe5d719fe",
+      "lines": 1001,
+      "kind": "code"
+    },
     "backend/app/institutional/workspace.py": {
-      "sha256": "b9fe24c65ce3034c297d2891a339755207ebff5676ac5f91acc01ca74a7335d1",
-      "lines": 1887,
+      "sha256": "caf8a0b20ba9a0b4e0a940be88f9c7459d4fc88672747ca9cfb2db2ae6b78391",
+      "lines": 1923,
       "kind": "code"
     },
     "backend/app/modules/agents/conversation_style.py": {
@@ -283,8 +348,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "188168556b26b4169bf7d6999da0876490674583a77e95c3b9228a8cf3df8df4",
-      "lines": 666,
+      "sha256": "ab4b74ef8befb34d61bdbd7f23caaf6eda0e2ca9aa1bf3cdae46f9bb0d38980c",
+      "lines": 681,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -392,6 +457,11 @@
       "lines": 37,
       "kind": "semantic"
     },
+    "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md": {
+      "sha256": "b0204eb1eb70be2375e88bf93319318fd96682fb495b41e4e20cc41f7feb6c6a",
+      "lines": 35,
+      "kind": "semantic"
+    },
     "docs/adaptation/INBOX_PRICES_COMMENTS_SCALE_20261126.md": {
       "sha256": "b261b4f6fdacd7e07dcfbf871681c72a0e18bd1b15825220406e1acd41d1d29d",
       "lines": 67,
@@ -407,9 +477,19 @@
       "lines": 74,
       "kind": "semantic"
     },
+    "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md": {
+      "sha256": "229ff65cccd901fb41eca26cc75ebe6a9c6550493c73303f58fb996b3631daf3",
+      "lines": 41,
+      "kind": "semantic"
+    },
     "docs/adaptation/INBOX_RESPONSE_RECOVERY_20261125.md": {
       "sha256": "8b61f4361c02e38d26d0b13817a5aa9a8afa09c5e8dda87c22eac533f4f3094d",
       "lines": 44,
+      "kind": "semantic"
+    },
+    "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md": {
+      "sha256": "9f28bd19e65a235842ae69abc70a9ab7243cfe336c5a720c62077c8235b8bfae",
+      "lines": 35,
       "kind": "semantic"
     },
     "docs/adaptation/INBOX_STORAGE_CONTENTION_20261124.md": {
@@ -578,6 +658,21 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261128-03.json": {
+      "sha256": "23c1849540339f50d3585f8a98c207219cbce243a3f2db461232b94533ec56f4",
+      "lines": 308,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261128-04.json": {
+      "sha256": "ccd6d4f3e967d77eac8fc3111735bb9ae4eea1da8679c914717532a4688ca9cd",
+      "lines": 308,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261128-05.json": {
+      "sha256": "95ec9d87c489712e1ec744326669f4e089fe035e6a2b94ffd8b5c5adad60404f",
+      "lines": 368,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261128-06.json": {
       "sha256": "3619e5e9ac1b7408c479e6e407647a11384b3211bc1b54ac0da9b29bead776e2",
       "lines": 462,
       "kind": "build_input"
@@ -593,13 +688,33 @@
       "kind": "code"
     },
     "frontend/src/institution/CampaignWorkspace.tsx": {
-      "sha256": "685a09fe9b1108ec742baca871aa7ee7492c90bbf945841a79d686bcf8b1e638",
-      "lines": 2106,
+      "sha256": "638426f5551afd20b2a32d9e68af4bc650c20dab4f7b25c1870e0cd9eb98cd53",
+      "lines": 2137,
+      "kind": "code"
+    },
+    "frontend/src/institution/ChannelOperations.tsx": {
+      "sha256": "cb8fa209c9ea7b40e81bb7a450525df821dd23efb3007cd2aa74139ee930be4f",
+      "lines": 1266,
       "kind": "code"
     },
     "frontend/src/institution/ContactPreference.tsx": {
       "sha256": "13d95d70feffd9b3f746c9745621b1ee1b4c8355151c13835b959f7a7b403361",
       "lines": 80,
+      "kind": "code"
+    },
+    "frontend/src/institution/DiagnosticsWorkspace.tsx": {
+      "sha256": "ec382f8e64ba848aa3dfab17abcc220bebb2dd5e54cbde289943a0d19cfe937e",
+      "lines": 228,
+      "kind": "code"
+    },
+    "frontend/src/institution/InboxDelivery.tsx": {
+      "sha256": "06c4b6972b5a1d81b85ba2f3400424e40ae25aaf3d19cd17d371dc4658d3e20a",
+      "lines": 296,
+      "kind": "code"
+    },
+    "frontend/src/institution/InboxPresentation.tsx": {
+      "sha256": "05b194cb3d86193a62bb5e687706a65c322d91fd8ab727ffb8f1998cecdb3531",
+      "lines": 743,
       "kind": "code"
     },
     "frontend/src/institution/NoContactList.tsx": {
@@ -613,13 +728,18 @@
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
-      "sha256": "45f606a0613a536edba85852241f8a02a07b032de884f975b79bdac6e1116562",
-      "lines": 2776,
+      "sha256": "6406b008c51c4e3cc39a971142ca4b19718009a69921c7b17fdd2bdefa235e0c",
+      "lines": 2802,
       "kind": "code"
     },
     "frontend/src/institution/contactEditing.ts": {
       "sha256": "d5277b3fe1e1216f9fb74c5393742fc00733b7b2a59d73bc558ddcf76093cf41",
       "lines": 72,
+      "kind": "code"
+    },
+    "frontend/src/institution/readCoordinator.ts": {
+      "sha256": "e00251fd2a2d735f351d5e99665b96f9bd4d2ba42f69f6d0412ada0eacedb715",
+      "lines": 84,
       "kind": "code"
     },
     "frontend/src/shared/siieEnvironment.ts": {
@@ -651,10 +771,13 @@
     "docs/adaptation/INBOX_CONTEXT_MEDIA_RECOVERY_20261125.md",
     "docs/adaptation/INBOX_EDITS_SENDERS_PREICFES_20261125.md",
     "docs/adaptation/INBOX_OWN_PROJECTION_BINDING_20261125.md",
+    "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
     "docs/adaptation/INBOX_PRICES_COMMENTS_SCALE_20261126.md",
     "docs/adaptation/INBOX_QUEUE_STORAGE_WAIT_20261125.md",
     "docs/adaptation/INBOX_QUEUE_VOICES_DASHBOARD_20261126.md",
+    "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
     "docs/adaptation/INBOX_RESPONSE_RECOVERY_20261125.md",
+    "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
     "docs/adaptation/INBOX_STORAGE_CONTENTION_20261124.md",
     "docs/adaptation/MASTERCLASS_INTERESTS_20261124.md",
     "docs/adaptation/P23_RINOVA_WEBHOOK_PREPARATION_20261125.md",
@@ -691,35 +814,38 @@
     "docs/adaptation/fragments/continuity-20261127-12.json",
     "docs/adaptation/fragments/continuity-20261128-01.json",
     "docs/adaptation/fragments/continuity-20261128-02.json",
-    "docs/adaptation/fragments/continuity-20261128-03.json"
+    "docs/adaptation/fragments/continuity-20261128-03.json",
+    "docs/adaptation/fragments/continuity-20261128-04.json",
+    "docs/adaptation/fragments/continuity-20261128-05.json",
+    "docs/adaptation/fragments/continuity-20261128-06.json"
   ],
   "counts": {
-    "semantic_sources": 60,
-    "code_sources": 49,
-    "semantic_nodes": 509,
-    "semantic_edges": 596,
-    "ast_nodes": 634,
-    "ast_edges": 1951,
-    "literal_code_references": 30,
-    "raw_edges": 2577,
-    "nodes": 1143,
-    "edges": 1988,
-    "communities": 63
+    "semantic_sources": 66,
+    "code_sources": 64,
+    "semantic_nodes": 557,
+    "semantic_edges": 641,
+    "ast_nodes": 780,
+    "ast_edges": 2396,
+    "literal_code_references": 31,
+    "raw_edges": 3068,
+    "nodes": 1337,
+    "edges": 2377,
+    "communities": 79
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 586,
+    "excluded_dangling_edges": 686,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 234,
-      "imports_from": 320,
+      "imports": 258,
+      "imports_from": 396,
       "calls": 32
     },
-    "duplicate_pair_groups": 2,
-    "compacted_parallel_edges": 2,
+    "duplicate_pair_groups": 4,
+    "compacted_parallel_edges": 4,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "0cd4b62f35acc13deef1a31afff16d1d6332f713c196edf127bcc6039a037d9c",
+  "input_fingerprint": "3c4f679f64464cea9b734f119bf2bfb61706236b1e3338b8384d8a049dc30027",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_shared_siieenvironment",
@@ -748,14 +874,42 @@
           "source_location": "L552"
         }
       ]
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxpresentation",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/Workspace.tsx",
+          "source_location": "L44"
+        },
+        {
+          "source_file": "frontend/src/institution/Workspace.tsx",
+          "source_location": "L56"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
+      "target": "backend_app_institutional_workspace_primary",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L766"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L770"
+        }
+      ]
     }
   ],
-  "graph_sha256": "575d4a8e98842627c2db22130e1419823e36704d5382e25e223acf3a35cdc671",
+  "graph_sha256": "8bb91c1a9a17768d46c7bec4b97fe4d04726cdfbfa4a8d56912b1ea9e3cb7b65",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "33accbadf9122c0f31ae0f2a4f5da2065102c64e374880ebd374b36dca204333"
+  "query_sha256": "4efc001e0002d466eece916d0d0dd0aca89c83d9931f0f0a232f2f166aea3463"
 }

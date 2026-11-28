@@ -1,0 +1,112 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "implementation": "58bb4bf",
+  "integrated_runtime": "8af3679",
+  "native_cases": {
+    "sticker_after_unanswered_text": {
+      "previous_code": "gemini_whatsapp_control_or_history_changed",
+      "new_manual_messages": 2,
+      "delivered": 2,
+      "original_ai_restored": true
+    },
+    "content_and_work_schedule": {
+      "previous_code": "gemini_handoff",
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-4.6",
+      "new_manual_messages": 3,
+      "delivered_including_read": 3,
+      "read": 3,
+      "new_availability_reply_reviewed": true,
+      "manual_review_task_saved": 1,
+      "new_automatic_handoff_task_observed": false,
+      "original_human_preserved": true,
+      "contact_acknowledged_waiting": true
+    },
+    "third_contact": {
+      "two_accounts_reviewed": true,
+      "latest_institutional_incoming": "2026-11-25",
+      "previous_manual_reply_delivered": true,
+      "new_message_sent": false,
+      "clarification_pending": false,
+      "supplied_social_handle_search_found": false,
+      "instagram_history_sync_pages": 2,
+      "messages_incorporated": 20,
+      "sync_sent_messages": 0,
+      "exact_thread_selection_requested": true,
+      "exact_thread_identified": true,
+      "owner_confirmed_same_person": true,
+      "reversible_native_merge_saved": true,
+      "authenticated_incoming_recovered": true,
+      "new_automatic_message_delivered": true,
+      "new_manual_message_sent": false,
+      "automatic_provider": "openrouter",
+      "automatic_model": "anthropic/claude-sonnet-4.6",
+      "automatic_delivery_bogota": "2026-11-28T10:30:58",
+      "older_greeting_retained_in_recovery_without_replay": true
+    }
+  },
+  "validation": {
+    "backend_focused_passed": 214,
+    "additional_passed": 108,
+    "known_risk_fixture_failures": 3,
+    "frontend_passed": 3,
+    "typecheck": true,
+    "modified_eslint": true,
+    "ruff_E9_F": true,
+    "institutional_build": true,
+    "full_suite_green_claimed": false,
+    "new_automatic_live_turn_after_fix": false
+  },
+  "deployment": {
+    "backend": {
+      "id": "5h8elpn3kwmq9ojn2wepuavw",
+      "commit": "8af3679",
+      "state": "Running",
+      "healthy_observed_utc": "2026-11-28T14:42:33Z",
+      "rollout_complete_utc": "2026-11-28T14:43:36Z",
+      "duration": "6m42s",
+      "transient_readiness_503_during_rollout": true
+    },
+    "frontend_initial": {
+      "id": "1ykilxmqivgqh2knvrehjx6b",
+      "commit": "58bb4bf",
+      "state": "Finished",
+      "duration": "50s"
+    },
+    "frontend_integrated": {
+      "id": "4j2jakkg6fgtl6rc9swkt58h",
+      "commit": "8af3679",
+      "state": "Success",
+      "duration": "54s"
+    },
+    "cancelled_before_acceptance": [
+      "yxanhculvoumjhxqx6zipbxi",
+      "agod3xm1w7q9mn2yg9xn56gf"
+    ]
+  },
+  "native_diagnostic_verified": {
+    "historical_handoff_label": "Derivado a Humano",
+    "historical_task_not_fabricated": true
+  },
+  "runtime_limits": {
+    "slow_listing_still_observed": true,
+    "inactivity_query_57014_still_observed": true,
+    "universal_latency_or_delivery_claimed": false
+  },
+  "guards_preserved": [
+    "human_control",
+    "global_opt_out",
+    "authenticated_owner",
+    "actual_channel_receipts",
+    "no_replay_uncertain_post",
+    "no_fabricated_media_content",
+    "configured_quiet_window"
+  ],
+  "new_siie_operations": 0,
+  "new_payment_operations": 0,
+  "new_models_or_permissions": false,
+  "supervisor_30_minutes_activated": false,
+  "phase_acceptances_changed": false,
+  "contains_customer_identifiers": false,
+  "superseding_identity_runtime": "5190f42"
+}

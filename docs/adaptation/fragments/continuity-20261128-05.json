@@ -1,0 +1,368 @@
+{
+  "nodes": [
+    {
+      "id": "inbox_close_20261128_5_doc0",
+      "label": "Inbox: remarketing e identidad de WhatsApp — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "Fuente completa leída hasta EOF; alcance, resultados nativos y límites conservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph5",
+      "label": "El titular informa una campaña de PRE-ICFES y una respuesta posterior que no aparece en Inbox. Las dos coincidencias his",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 5",
+      "rationale": "El titular informa una campaña de PRE-ICFES y una respuesta posterior que no aparece en Inbox. Las dos coincidencias históricas por nombre no muestran esa secuencia; no se usaron para enviar a un destinatario sin verificar. El titular aporta un usuario social y después indica nuevos mensajes desde el teléfono.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph7",
+      "label": "En el diagnóstico nativo se localizó un evento de mensaje de WhatsApp institucional a las10:01:39Bogotá del28Nov, con `p",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 7",
+      "rationale": "En el diagnóstico nativo se localizó un evento de mensaje de WhatsApp institucional a las10:01:39Bogotá del28Nov, con `provider_whatsapp_identity_conflict`; Canales → Actividad y recuperación muestra el texto «Hola». El titular confirma que es el contacto solicitado. El mensaje está retenido antes de su proyección en `crm.Message`: para ese evento, su ausencia no se explica por Gemini, tokens o por el filtro de remarketing. La cuenta sigue verificada y con recepción habilitada; otros recibos de WhatsApp fueron Procesados. No se afirma que cada intento nuevo del teléfono tenga ya un recibo identificado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph9",
+      "label": "La comprobación anterior rechazaba cualquier conjunto de más de una ExternalIdentity asociada al par teléfono/identifica",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 9",
+      "rationale": "La comprobación anterior rechazaba cualquier conjunto de más de una ExternalIdentity asociada al par teléfono/identificador de usuario de WhatsApp. La primera corrección67d1c42 admite alias del mismo ContactId y ConversationId. La inspección nativa posterior confirmó que este caso concreto sí tenía dos fichas e hilos distintos: el historial antiguo y una ficha importada con la campaña de PRE-ICFES del25Nov16:00. El titular confirmó expresamente que ambas eran la misma persona. No se atribuye este caso al falso positivo de alias dentro de un único hilo.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph13",
+      "label": "Se usó «Identidad y unificación reversible» del CRM: selección de la ficha principal, confirmación explícita, autenticac",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 13",
+      "rationale": "Se usó «Identidad y unificación reversible» del CRM: selección de la ficha principal, confirmación explícita, autenticación reciente y guardado nativo. Un primer intento con una revisión global antigua se rechazó sin guardar; tras consultar de nuevo se vinculó correctamente. La lectura final muestra dos registros vinculados y ofrece separarlos. No se trasladaron mensajes, documentos, IDs de SIIE, permisos, autorizaciones promocionales ni rutas de ExternalIdentity.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph15",
+      "label": "5190f42 extiende la resolución sólo a personas ya vinculadas con un Merge activo del CRM. La consulta sigue limitada a l",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 15",
+      "rationale": "5190f42 extiende la resolución sólo a personas ya vinculadas con un Merge activo del CRM. La consulta sigue limitada a la misma institución/cuenta y un máximo de100alias; no oculta otro contexto detrás de TOP2. Todas las fichas candidatas deben resolver al mismo principal, y todos sus hilos deben seguir abiertos y en IA. Humano, espera o cierre en un hermano impiden esta selección. Una unión revertida o una tercera ficha no vinculada vuelve a exigir revisión. Se conserva el remitente exacto y su ConversationId; no se reescriben identidades ni historiales. La exclusión No contactar continúa evaluándose sobre la persona canónica por las guardas normales de respuesta y envío.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph17",
+      "label": "La recuperación nativa conserva firma, recibo cifrado, digest, normalizador, cuenta/ruta, revisión y deduplicación origi",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 17",
+      "rationale": "La recuperación nativa conserva firma, recibo cifrado, digest, normalizador, cuenta/ruta, revisión y deduplicación originales. La revisión en Canales sólo entrega nombres/enlaces a quien tenga settings.channels.read, inbox.read y el módulo activo. Muestra si se trata del mismo hilo, de fichas explícitamente vinculadas o de un conflicto aún sin resolver. Ver el nombre o un teléfono coincidente no es autorización para fusionar.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph19",
+      "label": "Se reprocesó una sola entrada auténtica: el «Hola» del28Nov10:01:39 pasó al hilo original de la campaña y apareció en el",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 19",
+      "rationale": "Se reprocesó una sola entrada auténtica: el «Hola» del28Nov10:01:39 pasó al hilo original de la campaña y apareció en el Inbox principal. No se creó otra conversación ni se repitió la campaña. La cola existente generó una respuesta automática OpenRouter/anthropic/claude-sonnet-4.6: un saludo con nombre, referencia a PRE-ICFES y ofrecimiento de ayuda con la inscripción. El Inbox y el diagnóstico nativos acreditan Entregado a las10:30:58Bogotá con un intento. Esa cita de respuesta es evidencia de la prueba, no una plantilla nueva. No hubo respuesta manual adicional y el hilo sigue en IA.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph21",
+      "label": "La bitácora permitió además identificar el saludo original del27Nov20:15:47 con el mismo conflicto. Se conserva sin repr",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 21",
+      "rationale": "La bitácora permitió además identificar el saludo original del27Nov20:15:47 con el mismo conflicto. Se conserva sin reprocesar, porque el saludo nuevo ya recibió respuesta y no corresponde provocar otra generación tardía. No se afirma una incorporación exhaustiva de mensajes históricos retenidos.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph25",
+      "label": "Nueva vista rápida «Remarketing» y filtros «Remarketing · sin respuesta» / «Remarketing · todas». Se basan en mensajes s",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 25",
+      "rationale": "Nueva vista rápida «Remarketing» y filtros «Remarketing · sin respuesta» / «Remarketing · todas». Se basan en mensajes salientes con enlaces durables de campaña: Attempt del broadcast o Event `native_chat` de seguimiento CRM; esta segunda fuente sólo se consulta si existe en el mapa del perfil. No basta que un texto mencione un programa o que llegue un recibo/eco.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph27",
+      "label": "La vista sin respuesta conserva los hilos con una salida de campaña posterior a su última entrada. Al llegar una entrada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 27",
+      "rationale": "La vista sin respuesta conserva los hilos con una salida de campaña posterior a su última entrada. Al llegar una entrada real posterior, el mismo ConversationId deja esa vista pendiente y aparece en el Inbox principal; «todas» permite auditar el origen histórico. Una conversación que ya tenía entradas del contacto nunca se retira del Inbox principal sólo por recibir otra campaña. No se crean contactos ni hilos adicionales al cambiar de vista. La etiqueta pequeña «Remarketing» acompaña el origen y conserva la vista previa original y el actor de salida.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph29",
+      "label": "Esta bandeja permite consultar también destinatarios importados con un mensaje real de campaña, sin mezclar todos los pr",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 29",
+      "rationale": "Esta bandeja permite consultar también destinatarios importados con un mensaje real de campaña, sin mezclar todos los preinscritos con la atención principal. Mantiene búsquedas, canal, estado, asignación y paginación; no activa IA, consentimientos, seguimientos ni envíos. Los recibos individuales siguen distinguiendo cola, intento, aceptación y entrega. La capacidad `remarketingViews` del backend habilita las opciones nuevas en el frontend sólo cuando el servidor las soporta, para no ofrecerlas antes durante un despliegue gradual. Esta capacidad no es un permiso nuevo.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph33",
+      "label": "263 pruebas backend focalizadas de la primera entrega pasan: alias del mismo contexto, rechazo de otra persona/hilo/terc",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 33",
+      "rationale": "263 pruebas backend focalizadas de la primera entrega pasan: alias del mismo contexto, rechazo de otra persona/hilo/tercer contexto, límite, alcance de institución/cuenta, permisos de diagnóstico, promoción por respuesta real, no promoción por eco, conservación de conversaciones previas, lectura de campañas CRM y SQL PostgreSQL. La selección se solapa con las190pruebas de la mejora de carga. Las pruebas finales del frontend, tipos, lint y build se detallan en la evidencia; los dos fallos heredados de `institutionWorkspace.test.tsx` sobre mensajes de error siguen explícitos y no se cuenta la suite completa como verde.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph35",
+      "label": "La ampliación5190f42 pasa189regresiones focalizadas, incluidas seis nuevas sobre unión explícita, rutas, Humano, cierre ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 35",
+      "rationale": "La ampliación5190f42 pasa189regresiones focalizadas, incluidas seis nuevas sobre unión explícita, rutas, Humano, cierre y revisión. Las selecciones se solapan y no se suman como pruebas únicas. La última ejecución conjunta del frontend pasa27pruebas de lecturas, vistas y diagnóstico; tipos, ESLint modificado y Ruff pasan.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph37",
+      "label": "Implementación67d1c42, protección de despliegue dc72699 y vínculo revisado5190f42, publicadas en `deploy/coolify-rinovap",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 37",
+      "rationale": "Implementación67d1c42, protección de despliegue dc72699 y vínculo revisado5190f42, publicadas en `deploy/coolify-rinovaplus`; main intacto. Backend67d1 `olz4lbnma3pzamfvm8tkityv` Success4m52s; dc72699 `lpntlhozdmporuxdmu4rqyvf` Success4m50s. Final5190f42 `fnyxqjl3lrlmllorsczjxzxc` saludable15:31:47UTC, rolloutcompleto15:32:14UTC,4m42s; readiness tuvo503transitorios y conservó su comprobación. Frontend5190f42 Success54s en el historial nativo. Detalle en `artifacts/live/inbox-remarketing-identities-20261128.json`.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph39",
+      "label": "Comprobación nativa final: Inbox principal749conversaciones en ese corte; búsqueda del contacto recuperado da una conver",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 39",
+      "rationale": "Comprobación nativa final: Inbox principal749conversaciones en ese corte; búsqueda del contacto recuperado da una conversación, «Remarketing · sin respuesta» da cero y «Remarketing · todas» da una, con la etiqueta pequeña y vista previa de la respuesta automática. No son totales históricos de personas únicas ni entrega total de campañas. La lectura cambiante de actividad explica que los recuentos posteriores puedan variar.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_paragraph41",
+      "label": "Grafo offline de fuentes actualizado sin datos nominales, separado de la memoria CRM. No se cambia el motor, la voz, las",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 41",
+      "rationale": "Grafo offline de fuentes actualizado sin datos nominales, separado de la memoria CRM. No se cambia el motor, la voz, las fichas, los precios ni las aceptaciones de fase. Sin DDL/seeds/servicios/SIIEwrites/pagos/consentimientos nuevos. Supervisor30min no activado y sin correo/apagado por referencias históricas.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_5_doc1",
+      "label": "Evidencia agregada de INBOX_REMARKETING_IDENTITIES",
+      "file_type": "document",
+      "source_file": "artifacts/live/inbox-remarketing-identities-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\"cut\": \"2026-11-28 America/Bogota\", \"implementation\": \"67d1c42\", \"capability_guard\": \"dc72699\", \"incoming_case\": {\"native_quarantine_verified\": true, \"observed_at_bogota\": \"2026-11-28T10:01:39\", \"code\": \"provider_whatsapp_identity_conflict\", \"owner_confirmed_requested_contact\": true, \"exact_alias_contexts_inspected\": true, \"native_recovery_verified\": true, \"new_reply_delivered\": true, \"distinct_original_contexts\": 2, \"reversible_operator_merge_saved\": true, \"new_reply_automatic\": true, \"provider\": \"openrouter\", \"model\": \"anthropic/claude-sonnet-4.6\", \"delivered_at_bogota\": \"2026-11-28T10:30:58\", \"send_attempts\": 1, \"new_conversations_created\": 0, \"manual_replies_added\": 0, \"older_greeting_retained_without_replay\": true}, \"identity_guards\": {\"institution_and_integration_bound\": true, \"same_contact_and_conversation_required\": false, \"max_aliases\": 100, \"distinct_contexts_still_rejected\": true, \"identity_or_history_reassigned\": false, \"existing_signed_recovery_used\": true, \"preview_requires_inbox_permission\": true, \"identical_context_or_explicit_active_crm_merge_required\": true, \"unreviewed_distinct_contexts_still_rejected\": true, \"merged_siblings_must_all_be_open_and_ai\": true, \"canonical_no_contact_guard_preserved\": true}, \"remarketing\": {\"views\": [\"remarketing_pending\", \"remarketing_origin\"], \"broadcast_and_supported_crm_sources\": true, \"existing_incoming_stays_in_main\": true, \"actual_reply_promotes_same_thread\": true, \"new_threads_created_by_view\": 0, \"native_views_verified\": true, \"backend_capability_guard\": true, \"requested_contact_main_results\": 1, \"requested_contact_pending_results\": 0, \"requested_contact_origin_results\": 1, \"main_total_at_native_cut\": 749}, \"validation\": {\"backend_focused_passed\": 263, \"frontend_focused_passed_before_capability\": 26, \"capability_and_read_tests_passed\": 26, \"broader_frontend_passed\": 80, \"broader_known_frontend_failures\": 2, \"types\": true, \"modified_lint\": true, \"ruff_E9_F\": true, \"build\": true, \"bundle_kb\": 1235.42, \"bundle_gzip_kb\": 357.4, \"full_suite_green_claimed\": false, \"reviewed_identity_backend_selected_passed\": 189, \"final_combined_frontend_passed\": 27, \"test_selections_overlap\": true}, \"deployment\": {\"commit\": \"5190f42\", \"backend\": {\"id\": \"fnyxqjl3lrlmllorsczjxzxc\", \"state\": \"rollout_completed\", \"healthy_observed_utc\": \"2026-11-28T15:31:47Z\", \"rollout_complete_utc\": \"2026-11-28T15:32:14Z\", \"started_utc\": \"2026-11-28T15:27:32Z\", \"duration\": \"4m42s\", \"transient_readiness_503\": true}, \"frontend\": {\"state\": \"Success\", \"commit\": \"5190f42\", \"duration\": \"54s\", \"history_started_utc\": \"2026-11-28T15:26:27Z\"}, \"prior_backends\": [{\"commit\": \"67d1c42\", \"id\": \"olz4lbnma3pzamfvm8tkityv\", \"state\": \"Success\", \"healthy_utc\": \"2026-11-28T15:18:37Z\", \"rollout_utc\": \"2026-11-28T15:19:13Z\", \"duration\": \"4m52s\"}, {\"commit\": \"dc72699\", \"id\": \"lpntlhozdmporuxdmu4rqyvf\", \"state\": \"Success\", \"healthy_utc\": \"2026-11-28T15:24:27Z\", \"rollout_utc\": \"2026-11-28T15:25:03Z\", \"duration\": \"4m50s\"}], \"deploy_branch\": \"deploy/coolify-rinovaplus\", \"main_changed\": false}, \"new_ddl_siie_payments_consents_models\": false, \"phase_acceptances_changed\": false, \"contains_customer_identifiers\": false, \"reviewed_person_extension\": \"5190f42\"}",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph9",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph13",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph15",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph17",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph19",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph21",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph25",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph27",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph29",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph33",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 33",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph35",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph37",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 37",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph39",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 39",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_paragraph41",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 41",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_5_doc0",
+      "target": "inbox_close_20261128_5_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md",
+      "source_location": "Línea 1",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md": 41,
+    "artifacts/live/inbox-remarketing-identities-20261128.json": 112
+  },
+  "source_sha256": {
+    "docs/adaptation/INBOX_REMARKETING_IDENTITIES_20261128.md": "320ea0dc1a3f483788aeb3d0d62b4f94c84eb7e0a811725820c1baeb6e4cbce7",
+    "artifacts/live/inbox-remarketing-identities-20261128.json": "27eb24037e60270bbee3a29551745b7a27fc66a032aaed9ba325de2617185e34"
+  },
+  "_origin": "semantic",
+  "extraction_note": "Relectura completa hasta EOF de ambas fuentes por el agente principal. Cada párrafo conserva su texto; evidencia agregada sin datos nominales. Sin modelo externo ni memoria CRM."
+}

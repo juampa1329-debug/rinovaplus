@@ -1,0 +1,112 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "implementation": "67d1c42",
+  "capability_guard": "dc72699",
+  "incoming_case": {
+    "native_quarantine_verified": true,
+    "observed_at_bogota": "2026-11-28T10:01:39",
+    "code": "provider_whatsapp_identity_conflict",
+    "owner_confirmed_requested_contact": true,
+    "exact_alias_contexts_inspected": true,
+    "native_recovery_verified": true,
+    "new_reply_delivered": true,
+    "distinct_original_contexts": 2,
+    "reversible_operator_merge_saved": true,
+    "new_reply_automatic": true,
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-4.6",
+    "delivered_at_bogota": "2026-11-28T10:30:58",
+    "send_attempts": 1,
+    "new_conversations_created": 0,
+    "manual_replies_added": 0,
+    "older_greeting_retained_without_replay": true
+  },
+  "identity_guards": {
+    "institution_and_integration_bound": true,
+    "same_contact_and_conversation_required": false,
+    "max_aliases": 100,
+    "distinct_contexts_still_rejected": true,
+    "identity_or_history_reassigned": false,
+    "existing_signed_recovery_used": true,
+    "preview_requires_inbox_permission": true,
+    "identical_context_or_explicit_active_crm_merge_required": true,
+    "unreviewed_distinct_contexts_still_rejected": true,
+    "merged_siblings_must_all_be_open_and_ai": true,
+    "canonical_no_contact_guard_preserved": true
+  },
+  "remarketing": {
+    "views": [
+      "remarketing_pending",
+      "remarketing_origin"
+    ],
+    "broadcast_and_supported_crm_sources": true,
+    "existing_incoming_stays_in_main": true,
+    "actual_reply_promotes_same_thread": true,
+    "new_threads_created_by_view": 0,
+    "native_views_verified": true,
+    "backend_capability_guard": true,
+    "requested_contact_main_results": 1,
+    "requested_contact_pending_results": 0,
+    "requested_contact_origin_results": 1,
+    "main_total_at_native_cut": 749
+  },
+  "validation": {
+    "backend_focused_passed": 263,
+    "frontend_focused_passed_before_capability": 26,
+    "capability_and_read_tests_passed": 26,
+    "broader_frontend_passed": 80,
+    "broader_known_frontend_failures": 2,
+    "types": true,
+    "modified_lint": true,
+    "ruff_E9_F": true,
+    "build": true,
+    "bundle_kb": 1235.42,
+    "bundle_gzip_kb": 357.4,
+    "full_suite_green_claimed": false,
+    "reviewed_identity_backend_selected_passed": 189,
+    "final_combined_frontend_passed": 27,
+    "test_selections_overlap": true
+  },
+  "deployment": {
+    "commit": "5190f42",
+    "backend": {
+      "id": "fnyxqjl3lrlmllorsczjxzxc",
+      "state": "rollout_completed",
+      "healthy_observed_utc": "2026-11-28T15:31:47Z",
+      "rollout_complete_utc": "2026-11-28T15:32:14Z",
+      "started_utc": "2026-11-28T15:27:32Z",
+      "duration": "4m42s",
+      "transient_readiness_503": true
+    },
+    "frontend": {
+      "state": "Success",
+      "commit": "5190f42",
+      "duration": "54s",
+      "history_started_utc": "2026-11-28T15:26:27Z"
+    },
+    "prior_backends": [
+      {
+        "commit": "67d1c42",
+        "id": "olz4lbnma3pzamfvm8tkityv",
+        "state": "Success",
+        "healthy_utc": "2026-11-28T15:18:37Z",
+        "rollout_utc": "2026-11-28T15:19:13Z",
+        "duration": "4m52s"
+      },
+      {
+        "commit": "dc72699",
+        "id": "lpntlhozdmporuxdmu4rqyvf",
+        "state": "Success",
+        "healthy_utc": "2026-11-28T15:24:27Z",
+        "rollout_utc": "2026-11-28T15:25:03Z",
+        "duration": "4m50s"
+      }
+    ],
+    "deploy_branch": "deploy/coolify-rinovaplus",
+    "main_changed": false
+  },
+  "new_ddl_siie_payments_consents_models": false,
+  "phase_acceptances_changed": false,
+  "contains_customer_identifiers": false,
+  "reviewed_person_extension": "5190f42"
+}
