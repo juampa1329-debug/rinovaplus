@@ -1,0 +1,308 @@
+{
+  "nodes": [
+    {
+      "id": "inbox_close_20261128_3_doc0",
+      "label": "Inbox: stickers, turnos pendientes y derivaciones a Humano — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "Fuente completa leída hasta EOF; alcance, resultados nativos y límites conservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph3",
+      "label": "Se revisaron dos conversaciones solicitadas y se enviaron cinco orientaciones nuevas por el Inbox nativo. Se distinguió ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 3",
+      "rationale": "Se revisaron dos conversaciones solicitadas y se enviaron cinco orientaciones nuevas por el Inbox nativo. Se distinguió la recepción de una entrada, el resultado del modelo y el recibo de envío: un turno confirmado con `gemini_handoff` no acredita una respuesta entregada. Los identificadores y datos nominales permanecen sólo en la continuidad privada local.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph7",
+      "label": "En el primer caso, una respuesta afirmativa a la oferta de explicar la matrícula fue seguida por un sticker. La entrada ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 7",
+      "rationale": "En el primer caso, una respuesta afirmativa a la oferta de explicar la matrícula fue seguida por un sticker. La entrada figuraba con el adjunto sin preparar y el turno anterior terminó con `gemini_whatsapp_control_or_history_changed`. El código guardaba el sticker como imagen pero lo excluía de `replyable_message`: avanzaba el historial y dejaba sin operación nueva la pregunta que todavía necesitaba respuesta. No se atribuye el error de descarga del sticker a un proveedor concreto sin su diagnóstico.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph9",
+      "label": "En el segundo caso, el contacto preguntó si podía aprender electricidad, electrónica y energías renovables, e indicó que",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 9",
+      "rationale": "En el segundo caso, el contacto preguntó si podía aprender electricidad, electrónica y energías renovables, e indicó que trabajaba todo el día. El diagnóstico mostró una generación terminada de OpenRouter / Sonnet 4.6 con `gemini_handoff`, sin partes de respuesta y con el chat en Humano. No fue un rechazo de Gemini ni evidencia de falta de saldo. El modelo había decidido revisión; el registro aparecía como Confirmado y no hacía visible que faltaba atención humana.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph11",
+      "label": "Un tercer contacto fue buscado inicialmente en dos cuentas antiguas y por el usuario social aportado. Ninguna de esas le",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 11",
+      "rationale": "Un tercer contacto fue buscado inicialmente en dos cuentas antiguas y por el usuario social aportado. Ninguna de esas lecturas mostraba la campaña16h/Hola20:15; dos páginas de sincronización Instagram incorporaron20y0mensajes, sin envíos. Con el control devuelto, Canales mostró la entrada auténtica de WhatsApp retenida por `provider_whatsapp_identity_conflict` antes de crear el mensaje del Inbox. La nueva revisión reveló dos fichas distintas: una con el historial anterior y otra importada con la campaña PRE-ICFES del25Nov16:00. El titular confirmó que era la misma persona. Se vincularon mediante la unificación reversible nativa, conservando originales. El recibo del28Nov10:01 se recuperó en el hilo de campaña y su respuesta automática OpenRouter/Sonnet4.6 quedó Entregada a las10:30:58Bogotá. No hubo respuesta manual adicional. El desarrollo y las guardas se detallan en INBOX_REMARKETING_IDENTITIES_20261128.md. Un «Hola» anterior del27Nov20:15:47 permanece en la bitácora de recuperación; no se reprocesó para evitar otra respuesta a un saludo ya atendido por la entrada más reciente.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph15",
+      "label": "`backend/app/institutional/channel_events.py` admite stickers con identificador auténtico en la cola existente. El regis",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 15",
+      "rationale": "`backend/app/institutional/channel_events.py` admite stickers con identificador auténtico en la cola existente. El registro del adjunto sigue precediendo a la programación y los reenvíos del mismo webhook siguen siendo idempotentes. `backend/app/institutional/reply_turns.py` conserva la pregunta anterior en el lote y cita su primera entrada. `backend/app/institutional/image_inputs.py` mantiene el tratamiento de archivo fallido: no fabrica su contenido y permite orientar sobre el texto pendiente. No se convierten reacciones en preguntas ni se cambian firmas, límites de archivo o controles de identidad.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph17",
+      "label": "`backend/app/institutional/whatsapp_gemini.py` aplaza tres segundos una operación que espera audio o imagen. Permanece p",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 17",
+      "rationale": "`backend/app/institutional/whatsapp_gemini.py` aplaza tres segundos una operación que espera audio o imagen. Permanece pendiente y sin intento de modelo; su espera deja disponibles las demás conversaciones para el mismo worker. Se conservan la espera de agrupación configurada, el descargador y la revalidación del historial antes de generar o enviar. No se reenvía ningún efecto incierto.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph19",
+      "label": "`backend/app/institutional/grounded_replies.py` aclara que una consulta de contenido, una objeción o trabajar todo el dí",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 19",
+      "rationale": "`backend/app/institutional/grounded_replies.py` aclara que una consulta de contenido, una objeción o trabajar todo el día no justifican por sí solas una decisión institucional. La orientación usa la malla y jornada confirmadas y pregunta disponibilidad, sin prometer grupos, excepciones ni horarios nuevos. La guía se comparte entre orientador y especialistas; no cambia modelos, precios o fichas.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph21",
+      "label": "Cuando la decisión realmente sea revisar, la misma transacción que confirma el turno y cambia a Humano crea una tarea de",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 21",
+      "rationale": "Cuando la decisión realmente sea revisar, la misma transacción que confirma el turno y cambia a Humano crea una tarea de CRM prioritaria y vencimiento inmediato, ligada a la conversación. Su UUID deriva de la operación; no duplica ni reabre una tarea completada. No elimina el control Humano ni envía un acuse automático al cliente. `backend/app/institutional/diagnostics.py`, `frontend/src/institution/DiagnosticsWorkspace.tsx` y `frontend/src/institution/InboxDelivery.tsx` muestran «Derivado a Humano», lo incluyen en Sólo incidencias y distinguen la tarea creada de una respuesta enviada. Los turnos históricos sin esa tarea no se presentan como si la tuvieran.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph25",
+      "label": "La primera conversación recibió dos orientaciones nuevas, ambas Entregadas: plan financiero contrastado con la ficha aca",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 25",
+      "rationale": "La primera conversación recibió dos orientaciones nuevas, ambas Entregadas: plan financiero contrastado con la ficha académica revisión 6 y enlace de inscripción. Se restauró su modo IA original después de los recibos. La segunda recibió dos orientaciones de contenidos/jornada y ambas alcanzaron Leído. El contacto respondió que sólo dispone de domingos y festivos: se guardó una tarea manual Pendiente asignada al asesor institucional y una tercera orientación Entregada a las 09:50 Bogotá, sin prometer grupo dominical ni pedir abono antes de confirmar horario. La tarea manual no acredita una nueva tarea automática de derivación posterior al despliegue. Su modo Humano previo se conservó. La tercera orientación alcanzó Leído y el contacto confirmó que permanecería atento; la validación de un horario compatible sigue en su tarea. No se modificaron las fichas ni se reintentaron borradores descartados o mensajes inciertos. La revisión automática bloqueó un primer intento de respuesta financiera hasta consultar la ficha vigente; tras comprobarla nativamente se envió una respuesta revisada, sin eludir ese bloqueo.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph27",
+      "label": "214 pruebas backend focalizadas pasan, incluyendo registro único de sticker, pregunta seguida de sticker fallido, cita d",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 27",
+      "rationale": "214 pruebas backend focalizadas pasan, incluyendo registro único de sticker, pregunta seguida de sticker fallido, cita de la pregunta pendiente, espera de adjunto sin consumo y tarea de derivación. Otras 108 pruebas pasan; tres fallos de mapa SQL `crm_broadcast7.Attempt` en el fixture de riesgo de P13 coinciden con la limitación histórica ya documentada, en archivos de aplicación no modificados por esta corrección. No se afirma suite completa verde ni carga representativa PostgreSQL. Tres pruebas frontend, TypeScript, ESLint modificado, Ruff E9/F y compilación institucional pasan; se conserva el aviso de tamaño del bundle (1233,43 kB / 356,78 gzip) y la diferencia Node22 local frente al rango24 declarado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph29",
+      "label": "Implementación `58bb4bf`, conservada en la integración productiva `8af3679`. Backend `5h8elpn3kwmq9ojn2wepuavw`: saludab",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 29",
+      "rationale": "Implementación `58bb4bf`, conservada en la integración productiva `8af3679`. Backend `5h8elpn3kwmq9ojn2wepuavw`: saludable observado a las 14:42:33 UTC, rollout completo a las 14:43:36 UTC (6m42s), recurso Running en lectura posterior. Hubo respuestas 503 transitorias de readiness durante el arranque; no se desactivaron sus comprobaciones. Frontend integrado `4j2jakkg6fgtl6rc9swkt58h` Success54s, posterior al primer frontend de la corrección `1ykilxmqivgqh2knvrehjx6b` Finished50s. Dos despliegues intermedios cancelados se conservan en la evidencia, no se cuentan como publicación aceptada. Diagnóstico nativo recargado muestra «Derivado a Humano» para el turno histórico y no inventa una tarea creada antes del cambio. Persisten consultas lentas de listado y un 57014 de inactividad en los logs; no se atribuye una solución universal de latencia a esta intervención.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph31",
+      "label": "Publicación y verificación nativa se registran en `artifacts/live/inbox-sticker-handoff-recovery-20261128.json`. Se revi",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 31",
+      "rationale": "Publicación y verificación nativa se registran en `artifacts/live/inbox-sticker-handoff-recovery-20261128.json`. Se revisa el grafo completo de este alcance y se añaden estas rutas a su AST; continúa siendo una vista offline de fuentes, separada de la memoria CRM y sin datos privados. No se activa el supervisor de 30 minutos ni se atribuye a este cambio una aceptación nueva P13/P19/P21/P22/P23/P24.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_paragraph35",
+      "label": "Los dos casos atendidos manualmente no prueban todavía una nueva conversación real de sticker posterior al despliegue ni",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 35",
+      "rationale": "Los dos casos atendidos manualmente no prueban todavía una nueva conversación real de sticker posterior al despliegue ni un nuevo modelo decidiendo correctamente sobre horarios. La tarea hace visible la derivación; una persona sigue siendo necesaria en Humano. No se promete que todos los mensajes históricos estén respondidos o que todas las causas de latencia estén resueltas. El tercer caso ya tiene una entrada y respuesta automática verificadas; no acredita que todo el histórico retenido haya sido incorporado al Inbox. SIIE, pagos y volante permanecen en su piloto independiente, sin nuevas operaciones en esta intervención.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_3_doc1",
+      "label": "Evidencia agregada de INBOX_STICKER_HANDOFF_RECOVERY",
+      "file_type": "document",
+      "source_file": "artifacts/live/inbox-sticker-handoff-recovery-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\"cut\": \"2026-11-28 America/Bogota\", \"implementation\": \"58bb4bf\", \"integrated_runtime\": \"8af3679\", \"native_cases\": {\"sticker_after_unanswered_text\": {\"previous_code\": \"gemini_whatsapp_control_or_history_changed\", \"new_manual_messages\": 2, \"delivered\": 2, \"original_ai_restored\": true}, \"content_and_work_schedule\": {\"previous_code\": \"gemini_handoff\", \"provider\": \"openrouter\", \"model\": \"anthropic/claude-sonnet-4.6\", \"new_manual_messages\": 3, \"delivered_including_read\": 3, \"read\": 3, \"new_availability_reply_reviewed\": true, \"manual_review_task_saved\": 1, \"new_automatic_handoff_task_observed\": false, \"original_human_preserved\": true, \"contact_acknowledged_waiting\": true}, \"third_contact\": {\"two_accounts_reviewed\": true, \"latest_institutional_incoming\": \"2026-11-25\", \"previous_manual_reply_delivered\": true, \"new_message_sent\": false, \"clarification_pending\": false, \"supplied_social_handle_search_found\": false, \"instagram_history_sync_pages\": 2, \"messages_incorporated\": 20, \"sync_sent_messages\": 0, \"exact_thread_selection_requested\": true, \"exact_thread_identified\": true, \"owner_confirmed_same_person\": true, \"reversible_native_merge_saved\": true, \"authenticated_incoming_recovered\": true, \"new_automatic_message_delivered\": true, \"new_manual_message_sent\": false, \"automatic_provider\": \"openrouter\", \"automatic_model\": \"anthropic/claude-sonnet-4.6\", \"automatic_delivery_bogota\": \"2026-11-28T10:30:58\", \"older_greeting_retained_in_recovery_without_replay\": true}}, \"validation\": {\"backend_focused_passed\": 214, \"additional_passed\": 108, \"known_risk_fixture_failures\": 3, \"frontend_passed\": 3, \"typecheck\": true, \"modified_eslint\": true, \"ruff_E9_F\": true, \"institutional_build\": true, \"full_suite_green_claimed\": false, \"new_automatic_live_turn_after_fix\": false}, \"deployment\": {\"backend\": {\"id\": \"5h8elpn3kwmq9ojn2wepuavw\", \"commit\": \"8af3679\", \"state\": \"Running\", \"healthy_observed_utc\": \"2026-11-28T14:42:33Z\", \"rollout_complete_utc\": \"2026-11-28T14:43:36Z\", \"duration\": \"6m42s\", \"transient_readiness_503_during_rollout\": true}, \"frontend_initial\": {\"id\": \"1ykilxmqivgqh2knvrehjx6b\", \"commit\": \"58bb4bf\", \"state\": \"Finished\", \"duration\": \"50s\"}, \"frontend_integrated\": {\"id\": \"4j2jakkg6fgtl6rc9swkt58h\", \"commit\": \"8af3679\", \"state\": \"Success\", \"duration\": \"54s\"}, \"cancelled_before_acceptance\": [\"yxanhculvoumjhxqx6zipbxi\", \"agod3xm1w7q9mn2yg9xn56gf\"]}, \"native_diagnostic_verified\": {\"historical_handoff_label\": \"Derivado a Humano\", \"historical_task_not_fabricated\": true}, \"runtime_limits\": {\"slow_listing_still_observed\": true, \"inactivity_query_57014_still_observed\": true, \"universal_latency_or_delivery_claimed\": false}, \"guards_preserved\": [\"human_control\", \"global_opt_out\", \"authenticated_owner\", \"actual_channel_receipts\", \"no_replay_uncertain_post\", \"no_fabricated_media_content\", \"configured_quiet_window\"], \"new_siie_operations\": 0, \"new_payment_operations\": 0, \"new_models_or_permissions\": false, \"supervisor_30_minutes_activated\": false, \"phase_acceptances_changed\": false, \"contains_customer_identifiers\": false, \"superseding_identity_runtime\": \"5190f42\"}",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph9",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph11",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph15",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph17",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph19",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph21",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph25",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph27",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph29",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph31",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 31",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_paragraph35",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_3_doc0",
+      "target": "inbox_close_20261128_3_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
+      "source_location": "Línea 1",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md": 35,
+    "artifacts/live/inbox-sticker-handoff-recovery-20261128.json": 112
+  },
+  "source_sha256": {
+    "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md": "aa22a1adb1b1b85fc2e88acb4f1e55dfb385626ff167b3a6e0af8990d4a6558d",
+    "artifacts/live/inbox-sticker-handoff-recovery-20261128.json": "6e9544e71818fe4dd0394f9f618033fe24f884f94844046688bdd818629f94fa"
+  },
+  "_origin": "semantic",
+  "extraction_note": "Relectura completa hasta EOF de ambas fuentes por el agente principal. Cada párrafo conserva su texto; evidencia agregada sin datos nominales. Sin modelo externo ni memoria CRM."
+}

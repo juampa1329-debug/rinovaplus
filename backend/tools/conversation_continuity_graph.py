@@ -26,6 +26,20 @@ OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
 FRAGMENT_GLOB = "continuity-2026112[78]*.json"
 CODE_SOURCES = (
+    "backend/app/institutional/channel_recovery.py",
+    "backend/app/institutional/whatsapp_aliases.py",
+    "frontend/src/institution/ChannelOperations.tsx",
+    "frontend/src/institution/InboxPresentation.tsx",
+    "frontend/src/institution/readCoordinator.ts",
+    "backend/app/institutional/whatsapp_gemini.py",
+    "backend/app/institutional/grounded_replies.py",
+    "backend/app/institutional/reply_turns.py",
+    "backend/app/institutional/image_inputs.py",
+    "backend/app/institutional/context_recovery.py",
+    "backend/app/institutional/reply_recovery.py",
+    "backend/app/institutional/diagnostics.py",
+    "frontend/src/institution/DiagnosticsWorkspace.tsx",
+    "frontend/src/institution/InboxDelivery.tsx",
     "backend/app/institutional/siie_environment.py",
     "backend/app/institutional/siie_preicfes.py",
     "backend/app/institutional/siie_preicfes_client.py",

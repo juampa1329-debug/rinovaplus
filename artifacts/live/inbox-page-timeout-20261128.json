@@ -1,0 +1,123 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "base_commit": "8af3679",
+  "baseline": {
+    "source": "native_coolify_runtime",
+    "statement_id": "ae7d8c1dcddb",
+    "source_location": "listing:925",
+    "statement_ms": [
+      4615,
+      4944,
+      4842,
+      4487
+    ],
+    "median_ms": 4728.5,
+    "http_measurement": false,
+    "new_screenshot_exact_http_body_known": false
+  },
+  "implementation": {
+    "postgres_inbox_materialized_page": 25,
+    "same_membership_predicate_and_bound_values": true,
+    "crm_and_sqlserver_path_changed": false,
+    "gateway_recovery_exact_inbox_get_only": true,
+    "max_extra_reads_per_round": 2,
+    "retry_wait_seconds": [
+      1,
+      3
+    ],
+    "poll_backoff_seconds": [
+      5,
+      10,
+      20,
+      30
+    ],
+    "same_path_list_preserved": true,
+    "mutations_replayed": false,
+    "security_controls_weakened": false
+  },
+  "validation": {
+    "backend_selected_passed": 190,
+    "historical_risk_fixtures_deselected": 3,
+    "frontend_selected_passed": 26,
+    "types": true,
+    "modified_eslint": true,
+    "ruff_E9_F": true,
+    "build": true,
+    "full_suite_green_claimed": false,
+    "representative_postgres_load_proven": false,
+    "final_frontend_combined_passed": 27
+  },
+  "deployment": {
+    "commit": "5190f42",
+    "backend": {
+      "id": "fnyxqjl3lrlmllorsczjxzxc",
+      "state": "rollout_completed",
+      "healthy_observed_utc": "2026-11-28T15:31:47Z",
+      "rollout_complete_utc": "2026-11-28T15:32:14Z",
+      "started_utc": "2026-11-28T15:27:32Z",
+      "duration": "4m42s",
+      "transient_readiness_503": true
+    },
+    "frontend": {
+      "state": "Success",
+      "commit": "5190f42",
+      "duration": "54s",
+      "history_started_utc": "2026-11-28T15:26:27Z"
+    },
+    "prior_backends": [
+      {
+        "commit": "67d1c42",
+        "id": "olz4lbnma3pzamfvm8tkityv",
+        "state": "Success",
+        "healthy_utc": "2026-11-28T15:18:37Z",
+        "rollout_utc": "2026-11-28T15:19:13Z",
+        "duration": "4m52s"
+      },
+      {
+        "commit": "dc72699",
+        "id": "lpntlhozdmporuxdmu4rqyvf",
+        "state": "Success",
+        "healthy_utc": "2026-11-28T15:24:27Z",
+        "rollout_utc": "2026-11-28T15:25:03Z",
+        "duration": "4m50s"
+      }
+    ],
+    "deploy_branch": "deploy/coolify-rinovaplus",
+    "main_changed": false
+  },
+  "after_native_measurements": [
+    {
+      "source": "native_coolify_runtime",
+      "statement_id": "46b4056b915b",
+      "source_location": "listing:962",
+      "statement_ms": [
+        6133,
+        5467,
+        6178
+      ],
+      "transaction_ms": [
+        8225,
+        7980,
+        9110
+      ],
+      "observed_utc": [
+        "2026-11-28T15:28:07Z",
+        "2026-11-28T15:28:10Z",
+        "2026-11-28T15:28:54Z"
+      ],
+      "paired_representative_comparison": false,
+      "improvement_claimed": false
+    }
+  ],
+  "phase_acceptances_changed": false,
+  "new_ddl_models_siie_payments_messages": false,
+  "contains_customer_identifiers": false,
+  "native_checks": {
+    "main_list_loaded": true,
+    "search_loaded": true,
+    "remarketing_views_loaded": true,
+    "observed_alert_after_loaded_checks": false,
+    "universal_latency_or_availability_claimed": false,
+    "write_lock_55P03_observed_during_rollout": true
+  }
+}

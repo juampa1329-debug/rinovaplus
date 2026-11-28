@@ -1,0 +1,308 @@
+{
+  "nodes": [
+    {
+      "id": "inbox_close_20261128_4_doc0",
+      "label": "Inbox: página acotada y recuperación de fallos de lectura — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "Fuente completa leída hasta EOF; alcance, resultados nativos y límites conservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph5",
+      "label": "El titular volvió a observar «No se pudo actualizar la bandeja. El servidor tardó demasiado o no pudo completar la consu",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 5",
+      "rationale": "El titular volvió a observar «No se pudo actualizar la bandeja. El servidor tardó demasiado o no pudo completar la consulta» con un listado anterior de 743 conversaciones. La captura no incluye la petición, su código HTTP ni su cuerpo, por lo que no permite identificar por sí sola el error remoto exacto. Ese texto corresponde al tratamiento de respuestas temporales de servidor del cliente, no a un límite de tokens del modelo.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph7",
+      "label": "En los logs nativos del backend integrado `8af3679`, anteriores a este arreglo, se observaron cuatro muestras de la sent",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 7",
+      "rationale": "En los logs nativos del backend integrado `8af3679`, anteriores a este arreglo, se observaron cuatro muestras de la sentencia `ae7d8c1dcddb`, source `listing:925`: 4615 ms a las14:40:36UTC, 4944 a las14:41:25, 4842 a las14:41:45 y 4487 a las14:41:55. Mediana4728,5ms, rango4487–4944ms; las transacciones registradas de esas muestras duraron6569,7811,6743 y6487ms. Son cuatro observaciones de SQL durante navegación administrativa, no latencia HTTP, p95, prueba de carga, CrUX ni una medición del error de la captura nueva. El 57014 de inactividad observado en el mismo arranque es un proceso distinto y no se presenta como arreglado aquí.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph9",
+      "label": "La inspección mostró que el listado calculaba SLA, cuenta receptora, última vista previa y metadatos del adjunto en el m",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 9",
+      "rationale": "La inspección mostró que el listado calculaba SLA, cuenta receptora, última vista previa y metadatos del adjunto en el mismo SELECT que filtraba/ordenaba/paginaba el conjunto. Los filtros de pertenencia y la decoración podían compartir el mismo plan antes del límite. También faltaba recuperación de respuestas gateway sin JSON y, tras agotar la recuperación de almacenamiento, el polling volvía a iniciar otra ronda a los tres segundos. No se atribuye la captura a falta de RAM, índices o saldo sin evidencias adicionales.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph13",
+      "label": "En PostgreSQL, sólo para Inbox, `workspace.listing` materializa primero los identificadores filtrados y ordenados de la ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 13",
+      "rationale": "En PostgreSQL, sólo para Inbox, `workspace.listing` materializa primero los identificadores filtrados y ordenados de la página de 25 conversaciones. Las proyecciones de SLA, cuenta, vista previa y adjunto se calculan después, sobre esa página. Los criterios de búsqueda, institución, interlocutor, origen desde comentario, importados con respuesta real, asignación, estado, temperatura, SLA y riesgo permanecen antes de la frontera cuando determinan pertenencia. Total y selección conservan exactamente el mismo predicado y valores ligados. Orden `UpdatedAt DESC, ConversationId`, paginación y `livePages` conservados; CRM y SQL Server siguen su ruta anterior.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph15",
+      "label": "La lectura continúa en la transacción autorizada READ ONLY/REPEATABLE READ existente. No se añade caché compartida, índi",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 15",
+      "rationale": "La lectura continúa en la transacción autorizada READ ONLY/REPEATABLE READ existente. No se añade caché compartida, índice, DDL, pool, permiso o SQL sin parámetros; no se amplían ni eliminan los timeouts. No se altera ninguna escritura, CAS, consentimiento, exclusión de campañas, control Humano o recibo de envío.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph17",
+      "label": "El coordinador del frontend admite respuestas502/503/504 `server_temporarily_unavailable` exclusivamente para el GET exa",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 17",
+      "rationale": "El coordinador del frontend admite respuestas502/503/504 `server_temporarily_unavailable` exclusivamente para el GET exacto `workspace/inbox`, además de los casos de almacenamiento conocidos. Comparte los intentos concurrentes por clave de credencial/ruta, conserva la consulta exacta y hace como máximo dos lecturas adicionales, tras1y3segundos. No recupera así otros GET,401/403 ni ningún POST. Sigue respetando429/Retry-After.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph19",
+      "label": "Si esa ronda aún falla, el polling de la misma búsqueda espera5,10,20y30segundos, con máximo30, en vez de iniciar otra r",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 19",
+      "rationale": "Si esa ronda aún falla, el polling de la misma búsqueda espera5,10,20y30segundos, con máximo30, en vez de iniciar otra ráfaga cada tres segundos. Se recupera automáticamente con la ventana activa, conserva sólo el último listado de la misma ruta y limpia el aviso tras una lectura válida. Cambiar de filtros mantiene el aislamiento por ruta; una respuesta tardía no reemplaza el hilo actual ni autoriza envíos. El aviso explica el reintento automático en vez de exigir recargar toda la aplicación.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph23",
+      "label": "190 pruebas backend seleccionadas pasan, incluyendo diez pruebas de la frontera/paginación/permisos, SQL PostgreSQL pars",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 23",
+      "rationale": "190 pruebas backend seleccionadas pasan, incluyendo diez pruebas de la frontera/paginación/permisos, SQL PostgreSQL parseado con el mapa operacional y los filtrosSLA/riesgo antes del límite, identidad real, navegación y operaciones existentes de CRM/SIIE. Tres fixtures de riesgo de P13, ya documentados por falta de mapa `crm_broadcast7.Attempt`, fueron excluidos explícitamente; no se afirma suite completa verde. La primera invocación nombró por error un archivo de pruebas inexistente y no ejecutó nada; se corrigió la selección antes del resultado190.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph25",
+      "label": "26 pruebas frontend seleccionadas pasan; incluyen502/503/504sinJSON, coalescencia, consulta exacta, no recuperación de o",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 25",
+      "rationale": "26 pruebas frontend seleccionadas pasan; incluyen502/503/504sinJSON, coalescencia, consulta exacta, no recuperación de otros endpoints/mutaciones/autorización,429 y conservación del listado743 durante el fallo seguida de recuperación sin recarga. TypeScript, ESLint modificado, Ruff E9/F y compilación institucional pasan. Bundle final1235,42kB/357,40gzip mantiene aviso histórico. Comprobaciones nativas posteriores se consignan al terminar en `artifacts/live/inbox-page-timeout-20261128.json`.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph27",
+      "label": "Después del despliegue5190f42, logs nativos muestran tres muestras de `46b4056b915b`, source `listing:962`:6133ms a15:28",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 27",
+      "rationale": "Después del despliegue5190f42, logs nativos muestran tres muestras de `46b4056b915b`, source `listing:962`:6133ms a15:28:07UTC,5467ms a15:28:10 y6178ms a15:28:54. Transacciones8225,7980y9110ms. No prueban una mejora real: son consultas durante arranque y navegación, sin parear filtros, temperatura del caché o concurrencia con la muestra anterior. Persistieron55P03 al tomar el bloqueo institucional de escritura y un aviso de reintento del worker durante el rollout. La corrección acota decoración y mejora recuperación, pero el listado continúa lento; no se marca P24 completa.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph29",
+      "label": "No hay todavía EXPLAIN/ANALYZE ni comparación HTTP antes/después sobre un snapshot representativo. La frontera de25 es u",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 29",
+      "rationale": "No hay todavía EXPLAIN/ANALYZE ni comparación HTTP antes/después sobre un snapshot representativo. La frontera de25 es una propiedad comprobada de la consulta; el ahorro real de tiempo y la estabilidad bajo varios operadores requieren observación posterior. No se promete que el servidor nunca pueda fallar ni que los costes por fila de riesgo, autenticación, recuento y conexión hayan quedado todos optimizados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph33",
+      "label": "Implementación67d1c42 sobre la documentación concurrente e2b1749, con8af3679 y el arreglo previo de stickers/derivación ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 33",
+      "rationale": "Implementación67d1c42 sobre la documentación concurrente e2b1749, con8af3679 y el arreglo previo de stickers/derivación conservados; protección de despliegue gradual dc72699 publicada. Backend final5190f42 saludable15:31:47UTC/rollout15:32:14, frontendSuccess54s. Las lecturas nativas de listado, búsqueda y tres vistas finalizan sin alerta en el corte observado; las muestras SQL lentas y el alcance real quedan registrados en la evidencia. El titular devolvió el control del navegador y se retomó la comprobación de recepción del contacto solicitado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_paragraph35",
+      "label": "P24 incorpora esta optimización acotada; sus seis aceptaciones globales permanecen pendientes y las demás fases conserva",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 35",
+      "rationale": "P24 incorpora esta optimización acotada; sus seis aceptaciones globales permanecen pendientes y las demás fases conservan sus aceptaciones. Grafo offline actualizado desde fuentes completas y hashes, separado de memoria CRM y sin datos nominales. SIIE/volante siguen su piloto independiente, sin nuevas escrituras, pagos, mensajes, modelos, servicios, correo o apagado por este arreglo.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "inbox_close_20261128_4_doc1",
+      "label": "Evidencia agregada de INBOX_PAGE_TIMEOUT",
+      "file_type": "document",
+      "source_file": "artifacts/live/inbox-page-timeout-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\"cut\": \"2026-11-28 America/Bogota\", \"base_commit\": \"8af3679\", \"baseline\": {\"source\": \"native_coolify_runtime\", \"statement_id\": \"ae7d8c1dcddb\", \"source_location\": \"listing:925\", \"statement_ms\": [4615, 4944, 4842, 4487], \"median_ms\": 4728.5, \"http_measurement\": false, \"new_screenshot_exact_http_body_known\": false}, \"implementation\": {\"postgres_inbox_materialized_page\": 25, \"same_membership_predicate_and_bound_values\": true, \"crm_and_sqlserver_path_changed\": false, \"gateway_recovery_exact_inbox_get_only\": true, \"max_extra_reads_per_round\": 2, \"retry_wait_seconds\": [1, 3], \"poll_backoff_seconds\": [5, 10, 20, 30], \"same_path_list_preserved\": true, \"mutations_replayed\": false, \"security_controls_weakened\": false}, \"validation\": {\"backend_selected_passed\": 190, \"historical_risk_fixtures_deselected\": 3, \"frontend_selected_passed\": 26, \"types\": true, \"modified_eslint\": true, \"ruff_E9_F\": true, \"build\": true, \"full_suite_green_claimed\": false, \"representative_postgres_load_proven\": false, \"final_frontend_combined_passed\": 27}, \"deployment\": {\"commit\": \"5190f42\", \"backend\": {\"id\": \"fnyxqjl3lrlmllorsczjxzxc\", \"state\": \"rollout_completed\", \"healthy_observed_utc\": \"2026-11-28T15:31:47Z\", \"rollout_complete_utc\": \"2026-11-28T15:32:14Z\", \"started_utc\": \"2026-11-28T15:27:32Z\", \"duration\": \"4m42s\", \"transient_readiness_503\": true}, \"frontend\": {\"state\": \"Success\", \"commit\": \"5190f42\", \"duration\": \"54s\", \"history_started_utc\": \"2026-11-28T15:26:27Z\"}, \"prior_backends\": [{\"commit\": \"67d1c42\", \"id\": \"olz4lbnma3pzamfvm8tkityv\", \"state\": \"Success\", \"healthy_utc\": \"2026-11-28T15:18:37Z\", \"rollout_utc\": \"2026-11-28T15:19:13Z\", \"duration\": \"4m52s\"}, {\"commit\": \"dc72699\", \"id\": \"lpntlhozdmporuxdmu4rqyvf\", \"state\": \"Success\", \"healthy_utc\": \"2026-11-28T15:24:27Z\", \"rollout_utc\": \"2026-11-28T15:25:03Z\", \"duration\": \"4m50s\"}], \"deploy_branch\": \"deploy/coolify-rinovaplus\", \"main_changed\": false}, \"after_native_measurements\": [{\"source\": \"native_coolify_runtime\", \"statement_id\": \"46b4056b915b\", \"source_location\": \"listing:962\", \"statement_ms\": [6133, 5467, 6178], \"transaction_ms\": [8225, 7980, 9110], \"observed_utc\": [\"2026-11-28T15:28:07Z\", \"2026-11-28T15:28:10Z\", \"2026-11-28T15:28:54Z\"], \"paired_representative_comparison\": false, \"improvement_claimed\": false}], \"phase_acceptances_changed\": false, \"new_ddl_models_siie_payments_messages\": false, \"contains_customer_identifiers\": false, \"native_checks\": {\"main_list_loaded\": true, \"search_loaded\": true, \"remarketing_views_loaded\": true, \"observed_alert_after_loaded_checks\": false, \"universal_latency_or_availability_claimed\": false, \"write_lock_55P03_observed_during_rollout\": true}}",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph9",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph13",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph15",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph17",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph19",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph23",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 23",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph25",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph27",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph29",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph33",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 33",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_paragraph35",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "inbox_close_20261128_4_doc0",
+      "target": "inbox_close_20261128_4_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md",
+      "source_location": "Línea 1",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md": 35,
+    "artifacts/live/inbox-page-timeout-20261128.json": 123
+  },
+  "source_sha256": {
+    "docs/adaptation/INBOX_PAGE_TIMEOUT_20261128.md": "0baa43b7e75c616ebcb34f7b39ddb07c4d5311bc733ed95d17c1364b8aaf211a",
+    "artifacts/live/inbox-page-timeout-20261128.json": "00d313585858bc5128fa2438c4a098138ba0cfe417d7c2a49012872459f8794a"
+  },
+  "_origin": "semantic",
+  "extraction_note": "Relectura completa hasta EOF de ambas fuentes por el agente principal. Cada párrafo conserva su texto; evidencia agregada sin datos nominales. Sin modelo externo ni memoria CRM."
+}
