@@ -10,27 +10,27 @@
     "query_changed": false,
     "new_fragments": [],
     "uncovered_dated_documents": [],
-    "semantic_sources": 66,
-    "input_fingerprint": "3c4f679f64464cea9b734f119bf2bfb61706236b1e3338b8384d8a049dc30027",
+    "semantic_sources": 68,
+    "input_fingerprint": "90ef4c2aa62c325dc1f3a5fcad74a1206f8a84d70a64528380105f857842f552",
     "note": "Checks local provenance only; does not attest current production state"
   },
   "counts": {
-    "semantic_sources": 66,
+    "semantic_sources": 68,
     "code_sources": 64,
-    "semantic_nodes": 557,
-    "semantic_edges": 641,
-    "ast_nodes": 780,
-    "ast_edges": 2396,
+    "semantic_nodes": 593,
+    "semantic_edges": 690,
+    "ast_nodes": 787,
+    "ast_edges": 2428,
     "literal_code_references": 31,
-    "raw_edges": 3068,
-    "nodes": 1337,
-    "edges": 2377,
+    "raw_edges": 3149,
+    "nodes": 1380,
+    "edges": 2458,
     "communities": 79
   },
-  "graph_sha256": "8bb91c1a9a17768d46c7bec4b97fe4d04726cdfbfa4a8d56912b1ea9e3cb7b65",
+  "graph_sha256": "ee2d50c5f2a5e8ef9471358f016602b600f7202fe1417a3b2cc215728a916c5c",
   "new_semantic_sources_read_to_eof": {
-    "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md": 51,
-    "artifacts/live/followup-delivery-audit-20261128.json": 26
+    "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md": 57,
+    "artifacts/live/delivered-scholarship-followup-20261128.json": 114
   },
   "query_complete": true,
   "query_nodes_found": 24,
@@ -46,15 +46,68 @@
   },
   "source_hash_regressions_passed": 4,
   "validation": {
-    "backend_focused_passed": 256,
-    "frontend_focused_passed": 23,
+    "focused_backend_passed": 259,
+    "graph_source_hash_regressions_included": 4,
+    "focused_frontend_passed": 19,
     "typescript": "pass",
-    "changed_eslint": "pass",
+    "modified_eslint": "pass",
     "ruff_E9_F": "pass",
     "institutional_build": "pass",
-    "native_mode_change_pending": true,
     "full_suite_green_claimed": false,
-    "isolated_postgres_engine_run": false
+    "isolated_postgres_engine_run": false,
+    "sql_parser_and_sqlite_relations": true,
+    "new_manual_enrollments_sends_tests_retries": 0,
+    "new_consents_access_models_or_SIIE_writes": 0,
+    "DDL_seeds_or_services": 0,
+    "native_mode_change_pending": false,
+    "native_scholarship_flows_active": 2,
+    "native_scholarship_triggers_active": 2,
+    "native_backend_rollout_verified": true,
+    "native_metrics": {
+      "cut": "Sequential native observations28Nov2026 approximately11:40-11:45 America/Bogota; active processing continues, not an atomic census",
+      "gastronomy": {
+        "executions": 17,
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "failed": 0,
+        "uncertain": 0
+      },
+      "logistics_customs_tourism": {
+        "executions": 13,
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "failed": 0,
+        "uncertain": 0
+      },
+      "observed_accepted_total": 3,
+      "observed_delivered_total": 3,
+      "observed_read_total": 0,
+      "observed_attributed_replies_total": 0,
+      "observed_failed_or_uncertain_total": 0,
+      "native_enrollments_automatic_not_manual": true,
+      "general_continues_delivering": true,
+      "general_36h_open_list_sequential_cut": 189,
+      "special_lists_sequential_cut": {
+        "gastronomy8h": 0,
+        "gastronomy36h": 18,
+        "gastronomy60h": 1,
+        "automatic_transition_after36h_delivery_observed": true,
+        "note": "Lists read later than17-execution table; concurrent new enrollments, cannot sum these reads as one snapshot.60h is a future waiting list, not a completed60h send."
+      },
+      "recent_visible_runtime_sample": "No42703,57014,campaign_worker_retry_required orcampaign_discovery_retry_required in last100 visible lines at final sample;55P03 still observed. Not an exhaustive log census.",
+      "readiness_transient_503_during_startup": true,
+      "subsequent_ready_checks_and_rollout_verified": true,
+      "global_contention_universally_fixed": false,
+      "future_exact_delivery_or_all_people_classified_claimed": false
+    },
+    "repeated_build_graph_sha256_equal": false,
+    "repeated_build_note": "Same source fingerprint and node/edge counts; Graphify community partition varied between78 and79, so whole graph bytes differed. Current provenance check passes; no bitwise reproducibility claim."
   },
   "prior_application_validation_20261127": {
     "backend_application_focused_passed": 187,
@@ -123,5 +176,16 @@
     "new_manual_sends_or_retries": 0,
     "new_campaign_activations": 0,
     "production_redeployment_by_this_review": false
+  },
+  "prior_delivery_fix_initial_validation_20261128": {
+    "backend_focused_passed": 256,
+    "frontend_focused_passed": 23,
+    "typescript": "pass",
+    "changed_eslint": "pass",
+    "ruff_E9_F": "pass",
+    "institutional_build": "pass",
+    "native_mode_change_pending": true,
+    "full_suite_green_claimed": false,
+    "isolated_postgres_engine_run": false
   }
 }

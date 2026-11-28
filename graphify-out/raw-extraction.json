@@ -3557,7 +3557,7 @@
       "label": "anchor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L188",
+      "source_location": "L201",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3566,7 +3566,7 @@
       "label": "entry_phase()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L208",
+      "source_location": "L221",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3575,7 +3575,7 @@
       "label": "absolute_wait()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L215",
+      "source_location": "L228",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3612,11 +3612,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_189",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_202",
       "label": "Frozen original delivery, rechecked at enrollment and immediately before send.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L189",
+      "source_location": "L202",
       "_origin": "ast"
     },
     {
@@ -4422,7 +4422,7 @@
       "label": "issues()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L313",
+      "source_location": "L322",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4431,7 +4431,7 @@
       "label": "candidates()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L429",
+      "source_location": "L438",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4440,7 +4440,7 @@
       "label": "snapshot()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L479",
+      "source_location": "L488",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4449,7 +4449,7 @@
       "label": "render_crm()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L489",
+      "source_location": "L498",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4458,7 +4458,7 @@
       "label": "Campaigns",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L529",
+      "source_location": "L538",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -4468,7 +4468,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L530",
+      "source_location": "L539",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4477,7 +4477,7 @@
       "label": ".tx()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L536",
+      "source_location": "L545",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4486,7 +4486,7 @@
       "label": ".listing()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L546",
+      "source_location": "L555",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4495,7 +4495,7 @@
       "label": ".metadata()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L561",
+      "source_location": "L570",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4504,7 +4504,7 @@
       "label": ".get()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L591",
+      "source_location": "L600",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4513,7 +4513,7 @@
       "label": ".save()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L595",
+      "source_location": "L604",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4522,7 +4522,7 @@
       "label": ".write_record()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L621",
+      "source_location": "L630",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4531,7 +4531,7 @@
       "label": ".history()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L679",
+      "source_location": "L688",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4540,7 +4540,7 @@
       "label": ".preview()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L709",
+      "source_location": "L718",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4549,7 +4549,7 @@
       "label": ".preflight()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L768",
+      "source_location": "L777",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4558,7 +4558,7 @@
       "label": ".action()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L810",
+      "source_location": "L819",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4567,7 +4567,7 @@
       "label": ".copy_restore()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L981",
+      "source_location": "L990",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4576,7 +4576,7 @@
       "label": ".simulate()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1039",
+      "source_location": "L1048",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4585,7 +4585,7 @@
       "label": ".runs()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1124",
+      "source_location": "L1133",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4594,7 +4594,7 @@
       "label": ".trace()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1183",
+      "source_location": "L1192",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4603,7 +4603,7 @@
       "label": ".metrics()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1230",
+      "source_location": "L1239",
       "_callable": true,
       "_origin": "ast"
     },
@@ -14047,6 +14047,474 @@
       "contributor": null,
       "rationale": "0manualsends/tests/retries,sincambioscampaña/permisos/app/DDL/SIIE/modelos/suite,nodatosprivados. No falloMetaBillingprobado ni reparación. Dosinciertoshistóricossinreintento y fallosindividuales no se extrapolan.",
       "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "label": "Seguimientos con beca desde campañas entregadas —28Nov2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 1: # Seguimientos",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Informe completo del nuevo origen y su aplicación nativa. Sus páginas y ceros de ejecuciones son un corte intermedio; el resultado final posterior se remite a evidencia JSON separada no leída ni extraída en este fragmento. Sin datos nominales.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_owner_origin",
+      "label": "Origen de campaña entregada autorizado sin inventar entrada del contacto",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 7: Se incorpora `followup_origin=delivered_campaign`",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "El titular autoriza incluir a quienes recibieron campaña sin responder aunque nunca conversaron. delivered_campaign es una modalidad explícita; conversation sigue por defecto y generales/avanzados conservan sus requisitos. Exige WhatsApp, marketing, permiso vigente, programas explícitos, vencimiento, detener al responder, silencio y tres Meta8/36/60 aprobados. No abre ventana gratuita ni fabrica entrada.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_authenticated_receipt",
+      "label": "Entrega original probada por trabajo y webhook autenticados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 9: La entrega debe estar",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "SendJob real delivered/read con WebhookEvent de estado autenticado y procesado, misma cuenta e identificador de proveedor. Attempt/Recipient/Campaign corresponden a misma identidad/cuenta. Excluye campañas sintéticas de pasos. Persona canónica y alias verificados sin respuesta posterior al mensaje original.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_declared_interest_routing",
+      "label": "Interés declarado resuelto temporalmente contra catálogo activo",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 11: La importación conservó",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Importados guardan intereses, no ProgramId/Program académico; filtro sólo ProgramId daba vacío. Proyección temporal sólo desde interés único con nombre/alias exacto vigente, comprobando ambigüedad contra todo catálogo activo. Jornadas duplicadas compatibles; alias compartidos entre programas distintos excluyen. No escribir proyección en ficha ni SIIE.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_immutable_offer",
+      "label": "Programa contrastado con snapshot y cuerpo realmente enviado",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 13: El programa ofrecido",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Snapshot inmutable del destinatario determina oferta. Sin programa académico exige que cuerpo enviado mencione nombre/alias del programa resuelto, con límites de palabra, normalización de mayúsculas/acentos y sin coincidencia difusa. Alias guardados reconocen Barismo/Bartender conjunto. Múltiples intereses sin resolución única, programa distinto o fuente dudosa excluyen.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_frozen_source_guards",
+      "label": "Envío y fecha congelados y revalidados por paso",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 15: Cada inscripción congela",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Guarda original y fecha de entrega observada, ambos revalidados antes de cada mensaje. Bajas globales, revocación, vencimiento, avance, inscripción/matrícula declarada o verificada, Humano y conversación cerrada mantienen controles. Sin ampliar consentimiento o cambiar automáticamente control.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_absolute_milestones",
+      "label": "Hitos absolutos de ocho, treinta y seis y sesenta horas",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 17: Las horas se calculan",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Ancla en entrega original. Entrada tardía usa etapa vigente y omite hitos vencidos, sin apilarlos; esperas mantienen ancla. No repetir trabajo iniciado o incierto. Vence17Dic2026 23:59Bogotá, silencio21–08,3000/24h con30s. No promesa de entrega exacta.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_discovery_cursor",
+      "label": "Descubrimiento acotado a veinticuatro y cursor reutilizado",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 21: La exploración usa lotes de 24",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "24envíos por lote, cursor fecha/ID; materializa IDs antes de recibos/condiciones. Cursor en worker reutilizado avanza incluso descartados y vuelve al inicio para entregas tardías. Cada candidato revalida bajo escritor antes de señal.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_early_screening",
+      "label": "Filtrado temprano de controles sin reemplazar revisión completa",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 23: 773aa39 adelanta",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Antes de explorar excluye cerradas/Humano y exige último consentimiento de identidad granted, vigente, misma cuenta. Reduce vueltas en históricos vencidos. No sustituye proyección de correcciones administrativas ni validación completa bajo escritor. Publicación final773aa39 y resultados posteriores aún no acreditados por este informe.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_bounded_work",
+      "label": "Doce pendientes, ocho señales y capacidad quinientas",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 25: La revisión de pendientes usa 12",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "12ejecuciones por vuelta, libera escritor entre personas; hasta8señales descubiertas en lectura y procesadas por separado con autoridad/contexto/versiones vigentes. Límite500abiertas: falta de capacidad aplaza, no rechaza definitivamente. Descubrimiento503 revierte transacción; vencidos pueden pasar su propia validación completa.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_canonical_dedupe",
+      "label": "Dedupe canónico entre general y especial sin replay histórico",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 27: Los programas con beca siguen excluidos",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Programas con beca excluidos de general. Persona canónica/cuenta, ejecución abierta, enfriamiento, señal consumida y campaña nativa impiden duplicar. Dos resultados inciertos históricos no se reintentan.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_paged_audience",
+      "label": "Audiencia de cinco por página y observación intermedia",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 29: La audiencia nativa ahora devuelve páginas de cinco",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Páginas5 con1anticipación; avanzar/retroceder usa tamaño informado y conteos de página. Nativo Gastronomía pág1:1elegible/4excluidos/5evaluados, pág2:4/1/5; Logística/Aduanas/Turismo pág1:2/3/5. Secuenciales, no censo ni SLA. Acumulados especiales aún0 en corte intermedio, sin nueva entrega atribuida. Intento anterior26candidatos agotó tiempo, no audiencia validada.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_protected_action",
+      "label": "Acción protegida versiona origen sin retirar ejecuciones",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 33: enable_delivered_campaign_followup",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Requiere versión activa sin historial de ejecuciones, preflight reciente, revisión del titular, autenticación reciente, activador único y exclusión general ya existente. Versiona flujo/activador atómicamente sin guardado ordinario que retire ejecuciones.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_native_active_versions",
+      "label": "Especiales activos seis y activadores cuatro observados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 35: ambos flujos quedaron Activos v6/revisión6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Gastronomía y Logística/Aduanas/Turismo Activosv6/rev6, origenCampaña entregada sin respuesta; activadores4/rev4→flujo6,480min/cooldown1440/prioridad50, persistencia recargada. General7 conserva7opciones excluidas; avanzados3/activadores2 intactos. Tres Meta beca8/36/cierre60 aprobados sin modificar/sin nuevoSync. Sin pruebas/envíos/inscripciones manuales; automática autorizada.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_postgres_incident",
+      "label": "PostgreSQL cuatro dos siete cero tres nativo y corrección acotada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 43: El primer despliegue20334e9",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "20334e9 produjo42703/hash0fd8cfdbdf8c:CONVERT(int,value) no traducido e int interpretado como columna.17889d6 usa TRY_CONVERT existente y regresión de traducción, sin nuevos tipos;healthy16:01:15UTC/rollout16:01:33. Acción de origen no aplicada bajo20334e9. Muestra límite del parseo sintáctico, no lo oculta.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_intermediate_rollouts",
+      "label": "Despliegues intermedios comprobados y resultado final pendiente",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 45: 2b31dc1 corrigió",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "2b31dc1 resuelve intereses:backendtuvb5p0vhehnglgvmozwgibq healthy16:22:10UTC/rollout16:22:20.6ebbb41alias/páginas:backendjxwzhaiuqezmwlmu84gjjffh healthy16:26:46/rollout16:27:00;frontendss2i1rai39g5puse08vqwhkxSuccess49s. Cierre773aa39/corte operativo posterior se remiten al JSON separado; no se infieren aquí.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_concurrent_history",
+      "label": "Integración concurrente y fragmentos históricos conservados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 41: Se integraron los avances remotos",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "5190f42/441957d integrados conservando Inbox,alias y documentación. Colisión03 conservó03/04/05remotos y renombró auditoría propia a06; derivados desde todas fuentes combinadas. No sobrescribir cortes anteriores.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_browser_review",
+      "label": "Recarga limpia verificada sin eludir rechazo",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 49: Una recarga de RinovaPlus",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Primera recarga rechazada por posible borrador global. Ver audiencia/Comprobar configuración habilitados acreditan editor limpio; misma recarga nativa luego aceptada. Sin otra superficie para eludir ni descartar borrador ajeno.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_tests_and_limits",
+      "label": "Doscientas cincuenta y ocho y diecinueve pruebas con límites reales",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 53: 258 pruebas backend",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "258backendincl4hashesgrafo/19frontend,tipos/lintmodificado/Ruff/build pasan. Recibos,aliases,guardas,intereses/ambigüedad,no fuzzy,hitos,migración,capacidad/escritor acotado cubiertos. SQL parseo y relacionesSQLite, sinPostgreSQLaislado. Bundle1133.28kB/326.55gzip,Node22vs24 histórico. Persisten55P03/consultas lentas;no suiteverde universal,contenciónresuelta o entrega futura exacta.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_adaptation_delivered_scholarship_followup_20261128_phase_scope",
+      "label": "Aceptaciones, permisos y sistemas académicos no ampliados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 57: P13/P19/P21 iniciales",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "InicialesP13/P19/P21 conservadas,P22técnico3/5comercial0/5,P23cero9/P24cero6. SinDDL,seeds,servicios,SIIE,modelos,aceptaciones,permisos nuevos o replayincierto. Grafooffline con procedencia,no memoriaCRM/MCP/actualizaciónautomática.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "label": "Evidencia final de seguimiento desde campañas entregadas —28Nov2026",
+      "file_type": "document",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 2: \"date\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Fuente agregada completa con cortes intermedio y final diferenciados. El final actualiza despliegue, validación y prueba de entrega que el informe previo dejaba pendientes; no borra sus incidentes ni convierte muestras secuenciales en censo. Sin datos nominales.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_authorized_origin",
+      "label": "Alcance entregado sin conversación previa autorizado",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 4: \"authorization\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Titular autoriza seguimiento a destinatarios de campaña entregada que no respondieron, preservando bajas,avances y deduplicación. Origen delivered_campaign,7opciones/2recorridos. Hitos desde entrega original8/36/60h;entrada tardía usa vigente y omite vencidos,sin replay. Vence17Dic2026 23:59Bogotá,silencio21–08,3000/24h/30s.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_active_versions",
+      "label": "Dos especiales seis y activadores cuatro persistidos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 16: \"native_configuration\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Gastronomía yLogísticaAduanasTurismo Activosv6/rev6;cadaactivadorActivo4/rev4→flujo6,480min,cooldown1440,prioridad50,recargados. General7excluye7opciones;avanzados3flujos3 y3activadores2intactos.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_receipt_and_identity_guards",
+      "label": "Recibos auténticos, interés exacto y exclusiones revalidados",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 26: \"guards\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Entrega autenticada/procesada yAttempt/Recipient/campaña real misma cuenta;campañadeflujo noorigen. Marketingactual,personacanónica/aliasverifiedsinrespuesta,NoContact/avance/inscrito/Humano/cerrada excluidos. Catálogo/aliasvigentes e interésdeclaradoexacto;ambiguos/múltiplesnoresueltosexcluidos. Snapshot/cuerpooriginalcontrastado,proyecciónsinacadémico/contactwrites,replayinciertofalse,dedupegeneral/especial.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_bounded_processing",
+      "label": "Exploración y trabajo acotados sin censo global",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 40: \"bounds\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "24recibos frontera,12pendientesporronda,8señalesporronda,500abiertasconservadas,audiencia5porpágina. Límites de procesamiento no personas elegibles ni SLA.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_intermediate_cut",
+      "label": "Corte intermedio conserva ceros de intento y registra avance automático",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 80: \"native_intermediate_verification\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "PáginasGastronomía1/4/5y4/1/5,ambiental2/3/5,controlespaginaciónfuncionan.10inscripcionesautomáticasencadaespecial,paso3/mensaje36h/v6,8hpasadoomitido. Antesfix0intentosproveedor. Generalhistóricointermedio453ejecuciones/449intentos/446aceptados/440entregadosincl197lecturas/3respuestas/2fallos/2inciertos;listas0/189/0,no únicos. No confundir este corte con entrega final.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_pre_dispatch_failure",
+      "label": "Variable de programa faltó antes de cualquier despacho",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 87: \"pre_dispatch_failure\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "broadcast_variable_value_missing:renderer nativo releía Programacadémicovacío aunque interésdeclaradoestabaverificado.0intentosproveedor antesfix. No repetición de efecto previamenteenviado/incierto;incidente conservado,sin presentar fallo comoentrega.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_derived_program_fix",
+      "label": "ef74513 fija sólo programa verificado en campaña derivada",
+      "file_type": "rationale",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 88: \"variable_fix\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Congela exclusivamente binding source=program contra declaración de catálogo validada en campaña nativa derivada. PlantillaMetaaprobada yflujofuente intactos. Parent-flowfence revalida interésactual yentregaoriginal al enviar;sin escrituraacadémica/contactos. Corrige valorfaltante previoadespacho,sin replay.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_final_deliveries",
+      "label": "Tres entregas automáticas verificadas en corte secuencial final",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 94: \"native_final_verification\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Aproximadamente11:40–11:45Bogotá28Nov,procesamientoactivo,no snapshot. Gastronomía17ejecuciones/2intentos/2aceptados/2entregados/0lecturas/0respuestas/0fallos/0inciertos. Ambiental13/1/1/1/0/0/0/0. Totalobservado3aceptados/3entregados,0lecturas/respuestas/fallos/inciertos. Inscripcionesautomáticas,no manuales. Generalcontinuóentregando.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_later_lists",
+      "label": "Listas posteriores no sumables y cierre sesenta aún en espera",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 106: \"special_lists_sequential_cut\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Despuésdetabla17,Gastronomía8h0/36h18/60h1 ytransiciónautomáticapost36hobservada. Nuevasinscripcionesconcurrentes impiden sumarloscomounsnapshot.60hcorrespondeesperafutura,no cierremensaje60hyarecibido. General36h189enotro corte. Ningún conteo prueba personas únicas.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_final_publication",
+      "label": "Aplicación ef74513 y despliegue final comprobados",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 56: \"publication\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Commit ef74513c7220b61224716a805a364276eb457371. Backendyjf8cu6nirhokcghng8quybnhealthy16:39:38UTC/rollout16:40:05UTCobservadosenCoolify,contenedor163524. Frontendrbhepbndot7a6td1zpf7wwwySuccess30s.773aa39anteriorhealthy16:33:13/rollout16:33:21. Se conservan incidentes20334e942703 corregido17889d6 yrolloutsintermedios2b31dc1/6ebbb41.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_runtime_limits",
+      "label": "Readiness recuperada con cincuenta y cinco P cero tres persistente",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 107: \"recent_visible_runtime_sample\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Una503readinessdurantearranque,luego readychecks/rolloutverificados. Últimas100líneasvisibles sin42703/57014/campaign_worker_retry_required/campaign_discovery_retry_requiredenlamuestrafinal;55P03todavíaobservado. No censoexhaustivo de logs ni arreglo universal de contención/latencia,garantíafutura o todaspersonasclasificadas.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_validation",
+      "label": "Doscientas cincuenta y nueve pruebas y diecinueve frontend",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 41: \"validation\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "259backendincluye4hashesgrafo,19frontend;TypeScript/lintmodificado/RuffE9F/buildpasan. SQLparseoySQLite,sinPostgreSQLaislado. No suitecompletaverde.0inscripción/envío/prueba/retrymanual,0consentimiento/acceso/modelos/SIIE/DDL/seeds/servicios.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_concurrent_history",
+      "label": "Ramas e historia de fragmentos preservadas",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 77: \"concurrent_remote_changes_preserved\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Ramascodex/preinscritos-segmentacionydeploy/coolify-rinovapluspublicadas,mainintacto.5190f42/441957dconservados. Fragmentosremotos03/04/05retenidos;auditoríapropia03→06,sinborrarhistoria. Este08noedita07.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_scope_limits",
+      "label": "Prueba de entrega limitada sin garantía o aceptación adicional",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 113: \"limits\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Intentoanterior26personastimeout,páginanueva5.55P03/consultaslentas no resueltosuniversalmente. Métricas ejecuciones,no censo de elegibles únicos. Sinentregafuturaexacta. P22técnico3/5comercial0/5,P23cero9,P24cero6conservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "artifacts_live_delivered_scholarship_followup_20261128_automatic_not_manual",
+      "label": "Activación autorizada produjo registros automáticos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 103: \"native_enrollments_automatic_not_manual\"",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Lasinscripciones y3entregas finales pertenecen a automatizaciónautorizada,con0manualsends/tests/retries. No atribuir actividad global a acciones manuales inexistentes ni reproducir efectos inciertos.",
+      "_origin": "semantic"
     }
   ],
   "edges": [
@@ -23329,7 +23797,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L188",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23339,7 +23807,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L208",
+      "source_location": "L221",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23349,7 +23817,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L215",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23503,7 +23971,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L180",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23514,7 +23982,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L201",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23525,7 +23993,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L201",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23536,7 +24004,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L205",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23581,12 +24049,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_189",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_202",
       "target": "backend_app_institutional_campaign_inactivity_anchor",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L189",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25572,7 +26040,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L313",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25582,7 +26050,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L429",
+      "source_location": "L438",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25592,7 +26060,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L479",
+      "source_location": "L488",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25602,7 +26070,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L489",
+      "source_location": "L498",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25612,7 +26080,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L529",
+      "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25622,7 +26090,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L530",
+      "source_location": "L539",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25632,7 +26100,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L536",
+      "source_location": "L545",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25642,7 +26110,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L546",
+      "source_location": "L555",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25652,7 +26120,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L561",
+      "source_location": "L570",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25662,7 +26130,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L591",
+      "source_location": "L600",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25672,7 +26140,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L595",
+      "source_location": "L604",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25682,7 +26150,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L621",
+      "source_location": "L630",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25692,7 +26160,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L679",
+      "source_location": "L688",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25702,7 +26170,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L709",
+      "source_location": "L718",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25712,7 +26180,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L768",
+      "source_location": "L777",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25722,7 +26190,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L810",
+      "source_location": "L819",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25732,7 +26200,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L981",
+      "source_location": "L990",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25742,7 +26210,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1039",
+      "source_location": "L1048",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25752,7 +26220,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1124",
+      "source_location": "L1133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25762,7 +26230,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1183",
+      "source_location": "L1192",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25772,7 +26240,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1230",
+      "source_location": "L1239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25959,7 +26427,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L304",
+      "source_location": "L298",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25970,7 +26438,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L330",
+      "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25981,7 +26449,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L340",
+      "source_location": "L349",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25992,7 +26460,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L400",
+      "source_location": "L409",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26003,7 +26471,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L431",
+      "source_location": "L440",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26014,7 +26482,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L433",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26025,7 +26493,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L436",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26036,7 +26504,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L459",
+      "source_location": "L468",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26047,7 +26515,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L460",
+      "source_location": "L469",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26058,7 +26526,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L491",
+      "source_location": "L500",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26069,7 +26537,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L540",
+      "source_location": "L549",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26080,7 +26548,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L547",
+      "source_location": "L556",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26091,7 +26559,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L556",
+      "source_location": "L565",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26102,7 +26570,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L565",
+      "source_location": "L574",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26113,7 +26581,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L592",
+      "source_location": "L601",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26124,7 +26592,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L593",
+      "source_location": "L602",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26135,7 +26603,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L596",
+      "source_location": "L605",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26146,7 +26614,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L608",
+      "source_location": "L617",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26157,7 +26625,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L626",
+      "source_location": "L635",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26168,7 +26636,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L649",
+      "source_location": "L658",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26179,7 +26647,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L675",
+      "source_location": "L684",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26190,7 +26658,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L680",
+      "source_location": "L689",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26201,7 +26669,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L681",
+      "source_location": "L690",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26212,7 +26680,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L710",
+      "source_location": "L719",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26223,7 +26691,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L711",
+      "source_location": "L720",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26234,7 +26702,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L722",
+      "source_location": "L731",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26245,7 +26713,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L734",
+      "source_location": "L743",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26256,7 +26724,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L738",
+      "source_location": "L747",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26267,35 +26735,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L769",
+      "source_location": "L778",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_campaigns_campaigns_preflight",
       "target": "backend_app_institutional_campaigns_campaigns_get",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L770",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns_campaigns_preflight",
-      "target": "backend_app_institutional_campaigns_issues",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L773",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns_campaigns_preflight",
-      "target": "backend_app_institutional_campaigns_key",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -26306,12 +26752,34 @@
     },
     {
       "source": "backend_app_institutional_campaigns_campaigns_preflight",
+      "target": "backend_app_institutional_campaigns_issues",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L782",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_preflight",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L788",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_preflight",
       "target": "backend_app_institutional_campaigns_event",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L792",
+      "source_location": "L801",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26322,7 +26790,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L813",
+      "source_location": "L822",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26333,7 +26801,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L829",
+      "source_location": "L838",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26344,7 +26812,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L864",
+      "source_location": "L873",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26355,7 +26823,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L873",
+      "source_location": "L882",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26366,7 +26834,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L893",
+      "source_location": "L902",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26377,7 +26845,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L984",
+      "source_location": "L993",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26388,7 +26856,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L996",
+      "source_location": "L1005",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26399,7 +26867,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1026",
+      "source_location": "L1035",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26410,7 +26878,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1040",
+      "source_location": "L1049",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26421,7 +26889,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1041",
+      "source_location": "L1050",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26432,7 +26900,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1044",
+      "source_location": "L1053",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26443,7 +26911,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1053",
+      "source_location": "L1062",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26454,7 +26922,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1062",
+      "source_location": "L1071",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26465,7 +26933,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1068",
+      "source_location": "L1077",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26476,7 +26944,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1090",
+      "source_location": "L1099",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26487,7 +26955,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1125",
+      "source_location": "L1134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26498,7 +26966,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1126",
+      "source_location": "L1135",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26509,7 +26977,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1171",
+      "source_location": "L1180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26520,7 +26988,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1178",
+      "source_location": "L1187",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26531,7 +26999,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1184",
+      "source_location": "L1193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26542,7 +27010,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1231",
+      "source_location": "L1240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26553,7 +27021,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1232",
+      "source_location": "L1241",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34890,7 +35358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L387",
+      "source_location": "L396",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34901,7 +35369,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L437",
+      "source_location": "L446",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34912,7 +35380,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L437",
+      "source_location": "L446",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34923,7 +35391,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L641",
+      "source_location": "L650",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34934,7 +35402,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L811",
+      "source_location": "L820",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34945,7 +35413,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L811",
+      "source_location": "L820",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34956,7 +35424,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L841",
+      "source_location": "L850",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34967,7 +35435,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L895",
+      "source_location": "L904",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34978,7 +35446,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L898",
+      "source_location": "L907",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34989,7 +35457,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L902",
+      "source_location": "L911",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35000,7 +35468,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L952",
+      "source_location": "L961",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35011,7 +35479,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L982",
+      "source_location": "L991",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35022,7 +35490,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1241",
+      "source_location": "L1250",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36870,7 +37338,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L209",
+      "source_location": "L222",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37370,13 +37838,24 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaigns_send_document",
+      "target": "backend_app_institutional_campaign_inactivity_campaign_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L298",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaigns_issues",
       "target": "backend_app_institutional_campaign_delivery_origin",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L395",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37387,7 +37866,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L438",
+      "source_location": "L447",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37398,7 +37877,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L439",
+      "source_location": "L448",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37409,7 +37888,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L440",
+      "source_location": "L449",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37691,7 +38170,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L982",
+      "source_location": "L991",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -39085,7 +39564,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L185",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39289,7 +39768,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L453",
+      "source_location": "L462",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39301,7 +39780,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L526",
+      "source_location": "L535",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39313,7 +39792,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L537",
+      "source_location": "L546",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39325,7 +39804,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L548",
+      "source_location": "L557",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39337,7 +39816,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L573",
+      "source_location": "L582",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39349,7 +39828,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L596",
+      "source_location": "L605",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39361,7 +39840,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L643",
+      "source_location": "L652",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39373,7 +39852,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L699",
+      "source_location": "L708",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39385,7 +39864,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L714",
+      "source_location": "L723",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39397,7 +39876,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L769",
+      "source_location": "L778",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39409,7 +39888,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L817",
+      "source_location": "L826",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39421,7 +39900,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L845",
+      "source_location": "L854",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39433,7 +39912,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L846",
+      "source_location": "L855",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39445,7 +39924,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L869",
+      "source_location": "L878",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39457,7 +39936,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L896",
+      "source_location": "L905",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39469,7 +39948,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L900",
+      "source_location": "L909",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39481,7 +39960,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L907",
+      "source_location": "L916",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39493,7 +39972,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L909",
+      "source_location": "L918",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39505,7 +39984,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L926",
+      "source_location": "L935",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39517,7 +39996,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L941",
+      "source_location": "L950",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39529,7 +40008,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L964",
+      "source_location": "L973",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39541,7 +40020,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L984",
+      "source_location": "L993",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39553,7 +40032,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1018",
+      "source_location": "L1027",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39565,7 +40044,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1074",
+      "source_location": "L1083",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39577,7 +40056,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1076",
+      "source_location": "L1085",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39589,7 +40068,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1152",
+      "source_location": "L1161",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39601,7 +40080,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1192",
+      "source_location": "L1201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39613,7 +40092,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1233",
+      "source_location": "L1242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -39625,7 +40104,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1243",
+      "source_location": "L1252",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47305,6 +47784,549 @@
       "weight": 1,
       "_origin": "semantic",
       "context": "Misma ausencia de verificación elegible tras timeout;no prueba audiencia cero."
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_owner_origin",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 7: Se incorpora `followup_origin=delivered_campaign`",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_authenticated_receipt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 9: La entrega debe estar",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_declared_interest_routing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 11: La importación conservó",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_immutable_offer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 13: El programa ofrecido",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_frozen_source_guards",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 15: Cada inscripción congela",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_absolute_milestones",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 17: Las horas se calculan",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_discovery_cursor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 21: La exploración usa lotes de 24",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_early_screening",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 23: 773aa39 adelanta",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_bounded_work",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 25: La revisión de pendientes usa 12",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_canonical_dedupe",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 27: Los programas con beca siguen excluidos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_paged_audience",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 29: La audiencia nativa ahora devuelve páginas de cinco",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_protected_action",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 33: enable_delivered_campaign_followup",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_native_active_versions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 35: ambos flujos quedaron Activos v6/revisión6",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_postgres_incident",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 43: El primer despliegue20334e9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_intermediate_rollouts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 45: 2b31dc1 corrigió",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_concurrent_history",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 41: Se integraron los avances remotos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_browser_review",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 49: Una recarga de RinovaPlus",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_tests_and_limits",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 53: 258 pruebas backend",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_document",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_phase_scope",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 57: P13/P19/P21 iniciales",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_owner_origin",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_authenticated_receipt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 9: La entrega debe estar",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_declared_interest_routing",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_immutable_offer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 13: El programa ofrecido",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_authenticated_receipt",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_frozen_source_guards",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 15: Cada inscripción congela",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_discovery_cursor",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_early_screening",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 23: 773aa39 adelanta",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_protected_action",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_native_active_versions",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 35: Se aplicó en Gastronomía",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_postgres_incident",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_tests_and_limits",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 55: El error42703 nativo demuestra",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_delivered_scholarship_followup_20261128_paged_audience",
+      "target": "docs_adaptation_delivered_scholarship_followup_20261128_intermediate_rollouts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+      "source_location": "Línea 47: El cierre del despliegue773aa39",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Los ceros y páginas pertenecen al corte intermedio; la evidencia final es separada y no se extrae aquí."
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_authorized_origin",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 4: \"authorization\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_active_versions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 16: \"native_configuration\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_receipt_and_identity_guards",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 26: \"guards\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_bounded_processing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 40: \"bounds\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_intermediate_cut",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 80: \"native_intermediate_verification\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_pre_dispatch_failure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 87: \"pre_dispatch_failure\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_derived_program_fix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 88: \"variable_fix\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_final_deliveries",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 94: \"native_final_verification\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_later_lists",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 106: \"special_lists_sequential_cut\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_final_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 56: \"publication\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_runtime_limits",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 107: \"recent_visible_runtime_sample\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_validation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 41: \"validation\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_concurrent_history",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 77: \"concurrent_remote_changes_preserved\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_scope_limits",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 113: \"limits\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_document",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_automatic_not_manual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 103: \"native_enrollments_automatic_not_manual\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_authorized_origin",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_receipt_and_identity_guards",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 26: \"guards\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_intermediate_cut",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_pre_dispatch_failure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 87: \"pre_dispatch_failure\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_pre_dispatch_failure",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_derived_program_fix",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 88: \"variable_fix\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_derived_program_fix",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_final_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 59: \"application_commit\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_intermediate_cut",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_final_deliveries",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 94: \"native_final_verification\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Corte final posterior actualiza resultados intermedios; conserva sus valores y límites históricos."
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_final_deliveries",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_later_lists",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 106: \"special_lists_sequential_cut\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Listas leídas después de tabla y no sumables;espera60hno prueba cierreenviado."
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_final_deliveries",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_automatic_not_manual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 103: \"native_enrollments_automatic_not_manual\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_delivered_scholarship_followup_20261128_final_publication",
+      "target": "artifacts_live_delivered_scholarship_followup_20261128_runtime_limits",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/delivered-scholarship-followup-20261128.json",
+      "source_location": "Línea 109: \"subsequent_ready_checks_and_rollout_verified\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Publicación verificada junto con errores todavíaobservados;no universalizar salud de servicio."
     },
     {
       "source": "docs_adaptation_advanced_followup_activation_20261127_document",

@@ -55,9 +55,9 @@
     "semantic_hash": "4c73c015114da7d2cb9d48b76d3804c0"
   },
   "backend/app/institutional/campaign_runtime.py": {
-    "mtime": 1795882762.7806053,
-    "ast_hash": "ee1e09b1537b227f7229d81e9d05746c",
-    "semantic_hash": "ee1e09b1537b227f7229d81e9d05746c"
+    "mtime": 1795883858.3841221,
+    "ast_hash": "236f2cbaf7a02cb01ef4535b272dc759",
+    "semantic_hash": "236f2cbaf7a02cb01ef4535b272dc759"
   },
   "backend/app/institutional/campaign_delivery.py": {
     "mtime": 1795456400.8393705,
@@ -65,9 +65,9 @@
     "semantic_hash": "036df236651c157246a135fa9b57d57c"
   },
   "backend/app/institutional/campaigns.py": {
-    "mtime": 1795883001.4218783,
-    "ast_hash": "c669935f8bc8084b4003bec960acf57e",
-    "semantic_hash": "c669935f8bc8084b4003bec960acf57e"
+    "mtime": 1795883857.9331236,
+    "ast_hash": "93e1142246e9b5006f7f929f055cfc45",
+    "semantic_hash": "93e1142246e9b5006f7f929f055cfc45"
   },
   "backend/app/institutional/campaign_policy.py": {
     "mtime": 1795456400.840378,
@@ -615,9 +615,9 @@
     "semantic_hash": "c6624153cb65dcfde7df297ef545ed86"
   },
   "backend/app/institutional/campaign_inactivity.py": {
-    "mtime": 1795882938.5424964,
-    "ast_hash": "48ba0a65739d9c0e1858a701ae3dba48",
-    "semantic_hash": "48ba0a65739d9c0e1858a701ae3dba48"
+    "mtime": 1795883470.2188733,
+    "ast_hash": "8386b9789978fbb657becdb422aa24f5",
+    "semantic_hash": "8386b9789978fbb657becdb422aa24f5"
   },
   "artifacts/live/inbox-page-timeout-20261128.json": {
     "mtime": 1795881189.1181047,
@@ -648,5 +648,15 @@
     "mtime": 1795881189.1211052,
     "ast_hash": "aeda64b5e8ca9f71e6da513eed1569c3",
     "semantic_hash": "aeda64b5e8ca9f71e6da513eed1569c3"
+  },
+  "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md": {
+    "mtime": 1795883598.6561408,
+    "ast_hash": "3fe5bc440c7a84967eaa39947eac7292",
+    "semantic_hash": "3fe5bc440c7a84967eaa39947eac7292"
+  },
+  "artifacts/live/delivered-scholarship-followup-20261128.json": {
+    "mtime": 1795884320.2402442,
+    "ast_hash": "1d12553081f5562c12fea306bc328cdb",
+    "semantic_hash": "1d12553081f5562c12fea306bc328cdb"
   }
 }

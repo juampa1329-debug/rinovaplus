@@ -170,6 +170,8 @@ def save_followup_query() -> dict:
         "artifacts/live/scholarship-followup-activation-20261128.json",
         "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md",
         "artifacts/live/followup-delivery-audit-20261128.json",
+        "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
+        "artifacts/live/delivered-scholarship-followup-20261128.json",
     }
     selected_nodes = [node_id for node_id, node in graph.nodes(data=True)
                       if node.get("_origin") == "semantic"
@@ -199,7 +201,7 @@ def save_followup_query() -> dict:
     sources = sorted({node["source_file"] for _, node in focused.nodes(data=True)})
     payload = {
         "original_question": "tienes conocimiento sobre los seguimientos a las conversaciones?",
-        "focused_question": "Seguimientos con beca activos de 8h y 36h con cierre60h y exclusión del general, avance, formulario y pago; beneficios de presentación en borrador, No contactar y cortes históricos conservados",
+        "focused_question": "Seguimientos con beca desde campañas entregadas sin conversación previa: interés declarado y alias, variables del programa, recibos, bajas, avances y duplicados; 8h/36h/cierre60h absolutos, colas acotadas, entregas nativas y límites de contención; historial general, formularios, pagos y beneficios conservados",
         "expanded_tokens": selected,
         "command": ["python", "backend/tools/conversation_continuity_graph.py", "query"],
         "run_from": ".", "exit_code": 0, "graph_sha256": sha(graph_path),
