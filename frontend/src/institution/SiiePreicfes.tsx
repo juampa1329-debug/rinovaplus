@@ -34,6 +34,14 @@ type Flow = {
   };
   binding?: { bindingId: string; expiresAtUtc: string };
   plans?: { options: Option[] };
+  plan_readiness?: {
+    state: "ready" | "configuration_required";
+    can_assign: boolean | null;
+    requires_configuration: boolean | null;
+    reported_options: number | null;
+    financed_options: number | null;
+    cash_options: number | null;
+  };
   assignment?: { plan: { installments: Installment[] } };
   order?: { orderId: string };
   payment?: { state: string };
@@ -250,6 +258,39 @@ export function SiiePreicfes({
             · {work.registration?.periodLabel}
           </p>
           <p>Origen del trabajo: {work.environment.base_url}</p>
+          {work.plan_readiness?.state === "configuration_required" && (
+            <Notice>
+              SIIE requiere revisar su configuración de planes. No se ha
+              seleccionado ninguna modalidad.
+              <dl>
+                <dt>Autoriza asignar</dt>
+                <dd>
+                  {work.plan_readiness.can_assign === null
+                    ? "No informado como booleano"
+                    : work.plan_readiness.can_assign
+                      ? "Sí"
+                      : "No"}
+                </dd>
+                <dt>Requiere configuración</dt>
+                <dd>
+                  {work.plan_readiness.requires_configuration === null
+                    ? "No informado como booleano"
+                    : work.plan_readiness.requires_configuration
+                      ? "Sí"
+                      : "No"}
+                </dd>
+                <dt>
+                  Opciones mencionadas por SIIE, aún sin validar para asignación
+                </dt>
+                <dd>
+                  Financiadas:{" "}
+                  {work.plan_readiness.financed_options ?? "sin dato válido"}.{" "}
+                  De contado:{" "}
+                  {work.plan_readiness.cash_options ?? "sin dato válido"}.
+                </dd>
+              </dl>
+            </Notice>
+          )}
           {!work.environment_current && (
             <Notice>
               Este trabajo pertenece a otro entorno. Se conserva sin reenviar;
@@ -280,9 +321,15 @@ export function SiiePreicfes({
               disabled={task.busy || !work.environment_current || !work.binding}
               onClick={() =>
                 void task.run(async () => {
-                  setWork(await call<Flow>(`${prefix}/${work.id}/plans`));
-                  setOption("");
-                  setReviewed(false);
+                  try {
+                    setWork(await call<Flow>(`${prefix}/${work.id}/plans`));
+                  } catch (error) {
+                    await load(work.id);
+                    throw error;
+                  } finally {
+                    setOption("");
+                    setReviewed(false);
+                  }
                 })
               }
             >

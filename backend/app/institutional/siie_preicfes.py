@@ -106,7 +106,7 @@ class Finance:
                         raise
                     binding_expired = True
             return {"id":identity,"revision":value["revision"],**value["metadata"],
-                    **{k:v for k,v in private.items() if k in {"environment","registration","binding","plans","assignment","order","payment","pending"}},
+                    **{k:v for k,v in private.items() if k in {"environment","registration","binding","plans","plan_readiness","assignment","order","payment","pending"}},
                     "environment_current": private["environment"] == environments.current().document(),
                     "binding_expired":binding_expired,
                     "writes_enabled":config(c,self.settings)["writes_enabled"], "gateway_enabled":False}
@@ -157,12 +157,29 @@ class Finance:
                 if not private.get("order"):
                     raise HTTPException(409,"siie_finance_order_required")
                 request["orderId"]=private["order"]["orderId"]
-        result=source.request(kind,request,private["environment"])["data"]
+        blocked = None
+        try:
+            result=source.request(kind,request,private["environment"])["data"]
+        except source.PlanConfigurationRequired as error:
+            if kind != "plans":
+                raise
+            blocked = error
         with self.tx(True) as c:
             actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
             if current["revision"] != value["revision"]:
                 raise HTTPException(409,"revision_conflict")
-            records.put(c,self.settings,"sf",identity,current["metadata"],{**current["private"],kind:result},current)
+            updated = {**current["private"]}
+            if blocked:
+                # A rejected readiness response revokes the cached quotation.
+                updated.pop("plans", None)
+                updated["plan_readiness"] = {"state":"configuration_required", **blocked.readiness}
+            else:
+                updated[kind] = result
+                if kind == "plans":
+                    updated["plan_readiness"] = {"state":"ready", **source.plan_readiness(result)}
+            records.put(c,self.settings,"sf",identity,current["metadata"],updated,current)
+        if blocked:
+            raise HTTPException(409,"siie_finance_configuration_required")
         return self.read(identity)
 
     def command(self, identity, kind, body):

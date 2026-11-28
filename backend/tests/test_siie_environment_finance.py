@@ -119,7 +119,8 @@ def pilot(monkeypatch,env):
         body=journey.Command(operation_id=str(uuid4()),revision=work['revision'],reviewed=True,**kw)
         return body,service.command(work_id,kind,body)
     work_id=work['id']
-    return SimpleNamespace(service=service,id=work_id,command=command,store=store,calls=calls,fail=fail,env=env,choice=choice,pdf=pdf,proof=proof)
+    return SimpleNamespace(service=service,id=work_id,command=command,store=store,calls=calls,fail=fail,env=env,choice=choice,pdf=pdf,proof=proof,
+                           quote=quote,assignment=assignment,order=order)
 
 
 def assigned(p):
@@ -180,6 +181,58 @@ def test_disabled_writes_never_enter_transport(pilot):
     p=pilot;p.fail['writes']=False;before=len(p.calls)
     with pytest.raises(HTTPException,match='siie_registration_writes_disabled'):p.command('binding')
     assert len(p.calls)==before
+
+
+def test_financed_plan_and_initial_installment_use_source_ids_without_cash_request(pilot):
+    p=pilot
+    dates=['2026-12-16','2027-02-10','2027-03-10','2027-04-10']
+    installments=[{'concept':'ABONO' if i==0 else 'CUOTA','amountCop':220000,'dueDate':day} for i,day in enumerate(dates)]
+    p.quote.update(mode='FINANCIADO',amountCop=880000,installments=installments)
+    p.assignment['plan'].update(mode='FINANCIADO',installments=[{'installmentId':401+i,**v} for i,v in enumerate(installments)])
+    p.order['amountCop']=220000
+    p.command('binding')
+    plans=p.service.query(p.id,'plans')
+    assert plans['plans']['options'][0]['mode']=='FINANCIADO'
+    assert plans['plan_readiness']['financed_options']==1 and plans['plan_readiness']['cash_options']==0
+    p.command('assign',plan_id=201,mode='FINANCIADO',quote_revision_id='a'*64,choice_message_id=p.choice)
+    p.command('order',installment_id=401)
+    assert p.service.read(p.id)['order']['amountCop']==220000
+    assert p.service.pdf(p.id).body==p.pdf
+    assert sum(v==('POST','Plan.aspx') for v in p.calls)==1
+
+
+def test_blocked_source_readiness_removes_old_quote_and_never_assigns_it(pilot):
+    p=pilot;p.command('binding');p.service.query(p.id,'plans')
+    p.fail['configuration']=True
+    with pytest.raises(HTTPException,match='siie_finance_configuration_required'):
+        p.service.query(p.id,'plans')
+    work=p.service.read(p.id)
+    assert 'plans' not in work
+    assert work['plan_readiness']=={'state':'configuration_required','can_assign':False,
+        'requires_configuration':True,'reported_options':1,'financed_options':0,'cash_options':1}
+    before=len(p.calls)
+    with pytest.raises(HTTPException,match='siie_finance_explicit_choice_required'):
+        p.command('assign',plan_id=201,mode='CONTADO',quote_revision_id='a'*64,choice_message_id=p.choice)
+    assert len(p.calls)==before
+    p.fail['configuration']=False
+    assert p.service.query(p.id,'plans')['plan_readiness']['state']=='ready'
+
+
+@pytest.mark.parametrize('flag',[None,0,1,'true',{},[]])
+def test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text(flag):
+    raw={'canAssign':flag,'requiresConfiguration':False,'reason':'private@example.invalid',
+         'documento':'PRIVATE','options':[{'mode':'FINANCIADO','studentName':'PRIVATE'},
+                                        {'mode':'CONTADO'}, {'mode':'PRIVATE'},None]}
+    result=client.plan_readiness(raw)
+    assert result=={'can_assign':None,'requires_configuration':False,
+                    'reported_options':4,'financed_options':1,'cash_options':1}
+    assert 'PRIVATE' not in json.dumps(result) and '@' not in json.dumps(result)
+
+
+def test_plan_readiness_rejects_context_before_collecting_diagnostics():
+    with pytest.raises(ValueError):
+        client.validate('plans',{'idInscripcion':2,'canAssign':False}, {'idInscripcion':1})
+    assert client.plan_readiness({'options':[{}]*101})['reported_options'] is None
 
 
 def test_expired_binding_can_renew_without_losing_uncertain_assignment(pilot):

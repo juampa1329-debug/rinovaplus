@@ -75,3 +75,60 @@ it("requires explicit plan and message selection instead of automatically choosi
   ).toBeDisabled();
   expect(mock.call).toHaveBeenCalledTimes(1);
 });
+
+it("reloads bounded readiness after a rejected quote and removes stale selectable plans", async () => {
+  const work = {
+    id: "fixture",
+    revision: 2,
+    state: "confirmed",
+    environment,
+    environment_current: true,
+    writes_enabled: false,
+    binding: { bindingId: "binding", expiresAtUtc: "2099-01-01T00:00:00Z" },
+    plans: {
+      options: [
+        {
+          planId: 1,
+          mode: "FINANCIADO",
+          quoteRevisionId: "a".repeat(64),
+          amountCop: 880000,
+          expiresAtUtc: "2099-01-01T00:00:00Z",
+          installments: [],
+        },
+      ],
+    },
+  };
+  mock.call
+    .mockResolvedValueOnce(work)
+    .mockRejectedValueOnce(new Error("Cotización no asignable"))
+    .mockResolvedValueOnce({
+      ...work,
+      plans: undefined,
+      revision: 3,
+      plan_readiness: {
+        state: "configuration_required",
+        can_assign: false,
+        requires_configuration: true,
+        reported_options: 1,
+        financed_options: 1,
+        cash_options: 0,
+      },
+    });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  await screen.findByLabelText("Plan elegido por el aspirante");
+  fireEvent.click(screen.getByRole("button", { name: "Consultar planes" }));
+  await screen.findByText(/SIIE requiere revisar su configuración de planes/);
+  expect(screen.getByText(/Financiadas: 1/)).toHaveTextContent(/De contado: 0/);
+  expect(
+    screen.queryByLabelText("Plan elegido por el aspirante"),
+  ).not.toBeInTheDocument();
+  expect(mock.call.mock.calls.map((v) => v[0])).toEqual([
+    "siie-registration/preicfes/fixture",
+    "siie-registration/preicfes/fixture/plans",
+    "siie-registration/preicfes/fixture",
+  ]);
+});

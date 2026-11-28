@@ -22,6 +22,29 @@ HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_PDF = 1048576
 
 
+def plan_readiness(data):
+    """Bounded diagnostics, never source text, identifiers, prices or payloads.
+
+    Mentioned modes are not quotes validated for assignment. Global source
+    readiness remains mandatory even if a financed option is mentioned.
+    """
+    options = data.get("options")
+    bounded = type(options) is list and len(options) <= 100
+    return {
+        "can_assign": data.get("canAssign") if type(data.get("canAssign")) is bool else None,
+        "requires_configuration": data.get("requiresConfiguration") if type(data.get("requiresConfiguration")) is bool else None,
+        "reported_options": len(options) if bounded else None,
+        "financed_options": sum(type(v) is dict and v.get("mode") == "FINANCIADO" for v in options) if bounded else None,
+        "cash_options": sum(type(v) is dict and v.get("mode") == "CONTADO" for v in options) if bounded else None,
+    }
+
+
+class PlanConfigurationRequired(HTTPException):
+    def __init__(self, data):
+        super().__init__(409, "siie_finance_configuration_required")
+        self.readiness = plan_readiness(data)
+
+
 def positive(value):
     if type(value) is not int or not 1 <= value <= 2147483647:
         raise ValueError("invalid_positive_integer")
@@ -102,7 +125,7 @@ def validate(kind, data, payload):
             raise ValueError()
     elif kind == "plans":
         if data.get("requiresConfiguration") is not False or data.get("canAssign") is not True:
-            raise HTTPException(409, "siie_finance_configuration_required")
+            raise PlanConfigurationRequired(data)
         if type(data.get("options")) is not list or not 1 <= len(data["options"]) <= 100:
             raise ValueError()
         for option in data["options"]:
