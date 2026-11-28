@@ -52,6 +52,11 @@
       "lines": 26,
       "kind": "semantic"
     },
+    "artifacts/live/followup-lock-contention-20261128.json": {
+      "sha256": "8f41c1798dbc163d34eeeecaf5f5491f9e30749775ef8ea85ad098fa65eecd65",
+      "lines": 96,
+      "kind": "semantic"
+    },
     "artifacts/live/form-payment-closure-followup-20261127.json": {
       "sha256": "8d89881297d987caa45ca46e23a2725780946738b5878463efc5a40e458cd760",
       "lines": 20,
@@ -378,8 +383,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "100b0f2597174e37eca6170e58ae355584c2497d49de0b412ef4041e1aae3b7f",
-      "lines": 688,
+      "sha256": "2152e7aa2d7ab150cc76154ec48de1d4838200f803571c7e8f885f7a3db23d56",
+      "lines": 690,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -455,6 +460,11 @@
     "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md": {
       "sha256": "6f66623f8451cfd6cd57f8e1960c4b97055c20330933076193840b7ea0f53043",
       "lines": 51,
+      "kind": "semantic"
+    },
+    "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md": {
+      "sha256": "2fa555f9a7e76456853f5fa2358677bf4a51ee626a4d373cb13549277e3d61e8",
+      "lines": 37,
       "kind": "semantic"
     },
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md": {
@@ -722,6 +732,16 @@
       "lines": 481,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261128-09.json": {
+      "sha256": "b1157ab1a2b539917106ab7dd22d09e148cd9d4969cf4dcaccd474932a8f2b05",
+      "lines": 481,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261128-10.json": {
+      "sha256": "19c46bbff39107dfd525d833c1ef1cdf763a134f2186349521f37d3e8b516b61",
+      "lines": 481,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -810,6 +830,7 @@
     "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
     "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md",
     "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md",
+    "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md",
     "docs/adaptation/GLOBAL_OPTOUT_SALES_VALUE_20261127.md",
@@ -865,20 +886,22 @@
     "docs/adaptation/fragments/continuity-20261128-05.json",
     "docs/adaptation/fragments/continuity-20261128-06.json",
     "docs/adaptation/fragments/continuity-20261128-07.json",
-    "docs/adaptation/fragments/continuity-20261128-08.json"
+    "docs/adaptation/fragments/continuity-20261128-08.json",
+    "docs/adaptation/fragments/continuity-20261128-09.json",
+    "docs/adaptation/fragments/continuity-20261128-10.json"
   ],
   "counts": {
-    "semantic_sources": 68,
+    "semantic_sources": 70,
     "code_sources": 69,
-    "semantic_nodes": 593,
-    "semantic_edges": 690,
+    "semantic_nodes": 625,
+    "semantic_edges": 736,
     "ast_nodes": 829,
     "ast_edges": 2576,
     "literal_code_references": 31,
-    "raw_edges": 3297,
-    "nodes": 1422,
-    "edges": 2565,
-    "communities": 82
+    "raw_edges": 3343,
+    "nodes": 1454,
+    "edges": 2611,
+    "communities": 83
   },
   "integrity_counts": {
     "excluded_dangling_edges": 726,
@@ -893,7 +916,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "ce84aa629520be2b8bfa26b67450bc1eea6b9f33f6ca6208998dc681ae515d25",
+  "input_fingerprint": "5ada0e65d9b82821ab613f96bb066092732f30a151f5d9ee5b137853fd2b82f5",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
@@ -966,12 +989,12 @@
       ]
     }
   ],
-  "graph_sha256": "01eaa329fa5f25bcb424eacfe0b72c85799392574dcd0487b0f4443028517b0c",
+  "graph_sha256": "74cebe4e5e7e1bf1501c8769444be803a7ccb53f12c3a0acbebdc2910b317167",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "08288e8dd5cd8df605073e796c43b3b24e2339c06dc0f828b0123bcfcb49e5d0"
+  "query_sha256": "f4562ff3f587c772ab379ae0ed8e270aed82a6cd707efb4d8c15b3f925816bdd"
 }

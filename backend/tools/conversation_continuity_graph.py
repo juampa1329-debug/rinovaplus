@@ -177,6 +177,8 @@ def save_followup_query() -> dict:
         "artifacts/live/followup-delivery-audit-20261128.json",
         "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
         "artifacts/live/delivered-scholarship-followup-20261128.json",
+        "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md",
+        "artifacts/live/followup-lock-contention-20261128.json",
     }
     selected_nodes = [node_id for node_id, node in graph.nodes(data=True)
                       if node.get("_origin") == "semantic"
@@ -191,8 +193,8 @@ def save_followup_query() -> dict:
             parts = (re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+", word)
                      if word.isascii() else [word]) or [word]
             vocabulary.update(part.lower() for part in parts if 3 <= len(part) <= 30)
-    selected = [word for word in ("contactar", "cierre", "formulario", "pago", "avance", "avanzados",
-                                 "activos", "autorización", "beca", "prácticas", "universitaria", "estimación")
+    selected = [word for word in ("bloqueo", "escritor", "contención", "prioridad", "lectura", "vencidos",
+                                 "contactar", "cierre", "avance", "beca")
                 if word in vocabulary]
     if not selected:
         raise ValueError("No follow-up vocabulary is present; query was not fabricated")
@@ -206,7 +208,7 @@ def save_followup_query() -> dict:
     sources = sorted({node["source_file"] for _, node in focused.nodes(data=True)})
     payload = {
         "original_question": "tienes conocimiento sobre los seguimientos a las conversaciones?",
-        "focused_question": "Seguimientos con beca desde campañas entregadas sin conversación previa: interés declarado y alias, variables del programa, recibos, bajas, avances y duplicados; 8h/36h/cierre60h absolutos, colas acotadas, entregas nativas y límites de contención; historial general, formularios, pagos y beneficios conservados",
+        "focused_question": "Bloqueos del escritor y prioridad de seguimientos vencidos: lectura acotada, materialización de historiales, revalidación de carreras bajo escritor, rotación de activadores y aislamiento503; exclusiones de baja, respuesta y avance, dedupe sin replay y entregas nativas; historial8h/36h/cierre60h y campañas con beca conservados",
         "expanded_tokens": selected,
         "command": ["python", "backend/tools/conversation_continuity_graph.py", "query"],
         "run_from": ".", "exit_code": 0, "graph_sha256": sha(graph_path),

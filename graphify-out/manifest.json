@@ -683,5 +683,15 @@
     "mtime": 1795885205.5638533,
     "ast_hash": "35284f561562c5b3b539ec2093d7ffaf",
     "semantic_hash": "35284f561562c5b3b539ec2093d7ffaf"
+  },
+  "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md": {
+    "mtime": 1795885505.9327261,
+    "ast_hash": "f31c5d50e63b5961d1801130a1cf716b",
+    "semantic_hash": "f31c5d50e63b5961d1801130a1cf716b"
+  },
+  "artifacts/live/followup-lock-contention-20261128.json": {
+    "mtime": 1795885920.6979897,
+    "ast_hash": "8c495f12419d1f0021dffad33382701c",
+    "semantic_hash": "8c495f12419d1f0021dffad33382701c"
   }
 }
