@@ -26,6 +26,8 @@ OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
 FRAGMENT_GLOB = "continuity-2026112[78]*.json"
 CODE_SOURCES = (
+    "backend/app/institutional/siie_webhook.py",
+    "backend/tests/test_siie_validation_diagnostics.py",
     "backend/app/institutional/channel_edits.py",
     "backend/app/institutional/channel_reactions.py",
     "backend/tests/test_followup_lock_progress.py",

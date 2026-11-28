@@ -1,6 +1,333 @@
 {
   "nodes": [
     {
+      "id": "backend_app_institutional_siie_webhook",
+      "label": "siie_webhook.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_strict",
+      "label": "Strict",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L27",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "basemodel",
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_person",
+      "label": "Person",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L31",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_py_field_validator",
+      "label": "field_validator",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_person_email",
+      "label": ".email()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_event",
+      "label": "Event",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L47",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_event_event_uuid",
+      "label": ".event_uuid()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L74",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_event_event_time",
+      "label": ".event_time()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_invalid_fields",
+      "label": "invalid_fields()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L88",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_secret",
+      "label": "secret()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L113",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_verify",
+      "label": "verify()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L124",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_config",
+      "label": "config()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L167",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_phone",
+      "label": "phone()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L187",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_person_ref",
+      "label": "person_ref()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L194",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_project",
+      "label": "project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L205",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_ingress",
+      "label": "Ingress",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L381",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_ingress_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L382",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_ingress_receive",
+      "label": ".receive()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L385",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "label": ".receive_verified()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L399",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_install",
+      "label": "install()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L466",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_rationale_1",
+      "label": "SIIE -> CRM ingress: signed minimal snapshots, no messages or enrollment claims.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_rationale_89",
+      "label": "Log only schema-owned paths and fixed codes after signature verification.…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_webhook_rationale_206",
+      "label": "A document-bound link is authority; a shared phone alone never is.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L206",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics",
+      "label": "test_siie_validation_diagnostics.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_client",
+      "label": "client()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_payload",
+      "label": "payload()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_signed",
+      "label": "signed()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "label": "test_signed_failure_logs_exact_path_code_without_any_received_values()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_personal_paths_are_allowlisted_and_unknown_names_never_leak",
+      "label": "test_personal_paths_are_allowlisted_and_unknown_names_never_leak()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L72",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_future_time_is_value_error_without_logging_the_time",
+      "label": "test_future_time_is_value_error_without_logging_the_time()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L83",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_duplicate_json_keys_are_not_projected_or_logged",
+      "label": "test_duplicate_json_keys_are_not_projected_or_logged()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L93",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_unverified_requests_cannot_probe_field_diagnostics",
+      "label": "test_unverified_requests_cannot_probe_field_diagnostics()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L101",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_test_error_volume_is_bounded_without_logging_unknown_property_names",
+      "label": "test_error_volume_is_bounded_without_logging_unknown_property_names()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L108",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_validation_diagnostics_rationale_1",
+      "label": "Only bounded schema paths/codes may leave signed webhook validation.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_channel_edits",
       "label": "channel_edits.py",
       "file_type": "code",
@@ -365,14 +692,6 @@
       "source_location": "L28",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_channel_recovery_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -1282,14 +1601,6 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_recovery_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast"
-    },
-    {
       "id": "backend_app_institutional_reply_recovery_recover",
       "label": "Recover",
       "file_type": "code",
@@ -1471,7 +1782,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_environment_py",
+      "id": "backend_app_institutional_siie_environment",
       "label": "siie_environment.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_environment.py",
@@ -1560,7 +1871,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_py",
+      "id": "backend_app_institutional_siie_preicfes",
       "label": "siie_preicfes.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -1575,14 +1886,6 @@
       "source_location": "L20",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_siie_preicfes_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -1758,7 +2061,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_py",
+      "id": "backend_app_institutional_siie_preicfes_client",
       "label": "siie_preicfes_client.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
@@ -1846,7 +2149,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_registration_py",
+      "id": "backend_app_institutional_siie_registration",
       "label": "siie_registration.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -1861,14 +2164,6 @@
       "source_location": "L28",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_siie_registration_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -2010,7 +2305,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_api_py",
+      "id": "backend_app_institutional_siie_api",
       "label": "siie_api.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_api.py",
@@ -2150,7 +2445,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_local_py",
+      "id": "backend_app_institutional_siie_local",
       "label": "siie_local.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_local.py",
@@ -2165,14 +2460,6 @@
       "source_location": "L17",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_siie_local_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -2389,7 +2676,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_cbn_profile_py",
+      "id": "backend_app_institutional_cbn_profile",
       "label": "cbn_profile.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
@@ -2464,14 +2751,6 @@
       "source_location": "L18",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_program_commercial_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -3372,14 +3651,6 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_commercial_followup_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast"
-    },
-    {
       "id": "backend_app_institutional_commercial_followup_py_model_validator",
       "label": "model_validator",
       "file_type": "code",
@@ -3987,7 +4258,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_closure_py",
+      "id": "backend_app_institutional_campaign_closure",
       "label": "campaign_closure.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_closure.py",
@@ -4185,14 +4456,6 @@
       "source_location": "L47",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_campaign_models_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -5016,7 +5279,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_contact_preference_py",
+      "id": "backend_app_institutional_contact_preference",
       "label": "contact_preference.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/contact_preference.py",
@@ -5031,14 +5294,6 @@
       "source_location": "L15",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_contact_preference_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -5171,7 +5426,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_automatic_optout_py",
+      "id": "backend_app_institutional_automatic_optout",
       "label": "automatic_optout.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/automatic_optout.py",
@@ -5241,7 +5496,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_contact_intent_py",
+      "id": "backend_app_institutional_contact_intent",
       "label": "contact_intent.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/contact_intent.py",
@@ -5382,7 +5637,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_voice_transcripts_py",
+      "id": "backend_app_institutional_voice_transcripts",
       "label": "voice_transcripts.py",
       "file_type": "code",
       "source_file": "backend/app/institutional/voice_transcripts.py",
@@ -5442,7 +5697,7 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_modules_agents_skill_policy_py",
+      "id": "backend_app_modules_agents_skill_policy",
       "label": "skill_policy.py",
       "file_type": "code",
       "source_file": "backend/app/modules/agents/skill_policy.py",
@@ -5602,14 +5857,6 @@
       "source_location": "L46",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_app_institutional_workspace_py_strict",
-      "label": "Strict",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -15298,9 +15545,732 @@
       "contributor": null,
       "rationale": "Métricas secuenciales no únicos/censoatómico. Readinesspor sí sola no pruebaentrega;31entregasprovienenlecturanativa. Sin garantíaentregafutura. P22técnico3/5comercial0/5,P23cero9,P24cero6preservados.",
       "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_doc0",
+      "label": "SIIE: diagnóstico mínimo de rechazos del webhook — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "Fuente completa leída hasta EOF; resultados y límites nativos preservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph5",
+      "label": "El titular solicita identificar únicamente la ruta y el código del validador de una inscripción de Test rechazada con HT",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 5",
+      "rationale": "El titular solicita identificar únicamente la ruta y el código del validador de una inscripción de Test rechazada con HTTP422. Los valores recibidos, cuerpo, datos personales, claves, firmas e identificadores no forman parte de esta evidencia pública. La consulta nativa de logs filtrada a SIIE no mostró ese detalle; la revisión del código de la versión desplegada confirmó que se descartaba al convertir cualquier fallo de validación a `siie_webhook_invalid_event`. La búsqueda acotada no acredita un censo de todos los logs, pero esa captura del código explica por qué no puede recuperarse retrospectivamente la ruta desde el error genérico.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph7",
+      "label": "La reproducción local anterior del objeto enmascarado, con teléfono y correo sintéticos de formato válido y la misma lon",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 7",
+      "rationale": "La reproducción local anterior del objeto enmascarado, con teléfono y correo sintéticos de formato válido y la misma longitud, produjo `occurred_at` / `value_error` al aplicar la regla de fecha futura. Esto es evidencia de una reproducción en ese momento, no el log del último intento comunicado ni una validación de los valores reales de teléfono y correo. El validador depende del reloj: una misma fecha puede dejar de ser futura más tarde. No se asigna retrospectivamente esa causa a un intento diferente sólo por compartir HTTP422.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph11",
+      "label": "8eb7c22 añade `siie_webhook_invalid_field field=<ruta> code=<código>` únicamente después de verificar la firma de la pet",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 11",
+      "rationale": "8eb7c22 añade `siie_webhook_invalid_field field=<ruta> code=<código>` únicamente después de verificar la firma de la petición. La respuesta externa sigue siendo HTTP422 con `{\"detail\":\"siie_webhook_invalid_event\"}`. Ni la firma, su tolerancia de300segundos, el esquema, la fecha máxima futura de5minutos, la idempotencia, las referencias, los límites ni la condición de confirmar almacenamiento antes del acuse se amplían.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph13",
+      "label": "Las rutas proceden exclusivamente de los nombres estáticos de Event/Person y del índice válido0–17 de `documentos`. Nomb",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 13",
+      "rationale": "Las rutas proceden exclusivamente de los nombres estáticos de Event/Person y del índice válido0–17 de `documentos`. Nombres desconocidos se representan por `$` o `persona.$`: una clave inventada podría contener datos privados o instrucciones de log, por eso no se copia. Sólo se emiten códigos de una lista fija; los demás se convierten a `invalid_field`. Nunca se registra el error completo, `msg`, `ctx`, `input`, valor, excepción textual, UUID de evento, documento o identidad. Se limita a16errores por petición; no se incluyen valores ni conteos de datos del formulario.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph15",
+      "label": "JSON malformado, claves duplicadas y constantes no finitas se diagnostican como `$` / `invalid_json`. Las referencias ad",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 15",
+      "rationale": "JSON malformado, claves duplicadas y constantes no finitas se diagnostican como `$` / `invalid_json`. Las referencias adicionales nulas exigidas por el tipo de evento se diagnostican con la ruta estática correspondiente y `missing_reference`; mantienen el mismo rechazo externo de antes. Esos códigos sirven para localizar el problema, no acreditan un registro aceptado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph19",
+      "label": "108 pruebas focalizadas pasan, incluidas14nuevas del diagnóstico: rutas exactas, índices de lista, tipos, referencia nul",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 19",
+      "rationale": "108 pruebas focalizadas pasan, incluidas14nuevas del diagnóstico: rutas exactas, índices de lista, tipos, referencia nula, correo/teléfono inválidos, fecha futura, claves duplicadas, nombres desconocidos, volumen acotado y ausencia de diagnóstico de campos antes de autenticar la firma. Se conserva el cuerpo HTTP422 exacto y no se accede a almacenamiento para eventos inválidos. La selección incluye firma, inscripción, deduplicación y piloto financiero. Ruff E9/F y diff check pasan. No cambió frontend y no se repite su suite por este cambio exclusivo del backend; no se afirma suite completa ni prueba conjunta remota aceptada.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph21",
+      "label": "Los cambios productivos concurrentes de seguimientos y contención se incorporaron por fast-forward hasta25681d5 antes de",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 21",
+      "rationale": "Los cambios productivos concurrentes de seguimientos y contención se incorporaron por fast-forward hasta25681d5 antes de este cambio; permanecen intactos. El esquema entregado al desarrollador es una extracción separada y no autoriza otra inscripción, reactivar escrituras financieras, fabricar eventos ni repetir un POST incierto.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph25",
+      "label": "Despliegue de8eb7c22 verificado: backend `x2oghhfgs3956ynyvhrjhwhu`, saludable 2026-11-28T17:22:13Z, rollout completo 20",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 25",
+      "rationale": "Despliegue de8eb7c22 verificado: backend `x2oghhfgs3956ynyvhrjhwhu`, saludable 2026-11-28T17:22:13Z, rollout completo 2026-11-28T17:22:21Z. Frontend automático sin cambios de interfaz: sin cambios de código de interfaz. Detalle en `artifacts/live/siie-validation-diagnostics-20261128.json`. No se envió un evento firmado desde este equipo ni se leyó el secreto para generar uno.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph27",
+      "label": "El diagnóstico nuevo no reconstruye fallos históricos. SIIE debe corregir los datos desde su fuente y revisar/reintentar",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 27",
+      "rationale": "El diagnóstico nuevo no reconstruye fallos históricos. SIIE debe corregir los datos desde su fuente y revisar/reintentar el mismo evento autorizado de la inscripción existente, con firma y timestamp nuevos, sin otra inscripción. Si vuelve a haber422, el operador de RinovaPlus podrá comunicar sólo ruta y código del nuevo intento. Si llega200, corroborar los cuatro IDs y documento en Test, revisar vínculo con el remitente auténtico y obtener elección expresa de plan antes del flujo de volante/PDF. No hay todavía nuevo acuse200, PDF ni entrega financiera acreditados por esta intervención.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph29",
+      "label": "Grafo offline de fuentes y AST actualizado sin nominales ni valores recibidos, separado de memoria CRM. P23 conserva0/9 ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 29",
+      "rationale": "Grafo offline de fuentes y AST actualizado sin nominales ni valores recibidos, separado de memoria CRM. P23 conserva0/9 y las demás aceptaciones no cambian. Sin DDL, seeds, servicios, nuevos modelos, mensajes manuales, operaciones SIIE de negocio, pagos, nuevas autorizaciones de promoción, correo o apagado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_doc1",
+      "label": "Evidencia mínima del diagnóstico de validación SIIE",
+      "file_type": "document",
+      "source_file": "artifacts/live/siie-validation-diagnostics-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\"cut\": \"2026-11-28 America/Bogota\", \"implementation\": \"8eb7c22\", \"prior_runtime_observed\": \"c7b99de\", \"concurrent_changes_preserved_through\": \"25681d5\", \"prior_validator_retained_field_details\": false, \"bounded_native_log_search_found_field_details\": false, \"historical_local_reproduction\": {\"field\": \"occurred_at\", \"code\": \"value_error\", \"latest_reported_attempt_live_cause_confirmed\": false, \"synthetic_valid_format_substitutions\": [\"persona.celular\", \"persona.correo\"]}, \"diagnostics\": {\"signature_verified_before_field_diagnostics\": true, \"fixed_paths_and_codes_only\": true, \"unknown_names_redacted\": true, \"max_errors_per_request\": 16, \"input_values_or_ids_logged\": false, \"payload_msg_ctx_exception_key_signature_logged\": false, \"unchanged_public_422_body\": true, \"schema_signature_and_idempotence_unchanged\": true}, \"validation\": {\"backend_selected_passed\": 108, \"new_diagnostic_cases_passed\": 14, \"ruff_E9_F\": true, \"diff_check\": true, \"frontend_changed\": false, \"full_suite_green_claimed\": false, \"new_signed_live_attempt_verified\": false}, \"deployment\": {\"backend\": \"x2oghhfgs3956ynyvhrjhwhu\", \"commit\": \"8eb7c22\", \"state\": \"rollout_completed\", \"healthy_observed_utc\": \"2026-11-28T17:22:13Z\", \"rollout_complete_utc\": \"2026-11-28T17:22:21Z\", \"duration\": \"4m23s\", \"frontend_status\": \"sin cambios de código de interfaz\"}, \"new_registration_financial_posts_signed_requests\": 0, \"new_pdf_or_payment_operations\": 0, \"phase_acceptances_changed\": false, \"contains_customer_identifiers_or_received_values\": false}",
+      "_origin": "semantic"
     }
   ],
   "edges": [
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_strict",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_strict",
+      "target": "basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_person",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_person",
+      "target": "backend_app_institutional_siie_webhook_strict",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_person_email",
+      "target": "backend_app_institutional_siie_webhook_py_field_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_person",
+      "target": "backend_app_institutional_siie_webhook_person_email",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_event",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_event",
+      "target": "backend_app_institutional_siie_webhook_strict",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_event_event_uuid",
+      "target": "backend_app_institutional_siie_webhook_py_field_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_event",
+      "target": "backend_app_institutional_siie_webhook_event_event_uuid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_event_event_time",
+      "target": "backend_app_institutional_siie_webhook_py_field_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_event",
+      "target": "backend_app_institutional_siie_webhook_event_event_time",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_invalid_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_verify",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_phone",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_person_ref",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_ingress",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L381",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress",
+      "target": "backend_app_institutional_siie_webhook_ingress_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L382",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress",
+      "target": "backend_app_institutional_siie_webhook_ingress_receive",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L385",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress",
+      "target": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_webhook_install",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L466",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_verify",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "backend_app_institutional_siie_webhook_person_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "backend_app_institutional_siie_webhook_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive",
+      "target": "backend_app_institutional_siie_webhook_verify",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L386",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive",
+      "target": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L388",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "backend_app_institutional_siie_webhook_invalid_fields",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L403",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L424",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "backend_app_institutional_siie_webhook_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L439",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_install",
+      "target": "backend_app_institutional_siie_webhook_ingress",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L467",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_rationale_1",
+      "target": "backend_app_institutional_siie_webhook",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_rationale_89",
+      "target": "backend_app_institutional_siie_webhook_invalid_fields",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_rationale_206",
+      "target": "backend_app_institutional_siie_webhook_project",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_client",
+      "target": "fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_payload",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "target": "backend_tests_test_siie_validation_diagnostics_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_personal_paths_are_allowlisted_and_unknown_names_never_leak",
+      "target": "backend_tests_test_siie_validation_diagnostics_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_personal_paths_are_allowlisted_and_unknown_names_never_leak",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_future_time_is_value_error_without_logging_the_time",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_duplicate_json_keys_are_not_projected_or_logged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_unverified_requests_cannot_probe_field_diagnostics",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_test_error_volume_is_bounded_without_logging_unknown_property_names",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "target": "backend_tests_test_siie_validation_diagnostics_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_personal_paths_are_allowlisted_and_unknown_names_never_leak",
+      "target": "backend_tests_test_siie_validation_diagnostics_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_personal_paths_are_allowlisted_and_unknown_names_never_leak",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_future_time_is_value_error_without_logging_the_time",
+      "target": "backend_tests_test_siie_validation_diagnostics_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_future_time_is_value_error_without_logging_the_time",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_duplicate_json_keys_are_not_projected_or_logged",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_unverified_requests_cannot_probe_field_diagnostics",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_error_volume_is_bounded_without_logging_unknown_property_names",
+      "target": "backend_tests_test_siie_validation_diagnostics_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_error_volume_is_bounded_without_logging_unknown_property_names",
+      "target": "backend_tests_test_siie_validation_diagnostics_signed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_rationale_1",
+      "target": "backend_tests_test_siie_validation_diagnostics",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_channel_edits",
       "target": "backend_app_institutional_channel_events",
@@ -15873,7 +16843,7 @@
     },
     {
       "source": "backend_app_institutional_channel_recovery_recovery",
-      "target": "backend_app_institutional_channel_recovery_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_recovery.py",
@@ -16965,6 +17935,17 @@
     },
     {
       "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_cbn_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
       "target": "backend_app_institutional_grounded_replies_redact",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17166,6 +18147,17 @@
     },
     {
       "source": "backend_app_institutional_reply_recovery",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_recovery.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_recovery",
       "target": "backend_app_institutional_reply_recovery_input",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17176,7 +18168,7 @@
     },
     {
       "source": "backend_app_institutional_reply_recovery_input",
-      "target": "backend_app_institutional_reply_recovery_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_recovery.py",
@@ -17196,7 +18188,7 @@
     },
     {
       "source": "backend_app_institutional_reply_recovery_recover",
-      "target": "backend_app_institutional_reply_recovery_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_recovery.py",
@@ -17408,7 +18400,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_program_commercial",
       "relation": "imports_from",
       "context": "import",
@@ -17419,7 +18411,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_siie_environment_environment",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17459,7 +18451,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_siie_environment_current",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17469,7 +18461,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_siie_environment_configured",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17479,7 +18471,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_siie_environment_require",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17489,7 +18481,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_py",
+      "source": "backend_app_institutional_siie_environment",
       "target": "backend_app_institutional_siie_environment_request_context",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17544,7 +18536,7 @@
     },
     {
       "source": "backend_app_institutional_siie_environment_rationale_1",
-      "target": "backend_app_institutional_siie_environment_py",
+      "target": "backend_app_institutional_siie_environment",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_environment.py",
@@ -17553,7 +18545,18 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_siie_webhook",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_prepare",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17564,7 +18567,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_prepare",
-      "target": "backend_app_institutional_siie_preicfes_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -17573,7 +18576,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_command",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17584,7 +18587,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_command",
-      "target": "backend_app_institutional_siie_preicfes_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -17593,7 +18596,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_actor",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17603,7 +18606,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_sender",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17613,7 +18616,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_flow",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17623,7 +18626,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_live",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17633,7 +18636,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_payload",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17643,7 +18646,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_finance",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -17753,7 +18756,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_py",
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_preicfes_install",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18171,7 +19174,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_rationale_1",
-      "target": "backend_app_institutional_siie_preicfes_py",
+      "target": "backend_app_institutional_siie_preicfes",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -18180,7 +19183,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_positive",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18190,7 +19193,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_uuid",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18200,7 +19203,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_future",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18210,7 +19213,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_parameters",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18220,7 +19223,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_validate",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18230,7 +19233,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_installments",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18240,7 +19243,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_descriptor",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18250,7 +19253,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_py",
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_request",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18382,7 +19385,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client_rationale_1",
-      "target": "backend_app_institutional_siie_preicfes_client_py",
+      "target": "backend_app_institutional_siie_preicfes_client",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
@@ -18391,7 +19394,18 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_webhook",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_draft",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18402,7 +19416,7 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_draft",
-      "target": "backend_app_institutional_siie_registration_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -18411,7 +19425,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_command",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18422,7 +19436,7 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_command",
-      "target": "backend_app_institutional_siie_registration_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -18431,7 +19445,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_configuration",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18442,7 +19456,7 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_configuration",
-      "target": "backend_app_institutional_siie_registration_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -18451,7 +19465,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_link",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18462,7 +19476,7 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_link",
-      "target": "backend_app_institutional_siie_registration_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -18471,7 +19485,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_own",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18481,7 +19495,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_catalogs",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18491,7 +19505,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_registration",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18571,7 +19585,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_registration_py",
+      "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_registration_install",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18692,7 +19706,7 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_rationale_1",
-      "target": "backend_app_institutional_siie_registration_py",
+      "target": "backend_app_institutional_siie_registration",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_registration.py",
@@ -18701,7 +19715,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_credential",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18711,7 +19725,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_configured",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18721,7 +19735,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_status",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18731,7 +19745,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_positive",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18741,7 +19755,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_parameters",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18751,7 +19765,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_invalid",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18761,7 +19775,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_fresh",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18771,7 +19785,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_quality",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18781,7 +19795,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_period_binding",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18791,7 +19805,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_normalize",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18801,7 +19815,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_read",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -18811,7 +19825,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_api_py",
+      "source": "backend_app_institutional_siie_api",
       "target": "backend_app_institutional_siie_api_install",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19020,7 +20034,7 @@
     },
     {
       "source": "backend_app_institutional_siie_api_rationale_1",
-      "target": "backend_app_institutional_siie_api_py",
+      "target": "backend_app_institutional_siie_api",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_api.py",
@@ -19049,7 +20063,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_program_commercial",
       "relation": "imports_from",
       "context": "import",
@@ -19060,7 +20074,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_siiesync",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19071,7 +20085,7 @@
     },
     {
       "source": "backend_app_institutional_siie_local_siiesync",
-      "target": "backend_app_institutional_siie_local_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_local.py",
@@ -19101,7 +20115,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_source_section",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19111,7 +20125,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_local_source",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19121,7 +20135,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_mapped_programs",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19131,7 +20145,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_save_source",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19141,7 +20155,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_draft_from_source",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19151,7 +20165,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_merge_reviewed",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19161,7 +20175,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local_py",
+      "source": "backend_app_institutional_siie_local",
       "target": "backend_app_institutional_siie_local_reviewed_draft",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19216,7 +20230,7 @@
     },
     {
       "source": "backend_app_institutional_siie_local_rationale_1",
-      "target": "backend_app_institutional_siie_local_py",
+      "target": "backend_app_institutional_siie_local",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_local.py",
@@ -19430,7 +20444,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_py",
+      "source": "backend_app_institutional_cbn_profile",
       "target": "backend_app_institutional_cbn_profile_facts_for",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19440,7 +20454,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_py",
+      "source": "backend_app_institutional_cbn_profile",
       "target": "backend_app_institutional_cbn_profile_reviewed_sources",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19450,7 +20464,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_py",
+      "source": "backend_app_institutional_cbn_profile",
       "target": "backend_app_institutional_cbn_profile_general_instructions",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19460,7 +20474,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_py",
+      "source": "backend_app_institutional_cbn_profile",
       "target": "backend_app_institutional_cbn_profile_recommended_delivery",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19482,7 +20496,7 @@
     },
     {
       "source": "backend_app_institutional_cbn_profile_rationale_1",
-      "target": "backend_app_institutional_cbn_profile_py",
+      "target": "backend_app_institutional_cbn_profile",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
@@ -19512,7 +20526,7 @@
     },
     {
       "source": "backend_app_institutional_program_commercial_financialinstallment",
-      "target": "backend_app_institutional_program_commercial_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/program_commercial.py",
@@ -19553,7 +20567,7 @@
     },
     {
       "source": "backend_app_institutional_program_commercial_financialplan",
-      "target": "backend_app_institutional_program_commercial_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/program_commercial.py",
@@ -19594,7 +20608,7 @@
     },
     {
       "source": "backend_app_institutional_program_commercial_commercialprofile",
-      "target": "backend_app_institutional_program_commercial_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/program_commercial.py",
@@ -19635,7 +20649,7 @@
     },
     {
       "source": "backend_app_institutional_program_commercial_extractedprogram",
-      "target": "backend_app_institutional_program_commercial_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/program_commercial.py",
@@ -19655,7 +20669,7 @@
     },
     {
       "source": "backend_app_institutional_program_commercial_importurl",
-      "target": "backend_app_institutional_program_commercial_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/program_commercial.py",
@@ -19799,6 +20813,17 @@
     },
     {
       "source": "backend_app_modules_agents_conversation_style",
+      "target": "backend_app_institutional_cbn_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/conversation_style.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_conversation_style",
       "target": "backend_app_modules_agents_conversation_style_instructions",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -19814,6 +20839,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/modules/agents/conversation_style.py",
       "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_application_admissions_prompt",
+      "target": "backend_app_institutional_cbn_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/application/admissions_prompt.py",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20629,6 +21665,17 @@
     },
     {
       "source": "backend_app_institutional_commercial_followup",
+      "target": "backend_app_institutional_cbn_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/commercial_followup.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_commercial_followup",
       "target": "backend_app_institutional_commercial_followup_section",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -20769,7 +21816,7 @@
     },
     {
       "source": "backend_app_institutional_commercial_followup_item",
-      "target": "backend_app_institutional_commercial_followup_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/commercial_followup.py",
@@ -20829,7 +21876,7 @@
     },
     {
       "source": "backend_app_institutional_commercial_followup_apply",
-      "target": "backend_app_institutional_commercial_followup_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/commercial_followup.py",
@@ -21451,6 +22498,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_memory.py",
       "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22261,7 +23319,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaign_models",
       "relation": "imports_from",
       "context": "import",
@@ -22272,7 +23330,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaigns",
       "relation": "imports_from",
       "context": "import",
@@ -22283,7 +23341,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaign_closure_target",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -22293,7 +23351,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaign_closure_waiting_due",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -22303,7 +23361,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaign_closure_version",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -22313,7 +23371,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaign_closure_shorten",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -22357,7 +23415,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_closure_rationale_1",
-      "target": "backend_app_institutional_campaign_closure_py",
+      "target": "backend_app_institutional_campaign_closure",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_closure.py",
@@ -22638,7 +23696,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_block",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22679,7 +23737,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_template",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22720,7 +23778,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_segment",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22740,7 +23798,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_quiet",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22791,7 +23849,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_ab",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22811,7 +23869,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_step",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22852,7 +23910,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_flow",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -22893,7 +23951,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_models_trigger",
-      "target": "backend_app_institutional_campaign_models_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_models.py",
@@ -24707,7 +25765,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_nocontactwrite",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24718,7 +25776,7 @@
     },
     {
       "source": "backend_app_institutional_contact_preference_nocontactwrite",
-      "target": "backend_app_institutional_contact_preference_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/contact_preference.py",
@@ -24769,7 +25827,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_record_no_contact",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24779,7 +25837,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_apply_no_contact",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24789,7 +25847,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_blocked",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24799,7 +25857,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_blocked_contacts",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24809,7 +25867,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_suppression_query",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24819,7 +25877,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_install",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24829,7 +25887,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_py",
+      "source": "backend_app_institutional_contact_preference",
       "target": "backend_app_institutional_contact_preference_no_contact_list",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24862,7 +25920,7 @@
     },
     {
       "source": "backend_app_institutional_contact_preference_rationale_1",
-      "target": "backend_app_institutional_contact_preference_py",
+      "target": "backend_app_institutional_contact_preference",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/contact_preference.py",
@@ -24911,7 +25969,18 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_automatic_optout_py",
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
       "target": "backend_app_institutional_automatic_optout_supported",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24921,7 +25990,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_automatic_optout_py",
+      "source": "backend_app_institutional_automatic_optout",
       "target": "backend_app_institutional_automatic_optout_receive",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24931,7 +26000,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_automatic_optout_py",
+      "source": "backend_app_institutional_automatic_optout",
       "target": "backend_app_institutional_automatic_optout_reconciler",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -24995,7 +26064,7 @@
     },
     {
       "source": "backend_app_institutional_automatic_optout_rationale_1",
-      "target": "backend_app_institutional_automatic_optout_py",
+      "target": "backend_app_institutional_automatic_optout",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/automatic_optout.py",
@@ -25014,7 +26083,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_intent_py",
+      "source": "backend_app_institutional_contact_intent",
       "target": "backend_app_institutional_contact_intent_opted_out",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25025,7 +26094,7 @@
     },
     {
       "source": "backend_app_institutional_contact_intent_rationale_1",
-      "target": "backend_app_institutional_contact_intent_py",
+      "target": "backend_app_institutional_contact_intent",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/contact_intent.py",
@@ -25187,7 +26256,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts_py",
+      "source": "backend_app_institutional_voice_transcripts",
       "target": "backend_app_institutional_voice_transcripts_pending_input",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25197,7 +26266,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts_py",
+      "source": "backend_app_institutional_voice_transcripts",
       "target": "backend_app_institutional_voice_transcripts_request_body",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25207,7 +26276,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts_py",
+      "source": "backend_app_institutional_voice_transcripts",
       "target": "backend_app_institutional_voice_transcripts_parse",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25217,7 +26286,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts_py",
+      "source": "backend_app_institutional_voice_transcripts",
       "target": "backend_app_institutional_voice_transcripts_save",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25228,7 +26297,7 @@
     },
     {
       "source": "backend_app_institutional_voice_transcripts_rationale_1",
-      "target": "backend_app_institutional_voice_transcripts_py",
+      "target": "backend_app_institutional_voice_transcripts",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/voice_transcripts.py",
@@ -25247,7 +26316,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_turn_plan",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25257,7 +26326,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_for_turn",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25267,7 +26336,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_instructions",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25277,7 +26346,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_resource_fingerprint",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25287,7 +26356,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_prompt_trace",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25297,7 +26366,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_from_messages",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25307,7 +26376,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_modules_agents_skill_policy_py",
+      "source": "backend_app_modules_agents_skill_policy",
       "target": "backend_app_modules_agents_skill_policy_project_facts",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -25362,7 +26431,7 @@
     },
     {
       "source": "backend_app_modules_agents_skill_policy_rationale_1",
-      "target": "backend_app_modules_agents_skill_policy_py",
+      "target": "backend_app_modules_agents_skill_policy",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/modules/agents/skill_policy.py",
@@ -25452,7 +26521,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_command",
-      "target": "backend_app_institutional_workspace_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
@@ -25554,7 +26623,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_controlwrite",
-      "target": "backend_app_institutional_workspace_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
@@ -25574,7 +26643,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_conversationread",
-      "target": "backend_app_institutional_workspace_py_strict",
+      "target": "backend_app_institutional_siie_webhook_strict",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
@@ -29527,6 +30596,149 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_environment",
+      "target": "backend_app_institutional_program_commercial_approved_url",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_environment.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_webhook_person_ref",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_preicfes_install",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L496",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_commercialprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_extractedprogram",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_financialplan",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_configured",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_modules_ai_application_admissions_prompt",
       "target": "backend_app_institutional_cbn_profile_reviewed_sources",
       "relation": "imports",
@@ -29945,6 +31157,138 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_campaigns_get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_issues",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_packed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_public",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_authority",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_replacement",
       "target": "backend_app_institutional_campaign_models_document",
       "relation": "imports",
@@ -30341,6 +31685,160 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_workspace_read_contact",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_workspace_members",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference",
+      "target": "backend_app_institutional_automatic_optout_supported",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_intent_opted_out",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_preference_apply_no_contact",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_preference_suppression_query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_preference_blocked",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_workers",
       "target": "backend_app_institutional_channel_events_eventworker",
       "relation": "imports",
@@ -30425,6 +31923,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L195",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_transcripts",
+      "target": "backend_app_institutional_automatic_optout_receive",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30627,6 +32136,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_validation_diagnostics",
+      "target": "backend_app_institutional_siie_webhook",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_followup_lock_progress",
       "target": "backend_app_institutional_campaign_runtime",
       "relation": "imports_from",
@@ -30748,6 +32268,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_voice_transcripts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L424",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_context_recovery",
       "target": "backend_app_institutional_whatsapp_gemini",
       "relation": "imports_from",
@@ -30755,6 +32286,72 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/context_recovery.py",
       "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_siie_environment",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_siie_preicfes_client",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "backend_app_institutional_siie_environment",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "backend_app_institutional_siie_api",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_environment",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api",
+      "target": "backend_app_institutional_siie_environment",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31107,6 +32704,138 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_environment_current",
+      "target": "backend_app_institutional_program_commercial_approved_url",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_environment.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_sender",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_install",
+      "target": "backend_app_institutional_siie_preicfes_install",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L497",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_install",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L504",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_install",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L509",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_source_section",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_local_source",
+      "target": "backend_app_institutional_siie_environment_configured",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_local_source",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_mapped_programs",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_save_source",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_draft_from_source",
+      "target": "backend_app_institutional_program_commercial_extractedprogram",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_reviewed_draft",
+      "target": "backend_app_institutional_program_commercial_extractedprogram",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31683,6 +33412,160 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_closure_target",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_waiting_due",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_version",
+      "target": "backend_app_institutional_campaigns_packed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_authority",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_packed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_issues",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L155",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "backend_app_institutional_campaigns_campaigns_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_replacement_enable_delivered_campaign",
       "target": "backend_app_institutional_campaign_models_now",
       "relation": "calls",
@@ -32101,6 +33984,149 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_contact_preference_record_no_contact",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_record_no_contact",
+      "target": "backend_app_institutional_workspace_read_contact",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_apply_no_contact",
+      "target": "backend_app_institutional_workspace_members",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_apply_no_contact",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_apply_no_contact",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_apply_no_contact",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_suppression_query",
+      "target": "backend_app_institutional_automatic_optout_supported",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_receive",
+      "target": "backend_app_institutional_contact_intent_opted_out",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_receive",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_receive",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_receive",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_receive",
+      "target": "backend_app_institutional_contact_preference_apply_no_contact",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_transcripts_save",
+      "target": "backend_app_institutional_automatic_optout_receive",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_api_install",
       "target": "backend_app_institutional_campaign_delivery_install",
       "relation": "calls",
@@ -32320,6 +34346,30 @@
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L195",
       "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L279",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L423",
+      "weight": 1.0,
       "_origin": "ast"
     },
     {
@@ -32790,30 +34840,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_environment_current",
-      "target": "backend_app_institutional_program_commercial_approved_url",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/siie_environment.py",
-      "source_location": "L35",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_preicfes_sender",
-      "target": "backend_app_institutional_workspace_primary",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L57",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_siie_preicfes_finance_tx",
       "target": "backend_app_institutional_workspace_workspace_transaction",
       "relation": "calls",
@@ -32826,14 +34852,38 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_finance_read",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_finance_prepare",
       "target": "backend_app_institutional_workspace_primary",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes.py",
       "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_command",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32851,6 +34901,18 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_registration_read",
+      "target": "backend_app_institutional_siie_webhook_person_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_read",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
@@ -32858,6 +34920,42 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_registration.py",
       "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_link",
+      "target": "backend_app_institutional_siie_webhook_person_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L148",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_link",
+      "target": "backend_app_institutional_siie_webhook_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_submit",
+      "target": "backend_app_institutional_siie_webhook_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L307",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32870,78 +34968,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_registration.py",
       "source_location": "L442",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_source_section",
-      "target": "backend_app_institutional_siie_environment_current",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L35",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_local_source",
-      "target": "backend_app_institutional_siie_environment_current",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L47",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_mapped_programs",
-      "target": "backend_app_institutional_siie_environment_require",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L53",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_save_source",
-      "target": "backend_app_institutional_siie_environment_require",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L70",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_draft_from_source",
-      "target": "backend_app_institutional_program_commercial_extractedprogram",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L130",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_local_reviewed_draft",
-      "target": "backend_app_institutional_program_commercial_extractedprogram",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/siie_local.py",
-      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33110,6 +35136,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/broadcast_consent_correction.py",
       "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects_prospectsetup_bounded_setup",
+      "target": "backend_app_institutional_siie_webhook_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects_reviewed_contact",
+      "target": "backend_app_institutional_siie_webhook_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33870,66 +35920,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_target",
-      "target": "backend_app_institutional_campaign_models_document",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L43",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_waiting_due",
-      "target": "backend_app_institutional_campaign_models_next_allowed",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L60",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_version",
-      "target": "backend_app_institutional_campaigns_packed",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_key",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L91",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaign_models_now",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L92",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_campaign_closure_shorten",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -33938,90 +35928,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_closure.py",
       "source_location": "L95",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_authority",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L106",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_packed",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L108",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_issues",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L109",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaign_runtime_guard",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L143",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaign_models_document",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L155",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_event",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L186",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_closure_shorten",
-      "target": "backend_app_institutional_campaigns_public",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34410,114 +36316,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_preference_record_no_contact",
-      "target": "backend_app_institutional_workspace_primary",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/contact_preference.py",
-      "source_location": "L40",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_contact_preference_record_no_contact",
-      "target": "backend_app_institutional_workspace_read_contact",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/contact_preference.py",
-      "source_location": "L42",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_contact_preference_apply_no_contact",
-      "target": "backend_app_institutional_workspace_members",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/contact_preference.py",
-      "source_location": "L63",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_contact_preference_apply_no_contact",
-      "target": "backend_app_institutional_campaigns_key",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/contact_preference.py",
-      "source_location": "L72",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_contact_preference_suppression_query",
-      "target": "backend_app_institutional_automatic_optout_supported",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/contact_preference.py",
-      "source_location": "L131",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_automatic_optout_receive",
-      "target": "backend_app_institutional_contact_intent_opted_out",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/automatic_optout.py",
-      "source_location": "L18",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_automatic_optout_receive",
-      "target": "backend_app_institutional_campaigns_key",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/automatic_optout.py",
-      "source_location": "L25",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_automatic_optout_receive",
-      "target": "backend_app_institutional_workspace_primary",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/automatic_optout.py",
-      "source_location": "L51",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_automatic_optout_receive",
-      "target": "backend_app_institutional_contact_preference_apply_no_contact",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/automatic_optout.py",
-      "source_location": "L56",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_automatic_optout_reconciler_once",
       "target": "backend_app_institutional_workspace_workspace_transaction",
       "relation": "calls",
@@ -34534,8 +36332,8 @@
       "target": "backend_app_institutional_contact_preference_suppression_query",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L92",
       "weight": 1.0,
@@ -34546,8 +36344,8 @@
       "target": "backend_app_institutional_workspace_primary",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L106",
       "weight": 1.0,
@@ -34558,8 +36356,8 @@
       "target": "backend_app_institutional_contact_preference_blocked",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L107",
       "weight": 1.0,
@@ -34570,10 +36368,22 @@
       "target": "backend_app_institutional_contact_preference_apply_no_contact",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_automatic_optout_reconciler_once",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34582,8 +36392,8 @@
       "target": "backend_app_institutional_campaigns_key",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L128",
       "weight": 1.0,
@@ -34682,18 +36492,6 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L213",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_voice_transcripts_save",
-      "target": "backend_app_institutional_automatic_optout_receive",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/voice_transcripts.py",
-      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34838,6 +36636,42 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L408",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_client",
+      "target": "backend_app_institutional_siie_webhook_install",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_signed",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_validation_diagnostics_test_signed_failure_logs_exact_path_code_without_any_received_values",
+      "target": "backend_app_institutional_siie_webhook_secret",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_validation_diagnostics.py",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35046,6 +36880,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_voice_transcripts_pending_input",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L425",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_context_recovery_replan",
       "target": "backend_app_institutional_whatsapp_gemini_source",
       "relation": "calls",
@@ -35066,6 +36912,90 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/context_recovery.py",
       "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_live",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_payload",
+      "target": "backend_app_institutional_siie_preicfes_client_future",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_request",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_request",
+      "target": "backend_app_institutional_siie_api_credential",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_status",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_read",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "backend_app_institutional_siie_webhook_event",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L401",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43298,6 +45228,127 @@
       "context": "Progreso observado no acredita censo único ni futuras entregas universales."
     },
     {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph11",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph13",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph15",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph19",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph21",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph25",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph27",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph29",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 1",
+      "_origin": "semantic"
+    },
+    {
       "source": "docs_adaptation_advanced_followup_activation_20261127_document",
       "target": "backend_app_institutional_campaign_runtime",
       "relation": "references",
@@ -43323,7 +45374,7 @@
     },
     {
       "source": "docs_adaptation_advanced_followup_activation_20261127_document",
-      "target": "backend_app_institutional_contact_preference_py",
+      "target": "backend_app_institutional_contact_preference",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43347,7 +45398,7 @@
     },
     {
       "source": "crm_contact_save_20261127_report_document",
-      "target": "backend_app_institutional_contact_preference_py",
+      "target": "backend_app_institutional_contact_preference",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43407,7 +45458,7 @@
     },
     {
       "source": "docs_adaptation_followup_60h_meta_benefits_20261127_document",
-      "target": "backend_app_institutional_campaign_closure_py",
+      "target": "backend_app_institutional_campaign_closure",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43455,7 +45506,7 @@
     },
     {
       "source": "docs_adaptation_followup_sequence_policy_20261127_document",
-      "target": "backend_app_institutional_contact_preference_py",
+      "target": "backend_app_institutional_contact_preference",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43503,7 +45554,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_institutional_automatic_optout_py",
+      "target": "backend_app_institutional_automatic_optout",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43515,7 +45566,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_institutional_cbn_profile_py",
+      "target": "backend_app_institutional_cbn_profile",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43539,7 +45590,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_institutional_contact_intent_py",
+      "target": "backend_app_institutional_contact_intent",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43551,7 +45602,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_institutional_contact_preference_py",
+      "target": "backend_app_institutional_contact_preference",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43563,7 +45614,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_institutional_voice_transcripts_py",
+      "target": "backend_app_institutional_voice_transcripts",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43587,7 +45638,7 @@
     },
     {
       "source": "global_optout_20261127_report_document",
-      "target": "backend_app_modules_agents_skill_policy_py",
+      "target": "backend_app_modules_agents_skill_policy",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -43623,7 +45674,7 @@
     },
     {
       "source": "docs_adaptation_program_value_messaging_20261127_document",
-      "target": "backend_app_institutional_cbn_profile_py",
+      "target": "backend_app_institutional_cbn_profile",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,

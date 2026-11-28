@@ -1,0 +1,49 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "implementation": "8eb7c22",
+  "prior_runtime_observed": "c7b99de",
+  "concurrent_changes_preserved_through": "25681d5",
+  "prior_validator_retained_field_details": false,
+  "bounded_native_log_search_found_field_details": false,
+  "historical_local_reproduction": {
+    "field": "occurred_at",
+    "code": "value_error",
+    "latest_reported_attempt_live_cause_confirmed": false,
+    "synthetic_valid_format_substitutions": [
+      "persona.celular",
+      "persona.correo"
+    ]
+  },
+  "diagnostics": {
+    "signature_verified_before_field_diagnostics": true,
+    "fixed_paths_and_codes_only": true,
+    "unknown_names_redacted": true,
+    "max_errors_per_request": 16,
+    "input_values_or_ids_logged": false,
+    "payload_msg_ctx_exception_key_signature_logged": false,
+    "unchanged_public_422_body": true,
+    "schema_signature_and_idempotence_unchanged": true
+  },
+  "validation": {
+    "backend_selected_passed": 108,
+    "new_diagnostic_cases_passed": 14,
+    "ruff_E9_F": true,
+    "diff_check": true,
+    "frontend_changed": false,
+    "full_suite_green_claimed": false,
+    "new_signed_live_attempt_verified": false
+  },
+  "deployment": {
+    "backend": "x2oghhfgs3956ynyvhrjhwhu",
+    "commit": "8eb7c22",
+    "state": "rollout_completed",
+    "healthy_observed_utc": "2026-11-28T17:22:13Z",
+    "rollout_complete_utc": "2026-11-28T17:22:21Z",
+    "duration": "4m23s",
+    "frontend_status": "sin cambios de código de interfaz"
+  },
+  "new_registration_financial_posts_signed_requests": 0,
+  "new_pdf_or_payment_operations": 0,
+  "phase_acceptances_changed": false,
+  "contains_customer_identifiers_or_received_values": false
+}

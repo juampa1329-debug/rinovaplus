@@ -1,0 +1,248 @@
+{
+  "nodes": [
+    {
+      "id": "siie_validation_20261128_doc0",
+      "label": "SIIE: diagnóstico mínimo de rechazos del webhook — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "Fuente completa leída hasta EOF; resultados y límites nativos preservados.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph5",
+      "label": "El titular solicita identificar únicamente la ruta y el código del validador de una inscripción de Test rechazada con HT",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 5",
+      "rationale": "El titular solicita identificar únicamente la ruta y el código del validador de una inscripción de Test rechazada con HTTP422. Los valores recibidos, cuerpo, datos personales, claves, firmas e identificadores no forman parte de esta evidencia pública. La consulta nativa de logs filtrada a SIIE no mostró ese detalle; la revisión del código de la versión desplegada confirmó que se descartaba al convertir cualquier fallo de validación a `siie_webhook_invalid_event`. La búsqueda acotada no acredita un censo de todos los logs, pero esa captura del código explica por qué no puede recuperarse retrospectivamente la ruta desde el error genérico.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph7",
+      "label": "La reproducción local anterior del objeto enmascarado, con teléfono y correo sintéticos de formato válido y la misma lon",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 7",
+      "rationale": "La reproducción local anterior del objeto enmascarado, con teléfono y correo sintéticos de formato válido y la misma longitud, produjo `occurred_at` / `value_error` al aplicar la regla de fecha futura. Esto es evidencia de una reproducción en ese momento, no el log del último intento comunicado ni una validación de los valores reales de teléfono y correo. El validador depende del reloj: una misma fecha puede dejar de ser futura más tarde. No se asigna retrospectivamente esa causa a un intento diferente sólo por compartir HTTP422.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph11",
+      "label": "8eb7c22 añade `siie_webhook_invalid_field field=<ruta> code=<código>` únicamente después de verificar la firma de la pet",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 11",
+      "rationale": "8eb7c22 añade `siie_webhook_invalid_field field=<ruta> code=<código>` únicamente después de verificar la firma de la petición. La respuesta externa sigue siendo HTTP422 con `{\"detail\":\"siie_webhook_invalid_event\"}`. Ni la firma, su tolerancia de300segundos, el esquema, la fecha máxima futura de5minutos, la idempotencia, las referencias, los límites ni la condición de confirmar almacenamiento antes del acuse se amplían.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph13",
+      "label": "Las rutas proceden exclusivamente de los nombres estáticos de Event/Person y del índice válido0–17 de `documentos`. Nomb",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 13",
+      "rationale": "Las rutas proceden exclusivamente de los nombres estáticos de Event/Person y del índice válido0–17 de `documentos`. Nombres desconocidos se representan por `$` o `persona.$`: una clave inventada podría contener datos privados o instrucciones de log, por eso no se copia. Sólo se emiten códigos de una lista fija; los demás se convierten a `invalid_field`. Nunca se registra el error completo, `msg`, `ctx`, `input`, valor, excepción textual, UUID de evento, documento o identidad. Se limita a16errores por petición; no se incluyen valores ni conteos de datos del formulario.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph15",
+      "label": "JSON malformado, claves duplicadas y constantes no finitas se diagnostican como `$` / `invalid_json`. Las referencias ad",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 15",
+      "rationale": "JSON malformado, claves duplicadas y constantes no finitas se diagnostican como `$` / `invalid_json`. Las referencias adicionales nulas exigidas por el tipo de evento se diagnostican con la ruta estática correspondiente y `missing_reference`; mantienen el mismo rechazo externo de antes. Esos códigos sirven para localizar el problema, no acreditan un registro aceptado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph19",
+      "label": "108 pruebas focalizadas pasan, incluidas14nuevas del diagnóstico: rutas exactas, índices de lista, tipos, referencia nul",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 19",
+      "rationale": "108 pruebas focalizadas pasan, incluidas14nuevas del diagnóstico: rutas exactas, índices de lista, tipos, referencia nula, correo/teléfono inválidos, fecha futura, claves duplicadas, nombres desconocidos, volumen acotado y ausencia de diagnóstico de campos antes de autenticar la firma. Se conserva el cuerpo HTTP422 exacto y no se accede a almacenamiento para eventos inválidos. La selección incluye firma, inscripción, deduplicación y piloto financiero. Ruff E9/F y diff check pasan. No cambió frontend y no se repite su suite por este cambio exclusivo del backend; no se afirma suite completa ni prueba conjunta remota aceptada.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph21",
+      "label": "Los cambios productivos concurrentes de seguimientos y contención se incorporaron por fast-forward hasta25681d5 antes de",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 21",
+      "rationale": "Los cambios productivos concurrentes de seguimientos y contención se incorporaron por fast-forward hasta25681d5 antes de este cambio; permanecen intactos. El esquema entregado al desarrollador es una extracción separada y no autoriza otra inscripción, reactivar escrituras financieras, fabricar eventos ni repetir un POST incierto.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph25",
+      "label": "Despliegue de8eb7c22 verificado: backend `x2oghhfgs3956ynyvhrjhwhu`, saludable 2026-11-28T17:22:13Z, rollout completo 20",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 25",
+      "rationale": "Despliegue de8eb7c22 verificado: backend `x2oghhfgs3956ynyvhrjhwhu`, saludable 2026-11-28T17:22:13Z, rollout completo 2026-11-28T17:22:21Z. Frontend automático sin cambios de interfaz: sin cambios de código de interfaz. Detalle en `artifacts/live/siie-validation-diagnostics-20261128.json`. No se envió un evento firmado desde este equipo ni se leyó el secreto para generar uno.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph27",
+      "label": "El diagnóstico nuevo no reconstruye fallos históricos. SIIE debe corregir los datos desde su fuente y revisar/reintentar",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 27",
+      "rationale": "El diagnóstico nuevo no reconstruye fallos históricos. SIIE debe corregir los datos desde su fuente y revisar/reintentar el mismo evento autorizado de la inscripción existente, con firma y timestamp nuevos, sin otra inscripción. Si vuelve a haber422, el operador de RinovaPlus podrá comunicar sólo ruta y código del nuevo intento. Si llega200, corroborar los cuatro IDs y documento en Test, revisar vínculo con el remitente auténtico y obtener elección expresa de plan antes del flujo de volante/PDF. No hay todavía nuevo acuse200, PDF ni entrega financiera acreditados por esta intervención.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_paragraph29",
+      "label": "Grafo offline de fuentes y AST actualizado sin nominales ni valores recibidos, separado de memoria CRM. P23 conserva0/9 ",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 29",
+      "rationale": "Grafo offline de fuentes y AST actualizado sin nominales ni valores recibidos, separado de memoria CRM. P23 conserva0/9 y las demás aceptaciones no cambian. Sin DDL, seeds, servicios, nuevos modelos, mensajes manuales, operaciones SIIE de negocio, pagos, nuevas autorizaciones de promoción, correo o apagado.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_validation_20261128_doc1",
+      "label": "Evidencia mínima del diagnóstico de validación SIIE",
+      "file_type": "document",
+      "source_file": "artifacts/live/siie-validation-diagnostics-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\"cut\": \"2026-11-28 America/Bogota\", \"implementation\": \"8eb7c22\", \"prior_runtime_observed\": \"c7b99de\", \"concurrent_changes_preserved_through\": \"25681d5\", \"prior_validator_retained_field_details\": false, \"bounded_native_log_search_found_field_details\": false, \"historical_local_reproduction\": {\"field\": \"occurred_at\", \"code\": \"value_error\", \"latest_reported_attempt_live_cause_confirmed\": false, \"synthetic_valid_format_substitutions\": [\"persona.celular\", \"persona.correo\"]}, \"diagnostics\": {\"signature_verified_before_field_diagnostics\": true, \"fixed_paths_and_codes_only\": true, \"unknown_names_redacted\": true, \"max_errors_per_request\": 16, \"input_values_or_ids_logged\": false, \"payload_msg_ctx_exception_key_signature_logged\": false, \"unchanged_public_422_body\": true, \"schema_signature_and_idempotence_unchanged\": true}, \"validation\": {\"backend_selected_passed\": 108, \"new_diagnostic_cases_passed\": 14, \"ruff_E9_F\": true, \"diff_check\": true, \"frontend_changed\": false, \"full_suite_green_claimed\": false, \"new_signed_live_attempt_verified\": false}, \"deployment\": {\"backend\": \"x2oghhfgs3956ynyvhrjhwhu\", \"commit\": \"8eb7c22\", \"state\": \"rollout_completed\", \"healthy_observed_utc\": \"2026-11-28T17:22:13Z\", \"rollout_complete_utc\": \"2026-11-28T17:22:21Z\", \"duration\": \"4m23s\", \"frontend_status\": \"sin cambios de código de interfaz\"}, \"new_registration_financial_posts_signed_requests\": 0, \"new_pdf_or_payment_operations\": 0, \"phase_acceptances_changed\": false, \"contains_customer_identifiers_or_received_values\": false}",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph11",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph13",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph15",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph19",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph21",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph25",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph27",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_paragraph29",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_validation_20261128_doc0",
+      "target": "siie_validation_20261128_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
+      "source_location": "Línea 1",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md": 29,
+    "artifacts/live/siie-validation-diagnostics-20261128.json": 49
+  },
+  "source_sha256": {
+    "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md": "33a43abf9a3a7d70b9f0e53e31c8ad7157df9c8b4dbbf2c80b3a5f0a6d1a78a2",
+    "artifacts/live/siie-validation-diagnostics-20261128.json": "5c7ec923b94d86a7f2348c4781037cb473f96b37e9b2c78f41e765aa3a1fa3f6"
+  },
+  "_origin": "semantic",
+  "extraction_note": "Relectura completa hasta EOF por el agente principal. Texto íntegro de cada párrafo, evidencia agregada sin datos privados; sin modelos externos ni memoriaCRM."
+}
