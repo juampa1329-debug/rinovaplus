@@ -32,7 +32,11 @@ type Flow = {
     programName: string;
     periodLabel: string;
   };
-  binding?: { bindingId: string; expiresAtUtc: string };
+  binding?: {
+    bindingId: string;
+    expiresAtUtc: string;
+    conversationId?: string;
+  };
   plans?: { options: Option[] };
   plan_readiness?: {
     state: "ready" | "configuration_required";
@@ -47,6 +51,12 @@ type Flow = {
   payment?: { state: string };
 };
 const prefix = "siie-registration/preicfes";
+type ChoiceMessage = {
+  id: string;
+  body: string;
+  direction: string;
+  createdAt: string;
+};
 const money = (value: number) =>
   new Intl.NumberFormat("es-CO").format(value) + " pesos";
 
@@ -69,10 +79,15 @@ export function SiiePreicfes({
   const [reviewed, setReviewed] = useState(false);
   const [option, setOption] = useState("");
   const [choice, setChoice] = useState("");
+  const [choiceMessages, setChoiceMessages] = useState<ChoiceMessage[]>([]);
   const [installment, setInstallment] = useState("");
   const retained = useRef<{ signature: string; id: string } | null>(null);
   const load = async (id: string) => {
     const value = await call<Flow>(`${prefix}/${id}`);
+    if (value.id !== work?.id) {
+      setChoice("");
+      setChoiceMessages([]);
+    }
     setWork(value);
     return value;
   };
@@ -395,6 +410,64 @@ export function SiiePreicfes({
                     </ul>
                   </div>
                 ))}
+              <Button
+                variant="secondary"
+                disabled={
+                  task.busy ||
+                  !editable ||
+                  !work.environment_current ||
+                  !work.binding?.conversationId
+                }
+                onClick={() =>
+                  void task.run(async () => {
+                    const page = await call<{ items: ChoiceMessage[] }>(
+                      `workspace/conversations/${work.binding!.conversationId}/messages`,
+                    );
+                    setChoiceMessages(
+                      page.items
+                        .filter(
+                          (v) => v.direction === "incoming" && v.body.trim(),
+                        )
+                        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+                        .slice(0, 25),
+                    );
+                  })
+                }
+              >
+                Ver mensajes de elección del chat
+              </Button>
+              {choiceMessages.length > 0 && (
+                <div className="field">
+                  <label htmlFor="siie-finance-choice-message">
+                    Mensaje recibido que confirma el plan
+                  </label>
+                  <select
+                    id="siie-finance-choice-message"
+                    value={
+                      choiceMessages.some((v) => v.id === choice) ? choice : ""
+                    }
+                    onChange={(e) => {
+                      setChoice(e.target.value);
+                      setReviewed(false);
+                    }}
+                  >
+                    <option value="">
+                      Selecciona después de revisar el mensaje
+                    </option>
+                    {choiceMessages.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {new Date(v.createdAt).toLocaleString("es-CO")} ·{" "}
+                        {v.body.slice(0, 180)}
+                      </option>
+                    ))}
+                  </select>
+                  {choiceMessages.find((v) => v.id === choice) && (
+                    <blockquote>
+                      {choiceMessages.find((v) => v.id === choice)!.body}
+                    </blockquote>
+                  )}
+                </div>
+              )}
               <Field
                 label="ID del mensaje de elección expresa"
                 id="siie-finance-choice"

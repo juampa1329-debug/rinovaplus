@@ -132,3 +132,66 @@ it("reloads bounded readiness after a rejected quote and removes stale selectabl
     "siie-registration/preicfes/fixture",
   ]);
 });
+
+it("lets an operator review a real incoming choice from the bound chat without writing", async () => {
+  mock.call
+    .mockResolvedValueOnce({
+      id: "fixture",
+      revision: 1,
+      state: "confirmed",
+      environment,
+      environment_current: true,
+      writes_enabled: false,
+      binding: {
+        bindingId: "binding",
+        expiresAtUtc: "2099-01-01T00:00:00Z",
+        conversationId: "bound-chat",
+      },
+      plans: { options: [] },
+    })
+    .mockResolvedValueOnce({
+      items: [
+        {
+          id: "incoming-choice",
+          direction: "incoming",
+          body: "Elijo financiado",
+          createdAt: "2026-11-28T13:00:00Z",
+        },
+        {
+          id: "outgoing",
+          direction: "outgoing",
+          body: "Elige un plan",
+          createdAt: "2026-11-28T12:59:00Z",
+        },
+      ],
+    });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  await screen.findByRole("button", {
+    name: "Ver mensajes de elección del chat",
+  });
+  fireEvent.click(
+    screen.getByRole("button", { name: "Ver mensajes de elección del chat" }),
+  );
+  const messages = await screen.findByLabelText(
+    "Mensaje recibido que confirma el plan",
+  );
+  expect(
+    screen.queryByRole("option", { name: /Elige un plan/ }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(messages, { target: { value: "incoming-choice" } });
+  expect(
+    screen.getByLabelText("ID del mensaje de elección expresa"),
+  ).toHaveValue("incoming-choice");
+  expect(
+    screen.getByRole("button", { name: "Asignar plan confirmado" }),
+  ).toBeDisabled();
+  expect(mock.call.mock.calls.map((v) => v[0])).toEqual([
+    "siie-registration/preicfes/fixture",
+    "workspace/conversations/bound-chat/messages",
+  ]);
+  expect(mock.call.mock.calls.every((v) => v.length === 1)).toBe(true);
+});
