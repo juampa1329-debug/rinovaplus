@@ -134,6 +134,8 @@ def guard(c, s, run, *, for_send=False, ignore_state=False, reviewed_actor=None)
             raise HTTPException(409, "campaign_trigger_changed")
     p = person(c, s, str(run["IdentityId"]))
     context = json.loads(run["Context"])
+    if context.get("source_campaign_queue_id"):
+        p["SourceCampaignQueueId"] = context["source_campaign_queue_id"]
     current = snapshot(p)
     for field, reason in [
         ("canonical_contact", "campaign_identity_changed"),
@@ -180,12 +182,19 @@ def fence(c, s, campaign_id):
     guard(c, s, run, for_send=True)
 
 
-def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False):
+def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False, source_queue_id=None):
     if record["Kind"] not in {"campaign", "flow"} or record["State"] != "active":
         raise HTTPException(409, "campaign_active_flow_required")
     doc = json.loads(record["Document"])
     authority(c, s, record)
     p = person(c, s, identity)
+    from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase
+    origin = None
+    if campaign_origin(doc):
+        origin = anchor(c, s, doc, p, source_queue_id)
+        if not origin:
+            return {"identity_id": identity, "enrolled": False, "reason": "campaign_delivered_without_reply_required"}
+        p["SourceCampaignQueueId"] = str(origin["QueueId"])
     excluded = reasons(c, s, doc, p)
     if excluded:
         return {"identity_id": identity, "enrolled": False, "reason": excluded[0]}
@@ -265,8 +274,13 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False)
     id = str(uuid4())
     due = max(now(), scheduled(doc["scheduled_local"], doc["timezone"]) or now())
     due = next_allowed(due, doc["quiet_hours"])
+    initial_step, context = 0, snapshot(p)
+    if origin:
+        initial_step, due = entry_phase(origin["ObservedAt"])
+        due = next_allowed(max(due, scheduled(doc["scheduled_local"], doc["timezone"]) or due), doc["quiet_hours"])
+        context.update(source_campaign_queue_id=str(origin["QueueId"]), source_delivered_at=origin["ObservedAt"].isoformat())
     c.execute(
-        "INSERT crm_campaign8.Enrollment(InstitutionId,EnrollmentId,FlowId,VersionNo,FlowEpoch,TriggerId,TriggerVersion,IdentityId,ContactId,CanonicalContactId,ConversationId,EntryKey,Variant,State,StepIndex,DueAt,Context) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',0,?,?)",
+        "INSERT crm_campaign8.Enrollment(InstitutionId,EnrollmentId,FlowId,VersionNo,FlowEpoch,TriggerId,TriggerVersion,IdentityId,ContactId,CanonicalContactId,ConversationId,EntryKey,Variant,State,StepIndex,DueAt,Context) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?)",
         institution(s),
         id,
         record["RecordId"],
@@ -280,8 +294,9 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False)
         p["ConversationId"],
         entry_key,
         variant,
+        initial_step,
         due,
-        packed(snapshot(p)),
+        packed(context),
     )
     event(
         c,
@@ -290,6 +305,8 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False)
         {
             "variant": variant,
             "source_key": entry_key,
+            "initial_step": initial_step,
+            "prior_milestones_skipped": initial_step > 0,
             "version": record["CurrentVersion"],
         },
         record=str(record["RecordId"]),
@@ -632,6 +649,8 @@ def observe_contact(c, s, id):
 class Worker:
     def __init__(self, settings, gateway=None):
         self.settings = settings
+        self.inactivity_after = {}
+        self.review_after = None
         if getattr(settings, "postgres_profile", False) and not getattr(settings, "postgres_deployment", False):
             from app.institutional.postgres_rehearsal import network_disabled
 
@@ -727,7 +746,7 @@ class Worker:
             )
         return True
 
-    def triggers(self, c):
+    def triggers(self, c, *, discover=False, signal_id=None):
         active = rows(
             c,
             "SELECT TOP(101) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='trigger' AND State='active' ORDER BY RecordId",
@@ -737,9 +756,14 @@ class Worker:
             raise HTTPException(413, "campaign_trigger_scope_limit")
         signals = rows(
             c,
-            "SELECT TOP(100) e.* FROM crm_campaign8.Event e WHERE e.InstitutionId=? AND e.Kind='signal' AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event done WHERE done.InstitutionId=e.InstitutionId AND done.Kind='signal_complete' AND JSON_VALUE(done.Document,'$.signal_id')=LOWER(CONVERT(varchar(36),e.EventId))) AND EXISTS(SELECT 1 FROM crm_campaign8.Record t WHERE t.InstitutionId=e.InstitutionId AND t.Kind='trigger' AND t.State='active' AND t.ApprovedAt<=e.CreatedAt AND JSON_VALUE(t.Document,'$.event_type')=JSON_VALUE(e.Document,'$.type') AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event checked WHERE checked.InstitutionId=e.InstitutionId AND checked.RecordId=t.RecordId AND checked.Kind='trigger_checked' AND JSON_VALUE(checked.Document,'$.signal_id')=LOWER(CONVERT(varchar(36),e.EventId)) AND JSON_VALUE(checked.Document,'$.trigger_version')=CONVERT(varchar(20),t.CurrentVersion))) ORDER BY e.CreatedAt,e.EventId",
+            "SELECT TOP(8) e.* FROM crm_campaign8.Event e WHERE e.InstitutionId=? AND e.Kind='signal' "
+            + ("AND e.EventId=? " if signal_id else "")
+            + "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event done WHERE done.InstitutionId=e.InstitutionId AND done.Kind='signal_complete' AND JSON_VALUE(done.Document,'$.signal_id')=LOWER(CONVERT(varchar(36),e.EventId))) AND EXISTS(SELECT 1 FROM crm_campaign8.Record t WHERE t.InstitutionId=e.InstitutionId AND t.Kind='trigger' AND t.State='active' AND t.ApprovedAt<=e.CreatedAt AND JSON_VALUE(t.Document,'$.event_type')=JSON_VALUE(e.Document,'$.type') AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event checked WHERE checked.InstitutionId=e.InstitutionId AND checked.RecordId=t.RecordId AND checked.Kind='trigger_checked' AND JSON_VALUE(checked.Document,'$.signal_id')=LOWER(CONVERT(varchar(36),e.EventId)) AND JSON_VALUE(checked.Document,'$.trigger_version')=CONVERT(varchar(20),t.CurrentVersion))) ORDER BY e.CreatedAt,e.EventId",
             institution(self.settings),
+            *((signal_id,) if signal_id else ()),
         )
+        if discover:
+            return [str(x["EventId"]) for x in signals]
         for signal in signals:
             value = json.loads(signal["Document"])
             eligible = sorted(
@@ -800,9 +824,14 @@ class Worker:
                                 ),
                                 trigger=trigger,
                                 controlled=self.controlled,
+                                source_queue_id=value.get("inactivity_queue_id"),
                             )
                 except HTTPException as error:
                     result = {"enrolled": False, "reason": str(error.detail)}
+                if result.get("reason") == "campaign_active_scope_limit":
+                    # Leave this signal pending; capacity is not a permanent
+                    # rejection and must not starve already-due executions.
+                    return
                 result.update(
                     signal_id=uid(str(signal["EventId"])),
                     trigger_version=trigger["CurrentVersion"],
@@ -836,85 +865,62 @@ class Worker:
             observe_identity(c, self.settings, uid(str(row["IdentityId"])))
 
     def inactivity(self, c, *, discover=False, queue_id=None, trigger_id=None):
-        from app.institutional.campaign_replacement import silence
+        from app.institutional.campaign_inactivity import frontier, eligible_job
 
         discovered = []
-        triggers = rows(
-            c,
-            "SELECT TOP(101) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='trigger' AND State='active' AND JSON_VALUE(Document,'$.event_type')='inactivity'"
-            + (" AND RecordId=?" if trigger_id else ""),
+        if not queue_id and c.execute(
+            "SELECT COUNT(*) FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND State IN('waiting','queued','paused','uncertain')",
             institution(self.settings),
-            *((trigger_id,) if trigger_id else ()),
-        )
+        ).fetchval() >= 500:
+            return discovered
+        triggers = rows(c,
+            "SELECT TOP(101) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='trigger' "
+            "AND State='active' AND JSON_VALUE(Document,'$.event_type')='inactivity'"
+            + (" AND RecordId=?" if trigger_id else "") + " ORDER BY RecordId",
+            institution(self.settings), *((trigger_id,) if trigger_id else ()))
         if len(triggers) > 100:
             raise HTTPException(413, "campaign_trigger_scope_limit")
         for trigger in triggers:
             doc = json.loads(trigger["Document"])
             flow = get(c, self.settings, doc["flow_id"])
             flowdoc = json.loads(flow["Document"])
+            if flow["State"] != "active" or flow["CurrentVersion"] != doc["flow_version"]:
+                continue
             try:
                 authority(c, self.settings, trigger)
                 authority(c, self.settings, flow)
             except HTTPException:
                 continue
-            job = one(
-                c,
-                "SELECT TOP(1) q.QueueId,q.IdentityId,MIN(receipt.CreatedAt) AS ObservedAt "
-                "FROM crm_channels2.SendJob q JOIN crm_channels2.ExternalIdentity i "
-                "ON i.InstitutionId=q.InstitutionId AND i.IdentityId=q.IdentityId "
-                "JOIN crm_channels2.WebhookEvent receipt ON receipt.InstitutionId=q.InstitutionId "
-                "AND receipt.IntegrationId=q.IntegrationId AND receipt.ProviderEventId COLLATE Latin1_General_100_BIN2=q.ExternalId "
-                "AND receipt.Kind='status' AND receipt.Status='processed' AND JSON_VALUE(receipt.Payload,'$.text') IN('sent','delivered','read') "
-                "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.State IN('sent','delivered','read') "
-                + ("AND q.QueueId=? " if queue_id else "")
-                # Necessary condition of the HAVING clause, applied before
-                # joining/grouping receipt history. New incoming messages
-                # cannot be inactivity candidates yet.
-                + "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=DATEADD(minute,?,SYSUTCDATETIME())) "
-                + ("AND i.LastIncomingAt IS NOT NULL AND EXISTS(SELECT 1 FROM crm_channels2.MessageRoute inbound JOIN crm.Message received ON received.MessageId=inbound.MessageId WHERE inbound.InstitutionId=q.InstitutionId AND inbound.IntegrationId=q.IntegrationId AND inbound.IdentityId=q.IdentityId AND inbound.ActorKind='external' AND received.Direction='incoming' AND received.CreatedAt<=q.CreatedAt) " if flowdoc.get("followup_only") else "")
-                + "AND NOT EXISTS(SELECT 1 FROM crm_channels2.SendJob newer JOIN crm.Message later ON later.MessageId=newer.MessageId JOIN crm.Message anchor ON anchor.MessageId=q.MessageId WHERE newer.InstitutionId=q.InstitutionId AND newer.IntegrationId=q.IntegrationId AND newer.IdentityId=q.IdentityId AND later.ConversationId=anchor.ConversationId AND later.Sequence>anchor.Sequence AND newer.State IN('queued','sending','uncertain','accepted','sent','delivered','read')) "
-                "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event link WHERE link.InstitutionId=q.InstitutionId AND link.Kind='native_chat' AND JSON_VALUE(link.Document,'$.queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
-                "AND NOT EXISTS(SELECT 1 FROM crm_broadcast7.Attempt a JOIN crm_broadcast7.Recipient r ON r.InstitutionId=a.InstitutionId AND r.RecipientId=a.RecipientId JOIN crm_campaign8.Step step ON step.InstitutionId=r.InstitutionId AND step.NativeCampaignId=r.CampaignId WHERE a.InstitutionId=q.InstitutionId AND a.QueueId=q.QueueId) "
-                # The same real receipt is never a new inactivity event merely
-                # because its trigger was versioned (e.g. a shorter closure).
-                "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event e WHERE e.InstitutionId=q.InstitutionId AND e.Kind='signal' AND (e.RecordId=? "
-                + ("OR EXISTS(SELECT 1 FROM crm_campaign8.Record t JOIN crm_campaign8.Record f ON f.InstitutionId=t.InstitutionId AND LOWER(CONVERT(varchar(36),f.RecordId))=JSON_VALUE(t.Document,'$.flow_id') WHERE t.InstitutionId=e.InstitutionId AND t.RecordId=e.RecordId AND t.Kind='trigger' AND JSON_VALUE(f.Document,'$.integration_id')=LOWER(CONVERT(varchar(36),q.IntegrationId)) AND JSON_VALUE(f.Document,'$.followup_only')='true' AND JSON_VALUE(f.Document,'$.exit_on_response')='true' AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL) " if silence(flowdoc) else "")
-                + ") AND JSON_VALUE(e.Document,'$.inactivity_queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
-                "GROUP BY q.QueueId,q.IdentityId,i.LastIncomingAt HAVING MIN(receipt.CreatedAt)<=DATEADD(minute,?,SYSUTCDATETIME()) "
-                "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=MIN(receipt.CreatedAt)) ORDER BY MIN(receipt.CreatedAt),q.QueueId",
-                institution(self.settings),
-                flowdoc["integration_id"],
-                *((queue_id,) if queue_id else ()),
-                -doc["idle_minutes"],
-                trigger["RecordId"],
-                -doc["idle_minutes"],
-            )
+            if queue_id:
+                ids = [queue_id]
+            else:
+                cursor_key = (str(trigger["RecordId"]), trigger["CurrentVersion"])
+                batch = frontier(c, self.settings, flowdoc, self.inactivity_after.get(cursor_key))
+                self.inactivity_after[cursor_key] = ((batch[-1]["CreatedAt"], str(batch[-1]["QueueId"]))
+                                                    if batch else None)
+                ids = [str(row["QueueId"]) for row in batch]
+            job = eligible_job(c, self.settings, flowdoc, {**doc, "RecordId": trigger["RecordId"]}, ids)
             if job:
                 if discover:
+                    self.inactivity_after[cursor_key] = (job["CreatedAt"], str(job["QueueId"]))
                     discovered.append((str(trigger["RecordId"]), str(job["QueueId"])))
                     continue
                 p = person(c, self.settings, uid(str(job["IdentityId"])))
-                event(
-                    c,
-                    self.settings,
-                    "signal",
-                    {
-                        "type": "inactivity",
-                        "identity_id": uid(str(job["IdentityId"])),
-                        "context": snapshot(p),
-                        "text": p["IncomingText"],
-                        "inactivity_queue_id": uid(str(job["QueueId"])),
-                        "trigger_version": trigger["CurrentVersion"],
-                        "sent_observed_at": job["ObservedAt"].isoformat(),
-                    },
-                    record=str(trigger["RecordId"]),
-                    source=key(
-                        "inactivity",
-                        trigger["RecordId"],
-                        trigger["CurrentVersion"],
-                        job["QueueId"],
-                    ),
-                )
+                # Match the actual target before emitting a signal for it;
+                # a general/advanced trigger must not claim another program.
+                if not matches(p, doc["conditions"]):
+                    continue
+                denied = reasons(c, self.settings, flowdoc, p)
+                if denied:
+                    continue
+                event(c, self.settings, "signal", {
+                    "type": "inactivity", "identity_id": uid(str(job["IdentityId"])),
+                    "context": snapshot(p), "text": p["IncomingText"],
+                    "inactivity_queue_id": uid(str(job["QueueId"])),
+                    "trigger_version": trigger["CurrentVersion"],
+                    "sent_observed_at": job["ObservedAt"].isoformat(),
+                }, record=str(trigger["RecordId"]),
+                   source=key("inactivity", trigger["RecordId"], trigger["CurrentVersion"], job["QueueId"]))
         return discovered
 
     def review_pending(self):
@@ -926,11 +932,12 @@ class Worker:
                 return False
             pending = rows(
                 c,
-                "SELECT TOP(501) * FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND State IN('waiting','queued') ORDER BY DueAt,EnrollmentId",
+                "SELECT TOP(12) * FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND State IN('waiting','queued')"
+                + (" AND EnrollmentId>?" if self.review_after else "") + " ORDER BY EnrollmentId",
                 institution(self.settings),
+                *((self.review_after,) if self.review_after else ()),
             )
-            if len(pending) > 500:
-                raise HTTPException(413, "campaign_active_scope_limit")
+            self.review_after = str(pending[-1]["EnrollmentId"]) if len(pending) == 12 else None
         for selected in pending:
             with transaction(self.settings, True, anonymous=True) as c:
                 if not enabled(c, self.settings):
@@ -983,6 +990,15 @@ class Worker:
                                 return
                             work(c, trigger_id=trigger_id, queue_id=queue_id)
                     continue
+                if work == self.triggers:
+                    with transaction(self.settings, anonymous=True) as c:
+                        signals = work(c, discover=True) if enabled(c, self.settings) else []
+                    for signal_id in signals:
+                        with transaction(self.settings, True, anonymous=True) as c:
+                            if not enabled(c, self.settings):
+                                return
+                            work(c, signal_id=signal_id)
+                    continue
                 with transaction(self.settings, True, anonymous=True) as c:
                     if not enabled(c, self.settings):
                         return
@@ -991,7 +1007,15 @@ class Worker:
     def once(self):
         if self.review_pending():
             return True
-        self.maintenance()
+        try:
+            self.maintenance()
+        except HTTPException as error:
+            if error.status_code != 503:
+                raise
+            # A failed read/discovery transaction has rolled back. Due work
+            # still gets its own full, live send guard and writer transaction.
+            import logging
+            logging.getLogger(__name__).warning("campaign_discovery_retry_required")
         with transaction(self.settings, True, anonymous=True) as c:
             if not enabled(c, self.settings):
                 return False
@@ -1027,12 +1051,28 @@ class Worker:
             )
             definition = doc["steps"][run["StepIndex"]]
             if not step:
+                from app.institutional.campaign_inactivity import campaign_origin, entry_phase
+                context = json.loads(run["Context"])
+                if campaign_origin(doc) and definition["kind"] == "send" and context.get("source_delivered_at"):
+                    from datetime import datetime
+                    current_index, current_due = entry_phase(datetime.fromisoformat(context["source_delivered_at"]))
+                    if current_index > run["StepIndex"]:
+                        c.execute("UPDATE crm_campaign8.Enrollment SET StepIndex=?,DueAt=?,UpdatedAt=SYSUTCDATETIME() "
+                                  "WHERE InstitutionId=? AND EnrollmentId=? AND State='waiting' AND StepIndex=?",
+                                  current_index, next_allowed(current_due, doc["quiet_hours"]), institution(self.settings),
+                                  run["EnrollmentId"], run["StepIndex"])
+                        event(c, self.settings, "followup_milestones_skipped", dict(previous_step=run["StepIndex"],
+                              next_step=current_index, reason="elapsed_since_original_delivery"),
+                              record=str(record["RecordId"]), enrollment=str(run["EnrollmentId"]))
+                        return True
                 id = str(uuid4())
                 due = (
                     run["DueAt"] + timedelta(minutes=definition["wait_minutes"])
                     if definition["kind"] == "wait"
                     else run["DueAt"]
                 )
+                from app.institutional.campaign_inactivity import absolute_wait
+                due = absolute_wait(run, run["StepIndex"]) or due
                 c.execute(
                     "INSERT crm_campaign8.Step(InstitutionId,StepId,EnrollmentId,StepIndex,Kind,State,DueAt) VALUES(?,?,?,?,?,'waiting',?)",
                     institution(self.settings),

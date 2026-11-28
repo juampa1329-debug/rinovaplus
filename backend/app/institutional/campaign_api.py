@@ -43,8 +43,8 @@ def install(app, settings, gateway=None):
         return service.history(request.state.authority, uid(record), offset)
 
     @app.get("/api/institution/campaigns/{record}/preview")
-    def preview(request: Request, record: str):
-        return service.preview(request.state.authority, uid(record))
+    def preview(request: Request, record: str, offset: int = Query(default=0, ge=0, le=5000)):
+        return service.preview(request.state.authority, uid(record), offset)
 
     @app.post("/api/institution/campaigns/{record}/preflight")
     def preflight(request: Request, record: str, body: Command):

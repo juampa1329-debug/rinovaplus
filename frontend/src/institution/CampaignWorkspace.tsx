@@ -64,6 +64,7 @@ type Doc = {
   integration_id?: string;
   objective?: string;
   followup_only?: boolean;
+  followup_origin?: "conversation" | "delivered_campaign";
   contact_basis?: "marketing" | "customer_request";
   segment_id?: string | null;
   segment_version?: number;
@@ -143,6 +144,9 @@ type Preview = {
   total?: number;
   counts?: { matched: number; eligible: number; excluded: number };
   issues?: string[];
+  scope?: "page";
+  offset?: number;
+  next_offset?: number | null;
 };
 type Version = {
   version: number;
@@ -236,6 +240,12 @@ const labels: Record<string, string> = {
   conversation_closed: "Conversación cerrada",
   no_contact: "No contactar",
   genuine_incoming_required: "La persona aún no inició una conversación",
+  campaign_delivered_without_reply_required: "Se necesita entrega confirmada de la campaña y ninguna respuesta posterior",
+  campaign_delivered_scope_review_required: "Revisa los programas, la vigencia y el activador del seguimiento entregado",
+  campaign_delivered_existing_work_review_required: "Este recorrido ya tiene historial; conserva su avance antes de cambiar el origen",
+  delivered_campaign_followup_enabled: "Seguimiento habilitado desde campañas entregadas",
+  followup_milestones_skipped: "Se omitieron etapas ya vencidas sin enviar mensajes anteriores",
+  elapsed_since_original_delivery: "Tiempo transcurrido desde la entrega original",
   campaign_cadence_required: "Configura el intervalo de envío de esta cuenta",
   verified_connected_account_required:
     "Verifica y conecta la cuenta en Canales",
@@ -1093,11 +1103,16 @@ function Editor({
               onChange={(e) => update({ objective: e.target.value })}
             />
             <label>
-              <input type="checkbox" checked={doc.followup_only ?? false} onChange={(e) => update({ followup_only: e.target.checked, ...(!e.target.checked ? {contact_basis: "marketing" as const} : {}), ...(e.target.checked ? {exit_on_response: true, quiet_hours: {...doc.quiet_hours!, enabled: true}} : {}) })} />
-              Sólo seguimiento de personas que ya conversaron
+              <input type="checkbox" checked={doc.followup_only ?? false} onChange={(e) => update({ followup_only: e.target.checked, ...(!e.target.checked ? {contact_basis: "marketing" as const, followup_origin: "conversation" as const} : {}), ...(e.target.checked ? {exit_on_response: true, quiet_hours: {...doc.quiet_hours!, enabled: true}} : {}) })} />
+              {doc.followup_origin === "delivered_campaign" ? "Sólo seguimiento de campañas entregadas" : "Sólo seguimiento de personas que ya conversaron"}
             </label>
+            {doc.followup_only && <SelectField id="flow-followup-origin" label="Origen del seguimiento"
+              value={doc.followup_origin || "conversation"} options={[{value:"conversation",label:"Conversación iniciada por el contacto"},{value:"delivered_campaign",label:"Campaña entregada sin respuesta"}]}
+              onChange={e => update({followup_origin:e.target.value as "conversation" | "delivered_campaign", ...(e.target.value === "delivered_campaign" ? {contact_basis:"marketing" as const} : {})})} />}
             {doc.followup_only && <SelectField id="flow-contact-basis" label="Base del seguimiento" value={doc.contact_basis || "marketing"} options={[{value:"marketing",label:"Consentimiento de marketing vigente"},{value:"customer_request",label:"Solicitud del contacto dentro de la ventana del chat"}]} onChange={(e) => update({contact_basis: e.target.value as "marketing" | "customer_request"})} />}
-            {doc.followup_only && <Notice>Requiere una entrada real del contacto, modo IA y horario de silencio activo. La atención solicitada permite la plantilla CRM sólo durante 24 horas desde la última entrada real; el remarketing posterior conserva el consentimiento vigente. Una respuesta, baja o intervención humana detiene el flujo. Fuera de la ventana del canal se necesita una plantilla Meta aprobada para WhatsApp.</Notice>}
+            {doc.followup_only && <Notice>{doc.followup_origin === "delivered_campaign"
+              ? "Exige entrega confirmada de una campaña del programa, consentimiento vigente y ausencia de respuesta posterior. No exige conversación previa. Usa plantillas Meta aprobadas; respeta bajas, avances, atención humana, horario de silencio y vencimiento. Los tiempos se calculan desde la entrega original; las etapas ya vencidas no se envían juntas."
+              : "Requiere una entrada real del contacto, modo IA y horario de silencio activo. La atención solicitada permite la plantilla CRM sólo durante 24 horas desde la última entrada real; el remarketing posterior conserva el consentimiento vigente. Una respuesta, baja o intervención humana detiene el flujo. Fuera de la ventana del canal se necesita una plantilla Meta aprobada para WhatsApp."}</Notice>}
             <SelectField
               id="flow-segment"
               label="Segmento guardado"
@@ -1433,6 +1448,13 @@ function Editor({
                   ? `${preview.counts.eligible} elegibles · ${preview.counts.excluded} excluidos · ${preview.counts.matched} evaluados`
                   : `${preview.total || 0} contactos coinciden`}
               </p>
+              {preview.scope === "page" && <p className="campaign-hint">Resultados de esta página; no es el total de personas elegibles. Revisa las siguientes páginas para consultar más contactos.</p>}
+              {preview.scope === "page" && <div className="institution-actions">
+                <Button variant="quiet" disabled={task.busy || !preview.offset}
+                  onClick={() => void task.run(async () => setPreview(await call<Preview>(`campaigns/${id}/preview?offset=${Math.max(0,(preview.offset || 0)-25)}`)), "Página de audiencia consultada.")}>Audiencia anterior</Button>
+                <Button variant="quiet" disabled={task.busy || preview.next_offset == null}
+                  onClick={() => void task.run(async () => setPreview(await call<Preview>(`campaigns/${id}/preview?offset=${preview.next_offset}`)), "Página de audiencia consultada.")}>Siguiente página de audiencia</Button>
+              </div>}
               {preview.issues?.map((v) => (
                 <Notice key={v} error>
                   {label(v)}
@@ -1558,6 +1580,15 @@ function Editor({
             >
               Activar
             </Button>
+            {kind === "flow" && initial.state === "active" && doc.followup_only &&
+              doc.followup_origin !== "delivered_campaign" && !!doc.entry_conditions?.program_ids?.length &&
+              !doc.entry_conditions?.followup_states?.length && doc.steps?.length === 5 && (
+              <Button variant="secondary"
+                disabled={dirty || !review || !preflight?.valid || !canSend || task.busy || assetBusy}
+                onClick={() => action("enable_delivered_campaign_followup")}>
+                Incluir campañas entregadas sin conversación previa
+              </Button>
+            )}
             {kind === "flow" && initial.state === "active" && doc.followup_only &&
               !doc.entry_conditions?.followup_states?.length && doc.steps?.length === 7 &&
               (doc.steps[5].wait_minutes || 0) > 6480 && (

@@ -23,6 +23,62 @@ def reviewed(record, actor):
                 ActorSessionId=actor["SessionId"])
 
 
+def enable_delivered_campaign(c, s, target, actor, body, *, controlled=False):
+    """Reviewed change of an unused program flow; never retire or replay old work."""
+    dst = json.loads(target["Document"])
+    programs = set(dst.get("entry_conditions", {}).get("program_ids", []))
+    expiry = scheduled(dst.get("expires_local"), dst.get("timezone", "America/Bogota"))
+    if (target["Kind"] != "flow" or target["State"] != "active" or not shape(dst) or not programs
+            or dst.get("followup_origin", "conversation") != "conversation"
+            or dst.get("contact_basis") != "marketing" or dst.get("channel") != "whatsapp"
+            or not expiry or expiry <= now()
+            or any(not dst["steps"][i].get("meta_template_id") or dst["steps"][i].get("crm_template_id") for i in (0, 2, 4))):
+        raise HTTPException(409, "campaign_delivered_scope_review_required")
+    pre = one(c, "SELECT * FROM crm_campaign8.Event WHERE InstitutionId=? AND EventId=? "
+              "AND RecordId=? AND Kind='preflight'", institution(s), str(body.preflight_id), target["RecordId"])
+    expected = dict(actor=actor["UserId"], session=actor["SessionId"], auth_version=actor["AuthVersion"],
+                    record_revision=target["Revision"], record_hash=key(target["Document"]), issues=[])
+    if not pre or pre["CreatedAt"] < now() - timedelta(minutes=10) or json.loads(pre["Document"]) != expected:
+        raise HTTPException(409, "campaign_preflight_required")
+    if one(c, "SELECT TOP(1) EnrollmentId FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND FlowId=?",
+           institution(s), target["RecordId"]):
+        raise HTTPException(409, "campaign_delivered_existing_work_review_required")
+    bound = rows(c, "SELECT TOP(2) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='trigger' "
+                 "AND State='active' AND JSON_VALUE(Document,'$.flow_id')=?",
+                 institution(s), str(target["RecordId"]).lower())
+    if len(bound) != 1:
+        raise HTTPException(409, "campaign_delivered_scope_review_required")
+    trigger, = bound
+    td = json.loads(trigger["Document"])
+    if (td["flow_version"] != target["CurrentVersion"] or td["event_type"] != "inactivity"
+            or td["idle_minutes"] != 480 or td["channel"] != "whatsapp"
+            or set(td["conditions"].get("program_ids", [])) != programs
+            or td["conditions"].get("followup_states")):
+        raise HTTPException(409, "campaign_delivered_scope_review_required")
+    for flow in rows(c, "SELECT TOP(501) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='flow' AND State='active'",
+                     institution(s)):
+        other = json.loads(flow["Document"])
+        if (flow["RecordId"] != target["RecordId"] and silence(other) and other["integration_id"] == dst["integration_id"]
+                and not other.get("entry_conditions", {}).get("program_ids")
+                and programs - set(other.get("entry_conditions", {}).get("excluded_program_ids", []))):
+            raise HTTPException(409, "campaign_exclusive_followup_required")
+    for record in (target, trigger):
+        authority(c, s, reviewed(record, actor))
+    dst["followup_origin"] = "delivered_campaign"
+    td["flow_version"] = target["CurrentVersion"] + 1
+    version(c, s, target, document("flow", dst), actor, body)
+    version(c, s, trigger, document("trigger", td), actor, body)
+    for record in (target, trigger):
+        if issues(c, s, get(c, s, str(record["RecordId"])), controlled=controlled):
+            raise HTTPException(409, "campaign_preflight_invalid")
+    result = public(get(c, s, str(target["RecordId"])))
+    event(c, s, "delivered_campaign_followup_enabled", dict(program_options=len(programs),
+          flow_version=target["CurrentVersion"] + 1, trigger_version=trigger["CurrentVersion"] + 1,
+          real_delivery_required=True, prior_inbound_required=False), record=str(target["RecordId"]),
+          actor=actor["UserId"], source=key("delivery-mode", body.operation_id))
+    return result
+
+
 def shape(doc):
     steps = doc.get("steps", [])
     return (silence(doc) and not doc.get("ab_test", {}).get("enabled")

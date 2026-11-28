@@ -90,6 +90,39 @@ function setup(
   return fetcher;
 }
 afterEach(() => vi.restoreAllMocks());
+it("switches an unused active program flow through an explicit reviewed delivery action", async () => {
+  const target = {...campaign,id:"scholarship",kind:"flow",name:"Beca Gastronomía",state:"active",version:5,
+    document:{...doc,followup_only:true,expires_local:"2026-12-17T23:59",entry_conditions:{program_ids:[7]},
+      steps:[{kind:"send"},{kind:"wait",wait_minutes:1680},{kind:"send"},{kind:"wait",wait_minutes:1440},{kind:"send"}]}};
+  const f=setup(p=>p.endsWith("/campaigns")?ok({items:[target]}):
+    p.endsWith("/preflight")?ok({id:"pf",valid:true,issues:[]}):
+    p.endsWith("/enable_delivered_campaign_followup")?ok({...target,version:6,document:{...target.document,followup_origin:"delivered_campaign"}}):undefined);
+  fireEvent.click(await screen.findByRole("button",{name:"Flujos"}));
+  fireEvent.click(await screen.findByRole("button",{name:/Beca Gastronomía/}));
+  const button=screen.getByRole("button",{name:"Incluir campañas entregadas sin conversación previa"});
+  expect(button).toBeDisabled();
+  fireEvent.click(screen.getByRole("button",{name:"Comprobar configuración"}));
+  await screen.findByText(/Configuración revisada/);
+  expect(button).toBeDisabled();
+  fireEvent.click(screen.getByLabelText("Revisé el contenido, las versiones y el alcance de esta acción"));
+  fireEvent.click(button);
+  await waitFor(()=>expect(f.mock.calls.some(([url,i])=>String(url).endsWith("/enable_delivered_campaign_followup")&&i?.method==="POST")).toBe(true));
+  expect(f.mock.calls.some(([,i])=>i?.method==="PUT")).toBe(false);
+  expect(f.mock.calls.some(([url])=>String(url).endsWith("/enroll")||String(url).endsWith("/retry"))).toBe(false);
+});
+
+it("pages audience checks and labels page counts without claiming a full total", async () => {
+  const f=setup(p=>p.endsWith("/preview")?ok({scope:"page",offset:0,next_offset:25,items:[],counts:{eligible:20,excluded:5,matched:25}}):
+    p.endsWith("/preview?offset=25")?ok({scope:"page",offset:25,next_offset:null,items:[],counts:{eligible:1,excluded:0,matched:1}}):undefined);
+  fireEvent.click(await screen.findByRole("button",{name:/Admisiones CBN/}));
+  fireEvent.click(screen.getByRole("button",{name:"Ver audiencia"}));
+  await screen.findByText(/Resultados de esta página/);
+  expect(screen.getByRole("button",{name:"Audiencia anterior"})).toBeDisabled();
+  fireEvent.click(screen.getByRole("button",{name:"Siguiente página de audiencia"}));
+  await screen.findByText("1 elegibles · 0 excluidos · 1 evaluados");
+  expect(screen.getByRole("button",{name:"Siguiente página de audiencia"})).toBeDisabled();
+  expect(f.mock.calls.some(([p])=>String(p).endsWith("/preview?offset=25"))).toBe(true);
+});
 it("activates a program journey through reviewed exclusive handover without a normal PUT or activation", async () => {
   const steps = [{kind:"send"},{kind:"wait",wait_minutes:1680},{kind:"send"},{kind:"wait",wait_minutes:1440},{kind:"send"}];
   const general = {...campaign,id:"general",kind:"flow",name:"General",state:"active",revision:8,version:5,

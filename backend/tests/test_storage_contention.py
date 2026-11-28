@@ -156,9 +156,10 @@ def test_campaign_maintenance_releases_lock_between_independent_stages(monkeypat
     monkeypatch.setattr(runtime, "rows", lambda *_: [{"EventType":"inactivity"},{"EventType":"message_in"}])
     worker = runtime.Worker(SimpleNamespace())
     def stage(name):
-        def run(c):
-            assert c["write"]
+        def run(c, *, discover=False, **kwargs):
+            assert c["write"] is (not discover)
             c["stages"].append(name)
+            return []
         return run
     worker.observe, worker.inactivity, worker.triggers = [stage(n) for n in ("observe","inactivity","triggers")]
     worker.maintenance()

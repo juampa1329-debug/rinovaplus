@@ -14,6 +14,12 @@ from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
 
 
+@pytest.fixture(autouse=True)
+def separate_siie_gate(monkeypatch):
+    from app.institutional import siie_classification
+    monkeypatch.setattr(siie_classification, "blocked", lambda *_: False)
+
+
 @pytest.mark.parametrize("types,observe,inactivity,triggers", [
     ([], False, False, False),
     (["inactivity"], False, True, True),
@@ -38,7 +44,7 @@ def test_idle_worker_does_not_scan_contacts_without_change_consumers(
     monkeypatch.setattr(runtime, "rows", selected)
     monkeypatch.setattr(runtime, "one", lambda *_: None)
     worker = runtime.Worker(settings)
-    worker.observe, worker.inactivity, worker.triggers = Mock(), Mock(), Mock()
+    worker.observe, worker.inactivity, worker.triggers = Mock(), Mock(return_value=[]), Mock(return_value=[])
     assert worker.once() is False
     assert worker.observe.called is observe
     assert worker.inactivity.called is inactivity
@@ -60,7 +66,8 @@ def test_followup_requires_configured_silent_hours_and_stop_on_response(quiet, e
 def test_inactivity_only_uses_authenticated_existing_conversations_when_selected(monkeypatch, followup):
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     trigger = {"Document": json.dumps({"flow_id": "flow", "idle_minutes": 480}), "RecordId": str(uuid4()), "CurrentVersion": 1}
-    monkeypatch.setattr(runtime, "rows", lambda *_: [trigger])
+    from app.institutional import campaign_inactivity
+    monkeypatch.setattr(campaign_inactivity, "institution", lambda _: "inst")
     monkeypatch.setattr(runtime, "get", lambda *_: {"Document": json.dumps({"followup_only": followup, "integration_id": str(uuid4())})})
     monkeypatch.setattr(runtime, "authority", lambda *_: None)
     def inspect(_c, sql, *args):
@@ -72,10 +79,11 @@ def test_inactivity_only_uses_authenticated_existing_conversations_when_selected
         assert "later.Sequence>anchor.Sequence" in sql
         assert "receipt.ProviderEventId COLLATE" in sql
         assert "i.LastIncomingAt<=DATEADD(minute,?,SYSUTCDATETIME())" in sql
-        assert args[2] == -480
+        assert args[3] == -480
         return None
-    monkeypatch.setattr(runtime, "one", inspect)
-    runtime.Worker(settings).inactivity(None)
+    monkeypatch.setattr(campaign_inactivity, "one", inspect)
+    campaign_inactivity.eligible_job(None, settings, {"followup_only":followup,"integration_id":str(uuid4())},
+                                    {"RecordId":trigger["RecordId"],"idle_minutes":480}, [str(uuid4())])
 
 
 def test_no_contact_status_covers_canonical_aliases_without_writes(monkeypatch):

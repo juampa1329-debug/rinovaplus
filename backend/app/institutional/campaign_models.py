@@ -189,6 +189,7 @@ class Step(Strict):
 
 class Flow(Strict):
     followup_only: bool = False
+    followup_origin: Literal["conversation", "delivered_campaign"] = "conversation"
     contact_basis: Literal["marketing", "customer_request"] = "marketing"
     channel: Literal["whatsapp", "instagram", "messenger", "tiktok"] = "whatsapp"
     integration_id: JsonUUID
@@ -220,6 +221,15 @@ class Flow(Strict):
             raise ValueError("followup_requires_quiet_hours_and_exit_on_response")
         if self.contact_basis == "customer_request" and not self.followup_only:
             raise ValueError("customer_request_requires_conversation_followup")
+        if self.followup_origin == "delivered_campaign" and (
+            not self.followup_only or self.contact_basis != "marketing" or self.channel != "whatsapp"
+            or not self.entry_conditions.program_ids or self.entry_conditions.followup_states
+            or not self.expires_local
+            or [x.kind for x in self.steps] != ["send", "wait", "send", "wait", "send"]
+            or (len(self.steps) == 5 and [self.steps[i].wait_minutes for i in (1, 3)] != [1680, 1440])
+            or any(x.kind == "send" and (not x.meta_template_id or x.crm_template_id) for x in self.steps)
+        ):
+            raise ValueError("delivered_campaign_requires_reviewed_program_Meta_followup")
         if self.ab_test.enabled and any(
             v.kind == "send"
             and not (v.variant_b_template_id or v.variant_b_crm_template_id)

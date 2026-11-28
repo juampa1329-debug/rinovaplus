@@ -270,8 +270,11 @@ def reasons(c, s, doc, p):
         found.append("human_control")
     if p["ConversationState"] == "closed":
         found.append("conversation_closed")
-    if doc.get("followup_only") and not (p.get("IncomingCount") and p.get("LastIncomingAt")):
+    from app.institutional.campaign_inactivity import campaign_origin, needs_inbound, anchor
+    if needs_inbound(doc) and not (p.get("IncomingCount") and p.get("LastIncomingAt")):
         found.append("genuine_incoming_required")
+    if campaign_origin(doc) and not anchor(c, s, doc, p, p.get("SourceCampaignQueueId")):
+        found.append("campaign_delivered_without_reply_required")
     if not marketing_allowed(c, s, p) and not customer_window(doc, p):
         found.append("marketing_consent_required")
     try:
@@ -421,15 +424,25 @@ def issues(c, s, record, *, controlled=False):
     return list(dict.fromkeys(found))
 
 
-def candidates(c, s, record, *, controlled=False):
+def candidates(c, s, record, *, controlled=False, offset=0, limit=5001):
     doc = json.loads(record["Document"])
     global_issues = issues(c, s, record, controlled=controlled)
-    values = rows(
-        c,
-        "SELECT TOP(5001) IdentityId FROM crm_channels2.ExternalIdentity WHERE InstitutionId=? AND IntegrationId=? ORDER BY IdentityId",
-        institution(s),
-        doc["integration_id"],
-    )
+    clauses, args = [], [institution(s), doc["integration_id"]]
+    for filters in filters_for(c, s, doc):
+        for name, column in (("program_ids", "p.ProgramId"), ("excluded_program_ids", "p.ProgramId"),
+                             ("contact_ids", "p.ContactId"), ("stages", "p.Stage"), ("cities", "p.City")):
+            if filters.get(name):
+                cast = "int" if name.endswith("program_ids") else "uniqueidentifier" if name == "contact_ids" else "nvarchar(200)"
+                clauses.append(column + (" NOT IN" if name == "excluded_program_ids" else " IN")
+                               + f"(SELECT CONVERT({cast},value) FROM OPENJSON(?))")
+                args.append(json.dumps(filters[name]))
+    query = ("SELECT i.IdentityId FROM crm_channels2.ExternalIdentity i "
+             "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+             "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
+             "WHERE i.InstitutionId=? AND i.IntegrationId=? "
+             + ("AND " + " AND ".join(clauses) + " " if clauses else "")
+             + f"ORDER BY i.IdentityId OFFSET ? ROWS FETCH NEXT {int(limit)} ROWS ONLY")
+    values = rows(c, query, *args, offset)
     if len(values) > 5000:
         raise HTTPException(413, "campaign_audience_scope_limit")
     output = []
@@ -685,7 +698,7 @@ class Campaigns:
                 ],
             }
 
-    def preview(self, auth, id):
+    def preview(self, auth, id, offset=0):
         with self.tx(auth) as (c, _):
             record = get(c, self.settings, id)
             if record["Kind"] == "segment":
@@ -715,8 +728,10 @@ class Campaigns:
                     )
                 }
             found, problems = candidates(
-                c, self.settings, record, controlled=self.controlled
+                c, self.settings, record, controlled=self.controlled, offset=offset, limit=26
             )
+            more = len(found) > 25
+            found = found[:25]
             return {
                 "items": [
                     {
@@ -729,8 +744,10 @@ class Campaigns:
                             "reasons",
                         ]
                     }
-                    for v in found[:100]
+                    for v in found
                 ],
+                "scope": "page", "offset": offset,
+                "next_offset": offset + 25 if more else None,
                 "counts": {
                     "matched": len(found),
                     "eligible": sum(v["eligible"] for v in found),
@@ -788,7 +805,7 @@ class Campaigns:
         with self.tx(
             auth,
             True,
-            recent=action in {"activate", "activate_exclusive_followup", "enroll", "resume", "retry", "restore", "shorten_closure", "close_at_60_hours"},
+            recent=action in {"activate", "enable_delivered_campaign_followup", "activate_exclusive_followup", "enroll", "resume", "retry", "restore", "shorten_closure", "close_at_60_hours"},
         ) as (c, actor):
             h, prior = replay(
                 c,
@@ -806,7 +823,7 @@ class Campaigns:
                 raise HTTPException(409, "revision_conflict")
             if not body.confirmed:
                 raise HTTPException(409, "campaign_review_required")
-            if action in {"activate", "activate_exclusive_followup", "enroll", "resume", "retry", "shorten_closure", "close_at_60_hours"} and record[
+            if action in {"activate", "enable_delivered_campaign_followup", "activate_exclusive_followup", "enroll", "resume", "retry", "shorten_closure", "close_at_60_hours"} and record[
                 "Kind"
             ] not in {"template", "segment"}:
                 authorize(c, self.settings, auth, "inbox.write")
@@ -866,6 +883,9 @@ class Campaigns:
                     id,
                 )
                 result = public(get(c, self.settings, id))
+            elif action == "enable_delivered_campaign_followup":
+                from app.institutional.campaign_replacement import enable_delivered_campaign
+                result = enable_delivered_campaign(c, self.settings, record, actor, body, controlled=self.controlled)
             elif action == "activate_exclusive_followup":
                 from app.institutional.campaign_replacement import replace
 

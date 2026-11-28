@@ -106,6 +106,51 @@ def test_atomic_handover_preserves_step_due_context_and_others(case):
     runtime.stop.assert_not_called()
 
 
+@pytest.mark.parametrize("problem", [None,"existing","trigger","overlap","expired","revoked","preflight"])
+def test_explicit_delivery_mode_versions_only_unused_reviewed_program_flow_and_trigger(case, monkeypatch, problem):
+    target, trigger = case.target, case.tt
+    target["State"] = "active"
+    trigger["State"] = "active"
+    case.records[target["RecordId"]]["State"] = "active"
+    case.records[trigger["RecordId"]]["State"] = "active"
+    general = deepcopy(case.source)
+    gd = json.loads(general["Document"])
+    gd["entry_conditions"]["excluded_program_ids"] = [] if problem == "overlap" else [8,9]
+    general["Document"] = json.dumps(gd)
+    if problem == "trigger":
+        td = json.loads(trigger["Document"])
+        td["flow_version"] = 99
+        trigger["Document"] = json.dumps(td)
+    if problem == "expired":
+        td = json.loads(target["Document"])
+        td["expires_local"] = "2026-11-01T12:00"
+        target["Document"] = json.dumps(td)
+    def one(c, sql, *args):
+        assert sql.count("?") == len(args)
+        if "preflight" in sql:
+            return dict(CreatedAt=case.moment-timedelta(hours=1) if problem == "preflight" else case.moment,
+                        Document=json.dumps(dict(actor="actor",session="session",auth_version=1,
+                          record_revision=target["Revision"],record_hash=f.key(target["Document"]),issues=[])))
+        return {"EnrollmentId":"old"} if problem == "existing" else None
+    monkeypatch.setattr(f,"one",one)
+    monkeypatch.setattr(f,"rows",lambda c,sql,*args:[trigger] if "Kind='trigger'" in sql else [general])
+    if problem == "revoked":
+        monkeypatch.setattr(f,"authority",Mock(side_effect=HTTPException(403,"broadcast_authority_revoked")))
+    if problem:
+        with pytest.raises(HTTPException):
+            f.enable_delivered_campaign(case.c,None,target,case.actor,case.body)
+        assert not any(x.args[0].startswith("UPDATE") for x in case.c.execute.call_args_list)
+    else:
+        result=f.enable_delivered_campaign(case.c,None,target,case.actor,case.body)
+        assert result["version"] == 3
+        saved=json.loads(case.records[target["RecordId"]]["Document"])
+        assert saved["followup_origin"] == "delivered_campaign" and saved["followup_only"]
+        assert saved["steps"] == json.loads(target["Document"])["steps"]
+        assert json.loads(case.records[trigger["RecordId"]]["Document"])["flow_version"] == 3
+        assert len([x for x in case.c.execute.call_args_list if x.args[0].startswith("INSERT crm_campaign8.Version")]) == 2
+        runtime.stop.assert_not_called()
+
+
 def test_fresh_explicit_review_checks_real_current_actor_without_mutating_old_approval(case):
     before = deepcopy(case.source)
     current = f.reviewed(case.source, case.actor)

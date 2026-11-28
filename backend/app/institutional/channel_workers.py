@@ -161,6 +161,7 @@ class Workers:
         catalog_refresh = Refresher(self.settings)
         from app.institutional.automatic_optout import Reconciler
         contact_preferences = Reconciler(self.settings)
+        flow_worker = None
         failures = 0
         while not self.stop_event.is_set():
             try:
@@ -179,9 +180,11 @@ class Workers:
 
                     try:
                         def run_flow():
-                            flow = FlowWorker(self.settings)
-                            flow.refresh()
-                            flow.once()
+                            nonlocal flow_worker
+                            if flow_worker is None:
+                                flow_worker = FlowWorker(self.settings)
+                            flow_worker.refresh()
+                            flow_worker.once()
 
                         self.pulse.observe("campaigns", run_flow)
                     except Exception:
