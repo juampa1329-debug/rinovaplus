@@ -17,6 +17,8 @@ from app.institutional.campaigns import matches
 from app.institutional.campaign_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
 
+actual_guard = runtime.guard
+
 
 @pytest.fixture
 def case(monkeypatch):
@@ -104,6 +106,28 @@ def test_atomic_handover_preserves_step_due_context_and_others(case):
     runtime.stop.assert_not_called()
 
 
+def test_fresh_explicit_review_checks_real_current_actor_without_mutating_old_approval(case):
+    before = deepcopy(case.source)
+    current = f.reviewed(case.source, case.actor)
+    assert current["ActorId"] == case.actor["UserId"]
+    assert current["ActorSessionId"] == case.actor["SessionId"]
+    assert current["ActorAuthVersion"] == case.actor["AuthVersion"]
+    assert case.source == before
+    f.replace(case.c, None, case.target, case.actor, case.body)
+    assert len(f.authority.call_args_list) == 4
+    assert all(call.args[2]["ActorSessionId"] == case.actor["SessionId"] for call in f.authority.call_args_list)
+
+
+def test_normal_worker_still_checks_original_approver_and_revocation(case, monkeypatch):
+    record = dict(case.source, ActorId="revoked", ActorSessionId="revoked-session", ActorAuthVersion=1)
+    monkeypatch.setattr(runtime, "get", lambda *a: record)
+    check = Mock(side_effect=HTTPException(403, "broadcast_authority_revoked"))
+    monkeypatch.setattr(runtime, "authority", check)
+    with pytest.raises(HTTPException, match="broadcast_authority_revoked"):
+        actual_guard(case.c, None, case.runs[0])
+    assert check.call_args.args[2]["ActorSessionId"] == "revoked-session"
+
+
 @pytest.mark.parametrize("reason", ["no_contact", "campaign_response_received", "campaign_followup_case_changed", "marketing_consent_required"])
 def test_current_exclusions_stop_instead_of_enabling(case, monkeypatch, reason):
     monkeypatch.setattr(runtime, "guard", Mock(side_effect=HTTPException(409, reason)))
@@ -118,6 +142,26 @@ def test_started_or_uncertain_target_work_is_held_without_restart(case, state):
     result = f.replace(case.c, None, case.target, case.actor, case.body)
     assert result["replacement"]["held"] == 1 and result["replacement"]["migrated"] == 0
     runtime.stop.assert_called_once_with(case.c, None, case.runs[0], "campaign_replacement_review", paused=True)
+
+
+@pytest.mark.parametrize("index", [0, 2, 4])
+@pytest.mark.parametrize("linked", [False, True])
+def test_unstarted_send_transfers_only_if_no_native_or_linked_work(case, monkeypatch, index, linked):
+    from app.institutional import campaign_chat
+    case.runs[0]["StepIndex"] = index
+    old_rows = f.rows
+    def rows(c, sql, *args):
+        if "FROM crm_campaign8.Step" in sql:
+            return [dict(StepId=str(i), StepIndex=i, Kind="send" if i % 2 == 0 else "wait",
+                         State="completed" if i < index else "waiting", NativeCampaignId=None)
+                    for i in range(index + 1)]
+        return old_rows(c, sql, *args)
+    monkeypatch.setattr(f, "rows", rows)
+    monkeypatch.setattr(campaign_chat, "links", lambda *a: [{"State": "queued"}] if linked else [])
+    result = f.replace(case.c, None, case.target, case.actor, case.body)
+    assert result["replacement"]["held"] == int(linked)
+    assert result["replacement"]["migrated"] == int(not linked)
+    assert not any("UPDATE crm_campaign8.Step" in call.args[0] for call in case.c.execute.call_args_list)
 
 
 @pytest.mark.parametrize("change", ["expired", "different_account", "advanced", "wrong_wait", "empty_programs"])

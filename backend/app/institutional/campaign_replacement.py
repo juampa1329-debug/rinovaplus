@@ -17,6 +17,12 @@ def silence(doc):
                 and not doc.get("entry_conditions", {}).get("followup_states"))
 
 
+def reviewed(record, actor):
+    """Preview only the approval this recent, explicit operation will persist."""
+    return dict(record, ActorId=actor["UserId"], ActorAuthVersion=actor["AuthVersion"],
+                ActorSessionId=actor["SessionId"])
+
+
 def shape(doc):
     steps = doc.get("steps", [])
     return (silence(doc) and not doc.get("ab_test", {}).get("enabled")
@@ -83,9 +89,12 @@ def replace(c, s, target, actor, body, *, controlled=False):
                 or (state == "active" and td["flow_version"] != flow["CurrentVersion"])
                 or (state == "draft" and set(td.get("conditions", {}).get("program_ids", [])) != programs)):
             raise HTTPException(409, "campaign_replacement_scope_changed")
-        authority(c, s, flow)
-        if state == "active":
-            authority(c, s, trigger)
+        # The old approver may have been revoked. The present authorized user
+        # is explicitly reviewing and versioning all four records together;
+        # verify that user's real, current role/session rather than borrowing
+        # the old approval. Ordinary worker guards never use this preview.
+        authority(c, s, reviewed(flow, actor))
+        authority(c, s, reviewed(trigger, actor))
         bound.append((trigger, td))
     (general_trigger, general_td), (target_trigger, target_td) = bound
     if one(c, "SELECT TOP(1) EnrollmentId FROM crm_campaign8.Enrollment WHERE InstitutionId=? "
@@ -105,7 +114,7 @@ def replace(c, s, target, actor, body, *, controlled=False):
             continue
         denied = None
         try:
-            _, _, person = guard(c, s, run, ignore_state=True)
+            _, _, person = guard(c, s, run, ignore_state=True, reviewed_actor=actor)
             denied = next(iter(reasons(c, s, dst, person)), None)
         except HTTPException as exc:
             if exc.status_code != 409:

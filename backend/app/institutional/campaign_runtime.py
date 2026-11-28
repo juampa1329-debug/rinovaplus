@@ -110,7 +110,7 @@ def retire(c, s, record, reason):
         stop(c, s, run, reason, paused=reason == "campaign_pause")
 
 
-def guard(c, s, run, *, for_send=False, ignore_state=False):
+def guard(c, s, run, *, for_send=False, ignore_state=False, reviewed_actor=None):
     record = get(c, s, str(run["FlowId"]))
     doc = json.loads(record["Document"])
     if (
@@ -121,10 +121,12 @@ def guard(c, s, run, *, for_send=False, ignore_state=False):
         raise HTTPException(409, "campaign_version_or_pause_changed")
     if not ignore_state and run["State"] not in {"waiting", "queued"}:
         raise HTTPException(409, "campaign_execution_not_active")
-    authority(c, s, record)
+    from app.institutional.campaign_replacement import reviewed
+
+    authority(c, s, reviewed(record, reviewed_actor) if reviewed_actor else record)
     if run["TriggerId"]:
         trigger = get(c, s, str(run["TriggerId"]), "trigger")
-        authority(c, s, trigger)
+        authority(c, s, reviewed(trigger, reviewed_actor) if reviewed_actor else trigger)
         if (
             trigger["State"] != "active"
             or trigger["CurrentVersion"] != run["TriggerVersion"]
