@@ -10,32 +10,32 @@
     "query_changed": false,
     "new_fragments": [],
     "uncovered_dated_documents": [],
-    "semantic_sources": 52,
-    "input_fingerprint": "b9c1915bcad74de6f09e3910a5b79cb5cbf80dfc22ff674b911bfcdc1805a41e",
+    "semantic_sources": 56,
+    "input_fingerprint": "c8a2c5176a2364898b8cc75f90028ffa269dbe6eacfe78da8f318413bf933344",
     "note": "Checks local provenance only; does not attest current production state"
   },
   "counts": {
-    "semantic_sources": 52,
-    "code_sources": 38,
-    "semantic_nodes": 438,
-    "semantic_edges": 506,
-    "ast_nodes": 473,
-    "ast_edges": 1442,
+    "semantic_sources": 56,
+    "code_sources": 46,
+    "semantic_nodes": 468,
+    "semantic_edges": 542,
+    "ast_nodes": 576,
+    "ast_edges": 1763,
     "literal_code_references": 27,
-    "raw_edges": 1975,
-    "nodes": 911,
-    "edges": 1478,
-    "communities": 53
+    "raw_edges": 2332,
+    "nodes": 1044,
+    "edges": 1736,
+    "communities": 59
   },
-  "graph_sha256": "fb32103ca2b00650ae318ba2df34c66a81916cef73746b2ae302324891d68262",
+  "graph_sha256": "b12dd55632a7e1200e8f6089bae3837e0e0dc4b9c07d298d7790954c27aca1cb",
   "new_semantic_sources_read_to_eof": {
-    "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md": 55,
-    "artifacts/live/followup-60h-meta-benefits-20261127.json": 11
+    "docs/adaptation/SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md": 51,
+    "artifacts/live/scholarship-followup-drafts-20261128.json": 13
   },
   "query_complete": true,
   "query_nodes_found": 25,
   "query_nodes_rendered": 25,
-  "new_application_code_changes": true,
+  "new_application_code_changes": false,
   "prior_guard_regressions": {
     "note": "Historical guard checks refer to the previous graph; hash transport regressions rerun (4 passed), but shrink and EOF negative checks were not rerun for this extension.",
     "graph_sha256": "45f16742ce5569059b107b3c376664d476be57bf27d013115808c9c36208240b",
@@ -46,6 +46,19 @@
   },
   "source_hash_regressions_passed": 4,
   "validation": {
+    "application_suite_rerun": false,
+    "configuration_only": true,
+    "graph_source_hash_regressions_passed": 4,
+    "graph_builder_ruff_E9_F": "pass",
+    "native_flow_preflights_passed": 2,
+    "meta_templates_approved": 3,
+    "draft_flows": 2,
+    "draft_triggers": 2,
+    "new_enrollments": 0,
+    "new_manual_sends": 0,
+    "new_campaign_activations": 0
+  },
+  "prior_application_validation_20261127": {
     "backend_application_focused_passed": 187,
     "frontend_focused_passed": 20,
     "graph_source_hash_regressions_passed": 4,

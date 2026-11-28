@@ -5,7 +5,7 @@ Run with the Python interpreter that has graphifyy installed:
     python backend/tools/conversation_continuity_graph.py check
 
 Semantic fragments are reviewed inputs, not generated assertions about current
-production. To extend the documentary scope, add another continuity-20261127*.json
+production. To extend the documentary scope, add another continuity-2026112[78]*.json
 fragment with complete EOF coverage and source_sha256, then rebuild. Source hashes
 must only be refreshed after re-reading/re-extracting the changed document.
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
-FRAGMENT_GLOB = "continuity-20261127*.json"
+FRAGMENT_GLOB = "continuity-2026112[78]*.json"
 CODE_SOURCES = (
     "backend/app/institutional/siie_environment.py",
     "backend/app/institutional/siie_preicfes.py",
@@ -74,8 +74,8 @@ CODE_SOURCES = (
     "frontend/src/institution/contactEditing.ts",
 )
 SNAPSHOT_NOTE = (
-    "Vista específica de continuidad compilada el 27 de noviembre de 2026. "
-    "Conserva los cortes históricos 24–26 y las fechas propias de nuevas fuentes; "
+    "Vista específica de continuidad compilada el 28 de noviembre de 2026. "
+    "Conserva los cortes históricos 24–27 y las fechas propias de nuevas fuentes; "
     "el AST refleja el checkout al construir. No equivale por sí sola a una lectura "
     "productiva en vivo ni a un inventario completo del repositorio o sus conversaciones."
 )
@@ -146,6 +146,8 @@ def save_followup_query() -> dict:
         "artifacts/live/program-value-messaging-20261127.json",
         "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md",
         "artifacts/live/followup-60h-meta-benefits-20261127.json",
+        "docs/adaptation/SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md",
+        "artifacts/live/scholarship-followup-drafts-20261128.json",
     }
     selected_nodes = [node_id for node_id, node in graph.nodes(data=True)
                       if node.get("_origin") == "semantic"
@@ -368,7 +370,7 @@ def current_sources(semantic_sources: dict, fragments: list[str]) -> dict:
 
 def discover_document_scope() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix()
-                  for p in (ROOT / "docs/adaptation").glob("*2026112[4567].md"))
+                  for p in (ROOT / "docs/adaptation").glob("*2026112[45678].md"))
 
 
 def spanish_report(manifest: dict, analysis: dict) -> str:
@@ -445,7 +447,7 @@ def spanish_report(manifest: dict, analysis: dict) -> str:
               "SQL, HTTP, RinovaPlus ni Meta. Exporta JSON antes del HTML y del informe; "
               "respeta el bloqueo de reducción de Graphify y no usa force. `check` "
               "compara SHA-256 de fuentes, fragmentos, constructor y grafo; también "
-              "detecta documentos nuevos del ámbito fechado 24–27 de noviembre. Devuelve "
+              "detecta documentos nuevos del ámbito fechado 24–28 de noviembre. Devuelve "
               "código 2 ante cambios, faltantes o nuevas fuentes aún no incluidas.", "",
               "Cada construcción también regenera `query-followup.json` y "
               "`query-followup.txt` mediante una consulta real de Graphify, limitada a "
@@ -547,7 +549,7 @@ def build() -> dict:
         "raw_self_loops": raw_diagnostic["self_loop_edges"],
     }
     manifest = {"schema": 1, "snapshot_note": SNAPSHOT_NOTE, "sources": sources,
-                "document_scope_pattern": "docs/adaptation/*2026112[4567].md",
+                "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
                 "discovered_document_scope": discover_document_scope(),
                 "uncovered_dated_documents": sorted(set(discover_document_scope()) - set(documentary_sources)),
                 "semantic_fragments": fragments, "counts": counts,
