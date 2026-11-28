@@ -177,7 +177,20 @@ def frontier(c, s, doc, after=None):
                 sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
                 args.append(json.dumps(conditions[key]))
     if campaign_origin(doc):
-        sql += "AND q.State IN('delivered','read') " + delivery_sql()
+        # Do not spend one worker round per historical expired/handed-off job.
+        # These are only early rejection checks; reasons() remains authoritative
+        # and re-reads consent correction, optout, progress and control at write.
+        sql += (
+            "AND q.State IN('delivered','read') "
+            "AND EXISTS(SELECT 1 FROM crm.Conversation cv WHERE cv.ConversationId=i.ConversationId "
+            "AND cv.ContactId=i.ContactId AND cv.ControlMode='ai' AND cv.State<>'closed') "
+            "AND EXISTS(SELECT 1 FROM crm_broadcast7.Consent cg WHERE cg.InstitutionId=i.InstitutionId "
+            "AND cg.IdentityId=i.IdentityId AND cg.IntegrationId=i.IntegrationId "
+            "AND cg.State='granted' AND cg.ExpiresAt>SYSUTCDATETIME() "
+            "AND NOT EXISTS(SELECT 1 FROM crm_broadcast7.Consent newer_grant "
+            "WHERE newer_grant.InstitutionId=cg.InstitutionId AND newer_grant.IdentityId=cg.IdentityId "
+            "AND newer_grant.VersionNo>cg.VersionNo)) "
+        ) + delivery_sql()
     if after:
         sql += "AND (q.CreatedAt>? OR (q.CreatedAt=? AND q.QueueId>?)) "
         args.extend([after[0], after[0], after[1]])

@@ -94,6 +94,8 @@ def test_frontier_uses_keyset_and_programs_before_bounded_receipt_check(monkeypa
         assert "TOP(24)" in sql and "WebhookEvent" not in sql
         assert "q.CreatedAt>?" in sql and "p.ProgramId IN" in sql
         assert "LOWER(p.Interests)" in sql
+        assert "newer_grant.VersionNo>cg.VersionNo" in sql
+        assert "cg.ExpiresAt>SYSUTCDATETIME()" in sql and "cv.ControlMode='ai'" in sql
         return []
     monkeypatch.setattr(f, "rows", capture)
     assert f.frontier(None, None, flow(), (datetime(2026,11,26), str(uuid4()))) == []
