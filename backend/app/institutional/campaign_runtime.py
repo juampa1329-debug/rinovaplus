@@ -209,6 +209,21 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False)
         p["CanonicalContactId"],
         -doc["cooldown_minutes"],
     )
+    from app.institutional.campaign_replacement import silence
+
+    if silence(doc) and one(
+        c, "SELECT TOP(1) e.EnrollmentId FROM crm_campaign8.Enrollment e "
+        "JOIN crm_campaign8.Record f ON f.InstitutionId=e.InstitutionId AND f.RecordId=e.FlowId "
+        "WHERE e.InstitutionId=? AND e.CanonicalContactId=? AND e.FlowId<>? "
+        "AND JSON_VALUE(f.Document,'$.integration_id')=? "
+        "AND JSON_VALUE(f.Document,'$.followup_only')='true' "
+        "AND JSON_VALUE(f.Document,'$.exit_on_response')='true' "
+        "AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL "
+        "AND (e.State IN('waiting','queued','paused','uncertain') OR e.CreatedAt>DATEADD(minute,?,SYSUTCDATETIME()))",
+        institution(s), p["CanonicalContactId"], record["RecordId"], doc["integration_id"],
+        -doc["cooldown_minutes"],
+    ):
+        return {"identity_id": identity, "enrolled": False, "reason": "campaign_other_silence_followup"}
     if active:
         return {
             "identity_id": identity,
@@ -819,6 +834,8 @@ class Worker:
             observe_identity(c, self.settings, uid(str(row["IdentityId"])))
 
     def inactivity(self, c, *, discover=False, queue_id=None, trigger_id=None):
+        from app.institutional.campaign_replacement import silence
+
         discovered = []
         triggers = rows(
             c,
@@ -858,7 +875,9 @@ class Worker:
                 "AND NOT EXISTS(SELECT 1 FROM crm_broadcast7.Attempt a JOIN crm_broadcast7.Recipient r ON r.InstitutionId=a.InstitutionId AND r.RecipientId=a.RecipientId JOIN crm_campaign8.Step step ON step.InstitutionId=r.InstitutionId AND step.NativeCampaignId=r.CampaignId WHERE a.InstitutionId=q.InstitutionId AND a.QueueId=q.QueueId) "
                 # The same real receipt is never a new inactivity event merely
                 # because its trigger was versioned (e.g. a shorter closure).
-                "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event e WHERE e.InstitutionId=q.InstitutionId AND e.Kind='signal' AND e.RecordId=? AND JSON_VALUE(e.Document,'$.inactivity_queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
+                "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event e WHERE e.InstitutionId=q.InstitutionId AND e.Kind='signal' AND (e.RecordId=? "
+                + ("OR EXISTS(SELECT 1 FROM crm_campaign8.Record t JOIN crm_campaign8.Record f ON f.InstitutionId=t.InstitutionId AND LOWER(CONVERT(varchar(36),f.RecordId))=JSON_VALUE(t.Document,'$.flow_id') WHERE t.InstitutionId=e.InstitutionId AND t.RecordId=e.RecordId AND t.Kind='trigger' AND JSON_VALUE(f.Document,'$.integration_id')=LOWER(CONVERT(varchar(36),q.IntegrationId)) AND JSON_VALUE(f.Document,'$.followup_only')='true' AND JSON_VALUE(f.Document,'$.exit_on_response')='true' AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL) " if silence(flowdoc) else "")
+                + ") AND JSON_VALUE(e.Document,'$.inactivity_queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
                 "GROUP BY q.QueueId,q.IdentityId,i.LastIncomingAt HAVING MIN(receipt.CreatedAt)<=DATEADD(minute,?,SYSUTCDATETIME()) "
                 "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=MIN(receipt.CreatedAt)) ORDER BY MIN(receipt.CreatedAt),q.QueueId",
                 institution(self.settings),

@@ -31,11 +31,14 @@ def bounded(value):
 
 
 class Conditions(Filters):
+    excluded_program_ids: list[int] = Field(default_factory=list, max_length=100)
     followup_states: list[Literal["interest_confirmed", "form_sent", "form_reported_complete", "payment_requested"]] = Field(default_factory=list, max_length=4)
     keywords: list[str] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")
     def safe_keywords(self):
+        if any(v <= 0 for v in self.excluded_program_ids):
+            raise ValueError("program_invalid")
         if any(not v.strip() or len(v) > 100 for v in self.keywords):
             raise ValueError("keyword_invalid")
         return self
@@ -197,6 +200,7 @@ class Flow(Strict):
     crm_template_version: int = Field(default=1, ge=1)
     entry_conditions: Conditions = Field(default_factory=Conditions)
     scheduled_local: str | None = None
+    expires_local: str | None = None
     timezone: str = Field(default="America/Bogota", max_length=80)
     quiet_hours: Quiet = Field(default_factory=Quiet)
     exit_on_response: bool = True
@@ -211,6 +215,7 @@ class Flow(Strict):
         except (ZoneInfoNotFoundError, ValueError) as e:
             raise ValueError("timezone_invalid") from e
         scheduled(self.scheduled_local, self.timezone)
+        scheduled(self.expires_local, self.timezone)
         if self.followup_only and (not self.exit_on_response or not self.quiet_hours.enabled):
             raise ValueError("followup_requires_quiet_hours_and_exit_on_response")
         if self.contact_basis == "customer_request" and not self.followup_only:
@@ -269,6 +274,8 @@ class Save(Command):
 
 
 class Review(Command):
+    source_flow_id: JsonUUID | None = None
+    source_revision: int | None = Field(default=None, ge=1)
     closure_days: Literal[7] | None = None
     closure_hours: Literal[60] | None = None
     confirmed: bool = False

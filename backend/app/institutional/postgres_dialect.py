@@ -13,7 +13,7 @@ BOUND_TOP = re.compile(r"^SELECT\s+TOP\s*\(\?\)", re.I)
 TOP = re.compile(r"^SELECT\s+TOP\s*\((\d+|%s)\)\s+", re.I)
 BOUNDED_WRITE = re.compile(r"^(DELETE|UPDATE)\s+TOP\s*\((\d+)\)\s+(\S+)\s+(.+)$", re.I)
 SAVEPOINT = re.compile(r"(SAVE|ROLLBACK) TRANSACTION (event_projection|p8_next_part|p8_prepare_step|whatsapp_gemini|comment_auto)\Z")
-JSON_SCALAR = re.compile(r"\bJSON_VALUE\(\s*([\w.]+)\s*,\s*N?'\$((?:\.[A-Za-z0-9_]+)+)'\s*\)", re.I)
+JSON_SCALAR = re.compile(r"\bJSON_VALUE\(\s*([\w.]+)\s*,\s*N?'\$((?:\.[A-Za-z0-9_]+(?:\[\d+\])?)+)'\s*\)", re.I)
 JSON_CAST = re.compile(
     r"\bTRY_CONVERT\(\s*(uniqueidentifier|bigint|int)\s*,\s*(" + JSON_SCALAR.pattern + r")\s*\)", re.I
 )
@@ -58,7 +58,7 @@ def rewrite_subqueries(statement):
 
 def json_scalar(match):
     source, path = match.groups()
-    pg_path = "{" + ",".join(path[1:].split(".")) + "}"
+    pg_path = "{" + ",".join(re.sub(r"\[(\d+)\]", r".\1", path[1:]).split(".")) + "}"
     node = f"({source}::jsonb #> '{pg_path}')"
     value = f"({source}::jsonb #>> '{pg_path}')"
     return f"(CASE WHEN jsonb_typeof({node}) IN ('string','number','boolean') AND length({value})<=4000 THEN {value} END)"

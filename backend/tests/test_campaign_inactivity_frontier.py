@@ -30,7 +30,7 @@ def test_inactivity_discovers_readonly_and_rechecks_exact_job_under_write_lock(m
     monkeypatch.setattr(runtime, "institution", lambda _: "inst")
     monkeypatch.setattr(runtime, "enabled", lambda *_: True)
     monkeypatch.setattr(runtime, "authority", lambda *_: None)
-    monkeypatch.setattr(runtime, "get", lambda *_: {"Document": json.dumps({"integration_id": "account", "followup_only": followup_only})})
+    monkeypatch.setattr(runtime, "get", lambda *_: {"Document": json.dumps({"integration_id": "account", "followup_only": followup_only, "exit_on_response": True, "entry_conditions": {}})})
     monkeypatch.setattr(runtime, "person", lambda *_: {"IncomingText": "Contexto vigente"})
     monkeypatch.setattr(runtime, "snapshot", lambda p: p)
     def rows(c, sql, *args):
@@ -48,6 +48,7 @@ def test_inactivity_discovers_readonly_and_rechecks_exact_job_under_write_lock(m
         receipt_fence = sql.split("e.Kind='signal'", 1)[1]
         assert "inactivity_queue_id" in receipt_fence
         assert "trigger_version" not in receipt_fence
+        assert ("JOIN crm_campaign8.Record f" in receipt_fence) is followup_only
         queries.append((c.write, sql))
         if c.write:
             assert "AND q.QueueId=? " in sql and args[2] == selected_queue

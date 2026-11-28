@@ -90,6 +90,31 @@ function setup(
   return fetcher;
 }
 afterEach(() => vi.restoreAllMocks());
+it("activates a program journey through reviewed exclusive handover without a normal PUT or activation", async () => {
+  const steps = [{kind:"send"},{kind:"wait",wait_minutes:1680},{kind:"send"},{kind:"wait",wait_minutes:1440},{kind:"send"}];
+  const general = {...campaign,id:"general",kind:"flow",name:"General",state:"active",revision:8,version:5,
+    document:{...doc,followup_only:true,steps}};
+  const target = {...campaign,id:"scholarship",kind:"flow",name:"Beca Gastronomía",revision:3,
+    document:{...doc,followup_only:true,expires_local:"2026-12-17T23:59",entry_conditions:{program_ids:[7]},steps}};
+  const f = setup(p => p.endsWith("/campaigns") ? ok({items:[general,target]}) :
+    p.endsWith("/preflight") ? ok({id:"checked",valid:true,issues:[]}) :
+    p.endsWith("/activate_exclusive_followup") ? ok({...target,replacement:{migrated:4,preserved:3,excluded:2,held:1}}) : undefined);
+  fireEvent.click(await screen.findByRole("button",{name:"Flujos"}));
+  fireEvent.click(await screen.findByRole("button",{name:/Beca Gastronomía/}));
+  const activate = screen.getByRole("button",{name:"Activar para estos programas y evitar duplicados"});
+  expect(activate).toBeDisabled();
+  expect(screen.getByRole("button",{name:"Activar"})).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("Seguimiento general que dejará de atender estos programas"),{target:{value:"general"}});
+  fireEvent.click(screen.getByRole("button",{name:"Comprobar configuración"}));
+  await screen.findByText(/Configuración revisada/);
+  expect(activate).toBeDisabled();
+  fireEvent.click(screen.getByLabelText("Revisé el contenido, las versiones y el alcance de esta acción"));
+  fireEvent.click(activate);
+  await screen.findByText(/4 trasladados conservando su avance/);
+  const request=f.mock.calls.find(([u])=>String(u).endsWith("/activate_exclusive_followup"))![1]!;
+  expect(JSON.parse(String(request.body))).toMatchObject({source_flow_id:"general",source_revision:8,revision:3,confirmed:true,preflight_id:"checked"});
+  expect(f.mock.calls.some(([u,i])=>i?.method==="PUT"||String(u).endsWith("/activate"))).toBe(false);
+});
 it.each([
   {action:"shorten_closure",label:"Cerrar a los 7 días y conservar seguimientos en espera",timing:{closure_days:7}},
   {action:"close_at_60_hours",label:"Cerrar a las 60 horas y conservar seguimientos en espera",timing:{closure_hours:60}},

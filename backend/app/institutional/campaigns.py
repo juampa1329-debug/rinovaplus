@@ -156,6 +156,8 @@ def person(c, s, identity):
 
 
 def matches(v, filters):
+    if str(v.get("ProgramId")) in {str(x) for x in filters.get("excluded_program_ids", [])}:
+        return False
     if filters.get("followup_states") and v.get("CommercialProgress", {}).get("state") not in filters["followup_states"]:
         return False
     for name, col in [
@@ -243,6 +245,9 @@ def customer_window(doc, p):
 
 def reasons(c, s, doc, p):
     found = []
+    expiry = scheduled(doc.get("expires_local"), doc.get("timezone", "America/Bogota"))
+    if expiry and now() >= expiry:
+        found.append("campaign_followup_expired")
     from app.institutional.prospect_source_status import promotion_exclusion
     source_reason = promotion_exclusion(p.get("CustomValues"), doc)
     if source_reason:
@@ -783,7 +788,7 @@ class Campaigns:
         with self.tx(
             auth,
             True,
-            recent=action in {"activate", "enroll", "resume", "retry", "restore", "shorten_closure", "close_at_60_hours"},
+            recent=action in {"activate", "activate_exclusive_followup", "enroll", "resume", "retry", "restore", "shorten_closure", "close_at_60_hours"},
         ) as (c, actor):
             h, prior = replay(
                 c,
@@ -792,7 +797,7 @@ class Campaigns:
                 str(body.operation_id),
                 "campaign8." + action,
                 id,
-                body.model_dump(mode="json", exclude={k for k in ("closure_days", "closure_hours") if getattr(body, k) is None}),
+                body.model_dump(mode="json", exclude={k for k in ("closure_days", "closure_hours", "source_flow_id", "source_revision") if getattr(body, k) is None}),
             )
             if prior:
                 return prior
@@ -801,13 +806,24 @@ class Campaigns:
                 raise HTTPException(409, "revision_conflict")
             if not body.confirmed:
                 raise HTTPException(409, "campaign_review_required")
-            if action in {"activate", "enroll", "resume", "retry", "shorten_closure", "close_at_60_hours"} and record[
+            if action in {"activate", "activate_exclusive_followup", "enroll", "resume", "retry", "shorten_closure", "close_at_60_hours"} and record[
                 "Kind"
             ] not in {"template", "segment"}:
                 authorize(c, self.settings, auth, "inbox.write")
             if action == "activate":
                 if record["State"] == "active":
                     raise HTTPException(409, "campaign_already_active")
+                from app.institutional.campaign_replacement import silence
+
+                activation_doc = json.loads(record["Document"])
+                programs = set(activation_doc.get("entry_conditions", {}).get("program_ids", []))
+                if record["Kind"] == "flow" and silence(activation_doc) and programs:
+                    for other in rows(c, "SELECT TOP(501) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='flow' AND State='active'", institution(self.settings)):
+                        other_doc = json.loads(other["Document"])
+                        if (silence(other_doc) and other_doc["integration_id"] == activation_doc["integration_id"]
+                                and not other_doc.get("entry_conditions", {}).get("program_ids")
+                                and programs - set(other_doc.get("entry_conditions", {}).get("excluded_program_ids", []))):
+                            raise HTTPException(409, "campaign_exclusive_followup_required")
                 pre = one(
                     c,
                     "SELECT * FROM crm_campaign8.Event WHERE InstitutionId=? AND EventId=? AND RecordId=? AND Kind='preflight'",
@@ -850,6 +866,10 @@ class Campaigns:
                     id,
                 )
                 result = public(get(c, self.settings, id))
+            elif action == "activate_exclusive_followup":
+                from app.institutional.campaign_replacement import replace
+
+                result = replace(c, self.settings, record, actor, body, controlled=self.controlled)
             elif action in {"shorten_closure", "close_at_60_hours"}:
                 from app.institutional.campaign_closure import shorten
 
@@ -941,7 +961,7 @@ class Campaigns:
                 str(body.operation_id),
                 "campaign8." + action,
                 id,
-                body.model_dump(mode="json", exclude={k for k in ("closure_days", "closure_hours") if getattr(body, k) is None}),
+                body.model_dump(mode="json", exclude={k for k in ("closure_days", "closure_hours", "source_flow_id", "source_revision") if getattr(body, k) is None}),
             )
             if prior:
                 return prior

@@ -20,6 +20,7 @@ type Filters = {
   followup_states?: string[];
   contact_ids?: string[];
   program_ids?: number[];
+  excluded_program_ids?: number[];
   stages?: string[];
   cities?: string[];
   tags?: string[];
@@ -70,6 +71,7 @@ type Doc = {
   crm_template_version?: number;
   entry_conditions?: Filters;
   scheduled_local?: string | null;
+  expires_local?: string | null;
   timezone?: string;
   quiet_hours?: {
     enabled: boolean;
@@ -101,6 +103,7 @@ type Record8 = {
   epoch: number;
   document: Doc;
 };
+type Replacement = { preserved: number; migrated: number; excluded: number; held: number };
 type Meta = {
   id: string;
   version: number;
@@ -197,6 +200,13 @@ const labels: Record<string, string> = {
   step_completed: "Paso completado",
   closure_rescheduled: "Cierre reprogramado sin repetir mensajes",
   closure_rescheduled_summary: "Calendario de cierre actualizado",
+  followup_replaced: "Seguimiento trasladado sin repetir mensajes",
+  followup_replaced_summary: "Seguimiento por programa activado sin solapamiento",
+  campaign_replacement_review: "Trabajo previo retenido para revisión; no repetir",
+  campaign_replacement_scope_changed: "Cambió la configuración del seguimiento. Recarga y revisa los enlaces.",
+  campaign_other_silence_followup: "Ya tiene otro seguimiento sin respuesta o está en su periodo de espera",
+  campaign_followup_expired: "Terminó la vigencia de este seguimiento",
+  campaign_exclusive_followup_required: "Usa la activación por programas para excluirlos del seguimiento general sin duplicar mensajes",
   campaign_closure_tail_review: "Cierre adelantado pendiente de revisión; no se repiten pasos completados",
   execution_completed: "Seguimiento completado",
   native_chat: "Mensaje en cola",
@@ -316,6 +326,7 @@ export function CampaignWorkspace() {
   const [kind, setKind] = useState<Kind>("campaign"),
     [selected, setSelected] = useState<Record8 | null>(null),
     [creating, setCreating] = useState(false);
+  const [replacement, setReplacement] = useState<Replacement | null>(null);
   if (!listing.value || !options.value)
     return <ResourceState error={listing.error || options.error} />;
   const choose = (item: Record8 | null) => {
@@ -335,6 +346,7 @@ export function CampaignWorkspace() {
         <h1>Campañas y remarketing</h1>
         <p>Organiza segmentos, mensajes y seguimientos por etapa y programa.</p>
       </header>
+      {replacement && <Notice>Activación sin duplicados: {replacement.migrated} trasladados conservando su avance · {replacement.preserved} conservados en el general · {replacement.excluded} excluidos por controles vigentes · {replacement.held} retenidos para revisión.</Notice>}
       <nav aria-label="Tipos de campañas" className="institution-actions">
         {(Object.keys(names) as Kind[]).map((k) => (
           <Button
@@ -394,6 +406,7 @@ export function CampaignWorkspace() {
             records={listing.value.items}
             options={options.value}
             saved={saved}
+            replaced={setReplacement}
           />
         ) : (
           <section className="panel">
@@ -520,6 +533,7 @@ function FilterEditor({
             ))}
           </select>
           <small>Sin selección: todos los programas declarados en CRM.</small>
+          {!!value.excluded_program_ids?.length && <small>Programas excluidos de este recorrido: {value.excluded_program_ids.map(id => options.programs.find(p => p.program_id === id)?.name || String(id)).join(", ")}</small>}
         </div>
       </div>
       <datalist id={`${prefix}-stage-options`}>
@@ -560,12 +574,14 @@ function Editor({
   records,
   options,
   saved,
+  replaced,
 }: {
   initial: Record8 | null;
   kind: Kind;
   records: Record8[];
   options: Options;
   saved: (id: string) => Promise<void>;
+  replaced: (value: Replacement) => void;
 }) {
   const { call, session } = useInstitution(),
     task = useTask(),
@@ -594,10 +610,16 @@ function Editor({
     [history, setHistory] = useState<Version[]>([]),
     [historyMore, setHistoryMore] = useState(false),
     [assetBusy, setAssetBusy] = useState(false);
+  const [sourceFlow, setSourceFlow] = useState("");
   const dirty = JSON.stringify({ name, doc }) !== baseline;
   useDraftGuard(dirty || assetBusy);
   const flow = kind === "flow" || kind === "campaign",
     canSend = session.actions.includes("inbox.write");
+  const requiresReplacement = kind === "flow" && doc.followup_only && !doc.entry_conditions?.followup_states?.length &&
+    !!doc.entry_conditions?.program_ids?.length && records.some(f => f.id !== id && f.kind === "flow" && f.state === "active" &&
+      f.document.followup_only && !f.document.entry_conditions?.followup_states?.length &&
+      f.document.integration_id === doc.integration_id && !f.document.entry_conditions?.program_ids?.length &&
+      doc.entry_conditions!.program_ids!.some(p => !f.document.entry_conditions?.excluded_program_ids?.includes(p)));
   const update = (v: Partial<Doc>) => {
     const next = { ...doc, ...v };
     if (kind === "template" && ("body" in v || "blocks" in v)) {
@@ -637,12 +659,13 @@ function Editor({
   const action = (action: string, extra: object = {}) =>
     void task.run(
       async () => {
-        const value = await call<Record8>(
+        const value = await call<Record8 & { replacement?: Replacement }>(
           `campaigns/${id}/${action}`,
           "POST",
           command({ confirmed: review, preflight_id: preflight?.id, ...extra }),
         );
         intent.clear();
+        if (value.replacement) replaced(value.replacement);
         setBaseline(JSON.stringify({ name, doc }));
         await saved(action === "copy" ? value.id : id);
       },
@@ -1117,6 +1140,9 @@ function Editor({
                 onChange={(e) => update({ timezone: e.target.value })}
               />
             </div>
+            {doc.followup_only && <Field id="flow-expires" label="Fin del seguimiento (hora local)"
+              type="datetime-local" value={doc.expires_local || ""}
+              onChange={e => update({ expires_local: e.target.value || null })} />}
             <fieldset>
               <legend>Horario de silencio</legend>
               <label>
@@ -1523,6 +1549,7 @@ function Editor({
                 !review ||
                 !preflight?.valid ||
                 initial.state === "active" ||
+                requiresReplacement ||
                 task.busy ||
                 assetBusy ||
                 ((flow || kind === "trigger") && !canSend)
@@ -1548,6 +1575,22 @@ function Editor({
                 Cerrar a las 60 horas y conservar seguimientos en espera
               </Button>
             )}
+            {kind === "flow" && initial.state === "draft" && doc.followup_only &&
+              !doc.entry_conditions?.followup_states?.length && !!doc.entry_conditions?.program_ids?.length &&
+              doc.steps?.length === 5 && <section aria-label="Activación sin duplicar seguimiento general">
+              <SelectField id="replacement-source" label="Seguimiento general que dejará de atender estos programas"
+                value={sourceFlow} options={[{value:"",label:"Selecciona el seguimiento general"},
+                  ...flows.filter(f => f.id !== id && f.state === "active" && f.document.followup_only &&
+                    f.document.integration_id === doc.integration_id && !f.document.entry_conditions?.program_ids?.length &&
+                    !f.document.entry_conditions?.followup_states?.length && f.document.steps?.length === 5)
+                    .map(f => ({value:f.id,label:`${f.name} · v${f.version}`}))]}
+                onChange={e => {setSourceFlow(e.target.value);setReview(false);}} />
+              <p>Activa este recorrido y su activador, excluye sus programas del general y conserva el paso y la fecha de las esperas compatibles. Los envíos iniciados o inciertos se retienen para revisión. No se repiten mensajes anteriores.</p>
+              <Button variant="secondary" disabled={dirty || !review || !preflight?.valid || !canSend || task.busy || assetBusy || !sourceFlow || !doc.expires_local}
+                onClick={() => action("activate_exclusive_followup", {source_flow_id:sourceFlow,source_revision:flows.find(f => f.id === sourceFlow)?.revision})}>
+                Activar para estos programas y evitar duplicados
+              </Button>
+            </section>}
             <Button
               variant="secondary"
               disabled={dirty || !review || task.busy || assetBusy}
