@@ -85,6 +85,31 @@ class Event(Strict):
         return parsed.astimezone(timezone.utc).isoformat()
 
 
+def invalid_fields(error):
+    """Log only schema-owned paths and fixed codes after signature verification.
+
+    Unknown property names can themselves contain private data. Neither those
+    names nor Pydantic input/msg/ctx, exception text, IDs or values are logged.
+    """
+    codes = {
+        "missing", "extra_forbidden", "value_error", "literal_error", "model_type",
+        "string_type", "string_too_short", "string_too_long", "string_pattern_mismatch",
+        "int_type", "greater_than_equal", "less_than_equal", "list_type", "too_long",
+    }
+    for item in error.errors(include_input=False, include_context=False, include_url=False)[:16]:
+        loc = item["loc"]
+        field = loc[0] if loc and loc[0] in Event.model_fields else "$"
+        if len(loc) > 1:
+            if field == "persona":
+                field += "." + (loc[1] if loc[1] in Person.model_fields else "$")
+            elif field == "documentos" and type(loc[1]) is int and 0 <= loc[1] < 18:
+                field += f"[{loc[1]}]"
+            else:
+                field += ".$"
+        code = item["type"] if item["type"] in codes else "invalid_field"
+        LOG.warning("siie_webhook_invalid_field field=%s code=%s", field, code)
+
+
 def secret():
     value = os.getenv("SIIE_WEBHOOK_SECRET", "").strip()
     return (
@@ -374,27 +399,23 @@ class Ingress:
     def receive_verified(self, raw):
         try:
             event = Event.model_validate(strict_json(raw))
-            if event.event_type.startswith("pre_registration.") and (
-                not event.idPreinscripcion or event.persona is None
-            ):
-                raise ValueError("pre_registration_reference_required")
-            if event.event_type == "applicant.created" and (
-                not event.idAspirante or event.persona is None or not event.documento
-            ):
-                raise ValueError("applicant_reference_required")
-            if event.event_type.startswith("registration.") and (
-                not event.idEstudiante
-                or not event.idInscripcion
-                or event.persona is None
-                or not event.documento
-            ):
-                raise ValueError("registration_reference_required")
-            if event.event_type == "documents.updated" and (
-                not event.idEstudiante or not event.documento
-            ):
-                raise ValueError("student_reference_required")
-        except (ValidationError, ValueError, TypeError, UnicodeError, RecursionError):
+        except ValidationError as error:
+            invalid_fields(error)
             raise HTTPException(422, "siie_webhook_invalid_event") from None
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            LOG.warning("siie_webhook_invalid_field field=$ code=invalid_json")
+            raise HTTPException(422, "siie_webhook_invalid_event") from None
+        required = (
+            ("idPreinscripcion", "persona") if event.event_type.startswith("pre_registration.") else
+            ("idAspirante", "persona", "documento") if event.event_type == "applicant.created" else
+            ("idEstudiante", "idInscripcion", "persona", "documento") if event.event_type.startswith("registration.") else
+            ("idEstudiante", "documento")
+        )
+        missing = [field for field in required if getattr(event, field) is None]
+        if missing:
+            for field in missing:
+                LOG.warning("siie_webhook_invalid_field field=%s code=missing_reference", field)
+            raise HTTPException(422, "siie_webhook_invalid_event")
         # Compare semantic JSON, not signature timestamp/whitespace on a retry.
         digest = bound_hash(
             self.settings, event.model_dump(), "siie_webhook_event"
