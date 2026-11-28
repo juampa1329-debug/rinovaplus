@@ -54,7 +54,10 @@ def replyable_message(channel, provider):
             text = whatsapp_reply_text(provider)
             return bool(text) and not opted_out(text)
         kind = provider.get("type")
-        asset = provider.get(kind) if kind in {"audio", "image"} else None
+        # A sticker advances Message.Sequence just like an image. It must also
+        # create a new turn, or it invalidates the preceding question's worker
+        # without scheduling anything to answer that still-pending question.
+        asset = provider.get(kind) if kind in {"audio", "image", "sticker"} else None
         return isinstance(asset, dict) and valid_external(asset.get("id")) and not opted_out(asset.get("caption", ""))
     text = (provider.get("message") or {}).get("text")
     if channel not in {"messenger", "instagram"}:

@@ -18,6 +18,9 @@ from app.modules.ai.infrastructure.providers import AiError
 @pytest.mark.parametrize("channel,provider,expected", [
     ("whatsapp", {"type": "image", "image": {"id": "real-provider-id"}}, True),
     ("whatsapp", {"type": "image", "image": {}}, False),
+    ("whatsapp", {"type": "sticker", "sticker": {"id": "real-provider-id"}}, True),
+    ("whatsapp", {"type": "sticker", "sticker": {}}, False),
+    ("whatsapp", {"type": "sticker", "sticker": {"id": "valid", "caption": "No recibir mensajes"}}, False),
     ("whatsapp", {"type": "image", "image": {"id": "valid", "caption": "No recibir mensajes"}}, False),
     ("instagram", {"message": {"attachments": [{"type": "image", "payload": {"url": "https://media.example/asset"}}]}}, True),
     ("messenger", {"message": {"attachments": [{"type": "image", "payload": {"url": "https://media.example/asset"}}]}}, True),
@@ -70,6 +73,33 @@ def test_missing_or_cross_account_file_has_text_clarification_without_leaking_by
     images, evidence = image_inputs.for_turn(None, settings, data, None)
     assert not images and evidence[0]["status"] == "image_input_unavailable"
     assert "raw" not in evidence[0]
+
+
+def test_failed_sticker_after_a_question_keeps_that_question_in_the_reply_turn(monkeypatch):
+    from app.institutional import reply_turns
+    inst, integration, identity, conversation, question, sticker, media = [str(uuid4()) for _ in range(7)]
+    settings = SimpleNamespace(ticket={"context": [[1, inst]]})
+    data = dict(integration=integration, identity=identity, conversation=conversation, incoming=sticker)
+    messages = [
+        dict(MessageId=question, Sequence=3, Direction="incoming", Body="Sí, cuéntame cómo matricularme", ExternalId="mid.question"),
+        dict(MessageId=sticker, Sequence=4, Direction="incoming", Body="[sticker]", ExternalId="mid.sticker"),
+    ]
+    def rows(_c, sql, *args):
+        assert sql.count("?") == len(args)
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        if "MediaAsset" in sql:
+            assert args == (inst, integration, identity, conversation, question, sticker)
+            return [dict(MediaId=media, MessageId=sticker, State="failed")]
+        return messages
+    monkeypatch.setattr(reply_turns.db, "one", lambda *_: {"Sequence": 2})
+    monkeypatch.setattr(reply_turns.db, "rows", rows)
+    monkeypatch.setattr(channel_media, "file_for", lambda *_a, **_k: (_ for _ in ()).throw(HTTPException(409, "media_not_ready")))
+    turn = reply_turns.snapshot(None, settings, data, {"Sequence": 4})
+    images, evidence = image_inputs.for_turn(None, settings, data, turn)
+    assert turn["pending"] == [m["Body"] for m in messages]
+    assert turn["quote_incoming"] == question and turn["quote_external"] == "mid.question"
+    assert not images and evidence[0]["status"] == "image_input_unavailable"
+    assert not reply_turns.can_wait(turn["pending"], [{"direction": "outgoing", "text": "¿Te cuento cómo matricularte?"}])
 
 
 @pytest.mark.parametrize("state", ["pending", "processing"])

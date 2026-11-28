@@ -22,6 +22,7 @@ type Entry = {
   context_recovery_scheduled?: boolean;
   own_projection_context_refreshed?: boolean;
   own_projection_binding_refreshed?: boolean;
+  handoff_task_created?: boolean;
   campaign_entry_context?: boolean;
   masterclass_context?: boolean;
   attempt_count?: number;
@@ -80,7 +81,7 @@ export function DiagnosticsWorkspace() {
               "failed",
               "uncertain",
               "quarantined",
-            ].includes(v.state)),
+            ].includes(v.state) || v.code === "gemini_handoff"),
       ),
     [data.value, section, channel, onlyProblems],
   );
@@ -151,7 +152,7 @@ export function DiagnosticsWorkspace() {
             "failed",
             "uncertain",
             "quarantined",
-          ].includes(item.state);
+          ].includes(item.state) || item.code === "gemini_handoff";
           const explanation = explainInboxError({
             code: item.code,
             message:
@@ -162,7 +163,7 @@ export function DiagnosticsWorkspace() {
               <article>
                 <header>
                   <strong>{item.account}</strong>
-                  <span>{stateLabels[item.state] ?? item.state}</span>
+                  <span>{item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
                   <time dateTime={item.at}>
                     {new Date(item.at).toLocaleString("es-CO")}
                   </time>
@@ -200,6 +201,7 @@ export function DiagnosticsWorkspace() {
                   {!!item.context_replans && <p>Revisión automática del contexto: {item.context_replans}. Se releen los mensajes y las instrucciones vigentes antes de responder.</p>}
                   {item.own_projection_context_refreshed && <p>La ficha se actualizó y la autorización quedó ligada a esa misma versión, dentro de la transacción.</p>}
                   {item.own_projection_binding_refreshed && <p>Se actualizó el interés declarado conservando el mismo agente, modelo y permisos de respuesta.</p>}
+                  {item.handoff_task_created && <p>Se creó una tarea prioritaria en CRM para atender esta derivación. Esto no acredita un mensaje enviado.</p>}
                   {item.attempts?.map((a, i) => (
                     <p key={i}>
                       {a.provider} · {a.model} · {a.state} {a.code}

@@ -119,6 +119,28 @@ def test_worker_observes_configured_quiet_window_before_any_model_or_typing(monk
     assert whatsapp_gemini.Worker(settings, gateway_factory=lambda *_: pytest.fail("No model before wait")).once() is False
 
 
+@pytest.mark.parametrize("reason", ["voice_input_pending", "image_input_pending"])
+def test_pending_attachment_defers_its_turn_without_blocking_other_chats_or_spending(monkeypatch, reason):
+    settings, data, _ = fixture()
+    operation = str(uuid4())
+    statements = []
+    class Cursor:
+        def execute(self, sql, *args):
+            sql_check(sql, args)
+            statements.append((sql, args))
+            return self
+    monkeypatch.setattr(whatsapp_gemini, "transaction", lambda *_a, **_k: nullcontext(Cursor()))
+    monkeypatch.setattr(whatsapp_gemini, "setting", lambda *_: {"document": {"wait_seconds": 60}})
+    monkeypatch.setattr(whatsapp_gemini, "one", lambda *_: {"OperationId": operation, "IntegrationId": data["integration"], "ResultMetadata": json.dumps(data)})
+    monkeypatch.setattr(whatsapp_gemini, "source", lambda *_: (_ for _ in ()).throw(HTTPException(409, reason)))
+    monkeypatch.setattr(whatsapp_gemini, "finish", lambda *_: pytest.fail("Pending media is not a failed generation"))
+    assert whatsapp_gemini.Worker(settings, gateway_factory=lambda *_: pytest.fail("No model before download")).once()
+    sql, args = statements[-1]
+    assert "LeaseUntil=DATEADD(second,3,SYSUTCDATETIME())" in sql and "Status='pending'" in sql
+    assert args == (reason, settings.ticket["context"][0][1], operation)
+    assert all("Attempts=Attempts+1" not in sql and "INSERT" not in sql for sql, _ in statements)
+
+
 def response(decision, text="", **extra):
     return {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": json.dumps({"decision": decision, "text": text, **extra})}]}}]}
 

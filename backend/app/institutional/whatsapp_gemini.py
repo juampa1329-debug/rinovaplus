@@ -9,7 +9,7 @@ import json
 import math
 import os
 from time import monotonic
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5
 
 from fastapi import HTTPException
 
@@ -627,7 +627,13 @@ class Worker:
                     isinstance(error, HTTPException)
                     and error.detail in {"voice_input_pending", "image_input_pending"}
                 ):
-                    return False  # Wait for the existing media downloader, without claiming/generating.
+                    # Wait for the existing downloader without letting this
+                    # oldest operation monopolize the shared reply worker.
+                    # No claim, inference, budget reservation or send occurred.
+                    c.execute("UPDATE crm_channels2.ProviderOperation SET LeaseUntil=DATEADD(second,3,SYSUTCDATETIME()),ResultCode=? "
+                              "WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
+                              error.detail, institution(settings), operation)
+                    return True
                 finish(
                     c,
                     settings,
@@ -856,6 +862,7 @@ class Worker:
                            getattr(error, "code", None) or error.detail)
                 return True
             reply = parts[0]["id"] if parts else None
+            handoff_task = str(uuid5(UUID(str(operation)), "admissions-handoff")) if not reply and not no_reply else None
             if not finish(
                 c,
                 settings,
@@ -875,6 +882,7 @@ class Worker:
                     "voiceMedia": audio["media_id"] if audio else None,
                     "voiceOperation": audio["operation"] if audio else None,
                     "voiceReason": voice_reason,
+                    **({"handoff_task": handoff_task} if handoff_task else {}),
                 },
                 lease,
             ):
@@ -887,6 +895,17 @@ class Worker:
                     "UPDATE crm.Conversation SET ControlMode='human',Unread=1,"
                     "UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?",
                     data["conversation"],
+                )
+                # A model's review decision is not a delivered answer. Leave a
+                # durable, immediately due operator task in the same transaction
+                # as the handoff; retries never reopen or duplicate this task.
+                c.execute(
+                    "INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
+                    "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
+                    "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
+                    handoff_task, institution(settings), data["conversation"],
+                    "Responder consulta derivada por IA · revisar último mensaje",
+                    institution(settings), handoff_task,
                 )
             elif reply:
                 from app.institutional.channel_outbox import enqueue
