@@ -37,7 +37,7 @@ class Recovery(Strict):
 def identity_review(c, settings, item, stored, can_read):
     if not can_read or stored["LastErrorCode"] != "provider_whatsapp_identity_conflict":
         return None
-    from app.institutional.whatsapp_aliases import context_keys, matches
+    from app.institutional.whatsapp_aliases import context_keys, matches, reviewed_person
 
     effect = json.loads(stored["Payload"])
     aliases = matches(c, institution(settings), item["IntegrationId"], effect)
@@ -52,6 +52,7 @@ def identity_review(c, settings, item, stored, can_read):
     return {"provider_name": str(effect.get("contact_name") or "")[:180],
             "context_count": len(contexts), "aliases_limit_exceeded": len(aliases) > 100,
             "same_thread": len(contexts) == 1 and len(aliases) <= 100,
+            "reviewed_person": reviewed_person(aliases),
             "candidates": candidates}
 
 

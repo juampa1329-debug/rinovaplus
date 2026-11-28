@@ -45,6 +45,32 @@ def test_exact_link_cannot_be_overwritten_by_an_inconsistent_alias_result():
     assert aliases.select([], linked, "sender") is linked
 
 
+def test_explicit_active_merge_allows_exact_transport_route_without_moving_history():
+    phone = identity(ContactId="imported", ConversationId="campaign", CanonicalContactId="imported",
+                     ConversationState="open", ControlMode="ai")
+    scoped = identity(ExternalId="scoped-id", CanonicalContactId="imported",
+                      ConversationState="open", ControlMode="ai")
+    before = [phone.copy(), scoped.copy()]
+    assert aliases.reviewed_person(before)
+    assert aliases.select(before, scoped, phone["ExternalId"]) == phone
+    assert aliases.select(before, phone, "scoped-id") == scoped
+    assert before == [phone, scoped]
+
+
+@pytest.mark.parametrize("change", [
+    {"CanonicalContactId": "other"}, {"CanonicalContactId": None},
+    {"ControlMode": "human"}, {"ConversationState": "closed"},
+    {"ConversationState": "waiting"},
+])
+def test_merge_does_not_bypass_unreviewed_identity_human_or_closed_sibling(change):
+    first = identity(CanonicalContactId="reviewed", ConversationState="open", ControlMode="ai")
+    other = identity(ContactId="other", ConversationId="other", CanonicalContactId="reviewed",
+                     ConversationState="open", ControlMode="ai")
+    other.update(change)
+    with pytest.raises(HTTPException, match="provider_whatsapp_identity_conflict"):
+        aliases.select([first, other], first, first["ExternalId"])
+
+
 def test_query_binds_account_and_institution_for_direct_and_historical_matches(monkeypatch):
     calls = []
     monkeypatch.setattr(aliases, "rows", lambda *args: calls.append(args) or [])
@@ -68,4 +94,5 @@ def test_recovery_preview_requires_inbox_permission_and_never_changes_a_link(mon
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     result = channel_recovery.identity_review(object(), settings, {"IntegrationId": "account"}, stored, True)
     assert result == {"provider_name": "", "context_count": 1, "aliases_limit_exceeded": False,
-                      "same_thread": True, "candidates": [{"name": "Fixture person", "conversation_id": "thread"}]}
+                      "same_thread": True, "reviewed_person": False,
+                      "candidates": [{"name": "Fixture person", "conversation_id": "thread"}]}
