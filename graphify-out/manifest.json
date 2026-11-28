@@ -713,5 +713,15 @@
     "mtime": 1795886762.0139244,
     "ast_hash": "18dc42ee5963590aba4d166de069e2be",
     "semantic_hash": "18dc42ee5963590aba4d166de069e2be"
+  },
+  "artifacts/live/siie-test-binding-quote-20261128.json": {
+    "mtime": 1795887928.6616929,
+    "ast_hash": "93c08376db0fd9f46312cf739aeb3afd",
+    "semantic_hash": "93c08376db0fd9f46312cf739aeb3afd"
+  },
+  "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md": {
+    "mtime": 1795887928.2076938,
+    "ast_hash": "2d38963a4f280da244f39246d73c05ba",
+    "semantic_hash": "2d38963a4f280da244f39246d73c05ba"
   }
 }

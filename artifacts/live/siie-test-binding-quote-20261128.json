@@ -1,0 +1,32 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "environment_kind": "Test",
+  "application_code_changed": false,
+  "native_receipt_persisted": true,
+  "emitter_http_ack_body_captured": false,
+  "existing_crm_link_reviewed_and_saved": true,
+  "four_ids_and_document_corroborated_in_source": true,
+  "environment_bound_finance_work_saved": true,
+  "remote_binding_confirmed": true,
+  "authentic_whatsapp_voucher_request_received": true,
+  "chat_control": "human",
+  "plan_get": {
+    "safe_error_code": "siie_finance_configuration_required",
+    "http_200_inferred_from_deployed_client_branch": true,
+    "exact_flags_or_reason_captured": false,
+    "assignable_quote_confirmed": false
+  },
+  "new_registration_posts": 0,
+  "new_binding_posts": 1,
+  "new_assignment_posts": 0,
+  "new_order_posts": 0,
+  "new_pdfs_or_pdf_messages": 0,
+  "new_payments_or_gateway_calls": 0,
+  "writes_temporarily_authorized_with_recent_auth": true,
+  "writes_disabled_after_test_and_verified": true,
+  "signed_ingress_left_enabled": true,
+  "no_uncertain_post_replayed": true,
+  "preflight_tests": { "backend_passed": 108, "frontend_passed": 12, "full_suite_green_claimed": false },
+  "phase_acceptances_changed": false,
+  "contains_customer_identifiers_or_payloads": false
+}

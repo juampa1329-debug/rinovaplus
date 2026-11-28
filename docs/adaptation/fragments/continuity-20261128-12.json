@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "id": "siie_binding_quote_20261128_doc0",
+      "label": "# SIIE Test: webhook y vínculo confirmados; cotización pendiente — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "# SIIE Test: webhook y vínculo confirmados; cotización pendiente — 28 de noviembre de 2026\n\n## Resultado observado\n\nEl evento de la inscripción ficticia existente apareció en la lista nativa de recepciones de RinovaPlus. Su detalle conserva los cuatro identificadores, documento, grupo G1 y datos ficticios autorizados. La recepción quedó inicialmente en revisión por varias fichas con el teléfono del piloto. No se creó otra inscripción ni se fabricó un evento desde RinovaPlus. La presencia del recibo persistido acredita recepción; no se capturó el cuerpo HTTP del acuse en el emisor ni se atribuye retrospectivamente una causa al rechazo anterior.\n\nSe identificó el chat de CBN mediante su historial y referencia de diagnóstico y se revisó el vínculo con su ficha existente. El estado nativo pasó a «Vínculo actualizado». El panel financiero corroboró en SIIE Test los cuatro IDs y el documento, guardó un trabajo asociado al entorno y mostró la inscripción y el programa correctos.\n\nEl titular autorizó habilitar las escrituras sólo durante este ensayo y completó la reautenticación institucional. La creación del vínculo remoto terminó confirmada. Se recibió también una solicitud auténtica de volante desde el número autorizado; el chat conserva Humano. La solicitud general de volante no equivale a elegir contado, financiación o una cuota.\n\n## Punto exacto de detención\n\nLa consulta de planes mediante el panel mostró `siie_finance_configuration_required`: SIIE todavía no devuelve una cotización asignable. El cliente sólo emite esa categoría tras una respuesta HTTP200 con envoltura válida cuando `canAssign` no es exactamente `true` o `requiresConfiguration` no es exactamente `false`. El detalle privado de la respuesta no se capturó, por lo que no se afirma cuál de las dos banderas falló, cuántas opciones había ni un `reason` concreto.\n\nLa sección29 de la guía de integración confirma que un GET200 con configuración pendiente no habilita asignación. SIIE debe revisar la oferta y el período del mismo registro y devolver al menos una opción completa con importe, calendario, vigencia y `quoteRevisionId` propios del entorno Test. No se copian precios locales ni identificadores de otro entorno para suplir esa respuesta. Tampoco se omiten las banderas de preparación.\n\nNo se enviaron POST de asignación o volante. No hay PDF generado, descargado o entregado en este corte ni operación de pago o llamada de pasarela. El vínculo confirmado se conserva para reanudar sin repetir la inscripción ni su POST. No hay operación incierta que deba repetirse.\n\nLas escrituras temporales se desactivaron y el guardado se verificó en la interfaz; la recepción firmada sigue habilitada. Un primer intento de desmarcar el interruptor fue bloqueado por el modal informativo del error; se cerró el aviso y se completó el guardado normal. No se eludieron controles de identidad ni permisos.\n\n## Verificación y continuidad\n\nEn la preparación inmediata del piloto pasaron108pruebas focalizadas de backend y12del panel. No se modificó código de aplicación en esta intervención ni se repitió la suite completa o un despliegue de backend por una comprobación nativa. Los diagnósticos y controles publicados en8eb7c22 se conservan. La guía revisada es referencia del contrato, no una autorización para crear otro registro o efectuar pagos.\n\nLa continuidad privada contiene los identificadores operativos y el detalle para SIIE. La evidencia agregada está en `artifacts/live/siie-test-binding-quote-20261128.json`; no incluye nombres, documento, teléfonos, IDs del aspirante, UUID del evento/vínculo/chat ni respuestas completas. El grafo offline de fuentes se actualiza separado de la memoria CRM. P23 mantiene0/9: se registran estos avances parciales sin acreditar el piloto financiero completo ni modificar las otras aceptaciones.\n\nDespués de que SIIE corrija la configuración, consultar de nuevo los planes del trabajo guardado. Mostrar las condiciones reales, obtener la elección expresa del titular desde WhatsApp, asignar ese plan y elegir la cuota nativa antes de emitir. Validar tamaño, tipo, cabecera, SHA256 y versión del PDF y entregar al mismo chat mediante los controles normales del Inbox. El envío integrado automático del PDF sigue pendiente; una descarga o un envío manual futuro no lo acreditarán por sí solos.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_binding_quote_20261128_doc1",
+      "label": "{",
+      "file_type": "document",
+      "source_file": "artifacts/live/siie-test-binding-quote-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\n  \"cut\": \"2026-11-28 America/Bogota\",\n  \"environment_kind\": \"Test\",\n  \"application_code_changed\": false,\n  \"native_receipt_persisted\": true,\n  \"emitter_http_ack_body_captured\": false,\n  \"existing_crm_link_reviewed_and_saved\": true,\n  \"four_ids_and_document_corroborated_in_source\": true,\n  \"environment_bound_finance_work_saved\": true,\n  \"remote_binding_confirmed\": true,\n  \"authentic_whatsapp_voucher_request_received\": true,\n  \"chat_control\": \"human\",\n  \"plan_get\": {\n    \"safe_error_code\": \"siie_finance_configuration_required\",\n    \"http_200_inferred_from_deployed_client_branch\": true,\n    \"exact_flags_or_reason_captured\": false,\n    \"assignable_quote_confirmed\": false\n  },\n  \"new_registration_posts\": 0,\n  \"new_binding_posts\": 1,\n  \"new_assignment_posts\": 0,\n  \"new_order_posts\": 0,\n  \"new_pdfs_or_pdf_messages\": 0,\n  \"new_payments_or_gateway_calls\": 0,\n  \"writes_temporarily_authorized_with_recent_auth\": true,\n  \"writes_disabled_after_test_and_verified\": true,\n  \"signed_ingress_left_enabled\": true,\n  \"no_uncertain_post_replayed\": true,\n  \"preflight_tests\": { \"backend_passed\": 108, \"frontend_passed\": 12, \"full_suite_green_claimed\": false },\n  \"phase_acceptances_changed\": false,\n  \"contains_customer_identifiers_or_payloads\": false\n}\n",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "siie_binding_quote_20261128_doc0",
+      "target": "siie_binding_quote_20261128_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md": 27,
+    "artifacts/live/siie-test-binding-quote-20261128.json": 32
+  },
+  "source_sha256": {
+    "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md": "7e49e10721cce558a24dfc9cf14f69084e65d1ddff23dd3e761c0223c385a37d",
+    "artifacts/live/siie-test-binding-quote-20261128.json": "1842917f02aab5d06bc8f2a787ee13f2deff32e66993885230df650aadb1c8b3"
+  },
+  "_origin": "semantic",
+  "extraction_note": "Fuentes nuevas redactadas y revisadas completas por el agente principal. Evidencia agregada sin identificadores; grafo offline separado de memoriaCRM, sin modelos externos."
+}

@@ -6,7 +6,7 @@ Esta vista específica complementa el grafo general histórico en `graphify-out/
 
 ## Alcance y procedencia
 
-72 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 71 archivos de código por AST. La vista dirigida contiene 1493 nodos y 2769 aristas en 81 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
+74 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 71 archivos de código por AST. La vista dirigida contiene 1495 nodos y 2770 aristas en 76 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
 
 Candidatos fechados presentes pero fuera de la selección semántica: []. Su aparición se informa; no se finge haberlos extraído.
 
@@ -34,37 +34,33 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 
 | Comunidad | Nodos | Cohesión |
 |---|---:|---:|
-| Gestión de campañas | 140 | 0.05159301130524152 |
-| siie local.py | 71 | 0.055533199195171024 |
+| Gestión de campañas | 125 | 0.05870967741935484 |
+| siie webhook.py | 83 | 0.0502497796062298 |
+| Eventos y recibos entrantes | 73 | 0.05517503805175038 |
+| Strict | 65 | 0.051923076923076926 |
 | grounded replies.py | 63 | 0.059907834101382486 |
-| .transaction() | 59 | 0.07071887784921099 |
-| Eventos y recibos entrantes | 53 | 0.08127721335268505 |
-| Worker | 53 | 0.062409288824383166 |
+| rows() | 61 | 0.07595628415300547 |
+| Worker | 54 | 0.061495457721872815 |
+| Becas opcionales y valor de | 46 | 0.05893719806763285 |
 | Seguimiento comercial | 36 | 0.10952380952380952 |
 | Avance comercial y exclusiones | 32 | 0.08064516129032258 |
+| Espacio institucional | 30 | 0.08505747126436781 |
 | Panel de mensajería masiva | 27 | 0.08547008547008547 |
 | Panel de campañas y seguimiento | 27 | 0.09401709401709402 |
+| siie api.py | 26 | 0.16923076923076924 |
 | Formularios, orientación de pago y | 25 | 0.11333333333333333 |
 | Seguimientos con beca activados sin | 25 | 0.11 |
-| Espacio institucional | 25 | 0.09333333333333334 |
 | InboxPresentation.tsx | 25 | 0.10666666666666667 |
-| Seguimiento con cierre a sesenta | 24 | 0.10869565217391304 |
-| Seguimiento por tiempo y lista | 24 | 0.10869565217391304 |
+| whatsapp gemini.py | 24 | 0.16304347826086957 |
 | Guardado concurrente y baja expresa | 24 | 0.10869565217391304 |
 | Seguimientos con beca aprobados por | 23 | 0.1225296442687747 |
-| Becas opcionales y valor de | 22 | 0.12987012987012986 |
-| whatsapp gemini.py | 22 | 0.18181818181818182 |
-| Preferencias y exclusiones | 21 | 0.17142857142857143 |
-| siie webhook.py | 20 | 0.1631578947368421 |
+| Preferencias y exclusiones | 23 | 0.1383399209486166 |
+| Seguimiento por tiempo y lista | 21 | 0.12857142857142856 |
 | Seguimientos con beca desde campañas | 20 | 0.1368421052631579 |
 | Baja global y negociación con | 20 | 0.1 |
 | Evidencia posterior de seguimiento —27Nov2026 | 19 | 0.16374269005847952 |
-| Importación de prospectos | 19 | 0.15204678362573099 |
 | Tres seguimientos por avance activados | 18 | 0.1568627450980392 |
-| Strict | 18 | 0.12418300653594772 |
-| siie preicfes.py | 18 | 0.3464052287581699 |
 | Inbox: remarketing e identidad de | 18 | 0.1111111111111111 |
-| Workers | 17 | 0.14705882352941177 |
 | Precios recuperados, comentarios y escala | 17 | 0.125 |
 | Seguimiento y preferencias | 16 | 0.16666666666666666 |
 | Evidencia final de seguimiento desde | 16 | 0.19166666666666668 |
@@ -85,8 +81,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Duraciones, jornadas y herencia de | 12 | 0.16666666666666666 |
 | SIIE: diagnóstico mínimo de rechazos | 12 | 0.16666666666666666 |
 | Políticas de campañas | 11 | 0.2727272727272727 |
-| Registration | 11 | 0.32727272727272727 |
-| test siie validation diagnostics.py | 11 | 0.38181818181818183 |
 | SiiePreicfes.tsx | 11 | 0.2909090909090909 |
 | Motores por etapa | 10 | 0.2222222222222222 |
 | InboxDelivery.tsx | 10 | 0.24444444444444444 |
@@ -105,15 +99,16 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Corte SIIE entorno y piloto | 6 | 0.3333333333333333 |
 | Espera interna y continuidad | 5 | 0.5 |
 | Recuperación de respuestas | 5 | 0.4 |
-| Espacio institucional | 5 | 0.5 |
-| Cierre vigente de siete días | 4 | 0.6666666666666666 |
-| Preferencias y exclusiones | 4 | 0.6666666666666666 |
+| Corte posterior sustituye borradores iniciales | 4 | 0.5 |
 | Política de abono inicial | 4 | 0.5 |
 | Contención de almacenamiento | 4 | 0.5 |
 | Intereses en clases abiertas | 4 | 0.5 |
 | Preparación del receptor SIIE | 4 | 0.6666666666666666 |
 | BroadcastProspectSetup.tsx | 4 | 0.5 |
 | Métricas de campañas | 3 | 0.6666666666666666 |
+| Métricas de seguimiento | 3 | 0.6666666666666666 |
+| Conditions | 3 | 0.6666666666666666 |
+| { | 2 | 1.0 |
 | Evidencia agregada SIIE Test | 1 | 1.0 |
 
 ## Nodos centrales
@@ -238,4 +233,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `2afb37e41accdb17a8a3032c630b074655d886370e09e667fa9ba603dc08e9bd`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `b5a4fd1daa63991316d64f6c2a954b59c509633472270a86d6c6024eb2653f7b`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.

@@ -107,6 +107,11 @@
       "lines": 72,
       "kind": "semantic"
     },
+    "artifacts/live/siie-test-binding-quote-20261128.json": {
+      "sha256": "1842917f02aab5d06bc8f2a787ee13f2deff32e66993885230df650aadb1c8b3",
+      "lines": 32,
+      "kind": "semantic"
+    },
     "artifacts/live/siie-validation-diagnostics-20261128.json": {
       "sha256": "5c7ec923b94d86a7f2348c4781037cb473f96b37e9b2c78f41e765aa3a1fa3f6",
       "lines": 49,
@@ -642,6 +647,11 @@
       "lines": 49,
       "kind": "semantic"
     },
+    "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md": {
+      "sha256": "7e49e10721cce558a24dfc9cf14f69084e65d1ddff23dd3e761c0223c385a37d",
+      "lines": 27,
+      "kind": "semantic"
+    },
     "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md": {
       "sha256": "33a43abf9a3a7d70b9f0e53e31c8ad7157df9c8b4dbbf2c80b3a5f0a6d1a78a2",
       "lines": 29,
@@ -767,6 +777,11 @@
       "lines": 248,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261128-12.json": {
+      "sha256": "0241de64a0e9d4d69c21a4747f5af310ac4e99fcda287dcd9b69cab2bc8a576f",
+      "lines": 48,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "f1e5b223bf4657de90785118adb02ef37aaf42d51e42a244103c6bf6e348b3b9",
       "lines": 360,
@@ -888,6 +903,7 @@
     "docs/adaptation/SCHOLARSHIP_FOLLOWUP_ACTIVATION_20261128.md",
     "docs/adaptation/SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md",
     "docs/adaptation/SIIE_ENVIRONMENT_FINANCE_20261127.md",
+    "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
     "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
     "docs/adaptation/SIIE_WEBHOOK_PILOT_20261125.md"
   ],
@@ -915,20 +931,21 @@
     "docs/adaptation/fragments/continuity-20261128-08.json",
     "docs/adaptation/fragments/continuity-20261128-09.json",
     "docs/adaptation/fragments/continuity-20261128-10.json",
-    "docs/adaptation/fragments/continuity-20261128-11.json"
+    "docs/adaptation/fragments/continuity-20261128-11.json",
+    "docs/adaptation/fragments/continuity-20261128-12.json"
   ],
   "counts": {
-    "semantic_sources": 72,
+    "semantic_sources": 74,
     "code_sources": 71,
-    "semantic_nodes": 637,
-    "semantic_edges": 747,
+    "semantic_nodes": 639,
+    "semantic_edges": 748,
     "ast_nodes": 856,
     "ast_edges": 2666,
     "literal_code_references": 31,
-    "raw_edges": 3444,
-    "nodes": 1493,
-    "edges": 2769,
-    "communities": 81
+    "raw_edges": 3445,
+    "nodes": 1495,
+    "edges": 2770,
+    "communities": 76
   },
   "integrity_counts": {
     "excluded_dangling_edges": 669,
@@ -942,7 +959,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "2afb37e41accdb17a8a3032c630b074655d886370e09e667fa9ba603dc08e9bd",
+  "input_fingerprint": "b5a4fd1daa63991316d64f6c2a954b59c509633472270a86d6c6024eb2653f7b",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
@@ -1015,12 +1032,12 @@
       ]
     }
   ],
-  "graph_sha256": "abc490f68afd2bb0d81e69e6382ccf9650f2a0468b0d4bc11a6fff7b4c596108",
+  "graph_sha256": "446ca239ba5b427e53626e4cdd12329f1f0b947e45434b1a3f77c8e4fbbd37fc",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "791cf486ffd317622a05db3bc53f8e070c903b0acc90f9ece2148a9af2bf3f8f"
+  "query_sha256": "59d33310b2acbd8c23ceffd5ca05614f9ec6b1c2e47ac9eed24841686265320b"
 }
