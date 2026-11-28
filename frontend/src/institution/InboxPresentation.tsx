@@ -360,6 +360,7 @@ export function InboxListControls({
   stages,
   queues,
   comments,
+  remarketing = false,
   refresh,
   children,
 }: {
@@ -368,6 +369,7 @@ export function InboxListControls({
   stages: Option[];
   queues: Option[];
   comments: boolean;
+  remarketing?: boolean;
   refresh: () => void;
   children?: ReactNode;
 }) {
@@ -417,7 +419,9 @@ export function InboxListControls({
           { value: "mine", label: "Mías" },
           { value: "churn", label: "Abandono alto" },
           { value: "comment_pending", label: "Desde comentarios" },
-          { value: "remarketing_pending", label: "Remarketing" },
+          ...(remarketing
+            ? [{ value: "remarketing_pending", label: "Remarketing" }]
+            : []),
         ].map(({ value, label }) => (
           <Button
             key={value}
@@ -464,7 +468,10 @@ export function InboxListControls({
             id="p3-queue"
             label="Bandeja"
             value={filters.queue}
-            options={queues}
+            options={queues.filter(
+              (option) =>
+                remarketing || !option.value.startsWith("remarketing_"),
+            )}
             onChange={(event) => {
               const queue = event.target.value;
               set({

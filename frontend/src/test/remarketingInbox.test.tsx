@@ -15,6 +15,7 @@ it("opens remarketing as a filtered view without resetting channel or search", (
     stages: [],
     queues: [],
     comments: true,
+    remarketing: true,
     refresh: vi.fn(),
   };
   const view = render(<InboxListControls {...props} />);
@@ -32,6 +33,28 @@ it("opens remarketing as a filtered view without resetting channel or search", (
   expect(
     screen.getByText(/Al responder, el chat aparece en el Inbox principal/),
   ).toBeInTheDocument();
+});
+
+it("waits for backend capability before offering new views during a rolling deployment", () => {
+  render(
+    <InboxListControls
+      filters={initialInboxFilters}
+      set={vi.fn()}
+      stages={[]}
+      queues={[
+        { value: "all", label: "Todas" },
+        { value: "remarketing_pending", label: "Remarketing · sin respuesta" },
+      ]}
+      comments={true}
+      refresh={vi.fn()}
+    />,
+  );
+  expect(
+    screen.queryByRole("button", { name: "Remarketing" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("option", { name: "Remarketing · sin respuesta" }),
+  ).not.toBeInTheDocument();
 });
 
 it("keeps the original message preview while labeling outreach", () => {

@@ -118,6 +118,7 @@ type Page = {
   revision: string;
   unreadByChannel?: Record<string, number>;
   socialProfiles?: boolean;
+  remarketingViews?: boolean;
   pageChanged?: boolean;
 };
 type Detail = {
@@ -979,6 +980,7 @@ function WorkspaceView({
                   ]}
                   queues={queues}
                   comments={showComments}
+                  remarketing={!!list.value?.remarketingViews}
                   refresh={changed}
                 >
                   <MetaHistorySync done={changed} />

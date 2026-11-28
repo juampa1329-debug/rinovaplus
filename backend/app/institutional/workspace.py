@@ -1027,6 +1027,7 @@ class Workspace:
             }
             if area == "inbox":
                 response["socialProfiles"] = bool(getattr(self, "operational_channels", False))
+                response["remarketingViews"] = bool(self.operational_channels)
                 response["unreadByChannel"] = dict(c.execute(
                     "SELECT sources.Channel,COUNT(*) FROM "
                     f"(SELECT {channel_expression} AS Channel "
