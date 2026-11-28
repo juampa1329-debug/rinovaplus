@@ -55,9 +55,9 @@
     "semantic_hash": "4c73c015114da7d2cb9d48b76d3804c0"
   },
   "backend/app/institutional/campaign_runtime.py": {
-    "mtime": 1795802205.162367,
-    "ast_hash": "adbeee5a5c24e5f1701d6d026ef15632",
-    "semantic_hash": "adbeee5a5c24e5f1701d6d026ef15632"
+    "mtime": 1795876596.415189,
+    "ast_hash": "bd3a60ef8644062b8b951804531b5943",
+    "semantic_hash": "bd3a60ef8644062b8b951804531b5943"
   },
   "backend/app/institutional/campaign_delivery.py": {
     "mtime": 1795456400.8393705,
@@ -65,9 +65,9 @@
     "semantic_hash": "036df236651c157246a135fa9b57d57c"
   },
   "backend/app/institutional/campaigns.py": {
-    "mtime": 1795810348.027652,
-    "ast_hash": "672c9d7aeeca1757d1af54bd496b51c5",
-    "semantic_hash": "672c9d7aeeca1757d1af54bd496b51c5"
+    "mtime": 1795875670.6766293,
+    "ast_hash": "aad8475bed331e5c3718d9bdd93c301e",
+    "semantic_hash": "aad8475bed331e5c3718d9bdd93c301e"
   },
   "backend/app/institutional/campaign_policy.py": {
     "mtime": 1795456400.840378,
@@ -75,9 +75,9 @@
     "semantic_hash": "b1a66b7497478f085512ec7411d77b3e"
   },
   "backend/app/institutional/channel_events.py": {
-    "mtime": 1795813044.0992956,
-    "ast_hash": "f7a9f074ec0f343adb2d82faf7f83ec6",
-    "semantic_hash": "f7a9f074ec0f343adb2d82faf7f83ec6"
+    "mtime": 1795876667.7888515,
+    "ast_hash": "feb70a0dff3e41415b32af8ceb7950b4",
+    "semantic_hash": "feb70a0dff3e41415b32af8ceb7950b4"
   },
   "frontend/src/institution/BroadcastWorkspace.tsx": {
     "mtime": 1795722457.8397913,
@@ -270,9 +270,9 @@
     "semantic_hash": "8fd28d6c9eb231986ba35f581b053ccd"
   },
   "frontend/src/institution/CampaignWorkspace.tsx": {
-    "mtime": 1795810348.4696512,
-    "ast_hash": "175b246e91c094298afb268e7de4c880",
-    "semantic_hash": "175b246e91c094298afb268e7de4c880"
+    "mtime": 1795875720.86128,
+    "ast_hash": "be51bb7cff40ac19797b7febbf98e6fc",
+    "semantic_hash": "be51bb7cff40ac19797b7febbf98e6fc"
   },
   "frontend/src/institution/Workspace.tsx": {
     "mtime": 1795802373.7536542,
@@ -508,5 +508,30 @@
     "mtime": 1795873944.1221037,
     "ast_hash": "ea0bf23557b8a577f0c252f5a665bf9c",
     "semantic_hash": "ea0bf23557b8a577f0c252f5a665bf9c"
+  },
+  "backend/app/institutional/campaign_replacement.py": {
+    "mtime": 1795876595.980189,
+    "ast_hash": "e45055e106e0105ace3895c9a647f7e0",
+    "semantic_hash": "e45055e106e0105ace3895c9a647f7e0"
+  },
+  "backend/app/institutional/campaign_models.py": {
+    "mtime": 1795875457.035379,
+    "ast_hash": "683fea03f835d61516f8636a90c4ed1a",
+    "semantic_hash": "683fea03f835d61516f8636a90c4ed1a"
+  },
+  "backend/app/institutional/postgres_dialect.py": {
+    "mtime": 1795875720.425279,
+    "ast_hash": "639a98a404094bbcf7cd97c255014f5d",
+    "semantic_hash": "639a98a404094bbcf7cd97c255014f5d"
+  },
+  "artifacts/live/scholarship-followup-activation-20261128.json": {
+    "mtime": 1795877406.3404942,
+    "ast_hash": "0bd6d037969c7f73f6fc5a7a55f37d83",
+    "semantic_hash": "0bd6d037969c7f73f6fc5a7a55f37d83"
+  },
+  "docs/adaptation/SCHOLARSHIP_FOLLOWUP_ACTIVATION_20261128.md": {
+    "mtime": 1795877405.9034956,
+    "ast_hash": "b37cf1cf1c37ba4c49776d747e5599c9",
+    "semantic_hash": "b37cf1cf1c37ba4c49776d747e5599c9"
   }
 }

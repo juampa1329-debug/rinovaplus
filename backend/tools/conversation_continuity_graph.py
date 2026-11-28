@@ -51,6 +51,9 @@ CODE_SOURCES = (
     "backend/app/institutional/sales_memory.py",
     "backend/app/institutional/campaign_runtime.py",
     "backend/app/institutional/campaign_closure.py",
+    "backend/app/institutional/campaign_replacement.py",
+    "backend/app/institutional/campaign_models.py",
+    "backend/app/institutional/postgres_dialect.py",
     "backend/app/institutional/campaign_delivery.py",
     "backend/app/institutional/campaigns.py",
     "backend/app/institutional/campaign_metrics.py",
@@ -148,6 +151,8 @@ def save_followup_query() -> dict:
         "artifacts/live/followup-60h-meta-benefits-20261127.json",
         "docs/adaptation/SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md",
         "artifacts/live/scholarship-followup-drafts-20261128.json",
+        "docs/adaptation/SCHOLARSHIP_FOLLOWUP_ACTIVATION_20261128.md",
+        "artifacts/live/scholarship-followup-activation-20261128.json",
     }
     selected_nodes = [node_id for node_id, node in graph.nodes(data=True)
                       if node.get("_origin") == "semantic"
@@ -177,7 +182,7 @@ def save_followup_query() -> dict:
     sources = sorted({node["source_file"] for _, node in focused.nodes(data=True)})
     payload = {
         "original_question": "tienes conocimiento sobre los seguimientos a las conversaciones?",
-        "focused_question": "Seguimientos de 8h y 36h con cierre 60h, avance, formulario, pago y beneficios aprobados por Meta en campañas borrador, conservando No contactar y los cortes históricos",
+        "focused_question": "Seguimientos con beca activos de 8h y 36h con cierre60h y exclusión del general, avance, formulario y pago; beneficios de presentación en borrador, No contactar y cortes históricos conservados",
         "expanded_tokens": selected,
         "command": ["python", "backend/tools/conversation_continuity_graph.py", "query"],
         "run_from": ".", "exit_code": 0, "graph_sha256": sha(graph_path),

@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 1044,
+    "node_count": 1127,
     "unverified_node_count": 0,
-    "raw_edge_count": 2332,
+    "raw_edge_count": 2556,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 593,
+    "dangling_endpoint_edges": 586,
     "self_loop_edges": 1,
-    "valid_candidate_edges": 1739,
+    "valid_candidate_edges": 1970,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 1737,
+    "directed_unique_endpoint_pairs": 1968,
     "directed_same_endpoint_collapsed_edges": 2,
-    "undirected_unique_endpoint_pairs": 1736,
-    "undirected_same_endpoint_collapsed_edges": 3,
+    "undirected_unique_endpoint_pairs": 1966,
+    "undirected_same_endpoint_collapsed_edges": 4,
     "same_endpoint_group_count": 2,
     "relation_variant_groups": 0,
     "source_file_variant_groups": 0,
     "source_location_variant_groups": 2,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 1044,
-    "post_build_edge_count": 1736,
+    "post_build_node_count": 1127,
+    "post_build_edge_count": 1967,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -135,12 +135,12 @@
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 593,
+    "excluded_dangling_edges": 586,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 241,
-      "imports_from": 314,
-      "calls": 38
+      "imports": 234,
+      "imports_from": 320,
+      "calls": 32
     },
     "duplicate_pair_groups": 2,
     "compacted_parallel_edges": 2,
@@ -2031,28 +2031,6 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime",
-      "target": "app_institutional_campaign_models",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L16",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime",
-      "target": "backend_app_institutional_campaigns",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime",
       "target": "app_modules_channels",
       "relation": "imports_from",
       "context": "import",
@@ -2129,24 +2107,222 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
-      "target": "app_institutional_campaign_models",
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "copy",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement",
+      "target": "app_institutional_db",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "typing",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "zoneinfo",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "app_institutional_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "app_institutional_broadcast_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_models",
+      "target": "app_modules_agents_domain",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_models.py",
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure_py",
-      "target": "backend_app_institutional_campaigns",
+      "source": "backend_app_institutional_postgres_dialect",
+      "target": "hashlib",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/postgres_dialect.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_postgres_dialect",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/postgres_dialect.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_postgres_dialect",
+      "target": "sys",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/postgres_dialect.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_postgres_dialect",
+      "target": "time",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_closure.py",
-      "source_location": "L12",
+      "source_file": "backend/app/institutional/postgres_dialect.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_postgres_dialect",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/postgres_dialect.py",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2272,7 +2448,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "hashlib",
       "relation": "imports",
       "context": "import",
@@ -2283,7 +2459,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "json",
       "relation": "imports",
       "context": "import",
@@ -2294,7 +2470,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "re",
       "relation": "imports",
       "context": "import",
@@ -2305,7 +2481,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "contextlib",
       "relation": "imports_from",
       "context": "import",
@@ -2316,7 +2492,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "datetime",
       "relation": "imports_from",
       "context": "import",
@@ -2327,7 +2503,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "uuid",
       "relation": "imports_from",
       "context": "import",
@@ -2338,7 +2514,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
@@ -2349,7 +2525,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
@@ -2360,7 +2536,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_auth",
       "relation": "imports_from",
       "context": "import",
@@ -2371,7 +2547,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_broadcasts",
       "relation": "imports_from",
       "context": "import",
@@ -2382,18 +2558,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
-      "target": "app_institutional_campaign_models",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_channel_operations",
       "relation": "imports_from",
       "context": "import",
@@ -2404,7 +2569,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
@@ -2415,7 +2580,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_settings",
       "relation": "imports_from",
       "context": "import",
@@ -2426,7 +2591,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaigns_py",
+      "source": "backend_app_institutional_campaigns",
       "target": "app_institutional_store",
       "relation": "imports_from",
       "context": "import",
@@ -2642,17 +2807,6 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_workers_py",
-      "target": "backend_app_institutional_channel_events",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2977,28 +3131,6 @@
     },
     {
       "source": "backend_app_institutional_campaign_api",
-      "target": "app_institutional_campaign_models",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_api.py",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_api",
-      "target": "backend_app_institutional_campaigns",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_api.py",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_api",
       "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
@@ -3064,7 +3196,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "hashlib",
       "relation": "imports",
       "context": "import",
@@ -3075,7 +3207,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "json",
       "relation": "imports",
       "context": "import",
@@ -3086,7 +3218,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "math",
       "relation": "imports",
       "context": "import",
@@ -3097,7 +3229,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "datetime",
       "relation": "imports_from",
       "context": "import",
@@ -3108,7 +3240,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "uuid",
       "relation": "imports_from",
       "context": "import",
@@ -3119,7 +3251,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
@@ -3130,7 +3262,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
@@ -3141,7 +3273,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_channel_ingress",
       "relation": "imports_from",
       "context": "import",
@@ -3152,7 +3284,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_channel_operations",
       "relation": "imports_from",
       "context": "import",
@@ -3163,7 +3295,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_channel_text",
       "relation": "imports_from",
       "context": "import",
@@ -3174,7 +3306,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_crypto",
       "relation": "imports_from",
       "context": "import",
@@ -3185,7 +3317,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
@@ -3196,7 +3328,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_store",
       "relation": "imports_from",
       "context": "import",
@@ -3207,7 +3339,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_modules_channels_providers",
       "relation": "imports_from",
       "context": "import",
@@ -3218,7 +3350,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_modules_crm_configuration_application_service",
       "relation": "imports_from",
       "context": "import",
@@ -3229,7 +3361,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_modules_inbox_application_state",
       "relation": "imports_from",
       "context": "import",
@@ -3240,7 +3372,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_sql_workspace",
       "relation": "imports_from",
       "context": "import",
@@ -3251,7 +3383,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_sales_referrals",
       "relation": "imports_from",
       "context": "import",
@@ -3262,7 +3394,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_py",
+      "source": "backend_app_institutional_channel_events",
       "target": "app_institutional_social_messages",
       "relation": "imports_from",
       "context": "import",
@@ -5419,6 +5551,39 @@
     },
     {
       "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaigns_event",
       "relation": "imports",
       "context": "import",
@@ -5513,127 +5678,6 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_closure.py",
       "source_location": "L84",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_commercial_followup_read",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L151",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_prospect_source_status_promotion_exclusion",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L246",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_commercial_followup_exclusion",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L254",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_contact_preference_blocked",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L277",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_delivery_origin",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L377",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_runtime_retire",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L615",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_runtime_enroll",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L781",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_runtime_resume_run",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L781",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_closure_shorten",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L854",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_runtime_stop",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L904",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_metrics_attempts_query",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L1193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5854,61 +5898,6 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/voice_transcripts.py",
       "source_location": "L93",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_contact_intent_opted_out",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L43",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_automatic_optout_receive",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L602",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_campaign_runtime_observe_identity",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L614",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_commercial_followup_observe",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L626",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_broadcast_followup_observe",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L767",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6332,6 +6321,28 @@
     },
     {
       "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
       "target": "backend_app_institutional_campaigns_packed",
       "relation": "calls",
       "context": "call",
@@ -6349,6 +6360,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_closure.py",
       "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6426,61 +6448,6 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_closure.py",
       "source_location": "L193",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_commercial_followup_read",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L152",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_prospect_source_status_promotion_exclusion",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L247",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_commercial_followup_exclusion",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L256",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_contact_preference_blocked",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L278",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaigns",
-      "target": "backend_app_institutional_campaign_delivery_origin",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaigns.py",
-      "source_location": "L385",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6626,50 +6593,6 @@
       "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_contact_intent_opted_out",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L48",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_automatic_optout_receive",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L603",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_campaign_runtime_observe_identity",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L616",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events",
-      "target": "backend_app_institutional_broadcast_followup_observe",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L628",
-      "weight": 1.0,
-      "_origin": "ast"
     }
   ],
   "excluded_self_loops": [
@@ -6732,27 +6655,27 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 1044,
+    "node_count": 1127,
     "unverified_node_count": 0,
-    "raw_edge_count": 1736,
+    "raw_edge_count": 1967,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 1736,
+    "valid_candidate_edges": 1967,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 1736,
+    "directed_unique_endpoint_pairs": 1967,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 1735,
-    "undirected_same_endpoint_collapsed_edges": 1,
+    "undirected_unique_endpoint_pairs": 1965,
+    "undirected_same_endpoint_collapsed_edges": 2,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
     "source_file_variant_groups": 0,
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 1044,
-    "post_build_edge_count": 1736,
+    "post_build_node_count": 1127,
+    "post_build_edge_count": 1967,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

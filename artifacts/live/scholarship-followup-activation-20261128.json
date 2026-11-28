@@ -1,0 +1,31 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "supersedes_only": "Prepared/draft status in scholarship-followup-drafts-20261128; preserves approved text and prior history",
+  "authorization": {"activate_scholarship_8h_36h_closure60h": true, "exclude_reply_progress_optout": true, "avoid_general_duplicates": true},
+  "native_activation": {
+    "action": "activate_exclusive_followup",
+    "gastronomy": {"flow_state": "active", "flow_version": 5, "flow_revision": 5, "trigger_state": "active", "trigger_version": 3, "trigger_revision": 3, "linked_flow_version": 5, "program_options": 4, "scholarship": "Negocios del Sector Gastronómico", "result": {"migrated": 0, "preserved": 195, "excluded": 0, "held": 0}},
+    "logistics_customs_tourism": {"flow_state": "active", "flow_version": 5, "flow_revision": 5, "trigger_state": "active", "trigger_version": 3, "trigger_revision": 3, "linked_flow_version": 5, "program_options": 3, "scholarship": "Gestión Ambiental", "result": {"migrated": 0, "preserved": 195, "excluded": 0, "held": 0}},
+    "general": {"flow_state": "active", "flow_version": 7, "flow_revision": 10, "trigger_state": "active", "trigger_version": 7, "trigger_revision": 11, "linked_flow_version": 7, "excluded_program_options_flow_and_trigger": 7},
+    "preserved_count_note": "Same 195 current general executions preserved in two consecutive actions, not 390 people or a global count",
+    "two_native_cooking_ids_preserved": true,
+    "advanced_flow_versions": [3, 3, 3], "advanced_trigger_versions": [2, 2, 2],
+    "reloaded_persistence_verified": true,
+    "each_scholarship_flow_observed_executions": 0, "each_scholarship_flow_observed_attempts": 0,
+    "native_target_preflights_passed": 2,
+    "new_manual_enrollments_or_sends_or_retries": 0,
+    "new_delivery_claimed": false, "global_zero_sends_claimed": false
+  },
+  "calendar": {"nominal_hours": [8, 36, 60], "inactivity_minutes": 480, "internal_wait_minutes": [1680, 1440], "cooldown_minutes": 1440, "priority": 50, "stop_lower_priority": true, "timezone": "America/Bogota", "quiet": "21:00-08:00 all days", "expires_local_both_flows": "2026-12-17T23:59", "expiry_rechecked_before_send": true, "daily_limit": 3000, "cadence_seconds": 30, "exact_delivery_time_guaranteed": false},
+  "templates": {"status": "APPROVED", "language": "es", "category": "MARKETING", "names": ["cbn_seguimiento_beca_8h_juan_pablo_v1", "cbn_seguimiento_beca_36h_juan_pablo_v1", "cbn_cierre_beca_60h_juan_pablo_v1"], "bodies_changed": false, "new_submissions": 0, "closure_question": false, "academic_seat_release_executed": false},
+  "guards": {"real_prior_inbound": true, "marketing_consent_current": true, "stop_on_reply": true, "optout_human_progress_excluded": true, "same_account_canonical_silence_dedupe": true, "same_real_receipt_not_reused_by_new_trigger": true, "current_general_run_scope_max": 500, "preserve_compatible_step_due_context_history": true, "uncertain_started_incompatible_held_without_replay": true, "new_grants_or_consent_extension": false},
+  "publication": {
+    "implementation": ["5b67f98", "15a8c43"], "integrated_commit": "8af3679", "concurrent_commits_preserved": ["58bb4bf", "61472a4"],
+    "branches_pushed": ["codex/preinscritos-segmentacion", "deploy/coolify-rinovaplus"], "main_changed": false,
+    "backend": {"deployment": "5h8elpn3kwmq9ojn2wepuavw", "commit": "8af3679", "state": "Finished", "duration": "6m42", "healthy_observed_utc": "2026-11-28T14:42:33Z", "rollout_completed_utc": "2026-11-28T14:43:36Z"},
+    "frontend": {"deployment": "4j2jakkg6fgtl6rc9swkt58h", "commit": "8af3679", "state": "Success", "duration": "54s"}
+  },
+  "incidents": {"first_activation_authority_revoked_no_config_committed": true, "fresh_explicit_current_owner_approval_persisted_for_four_records": true, "ordinary_worker_revocation_guard_retained": true, "wrong_january_datetime_save_rejected_then_corrected_and_verified_before_save": true, "wrong_january_not_persisted": true, "queued_cancel_also_cancelled_running_deploy_then_single_recovery_completed": true, "readiness_503_observed": true, "inactivity_57014_and_worker_retry_observed_before_completion": true, "universal_latency_or_availability_resolved_claimed": false},
+  "validation": {"backend_focused_before_merge_passed": 260, "frontend_focused_before_merge_passed": 21, "after_merge_replacement_frontier_and_graph_hash_tests_passed": 39, "graph_hash_tests_in_after_merge_selection": 4, "typescript": "pass", "changed_eslint": "pass", "ruff_E9_F": "pass", "institutional_build": "pass", "bundle_kb": 1232.82, "bundle_gzip_kb": 356.57, "full_suite_green_claimed": false, "isolated_postgres_engine_run": false, "local_collection_dependency_path_errors_corrected": true},
+  "scope_limits": {"ddl_seeds_new_services": false, "siie_writes": false, "new_models_or_inferences": false, "academic_fiche_or_price_changes": false, "new_consents_or_expanded_access": false, "private_prospect_data_in_evidence": false, "benefit_presentation_drafts_activated": false, "historical_cancelled_runs_replayed": false}
+}

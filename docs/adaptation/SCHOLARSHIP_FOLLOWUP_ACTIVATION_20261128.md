@@ -1,0 +1,49 @@
+# Seguimientos con beca activados sin solapamiento — 28 de noviembre de 2026
+
+El titular autorizó activar los seguimientos de 8 horas, 36 horas y cierre a 60 horas para los programas con beca, excluyendo respuestas, avances y solicitudes de no recibir mensajes, y evitando duplicados con el seguimiento general. Este corte sustituye únicamente el estado de preparación de `SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md`; conserva las aprobaciones y los textos históricos. Los PDF son referencias editoriales, no permisos ni datos comerciales vigentes por sí solos.
+
+## Resultado productivo observado
+
+Dos acciones nativas `activate_exclusive_followup`, con revisión explícita y confirmación reciente de identidad, activaron los flujos y sus activadores. Tras recarga completa se observaron:
+
+| Recorrido | Flujo | Activador | Alcance |
+| --- | --- | --- | --- |
+| Beca Gastronomía | Activo v5/revisión5 | Activo v3/revisión3, enlazado a flujo5 | Dos registros nativos de Cocina, Repostería y Barismo/Bartender; beca opcional Negocios del Sector Gastronómico |
+| Beca Logística, Aduanas y Turismo | Activo v5/revisión5 | Activo v3/revisión3, enlazado a flujo5 | Tres registros de programa; beca opcional Gestión Ambiental |
+| General consultivo | Activo v7/revisión10 | Activo v7/revisión11, enlazado a flujo7 | Siete registros anteriores excluidos tanto del flujo como del activador |
+
+No se fusionaron las dos opciones de Cocina por compartir nombre. Los tres flujos por avance —interés confirmado, formulario enviado y formulario por verificar— siguen Activos v3 y sus activadores Activos v2. Las tres campañas de presentación de beneficios del 27Nov siguen siendo otro alcance: no se activaron aquí.
+
+Cada acción devolvió exactamente: 0 trasladados conservando su avance, 195 conservados en el general, 0 excluidos por controles vigentes y 0 retenidos para revisión. Son los mismos 195 registros preservados en dos operaciones sucesivas, no 390 personas ni un inventario global de bajas. No había esperas actuales de esos programas que trasladar. No se restauraron cancelaciones antiguas ni se reinscribió manualmente a nadie. Las filas preservadas sólo cambiaron sus referencias de versión/época/activador; su estado, paso, fecha y contexto permanecen intactos por la acción.
+
+Ambas familias conservan cinco pasos: mensaje8h, espera1680min, mensaje36h, espera1440min y cierre60h. Los activadores observados tienen evento «Sin respuesta a un mensaje confirmado», 480min, cooldown1440min, prioridad50 y detener reglas inferiores. No hay una segunda espera inicial. Los pasos usan las tres referencias Meta APPROVED/es/MARKETING del corte anterior: `cbn_seguimiento_beca_8h_juan_pablo_v1`, `cbn_seguimiento_beca_36h_juan_pablo_v1` y `cbn_cierre_beca_60h_juan_pablo_v1`; no se modificaron sus cuerpos ni se enviaron nuevas revisiones. Primer nombre y programa provienen de CRM; beca y fecha se fijan por familia. El cierre conserva el break-up aprobado, sin pregunta de retoma ni la frase retirada «No recibirás más recordatorios de esta secuencia».
+
+Se guardó y releyó en ambos flujos `expires_local=2026-12-17T23:59`, zona America/Bogota. La elegibilidad vuelve a comprobar la fecha antes de enviar: no se extiende la oferta por retrasos de cola. Silencio21–08 todos los días, cadencia3000/24h y30s conservados. Son objetivos temporales desde la salida original confirmada; silencio y cola pueden demorar la entrega, sin garantizar horas exactas. Sólo conversaciones reales previas, consentimiento de marketing vigente y controles de No contactar, respuesta, modo Humano y avance siguen aplicando. El cierre por silencio no crea una baja ni libera un cupo académico realmente reservado.
+
+Al último corte nativo ambos recorridos especiales mostraron 0 ejecuciones y0 intentos. Activarlos habilita futuros eventos elegibles; no demuestra una entrega nueva ni que todo el histórico vaya a recibir mensajes. No hubo pruebas, envíos manuales, reintentos ni preparación manual de destinatarios en este trabajo. No se afirma cero envíos globales: las campañas anteriores continúan su operación autorizada.
+
+## Cambios y controles técnicos
+
+`backend/app/institutional/campaign_replacement.py` incorpora la conmutación bajo un único escritor institucional: revisión/CAS de cuatro registros, operación idempotente y versiones hijas UUIDv5 distintas. Exige permiso campaigns.manage e inbox.write, autenticación reciente, revisión del alcance, preflight del destino vinculado al actor/sesión/revisión con vigencia de10min, misma cuenta/canal, forma8/36/60, destino no usado, filtros exactos del activador, plantillas aprobadas y vencimiento futuro. Las exclusiones del general son acumulativas. Una validación final de los cuatro registros enlazados ocurre dentro de la misma transacción.
+
+Las esperas compatibles de los programas sustituidos pueden trasladarse conservando EnrollmentId, StepId, historial, índice, DueAt y contexto. Se revalidan respuesta, bajas, consentimiento, Humano y avances. Trabajo iniciado, incierto, pausado o incompatible queda para revisión; no se repite un envío incierto. Otros programas se preservan en el general. Límite revisable500 ejecuciones abiertas, sin migración global de versiones históricas. La rama de traslado fue validada en regresiones; su contador productivo fue0, por lo que este corte no acredita un traslado real de una persona.
+
+`backend/app/institutional/campaign_runtime.py` añade exclusión entre recorridos de silencio por persona canónica/cuenta y enfriamiento. Una salida real ya consumida no se convierte en otra señal de inactividad por cambiar el activador o su versión. Los flujos de casos avanzados conservan su tratamiento independiente. La activación ordinaria de un flujo de programas rechaza un solapamiento pendiente con el general. `campaign_models.py` valida exclusiones y vencimiento; `campaigns.py` comprueba la caducidad antes de enviar. `postgres_dialect.py` admite índices numéricos literales JSON como `[0]` al traducir rutas a PostgreSQL, sin relajar rutas dinámicas ni escritura.
+
+`frontend/src/institution/CampaignWorkspace.tsx` muestra selector del general, acción «Activar para estos programas y evitar duplicados», vencimiento local, nombres de programas excluidos y resumen humano persistente del resultado. El historial `followup_replaced` muestra paso/versiones/fecha sin JSON crudo. Guardar/activar siguen requiriendo borrador limpio y revisión explícita; no se habilitan por defecto consentimientos ni envíos.
+
+## Incidencias y publicación
+
+La primera activación bajo5b67f98 fue rechazada por `broadcast_authority_revoked`; no modificó los cuatro registros. La corrección15a8c43 utiliza el actor propietario actual de esta revisión explícita y reciente para aprobar los cuatro registros en la misma operación. Los trabajadores normales siguen rechazando autorizaciones previas revocadas. No se ampliaron roles, consentimiento, acceso ni duraciones de sesión. La confirmación nativa utilizó la contraseña guardada sin leerla/exportarla y el segundo campo vacío.
+
+Un `datetime-local` cambió visualmente sin actualizar el estado del editor. Se detectó el vencimiento vacío antes de activar; los eventos de teclado nativos y una lectura posterior fijaron17Dic. Una revisión automática rechazó una combinación de corrección/guardado mientras el mes visible era enero; no se ejecutó. Se corrigió el mes por separado, se verificó17Dic y después se guardó. No se persistió enero ni se eludió el rechazo.
+
+5b67f98 y15a8c43 se publicaron e integraron con el avance concurrente58bb4bf en8af3679; se conservan los cambios anteriores61472a4 de SIIE. Ambas ramas `codex/preinscritos-segmentacion` y `deploy/coolify-rinovaplus` publicadas, main intacto. El backend inicial5b67f98 terminó en6m10; el servicio ya aparecía Degraded antes de ese despliegue. Al cancelar una publicación duplicada en cola, Coolify también canceló la ejecución en curso de8af3679. No se utilizó esa ejecución para acreditar publicación. Se lanzó una sola recuperación8af3679 y no se siguieron cancelando publicaciones.
+
+La recuperación `5h8elpn3kwmq9ojn2wepuavw` mostró healthy14:42:33UTC, rollout completo14:43:36UTC y Finished/6m42. Hubo503 de readiness antes y también una entrada503 en el muestreo final de salud, aunque Coolify acreditó healthy y completó el rollout; no se afirma disponibilidad universal. Registros nativos del contenedor nuevo mostraron timeouts57014 de inactividad y `campaign_worker_retry_required` antes de terminar, además de lecturas lentas. No se atribuye a este cambio una resolución de rendimiento/contención ni una entrega puntual futura. La interfaz8af3679, despliegue `4j2jakkg6fgtl6rc9swkt58h`, mostró Success54s.
+
+## Validación y continuidad
+
+260 pruebas backend focalizadas y21frontend pasan antes de la integración58bb4bf; TypeScript, ESLint modificado, Ruff E9/F y build institucional pasan. Bundle1232,82kB/356,57gzip mantiene aviso histórico. Después de integrar8af3679 se reejecutaron39 pruebas: reemplazo, frontera de inactividad y4regresiones de hashes del grafo; pasan. Dos intentos locales iniciales no pudieron recolectar por PYTHONPATH incompleto (pytest/pglast); con los directorios de dependencias existentes configurados el resultado fue39/39. No se instaló nada nuevo ni se acredita suite completa verde o PostgreSQL aislado.
+
+El grafo offline conserva fuentes y cortes anteriores e incorpora este informe, la evidencia agregada homónima y AST de los archivos de aplicación; no es memoriaCRM ni una lectura productiva automática. Sin nominales de prospectos, nuevos modelos/inferencias, DDL, seeds, servicios, SIIEwrites, cambios de precios/fichas o ampliación de consentimiento. P22técnico3/5/comercial0/5, P23=0/9 y P24=0/6 conservados. No repetir correos o apagados históricos. Evidencia: `artifacts/live/scholarship-followup-activation-20261128.json`.
