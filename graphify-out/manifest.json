@@ -533,5 +533,15 @@
     "mtime": 1795877405.9034956,
     "ast_hash": "b37cf1cf1c37ba4c49776d747e5599c9",
     "semantic_hash": "b37cf1cf1c37ba4c49776d747e5599c9"
+  },
+  "artifacts/live/followup-delivery-audit-20261128.json": {
+    "mtime": 1795879477.215587,
+    "ast_hash": "73e517810a6d2eddfd5c0e4d9f6dda09",
+    "semantic_hash": "73e517810a6d2eddfd5c0e4d9f6dda09"
+  },
+  "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md": {
+    "mtime": 1795879476.751586,
+    "ast_hash": "2643d852214fb7575bdd84fed00e9c2b",
+    "semantic_hash": "2643d852214fb7575bdd84fed00e9c2b"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "cut_utc": "2026-11-28T15:23:16Z",
+  "cut_local": "2026-11-28T10:23:16-05:00",
+  "timezone": "America/Bogota",
+  "method": "Native campaign UI refreshed, sequential list filters and Coolify runtime logs; read-only production review",
+  "metrics_all_versions": [
+    {"flow": "general", "executions": 453, "attempts": 392, "accepted": 389, "delivered": 384, "read": 179, "attributed_replies": 2, "failed": 2, "uncertain": 2},
+    {"flow": "scholarship_gastronomy", "executions": 0, "attempts": 0, "accepted": 0, "delivered": 0, "read": 0, "attributed_replies": 0, "failed": 0, "uncertain": 0},
+    {"flow": "scholarship_logistics_customs_tourism", "executions": 0, "attempts": 0, "accepted": 0, "delivered": 0, "read": 0, "attributed_replies": 0, "failed": 0, "uncertain": 0},
+    {"flow": "interest_confirmed", "executions": 2, "attempts": 1, "accepted": 1, "delivered": 1, "read": 1, "attributed_replies": 0, "failed": 0, "uncertain": 0},
+    {"flow": "form_sent", "executions": 31, "attempts": 25, "accepted": 25, "delivered": 25, "read": 7, "attributed_replies": 1, "failed": 0, "uncertain": 0},
+    {"flow": "form_verify", "executions": 0, "attempts": 0, "accepted": 0, "delivered": 0, "read": 0, "attributed_replies": 0, "failed": 0, "uncertain": 0}
+  ],
+  "arithmetic_message_totals_not_unique_people": {"accepted": 415, "delivered": 410, "read": 187, "attributed_replies": 3},
+  "current_open_lists_sequential_not_atomic": {"general_8h": 57, "general_36h": 137, "general_closure_60h": 0, "interest_confirmed": 1, "form_sent": 6, "form_verify": 0, "scholarship_gastronomy_all": 0, "scholarship_logistics_customs_tourism_all": 0},
+  "current_open_general_sum": 194,
+  "current_listed_execution_sum_not_unique_people": 201,
+  "earlier_same_review_general_open_lists": [58, 136, 0],
+  "earlier_same_review_general_metrics": {"executions": 453, "attempts": 391, "accepted": 387, "delivered": 383, "read": 179, "attributed_replies": 2, "failed": 1, "uncertain": 2},
+  "metric_semantics": {"all_versions_history": true, "unique_people_proven": false, "reads_included_in_delivered": true, "accepted_not_delivery": true, "provider_reference_required_for_attributed_reply": true, "accepted_and_failed_need_not_be_disjoint": true, "not_broadcast_2026_metrics": true},
+  "current_states": {"special_flows_active_version": 5, "special_triggers_active_version": 3, "general_active_version": 7, "advanced_flows_active_version": 3},
+  "audience_preview": {"flow": "scholarship_gastronomy", "attempts": 1, "result": "server_timeout", "total_eligible_candidates_verified": false, "zero_enrollments_not_total_eligible_audience": true, "prior_real_inbound_required": true, "eligibility_filters_expanded": false},
+  "individual_errors": {"uncertain_historical_v2": 2, "one_uncertain_detail": "provider unavailable; later campaign version changed", "definitive_failure_reasons": ["whatsapp recipient unreachable", "provider permission or request rejected"], "retried": false},
+  "runtime": {"container": "nwbyrdvtsfclmm6zyffjqjqp-20261128T143654", "native_log_limit": 500, "virtualized_view_recent_end_read_with_follow_logs": true, "recent_inactivity_57014_and_campaign_worker_retry_utc": "2026-11-28T15:14:47Z", "inactivity_statement_timeout_ms_approx": 8000, "slow_inactivity_transaction_ms_observed": [37502, 37266], "institution_lock_55P03_utc": "2026-11-28T15:16:39Z", "lock_elapsed_ms": 3015, "service_degraded_observed": true, "two_active_deployments_observed": true, "deployments_changed_by_this_review": false, "total_stop_claimed": false, "sole_cause_of_zero_special_enrollments_proven": false},
+  "scope": {"manual_sends_or_tests_or_retries": 0, "campaign_config_changes": false, "new_consent_or_permission": false, "application_code_changes": false, "ddl_seeds_new_services": false, "siie_writes": false, "new_models_or_inferences": false, "application_suite_rerun": false, "private_prospect_data_in_evidence": false, "meta_billing_failure_proven": false}
+}

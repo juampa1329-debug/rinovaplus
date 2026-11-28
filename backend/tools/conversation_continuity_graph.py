@@ -153,6 +153,8 @@ def save_followup_query() -> dict:
         "artifacts/live/scholarship-followup-drafts-20261128.json",
         "docs/adaptation/SCHOLARSHIP_FOLLOWUP_ACTIVATION_20261128.md",
         "artifacts/live/scholarship-followup-activation-20261128.json",
+        "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md",
+        "artifacts/live/followup-delivery-audit-20261128.json",
     }
     selected_nodes = [node_id for node_id, node in graph.nodes(data=True)
                       if node.get("_origin") == "semantic"

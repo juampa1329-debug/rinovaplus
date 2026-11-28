@@ -42,6 +42,11 @@
       "lines": 74,
       "kind": "semantic"
     },
+    "artifacts/live/followup-delivery-audit-20261128.json": {
+      "sha256": "9031acb4dd6a5c59f6f69e0d1d265f3001d1921e62ca063ac5cdbab236886948",
+      "lines": 26,
+      "kind": "semantic"
+    },
     "artifacts/live/form-payment-closure-followup-20261127.json": {
       "sha256": "8d89881297d987caa45ca46e23a2725780946738b5878463efc5a40e458cd760",
       "lines": 20,
@@ -278,8 +283,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "a1d48131a70f32aadf30adfc6d1e81d678f449fa18cce51971167222941433cf",
-      "lines": 664,
+      "sha256": "188168556b26b4169bf7d6999da0876490674583a77e95c3b9228a8cf3df8df4",
+      "lines": 666,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -345,6 +350,11 @@
     "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md": {
       "sha256": "f22998b89a7356132baef2323097368971ef12683cf69c14431c6e9b7f0fa98c",
       "lines": 55,
+      "kind": "semantic"
+    },
+    "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md": {
+      "sha256": "6f66623f8451cfd6cd57f8e1960c4b97055c20330933076193840b7ea0f53043",
+      "lines": 51,
       "kind": "semantic"
     },
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md": {
@@ -567,6 +577,11 @@
       "lines": 710,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261128-03.json": {
+      "sha256": "3619e5e9ac1b7408c479e6e407647a11384b3211bc1b54ac0da9b29bead776e2",
+      "lines": 462,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -628,6 +643,7 @@
     "docs/adaptation/CRM_FOLLOWUPS_20261124.md",
     "docs/adaptation/CRM_IMPORT_2026_20261126.md",
     "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md",
+    "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md",
     "docs/adaptation/GLOBAL_OPTOUT_SALES_VALUE_20261127.md",
@@ -674,20 +690,21 @@
     "docs/adaptation/fragments/continuity-20261127-11.json",
     "docs/adaptation/fragments/continuity-20261127-12.json",
     "docs/adaptation/fragments/continuity-20261128-01.json",
-    "docs/adaptation/fragments/continuity-20261128-02.json"
+    "docs/adaptation/fragments/continuity-20261128-02.json",
+    "docs/adaptation/fragments/continuity-20261128-03.json"
   ],
   "counts": {
-    "semantic_sources": 58,
+    "semantic_sources": 60,
     "code_sources": 49,
-    "semantic_nodes": 493,
-    "semantic_edges": 575,
+    "semantic_nodes": 509,
+    "semantic_edges": 596,
     "ast_nodes": 634,
     "ast_edges": 1951,
     "literal_code_references": 30,
-    "raw_edges": 2556,
-    "nodes": 1127,
-    "edges": 1967,
-    "communities": 68
+    "raw_edges": 2577,
+    "nodes": 1143,
+    "edges": 1988,
+    "communities": 63
   },
   "integrity_counts": {
     "excluded_dangling_edges": 586,
@@ -702,7 +719,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "ba4010e9db8615138cd082ad504ce6bedc0ce676246b58da1c058afe138302d2",
+  "input_fingerprint": "0cd4b62f35acc13deef1a31afff16d1d6332f713c196edf127bcc6039a037d9c",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_shared_siieenvironment",
@@ -733,12 +750,12 @@
       ]
     }
   ],
-  "graph_sha256": "419c92ef591a56ac0091f1bf1cf6dc90476a633a55a61f53cce27dff1fe63ed6",
+  "graph_sha256": "575d4a8e98842627c2db22130e1419823e36704d5382e25e223acf3a35cdc671",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "224082a8df4744752c414fe3a37e590999d7ed2122c617ebf50177b4c4cc1d4f"
+  "query_sha256": "33accbadf9122c0f31ae0f2a4f5da2065102c64e374880ebd374b36dca204333"
 }
