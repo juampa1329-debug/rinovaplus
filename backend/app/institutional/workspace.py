@@ -550,6 +550,16 @@ class Workspace:
             f",CASE WHEN {COMMENT_PENDING} THEN 1 ELSE 0 END AS commentPending"
         )
 
+    def inbox_outreach_columns(self, area):
+        if area != "inbox" or not self.operational_channels:
+            return ""
+        from app.institutional.broadcast_inbox import remarketing_view
+
+        predicate = remarketing_view("remarketing_origin", campaigns=(
+            "crm_campaign8.Event" in self.profile.ticket.get("table_map", {})
+        ))
+        return f",CASE WHEN {predicate} THEN 1 ELSE 0 END AS remarketingOrigin"
+
     def inbox_account_columns(self):
         if not self.operational_channels:
             return ""
@@ -666,7 +676,9 @@ class Workspace:
                 return {"revision": current_revision, "unchanged": True}
             where = ["1=1"]
             params = []
-            if area == "inbox":
+            if area == "inbox" and not (
+                self.operational_channels and queue in {"remarketing_pending", "remarketing_origin"}
+            ):
                 # Imported prospects stay in CRM/campaigns until a real reply.
                 where.append(
                     "((COALESCE(JSON_VALUE(p.CustomValues,'$.pre_import_ref'),'')='' "
@@ -678,11 +690,19 @@ class Workspace:
                 )
                 params.append(db.institution(self.profile))
             if area == "inbox" and self.operational_channels:
-                from app.institutional.broadcast_inbox import BROADCAST_PENDING
+                from app.institutional.broadcast_inbox import BROADCAST_PENDING, remarketing_view
                 from app.institutional.conversation_origins import view_predicate
 
-                where.append(view_predicate(queue))
-                where.append("NOT " + BROADCAST_PENDING)
+                outreach = remarketing_view(queue, campaigns=(
+                    "crm_campaign8.Event" in self.profile.ticket.get("table_map", {})
+                ))
+                if outreach:
+                    # Explicit audit view includes imported recipients with a
+                    # real durable campaign message, without enrolling/sending.
+                    where.append(outreach)
+                else:
+                    where.append(view_predicate(queue))
+                    where.append("NOT " + BROADCAST_PENDING)
             if area == "clients":
                 where.append(ALIASES)
                 if contactOrigin == "siie":
@@ -921,9 +941,26 @@ class Workspace:
                 "SELECT COUNT(*)" + base + (sla if queue == "sla" else "") + predicate, *params
             ).fetchval()
             channel_expression = self.inbox_channel_expression()
+            page_order = " ORDER BY v.UpdatedAt DESC,v.ConversationId"
+            page_limit = " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY"
+            page_prefix, page_base, page_predicate = "", base, predicate
+            page_suffix = page_order + page_limit
+            page_params = [*params, offset, PAGE]
+            if area == "inbox" and getattr(c, "dialect", None) == "postgresql":
+                # Freeze membership/order before the correlated preview, account,
+                # media and SLA projections. Those enrich only this page, not
+                # every matching conversation. Filters (including SLA/risk) stay
+                # before the boundary, in the same authorized read snapshot.
+                page_prefix = (
+                    "WITH base AS MATERIALIZED (SELECT v.ConversationId"
+                    + base + (sla if queue == "sla" else "") + predicate
+                    + page_order + page_limit + ") "
+                )
+                page_base = base + " JOIN base selectedPage ON selectedPage.ConversationId=v.ConversationId"
+                page_predicate, page_suffix = "", page_order
             items = rows(
                 c.execute(
-                    (
+                    page_prefix + (
                         "SELECT v.ConversationId AS conversationI"
                         "d,p.ContactId AS id,p.Name AS name,p.Pho"
                         "ne AS phone,p.City AS city,p.Stage AS st"
@@ -938,6 +975,7 @@ class Workspace:
                     + (",CASE WHEN siie.Section IS NOT NULL THEN 'siie' WHEN COALESCE(JSON_VALUE(p.CustomValues,'$.pre_import_ref'),'')<>'' THEN 'imported' WHEN EXISTS(SELECT 1 FROM crm_channels2.ExternalIdentity social WHERE social.ContactId=p.ContactId) THEN 'social' ELSE 'crm' END AS contactOrigin,JSON_VALUE(siie.Document,'$.metadata.classification') AS academicState" if area == "clients" else "")
                     + (self.inbox_account_columns() if area == "inbox" else "")
                     + self.inbox_comment_columns(area)
+                    + self.inbox_outreach_columns(area)
                     + (
                         ",(SELECT TOP(1) LEFT(m.Body,220) FROM crm.Message m"
                         " WHERE m.ConversationId=v.ConversationId"
@@ -963,16 +1001,11 @@ class Workspace:
                         "ORDER BY asset.MediaId) AS previewDuration"
                         if area == "inbox" and self.operational_channels else ""
                     )
-                    + base
+                    + page_base
                     + sla
-                    + predicate
-                    + (
-                        " ORDER BY v.UpdatedAt DESC,v.Conversatio"
-                        "nId OFFSET ? ROWS FETCH NEXT ? ROWS ONLY"
-                    ),
-                    *params,
-                    offset,
-                    PAGE,
+                    + page_predicate
+                    + page_suffix,
+                    *page_params,
                 )
             )
             for item in items:
@@ -994,6 +1027,7 @@ class Workspace:
             }
             if area == "inbox":
                 response["socialProfiles"] = bool(getattr(self, "operational_channels", False))
+                response["remarketingViews"] = bool(self.operational_channels)
                 response["unreadByChannel"] = dict(c.execute(
                     "SELECT sources.Channel,COUNT(*) FROM "
                     f"(SELECT {channel_expression} AS Channel "
@@ -1748,6 +1782,8 @@ def install(app, settings, workspace=None):
             "sla",
             "comment_pending",
             "comment_origin",
+            "remarketing_pending",
+            "remarketing_origin",
         ] = "all",
         user: str = Query("", max_length=36),
         channel: Literal[

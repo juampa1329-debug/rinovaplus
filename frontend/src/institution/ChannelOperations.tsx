@@ -932,6 +932,14 @@ function ChannelHistory({ identity }: { identity: string }) {
         kind?: string;
         created_at?: string;
         body_preview?: string | null;
+        identity_review?: {
+          provider_name: string;
+          context_count: number;
+          same_thread: boolean;
+          reviewed_person?: boolean;
+          aliases_limit_exceeded: boolean;
+          candidates: { name: string; conversation_id: string }[];
+        } | null;
       }[];
       operations: { id: string; action: string; status: string; code?: string | null }[];
     }>(`channels/${identity}/history`),
@@ -1094,6 +1102,27 @@ function ChannelHistory({ identity }: { identity: string }) {
                     : "Evento pendiente de revisión"}
               </span>
               {item.code && <small>{item.code}</small>}
+              {item.identity_review && (
+                <div>
+                  {item.identity_review.provider_name && (
+                    <p>Nombre recibido: {item.identity_review.provider_name}</p>
+                  )}
+                  <p>
+                    {item.identity_review.same_thread
+                      ? "Los identificadores corresponden a la misma ficha y al mismo hilo. Puedes reprocesar esta entrada conservando el historial."
+                      : item.identity_review.reviewed_person
+                        ? "Las fichas fueron vinculadas explícitamente en CRM y sus hilos están abiertos en IA. Puedes reprocesar la entrada; los historiales y sus rutas se conservan."
+                      : "Los identificadores apuntan a fichas o hilos distintos. Revisa la identidad antes de vincularlos; no se fusionarán automáticamente."}
+                  </p>
+                  {item.identity_review.candidates.map((candidate) => (
+                    <p key={candidate.conversation_id}>
+                      <a href={`#/inbox/${candidate.conversation_id}`}>
+                        {candidate.name || "Abrir conversación vinculada"}
+                      </a>
+                    </p>
+                  ))}
+                </div>
+              )}
               <Button
                 variant="secondary"
                 disabled={

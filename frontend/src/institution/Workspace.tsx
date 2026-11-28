@@ -83,6 +83,7 @@ type Row = {
   previewAt?: string;
   commentOrigin?: boolean;
   commentPending?: boolean;
+  remarketingOrigin?: boolean;
   preview?: string | null;
   previewKind?: string | null;
   previewDuration?: string | null;
@@ -117,6 +118,7 @@ type Page = {
   revision: string;
   unreadByChannel?: Record<string, number>;
   socialProfiles?: boolean;
+  remarketingViews?: boolean;
   pageChanged?: boolean;
 };
 type Detail = {
@@ -204,6 +206,8 @@ const queues = [
   { value: "all", label: "Todas" },
   { value: "comment_pending", label: "Comentarios sin respuesta" },
   { value: "comment_origin", label: "Desde comentarios · todas" },
+  { value: "remarketing_pending", label: "Remarketing · sin respuesta" },
+  { value: "remarketing_origin", label: "Remarketing · todas" },
   { value: "unread", label: "No leídas" },
   { value: "mine", label: "Mis conversaciones" },
   { value: "unassigned", label: "Sin asignar" },
@@ -326,9 +330,11 @@ export function useRead<T>(
       value: T;
       loadedAt: number;
     } | null>(null),
-    [error, setError] = useState<{ path: string; message: string } | null>(
-      null,
-    );
+    [error, setError] = useState<{
+      path: string;
+      message: string;
+      retrying: boolean;
+    } | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let active = true;
@@ -336,6 +342,7 @@ export function useRead<T>(
     let lastRevision = "";
     let lastFullRead = 0;
     let retryAt = 0;
+    let unavailableReads = 0;
     let timer: ReturnType<typeof setTimeout>;
     async function load(initial = false) {
       if (!active || running) return;
@@ -355,6 +362,7 @@ export function useRead<T>(
         );
         if (active) {
           retryAt = 0;
+          unavailableReads = 0;
           if (!value.unchanged) {
             lastRevision = value.revision ?? "";
             lastFullRead = Date.now();
@@ -366,9 +374,22 @@ export function useRead<T>(
         const limited = failure instanceof ApiError && failure.status === 429;
         if (limited)
           retryAt = Date.now() + (failure.retryAfterSeconds ?? 60) * 1000;
+        else if (
+          path.split("?")[0] === "inbox" &&
+          failure instanceof ApiError &&
+          [502, 503, 504].includes(failure.status)
+        ) {
+          // The bounded GET recovery has already finished. Back off further
+          // polling instead of starting another burst every three seconds.
+          unavailableReads += 1;
+          retryAt =
+            Date.now() +
+            Math.min(30_000, 5000 * 2 ** Math.min(unavailableReads - 1, 3));
+        }
         if (active && !(limited && !initial && lastFullRead))
           setError({
             path,
+            retrying: retryAt > Date.now(),
             message:
               failure instanceof Error
                 ? failure.message
@@ -403,6 +424,7 @@ export function useRead<T>(
     value: enabled && data?.path === path ? data.value : null,
     loadedAt: enabled && data?.path === path ? data.loadedAt : undefined,
     error: error?.path === path ? error.message : "",
+    retrying: enabled && error?.path === path && error.retrying,
   };
 }
 function useCommand(onSaved: () => void, onContactConflict?: () => void) {
@@ -958,6 +980,7 @@ function WorkspaceView({
                   ]}
                   queues={queues}
                   comments={showComments}
+                  remarketing={!!list.value?.remarketingViews}
                   refresh={changed}
                 >
                   <MetaHistorySync done={changed} />
@@ -980,7 +1003,10 @@ function WorkspaceView({
               )}
               {inbox && list.error && (
                 <Notice error>
-                  No se pudo actualizar la bandeja. {list.error}{" "}
+                  No se pudo actualizar la bandeja.{" "}
+                  {list.retrying
+                    ? "Se reintentará automáticamente cuando esta ventana esté activa. Los filtros y el último listado consultado se conservan."
+                    : list.error}{" "}
                   <Button
                     variant="quiet"
                     onClick={() => {
