@@ -212,3 +212,22 @@ def test_reviewed_alias_for_merged_barismo_routes_without_fuzzy_or_cross_program
     ambiguous={"ProgramId":None,"Interests":"Compartido"}
     f.project_program(None,None,flow(entry_conditions={"program_ids":[10,11]}),ambiguous)
     assert ambiguous["ProgramId"] is None
+
+
+def test_native_broadcast_uses_verified_declared_program_without_mutating_approved_flow():
+    from copy import deepcopy
+    doc = Flow(**flow()).model_dump(mode="json")
+    step = doc["steps"][0]
+    step["variables"] = {"body.1":{"source":"customer_first_name","value":""},
+                         "body.2":{"source":"program","value":""},
+                         "body.3":{"source":"literal","value":"Beca opcional"}}
+    original = deepcopy(step)
+    projected = {"Program":"Cocina", "DeclaredFollowupProgram":True}
+    selected = campaigns.send_document(doc,step,"A",person=projected)
+    assert selected["variables"]["body.2"] == {"source":"literal","value":"Cocina"}
+    assert selected["variables"]["body.1"] == original["variables"]["body.1"]
+    assert selected["variables"]["body.3"] == original["variables"]["body.3"]
+    assert step == original
+    assert campaigns.send_document(doc,step,"A")["variables"]["body.2"]["source"] == "program"
+    doc["followup_origin"] = "conversation"
+    assert campaigns.send_document(doc,step,"A",person=projected)["variables"]["body.2"]["source"] == "program"

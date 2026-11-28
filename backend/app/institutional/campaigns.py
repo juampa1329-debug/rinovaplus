@@ -291,8 +291,17 @@ def reasons(c, s, doc, p):
     return found
 
 
-def send_document(doc, step, variant):
+def send_document(doc, step, variant, *, person=None):
     b = variant == "B" and doc["ab_test"]["enabled"]
+    variables = {key: dict(value) for key, value in (step["variant_b_variables"] if b else step["variables"]).items()}
+    from app.institutional.campaign_inactivity import campaign_origin
+    if campaign_origin(doc) and person and person.get("DeclaredFollowupProgram") and person.get("Program"):
+        # The broadcast renderer reads the unbound academic CRM fields again.
+        # Freeze only the reviewed routing projection; the parent flow fence
+        # revalidates the declaration and source delivery immediately at send.
+        for binding in variables.values():
+            if binding["source"] == "program":
+                binding.update(source="literal", value=person["Program"])
     return dict(
         name="Flujo CRM",
         integration_id=doc["integration_id"],
@@ -303,7 +312,7 @@ def send_document(doc, step, variant):
         filters={},
         followup_only=doc.get("followup_only", False),
         entry_conditions={"followup_states": doc.get("entry_conditions", {}).get("followup_states", [])},
-        variables=step["variant_b_variables"] if b else step["variables"],
+        variables=variables,
         header_media_url=step["header_media_url"],
         timezone=doc["timezone"],
         scheduled_local=None,
@@ -1087,7 +1096,7 @@ class Campaigns:
                         break
                     continue
                 else:
-                    selected = send_document(doc, step, body.variant)
+                    selected = send_document(doc, step, body.variant, person=p)
                     text = "Selecciona una plantilla Meta"
                     if step["crm_template_id"]:
                         from app.institutional.campaign_chat import content

@@ -325,7 +325,7 @@ def prepare_native(c, s, record, doc, run, step, p, *, controlled=False, retry=F
         from app.institutional.campaign_chat import prepare
 
         return prepare(c, s, record, doc, run, step, p, retry=retry)
-    selected = send_document(doc, doc["steps"][run["StepIndex"]], run["Variant"])
+    selected = send_document(doc, doc["steps"][run["StepIndex"]], run["Variant"], person=p)
     if not selected["template_id"]:
         raise HTTPException(409, "campaign_Meta_template_required")
     selected["name"] = record["Name"][:120] + " · Paso " + str(run["StepIndex"] + 1)
@@ -694,7 +694,7 @@ class Worker:
                     return False
                 item = account(c, self.settings, doc["integration_id"])
                 adapter, credential = provider_account(c, self.settings, item)
-                selected = send_document(doc, step, run["Variant"])
+                selected = send_document(doc, step, run["Variant"], person=p)
                 template = meta.latest(c, self.settings, selected["template_id"])
                 if template["ObservedAt"] > now() - timedelta(minutes=45):
                     return False
