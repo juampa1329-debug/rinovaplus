@@ -7,7 +7,7 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1337 nodes · 2377 edges · 79 communities (76 shown, 3 thin omitted)
+- 1337 nodes · 2377 edges · 78 communities (76 shown, 2 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 145 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
@@ -49,6 +49,7 @@
 - Continuidad del Inbox, voces y
 - Inbox: stickers, turnos pendientes y
 - Inbox: página acotada y recuperación
+- admissions prompt.py
 - Evidencia agregada de baja global
 - Información pendiente por programa —
 - Auditoría integral de fichas y
@@ -59,7 +60,6 @@
 - SiiePreicfes.tsx
 - Espacio institucional
 - receive()
-- admissions prompt.py
 - siie preicfes client.py
 - Motores por etapa
 - InboxDelivery.tsx
@@ -83,7 +83,6 @@
 - Espera interna y continuidad
 - Recuperación de respuestas
 - Espacio institucional
-- cbn profile.py
 - Política de abono inicial
 - Contención de almacenamiento
 - Intereses en clases abiertas
@@ -119,7 +118,7 @@
 ## Import Cycles
 - 2-file cycle: `frontend/src/institution/InboxPresentation.tsx -> frontend/src/institution/Workspace.tsx -> frontend/src/institution/InboxPresentation.tsx`
 
-## Communities (79 total, 3 thin omitted)
+## Communities (78 total, 2 thin omitted)
 
 ### Community 0 - "Gestión de campañas"
 Cohesion: 0.09
@@ -269,49 +268,49 @@ Nodes (15): Inbox: stickers, turnos pendientes y derivaciones a Humano — 28 de
 Cohesion: 0.13
 Nodes (15): Inbox: página acotada y recuperación de fallos de lectura — 28 de noviembre de 2026, Evidencia agregada de INBOX_PAGE_TIMEOUT, En PostgreSQL, sólo para Inbox, `workspace.listing` materializa primero los identificadores filtrados y ordenados de la , La lectura continúa en la transacción autorizada READ ONLY/REPEATABLE READ existente. No se añade caché compartida, índi, El coordinador del frontend admite respuestas502/503/504 `server_temporarily_unavailable` exclusivamente para el GET exa, Si esa ronda aún falla, el polling de la misma búsqueda espera5,10,20y30segundos, con máximo30, en vez de iniciar otra r, 190 pruebas backend seleccionadas pasan, incluyendo diez pruebas de la frontera/paginación/permisos, SQL PostgreSQL pars, 26 pruebas frontend seleccionadas pasan; incluyen502/503/504sinJSON, coalescencia, consulta exacta, no recuperación de o (+7 more)
 
-### Community 37 - "Evidencia agregada de baja global"
+### Community 37 - "admissions prompt.py"
+Cohesion: 0.19
+Nodes (9): Small editorial review of public institutional sources; never a financial…, Same approved facts in context, returned metadata and citation validation., reviewed_sources(), AdmissionsPolicy, AdmissionsReply, MemoryFact, Bounded admission prompt and evidence-validated structured response., validate_reply() (+1 more)
+
+### Community 38 - "Evidencia agregada de baja global"
 Cohesion: 0.14
 Nodes (14): Evidencia: academic_audit, Evidencia: automatic_optout, Evidencia: commits, Evidencia: date, Evidencia: deployments, Evidencia agregada de baja global y negociación, Evidencia: institution_dna, Evidencia: native_verification (+6 more)
 
-### Community 38 - "Información pendiente por programa —"
+### Community 39 - "Información pendiente por programa —"
 Cohesion: 0.15
 Nodes (13): Veinticuatro ofertas activas y tres pausadas, Fechas y alcance semestral o curso completo, Precios actuales completos; recuperación es otro problema, Calendarios, prácticas y cinco mallas por completar, Títulos y reconocimiento específico pendientes, Información pendiente por programa — 26 de noviembre de 2026, Niveles superiores e idiomas no vigentes por confirmar, Franjas y prácticas conocidas con límites (+5 more)
 
-### Community 39 - "Auditoría integral de fichas y"
+### Community 40 - "Auditoría integral de fichas y"
 Cohesion: 0.18
 Nodes (13): Horarios parciales y contenidos conservados, Alias revisados sin asignar jornada ni matrícula, Descarte autorizado de borrador sin eludir revisión, Nueve abonos mayores corregidos y releídos, Auditoría integral de fichas y nombres de búsqueda — 26Nov2026, Editor con diagnóstico seguro y normalización booleana, Tarifas de Salud, Gastronomía y PRE, Veintisiete fichas nativas auditadas (+5 more)
 
-### Community 40 - "Importación del lote 2026"
+### Community 41 - "Importación del lote 2026"
 Cohesion: 0.17
 Nodes (12): Evidenciainicial26Nov:55borradores yMeta5/14, crm-import-2026-20261126, Evidenciainicial26Nov:2620fichasnuevas, CRM IMPORT 2026 20261126, 55campañasBorradorv2 antes del lanzamiento, 2026xls:2620fichas nuevas de3992filas, 550posibles coincidencias CRM, Corte inicial Meta5aprobadas14en revisión (+4 more)
 
-### Community 41 - "Duraciones, jornadas y herencia de"
+### Community 42 - "Duraciones, jornadas y herencia de"
 Cohesion: 0.17
 Nodes (12): Duraciones y jornadas académicas confirmadas, Disponibilidad preservada y páginas vigentes preparadas, Folletos y aclaraciones expresas del titular, Duraciones, jornadas y herencia de modelos — 26Nov2026, Herencia del motor y necesidad comercial, A1 y A2 juntos; idiomas adicionales y TIC sin completar, Pendientes reales y presentación de Multimedia rechazada, Veinte fichas actualizadas con importes conservados (+4 more)
 
-### Community 42 - "Políticas de campañas"
+### Community 43 - "Políticas de campañas"
 Cohesion: 0.27
 Nodes (7): history_digest(), layout(), parent_digest(), partition(), Closed P8 authority on a native copy; historical profiles stay unchanged., release(), verify()
 
-### Community 43 - "skill policy.py"
+### Community 44 - "skill policy.py"
 Cohesion: 0.29
 Nodes (10): for_turn(), from_messages(), instructions(), prompt_trace(), Server-owned turn policy for customer-facing AI, independent of the provider.…, Transmit guide IDs and one fingerprint; retain full provenance in the audit., Trace from the server-built evidence envelope, never an LLM claim., resource_fingerprint() (+2 more)
 
-### Community 44 - "SiiePreicfes.tsx"
+### Community 45 - "SiiePreicfes.tsx"
 Cohesion: 0.29
 Nodes (9): Flow, Installment, money(), Option, SiiePreicfes(), observeSiie(), relevant(), SiieEnvironment (+1 more)
 
-### Community 45 - "Espacio institucional"
+### Community 46 - "Espacio institucional"
 Cohesion: 0.31
 Nodes (11): Conversation(), CreateContact(), ManualAssessment(), MergePanel(), Notes(), SlaEditor(), TaskList(), useCache() (+3 more)
 
-### Community 46 - "receive()"
+### Community 47 - "receive()"
 Cohesion: 0.29
 Nodes (7): Immediate canonical suppression from attributable customer input, without LLM…, Drain old authenticated opt-outs one at a time; one idle scan per minute., receive(), Reconciler, supported(), Shared authority for audience exclusion and already-recorded closure., suppression_query()
-
-### Community 47 - "admissions prompt.py"
-Cohesion: 0.29
-Nodes (8): Same approved facts in context, returned metadata and citation validation., reviewed_sources(), AdmissionsPolicy, AdmissionsReply, MemoryFact, Bounded admission prompt and evidence-validated structured response., validate_reply(), StrictModel
 
 ### Community 48 - "siie preicfes client.py"
 Cohesion: 0.44
@@ -405,30 +404,30 @@ Nodes (5): Recuperación de atención y contexto del Inbox — 25 de noviembre d
 Cohesion: 0.50
 Nodes (4): contactConflicts(), fields, rebaseReviewedContact(), ContactEditor()
 
-### Community 72 - "Política de abono inicial"
+### Community 71 - "Política de abono inicial"
 Cohesion: 0.50
 Nodes (4): HIGHER INITIAL PAYMENT POLICY 20261124, Menor abono vigente para presentación inicial, Puede adelantar inscripción mientras revisan financiación, Abono distinto exige revisión de Tesorería
 
-### Community 73 - "Contención de almacenamiento"
+### Community 72 - "Contención de almacenamiento"
 Cohesion: 0.50
 Nodes (4): Cinco cargas nativas satisfactorias · corte24Nov, GET agrupado recuperable, sin repetir mutaciones, Inbox: contención de almacenamiento · 24 de noviembre de 2026, Seguimientos liberan bloqueo entre contactos y etapas
 
-### Community 74 - "Intereses en clases abiertas"
+### Community 73 - "Intereses en clases abiertas"
 Cohesion: 0.50
 Nodes (4): MASTERCLASS INTERESTS 20261124, Elección explícita del contacto prevalece, Propuesta de programas relacionados con masterclasses, Revisión por grupos y lotesde10
 
-### Community 75 - "Preparación del receptor SIIE"
+### Community 74 - "Preparación del receptor SIIE"
 Cohesion: 0.67
 Nodes (4): P23 · Preparación de RinovaPlus para el webhook SIIE, P23 preparación no acepta fase ni emite pagos, P23 preparación y configuración guardada separada, Vínculo SIIE exige revisión de snapshot vigente
 
-### Community 76 - "BroadcastProspectSetup.tsx"
+### Community 75 - "BroadcastProspectSetup.tsx"
 Cohesion: 0.50
 Nodes (3): BroadcastProspectSetup(), Bundle, Route
 
 ## Knowledge Gaps
 - **383 isolated node(s):** `scopes`, `stateLabels`, `OAuthStatus`, `OAuthAsset`, `OAuthResult` (+378 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

@@ -158,7 +158,7 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_inactivity.py": {
-      "sha256": "df32d5effaecf8cfa7a68d44d187ab7ab908cf671a6b777f8f597d3d8eecfae8",
+      "sha256": "6221f368f77afdd6aa384fa927c652be39658472bb650ff0103b57adc499d642",
       "lines": 154,
       "kind": "code"
     },
@@ -188,8 +188,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaigns.py": {
-      "sha256": "5aafab4287ef55eef2159bf27186e67f6f2479aa0b8030c626b816db4468063b",
-      "lines": 1269,
+      "sha256": "a57a5e44d41f03303e3f014ae82a1082079f633d309f67933a7ffd57599fbb90",
+      "lines": 1270,
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
@@ -830,7 +830,7 @@
     "raw_edges": 3068,
     "nodes": 1337,
     "edges": 2377,
-    "communities": 79
+    "communities": 78
   },
   "integrity_counts": {
     "excluded_dangling_edges": 686,
@@ -845,7 +845,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "3c4f679f64464cea9b734f119bf2bfb61706236b1e3338b8384d8a049dc30027",
+  "input_fingerprint": "d9334366ec97b3455f85d5c3bf985a94fa9a7b94e4a6a036bef8473c75ad5980",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_shared_siieenvironment",
@@ -904,12 +904,12 @@
       ]
     }
   ],
-  "graph_sha256": "8bb91c1a9a17768d46c7bec4b97fe4d04726cdfbfa4a8d56912b1ea9e3cb7b65",
+  "graph_sha256": "bffb73ca6b874cc60c99565b65a2a2342922893fc0d55ec480aba52aaf5d4ec4",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "4efc001e0002d466eece916d0d0dd0aca89c83d9931f0f0a232f2f166aea3463"
+  "query_sha256": "a7af9a548e726a67819c2672778f89e36c431d2423392d99c7b094a2d188f6ca"
 }

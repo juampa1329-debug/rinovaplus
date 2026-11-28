@@ -102,7 +102,9 @@ def test_audience_filter_pushdown_and_page_bound_use_live_person_guards(monkeypa
     queries=[]
     def rows(c,sql,*args):
         assert sql.count("?")==len(args)
-        parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
+        translated=postgres_sql(sql,layout()["tables"]).replace("%s","NULL")
+        parse_sql(translated)
+        assert "CONVERT(" not in translated.upper()
         assert "p.ProgramId IN" in sql and "p.ProgramId NOT IN" in sql and "FETCH NEXT 26" in sql
         assert args[-1]==25
         queries.append(sql)

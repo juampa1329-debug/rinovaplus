@@ -110,7 +110,7 @@ def frontier(c, s, doc, after=None):
     )
     for key, positive in (("program_ids", True), ("excluded_program_ids", False)):
         if conditions.get(key):
-            sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT CONVERT(int,value) FROM OPENJSON(?)) "
+            sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
             args.append(json.dumps(conditions[key]))
     if campaign_origin(doc):
         sql += "AND q.State IN('delivered','read') " + delivery_sql()

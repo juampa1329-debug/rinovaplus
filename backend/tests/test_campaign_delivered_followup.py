@@ -87,7 +87,9 @@ def test_frontier_uses_keyset_and_programs_before_bounded_receipt_check(monkeypa
     monkeypatch.setattr(f, "institution", lambda _: "inst")
     def capture(c, sql, *args):
         assert sql.count("?") == len(args)
-        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        translated = postgres_sql(sql, layout()["tables"]).replace("%s", "NULL")
+        parse_sql(translated)
+        assert "CONVERT(" not in translated.upper()
         assert "TOP(24)" in sql and "WebhookEvent" not in sql
         assert "q.CreatedAt>?" in sql and "p.ProgramId IN" in sql
         assert "audience_profile.program" in sql

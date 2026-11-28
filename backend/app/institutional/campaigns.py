@@ -433,8 +433,9 @@ def candidates(c, s, record, *, controlled=False, offset=0, limit=5001):
                              ("contact_ids", "p.ContactId"), ("stages", "p.Stage"), ("cities", "p.City")):
             if filters.get(name):
                 cast = "int" if name.endswith("program_ids") else "uniqueidentifier" if name == "contact_ids" else "nvarchar(200)"
+                conversion = "TRY_CONVERT" if cast == "int" else "CONVERT"
                 clauses.append(column + (" NOT IN" if name == "excluded_program_ids" else " IN")
-                               + f"(SELECT CONVERT({cast},value) FROM OPENJSON(?))")
+                               + f"(SELECT {conversion}({cast},value) FROM OPENJSON(?))")
                 args.append(json.dumps(filters[name]))
     query = ("SELECT i.IdentityId FROM crm_channels2.ExternalIdentity i "
              "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "

@@ -6,7 +6,7 @@ Esta vista específica complementa el grafo general histórico en `graphify-out/
 
 ## Alcance y procedencia
 
-66 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 64 archivos de código por AST. La vista dirigida contiene 1337 nodos y 2377 aristas en 79 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
+66 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 64 archivos de código por AST. La vista dirigida contiene 1337 nodos y 2377 aristas en 78 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
 
 Candidatos fechados presentes pero fuera de la selección semántica: []. Su aparición se informa; no se finge haberlos extraído.
 
@@ -71,6 +71,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Continuidad del Inbox, voces y | 15 | 0.13333333333333333 |
 | Inbox: stickers, turnos pendientes y | 15 | 0.13333333333333333 |
 | Inbox: página acotada y recuperación | 15 | 0.13333333333333333 |
+| admissions prompt.py | 14 | 0.18681318681318682 |
 | Evidencia agregada de baja global | 14 | 0.14285714285714285 |
 | Información pendiente por programa — | 13 | 0.15384615384615385 |
 | Auditoría integral de fichas y | 13 | 0.1794871794871795 |
@@ -81,7 +82,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | SiiePreicfes.tsx | 11 | 0.2909090909090909 |
 | Espacio institucional | 11 | 0.3090909090909091 |
 | receive() | 10 | 0.28888888888888886 |
-| admissions prompt.py | 10 | 0.28888888888888886 |
 | siie preicfes client.py | 10 | 0.4444444444444444 |
 | Motores por etapa | 10 | 0.2222222222222222 |
 | InboxDelivery.tsx | 10 | 0.24444444444444444 |
@@ -105,7 +105,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Espera interna y continuidad | 5 | 0.5 |
 | Recuperación de respuestas | 5 | 0.4 |
 | Espacio institucional | 5 | 0.5 |
-| cbn profile.py | 4 | 0.5 |
 | Política de abono inicial | 4 | 0.5 |
 | Contención de almacenamiento | 4 | 0.5 |
 | Intereses en clases abiertas | 4 | 0.5 |
@@ -236,4 +235,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `3c4f679f64464cea9b734f119bf2bfb61706236b1e3338b8384d8a049dc30027`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `d9334366ec97b3455f85d5c3bf985a94fa9a7b94e4a6a036bef8473c75ad5980`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
