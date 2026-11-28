@@ -58,17 +58,19 @@ async function recoverBusyRead<T>(
         attempt >= 2 ||
         !(error instanceof Error) ||
         !("status" in error) ||
-        error.status !== 503 ||
         !("detail" in error) ||
         !(
-          error.detail === "storage_busy" ||
+          (error.status === 503 && error.detail === "storage_busy") ||
           (recoverInboxStorage &&
-            error.detail === "general_storage_unavailable")
+            ((error.status === 503 &&
+              error.detail === "general_storage_unavailable") ||
+              ([502, 503, 504].includes(Number(error.status)) &&
+                error.detail === "server_temporarily_unavailable")))
         )
       )
         throw error;
       // One coalesced GET, at most two additional reads across a short burst.
-      // Generic storage recovery is explicitly limited to the Inbox list GET.
+      // Storage/gateway recovery is explicitly limited to the Inbox list GET.
       // Mutations, authorization failures and provider effects never enter.
       await new Promise((resolve) =>
         setTimeout(resolve, attempt === 0 ? 1000 : 3000),

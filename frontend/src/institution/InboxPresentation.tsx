@@ -417,6 +417,7 @@ export function InboxListControls({
           { value: "mine", label: "Mías" },
           { value: "churn", label: "Abandono alto" },
           { value: "comment_pending", label: "Desde comentarios" },
+          { value: "remarketing_pending", label: "Remarketing" },
         ].map(({ value, label }) => (
           <Button
             key={value}
@@ -438,6 +439,15 @@ export function InboxListControls({
         <p className="scope-text">
           Privados iniciados desde un comentario. Cuando la persona responda, su
           chat aparecerá en el Inbox principal.
+        </p>
+      )}
+      {filters.queue.startsWith("remarketing_") && (
+        <p className="scope-text">
+          Mensajes de campañas y seguimientos. Al responder, el chat aparece en
+          el Inbox principal sin crear otro hilo. Las conversaciones que ya
+          tenían mensajes del contacto permanecen en el Inbox. Puedes consultar
+          también «Remarketing · todas» en los filtros. Los recibos de cada
+          mensaje indican su envío real.
         </p>
       )}
       <details className="inbox-filters">
@@ -577,6 +587,7 @@ export function ConversationRow({
     accountPhone?: string | null;
     commentOrigin?: boolean;
     commentPending?: boolean;
+    remarketingOrigin?: boolean;
     preview?: string | null;
     previewKind?: string | null;
     previewDuration?: string | null;
@@ -655,7 +666,7 @@ export function ConversationRow({
             duration={row.previewDuration}
           />
         </span>
-        {(row.accountName || row.commentOrigin) && (
+        {(row.accountName || row.commentOrigin || row.remarketingOrigin) && (
           <span className="inbox-row-source">
             {row.accountName && (
               <span
@@ -677,6 +688,14 @@ export function ConversationRow({
               >
                 <Icon name="comments" />
                 Desde comentario
+              </span>
+            )}
+            {!!row.remarketingOrigin && (
+              <span
+                className="inbox-comment-origin"
+                title="Esta conversación incluye mensajes de campañas o seguimientos"
+              >
+                Remarketing
               </span>
             )}
           </span>

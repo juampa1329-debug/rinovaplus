@@ -456,23 +456,9 @@ def incoming(c, settings, item, effect):
     author = effect["author"]
     phone = author if item["Channel"] == "whatsapp" and author.isascii() and author.isdigit() else ""
     if user_id:
-        aliases = rows(
-            c,
-            "SELECT TOP(2) i.* FROM crm_channels2.ExternalIdentity i "
-            "WHERE i.InstitutionId=? AND i.IntegrationId=? AND "
-            "(i.ExternalId IN(?,?) OR EXISTS(SELECT 1 FROM crm_channels2.MessageRoute r "
-            "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
-            "AND x.IntegrationId=r.IntegrationId AND x.MessageId=r.MessageId "
-            "WHERE r.InstitutionId=i.InstitutionId AND r.IntegrationId=i.IntegrationId "
-            "AND r.IdentityId=i.IdentityId AND "
-            "(JSON_VALUE(x.Payload,'$.whatsappUserId')=? "
-            "OR JSON_VALUE(x.Payload,'$.whatsappPhone')=?)))",
-            inst, integration, author, user_id, user_id, phone or None,
-        )
-        if len(aliases) > 1:
-            raise HTTPException(409, "provider_whatsapp_identity_conflict")
-        if aliases:
-            linked = aliases[0]
+        from app.institutional.whatsapp_aliases import matches, select
+
+        linked = select(matches(c, inst, integration, effect), linked, author)
     first_contact = linked is None
     contact_name = effect.get("contact_name") if item["Channel"] == "whatsapp" else None
     if first_contact:

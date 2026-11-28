@@ -34,6 +34,27 @@ class Recovery(Strict):
     )
 
 
+def identity_review(c, settings, item, stored, can_read):
+    if not can_read or stored["LastErrorCode"] != "provider_whatsapp_identity_conflict":
+        return None
+    from app.institutional.whatsapp_aliases import context_keys, matches
+
+    effect = json.loads(stored["Payload"])
+    aliases = matches(c, institution(settings), item["IntegrationId"], effect)
+    contexts = sorted(context_keys(aliases))
+    candidates = []
+    for contact, conversation in contexts[:10]:
+        found = one(c, "SELECT p.Name FROM crm.Contact p JOIN crm.Conversation v "
+                    "ON v.ContactId=p.ContactId WHERE p.ContactId=? AND v.ConversationId=?",
+                    contact, conversation)
+        if found:
+            candidates.append({"name": found["Name"], "conversation_id": conversation})
+    return {"provider_name": str(effect.get("contact_name") or "")[:180],
+            "context_count": len(contexts), "aliases_limit_exceeded": len(aliases) > 100,
+            "same_thread": len(contexts) == 1 and len(aliases) <= 100,
+            "candidates": candidates}
+
+
 class Recoveries:
     def __init__(self, settings):
         self.settings = settings
@@ -125,6 +146,7 @@ class Recoveries:
                         "created_at": utc(v["CreatedAt"]),
                         "body_preview": str(json.loads(v["Payload"]).get("text", ""))[:500]
                         if can_read else None,
+                        "identity_review": identity_review(c, self.settings, item, v, can_read),
                     }
                     for v in events
                 ],

@@ -55,6 +55,44 @@ it("bounds Inbox 503 recovery and never retries the same path as a POST", async 
   expect(fetcher).toHaveBeenCalledTimes(4);
 });
 
+it.each([502, 503, 504])(
+  "recovers an Inbox gateway %s with no JSON while preserving the query",
+  async (status) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(4_150_000);
+    const fetcher = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response("<html>Unavailable</html>", { status }),
+      )
+      .mockResolvedValue(response({ items: ["current"] }));
+    const path = `workspace/inbox?q=gateway-${status}&channel=instagram`;
+    const reads = Promise.all([send(path), send(path)]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await reads).toEqual([
+      { items: ["current"] },
+      { items: ["current"] },
+    ]);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(
+      fetcher.mock.calls.every(
+        (v) => v[0] === `/api/institution/${path}` && v[1]?.method === "GET",
+      ),
+    ).toBe(true);
+  },
+);
+
+it.each(["workspace/clients", "workspace/inbox/detail"])(
+  "never retries gateway failure on unrelated GET %s",
+  async (path) => {
+    const fetcher = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("unavailable", { status: 504 }));
+    await expect(send(path)).rejects.toMatchObject({ status: 504 });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  },
+);
+
 it.each([401, 403])(
   "does not retry authorization status %s for Inbox searches",
   async (status) => {
@@ -339,5 +377,69 @@ it("retries a one-shot history GET after Retry-After without repeating a mutatio
   await act(() => vi.advanceTimersByTimeAsync(60_000));
   await act(async () => window.dispatchEvent(new Event("focus")));
   expect(fetcher).toHaveBeenCalledTimes(2);
+  view.unmount();
+});
+
+it("backs off failed Inbox polling, preserves the current list and recovers without a reload", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(11_000_000);
+  vi.spyOn(document, "hasFocus").mockReturnValue(true);
+  let unavailable = false;
+  const fetcher = vi
+    .spyOn(globalThis, "fetch")
+    .mockImplementation(async () =>
+      unavailable
+        ? response({ detail: "general_storage_unavailable" }, 503)
+        : response({ revision: "1", total: 743 }),
+    );
+  function View() {
+    const read = useRead<{ total: number }>("inbox?offset=0", 0, true, 3000);
+    return (
+      <>
+        <span>{read.value?.total}</span>
+        <p>{read.error}</p>
+        <span>
+          {read.retrying ? "Reintentando" : "Sin reintento pendiente"}
+        </span>
+      </>
+    );
+  }
+  const initial = {
+    session_id: "s",
+    csrf_token: "token",
+    actions: [],
+    user: {
+      id: "u",
+      email: "u@example.invalid",
+      full_name: "Test",
+      active: true,
+      role: "test",
+      revision: 1,
+      profile: {},
+      mfa_state: "disabled",
+    },
+  };
+  const view = render(
+    <SessionBoundary initial={initial} expire={vi.fn()}>
+      <View />
+    </SessionBoundary>,
+  );
+  await act(() => vi.advanceTimersByTimeAsync(200));
+  expect(screen.getByText("743")).toBeInTheDocument();
+  unavailable = true;
+  await act(() => vi.advanceTimersByTimeAsync(7000));
+  expect(fetcher).toHaveBeenCalledTimes(4);
+  expect(screen.getByText("743")).toBeInTheDocument();
+  expect(screen.getByText("Reintentando")).toBeInTheDocument();
+  await act(() => vi.advanceTimersByTimeAsync(4900));
+  expect(fetcher).toHaveBeenCalledTimes(4);
+  unavailable = false;
+  await act(() => vi.advanceTimersByTimeAsync(200));
+  expect(fetcher).toHaveBeenCalledTimes(5);
+  expect(
+    screen.queryByText(/El servidor no pudo completar/),
+  ).not.toBeInTheDocument();
+  expect(screen.getByText("743")).toBeInTheDocument();
+  expect(screen.getByText("Sin reintento pendiente")).toBeInTheDocument();
   view.unmount();
 });
