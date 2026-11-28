@@ -175,6 +175,11 @@ details.human_control_changed = [
   "Se canceló una respuesta automática para respetar la atención humana.",
   "Responde desde Humano o vuelve a IA para atender entradas nuevas.",
 ];
+details.gemini_handoff = [
+  "La IA derivó la consulta a atención humana",
+  "Este turno no envió una respuesta al contacto. En ese momento la conversación pasó a Humano; la derivación por sí sola no acredita una respuesta posterior.",
+  "Revisa el último mensaje y responde desde el Inbox. Consulta las tareas del CRM; no repitas mensajes ya entregados.",
+];
 details.gemini_whatsapp_previous_part_not_sent = [
   "Se detuvo el resto de la respuesta",
   "La parte anterior no llegó a enviarse o quedó sin confirmar.",

@@ -377,6 +377,20 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     expected = answer if answer and answer != "__wait__" else ""
     assert "".join("".join(sent).split()) == "".join(expected.split())
     assert bool(handoffs) == (answer is None)
+    tasks = [v for v in statements if v[0].startswith("INSERT crm_workspace.Task")]
+    assert bool(tasks) == bool(handoffs)
+    if tasks:
+        from uuid import UUID, uuid5
+        from pglast import parse_sql
+        from app.institutional.operations_policy import layout
+        from app.institutional.postgres_dialect import postgres_sql
+        sql, *params = tasks[0]
+        assert sql.count("?") == len(params)
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        expected_task = str(uuid5(UUID(operation), "admissions-handoff"))
+        assert params[0] == params[-1] == recorded[-1]["handoff_task"] == expected_task
+        assert params[2] == conversation and "NOT EXISTS" in sql
+        assert "'pending','high',SYSUTCDATETIME()" in sql
     if with_projection and sent:
         rebound = [json.loads(v[1]) for v in statements if v[0].startswith("UPDATE crm_channels2.ProviderOperation SET ResultMetadata=")]
         assert rebound[-1]["contextBinding"] == "after-own-projection"
