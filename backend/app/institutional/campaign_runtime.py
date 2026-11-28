@@ -654,6 +654,7 @@ class Worker:
         self.settings = settings
         self.inactivity_after = {}
         self.review_after = None
+        self.inactivity_trigger_after = ""
         if getattr(settings, "postgres_profile", False) and not getattr(settings, "postgres_deployment", False):
             from app.institutional.postgres_rehearsal import network_disabled
 
@@ -885,6 +886,12 @@ class Worker:
             institution(self.settings), *((trigger_id,) if trigger_id else ()))
         if len(triggers) > 100:
             raise HTTPException(413, "campaign_trigger_scope_limit")
+        if discover and triggers:
+            # Share discovery time fairly without scanning every trigger before
+            # an already-due message gets another chance to advance.
+            trigger = next((v for v in triggers if str(v["RecordId"]) > self.inactivity_trigger_after), triggers[0])
+            self.inactivity_trigger_after = str(trigger["RecordId"])
+            triggers = [trigger]
         for trigger in triggers:
             doc = json.loads(trigger["Document"])
             flow = get(c, self.settings, doc["flow_id"])
@@ -931,21 +938,29 @@ class Worker:
         return discovered
 
     def review_pending(self):
-        # Do not monopolize the institutional write lock while checking every
-        # future execution. Release it between contacts so Inbox/authentication
-        # can proceed; each current row is re-read under its own write guard.
+        # Valid future executions require no mutation. Check a bounded committed
+        # snapshot without owning the writer; re-read and revalidate under the
+        # existing writer only when a stop may actually be necessary.
         with transaction(self.settings, anonymous=True) as c:
             if not enabled(c, self.settings):
                 return False
             pending = rows(
                 c,
-                "SELECT TOP(12) * FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND State IN('waiting','queued')"
+                "SELECT TOP(4) * FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND State IN('waiting','queued')"
                 + (" AND EnrollmentId>?" if self.review_after else "") + " ORDER BY EnrollmentId",
                 institution(self.settings),
                 *((self.review_after,) if self.review_after else ()),
             )
-            self.review_after = str(pending[-1]["EnrollmentId"]) if len(pending) == 12 else None
-        for selected in pending:
+            self.review_after = str(pending[-1]["EnrollmentId"]) if len(pending) == 4 else None
+            changed = []
+            for selected in pending:
+                try:
+                    guard(c, self.settings, selected)
+                except HTTPException as error:
+                    if error.status_code >= 500:
+                        raise
+                    changed.append(selected)
+        for selected in changed:
             with transaction(self.settings, True, anonymous=True) as c:
                 if not enabled(c, self.settings):
                     return False
@@ -960,6 +975,8 @@ class Worker:
                 try:
                     guard(c, self.settings, run)
                 except HTTPException as error:
+                    if error.status_code >= 500:
+                        raise
                     stop(c, self.settings, run, str(error.detail))
                     return True
         return False
@@ -984,45 +1001,59 @@ class Worker:
             (bool(kinds), self.triggers),
         ):
             if required:
-                if work == self.inactivity:
-                    # Discover across receipt history without an institutional
-                    # writer lock. Revalidate the exact job, live trigger/flow,
-                    # authority, incoming context and duplicate signal under
-                    # the write guard before persisting anything.
-                    with transaction(self.settings, anonymous=True) as c:
-                        selected = work(c, discover=True) if enabled(c, self.settings) else []
-                    for trigger_id, queue_id in selected:
-                        with transaction(self.settings, True, anonymous=True) as c:
-                            if not enabled(c, self.settings):
-                                return
-                            work(c, trigger_id=trigger_id, queue_id=queue_id)
-                    continue
-                if work == self.triggers:
-                    with transaction(self.settings, anonymous=True) as c:
-                        signals = work(c, discover=True) if enabled(c, self.settings) else []
-                    for signal_id in signals:
-                        with transaction(self.settings, True, anonymous=True) as c:
-                            if not enabled(c, self.settings):
-                                return
-                            work(c, signal_id=signal_id)
-                    continue
+                try:
+                    self.maintenance_stage(work)
+                except HTTPException as error:
+                    if error.status_code != 503:
+                        raise
+                    import logging
+                    logging.getLogger(__name__).warning("campaign_discovery_stage_retry_required")
+
+    def maintenance_stage(self, work):
+        if work == self.inactivity:
+            # Discover across receipt history without an institutional
+            # writer lock. Revalidate the exact job, live trigger/flow,
+            # authority, incoming context and duplicate signal under
+            # the write guard before persisting anything.
+            with transaction(self.settings, anonymous=True) as c:
+                selected = work(c, discover=True) if enabled(c, self.settings) else []
+            for trigger_id, queue_id in selected:
                 with transaction(self.settings, True, anonymous=True) as c:
                     if not enabled(c, self.settings):
                         return
-                    work(c)
+                    work(c, trigger_id=trigger_id, queue_id=queue_id)
+            return
+        if work == self.triggers:
+            with transaction(self.settings, anonymous=True) as c:
+                signals = work(c, discover=True) if enabled(c, self.settings) else []
+            for signal_id in signals:
+                with transaction(self.settings, True, anonymous=True) as c:
+                    if not enabled(c, self.settings):
+                        return
+                    work(c, signal_id=signal_id)
+            return
+        with transaction(self.settings, True, anonymous=True) as c:
+            if not enabled(c, self.settings):
+                return
+            work(c)
 
     def once(self):
-        if self.review_pending():
-            return True
-        try:
-            self.maintenance()
-        except HTTPException as error:
-            if error.status_code != 503:
-                raise
-            # A failed read/discovery transaction has rolled back. Due work
-            # still gets its own full, live send guard and writer transaction.
-            import logging
-            logging.getLogger(__name__).warning("campaign_discovery_retry_required")
+        # Dispatch guards still execute under the serialized writer. Discovery
+        # and periodic review cannot postpone this already-due work.
+        worked = self.advance_due()
+        for maintenance in (self.review_pending, self.maintenance):
+            try:
+                worked = bool(maintenance()) or worked
+            except HTTPException as error:
+                if error.status_code != 503:
+                    raise
+                # Only the failed maintenance transaction has rolled back.
+                # Other stages and committed due work remain independent.
+                import logging
+                logging.getLogger(__name__).warning("campaign_discovery_retry_required")
+        return worked
+
+    def advance_due(self):
         with transaction(self.settings, True, anonymous=True) as c:
             if not enabled(c, self.settings):
                 return False
@@ -1033,7 +1064,13 @@ class Worker:
             )
             if not run:
                 return False
-            record, doc, p = guard(c, self.settings, run)
+            try:
+                record, doc, p = guard(c, self.settings, run)
+            except HTTPException as error:
+                if error.status_code >= 500:
+                    raise
+                stop(c, self.settings, run, str(error.detail))
+                return True
             if run["StepIndex"] >= len(doc["steps"]):
                 c.execute(
                     "UPDATE crm_campaign8.Enrollment SET State='completed',LastReason=NULL WHERE InstitutionId=? AND EnrollmentId=?",

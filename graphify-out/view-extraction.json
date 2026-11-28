@@ -1,6 +1,355 @@
 {
   "nodes": [
     {
+      "id": "backend_app_institutional_channel_edits",
+      "label": "channel_edits.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_reference",
+      "label": "reference()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_recovered_provider",
+      "label": "recovered_provider()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_targets",
+      "label": "targets()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_project",
+      "label": "project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_history",
+      "label": "history()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L88",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_rationale_1",
+      "label": "Attributable incoming edits. Keep originals and never replay old provider IO.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions",
+      "label": "channel_reactions.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_reference",
+      "label": "reference()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_recovered_provider",
+      "label": "recovered_provider()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_presentation",
+      "label": "presentation()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_project",
+      "label": "project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_rationale_1",
+      "label": "Read-only reaction context, including verified legacy receipts. Never replay.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_reactions_rationale_23",
+      "label": "Old normalizers omitted reaction fields; inspect only authenticated raw bytes.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress",
+      "label": "test_followup_lock_progress.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_projection_materializes_only_current_thread_ids_before_receipts",
+      "label": "test_projection_materializes_only_current_thread_ids_before_receipts()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_snapshot_failure_cannot_cancel_a_concurrently_restored_context",
+      "label": "test_snapshot_failure_cannot_cancel_a_concurrently_restored_context()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_transient_review_failure_does_not_cancel_or_postpone_due_work",
+      "label": "test_transient_review_failure_does_not_cancel_or_postpone_due_work()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
+      "label": "test_discovery_failure_does_not_block_other_maintenance_stages()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L75",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_due_guard_still_stops_response_before_any_native_preparation",
+      "label": "test_due_guard_still_stops_response_before_any_native_preparation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L92",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_test_discovery_rotates_triggers_without_losing_per_trigger_job_cursors",
+      "label": "test_discovery_rotates_triggers_without_losing_per_trigger_job_cursors()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L109",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_lock_progress_rationale_1",
+      "label": "Lock ownership, stale-read races, fair discovery and projection boundaries.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention",
+      "label": "test_storage_contention.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_busy",
+      "label": "Busy",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_busy_pgcode",
+      "label": ".pgcode()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_test_only_pre_work_lock_timeout_is_classified_as_retryable",
+      "label": "test_only_pre_work_lock_timeout_is_classified_as_retryable()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
+      "label": "test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L59",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_test_campaign_valid_future_contexts_never_take_writer",
+      "label": "test_campaign_valid_future_contexts_never_take_writer()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L89",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_test_campaign_changed_future_context_is_revalidated_before_stop",
+      "label": "test_campaign_changed_future_context_is_revalidated_before_stop()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L119",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_test_campaign_maintenance_releases_lock_between_independent_stages",
+      "label": "test_campaign_maintenance_releases_lock_between_independent_stages()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L137",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_storage_contention_rationale_1",
+      "label": "Short lock ownership without weakening authorization or dispatch fences.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker",
+      "label": "test_campaign_bounded_worker.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction",
+      "label": "test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_non_transient_errors_are_not_suppressed",
+      "label": "test_non_transient_errors_are_not_suppressed()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
+      "label": "test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
+      "label": "test_pending_signal_revalidation_has_one_writer_transaction_per_signal()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_short_frontier_advances_past_excluded_first_candidate_before_wrapping",
+      "label": "test_short_frontier_advances_past_excluded_first_candidate_before_wrapping()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L78",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_audience_filter_pushdown_and_page_bound_use_live_person_guards",
+      "label": "test_audience_filter_pushdown_and_page_bound_use_live_person_guards()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L99",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_channel_recovery",
       "label": "channel_recovery.py",
       "file_type": "code",
@@ -3370,7 +3719,7 @@
       "label": ".refresh()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L667",
+      "source_location": "L668",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3379,7 +3728,7 @@
       "label": ".triggers()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L752",
+      "source_location": "L753",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3388,7 +3737,7 @@
       "label": ".observe()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L863",
+      "source_location": "L864",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3397,7 +3746,7 @@
       "label": ".inactivity()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L872",
+      "source_location": "L873",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3406,7 +3755,7 @@
       "label": ".review_pending()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L933",
+      "source_location": "L940",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3415,7 +3764,16 @@
       "label": ".maintenance()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L967",
+      "source_location": "L984",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
+      "label": ".maintenance_stage()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1012",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3424,7 +3782,16 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1014",
+      "source_location": "L1040",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_campaign_runtime_worker_advance_due",
+      "label": ".advance_due()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1056",
       "_callable": true,
       "_origin": "ast"
     },
@@ -14519,6 +14886,555 @@
   ],
   "edges": [
     {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_recovered_provider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_recovered_provider",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_recovered_provider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_history",
+      "target": "backend_app_institutional_channel_edits_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_rationale_1",
+      "target": "backend_app_institutional_channel_edits",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_events",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_reactions_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_reactions_recovered_provider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_reactions_presentation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_reactions_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_recovered_provider",
+      "target": "backend_app_institutional_channel_reactions_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_project",
+      "target": "backend_app_institutional_channel_reactions_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_project",
+      "target": "backend_app_institutional_channel_reactions_recovered_provider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_project",
+      "target": "backend_app_institutional_channel_reactions_presentation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_rationale_1",
+      "target": "backend_app_institutional_channel_reactions",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_rationale_23",
+      "target": "backend_app_institutional_channel_reactions_recovered_provider",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_postgres_dialect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_projection_materializes_only_current_thread_ids_before_receipts",
+      "target": "backend_tests_test_followup_lock_progress_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_projection_materializes_only_current_thread_ids_before_receipts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_snapshot_failure_cannot_cancel_a_concurrently_restored_context",
+      "target": "backend_tests_test_followup_lock_progress_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_snapshot_failure_cannot_cancel_a_concurrently_restored_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_transient_review_failure_does_not_cancel_or_postpone_due_work",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_due_guard_still_stops_response_before_any_native_preparation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_tests_test_followup_lock_progress_test_discovery_rotates_triggers_without_losing_per_trigger_job_cursors",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_rationale_1",
+      "target": "backend_tests_test_followup_lock_progress",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_busy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_busy",
+      "target": "backend_tests_test_storage_contention_busy_pgcode",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_only_pre_work_lock_timeout_is_classified_as_retryable",
+      "target": "backend_tests_test_storage_contention_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_test_only_pre_work_lock_timeout_is_classified_as_retryable",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
+      "target": "backend_tests_test_storage_contention_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_storage_contention.py",
+          "source_location": "L57",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_storage_contention.py",
+          "source_location": "L58",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 2
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_test_campaign_valid_future_contexts_never_take_writer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_test_campaign_changed_future_context_is_revalidated_before_stop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_tests_test_storage_contention_test_campaign_maintenance_releases_lock_between_independent_stages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_only_pre_work_lock_timeout_is_classified_as_retryable",
+      "target": "backend_tests_test_storage_contention_busy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_rationale_1",
+      "target": "backend_tests_test_storage_contention",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_app_institutional_postgres_dialect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_non_transient_errors_are_not_suppressed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_short_frontier_advances_past_excluded_first_candidate_before_wrapping",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_audience_filter_pushdown_and_page_bound_use_live_person_guards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_recovery",
       "target": "backend_app_institutional_channel_events",
       "relation": "imports_from",
@@ -20260,7 +21176,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L667",
+      "source_location": "L668",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20270,7 +21186,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L752",
+      "source_location": "L753",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20280,7 +21196,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L863",
+      "source_location": "L864",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20290,7 +21206,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L872",
+      "source_location": "L873",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20300,7 +21216,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L933",
+      "source_location": "L940",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20310,7 +21226,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L967",
+      "source_location": "L984",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker",
+      "target": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1012",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20320,7 +21246,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1014",
+      "source_location": "L1040",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker",
+      "target": "backend_app_institutional_campaign_runtime_worker_advance_due",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1056",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20386,7 +21322,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L687",
+      "source_location": "L688",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20397,7 +21333,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L822",
+      "source_location": "L823",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20408,7 +21344,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L870",
+      "source_location": "L871",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20419,7 +21355,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L961",
+      "source_location": "L958",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20430,18 +21366,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L963",
+      "source_location": "L980",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_maintenance",
+      "target": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1005",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_once",
-      "target": "backend_app_institutional_campaign_runtime_worker_review_pending",
+      "target": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1015",
+      "source_location": "L1043",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20452,40 +21399,40 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1018",
+      "source_location": "L1046",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_runtime_guard",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1036",
+      "source_location": "L1068",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_runtime_stop",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1195",
+      "source_location": "L1072",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_runtime_prepare_native",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1211",
+      "source_location": "L1248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27823,6 +28770,72 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_recovery",
       "target": "backend_app_institutional_channel_events_normalize",
       "relation": "imports",
@@ -28456,7 +29469,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L873",
+      "source_location": "L874",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28467,7 +29480,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L873",
+      "source_location": "L874",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28478,7 +29491,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1081",
+      "source_location": "L1118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29100,6 +30113,17 @@
     },
     {
       "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
       "target": "backend_app_institutional_whatsapp_aliases_matches",
       "relation": "imports",
       "context": "import",
@@ -29117,6 +30141,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L459",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L509",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29172,6 +30207,94 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L756",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_campaign_runtime",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_campaign_inactivity",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_channel_edits",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress",
+      "target": "backend_app_institutional_channel_reactions",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention",
+      "target": "backend_app_institutional_campaign_runtime",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_app_institutional_campaign_runtime",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_app_institutional_campaigns",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_app_institutional_campaign_inactivity",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29282,6 +30405,61 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L1732",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_reference",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_recovered_provider",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_reference",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_recovered_provider",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_audience_filter_pushdown_and_page_bound_use_live_person_guards",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30530,6 +31708,17 @@
     },
     {
       "source": "backend_app_institutional_channel_events_replyable_message",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_replyable_message",
       "target": "backend_app_institutional_contact_intent_opted_out",
       "relation": "calls",
       "context": "call",
@@ -30558,6 +31747,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L461",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L510",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L511",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30693,6 +31904,198 @@
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L195",
       "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_recovered_provider",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_targets",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_recovered_provider",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_reactions_project",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_reactions.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_snapshot_failure_cannot_cancel_a_concurrently_restored_context",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
+      "target": "backend_app_institutional_channel_events_stage",
+      "relation": "indirect_call",
+      "context": "assignment",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_discovery_rotates_triggers_without_losing_per_trigger_job_cursors",
+      "target": "backend_app_institutional_campaign_inactivity_frontier",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_only_pre_work_lock_timeout_is_classified_as_retryable",
+      "target": "backend_app_institutional_postgres_dialect_cursor_execute",
+      "relation": "indirect_call",
+      "context": "assignment",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_valid_future_contexts_never_take_writer",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_maintenance_releases_lock_between_independent_stages",
+      "target": "backend_app_institutional_channel_events_stage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction",
+      "target": "backend_app_institutional_campaigns_campaigns_tx",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
+      "target": "backend_app_institutional_campaigns_campaigns_tx",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
+      "target": "backend_app_institutional_campaign_runtime_worker_triggers",
+      "relation": "indirect_call",
+      "context": "assignment",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_short_frontier_advances_past_excluded_first_candidate_before_wrapping",
+      "target": "backend_app_institutional_campaign_inactivity_frontier",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_audience_filter_pushdown_and_page_bound_use_live_person_guards",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L113",
+      "weight": 1.0,
       "_origin": "ast"
     },
     {
@@ -31163,18 +32566,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_broadcast_conversation_enrich",
-      "target": "backend_app_institutional_campaigns_campaigns_history",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/broadcast_conversation.py",
-      "source_location": "L102",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_broadcast_dispatch_check",
       "target": "backend_app_institutional_siie_environment_current",
       "relation": "calls",
@@ -31427,18 +32818,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_sales_memory_graph",
-      "target": "backend_app_institutional_campaigns_campaigns_history",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/sales_memory.py",
-      "source_location": "L208",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_campaign_runtime_stop",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -31494,7 +32873,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L673",
+      "source_location": "L674",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31506,7 +32885,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L675",
+      "source_location": "L676",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31518,7 +32897,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L676",
+      "source_location": "L677",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31530,7 +32909,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L697",
+      "source_location": "L698",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31542,7 +32921,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L699",
+      "source_location": "L700",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31554,7 +32933,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L742",
+      "source_location": "L743",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31566,7 +32945,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L753",
+      "source_location": "L754",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31578,25 +32957,13 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L781",
+      "source_location": "L782",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_triggers",
       "target": "backend_app_institutional_campaigns_authority",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L799",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime_worker_triggers",
-      "target": "backend_app_institutional_campaigns_campaigns_get",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -31608,7 +32975,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_triggers",
-      "target": "backend_app_institutional_campaigns_person",
+      "target": "backend_app_institutional_campaigns_campaigns_get",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -31620,13 +32987,25 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_triggers",
+      "target": "backend_app_institutional_campaigns_person",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L802",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_triggers",
       "target": "backend_app_institutional_campaign_inactivity_project_program",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L803",
+      "source_location": "L804",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31638,7 +33017,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L806",
+      "source_location": "L807",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31650,7 +33029,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L809",
+      "source_location": "L810",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31662,7 +33041,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L817",
+      "source_location": "L818",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31674,7 +33053,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L844",
+      "source_location": "L845",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31686,7 +33065,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L881",
+      "source_location": "L882",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31698,7 +33077,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L890",
+      "source_location": "L897",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31710,7 +33089,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L895",
+      "source_location": "L902",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31722,7 +33101,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L903",
+      "source_location": "L910",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31734,7 +33113,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L907",
+      "source_location": "L914",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31746,7 +33125,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L913",
+      "source_location": "L920",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31758,49 +33137,13 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L915",
+      "source_location": "L922",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
       "target": "backend_app_institutional_campaigns_matches",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L918",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
-      "target": "backend_app_institutional_campaigns_reasons",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L920",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
-      "target": "backend_app_institutional_campaigns_event",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L923",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
-      "target": "backend_app_institutional_campaigns_snapshot",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -31812,7 +33155,19 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
-      "target": "backend_app_institutional_campaigns_key",
+      "target": "backend_app_institutional_campaigns_reasons",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L927",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
+      "target": "backend_app_institutional_campaigns_event",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -31823,12 +33178,24 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_review_pending",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
+      "target": "backend_app_institutional_campaigns_snapshot",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L932",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
       "source_location": "L937",
       "weight": 1.0,
@@ -31836,13 +33203,25 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime_worker_review_pending",
+      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L944",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_review_pending",
       "target": "backend_app_institutional_campaigns_enabled",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L938",
+      "source_location": "L945",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31854,7 +33233,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L940",
+      "source_location": "L947",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31866,7 +33245,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L968",
+      "source_location": "L985",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31878,7 +33257,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L969",
+      "source_location": "L986",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31890,139 +33269,163 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L971",
+      "source_location": "L988",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
       "target": "backend_app_institutional_workspace_workspace_transaction",
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1026",
+      "source_location": "L1018",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
       "target": "backend_app_institutional_campaigns_enabled",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1027",
+      "source_location": "L1019",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
+      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1057",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
+      "target": "backend_app_institutional_campaigns_enabled",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L1058",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaigns_event",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1043",
+      "source_location": "L1080",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_inactivity_campaign_origin",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1063",
+      "source_location": "L1100",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_inactivity_entry_phase",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1065",
+      "source_location": "L1102",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_models_next_allowed",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1069",
+      "source_location": "L1106",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_inactivity_absolute_wait",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1082",
+      "source_location": "L1119",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_siie_preicfes_finance_prepare",
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1162",
+      "source_location": "L1199",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaign_models_now",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1181",
+      "source_location": "L1218",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaigns_matches",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1193",
+      "source_location": "L1230",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_runtime_worker_once",
+      "source": "backend_app_institutional_campaign_runtime_worker_advance_due",
       "target": "backend_app_institutional_campaigns_key",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1259",
+      "source_location": "L1296",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32807,6 +34210,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_channel_workers_workers_run_queue",
+      "target": "backend_tests_test_storage_contention_busy_pgcode",
+      "relation": "indirect_call",
+      "context": "getattr",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_workers.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_workers_workers_run_ingress",
       "target": "backend_app_institutional_channel_events_eventworker",
       "relation": "calls",
@@ -32915,30 +34330,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_replyable_message",
-      "target": "backend_app_institutional_campaigns_reference",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L47",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events_incoming",
-      "target": "backend_app_institutional_campaigns_reference",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L510",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_channel_events_incoming",
       "target": "backend_app_institutional_whatsapp_gemini_schedule",
       "relation": "calls",
@@ -33031,6 +34422,174 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L408",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_snapshot_failure_cannot_cancel_a_concurrently_restored_context",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_transient_review_failure_does_not_cancel_or_postpone_due_work",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_due_guard_still_stops_response_before_any_native_preparation",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_discovery_rotates_triggers_without_losing_per_trigger_job_cursors",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_valid_future_contexts_never_take_writer",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_changed_future_context_is_revalidated_before_stop",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_maintenance_releases_lock_between_independent_stages",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_non_transient_errors_are_not_suppressed",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_short_frontier_advances_past_excluded_first_candidate_before_wrapping",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_audience_filter_pushdown_and_page_bound_use_live_person_guards",
+      "target": "backend_app_institutional_campaigns_candidates",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },

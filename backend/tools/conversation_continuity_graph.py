@@ -26,6 +26,11 @@ OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
 FRAGMENT_GLOB = "continuity-2026112[78]*.json"
 CODE_SOURCES = (
+    "backend/app/institutional/channel_edits.py",
+    "backend/app/institutional/channel_reactions.py",
+    "backend/tests/test_followup_lock_progress.py",
+    "backend/tests/test_storage_contention.py",
+    "backend/tests/test_campaign_bounded_worker.py",
     "backend/app/institutional/channel_recovery.py",
     "backend/app/institutional/whatsapp_aliases.py",
     "frontend/src/institution/ChannelOperations.tsx",

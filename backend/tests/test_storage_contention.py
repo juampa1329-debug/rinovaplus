@@ -86,10 +86,10 @@ def test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_author
         postgres.request_authority.reset(token)
 
 
-def test_campaign_future_contexts_release_writer_between_contacts_and_recheck_live_rows(monkeypatch):
+def test_campaign_valid_future_contexts_never_take_writer(monkeypatch):
     active = []
     guards = []
-    selected = [{"EnrollmentId": str(n), "old": True} for n in range(12)]
+    selected = [{"EnrollmentId": str(n), "snapshot": True} for n in range(4)]
     @contextmanager
     def tx(_s, write=False, **_kw):
         token = {"write": write, "guards": 0}
@@ -99,27 +99,24 @@ def test_campaign_future_contexts_release_writer_between_contacts_and_recheck_li
             yield token
         finally:
             active.pop()
-            assert token["guards"] <= 1
+            assert not token["write"]
     monkeypatch.setattr(runtime, "transaction", tx)
     monkeypatch.setattr(runtime, "institution", lambda _: "institution")
     monkeypatch.setattr(runtime, "enabled", lambda *_: True)
     monkeypatch.setattr(runtime, "rows", lambda *_: selected)
-    def live(c, sql, institution, enrollment):
-        assert c["write"]
-        assert "State IN('waiting','queued')" in sql
-        # Another transaction already cancelled this execution.
-        return None if enrollment == "3" else {"EnrollmentId": enrollment, "live": True}
+    live = Mock(side_effect=AssertionError("valid read checks must not acquire a writer"))
     monkeypatch.setattr(runtime, "one", live)
     def guard(c, s, row):
-        assert c["write"] and row.get("live") and "old" not in row
+        assert not c["write"] and row.get("snapshot")
         c["guards"] += 1
         guards.append(row["EnrollmentId"])
     monkeypatch.setattr(runtime, "guard", guard)
     assert runtime.Worker(SimpleNamespace()).review_pending() is False
-    assert guards == [str(n) for n in range(12) if n != 3]
+    assert guards == [str(n) for n in range(4)]
+    live.assert_not_called()
 
 
-def test_campaign_changed_future_context_still_stops_before_due_work(monkeypatch):
+def test_campaign_changed_future_context_is_revalidated_before_stop(monkeypatch):
     @contextmanager
     def tx(*_args, **_kwargs):
         yield Mock()
@@ -133,8 +130,7 @@ def test_campaign_changed_future_context_still_stops_before_due_work(monkeypatch
     stop = Mock()
     monkeypatch.setattr(runtime, "stop", stop)
     worker = runtime.Worker(SimpleNamespace())
-    worker.maintenance = Mock(side_effect=AssertionError("must stop first"))
-    assert worker.once() is True
+    assert worker.review_pending() is True
     assert stop.call_args.args[-2:] == (current, "campaign_handoff_changed")
 
 

@@ -33,6 +33,7 @@ def test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction(monk
 
 def test_non_transient_errors_are_not_suppressed(monkeypatch):
     worker=runtime.Worker(SimpleNamespace())
+    worker.advance_due=Mock(return_value=False)
     worker.review_pending=Mock(return_value=False)
     worker.maintenance=Mock(side_effect=HTTPException(403,"not_allowed"))
     with pytest.raises(HTTPException):

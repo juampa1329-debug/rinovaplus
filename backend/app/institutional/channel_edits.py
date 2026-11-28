@@ -54,14 +54,18 @@ def project(c, settings, conversation, messages):
     if not ids:
         return {}
     sources = rows(c,
-        "SELECT x.MessageId,x.IntegrationId,r.IdentityId,e.Payload,w.ReceiptId,w.EndpointId,w.BodyNonce,w.BodyCiphertext "
+        "WITH base AS " + ("MATERIALIZED " if getattr(settings, "postgres_profile", False) else "") + "("
+        "SELECT x.MessageId,x.InstitutionId,x.IntegrationId,x.ExternalId,r.IdentityId "
         "FROM crm_channels2.ExternalMessage x JOIN crm.Message m ON m.MessageId=x.MessageId "
         "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=x.InstitutionId AND r.IntegrationId=x.IntegrationId AND r.MessageId=x.MessageId "
+        "WHERE x.InstitutionId=? AND m.ConversationId=? "
+        "AND x.MessageId IN(" + ",".join("?" for _ in ids) + ")) "
+        "SELECT x.MessageId,x.IntegrationId,x.IdentityId,e.Payload,w.ReceiptId,w.EndpointId,w.BodyNonce,w.BodyCiphertext "
+        "FROM base x "
         "JOIN crm_channels2.WebhookEvent e ON e.InstitutionId=x.InstitutionId AND e.IntegrationId=x.IntegrationId "
         "AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId AND e.Kind='message' "
         "JOIN crm_channels2.WebhookReceipt w ON w.InstitutionId=e.InstitutionId AND w.ReceiptId=e.ReceiptId AND w.Authentication='verified' "
-        "WHERE x.InstitutionId=? AND m.ConversationId=? AND JSON_VALUE(e.Payload,'$.provider.type')='edit' "
-        "AND x.MessageId IN(" + ",".join("?" for _ in ids) + ")",
+        "WHERE JSON_VALUE(e.Payload,'$.provider.type')='edit'",
         institution(settings), conversation, *ids)
     result = {}
     for source in sources:

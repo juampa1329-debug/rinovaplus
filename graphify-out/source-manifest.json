@@ -188,8 +188,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_runtime.py": {
-      "sha256": "0c1e10e51625f5be3763a77b8093e3c1b4c57d5b1c019d638ed002fec0bae7f8",
-      "lines": 1261,
+      "sha256": "59f7d8c06c54a6b18c857058695201b02ec7a5e7d195ee04b309aedf170ce37e",
+      "lines": 1298,
       "kind": "code"
     },
     "backend/app/institutional/campaigns.py": {
@@ -202,9 +202,19 @@
       "lines": 232,
       "kind": "code"
     },
+    "backend/app/institutional/channel_edits.py": {
+      "sha256": "f2af261517c7bf098febf321ae3840303ade8bdf8031dbe8d5f27a85332f60fd",
+      "lines": 104,
+      "kind": "code"
+    },
     "backend/app/institutional/channel_events.py": {
       "sha256": "517e2e78d4055348449dac0ba780df528f1b699ac8a64f45c23e9765aedc76b9",
       "lines": 985,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_reactions.py": {
+      "sha256": "6d9a8c8ffd8b83c88449ac37c23f5982a2b981f502220a3a80f98b064d10ce13",
+      "lines": 87,
       "kind": "code"
     },
     "backend/app/institutional/channel_recovery.py": {
@@ -352,9 +362,24 @@
       "lines": 151,
       "kind": "code"
     },
+    "backend/tests/test_campaign_bounded_worker.py": {
+      "sha256": "3398d96f414e9375023e34a0e21a43e8fad7b57ee54487e079b49dc3ee67e374",
+      "lines": 119,
+      "kind": "code"
+    },
+    "backend/tests/test_followup_lock_progress.py": {
+      "sha256": "ef54b99b47536d59c9dc72e7ad59536ad8c93888df7cc05fb54d65ef9d148960",
+      "lines": 124,
+      "kind": "code"
+    },
+    "backend/tests/test_storage_contention.py": {
+      "sha256": "820013911c725670e983a89550566a8df16927260b102fba868b1601f9695be2",
+      "lines": 162,
+      "kind": "code"
+    },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "2ecb146fbe25b6fe99b6440e04370297c540ae70cd952fb3c69ee0954766f18d",
-      "lines": 683,
+      "sha256": "100b0f2597174e37eca6170e58ae355584c2497d49de0b412ef4041e1aae3b7f",
+      "lines": 688,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -844,32 +869,46 @@
   ],
   "counts": {
     "semantic_sources": 68,
-    "code_sources": 64,
+    "code_sources": 69,
     "semantic_nodes": 593,
     "semantic_edges": 690,
-    "ast_nodes": 787,
-    "ast_edges": 2428,
+    "ast_nodes": 829,
+    "ast_edges": 2576,
     "literal_code_references": 31,
-    "raw_edges": 3149,
-    "nodes": 1380,
-    "edges": 2458,
-    "communities": 79
+    "raw_edges": 3297,
+    "nodes": 1422,
+    "edges": 2565,
+    "communities": 82
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 686,
+    "excluded_dangling_edges": 726,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 258,
-      "imports_from": 396,
+      "imports": 266,
+      "imports_from": 428,
       "calls": 32
     },
-    "duplicate_pair_groups": 4,
-    "compacted_parallel_edges": 4,
+    "duplicate_pair_groups": 5,
+    "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "90ef4c2aa62c325dc1f3a5fcad74a1206f8a84d70a64528380105f857842f552",
+  "input_fingerprint": "ce84aa629520be2b8bfa26b67450bc1eea6b9f33f6ca6208998dc681ae515d25",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
+      "target": "backend_tests_test_storage_contention_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_storage_contention.py",
+          "source_location": "L57"
+        },
+        {
+          "source_file": "backend/tests/test_storage_contention.py",
+          "source_location": "L58"
+        }
+      ]
+    },
     {
       "source": "frontend_src_shared_siieenvironment",
       "target": "frontend_src_shared_siieenvironment_siieenvironment",
@@ -927,12 +966,12 @@
       ]
     }
   ],
-  "graph_sha256": "ee2d50c5f2a5e8ef9471358f016602b600f7202fe1417a3b2cc215728a916c5c",
+  "graph_sha256": "01eaa329fa5f25bcb424eacfe0b72c85799392574dcd0487b0f4443028517b0c",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "223aad07574cf79b1b1e7677f1bdc2b197092d696637703f6ca3d73fed09ed6f"
+  "query_sha256": "08288e8dd5cd8df605073e796c43b3b24e2339c06dc0f828b0123bcfcb49e5d0"
 }
