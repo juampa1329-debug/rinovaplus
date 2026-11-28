@@ -57,6 +57,13 @@ type ChoiceMessage = {
   direction: string;
   createdAt: string;
 };
+type SavedOperation = {
+  operation_id: string;
+  kind: "binding" | "assign" | "order";
+  state: "confirmed" | "rejected" | "uncertain";
+  http_status: number | null;
+  code: string | null;
+};
 const money = (value: number) =>
   new Intl.NumberFormat("es-CO").format(value) + " pesos";
 
@@ -80,6 +87,9 @@ export function SiiePreicfes({
   const [option, setOption] = useState("");
   const [choice, setChoice] = useState("");
   const [choiceMessages, setChoiceMessages] = useState<ChoiceMessage[]>([]);
+  const [operations, setOperations] = useState<SavedOperation[]>([]);
+  const [operationPage, setOperationPage] = useState(0);
+  const [moreOperations, setMoreOperations] = useState(false);
   const [installment, setInstallment] = useState("");
   const retained = useRef<{ signature: string; id: string } | null>(null);
   const load = async (id: string) => {
@@ -87,6 +97,9 @@ export function SiiePreicfes({
     if (value.id !== work?.id) {
       setChoice("");
       setChoiceMessages([]);
+      setOperations([]);
+      setOperationPage(0);
+      setMoreOperations(false);
     }
     setWork(value);
     return value;
@@ -273,6 +286,68 @@ export function SiiePreicfes({
             · {work.registration?.periodLabel}
           </p>
           <p>Origen del trabajo: {work.environment.base_url}</p>
+          <Button
+            variant="quiet"
+            disabled={task.busy || !editable}
+            onClick={() =>
+              void task.run(async () => {
+                const page = await call<{
+                  items: SavedOperation[];
+                  has_more: boolean;
+                }>(`${prefix}/${work.id}/operations`);
+                setOperations(page.items);
+                setOperationPage(0);
+                setMoreOperations(page.has_more);
+              })
+            }
+          >
+            Ver operaciones guardadas del trámite
+          </Button>
+          {operations.map((item) => (
+            <p key={item.operation_id}>
+              {
+                {
+                  binding: "Vínculo WhatsApp",
+                  assign: "Asignación del plan",
+                  order: "Emisión del volante",
+                }[item.kind]
+              }{" "}
+              ·{" "}
+              {
+                {
+                  confirmed: "Confirmada",
+                  rejected: "Rechazada",
+                  uncertain: "Resultado por conciliar",
+                }[item.state]
+              }{" "}
+              ·{" "}
+              {item.http_status === null
+                ? "Sin respuesta HTTP confirmada"
+                : `HTTP ${item.http_status}`}
+              . Referencia: <code>{item.operation_id}</code>
+              {item.code && <> · {item.code}</>}
+            </p>
+          ))}
+          {moreOperations && (
+            <Button
+              variant="quiet"
+              disabled={task.busy}
+              onClick={() =>
+                void task.run(async () => {
+                  const offset = operationPage + 25;
+                  const page = await call<{
+                    items: SavedOperation[];
+                    has_more: boolean;
+                  }>(`${prefix}/${work.id}/operations?offset=${offset}`);
+                  setOperations((old) => [...old, ...page.items]);
+                  setOperationPage(offset);
+                  setMoreOperations(page.has_more);
+                })
+              }
+            >
+              Buscar operaciones anteriores de este trámite
+            </Button>
+          )}
           {work.plan_readiness?.state === "configuration_required" && (
             <Notice>
               SIIE requiere revisar su configuración de planes. No se ha

@@ -195,3 +195,45 @@ it("lets an operator review a real incoming choice from the bound chat without w
   ]);
   expect(mock.call.mock.calls.every((v) => v.length === 1)).toBe(true);
 });
+
+it("shows a saved rejection and request reference without retrying the financial operation", async () => {
+  mock.call
+    .mockResolvedValueOnce({
+      id: "fixture",
+      revision: 4,
+      state: "rejected",
+      environment,
+      environment_current: true,
+      writes_enabled: false,
+    })
+    .mockResolvedValueOnce({
+      items: [
+        {
+          operation_id: "original-request",
+          kind: "order",
+          state: "rejected",
+          http_status: 409,
+          code: "siie_finance_rejected",
+        },
+      ],
+      has_more: false,
+    });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  const history = await screen.findByRole("button", {
+    name: "Ver operaciones guardadas del trámite",
+  });
+  fireEvent.click(history);
+  await screen.findByText("original-request");
+  expect(screen.getByText(/Emisión del volante/)).toHaveTextContent(
+    /Rechazada.*HTTP 409/,
+  );
+  expect(mock.call.mock.calls.map((v) => v[0])).toEqual([
+    "siie-registration/preicfes/fixture",
+    "siie-registration/preicfes/fixture/operations",
+  ]);
+  expect(mock.call.mock.calls.every((v) => v.length === 1)).toBe(true);
+});

@@ -116,6 +116,30 @@ class Finance:
             actor(c,self.settings)
             return records.recent(c,self.settings,"sf",offset=offset)
 
+    def operations(self, identity, offset=0):
+        """Read saved outcomes without a source request or POST replay."""
+        with self.tx() as c:
+            actor(c,self.settings)
+            flow(c,self.settings,identity)
+            page = records.recent(c,self.settings,"sx",offset=offset)
+            items = []
+            for reference in page["items"]:
+                operation = records.get(c,self.settings,"sx",reference["id"])
+                if not operation or operation["private"].get("flow_id") != identity:
+                    continue
+                private = operation["private"]
+                result = private.get("result", {})
+                state = result.get("state")
+                kind = private.get("kind")
+                if kind not in {"binding", "assign", "order"} or state not in {"confirmed", "rejected", "uncertain"}:
+                    continue
+                status = result.get("http_status")
+                code = result.get("code")
+                items.append({"operation_id":reference["id"], "kind":kind, "state":state,
+                    "http_status":200 if state == "confirmed" else status if type(status) is int and 100 <= status <= 599 else None,
+                    "code":code if code in {"siie_finance_rejected", "siie_finance_unavailable", "siie_finance_outcome_unknown", "siie_finance_pending_reconciliation"} else None})
+            return {"items":items,"has_more":page["has_more"],"offset":offset}
+
     def prepare(self, body):
         body = body.model_copy(update={"event_id":db.uid(body.event_id),"conversation_id":db.uid(body.conversation_id)})
         environment = environments.require(body.environment).document()
@@ -307,6 +331,11 @@ def install(app, settings):
     def plans(identity:str):return service.query(db.uid(identity),"plans")
     @app.get(PREFIX+"/{identity}/payment")
     def payment(identity:str):return service.query(db.uid(identity),"payment")
+    @app.get(PREFIX+"/{identity}/operations")
+    def operations(identity:str,offset:int=0):
+        if not 0 <= offset <= 1000000:
+            raise HTTPException(422,"siie_invalid_parameter")
+        return service.operations(db.uid(identity),offset)
     @app.post(PREFIX+"/{identity}/reconcile")
     def reconcile(identity:str):return service.reconcile(db.uid(identity))
     @app.post(PREFIX+"/{identity}/{kind}")

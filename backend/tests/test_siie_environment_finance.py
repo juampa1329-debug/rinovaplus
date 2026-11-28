@@ -80,7 +80,11 @@ def pilot(monkeypatch,env):
             if fail['assign']:fail['assign']=False;raise httpx.ReadTimeout('uncertain fixture',request=request)
             data=assignment
         elif name=='ConsultaOperacion.aspx':data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed","result":assignment}
-        elif name=='Volante.aspx':assert body['assignmentId']==301 and body['installmentId']==401;data=order
+        elif name=='Volante.aspx':
+            assert body['assignmentId']==301 and body['installmentId']==401
+            if fail.get('order_rejected'):
+                return httpx.Response(409,json={'detail':'private@example.invalid'})
+            data=order
         elif name=='VolantePdf.aspx':
             content=pdf+b'bad' if fail['pdf'] else pdf
             return httpx.Response(200,content=content,headers={'Content-Type':'application/pdf','Content-Length':str(len(content)),
@@ -106,6 +110,9 @@ def pilot(monkeypatch,env):
     monkeypatch.setattr(journey.db,'bound_hash',lambda s,v,*a:hashlib.sha256(canonical(v)).digest())
     monkeypatch.setattr(journey.db,'one',lambda *a:{'Body':'Elijo contado'})
     monkeypatch.setattr(siie_records,'get',lambda c,s,k,id:deepcopy(store.get((k,id))))
+    monkeypatch.setattr(siie_records,'recent',lambda c,s,kind,offset=0:{
+        'items':[{'id':id,**value['metadata']} for (k,id),value in reversed(list(store.items())) if k==kind][offset:offset+25],
+        'has_more':False})
     def put(c,s,k,id,metadata,private,previous=None):
         assert active['write'];revision=(previous or {}).get('revision',0)+1
         assert (k,id) not in store or store[(k,id)]['revision']==previous['revision']
@@ -233,6 +240,22 @@ def test_plan_readiness_rejects_context_before_collecting_diagnostics():
     with pytest.raises(ValueError):
         client.validate('plans',{'idInscripcion':2,'canAssign':False}, {'idInscripcion':1})
     assert client.plan_readiness({'options':[{}]*101})['reported_options'] is None
+
+
+def test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload(pilot):
+    p=pilot;assigned(p);p.fail['order_rejected']=True
+    command,result=p.command('order',installment_id=401)
+    assert result['state']=='rejected' and result['http_status']==409
+    p.store[('sx',str(uuid4()))]={'revision':1,'metadata':{},'private':{
+        'flow_id':str(uuid4()),'kind':'order','result':{'state':'confirmed','data':{'secret':'PRIVATE'}}}}
+    before=len(p.calls)
+    values=p.service.operations(p.id)
+    assert len(values['items'])==3 and len(p.calls)==before
+    rejected=next(v for v in values['items'] if v['operation_id']==command.operation_id)
+    assert rejected=={'operation_id':command.operation_id,'kind':'order','state':'rejected',
+                      'http_status':409,'code':'siie_finance_rejected'}
+    assert sum(v['http_status']==200 for v in values['items'])==2
+    assert 'PRIVATE' not in json.dumps(values) and 'private@' not in json.dumps(values) and 'payload' not in json.dumps(values)
 
 
 def test_expired_binding_can_renew_without_losing_uncertain_assignment(pilot):
