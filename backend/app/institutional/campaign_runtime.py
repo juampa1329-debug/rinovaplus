@@ -133,6 +133,8 @@ def guard(c, s, run, *, for_send=False, ignore_state=False, reviewed_actor=None)
         ):
             raise HTTPException(409, "campaign_trigger_changed")
     p = person(c, s, str(run["IdentityId"]))
+    from app.institutional.campaign_inactivity import project_program
+    project_program(c, s, doc, p)
     context = json.loads(run["Context"])
     if context.get("source_campaign_queue_id"):
         p["SourceCampaignQueueId"] = context["source_campaign_queue_id"]
@@ -188,7 +190,8 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False,
     doc = json.loads(record["Document"])
     authority(c, s, record)
     p = person(c, s, identity)
-    from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase
+    from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase, project_program
+    project_program(c, s, doc, p)
     origin = None
     if campaign_origin(doc):
         origin = anchor(c, s, doc, p, source_queue_id)
@@ -796,6 +799,8 @@ class Worker:
                     authority(c, self.settings, trigger)
                     flow = get(c, self.settings, doc["flow_id"])
                     p = person(c, self.settings, value["identity_id"])
+                    from app.institutional.campaign_inactivity import project_program
+                    project_program(c, self.settings, json.loads(flow["Document"]), p)
                     if flow["CurrentVersion"] != doc["flow_version"]:
                         raise HTTPException(409, "campaign_trigger_changed")
                     if snapshot(p) != value["context"]:
@@ -906,6 +911,8 @@ class Worker:
                     discovered.append((str(trigger["RecordId"]), str(job["QueueId"])))
                     continue
                 p = person(c, self.settings, uid(str(job["IdentityId"])))
+                from app.institutional.campaign_inactivity import project_program
+                project_program(c, self.settings, flowdoc, p)
                 # Match the actual target before emitting a signal for it;
                 # a general/advanced trigger must not claim another program.
                 if not matches(p, doc["conditions"]):

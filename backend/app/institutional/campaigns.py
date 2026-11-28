@@ -130,7 +130,7 @@ def authority(c, s, record):
 def person(c, s, identity):
     v = one(
         c,
-        "SELECT i.*,i.ContactId AS OriginalContactId,p.ContactId AS CanonicalContactId,p.Name,p.City,p.ProgramId,p.Program,p.Stage,p.Tags,p.Phone,p.Schedule,p.CustomValues,v.ControlMode,v.State AS ConversationState,COALESCE(ctrl.Epoch,0) AS ControlEpoch FROM crm_channels2.ExternalIdentity i JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) LEFT JOIN crm_channels.ConversationControl ctrl ON ctrl.ConversationId=v.ConversationId WHERE i.InstitutionId=? AND i.IdentityId=?",
+        "SELECT i.*,i.ContactId AS OriginalContactId,p.ContactId AS CanonicalContactId,p.Name,p.City,p.ProgramId,p.Program,p.Interests,p.Stage,p.Tags,p.Phone,p.Schedule,p.CustomValues,v.ControlMode,v.State AS ConversationState,COALESCE(ctrl.Epoch,0) AS ControlEpoch FROM crm_channels2.ExternalIdentity i JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) LEFT JOIN crm_channels.ConversationControl ctrl ON ctrl.ConversationId=v.ConversationId WHERE i.InstitutionId=? AND i.IdentityId=?",
         institution(s),
         identity,
     )
@@ -244,6 +244,8 @@ def customer_window(doc, p):
 
 
 def reasons(c, s, doc, p):
+    from app.institutional.campaign_inactivity import project_program
+    project_program(c, s, doc, p)
     found = []
     expiry = scheduled(doc.get("expires_local"), doc.get("timezone", "America/Bogota"))
     if expiry and now() >= expiry:
@@ -432,6 +434,11 @@ def candidates(c, s, record, *, controlled=False, offset=0, limit=5001):
         for name, column in (("program_ids", "p.ProgramId"), ("excluded_program_ids", "p.ProgramId"),
                              ("contact_ids", "p.ContactId"), ("stages", "p.Stage"), ("cities", "p.City")):
             if filters.get(name):
+                from app.institutional.campaign_inactivity import campaign_origin, program_clause
+                if name == "program_ids" and campaign_origin(doc):
+                    clauses.append(program_clause())
+                    args.extend([json.dumps(filters[name])] * 2)
+                    continue
                 cast = "int" if name.endswith("program_ids") else "uniqueidentifier" if name == "contact_ids" else "nvarchar(200)"
                 conversion = "TRY_CONVERT" if cast == "int" else "CONVERT"
                 clauses.append(column + (" NOT IN" if name == "excluded_program_ids" else " IN")

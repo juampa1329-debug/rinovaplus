@@ -158,8 +158,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_inactivity.py": {
-      "sha256": "6221f368f77afdd6aa384fa927c652be39658472bb650ff0103b57adc499d642",
-      "lines": 154,
+      "sha256": "9fa3dc3097b691c1a75c4b2036ba699f8c739fef8a131e74ac8e3437f7d2174a",
+      "lines": 204,
       "kind": "code"
     },
     "backend/app/institutional/campaign_metrics.py": {
@@ -183,13 +183,13 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_runtime.py": {
-      "sha256": "f04743b2f0c5edc7bbb49faab221b0b2c987c7bb2996b2987154493075b07bd3",
-      "lines": 1254,
+      "sha256": "f9771fe512bcb53c3b10ed67d1d26d9615b2fe612f47a494194629ce42e0b0c8",
+      "lines": 1261,
       "kind": "code"
     },
     "backend/app/institutional/campaigns.py": {
-      "sha256": "a57a5e44d41f03303e3f014ae82a1082079f633d309f67933a7ffd57599fbb90",
-      "lines": 1270,
+      "sha256": "535203893944668043c09f8b5e1e586fdc46cf56c644273c82f3476bbe90c2d5",
+      "lines": 1277,
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
@@ -824,13 +824,13 @@
     "code_sources": 64,
     "semantic_nodes": 557,
     "semantic_edges": 641,
-    "ast_nodes": 780,
-    "ast_edges": 2396,
+    "ast_nodes": 784,
+    "ast_edges": 2417,
     "literal_code_references": 31,
-    "raw_edges": 3068,
-    "nodes": 1337,
-    "edges": 2377,
-    "communities": 78
+    "raw_edges": 3089,
+    "nodes": 1341,
+    "edges": 2398,
+    "communities": 77
   },
   "integrity_counts": {
     "excluded_dangling_edges": 686,
@@ -845,7 +845,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "d9334366ec97b3455f85d5c3bf985a94fa9a7b94e4a6a036bef8473c75ad5980",
+  "input_fingerprint": "27e16cefd8a3c88c76a234fb172ed6d9e9df7299662b92ad8b169f7e8fea1715",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_shared_siieenvironment",
@@ -904,12 +904,12 @@
       ]
     }
   ],
-  "graph_sha256": "bffb73ca6b874cc60c99565b65a2a2342922893fc0d55ec480aba52aaf5d4ec4",
+  "graph_sha256": "75783b31860410d50f12d02fa9a457b9461eb1c1a5581b3f51e0440a1c1bb524",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "a7af9a548e726a67819c2672778f89e36c431d2423392d99c7b094a2d188f6ca"
+  "query_sha256": "4131643e11f441ed685398a46b7a9ee7c6491714fcbba12b9947009f444dde69"
 }

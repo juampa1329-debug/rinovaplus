@@ -69,7 +69,7 @@ def test_exact_bounded_receipt_query_parses_and_retains_delivery_reply_dedupe_gu
         assert "MATERIALIZED" in translated
         assert "q.QueueId IN" in sql and json.loads(args[2]) == ["one", "two"]
         assert ("received.CreatedAt<=q.CreatedAt" in sql) is not delivery
-        assert ("audience_profile.program" in sql) is delivery
+        assert ("crm_broadcast7.Campaign b" in sql) is delivery
         assert ("im.CreatedAt>=q.CreatedAt" in sql) is delivery
         assert "q.ExternalId" in sql and "receipt.Status='processed'" in sql
         assert "inactivity_queue_id" in sql and "trigger_version" not in sql
@@ -92,7 +92,7 @@ def test_frontier_uses_keyset_and_programs_before_bounded_receipt_check(monkeypa
         assert "CONVERT(" not in translated.upper()
         assert "TOP(24)" in sql and "WebhookEvent" not in sql
         assert "q.CreatedAt>?" in sql and "p.ProgramId IN" in sql
-        assert "audience_profile.program" in sql
+        assert "LOWER(p.Interests)" in sql
         return []
     monkeypatch.setattr(f, "rows", capture)
     assert f.frontier(None, None, flow(), (datetime(2026,11,26), str(uuid4()))) == []
@@ -173,5 +173,23 @@ def test_actual_anchor_relations_reject_non_delivery_foreign_sources_and_canonic
         row=cursor.fetchone()
         return dict(zip([x[0] for x in cursor.description],row,strict=True)) if row else None
     monkeypatch.setattr(f,"one",read)
-    assert bool(f.anchor(None,None,{"integration_id":"account"},{"IdentityId":"identity"},"queue")) is eligible
+    assert bool(f.anchor(None,None,{"integration_id":"account"},{"IdentityId":"identity", "Program":"Cocina"},"queue")) is eligible
     db.close()
+
+
+def test_declared_import_interest_projects_only_exact_current_catalog_without_writes(monkeypatch):
+    monkeypatch.setattr(f, "institution", lambda _: "inst")
+    monkeypatch.setattr(f, "rows", lambda *_: [{"ProgramId":8,"Name":"Cocina"}, {"ProgramId":9,"Name":"Cocina"}, {"ProgramId":10,"Name":"Turismo"}])
+    p = {"ProgramId":None,"Program":"","Interests":"COCINA"}
+    f.project_program(None,None,flow(entry_conditions={"program_ids":[8,9]}),p)
+    assert p["ProgramId"] == 8 and p["DeclaredFollowupProgram"]
+    assert f.offered_program(p,{"SourceSnapshot":json.dumps({"audience_profile":{"program":"Sin dato"},"body":"Conoce Cocina. Una oportunidad."})})
+    assert not f.offered_program(p,{"SourceSnapshot":json.dumps({"body":"Conoce Turismo"})})
+    assert not f.offered_program(p,{"SourceSnapshot":json.dumps({"body":"Conoce Cocinando"})})
+    for interest in ("Cocina | Turismo", "Otro", ""):
+        ambiguous = {"ProgramId":None,"Program":"","Interests":interest}
+        f.project_program(None,None,flow(),ambiguous)
+        assert ambiguous["ProgramId"] is None
+    existing = {"ProgramId":10,"Program":"Turismo","Interests":"Cocina"}
+    f.project_program(None,None,flow(),existing)
+    assert existing["ProgramId"] == 10

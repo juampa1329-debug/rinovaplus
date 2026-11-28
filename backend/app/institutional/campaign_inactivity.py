@@ -9,6 +9,50 @@ from app.institutional.campaign_models import now
 BATCH = 24
 
 
+def program_clause():
+    # Imported interests are declarations, not academic bindings. Only an exact
+    # catalog name may extend the bounded scan; ambiguity is rejected below.
+    return ("(p.ProgramId IN(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) OR "
+            "(p.ProgramId IS NULL AND EXISTS(SELECT 1 FROM crm_agents5.Program cp "
+            "WHERE cp.InstitutionId=i.InstitutionId AND cp.Active=1 "
+            "AND cp.ProgramId IN(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
+            "AND LOWER(cp.Name)=LOWER(p.Interests)))) ")
+
+
+def project_program(c, s, doc, p):
+    """Ephemeral routing projection; never writes a CRM/academic binding."""
+    if not campaign_origin(doc) or p.get("ProgramId") is not None or not p.get("Interests"):
+        return
+    from app.institutional.broadcast_audience import normalized
+    declared = normalized(p["Interests"])
+    values = rows(c, "SELECT ProgramId,Name FROM crm_agents5.Program WHERE InstitutionId=? AND Active=1", institution(s))
+    matching = [v for v in values if normalized(v["Name"]) == declared]
+    names = {normalized(v["Name"]) for v in matching}
+    allowed = set(doc.get("entry_conditions", {}).get("program_ids", []))
+    chosen = [v for v in matching if v["ProgramId"] in allowed]
+    if len(names) == 1 and chosen:
+        p["ProgramId"] = min(v["ProgramId"] for v in chosen)
+        p["Program"] = chosen[0]["Name"]
+        p["DeclaredFollowupProgram"] = True
+
+
+def offered_program(p, result):
+    if not result:
+        return False
+    from app.institutional.broadcast_audience import normalized
+    profile = json.loads(result.get("SourceSnapshot") or "{}")
+    expected = normalized(p.get("Program") or "")
+    if not expected:
+        return False
+    if normalized(profile.get("audience_profile", {}).get("program", "")) == expected:
+        return True
+    # Historical imported campaigns had no academic Program in their chart
+    # snapshot. Bind a clear current declaration to the immutable sent body.
+    import re
+    return bool(p.get("DeclaredFollowupProgram") and re.search(
+        r"(?<!\w)" + re.escape(expected) + r"(?!\w)", normalized(profile.get("body", ""))))
+
+
 def campaign_origin(doc):
     return doc.get("followup_origin", "conversation") == "delivered_campaign"
 
@@ -27,7 +71,6 @@ def delivery_sql():
         "WHERE a.InstitutionId=q.InstitutionId AND a.QueueId=q.QueueId "
         "AND r.IdentityId=q.IdentityId AND b.IntegrationId=q.IntegrationId "
         "AND JSON_VALUE(b.Document,'$.flow_id') IS NULL "
-        "AND JSON_VALUE(r.Snapshot,'$.audience_profile.program')=p.Program "
         "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Step fs WHERE fs.InstitutionId=b.InstitutionId AND fs.NativeCampaignId=b.CampaignId)) "
     )
 
@@ -110,8 +153,12 @@ def frontier(c, s, doc, after=None):
     )
     for key, positive in (("program_ids", True), ("excluded_program_ids", False)):
         if conditions.get(key):
-            sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
-            args.append(json.dumps(conditions[key]))
+            if positive and campaign_origin(doc):
+                sql += "AND " + program_clause()
+                args.extend([json.dumps(conditions[key])] * 2)
+            else:
+                sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
+                args.append(json.dumps(conditions[key]))
     if campaign_origin(doc):
         sql += "AND q.State IN('delivered','read') " + delivery_sql()
     if after:
@@ -124,18 +171,21 @@ def frontier(c, s, doc, after=None):
 def anchor(c, s, doc, p, queue_id=None):
     """Frozen original delivery, rechecked at enrollment and immediately before send."""
     sql = (
-        "SELECT TOP(1) q.QueueId,MIN(receipt.CreatedAt) AS ObservedAt "
+        "SELECT TOP(1) q.QueueId,MIN(receipt.CreatedAt) AS ObservedAt,MAX(source.Snapshot) AS SourceSnapshot "
         "FROM crm_channels2.SendJob q JOIN crm_channels2.ExternalIdentity i ON i.InstitutionId=q.InstitutionId AND i.IdentityId=q.IdentityId "
         "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
         "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
         "JOIN crm_channels2.WebhookEvent receipt ON receipt.InstitutionId=q.InstitutionId AND receipt.IntegrationId=q.IntegrationId "
         "AND receipt.ProviderEventId COLLATE Latin1_General_100_BIN2=q.ExternalId AND receipt.Kind='status' "
         "AND receipt.Status='processed' AND JSON_VALUE(receipt.Payload,'$.text') IN('delivered','read') "
+        "JOIN crm_broadcast7.Attempt sa ON sa.InstitutionId=q.InstitutionId AND sa.QueueId=q.QueueId "
+        "JOIN crm_broadcast7.Recipient source ON source.InstitutionId=sa.InstitutionId AND source.RecipientId=sa.RecipientId "
         "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.IdentityId=? AND q.State IN('delivered','read') "
         + ("AND q.QueueId=? " if queue_id else "") + delivery_sql() + reply_sql()
         + "GROUP BY q.QueueId,q.CreatedAt ORDER BY q.CreatedAt DESC,q.QueueId DESC"
     )
-    return one(c, sql, institution(s), doc["integration_id"], p["IdentityId"], *((queue_id,) if queue_id else ()))
+    result = one(c, sql, institution(s), doc["integration_id"], p["IdentityId"], *((queue_id,) if queue_id else ()))
+    return result if offered_program(p, result) else None
 
 
 def entry_phase(observed_at, moment=None):
