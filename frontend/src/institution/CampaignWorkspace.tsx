@@ -146,6 +146,7 @@ type Preview = {
   issues?: string[];
   scope?: "page";
   offset?: number;
+  page_size?: number;
   next_offset?: number | null;
 };
 type Version = {
@@ -1451,7 +1452,7 @@ function Editor({
               {preview.scope === "page" && <p className="campaign-hint">Resultados de esta página; no es el total de personas elegibles. Revisa las siguientes páginas para consultar más contactos.</p>}
               {preview.scope === "page" && <div className="institution-actions">
                 <Button variant="quiet" disabled={task.busy || !preview.offset}
-                  onClick={() => void task.run(async () => setPreview(await call<Preview>(`campaigns/${id}/preview?offset=${Math.max(0,(preview.offset || 0)-25)}`)), "Página de audiencia consultada.")}>Audiencia anterior</Button>
+                  onClick={() => void task.run(async () => setPreview(await call<Preview>(`campaigns/${id}/preview?offset=${Math.max(0,(preview.offset || 0)-(preview.page_size || 25))}`)), "Página de audiencia consultada.")}>Audiencia anterior</Button>
                 <Button variant="quiet" disabled={task.busy || preview.next_offset == null}
                   onClick={() => void task.run(async () => setPreview(await call<Preview>(`campaigns/${id}/preview?offset=${preview.next_offset}`)), "Página de audiencia consultada.")}>Siguiente página de audiencia</Button>
               </div>}

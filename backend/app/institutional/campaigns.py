@@ -434,10 +434,10 @@ def candidates(c, s, record, *, controlled=False, offset=0, limit=5001):
         for name, column in (("program_ids", "p.ProgramId"), ("excluded_program_ids", "p.ProgramId"),
                              ("contact_ids", "p.ContactId"), ("stages", "p.Stage"), ("cities", "p.City")):
             if filters.get(name):
-                from app.institutional.campaign_inactivity import campaign_origin, program_clause
+                from app.institutional.campaign_inactivity import campaign_origin, program_clause, program_args
                 if name == "program_ids" and campaign_origin(doc):
                     clauses.append(program_clause())
-                    args.extend([json.dumps(filters[name])] * 2)
+                    args.extend(program_args(c, s, filters[name]))
                     continue
                 cast = "int" if name.endswith("program_ids") else "uniqueidentifier" if name == "contact_ids" else "nvarchar(200)"
                 conversion = "TRY_CONVERT" if cast == "int" else "CONVERT"
@@ -736,10 +736,10 @@ class Campaigns:
                     )
                 }
             found, problems = candidates(
-                c, self.settings, record, controlled=self.controlled, offset=offset, limit=26
+                c, self.settings, record, controlled=self.controlled, offset=offset, limit=6
             )
-            more = len(found) > 25
-            found = found[:25]
+            more = len(found) > 5
+            found = found[:5]
             return {
                 "items": [
                     {
@@ -754,8 +754,8 @@ class Campaigns:
                     }
                     for v in found
                 ],
-                "scope": "page", "offset": offset,
-                "next_offset": offset + 25 if more else None,
+                "scope": "page", "offset": offset, "page_size": 5,
+                "next_offset": offset + 5 if more else None,
                 "counts": {
                     "matched": len(found),
                     "eligible": sum(v["eligible"] for v in found),

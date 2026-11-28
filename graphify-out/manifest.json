@@ -65,9 +65,9 @@
     "semantic_hash": "036df236651c157246a135fa9b57d57c"
   },
   "backend/app/institutional/campaigns.py": {
-    "mtime": 1795882412.0274665,
-    "ast_hash": "d4909a79f9a7ba82734585aa05ab073f",
-    "semantic_hash": "d4909a79f9a7ba82734585aa05ab073f"
+    "mtime": 1795883001.4218783,
+    "ast_hash": "c669935f8bc8084b4003bec960acf57e",
+    "semantic_hash": "c669935f8bc8084b4003bec960acf57e"
   },
   "backend/app/institutional/campaign_policy.py": {
     "mtime": 1795456400.840378,
@@ -270,9 +270,9 @@
     "semantic_hash": "6dcf7ff2d3befeb17d8ff0b13c751538"
   },
   "frontend/src/institution/CampaignWorkspace.tsx": {
-    "mtime": 1795880677.1517377,
-    "ast_hash": "bc9da77e17e8ca017cc98585d080eed3",
-    "semantic_hash": "bc9da77e17e8ca017cc98585d080eed3"
+    "mtime": 1795883001.8658783,
+    "ast_hash": "90e560990e3ec1263f56e0ff2a030b76",
+    "semantic_hash": "90e560990e3ec1263f56e0ff2a030b76"
   },
   "frontend/src/institution/Workspace.tsx": {
     "mtime": 1795879852.146659,
@@ -615,9 +615,9 @@
     "semantic_hash": "c6624153cb65dcfde7df297ef545ed86"
   },
   "backend/app/institutional/campaign_inactivity.py": {
-    "mtime": 1795882411.6014664,
-    "ast_hash": "52de97b3220a000ded98411b244a009f",
-    "semantic_hash": "52de97b3220a000ded98411b244a009f"
+    "mtime": 1795882938.5424964,
+    "ast_hash": "48ba0a65739d9c0e1858a701ae3dba48",
+    "semantic_hash": "48ba0a65739d9c0e1858a701ae3dba48"
   },
   "artifacts/live/inbox-page-timeout-20261128.json": {
     "mtime": 1795881189.1181047,

@@ -85,6 +85,7 @@ def test_exact_bounded_receipt_query_parses_and_retains_delivery_reply_dedupe_gu
 
 def test_frontier_uses_keyset_and_programs_before_bounded_receipt_check(monkeypatch):
     monkeypatch.setattr(f, "institution", lambda _: "inst")
+    monkeypatch.setattr(f, "catalog_programs", lambda *_: [{"ProgramId":8,"Name":"Cocina"}])
     def capture(c, sql, *args):
         assert sql.count("?") == len(args)
         translated = postgres_sql(sql, layout()["tables"]).replace("%s", "NULL")
@@ -193,3 +194,19 @@ def test_declared_import_interest_projects_only_exact_current_catalog_without_wr
     existing = {"ProgramId":10,"Program":"Turismo","Interests":"Cocina"}
     f.project_program(None,None,flow(),existing)
     assert existing["ProgramId"] == 10
+
+
+def test_reviewed_alias_for_merged_barismo_routes_without_fuzzy_or_cross_program_match(monkeypatch):
+    monkeypatch.setattr(f,"catalog_programs",lambda *_:[
+        {"ProgramId":8,"Name":"Barismo y Bartender","Profile":json.dumps({"aliases":"Barismo, Bartender"})},
+        {"ProgramId":10,"Name":"Otro","Profile":json.dumps({"aliases":"Compartido"})},
+        {"ProgramId":11,"Name":"Distinto","Profile":json.dumps({"aliases":"Compartido"})}])
+    for alias in ("BARISMO","BARTENDER"):
+        p={"ProgramId":None,"Interests":alias}
+        f.project_program(None,None,flow(),p)
+        assert p["ProgramId"] == 8
+        assert f.offered_program(p,{"SourceSnapshot":json.dumps({"body":"Conoce Barismo y Bartender."})})
+        assert not f.offered_program(p,{"SourceSnapshot":json.dumps({"body":"Conoce Cocina."})})
+    ambiguous={"ProgramId":None,"Interests":"Compartido"}
+    f.project_program(None,None,flow(entry_conditions={"program_ids":[10,11]}),ambiguous)
+    assert ambiguous["ProgramId"] is None

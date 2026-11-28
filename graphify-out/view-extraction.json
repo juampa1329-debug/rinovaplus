@@ -3445,11 +3445,38 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_campaign_inactivity_catalog_programs",
+      "label": "catalog_programs()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_campaign_inactivity_labels",
+      "label": "labels()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_campaign_inactivity_program_args",
+      "label": "program_args()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_campaign_inactivity_program_clause",
       "label": "program_clause()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L12",
+      "source_location": "L30",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3458,7 +3485,7 @@
       "label": "project_program()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L22",
+      "source_location": "L37",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3467,7 +3494,7 @@
       "label": "offered_program()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L39",
+      "source_location": "L55",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3476,7 +3503,7 @@
       "label": "campaign_origin()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L56",
+      "source_location": "L73",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3485,7 +3512,7 @@
       "label": "needs_inbound()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L60",
+      "source_location": "L77",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3494,7 +3521,7 @@
       "label": "delivery_sql()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L64",
+      "source_location": "L81",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3503,7 +3530,7 @@
       "label": "reply_sql()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L78",
+      "source_location": "L95",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3512,7 +3539,7 @@
       "label": "eligible_job()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L91",
+      "source_location": "L108",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3521,7 +3548,7 @@
       "label": "frontier()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L143",
+      "source_location": "L160",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3530,7 +3557,7 @@
       "label": "anchor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L171",
+      "source_location": "L188",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3539,7 +3566,7 @@
       "label": "entry_phase()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L191",
+      "source_location": "L208",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3548,7 +3575,7 @@
       "label": "absolute_wait()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L198",
+      "source_location": "L215",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3561,35 +3588,35 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_23",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_38",
       "label": "Ephemeral routing projection; never writes a CRM/academic binding.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L23",
+      "source_location": "L38",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_92",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_109",
       "label": "Read only exact, bounded jobs; never aggregate the entire receipt history.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L92",
+      "source_location": "L109",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_144",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_161",
       "label": "Keyset scan; wrap to revisit late receipts. Cursor carries no authority.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L144",
+      "source_location": "L161",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_172",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_189",
       "label": "Frozen original delivery, rechecked at enrollment and immediately before send.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L172",
+      "source_location": "L189",
       "_origin": "ast"
     },
     {
@@ -6407,7 +6434,7 @@
       "label": "Version",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L151",
+      "source_location": "L152",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6417,7 +6444,7 @@
       "label": "Run",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L157",
+      "source_location": "L158",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6427,7 +6454,7 @@
       "label": "Metrics",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L168",
+      "source_location": "L169",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6437,7 +6464,7 @@
       "label": "Simulation",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L182",
+      "source_location": "L183",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6447,7 +6474,7 @@
       "label": "names",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L188",
+      "source_location": "L189",
       "_origin": "ast"
     },
     {
@@ -6455,7 +6482,7 @@
       "label": "labels",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L195",
+      "source_location": "L196",
       "_origin": "ast"
     },
     {
@@ -6463,7 +6490,7 @@
       "label": "label()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L263",
+      "source_location": "L264",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6472,7 +6499,7 @@
       "label": "emptyFilters()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L264",
+      "source_location": "L265",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6481,7 +6508,7 @@
       "label": "blank()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L272",
+      "source_location": "L273",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6490,7 +6517,7 @@
       "label": "sources",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L320",
+      "source_location": "L321",
       "_origin": "ast"
     },
     {
@@ -6498,7 +6525,7 @@
       "label": "CampaignWorkspace()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L333",
+      "source_location": "L334",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6507,7 +6534,7 @@
       "label": "Bindings()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L444",
+      "source_location": "L445",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6516,7 +6543,7 @@
       "label": "FilterEditor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L490",
+      "source_location": "L491",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6525,7 +6552,7 @@
       "label": "Editor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L581",
+      "source_location": "L582",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6534,7 +6561,7 @@
       "label": "StepEditor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1719",
+      "source_location": "L1720",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6543,7 +6570,7 @@
       "label": "Executions()",
       "file_type": "code",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1891",
+      "source_location": "L1892",
       "_callable": true,
       "_origin": "ast"
     },
@@ -20017,7 +20044,7 @@
     },
     {
       "source": "backend_app_institutional_campaign_inactivity",
-      "target": "backend_app_institutional_campaign_inactivity_program_clause",
+      "target": "backend_app_institutional_campaign_inactivity_catalog_programs",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
@@ -20027,11 +20054,41 @@
     },
     {
       "source": "backend_app_institutional_campaign_inactivity",
+      "target": "backend_app_institutional_campaign_inactivity_labels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity",
+      "target": "backend_app_institutional_campaign_inactivity_program_args",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity",
+      "target": "backend_app_institutional_campaign_inactivity_program_clause",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity",
       "target": "backend_app_institutional_campaign_inactivity_project_program",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L22",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20041,7 +20098,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L39",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20051,7 +20108,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L56",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20061,7 +20118,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L60",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20071,7 +20128,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L64",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20081,7 +20138,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L78",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20091,7 +20148,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L91",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20101,7 +20158,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L143",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20111,7 +20168,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L171",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20121,7 +20178,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L191",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20131,7 +20188,29 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L198",
+      "source_location": "L215",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_program_args",
+      "target": "backend_app_institutional_campaign_inactivity_catalog_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_program_args",
+      "target": "backend_app_institutional_campaign_inactivity_labels",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20142,7 +20221,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L24",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_project_program",
+      "target": "backend_app_institutional_campaign_inactivity_catalog_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_project_program",
+      "target": "backend_app_institutional_campaign_inactivity_labels",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20153,24 +20254,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L61",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_campaign_inactivity_eligible_job",
       "target": "backend_app_institutional_campaign_inactivity_campaign_origin",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L99",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_inactivity_eligible_job",
-      "target": "backend_app_institutional_campaign_inactivity_needs_inbound",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -20181,12 +20271,23 @@
     },
     {
       "source": "backend_app_institutional_campaign_inactivity_eligible_job",
+      "target": "backend_app_institutional_campaign_inactivity_needs_inbound",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_eligible_job",
       "target": "backend_app_institutional_campaign_inactivity_delivery_sql",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L117",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20197,7 +20298,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L117",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20208,7 +20309,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L156",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20219,7 +20320,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L157",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_inactivity_frontier",
+      "target": "backend_app_institutional_campaign_inactivity_program_args",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_inactivity.py",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20230,7 +20342,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L163",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20241,7 +20353,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L184",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20252,7 +20364,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L184",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20263,7 +20375,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L188",
+      "source_location": "L205",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20278,42 +20390,42 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_23",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_38",
       "target": "backend_app_institutional_campaign_inactivity_project_program",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L23",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_92",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_109",
       "target": "backend_app_institutional_campaign_inactivity_eligible_job",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L92",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_144",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_161",
       "target": "backend_app_institutional_campaign_inactivity_frontier",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L144",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_172",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_189",
       "target": "backend_app_institutional_campaign_inactivity_anchor",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L172",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25998,7 +26110,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L151",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26008,7 +26120,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L157",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26018,7 +26130,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L168",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26028,7 +26140,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L182",
+      "source_location": "L183",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26038,7 +26150,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L188",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26048,7 +26160,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L195",
+      "source_location": "L196",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26058,7 +26170,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L263",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26068,7 +26180,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L264",
+      "source_location": "L265",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26078,7 +26190,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L272",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26088,7 +26200,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L320",
+      "source_location": "L321",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26098,7 +26210,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L333",
+      "source_location": "L334",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26108,7 +26220,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L444",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26118,7 +26230,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L490",
+      "source_location": "L491",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26128,7 +26240,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L581",
+      "source_location": "L582",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26138,7 +26250,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1719",
+      "source_location": "L1720",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26148,7 +26260,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1891",
+      "source_location": "L1892",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26159,7 +26271,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L284",
+      "source_location": "L285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26170,7 +26282,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L404",
+      "source_location": "L405",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26181,7 +26293,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L601",
+      "source_location": "L602",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26192,7 +26304,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L700",
+      "source_location": "L701",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26203,7 +26315,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1758",
+      "source_location": "L1759",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26214,7 +26326,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1934",
+      "source_location": "L1935",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27920,7 +28032,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L26",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27931,7 +28043,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L97",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28202,6 +28314,17 @@
     {
       "source": "backend_app_institutional_campaigns",
       "target": "backend_app_institutional_campaign_inactivity_program_clause",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L437",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns",
+      "target": "backend_app_institutional_campaign_inactivity_program_args",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -28646,7 +28769,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/CampaignWorkspace.tsx",
-      "source_location": "L1793",
+      "source_location": "L1794",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29460,7 +29583,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L27",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29471,7 +29594,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L44",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29482,7 +29605,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L134",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29493,7 +29616,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L192",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29890,6 +30013,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L439",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_candidates",
+      "target": "backend_app_institutional_campaign_inactivity_program_args",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L440",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31414,14 +31548,14 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_project_program",
+      "source": "backend_app_institutional_campaign_inactivity_catalog_programs",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L28",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31433,7 +31567,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L168",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },

@@ -112,8 +112,8 @@ it("switches an unused active program flow through an explicit reviewed delivery
 });
 
 it("pages audience checks and labels page counts without claiming a full total", async () => {
-  const f=setup(p=>p.endsWith("/preview")?ok({scope:"page",offset:0,next_offset:25,items:[],counts:{eligible:20,excluded:5,matched:25}}):
-    p.endsWith("/preview?offset=25")?ok({scope:"page",offset:25,next_offset:null,items:[],counts:{eligible:1,excluded:0,matched:1}}):undefined);
+  const f=setup(p=>(p.endsWith("/preview")||p.endsWith("/preview?offset=0"))?ok({scope:"page",offset:0,page_size:5,next_offset:5,items:[],counts:{eligible:4,excluded:1,matched:5}}):
+    p.endsWith("/preview?offset=5")?ok({scope:"page",offset:5,page_size:5,next_offset:null,items:[],counts:{eligible:1,excluded:0,matched:1}}):undefined);
   fireEvent.click(await screen.findByRole("button",{name:/Admisiones CBN/}));
   fireEvent.click(screen.getByRole("button",{name:"Ver audiencia"}));
   await screen.findByText(/Resultados de esta página/);
@@ -121,7 +121,10 @@ it("pages audience checks and labels page counts without claiming a full total",
   fireEvent.click(screen.getByRole("button",{name:"Siguiente página de audiencia"}));
   await screen.findByText("1 elegibles · 0 excluidos · 1 evaluados");
   expect(screen.getByRole("button",{name:"Siguiente página de audiencia"})).toBeDisabled();
-  expect(f.mock.calls.some(([p])=>String(p).endsWith("/preview?offset=25"))).toBe(true);
+  expect(f.mock.calls.some(([p])=>String(p).endsWith("/preview?offset=5"))).toBe(true);
+  fireEvent.click(screen.getByRole("button",{name:"Audiencia anterior"}));
+  await screen.findByText("4 elegibles · 1 excluidos · 5 evaluados");
+  expect(f.mock.calls.filter(([p])=>String(p).endsWith("/preview?offset=0")).length).toBe(1);
 });
 it("activates a program journey through reviewed exclusive handover without a normal PUT or activation", async () => {
   const steps = [{kind:"send"},{kind:"wait",wait_minutes:1680},{kind:"send"},{kind:"wait",wait_minutes:1440},{kind:"send"}];

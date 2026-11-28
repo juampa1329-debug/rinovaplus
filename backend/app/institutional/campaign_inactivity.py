@@ -9,14 +9,29 @@ from app.institutional.campaign_models import now
 BATCH = 24
 
 
+def catalog_programs(c, s):
+    return rows(c, "SELECT cp.ProgramId,cp.Name,cfg.Document AS Profile FROM crm_agents5.Program cp "
+                "LEFT JOIN crm_access.Setting cfg ON cfg.InstitutionId=cp.InstitutionId "
+                "AND cfg.Section=CONCAT('program-commercial-',cp.ProgramId) "
+                "WHERE cp.InstitutionId=? AND cp.Active=1", institution(s))
+
+
+def labels(program):
+    import re
+    profile = json.loads(program.get("Profile") or "{}")
+    return [program["Name"], *[v.strip() for v in re.split(r"[,;|\n]", profile.get("aliases", "")) if v.strip()]]
+
+
+def program_args(c, s, ids):
+    return (json.dumps(ids), json.dumps(sorted({label.lower() for program in catalog_programs(c, s)
+                                               if program["ProgramId"] in ids for label in labels(program)})))
+
+
 def program_clause():
     # Imported interests are declarations, not academic bindings. Only an exact
     # catalog name may extend the bounded scan; ambiguity is rejected below.
     return ("(p.ProgramId IN(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) OR "
-            "(p.ProgramId IS NULL AND EXISTS(SELECT 1 FROM crm_agents5.Program cp "
-            "WHERE cp.InstitutionId=i.InstitutionId AND cp.Active=1 "
-            "AND cp.ProgramId IN(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
-            "AND LOWER(cp.Name)=LOWER(p.Interests)))) ")
+            "(p.ProgramId IS NULL AND LOWER(p.Interests) IN(SELECT value FROM OPENJSON(?)))) ")
 
 
 def project_program(c, s, doc, p):
@@ -25,8 +40,8 @@ def project_program(c, s, doc, p):
         return
     from app.institutional.broadcast_audience import normalized
     declared = normalized(p["Interests"])
-    values = rows(c, "SELECT ProgramId,Name FROM crm_agents5.Program WHERE InstitutionId=? AND Active=1", institution(s))
-    matching = [v for v in values if normalized(v["Name"]) == declared]
+    values = catalog_programs(c, s)
+    matching = [v for v in values if declared in {normalized(label) for label in labels(v)}]
     names = {normalized(v["Name"]) for v in matching}
     allowed = set(doc.get("entry_conditions", {}).get("program_ids", []))
     chosen = [v for v in matching if v["ProgramId"] in allowed]
@@ -34,6 +49,7 @@ def project_program(c, s, doc, p):
         p["ProgramId"] = min(v["ProgramId"] for v in chosen)
         p["Program"] = chosen[0]["Name"]
         p["DeclaredFollowupProgram"] = True
+        p["DeclaredFollowupLabels"] = sorted({label for v in chosen for label in labels(v)})
 
 
 def offered_program(p, result):
@@ -49,8 +65,9 @@ def offered_program(p, result):
     # Historical imported campaigns had no academic Program in their chart
     # snapshot. Bind a clear current declaration to the immutable sent body.
     import re
-    return bool(p.get("DeclaredFollowupProgram") and re.search(
-        r"(?<!\w)" + re.escape(expected) + r"(?!\w)", normalized(profile.get("body", ""))))
+    return bool(p.get("DeclaredFollowupProgram") and any(re.search(
+        r"(?<!\w)" + re.escape(normalized(label)) + r"(?!\w)", normalized(profile.get("body", "")))
+        for label in p.get("DeclaredFollowupLabels", [expected])))
 
 
 def campaign_origin(doc):
@@ -155,7 +172,7 @@ def frontier(c, s, doc, after=None):
         if conditions.get(key):
             if positive and campaign_origin(doc):
                 sql += "AND " + program_clause()
-                args.extend([json.dumps(conditions[key])] * 2)
+                args.extend(program_args(c, s, conditions[key]))
             else:
                 sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
                 args.append(json.dumps(conditions[key]))
