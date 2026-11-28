@@ -107,6 +107,11 @@
       "lines": 72,
       "kind": "semantic"
     },
+    "artifacts/live/siie-quote-readiness-20261128.json": {
+      "sha256": "fc56930b245563f5527eaa6527fe99249c6c94858962361a9ee4fc4df3a8a2da",
+      "lines": 44,
+      "kind": "semantic"
+    },
     "artifacts/live/siie-test-binding-quote-20261128.json": {
       "sha256": "1842917f02aab5d06bc8f2a787ee13f2deff32e66993885230df650aadb1c8b3",
       "lines": 32,
@@ -328,13 +333,18 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "95e1ec9be0eff5b675a9fd4419de316d6c910b66dadd7c15a668220ec0fdd1e6",
-      "lines": 298,
+      "sha256": "20a521115c555b38906a423f5c7d65c23bd038e177eb87d341c740eef8018b8d",
+      "lines": 344,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
-      "sha256": "97533c876c4068b07f3b7bf7056aa74bef875214dac7ccd373459cafa850fb04",
-      "lines": 221,
+      "sha256": "f511e2f3d80e780b55c004574708868d2880768dc1301850e1efa0c8715adb3e",
+      "lines": 244,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_records.py": {
+      "sha256": "ebaf1684536c02c733e4d71dc28b4d79d5b75f1d4ffdf5fc53be47080fdc9100",
+      "lines": 105,
       "kind": "code"
     },
     "backend/app/institutional/siie_registration.py": {
@@ -392,6 +402,11 @@
       "lines": 124,
       "kind": "code"
     },
+    "backend/tests/test_siie_environment_finance.py": {
+      "sha256": "930516ad2c29bd29ca2352a905ed934127fd912dbbec865af79567c583383999",
+      "lines": 309,
+      "kind": "code"
+    },
     "backend/tests/test_siie_validation_diagnostics.py": {
       "sha256": "41c81ccdfb8c3f807ec1b269f4d0847faeefc8c0ccb670e5f85fe88f77c509c4",
       "lines": 114,
@@ -403,8 +418,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "9001b93204751963fa518ed0d73bff6886b5400a49dafacb99c70d0f17860cbf",
-      "lines": 692,
+      "sha256": "e687c44401a1f25caf8d345892d17cc63082fa79f93dc6b42ba730f48edd98fd",
+      "lines": 695,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -647,6 +662,11 @@
       "lines": 49,
       "kind": "semantic"
     },
+    "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
+      "sha256": "d62f023b172fe392a09865cbc541803272be23bea5b9efb2a8766d475dc9b72e",
+      "lines": 43,
+      "kind": "semantic"
+    },
     "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md": {
       "sha256": "7e49e10721cce558a24dfc9cf14f69084e65d1ddff23dd3e761c0223c385a37d",
       "lines": 27,
@@ -782,6 +802,11 @@
       "lines": 48,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261128-13.json": {
+      "sha256": "01120a71515e7c803d5a212bd183a5456b9574ab517f5a42c9b7ddaac3afe0f3",
+      "lines": 48,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "f1e5b223bf4657de90785118adb02ef37aaf42d51e42a244103c6bf6e348b3b9",
       "lines": 360,
@@ -827,9 +852,14 @@
       "lines": 33,
       "kind": "code"
     },
+    "frontend/src/institution/SiiePreicfes.test.tsx": {
+      "sha256": "ebcba7e0ae371a2d7e6f8ff340078094c64708ce8e20a4eaba8c4ef4faddc9fd",
+      "lines": 239,
+      "kind": "code"
+    },
     "frontend/src/institution/SiiePreicfes.tsx": {
-      "sha256": "28ced44732c8198a44d61471c64d3d6152296bc88f8aa81f851b5a79a391961c",
-      "lines": 423,
+      "sha256": "d70d3ed4321e0d758c0f7f5cd14e711429bf26e07c72980030e039b862cd949e",
+      "lines": 618,
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
@@ -903,6 +933,7 @@
     "docs/adaptation/SCHOLARSHIP_FOLLOWUP_ACTIVATION_20261128.md",
     "docs/adaptation/SCHOLARSHIP_FOLLOWUP_DRAFTS_20261128.md",
     "docs/adaptation/SIIE_ENVIRONMENT_FINANCE_20261127.md",
+    "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md",
     "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
     "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
     "docs/adaptation/SIIE_WEBHOOK_PILOT_20261125.md"
@@ -932,34 +963,35 @@
     "docs/adaptation/fragments/continuity-20261128-09.json",
     "docs/adaptation/fragments/continuity-20261128-10.json",
     "docs/adaptation/fragments/continuity-20261128-11.json",
-    "docs/adaptation/fragments/continuity-20261128-12.json"
+    "docs/adaptation/fragments/continuity-20261128-12.json",
+    "docs/adaptation/fragments/continuity-20261128-13.json"
   ],
   "counts": {
-    "semantic_sources": 74,
-    "code_sources": 71,
-    "semantic_nodes": 639,
-    "semantic_edges": 748,
-    "ast_nodes": 856,
-    "ast_edges": 2666,
+    "semantic_sources": 76,
+    "code_sources": 74,
+    "semantic_nodes": 641,
+    "semantic_edges": 749,
+    "ast_nodes": 899,
+    "ast_edges": 2902,
     "literal_code_references": 31,
-    "raw_edges": 3445,
-    "nodes": 1495,
-    "edges": 2770,
-    "communities": 76
+    "raw_edges": 3682,
+    "nodes": 1540,
+    "edges": 2988,
+    "communities": 91
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 669,
+    "excluded_dangling_edges": 688,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 240,
-      "imports_from": 429
+      "imports": 246,
+      "imports_from": 442
     },
     "duplicate_pair_groups": 5,
     "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "b5a4fd1daa63991316d64f6c2a954b59c509633472270a86d6c6024eb2653f7b",
+  "input_fingerprint": "cc1773e02e0befc695cbea140342efafcb895afc315894b10513c7bf33afe827",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
@@ -1032,12 +1064,12 @@
       ]
     }
   ],
-  "graph_sha256": "446ca239ba5b427e53626e4cdd12329f1f0b947e45434b1a3f77c8e4fbbd37fc",
+  "graph_sha256": "a8266881017d9efe418d7985a1c06445340fa487d80e0e7110e1c1ca69f7a7f4",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "59d33310b2acbd8c23ceffd5ca05614f9ec6b1c2e47ac9eed24841686265320b"
+  "query_sha256": "5226e4927fe58d7ae397b19f2f102cce54fd0769b68f0c917a0a4171d0a7ed11"
 }

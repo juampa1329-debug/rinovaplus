@@ -223,7 +223,7 @@
       "_origin": "ast"
     },
     {
-      "id": "fixture",
+      "id": "backend_tests_test_siie_validation_diagnostics_py_fixture",
       "label": "fixture",
       "file_type": "code",
       "source_file": "",
@@ -1990,11 +1990,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_siie_preicfes_finance_operations",
+      "label": ".operations()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L119",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_siie_preicfes_finance_prepare",
       "label": ".prepare()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L119",
+      "source_location": "L143",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2003,7 +2012,7 @@
       "label": ".query()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L152",
+      "source_location": "L176",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2012,7 +2021,7 @@
       "label": ".command()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L168",
+      "source_location": "L209",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2021,7 +2030,7 @@
       "label": ".settle()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L231",
+      "source_location": "L272",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2030,7 +2039,7 @@
       "label": ".reconcile()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L247",
+      "source_location": "L288",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2039,7 +2048,7 @@
       "label": ".pdf()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L262",
+      "source_location": "L303",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2048,7 +2057,7 @@
       "label": "install()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L278",
+      "source_location": "L319",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2061,6 +2070,14 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_siie_preicfes_rationale_120",
+      "label": "Read saved outcomes without a source request or POST replay.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L120",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_siie_preicfes_client",
       "label": "siie_preicfes_client.py",
       "file_type": "code",
@@ -2069,11 +2086,47 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_siie_preicfes_client_plan_readiness",
+      "label": "plan_readiness()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "label": "PlanConfigurationRequired",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L42",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "httpexception",
+      "label": "HTTPException",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_siie_preicfes_client_positive",
       "label": "positive()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L25",
+      "source_location": "L48",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2082,7 +2135,7 @@
       "label": "uuid()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L54",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2091,7 +2144,7 @@
       "label": "future()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L35",
+      "source_location": "L58",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2100,7 +2153,7 @@
       "label": "parameters()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L42",
+      "source_location": "L65",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2109,7 +2162,7 @@
       "label": "validate()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L87",
+      "source_location": "L110",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2118,7 +2171,7 @@
       "label": "installments()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L140",
+      "source_location": "L163",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2127,7 +2180,7 @@
       "label": "descriptor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L156",
+      "source_location": "L179",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2136,7 +2189,7 @@
       "label": "request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L165",
+      "source_location": "L188",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2145,6 +2198,287 @@
       "label": "Current Pre-ICFES finance contract; no gateway, redirect or POST retry.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_26",
+      "label": "Bounded diagnostics, never source text, identifiers, prices or payloads.…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records",
+      "label": "siie_records.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records_section",
+      "label": "section()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L15",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records_get",
+      "label": "get()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records_put",
+      "label": "put()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records_recent",
+      "label": "recent()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L81",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_records_rationale_1",
+      "label": "Private SIIE drafts/receipts on the existing institutional settings store. Only…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance",
+      "label": "test_siie_environment_finance.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_env",
+      "label": "env()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_invalid_base_rejected_before_transport",
+      "label": "test_invalid_base_rejected_before_transport()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_only_central_base_selects_the_entire_client",
+      "label": "test_only_central_base_selects_the_entire_client()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L39",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_pilot",
+      "label": "pilot()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_assigned",
+      "label": "assigned()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L133",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_full_registration_binding_choice_assignment_order_and_verified_pdf",
+      "label": "test_full_registration_binding_choice_assignment_order_and_verified_pdf()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L138",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers",
+      "label": "test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L149",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_pending_test_work_never_uses_production_base",
+      "label": "test_pending_test_work_never_uses_production_base()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L157",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case",
+      "label": "test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L165",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_bad_pdf_never_downloads_and_does_not_confirm_payment",
+      "label": "test_bad_pdf_never_downloads_and_does_not_confirm_payment()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L173",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_plan_requires_ready_configuration_and_explicit_choice",
+      "label": "test_plan_requires_ready_configuration_and_explicit_choice()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L179",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_disabled_writes_never_enter_transport",
+      "label": "test_disabled_writes_never_enter_transport()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L187",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_financed_plan_and_initial_installment_use_source_ids_without_cash_request",
+      "label": "test_financed_plan_and_initial_installment_use_source_ids_without_cash_request()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L193",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_blocked_source_readiness_removes_old_quote_and_never_assigns_it",
+      "label": "test_blocked_source_readiness_removes_old_quote_and_never_assigns_it()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L211",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text",
+      "label": "test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L229",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_plan_readiness_rejects_context_before_collecting_diagnostics",
+      "label": "test_plan_readiness_rejects_context_before_collecting_diagnostics()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L239",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload",
+      "label": "test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L245",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_expired_binding_can_renew_without_losing_uncertain_assignment",
+      "label": "test_expired_binding_can_renew_without_losing_uncertain_assignment()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L261",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_revoked_authority_preserves_receipt_without_exposing_result",
+      "label": "test_revoked_authority_preserves_receipt_without_exposing_result()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L270",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "label": "test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L283",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "label": "test_local_catalog_mapping_checks_full_environment_and_parses_pg()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L294",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_environment_finance_rationale_1",
+      "label": "Synthetic HTTP and durable-intent tests; no real people, keys or SIIE writes.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
       "source_location": "L1",
       "_origin": "ast"
     },
@@ -2613,11 +2947,31 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_institution_siiepreicfes_choicemessage",
+      "label": "ChoiceMessage",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L54",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_siiepreicfes_savedoperation",
+      "label": "SavedOperation",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L60",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_institution_siiepreicfes_money",
       "label": "money()",
       "file_type": "code",
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L42",
+      "source_location": "L67",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2626,8 +2980,32 @@
       "label": "SiiePreicfes()",
       "file_type": "code",
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L45",
+      "source_location": "L70",
       "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_siiepreicfes_test",
+      "label": "SiiePreicfes.test.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_siiepreicfes_test_mock",
+      "label": "mock",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_siiepreicfes_test_environment",
+      "label": "environment",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L9",
       "_origin": "ast"
     },
     {
@@ -15671,6 +16049,24 @@
       "source_location": "Línea 1",
       "rationale": "{\n  \"cut\": \"2026-11-28 America/Bogota\",\n  \"environment_kind\": \"Test\",\n  \"application_code_changed\": false,\n  \"native_receipt_persisted\": true,\n  \"emitter_http_ack_body_captured\": false,\n  \"existing_crm_link_reviewed_and_saved\": true,\n  \"four_ids_and_document_corroborated_in_source\": true,\n  \"environment_bound_finance_work_saved\": true,\n  \"remote_binding_confirmed\": true,\n  \"authentic_whatsapp_voucher_request_received\": true,\n  \"chat_control\": \"human\",\n  \"plan_get\": {\n    \"safe_error_code\": \"siie_finance_configuration_required\",\n    \"http_200_inferred_from_deployed_client_branch\": true,\n    \"exact_flags_or_reason_captured\": false,\n    \"assignable_quote_confirmed\": false\n  },\n  \"new_registration_posts\": 0,\n  \"new_binding_posts\": 1,\n  \"new_assignment_posts\": 0,\n  \"new_order_posts\": 0,\n  \"new_pdfs_or_pdf_messages\": 0,\n  \"new_payments_or_gateway_calls\": 0,\n  \"writes_temporarily_authorized_with_recent_auth\": true,\n  \"writes_disabled_after_test_and_verified\": true,\n  \"signed_ingress_left_enabled\": true,\n  \"no_uncertain_post_replayed\": true,\n  \"preflight_tests\": { \"backend_passed\": 108, \"frontend_passed\": 12, \"full_suite_green_claimed\": false },\n  \"phase_acceptances_changed\": false,\n  \"contains_customer_identifiers_or_payloads\": false\n}\n",
       "_origin": "semantic"
+    },
+    {
+      "id": "siie_quote_readiness_20261128_doc0",
+      "label": "# SIIE: financiación y diagnóstico de cotizaciones — 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "# SIIE: financiación y diagnóstico de cotizaciones — 28 de noviembre de 2026\n\n## Alcance y elección del titular\n\nEl titular pide continuar el mismo piloto de PRE-ICFES con financiación y el PDF al chat autorizado, conservando la inscripción existente y sin realizar pagos. La consulta anterior no había elegido contado: GET Plan recibe los cuatro IDs y el vínculo, sin `mode` ni `planId`. La selección de modalidad se envía únicamente en POST Plan, que no se había ejecutado. Una simulación local anterior con contado no es una escritura contra SIIE Test.\n\nLa nueva consulta nativa volvió a mostrar `siie_finance_configuration_required` antes de la selección. El aviso genérico no permitía distinguir las banderas recibidas ni cuántas opciones financiadas mencionaba SIIE. No se asumió que faltaba contado, financiación, un nivel o una tarifa específica.\n\n## Cambio acotado\n\n9ef531f conserva el HTTP409 y el código de configuración pendiente. Después de comprobar la envoltura HTTP200 y la referencia de inscripción, extrae exclusivamente banderas booleanas o nulas, cantidad acotada de opciones y conteos de modos literales `FINANCIADO` y `CONTADO`. Los valores de tipos incorrectos no se convierten a booleanos. No se guarda ni expone `reason` libre, nombres, IDs, precios, calendarios, cuerpo, claves o firmas como diagnóstico.\n\nEstas opciones se presentan como mencionadas por SIIE y todavía sin validar para asignación. No se convierten en cotizaciones utilizables por tener `mode=FINANCIADO`: las banderas generales de preparación siguen siendo obligatorias. Si SIIE bloquea la preparación después de una consulta correcta, se retira la cotización guardada y se conserva el diagnóstico acotado bajo la misma revisión y entorno. Una asignación con esa cotización antigua queda bloqueada antes del transporte. Una consulta válida posterior restablece opciones validadas.\n\nEl panel recarga ese estado después del rechazo, limpia la selección y revisión del operador y muestra los conteos y las dos banderas. No cambia automáticamente de modalidad, no crea otra inscripción, no habilita escrituras ni realiza solicitudes financieras por montar o consultar el panel. Los errores de autenticación, entorno, vínculo, revisión y respuestas malformadas siguen sus controles existentes.\n\n## Comprobaciones\n\n117 pruebas focalizadas de backend pasan, incluidas nueve nuevas sobre financiación, retirada de cotización bloqueada, tipos, privacidad y contexto. El ensayo sintético financiado recorre consulta, elección expresa revisada, asignación de cuatro cuotas, volante del abono nativo y PDF validado. Usa transporte ficticio, documento y referencias de prueba; no acredita un PDF real ni entrega de WhatsApp.\n\n13 pruebas del panel pasan para la primera entrega; su nueva regresión verifica que el rechazo recarga el diagnóstico, distingue el conteo financiado, retira la selección antigua y no escribe. Tras corregir una variable sin uso del test, ESLint de los archivos modificados y sus tres pruebas focalizadas pasan. Tipos, Ruff E9/F y compilación institucional pasan. Se conserva el aviso histórico de tamaño del bundle y no se afirma suite completa verde.\n\n## Elección revisada y resultados guardados\n\na62d892 incorpora un selector que consulta, sólo al pulsarlo, los mensajes recientes mediante el endpoint existente de Inbox del chat corroborado en el vínculo. Muestra únicamente entradas con texto y permite revisar el mensaje completo antes de seleccionar su referencia. Se conserva la comprobación de remitente, ruta e institución en el backend de asignación y la revisión expresa del operador. No se convierte una salida propia en elección ni se genera una elección sintética. La regresión del selector verifica que no envía escrituras;14pruebas de interfaz, tipos, lint y compilación pasan en esa entrega.\n\n4ed3253 añade una consulta paginada y de sólo lectura de los resultados financieros ya cifrados. Revisa bloques de25operaciones y devuelve únicamente las del trabajo autorizado: tipo, estado, HTTP, código de una lista fija y referencia de solicitud. No consulta SIIE ni reintenta un POST. No expone el cuerpo original, identidad, importes, PDF, claves o respuestas de error libres. Permite revisar también operaciones anteriores a esta interfaz. La última selección de118pruebas backend y15frontend pasa, junto a tipos, lint modificado, Ruff E9/F y compilación institucional. La prueba nueva recupera un rechazo sintético, excluye otra ficha y verifica que no hay otra llamada al origen.\n\n## Publicación y resultado nativo\n\n9ef531f se publicó con backend saludable a17:58:07UTC y rollout completo a17:58:25UTC; frontend Success47s. La reconsulta nativa posterior ya devolvió dos modalidades utilizables, contado y financiado. No se atribuye ese cambio a eliminar restricciones: la validación de preparación de SIIE sigue intacta. El rechazo de configuración anterior y su detalle no fueron reconstruidos retrospectivamente; el diagnóstico bloqueado nuevo queda comprobado por pruebas locales, sin nueva muestra productiva bloqueada.\n\nSe seleccionó la financiación vigente de SIIE Test. Una cotización de prueba se envió manualmente al chat autorizado y quedó Leída. El titular respondió con dos entradas auténticas, una para financiación y otra para el volante del abono inicial. El selector del panel recuperó la primera como evidencia y se revisó el contexto completo de ambas. SIIE confirmó la asignación y devolvió cuatro cuotas nativas. Se eligió la cuota de abono solicitada y se hizo una única solicitud de emisión; SIIE la rechazó. No se repitió la emisión ni se creó otra inscripción o asignación. No hay PDF generado, descargado o entregado ni pagos en este corte.\n\nLa fecha del abono que devuelve Test es15de diciembre, frente al16confirmado editorialmente para la promoción; se indicó expresamente como calendario de Test y no se alteraron las fichas ni los importes/fechas enviados por SIIE. El desarrollador debe revisar esa diferencia antes de trasladar la configuración financiera a producción.\n\nEl vínculo y trabajo anteriores, la elección y asignación confirmadas se conservan. Las escrituras temporales volvieron a desactivarse y el chat sigue Humano; la recepción firmada permanece habilitada y la pasarela no se invocó. El historial nativo confirmó vínculoHTTP200, asignaciónHTTP200 y emisiónHTTP422 con sus tres referencias originales, sin hacer llamadas adicionales a SIIE. El código interno de su validador y el campo específico no se capturaron y no se inventan. SIIE debe revisarlos para la solicitud de emisión original; no hace falta repetir el formulario, el evento ni la asignación.\n\nLa entrega final4ed3253 quedó saludable a18:15:28UTC y completó el rollout a18:15:39UTC,4m27s; frontend Success51s. La evidencia agregada conserva HTTP/estados sin identificadores; éstos y los pasos de revisión están sólo en el Markdown privado solicitado para el desarrollador. El nuevo diagnóstico de configuración pendiente se comprobó localmente; la muestra nativa posterior fue una cotización utilizable, no se fuerza una configuración incorrecta en SIIE para demostrar el aviso.\n\nLa evidencia agregada está en `artifacts/live/siie-quote-readiness-20261128.json`.\n\nEl grafo offline se actualiza desde este informe y su evidencia final, separado de memoria CRM y sin datos nominales. Los avances parciales no cierran P23 ni las otras aceptaciones. Sin DDL, seeds, servicios o modelos nuevos, pagos, cambios de tarifas, correo ni apagado.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_quote_readiness_20261128_doc1",
+      "label": "{",
+      "file_type": "document",
+      "source_file": "artifacts/live/siie-quote-readiness-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\n  \"cut\": \"2026-11-28 America/Bogota\",\n  \"implementation\": \"4ed3253\",\n  \"earlier_implementations\": [\"9ef531f\", \"a62d892\"],\n  \"requested_test_mode\": \"FINANCIADO\",\n  \"previous_live_plan_assignment\": false,\n  \"get_plan_sends_mode_or_plan_id\": false,\n  \"safe_diagnostics_only\": true,\n  \"unconfigured_response_removes_cached_quote\": true,\n  \"source_readiness_guards_unchanged\": true,\n  \"backend_selected_passed\": 118,\n  \"new_backend_cases\": 10,\n  \"frontend_selected_passed\": 15,\n  \"typecheck_passed\": true,\n  \"modified_eslint_passed\": true,\n  \"ruff_E9_F_passed\": true,\n  \"institutional_build_passed\": true,\n  \"full_suite_green_claimed\": false,\n  \"deployment\": { \"backend\": \"mzugcxcmsll0emmhxrvfv6ub\", \"state\": \"rollout_completed\", \"healthy_utc\": \"2026-11-28T18:15:28Z\", \"rollout_utc\": \"2026-11-28T18:15:39Z\", \"backend_duration_seconds\": 267, \"frontend\": \"kbqqjolqna5tludmoqfshwa1\", \"frontend_success_duration_seconds\": 51 },\n  \"earlier_readiness_deployment\": { \"backend\": \"p8z3ykszfrismgcl9tgt0obo\", \"healthy_utc\": \"2026-11-28T17:58:07Z\", \"rollout_utc\": \"2026-11-28T17:58:25Z\", \"frontend\": \"hs5o1lc8ubturhilldrlkv8q\", \"frontend_success_duration_seconds\": 47 },\n  \"native_quote_diagnostics_verified\": false,\n  \"native_assignable_quote_verified\": true,\n  \"native_readiness\": { \"can_assign\": true, \"requires_configuration\": false, \"reported_options\": 2, \"financed_options\": 1, \"cash_options\": 1 },\n  \"authentic_plan_and_installment_choices_received\": true,\n  \"native_choice_picker_verified\": true,\n  \"financed_assignment_confirmed\": true,\n  \"native_assigned_installments\": 4,\n  \"order_result\": \"rejected\",\n  \"order_http_status\": 422,\n  \"order_source_validator_code_captured\": false,\n  \"saved_outcome_history_verified\": true,\n  \"saved_outcomes\": [ { \"kind\": \"binding\", \"http_status\": 200, \"state\": \"confirmed\" }, { \"kind\": \"assign\", \"http_status\": 200, \"state\": \"confirmed\" }, { \"kind\": \"order\", \"http_status\": 422, \"state\": \"rejected\" } ],\n  \"new_siie_business_posts\": 2,\n  \"new_assignment_posts\": 1,\n  \"new_order_posts\": 1,\n  \"post_replays\": 0,\n  \"new_pdf_messages\": 0,\n  \"new_manual_quote_messages\": 1,\n  \"manual_quote_delivery_state\": \"read\",\n  \"temporary_writes_disabled_again\": true,\n  \"new_payments_or_gateway_calls\": 0,\n  \"phase_acceptances_changed\": false,\n  \"contains_customer_identifiers_or_payloads\": false\n}\n",
+      "_origin": "semantic"
     }
   ],
   "edges": [
@@ -16048,7 +16444,7 @@
     },
     {
       "source": "backend_tests_test_siie_validation_diagnostics_client",
-      "target": "fixture",
+      "target": "backend_tests_test_siie_validation_diagnostics_py_fixture",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_validation_diagnostics.py",
@@ -18715,7 +19111,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_finance",
-      "target": "backend_app_institutional_siie_preicfes_finance_prepare",
+      "target": "backend_app_institutional_siie_preicfes_finance_operations",
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -18725,11 +19121,21 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_finance",
+      "target": "backend_app_institutional_siie_preicfes_finance_prepare",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance",
       "target": "backend_app_institutional_siie_preicfes_finance_query",
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L152",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18739,7 +19145,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L168",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18749,7 +19155,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L231",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18759,7 +19165,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L247",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18769,7 +19175,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L262",
+      "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18779,7 +19185,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L278",
+      "source_location": "L319",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18850,13 +19256,57 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_finance_operations",
+      "target": "backend_app_institutional_siie_preicfes_finance_tx",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_operations",
+      "target": "backend_app_institutional_siie_preicfes_actor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_operations",
+      "target": "backend_app_institutional_siie_preicfes_flow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_operations",
+      "target": "backend_app_institutional_siie_preicfes_finance_recent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_finance_prepare",
       "target": "backend_app_institutional_siie_preicfes_finance_tx",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L122",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18867,7 +19317,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L123",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18878,7 +19328,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L128",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18889,7 +19339,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L150",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18900,7 +19350,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L153",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18911,7 +19361,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L154",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18922,7 +19372,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L154",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18933,7 +19383,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L154",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18944,7 +19394,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L155",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18955,7 +19405,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L166",
+      "source_location": "L207",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18966,7 +19416,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L171",
+      "source_location": "L212",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18977,7 +19427,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L172",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18988,7 +19438,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L172",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18999,35 +19449,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L172",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_preicfes_finance_command",
       "target": "backend_app_institutional_siie_preicfes_payload",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L191",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_preicfes_finance_command",
-      "target": "backend_app_institutional_siie_preicfes_finance_settle",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L226",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_preicfes_finance_settle",
-      "target": "backend_app_institutional_siie_preicfes_finance_tx",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -19037,13 +19465,35 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_finance_command",
+      "target": "backend_app_institutional_siie_preicfes_finance_settle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L267",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_settle",
+      "target": "backend_app_institutional_siie_preicfes_finance_tx",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L273",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_finance_settle",
       "target": "backend_app_institutional_siie_preicfes_flow",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L233",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19054,7 +19504,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L248",
+      "source_location": "L289",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19065,7 +19515,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L249",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19076,7 +19526,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L249",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19087,7 +19537,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L249",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19098,7 +19548,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L255",
+      "source_location": "L296",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19109,7 +19559,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L259",
+      "source_location": "L300",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19120,7 +19570,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L260",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19131,7 +19581,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L263",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19142,7 +19592,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L264",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19153,7 +19603,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L264",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19164,7 +19614,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L264",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19175,7 +19625,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L268",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19186,7 +19636,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L279",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19201,8 +19651,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_rationale_120",
+      "target": "backend_app_institutional_siie_preicfes_finance_operations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "backend_app_institutional_siie_preicfes_client_positive",
+      "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
@@ -19212,11 +19672,51 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "target": "httpexception",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "target": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "backend_app_institutional_siie_preicfes_client_positive",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "backend_app_institutional_siie_preicfes_client_uuid",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19226,7 +19726,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L35",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19236,7 +19736,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L42",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19246,7 +19746,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L87",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19256,7 +19756,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L140",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19266,7 +19766,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L156",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19276,24 +19776,35 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L165",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_parameters",
-      "target": "backend_app_institutional_siie_preicfes_client_positive",
+      "source": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired_init",
+      "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L65",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_future",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client_parameters",
-      "target": "backend_app_institutional_siie_preicfes_client_uuid",
+      "target": "httpexception",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -19303,13 +19814,35 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_client_parameters",
+      "target": "backend_app_institutional_siie_preicfes_client_positive",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_parameters",
+      "target": "backend_app_institutional_siie_preicfes_client_uuid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_client_validate",
       "target": "backend_app_institutional_siie_preicfes_client_positive",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L91",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19320,7 +19853,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L99",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19331,7 +19864,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L99",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_validate",
+      "target": "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19342,7 +19886,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L115",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19353,7 +19897,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L129",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19364,7 +19908,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L145",
+      "source_location": "L168",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19375,7 +19919,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L166",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_request",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19386,7 +19941,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L190",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19397,7 +19952,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L214",
+      "source_location": "L237",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19407,6 +19962,429 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_26",
+      "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records",
+      "target": "backend_app_institutional_siie_records_section",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records",
+      "target": "backend_app_institutional_siie_records_recent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_get",
+      "target": "backend_app_institutional_siie_records_section",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_put",
+      "target": "backend_app_institutional_siie_records_section",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_rationale_1",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_postgres_dialect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_env",
+      "target": "backend_tests_test_siie_environment_finance_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_env",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_invalid_base_rejected_before_transport",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_invalid_base_rejected_before_transport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_only_central_base_selects_the_entire_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_tests_test_siie_environment_finance_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_pilot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_full_registration_binding_choice_assignment_order_and_verified_pdf",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_pending_test_work_never_uses_production_base",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_bad_pdf_never_downloads_and_does_not_confirm_payment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_plan_requires_ready_configuration_and_explicit_choice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_disabled_writes_never_enter_transport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_financed_plan_and_initial_installment_use_source_ids_without_cash_request",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_blocked_source_readiness_removes_old_quote_and_never_assigns_it",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L228",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_plan_readiness_rejects_context_before_collecting_diagnostics",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L239",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L245",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_expired_binding_can_renew_without_losing_uncertain_assignment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L261",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_revoked_authority_preserves_receipt_without_exposing_result",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L270",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L283",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L294",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_full_registration_binding_choice_assignment_order_and_verified_pdf",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_pending_test_work_never_uses_production_base",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_bad_pdf_never_downloads_and_does_not_confirm_payment",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_expired_binding_can_renew_without_losing_uncertain_assignment",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L262",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_rationale_1",
+      "target": "backend_tests_test_siie_environment_finance",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast"
@@ -20351,11 +21329,31 @@
     },
     {
       "source": "frontend_src_institution_siiepreicfes",
+      "target": "frontend_src_institution_siiepreicfes_choicemessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes",
+      "target": "frontend_src_institution_siiepreicfes_savedoperation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes",
       "target": "frontend_src_institution_siiepreicfes_money",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L42",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20365,7 +21363,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L45",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20376,7 +21374,49 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L325",
+      "source_location": "L462",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes_test",
+      "target": "frontend_src_institution_siiepreicfes",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes_test",
+      "target": "frontend_src_institution_siiepreicfes_siiepreicfes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes_test",
+      "target": "frontend_src_institution_siiepreicfes_test_mock",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes_test",
+      "target": "frontend_src_institution_siiepreicfes_test_environment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.test.tsx",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30647,6 +31687,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_registration",
       "target": "backend_app_institutional_siie_webhook_config",
       "relation": "imports",
@@ -32154,6 +33205,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_validation_diagnostics",
       "target": "backend_app_institutional_siie_webhook",
       "relation": "imports_from",
@@ -32309,6 +33371,17 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "backend_app_institutional_siie_environment",
       "relation": "imports_from",
       "context": "submodule_import",
@@ -32348,6 +33421,83 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
       "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_environment",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_preicfes",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_preicfes_client",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_workspace",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_local",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L295",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32744,6 +33894,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
       "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L286",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L299",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34367,6 +35539,42 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_webhook_verify",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_person_ref",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L223",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_webhook_project",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -34375,6 +35583,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_webhook.py",
       "source_location": "L279",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34463,6 +35683,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_followup_lock_progress_test_transient_review_failure_does_not_cancel_or_postpone_due_work",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
       "target": "backend_app_institutional_channel_events_stage",
       "relation": "indirect_call",
@@ -34471,6 +35703,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_followup_lock_progress.py",
       "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_lock_progress_test_due_guard_still_stops_response_before_any_native_preparation",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_lock_progress.py",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34499,6 +35743,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_storage_contention_test_campaign_valid_future_contexts_never_take_writer",
       "target": "backend_app_institutional_campaign_runtime_guard",
       "relation": "indirect_call",
@@ -34507,6 +35763,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_storage_contention.py",
       "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_storage_contention_test_campaign_changed_future_context_is_revalidated_before_stop",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_storage_contention.py",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34531,6 +35799,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
       "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_non_transient_errors_are_not_suppressed",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34620,6 +35912,18 @@
     },
     {
       "source": "backend_app_institutional_channel_recovery_recoveries_apply",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_recovery.py",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_recovery_recoveries_apply",
       "target": "backend_app_institutional_campaigns_key",
       "relation": "calls",
       "context": "call",
@@ -34667,6 +35971,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_aliases_select",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_aliases.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_whatsapp_gemini_schedule",
       "target": "backend_app_institutional_broadcast_audience_configuration",
       "relation": "calls",
@@ -34675,6 +35991,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_source",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34716,6 +36044,18 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini_model_config",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_model_config",
       "target": "backend_app_institutional_broadcast_audience_configuration",
       "relation": "calls",
       "context": "call",
@@ -34723,6 +36063,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L259",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34747,6 +36111,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L584",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L656",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34834,6 +36210,66 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_reply_turns_require_settled",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/reply_turns.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_turns_supersede_queued",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/reply_turns.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_turns_snapshot",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/reply_turns.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_image_inputs_for_turn",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/image_inputs.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_context_recovery_replan",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/context_recovery.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_diagnostics_read",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -34854,6 +36290,90 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/DiagnosticsWorkspace.tsx",
       "source_location": "L156",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_environment_current",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_environment.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_environment_require",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_environment.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_environment_request_context",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_environment.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_sender",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_flow",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_live",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_payload",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34883,13 +36403,49 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_finance_prepare",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_prepare",
       "target": "backend_app_institutional_workspace_primary",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L131",
+      "source_location": "L155",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_query",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_command",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34901,7 +36457,187 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L189",
+      "source_location": "L230",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_settle",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L276",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_reconcile",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L294",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_finance_pdf",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_get",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_put",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_put",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_records_recent",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_records.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_tests_test_siie_validation_diagnostics_client",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_app_institutional_siie_preicfes_finance_tx",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_app_institutional_siie_preicfes_finance_command",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_revoked_authority_preserves_receipt_without_exposing_result",
+      "target": "backend_tests_test_siie_validation_diagnostics_client",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L277",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L289",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "target": "backend_app_institutional_postgres_dialect_cursor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L304",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_own",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34914,6 +36650,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_registration.py",
       "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_read",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34943,6 +36691,18 @@
     },
     {
       "source": "backend_app_institutional_siie_registration_registration_link",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_link",
       "target": "backend_app_institutional_siie_webhook_person_ref",
       "relation": "calls",
       "context": "call",
@@ -34962,6 +36722,30 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_registration.py",
       "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_save",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_registration_submit",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L278",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34990,6 +36774,114 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_api_positive",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_parameters",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_invalid",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_fresh",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_period_binding",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_normalize",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_api_read",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L352",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_draft_from_source",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local_reviewed_draft",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_institution_siiepreicfes_siiepreicfes",
       "target": "frontend_src_shared_siieenvironment_siieheaders",
       "relation": "calls",
@@ -34997,7 +36889,43 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/SiiePreicfes.tsx",
-      "source_location": "L105",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_program_commercial_approved_url",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/program_commercial.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_program_commercial_import_program",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/program_commercial.py",
+      "source_location": "L250",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_audience_configuration",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_audience.py",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35046,6 +36974,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
       "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_dispatch_check",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_dispatch.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_dispatch_ready",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_dispatch.py",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35158,6 +37110,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_consent_correction_restore",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_consent_correction.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcast_prospects_prospectsetup_bounded_setup",
       "target": "backend_app_institutional_siie_webhook_phone",
       "relation": "calls",
@@ -35166,6 +37130,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/broadcast_prospects.py",
       "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects_reviewed_contact",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35182,6 +37158,30 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_prospects_review_all",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects_link",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcast_prospects_setup",
       "target": "backend_app_institutional_siie_preicfes_actor",
       "relation": "indirect_call",
@@ -35194,6 +37194,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_prospects_setup",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L191",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_commercial_followup_classification",
       "target": "backend_app_institutional_broadcast_audience_normalized",
       "relation": "calls",
@@ -35202,6 +37214,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/commercial_followup.py",
       "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_commercial_followup_person",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/commercial_followup.py",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_commercial_followup_evidence",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/commercial_followup.py",
+      "source_location": "L234",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35226,6 +37262,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/commercial_followup.py",
       "source_location": "L303",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_commercial_followup_save",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/commercial_followup.py",
+      "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35278,6 +37326,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_commercial_followup_apply",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/commercial_followup.py",
+      "source_location": "L571",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_sales_memory_concrete_goal",
       "target": "backend_app_institutional_broadcast_audience_normalized",
       "relation": "calls",
@@ -35286,6 +37346,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_memory.py",
       "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_memory_save",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/sales_memory.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_memory_record",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/sales_memory.py",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35326,6 +37410,42 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_runtime_guard",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_fence",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_enroll",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_runtime_prepare_native",
       "target": "backend_app_institutional_siie_preicfes_finance_prepare",
       "relation": "calls",
@@ -35334,6 +37454,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
       "source_location": "L327",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_prepare_native",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L330",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_resume_run",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L491",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35430,6 +37574,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
       "source_location": "L754",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_triggers",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L760",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35550,6 +37706,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
       "source_location": "L882",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime_worker_inactivity",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L888",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35758,6 +37926,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_runtime_worker_maintenance",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L994",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_runtime_worker_maintenance_stage",
       "target": "backend_app_institutional_workspace_workspace_transaction",
       "relation": "calls",
@@ -35938,6 +38118,42 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_closure_target",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_version",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure_shorten",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_closure_shorten",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -35951,6 +38167,18 @@
     },
     {
       "source": "backend_app_institutional_campaign_replacement_enable_delivered_campaign",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement_enable_delivered_campaign",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
@@ -35958,6 +38186,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_replacement.py",
       "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement_version",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_replacement_replace",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_replacement.py",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35986,6 +38238,78 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaign_delivery_origin",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaign_delivery.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_get",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_authority",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_person",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_reference",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L191",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_filters_for",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L203",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaigns_candidates",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -35994,6 +38318,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L462",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_candidates",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36022,6 +38358,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaigns_campaigns_tx",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L552",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaigns_campaigns_listing",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -36030,6 +38378,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L557",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_listing",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L563",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36054,6 +38414,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L605",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_write_record",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L638",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36094,6 +38466,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaigns_campaigns_preview",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L727",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaigns_campaigns_preflight",
       "target": "backend_app_institutional_siie_preicfes_actor",
       "relation": "indirect_call",
@@ -36106,6 +38490,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_campaigns_campaigns_preflight",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L781",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaigns_campaigns_action",
       "target": "backend_app_institutional_siie_preicfes_actor",
       "relation": "indirect_call",
@@ -36114,6 +38510,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L826",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_action",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L840",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36251,6 +38659,18 @@
     },
     {
       "source": "backend_app_institutional_campaigns_campaigns_copy_restore",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L1007",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_copy_restore",
       "target": "backend_app_institutional_campaign_models_save",
       "relation": "calls",
       "context": "call",
@@ -36287,6 +38707,18 @@
     },
     {
       "source": "backend_app_institutional_campaigns_campaigns_runs",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L1143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_runs",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
@@ -36294,6 +38726,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L1161",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_trace",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L1200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36330,6 +38774,42 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaigns.py",
       "source_location": "L1252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaigns_campaigns_metrics",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/campaigns.py",
+      "source_location": "L1256",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_record_no_contact",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_preference_apply_no_contact",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/contact_preference.py",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36514,6 +38994,78 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_voice_transcripts_pending_input",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_transcripts_save",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_changes_merge_contact_edit",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/contact_changes.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_read_contact",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_page_changed",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_active_user",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L256",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_workspace_workspace_inbox_outreach_columns",
       "target": "backend_app_institutional_broadcast_inbox_remarketing_view",
       "relation": "calls",
@@ -36527,6 +39079,18 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_listing",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L666",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_listing",
       "target": "backend_app_institutional_broadcast_inbox_remarketing_view",
       "relation": "calls",
       "context": "call",
@@ -36534,6 +39098,66 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
       "source_location": "L696",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_detail",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1059",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_messages",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1147",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_exists",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_tasks",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_write",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1372",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36551,6 +39175,18 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_apply",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1414",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_apply",
       "target": "backend_app_institutional_contact_changes_merge_contact_edit",
       "relation": "calls",
       "context": "call",
@@ -36558,6 +39194,30 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
       "source_location": "L1445",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_stage",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L379",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L431",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36570,6 +39230,18 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L599",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_project",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L685",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36654,6 +39326,30 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L408",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook_project",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L243",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36934,6 +39630,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_preicfes_flow",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_preicfes_live",
       "target": "backend_app_institutional_siie_environment_require",
       "relation": "calls",
@@ -36965,7 +39673,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L167",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36977,7 +39685,187 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L168",
+      "source_location": "L191",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_env",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_invalid_base_rejected_before_transport",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_only_central_base_selects_the_entire_client",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_only_central_base_selects_the_entire_client",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_app_institutional_siie_preicfes_finance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_pilot",
+      "target": "backend_app_institutional_siie_preicfes_prepare",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case",
+      "target": "backend_app_institutional_siie_preicfes_prepare",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text",
+      "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_plan_readiness_rejects_context_before_collecting_diagnostics",
+      "target": "backend_app_institutional_siie_preicfes_client_validate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_plan_readiness_rejects_context_before_collecting_diagnostics",
+      "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "target": "backend_app_institutional_siie_preicfes_sender",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L291",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "target": "backend_app_institutional_siie_local_mapped_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L304",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "target": "backend_app_institutional_siie_local_source_section",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L305",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "target": "backend_app_institutional_siie_local_local_source",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L309",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_registration_own",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_registration.py",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45375,6 +48263,17 @@
       "weight": 1,
       "source_file": "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
       "source_location": "Línea 25",
+      "_origin": "semantic"
+    },
+    {
+      "source": "siie_quote_readiness_20261128_doc0",
+      "target": "siie_quote_readiness_20261128_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md",
+      "source_location": "Línea 41",
       "_origin": "semantic"
     },
     {

@@ -455,14 +455,14 @@
     "semantic_hash": "6e03004efd80a39b96aac9a2147c6fd5"
   },
   "backend/app/institutional/siie_preicfes.py": {
-    "mtime": 1795815564.9972873,
-    "ast_hash": "3a8ea95de108836a255d3a304e7fd7e5",
-    "semantic_hash": "3a8ea95de108836a255d3a304e7fd7e5"
+    "mtime": 1795889535.6755364,
+    "ast_hash": "f3b28c355b4aa785a6f20ebe45b637ea",
+    "semantic_hash": "f3b28c355b4aa785a6f20ebe45b637ea"
   },
   "backend/app/institutional/siie_preicfes_client.py": {
-    "mtime": 1795815064.884258,
-    "ast_hash": "14409eefab906955d2d187eb9a9444da",
-    "semantic_hash": "14409eefab906955d2d187eb9a9444da"
+    "mtime": 1795888416.7220778,
+    "ast_hash": "dd69fd8af563dd4624f4535fa46676d5",
+    "semantic_hash": "dd69fd8af563dd4624f4535fa46676d5"
   },
   "backend/app/institutional/siie_registration.py": {
     "mtime": 1795815029.5519004,
@@ -480,9 +480,9 @@
     "semantic_hash": "098abe83c7974e44a4d6b32ec5e5b4ab"
   },
   "frontend/src/institution/SiiePreicfes.tsx": {
-    "mtime": 1795815320.5712702,
-    "ast_hash": "07aaefb871ce20248dbe06f1dac969cd",
-    "semantic_hash": "07aaefb871ce20248dbe06f1dac969cd"
+    "mtime": 1795889555.975258,
+    "ast_hash": "32a22dab299c8b7869d1d4989be36787",
+    "semantic_hash": "32a22dab299c8b7869d1d4989be36787"
   },
   "frontend/src/shared/siieEnvironment.ts": {
     "mtime": 1795815157.2128334,
@@ -723,5 +723,30 @@
     "mtime": 1795887928.2076938,
     "ast_hash": "2d38963a4f280da244f39246d73c05ba",
     "semantic_hash": "2d38963a4f280da244f39246d73c05ba"
+  },
+  "backend/app/institutional/siie_records.py": {
+    "mtime": 1795889535.202536,
+    "ast_hash": "0fd2e32f588dd30d7e7e0668f160230e",
+    "semantic_hash": "0fd2e32f588dd30d7e7e0668f160230e"
+  },
+  "backend/tests/test_siie_environment_finance.py": {
+    "mtime": 1795889536.6345356,
+    "ast_hash": "08f3db9bdbdaa3ee4c296d83b02321d4",
+    "semantic_hash": "08f3db9bdbdaa3ee4c296d83b02321d4"
+  },
+  "frontend/src/institution/SiiePreicfes.test.tsx": {
+    "mtime": 1795889556.002257,
+    "ast_hash": "a197fceb6cac6652f1f1f6d899a6f547",
+    "semantic_hash": "a197fceb6cac6652f1f1f6d899a6f547"
+  },
+  "artifacts/live/siie-quote-readiness-20261128.json": {
+    "mtime": 1795889976.0088553,
+    "ast_hash": "d8d915417e9a70dff5fe6d0a250f4e90",
+    "semantic_hash": "d8d915417e9a70dff5fe6d0a250f4e90"
+  },
+  "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
+    "mtime": 1795890060.1297693,
+    "ast_hash": "b0ad8f482521f5719fae718d38bf2c48",
+    "semantic_hash": "b0ad8f482521f5719fae718d38bf2c48"
   }
 }
