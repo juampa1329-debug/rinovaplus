@@ -82,6 +82,11 @@
       "lines": 112,
       "kind": "semantic"
     },
+    "artifacts/live/p22-economical-routing-20261128.json": {
+      "sha256": "58ad99d5df5d522fe6857cd3ae013a20f8e354d586da08cc9f33acfe3cb9f035",
+      "lines": 212,
+      "kind": "semantic"
+    },
     "artifacts/live/p22-full-context-cost-20261128.json": {
       "sha256": "4a75edeec1af0c9ff0db04028f17960c30ae9aed3b3c7bf8760daab5f260e597",
       "lines": 852,
@@ -252,6 +257,16 @@
       "lines": 248,
       "kind": "code"
     },
+    "backend/app/institutional/comment_ai.py": {
+      "sha256": "30eae3fb2b3534cd3b504b49e6298f16027c2202a74e1c610aac149c86bcf37f",
+      "lines": 493,
+      "kind": "code"
+    },
+    "backend/app/institutional/comment_automation.py": {
+      "sha256": "80acc88383af8dd29067a3376869a2da54635a971c81dc53db1f847b3f743544",
+      "lines": 508,
+      "kind": "code"
+    },
     "backend/app/institutional/commercial_followup.py": {
       "sha256": "3317bfadf08e3f824ebfc98bf8177c4d945ce9c247b883f2528ff6477c5066c5",
       "lines": 599,
@@ -292,9 +307,14 @@
       "lines": 65,
       "kind": "code"
     },
+    "backend/app/institutional/language_resilience.py": {
+      "sha256": "714a1616f5822675db778a375865112c5589d2aaaf3034941811ca8e657e6d93",
+      "lines": 376,
+      "kind": "code"
+    },
     "backend/app/institutional/language_stages.py": {
-      "sha256": "aee05731359cada245f82ec7082b5ba49313ecdd6e38f0eb8b92f9a5688f0860",
-      "lines": 82,
+      "sha256": "0d7db2f23c4ac052e3c882fae8534d4e9dbdbd633f13e3dcc3af6de4fdeb1fc2",
+      "lines": 106,
       "kind": "code"
     },
     "backend/app/institutional/postgres_dialect.py": {
@@ -392,24 +412,34 @@
       "lines": 43,
       "kind": "code"
     },
+    "backend/app/modules/agents/domain.py": {
+      "sha256": "86527d86b1acb14621771e73e301ff59addda3b0ada0e158f4383b5e8eeae7a1",
+      "lines": 548,
+      "kind": "code"
+    },
     "backend/app/modules/agents/generation.py": {
       "sha256": "12ec8ed9f812e4f0b78f4084883d7ca97ca92bb9e5a383dc37e4e196fdb15fc7",
       "lines": 276,
       "kind": "code"
     },
     "backend/app/modules/agents/simulation_route.py": {
-      "sha256": "71518211fc0e2eea6b35309969bd62f49377ca61f2aee55940dd49fa2f7b6708",
-      "lines": 56,
+      "sha256": "b88da9ad7009ee12cf76b0f3cc7eca21c8363009fc0c2ce49df9c6912ff8408e",
+      "lines": 57,
       "kind": "code"
     },
     "backend/app/modules/agents/skill_policy.py": {
-      "sha256": "d114cc57675f83425117c4b23b610324e8a4475026263c169f2a73aff4241247",
-      "lines": 314,
+      "sha256": "ec28b93c8e1c83c1915fda87764751eddbabf9ca230951450b8f4bf02b39bb3f",
+      "lines": 326,
       "kind": "code"
     },
     "backend/app/modules/ai/application/admissions_prompt.py": {
       "sha256": "1cf13369da0743955fcf87c8685bc963a2f680fe4b153ea2a354ed04799d2aa6",
       "lines": 151,
+      "kind": "code"
+    },
+    "backend/app/modules/ai/domain/resilience.py": {
+      "sha256": "80377f0d5c83f3d2d4bd3a085f7d1ece1f90404e2f9b25004e03a6e316e14d25",
+      "lines": 60,
       "kind": "code"
     },
     "backend/app/modules/ai/infrastructure/openrouter.py": {
@@ -427,6 +457,16 @@
       "lines": 124,
       "kind": "code"
     },
+    "backend/tests/test_language_complexity.py": {
+      "sha256": "8b88af4ecec1978be5495203ffbf5a7e115239d10804e47995ebfdf076d16e55",
+      "lines": 117,
+      "kind": "code"
+    },
+    "backend/tests/test_language_stages.py": {
+      "sha256": "77becadcfd92b7b72cc39dc616e2ac1428d6e7160753f3144f65e8f070d8941a",
+      "lines": 145,
+      "kind": "code"
+    },
     "backend/tests/test_siie_environment_finance.py": {
       "sha256": "930516ad2c29bd29ca2352a905ed934127fd912dbbec865af79567c583383999",
       "lines": 309,
@@ -437,14 +477,19 @@
       "lines": 114,
       "kind": "code"
     },
+    "backend/tests/test_simulation_route.py": {
+      "sha256": "769ec6384244e72c8f3c468436ef295f8fb65b58d5789f37d4560959e2a76d98",
+      "lines": 109,
+      "kind": "code"
+    },
     "backend/tests/test_storage_contention.py": {
       "sha256": "820013911c725670e983a89550566a8df16927260b102fba868b1601f9695be2",
       "lines": 162,
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "8b2992ffc43973c17bfa2dbea6c4d87a5de7a8ea8812c361a4164f473016ff39",
-      "lines": 699,
+      "sha256": "d49e6eea62fc153f3d0b6a313974d44fd9a55fb1a79ca2c62669fe1c31cbee10",
+      "lines": 711,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -607,14 +652,19 @@
       "lines": 11,
       "kind": "semantic"
     },
+    "docs/adaptation/P22_ECONOMICAL_ROUTING_20261128.md": {
+      "sha256": "5200e9e5ca0636aa9de6f7174e8e5478f6c9f67638457a225f8d604639e4a803",
+      "lines": 43,
+      "kind": "semantic"
+    },
     "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md": {
       "sha256": "55905c6a1ac31d3c6039e82317bd6da0520a8c2a51b84405ae7a74288c72da4b",
       "lines": 103,
       "kind": "semantic"
     },
     "docs/adaptation/P22_MODEL_CANDIDATES.md": {
-      "sha256": "85f0dbed68d919606f6139ec3b048abf8624a1600d9a5f1bb9f88234039f6aef",
-      "lines": 88,
+      "sha256": "1f3a3bfc0f6b8d59300ffb6d08c577f71992f98409212282638488588e8e593e",
+      "lines": 90,
       "kind": "semantic"
     },
     "docs/adaptation/P23_RINOVA_WEBHOOK_PREPARATION_20261125.md": {
@@ -848,8 +898,13 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261128-14.json": {
-      "sha256": "8fcb058896483fa2edcadc411486f607f3ccf1081372927d7ba49a339d9671c0",
+      "sha256": "f3744c86374a3674889038a93c39bb4a564dfd4337b637212e3dea96253078b1",
       "lines": 92,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261128-15.json": {
+      "sha256": "a8132d37143174bbc5a73b8766508d872abbbce930b01fd0d34f163b3ced2b26",
+      "lines": 48,
       "kind": "build_input"
     },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
@@ -892,6 +947,11 @@
       "lines": 743,
       "kind": "code"
     },
+    "frontend/src/institution/LanguageResilience.tsx": {
+      "sha256": "89cf6e3b9aa464764f6e918a1e1687ef015d0d38862c3ac45993c9222424537f",
+      "lines": 494,
+      "kind": "code"
+    },
     "frontend/src/institution/NoContactList.tsx": {
       "sha256": "57b86ab7d0469ba4aac89ff370b64b105a27a8486ab383c521ce4daf26669e9d",
       "lines": 33,
@@ -922,9 +982,24 @@
       "lines": 84,
       "kind": "code"
     },
+    "frontend/src/modules/agents/AgentsPanel.tsx": {
+      "sha256": "bd3048f5d668304d8f5f01852a7c53f4560615b77c1c8c613c9cd53968f3d11a",
+      "lines": 2385,
+      "kind": "code"
+    },
     "frontend/src/shared/siieEnvironment.ts": {
       "sha256": "7acc1eaf026c0c2f36cce636043c3279f5f46371273d3611cfcf278062c048a5",
       "lines": 35,
+      "kind": "code"
+    },
+    "frontend/src/test/agentSimulationResult.test.tsx": {
+      "sha256": "b60812db19205d89a392a2fb8d210e78182df8fabf6ac0f37a7607aaa21814b4",
+      "lines": 149,
+      "kind": "code"
+    },
+    "frontend/src/test/languageResilience.test.tsx": {
+      "sha256": "1073670dcb6224e248fb39e31d8c6e55daaf6e395686d0ea95e5ef86ae6d8633",
+      "lines": 264,
       "kind": "code"
     }
   },
@@ -962,6 +1037,7 @@
     "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
     "docs/adaptation/INBOX_STORAGE_CONTENTION_20261124.md",
     "docs/adaptation/MASTERCLASS_INTERESTS_20261124.md",
+    "docs/adaptation/P22_ECONOMICAL_ROUTING_20261128.md",
     "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
     "docs/adaptation/P23_RINOVA_WEBHOOK_PREPARATION_20261125.md",
     "docs/adaptation/P23_SIIE_IMPLEMENTATION_20261125.md",
@@ -1011,34 +1087,35 @@
     "docs/adaptation/fragments/continuity-20261128-11.json",
     "docs/adaptation/fragments/continuity-20261128-12.json",
     "docs/adaptation/fragments/continuity-20261128-13.json",
-    "docs/adaptation/fragments/continuity-20261128-14.json"
+    "docs/adaptation/fragments/continuity-20261128-14.json",
+    "docs/adaptation/fragments/continuity-20261128-15.json"
   ],
   "counts": {
-    "semantic_sources": 80,
-    "code_sources": 78,
-    "semantic_nodes": 645,
-    "semantic_edges": 752,
-    "ast_nodes": 928,
-    "ast_edges": 2963,
+    "semantic_sources": 82,
+    "code_sources": 90,
+    "semantic_nodes": 647,
+    "semantic_edges": 753,
+    "ast_nodes": 1065,
+    "ast_edges": 3498,
     "literal_code_references": 31,
-    "raw_edges": 3746,
-    "nodes": 1573,
-    "edges": 3029,
-    "communities": 89
+    "raw_edges": 4282,
+    "nodes": 1712,
+    "edges": 3414,
+    "communities": 101
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 711,
+    "excluded_dangling_edges": 858,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 253,
-      "imports_from": 458
+      "imports": 314,
+      "imports_from": 544
     },
-    "duplicate_pair_groups": 5,
-    "compacted_parallel_edges": 5,
+    "duplicate_pair_groups": 9,
+    "compacted_parallel_edges": 9,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "679a66100a735cd5f013e78e638cdc5a81658082a2e836415e64ce74f4d64de6",
+  "input_fingerprint": "2a790f601072a0ac772cb34aac8108162950336863fbbe4f64fe13e839d98f70",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
@@ -1051,6 +1128,34 @@
         {
           "source_file": "backend/tests/test_storage_contention.py",
           "source_location": "L58"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_language_complexity_test_current_need_not_crm_stage_selects_cost_route",
+      "target": "backend_tests_test_language_complexity_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_language_complexity.py",
+          "source_location": "L19"
+        },
+        {
+          "source_file": "backend/tests/test_language_complexity.py",
+          "source_location": "L30"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_modules_agents_agentspanel_agentspanel",
+      "target": "frontend_src_modules_agents_agentspanel_emptystage",
+      "locations": [
+        {
+          "source_file": "frontend/src/modules/agents/AgentsPanel.tsx",
+          "source_location": "L131"
+        },
+        {
+          "source_file": "frontend/src/modules/agents/AgentsPanel.tsx",
+          "source_location": "L1691"
         }
       ]
     },
@@ -1109,14 +1214,42 @@
           "source_location": "L770"
         }
       ]
+    },
+    {
+      "source": "backend_app_institutional_comment_ai_drafts_suggest",
+      "target": "backend_app_institutional_workspace_primary",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/comment_ai.py",
+          "source_location": "L403"
+        },
+        {
+          "source_file": "backend/app/institutional/comment_ai.py",
+          "source_location": "L409"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_comment_automation_worker_once",
+      "target": "backend_app_institutional_workspace_primary",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/comment_automation.py",
+          "source_location": "L449"
+        },
+        {
+          "source_file": "backend/app/institutional/comment_automation.py",
+          "source_location": "L453"
+        }
+      ]
     }
   ],
-  "graph_sha256": "7a550b266bd4b8a93bbd05b171387be1fde7ad8ffa5ac6c3a1579df64e0135a4",
+  "graph_sha256": "25c4c8d5f8aae5743a658ae644eb69fa2e491f547b7bf217bcd578ef0d5b57c8",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "651bf7bf94999b99bec5d7bafceefaa8cd1f7ce8aa2c7bd14f71d1782541d9ea"
+  "query_sha256": "1518c54c7fe8a2dfc85cf536897c917eb5dcd8c2ab0581d4d4436c4ac924e6c7"
 }

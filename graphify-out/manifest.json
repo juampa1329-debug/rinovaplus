@@ -425,9 +425,9 @@
     "semantic_hash": "2b652804f5ac14db8e0b50fe52e9ac6d"
   },
   "backend/app/modules/agents/skill_policy.py": {
-    "mtime": 1795807229.71494,
-    "ast_hash": "9ddf1c56175c10b6b4d5aa6f38d8967b",
-    "semantic_hash": "9ddf1c56175c10b6b4d5aa6f38d8967b"
+    "mtime": 1795913884.9670749,
+    "ast_hash": "d2e158b19a8fa38499a012fe3b03f236",
+    "semantic_hash": "d2e158b19a8fa38499a012fe3b03f236"
   },
   "artifacts/live/global-optout-sales-value-20261127.json": {
     "mtime": 1795807964.382391,
@@ -750,9 +750,9 @@
     "semantic_hash": "b0ad8f482521f5719fae718d38bf2c48"
   },
   "backend/app/institutional/language_stages.py": {
-    "mtime": 1795658850.8006372,
-    "ast_hash": "7c261e6987a35ba9e15ad1a52d7d274c",
-    "semantic_hash": "7c261e6987a35ba9e15ad1a52d7d274c"
+    "mtime": 1795913885.419339,
+    "ast_hash": "0c50daa3a9aaced2e711ea14b238184e",
+    "semantic_hash": "0c50daa3a9aaced2e711ea14b238184e"
   },
   "backend/app/modules/agents/generation.py": {
     "mtime": 1795755090.828881,
@@ -760,9 +760,9 @@
     "semantic_hash": "f21a332befc13085a7b34cf8827799c3"
   },
   "backend/app/modules/agents/simulation_route.py": {
-    "mtime": 1795309772.8668315,
-    "ast_hash": "df834955a25b52a2638322fd5f4e4d1b",
-    "semantic_hash": "df834955a25b52a2638322fd5f4e4d1b"
+    "mtime": 1795913886.3386085,
+    "ast_hash": "d31875f77848422f016f1bd6d62d775a",
+    "semantic_hash": "d31875f77848422f016f1bd6d62d775a"
   },
   "backend/app/modules/ai/infrastructure/openrouter.py": {
     "mtime": 1795309718.883818,
@@ -780,13 +780,83 @@
     "semantic_hash": "9f755c66e5bf033b7265e31893a0f5d6"
   },
   "docs/adaptation/P22_MODEL_CANDIDATES.md": {
-    "mtime": 1795912794.3890154,
-    "ast_hash": "3e72f1893c16a0a52b94a94ad6f2c150",
-    "semantic_hash": "3e72f1893c16a0a52b94a94ad6f2c150"
+    "mtime": 1795914994.0605803,
+    "ast_hash": "f559a03a097ca56f488d1ce86fa0e6e0",
+    "semantic_hash": "f559a03a097ca56f488d1ce86fa0e6e0"
   },
   "docs/adaptation/P23_SIIE_REGISTRATION.md": {
     "mtime": 1795912326.693385,
     "ast_hash": "3556a6427341a7fa63b1dba2bd66c438",
     "semantic_hash": "3556a6427341a7fa63b1dba2bd66c438"
+  },
+  "backend/app/institutional/language_resilience.py": {
+    "mtime": 1795913885.8823378,
+    "ast_hash": "5fff02dfdf19d4f2e1491c88e00d2fc0",
+    "semantic_hash": "5fff02dfdf19d4f2e1491c88e00d2fc0"
+  },
+  "backend/app/institutional/comment_ai.py": {
+    "mtime": 1795914113.5304043,
+    "ast_hash": "9882d435158e3ea8dc6829cb0edc485f",
+    "semantic_hash": "9882d435158e3ea8dc6829cb0edc485f"
+  },
+  "backend/app/institutional/comment_automation.py": {
+    "mtime": 1795913963.2060623,
+    "ast_hash": "c8e3f992fbf9be40a175d48128a59df1",
+    "semantic_hash": "c8e3f992fbf9be40a175d48128a59df1"
+  },
+  "backend/app/modules/ai/domain/resilience.py": {
+    "mtime": 1795913884.517372,
+    "ast_hash": "e733f4218147c597e6aadad088aabdd2",
+    "semantic_hash": "e733f4218147c597e6aadad088aabdd2"
+  },
+  "backend/app/modules/agents/domain.py": {
+    "mtime": 1795913886.7913864,
+    "ast_hash": "0e2f6379d4511242a2a2c71e8eece299",
+    "semantic_hash": "0e2f6379d4511242a2a2c71e8eece299"
+  },
+  "backend/tests/test_language_complexity.py": {
+    "mtime": 1795914068.2865505,
+    "ast_hash": "c13bdc6fa572b48ae15f6beceaf358a4",
+    "semantic_hash": "c13bdc6fa572b48ae15f6beceaf358a4"
+  },
+  "backend/tests/test_language_stages.py": {
+    "mtime": 1795913964.5509565,
+    "ast_hash": "a09f16826ecd5c5583a0641047f12229",
+    "semantic_hash": "a09f16826ecd5c5583a0641047f12229"
+  },
+  "backend/tests/test_simulation_route.py": {
+    "mtime": 1795913964.0995808,
+    "ast_hash": "1a9f4311dc4a9b52ac7f1b6bddc571b4",
+    "semantic_hash": "1a9f4311dc4a9b52ac7f1b6bddc571b4"
+  },
+  "frontend/src/institution/LanguageResilience.tsx": {
+    "mtime": 1795913982.0338206,
+    "ast_hash": "0b0d07c7e00f16cc517ba949bb8b4b27",
+    "semantic_hash": "0b0d07c7e00f16cc517ba949bb8b4b27"
+  },
+  "frontend/src/modules/agents/AgentsPanel.tsx": {
+    "mtime": 1795914899.6448598,
+    "ast_hash": "c880fe63f07eac0f18f003f1976540c7",
+    "semantic_hash": "c880fe63f07eac0f18f003f1976540c7"
+  },
+  "frontend/src/test/languageResilience.test.tsx": {
+    "mtime": 1795914031.1858327,
+    "ast_hash": "3f3be71ed249528573fc07b9d6f904fc",
+    "semantic_hash": "3f3be71ed249528573fc07b9d6f904fc"
+  },
+  "frontend/src/test/agentSimulationResult.test.tsx": {
+    "mtime": 1795914001.4758244,
+    "ast_hash": "e28e2a45b7212533369955e409a946ef",
+    "semantic_hash": "e28e2a45b7212533369955e409a946ef"
+  },
+  "artifacts/live/p22-economical-routing-20261128.json": {
+    "mtime": 1795915066.4916842,
+    "ast_hash": "6ea729e53a4e983b50add91fe5674980",
+    "semantic_hash": "6ea729e53a4e983b50add91fe5674980"
+  },
+  "docs/adaptation/P22_ECONOMICAL_ROUTING_20261128.md": {
+    "mtime": 1795915064.0034456,
+    "ast_hash": "cf02b020c8d5d61de41c4c969ca7d21a",
+    "semantic_hash": "cf02b020c8d5d61de41c4c969ca7d21a"
   }
 }

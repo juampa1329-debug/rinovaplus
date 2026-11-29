@@ -1,0 +1,212 @@
+{
+  "schema": "rinova-p22-economical-routing-v1",
+  "date_bogota": "2026-11-28",
+  "implementation_commit": "238f75c652b3f9bc81dbd918617476daaeb0f85c",
+  "configuration_revision": 41,
+  "routing_mode": "turn_complexity",
+  "routing": {
+    "routine": "google/gemini-3.8-flash",
+    "complex": "anthropic/claude-sonnet-4.6",
+    "fallback": [
+      "anthropic/claude-haiku-5.5"
+    ],
+    "provider": "openrouter",
+    "max_output_tokens": 4000
+  },
+  "native_policy_saved": true,
+  "saved_revision_reviewed": true,
+  "tests": {
+    "backend_focused": 252,
+    "backend_new_complexity": 50,
+    "frontend_focused": 24,
+    "typecheck": true,
+    "eslint_modified": true,
+    "ruff_E9_F": true,
+    "institutional_build": true,
+    "full_suite_claimed": false
+  },
+  "mock_failure": {
+    "http": 503,
+    "inference_order": [
+      "routine",
+      "fallback"
+    ],
+    "output_limit_each": 4000,
+    "same_messages": true,
+    "channel_sends": 0
+  },
+  "native_trial": {
+    "type": "isolated_simulator",
+    "case": "financial_calendar_and_scholarship",
+    "model": "anthropic/claude-haiku-5.5",
+    "max_output_tokens": 4000,
+    "preflight_called_provider": false,
+    "input_message_characters": [
+      41454,
+      23652,
+      151
+    ],
+    "context_capacity": 1000000,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "temperature_supported": false,
+    "reasoning_effort": "low",
+    "completed": true,
+    "prompt_tokens": 27395,
+    "completion_tokens": 1845,
+    "latency_ms": 9601,
+    "estimated_usd": 0.003662,
+    "commercial_findings": [
+      "internal_plan_labels_A1_A2",
+      "verbose",
+      "unnecessary_confirmation_caveat"
+    ],
+    "crm_written": false,
+    "customer_messages": 0,
+    "published_configuration_changed_by_trial": false
+  },
+  "native_fallback_rehearsal": {
+    "failed_503_attempt_preserved": {
+      "submissions": 1,
+      "status": "database_query_failed",
+      "consultation_without_repeat": "not_found_for_actor",
+      "inference_or_cost_confirmed": false
+    },
+    "separate_429_trial": {
+      "submissions": 1,
+      "case": "rate_limited",
+      "state": "passed",
+      "synthetic_primary": true,
+      "synthetic_primary_display_provider": "gemini",
+      "synthetic_primary_display_model": "gemini-3.1-flash-lite",
+      "real_calls_to_synthetic_primary": 0,
+      "fallback_provider": "openrouter",
+      "fallback_model": "anthropic/claude-haiku-5.5",
+      "fallback_used": true,
+      "provider_calls": 1,
+      "prompt_tokens": 6415,
+      "completion_tokens": 287,
+      "latency_ms": 7165,
+      "estimated_usd": 0.000785,
+      "max_rehearsal_usd": 0.05,
+      "reserved_usd": 0.001899,
+      "checks": {
+        "program_preserved": true,
+        "duration_preserved": true,
+        "schedule_preserved": true,
+        "name_preserved": true
+      },
+      "crm_written": false,
+      "delivered": false,
+      "production_configuration_changed": false,
+      "harness_output_cap": 700,
+      "harness_is_4000_full_context_trial": false
+    },
+    "real_production_provider_outage_induced": false,
+    "channel_sends_replayed": false
+  },
+  "deployment": {
+    "backend": {
+      "id": "fazysr8lysf6oge3tqtjloq7",
+      "status": "success",
+      "duration_seconds": 333,
+      "healthy_at_utc": "2026-11-29T01:06:00Z",
+      "observed_log": "New container is healthy."
+    },
+    "frontend": {
+      "id": "izl6xnwd9wa2rwhbki1fphva",
+      "commit": "2d264f639d4b53c11c1b960a6c449c9b2e940661",
+      "status": "success",
+      "duration_seconds": 46,
+      "healthy_at_utc": "2026-11-29T01:13:21Z",
+      "rollout_completed_at_utc": "2026-11-29T01:13:26Z",
+      "initial_implementation": {
+        "id": "j6y7z73yxid6kuvzoj63ulx4",
+        "status": "success",
+        "duration_seconds": 62
+      },
+      "transient_status_during_rollout": "degraded",
+      "final_service_status": "running"
+    }
+  },
+  "preserved": [
+    "skills",
+    "manual",
+    "program_profiles",
+    "CRM_memory",
+    "Human_control",
+    "global_optout",
+    "media_models",
+    "price_and_payment_dates",
+    "SIIE_writes_off",
+    "payment_gateway_no_calls"
+  ],
+  "phase_acceptance": {
+    "P22_technical": "3/5",
+    "P22_commercial": "0/5",
+    "P23": "0/9",
+    "other_acceptances_changed": false
+  },
+  "siie_operations": 0,
+  "manual_customer_messages": 0,
+  "new_registrations": 0,
+  "payments": 0,
+  "emails": 0,
+  "shutdowns": 0,
+  "native_route_trials": [
+    {
+      "case": "standard_financing",
+      "model": "google/gemini-3.8-flash",
+      "route": "routine",
+      "phase": "financial",
+      "crm_stage": null,
+      "max_output_tokens": 4000,
+      "explicit_model_override": false,
+      "preflight_called_provider": false,
+      "generation_completed": true,
+      "prompt_tokens": 16386,
+      "completion_tokens": 898,
+      "latency_ms": 10371,
+      "estimated_usd": 0.015657,
+      "crm_written": false,
+      "delivered": false,
+      "findings": [
+        "minimum_abono_and_dates",
+        "optional_scholarship",
+        "goal_used",
+        "no_A1_A2_labels"
+      ]
+    },
+    {
+      "case": "price_objection_and_comparison",
+      "model": "anthropic/claude-sonnet-4.6",
+      "route": "complex",
+      "phase": "objection",
+      "complexity_reasons": [
+        "objection",
+        "comparison"
+      ],
+      "crm_stage": null,
+      "max_output_tokens": 4000,
+      "explicit_model_override": false,
+      "preflight_called_provider": false,
+      "generation_completed": true,
+      "prompt_tokens": 20491,
+      "completion_tokens": 382,
+      "latency_ms": 13655,
+      "estimated_usd": 0.067203,
+      "crm_written": false,
+      "delivered": false,
+      "findings": [
+        "name_city_goal_preserved",
+        "comparison_respected",
+        "documented_internship_benefits",
+        "financial_calendar_used"
+      ]
+    }
+  ],
+  "known_new_generation_count": 4,
+  "known_new_estimated_usd": 0.087307,
+  "native_routes_are_automatic_whatsapp_delivery": false,
+  "interface_explanation_commit": "2d264f639d4b53c11c1b960a6c449c9b2e940661"
+}

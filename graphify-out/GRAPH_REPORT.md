@@ -6,19 +6,19 @@ Esta vista específica complementa el grafo general histórico en `graphify-out/
 
 ## Alcance y procedencia
 
-80 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 78 archivos de código por AST. La vista dirigida contiene 1573 nodos y 3029 aristas en 89 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
+82 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 90 archivos de código por AST. La vista dirigida contiene 1712 nodos y 3414 aristas en 101 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
 
 Candidatos fechados presentes pero fuera de la selección semántica: []. Su aparición se informa; no se finge haberlos extraído.
 
 ## Integridad y límites
 
-La extracción AST aporta 928 nodos y 2963 aristas. Se excluyen de la vista 711 aristas con extremo ausente. Sus afirmaciones originales se conservan en raw-extraction.json y sus detalles en integrity.json. Son referencias/importaciones fuera del ámbito o destinos no resueltos; no se han inventado nodos para completarlas.
+La extracción AST aporta 1065 nodos y 3498 aristas. Se excluyen de la vista 858 aristas con extremo ausente. Sus afirmaciones originales se conservan en raw-extraction.json y sus detalles en integrity.json. Son referencias/importaciones fuera del ámbito o destinos no resueltos; no se han inventado nodos para completarlas.
 
 También se excluyen explícitamente 1 autobucle(s) emitido(s) por el AST. Los originales permanecen en integrity.json y raw-extraction.json: un autobucle del extractor no acredita por sí mismo recursión funcional. Esta separación hace visible lo que Graphify descartaría internamente al construir la vista.
 
-Hay 5 par(es) dirigido(s) con varias afirmaciones (5 arista(s) compactada(s)). Una identidad AST puede agrupar referencias de distintas líneas: no equivale a dos implementaciones distintas en este grafo. parallel_assertions preserva las procedencias en graph.json; el original completo permanece en raw-extraction.json.
+Hay 9 par(es) dirigido(s) con varias afirmaciones (9 arista(s) compactada(s)). Una identidad AST puede agrupar referencias de distintas líneas: no equivale a dos implementaciones distintas en este grafo. parallel_assertions preserva las procedencias en graph.json; el original completo permanece en raw-extraction.json.
 
-Pares compactados y ubicaciones: [{"source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority", "target": "backend_tests_test_storage_contention_py_parametrize", "locations": [{"source_file": "backend/tests/test_storage_contention.py", "source_location": "L57"}, {"source_file": "backend/tests/test_storage_contention.py", "source_location": "L58"}]}, {"source": "frontend_src_shared_siieenvironment", "target": "frontend_src_shared_siieenvironment_siieenvironment", "locations": [{"source_file": "frontend/src/shared/siieEnvironment.ts", "source_location": "L3"}, {"source_file": "frontend/src/shared/siieEnvironment.ts", "source_location": "L35"}]}, {"source": "backend_app_institutional_commercial_followup", "target": "backend_app_institutional_commercial_followup_apply", "locations": [{"source_file": "backend/app/institutional/commercial_followup.py", "source_location": "L525"}, {"source_file": "backend/app/institutional/commercial_followup.py", "source_location": "L552"}]}, {"source": "frontend_src_institution_workspace", "target": "frontend_src_institution_inboxpresentation", "locations": [{"source_file": "frontend/src/institution/Workspace.tsx", "source_location": "L44"}, {"source_file": "frontend/src/institution/Workspace.tsx", "source_location": "L56"}]}, {"source": "backend_app_institutional_whatsapp_gemini_worker_once", "target": "backend_app_institutional_workspace_primary", "locations": [{"source_file": "backend/app/institutional/whatsapp_gemini.py", "source_location": "L766"}, {"source_file": "backend/app/institutional/whatsapp_gemini.py", "source_location": "L770"}]}].
+Pares compactados y ubicaciones: [{"source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority", "target": "backend_tests_test_storage_contention_py_parametrize", "locations": [{"source_file": "backend/tests/test_storage_contention.py", "source_location": "L57"}, {"source_file": "backend/tests/test_storage_contention.py", "source_location": "L58"}]}, {"source": "backend_tests_test_language_complexity_test_current_need_not_crm_stage_selects_cost_route", "target": "backend_tests_test_language_complexity_py_parametrize", "locations": [{"source_file": "backend/tests/test_language_complexity.py", "source_location": "L19"}, {"source_file": "backend/tests/test_language_complexity.py", "source_location": "L30"}]}, {"source": "frontend_src_modules_agents_agentspanel_agentspanel", "target": "frontend_src_modules_agents_agentspanel_emptystage", "locations": [{"source_file": "frontend/src/modules/agents/AgentsPanel.tsx", "source_location": "L131"}, {"source_file": "frontend/src/modules/agents/AgentsPanel.tsx", "source_location": "L1691"}]}, {"source": "frontend_src_shared_siieenvironment", "target": "frontend_src_shared_siieenvironment_siieenvironment", "locations": [{"source_file": "frontend/src/shared/siieEnvironment.ts", "source_location": "L3"}, {"source_file": "frontend/src/shared/siieEnvironment.ts", "source_location": "L35"}]}, {"source": "backend_app_institutional_commercial_followup", "target": "backend_app_institutional_commercial_followup_apply", "locations": [{"source_file": "backend/app/institutional/commercial_followup.py", "source_location": "L525"}, {"source_file": "backend/app/institutional/commercial_followup.py", "source_location": "L552"}]}, {"source": "frontend_src_institution_workspace", "target": "frontend_src_institution_inboxpresentation", "locations": [{"source_file": "frontend/src/institution/Workspace.tsx", "source_location": "L44"}, {"source_file": "frontend/src/institution/Workspace.tsx", "source_location": "L56"}]}, {"source": "backend_app_institutional_whatsapp_gemini_worker_once", "target": "backend_app_institutional_workspace_primary", "locations": [{"source_file": "backend/app/institutional/whatsapp_gemini.py", "source_location": "L766"}, {"source_file": "backend/app/institutional/whatsapp_gemini.py", "source_location": "L770"}]}, {"source": "backend_app_institutional_comment_ai_drafts_suggest", "target": "backend_app_institutional_workspace_primary", "locations": [{"source_file": "backend/app/institutional/comment_ai.py", "source_location": "L403"}, {"source_file": "backend/app/institutional/comment_ai.py", "source_location": "L409"}]}, {"source": "backend_app_institutional_comment_automation_worker_once", "target": "backend_app_institutional_workspace_primary", "locations": [{"source_file": "backend/app/institutional/comment_automation.py", "source_location": "L449"}, {"source_file": "backend/app/institutional/comment_automation.py", "source_location": "L453"}]}].
 
 Enlaces documento→código: 31, exclusivamente por rutas literales presentes en las fuentes. Dirección conservada mediante DiGraph. Graphify agrupa comunidades sobre una proyección no dirigida internamente; esto no cambia la dirección de las aristas exportadas.
 
@@ -34,85 +34,96 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 
 | Comunidad | Nodos | Cohesión |
 |---|---:|---:|
-| Gestión de campañas | 130 | 0.05879546809779368 |
-| Diagnóstico de listas | 66 | 0.059673659673659674 |
-| Eventos y recibos entrantes | 57 | 0.07330827067669173 |
-| Strict | 56 | 0.053246753246753244 |
-| grounded replies.py | 56 | 0.06103896103896104 |
-| Seguimiento comercial | 50 | 0.0783673469387755 |
+| Gestión de campañas | 125 | 0.06180645161290323 |
+| Eventos y recibos entrantes | 74 | 0.05405405405405406 |
+| Seguimiento comercial | 53 | 0.07547169811320754 |
+| Worker | 53 | 0.06894049346879536 |
+| domain.py | 48 | 0.07890070921985816 |
 | Becas opcionales y valor de | 46 | 0.05893719806763285 |
+| grounded replies.py | 39 | 0.09716599190283401 |
 | Avance comercial y exclusiones | 32 | 0.08064516129032258 |
-| Espacio institucional | 30 | 0.08505747126436781 |
-| Baja global y negociación con | 27 | 0.07407407407407407 |
+| .transaction() | 32 | 0.1431451612903226 |
+| Preferencias y exclusiones | 30 | 0.1103448275862069 |
+| workspace.py | 27 | 0.10826210826210826 |
 | Panel de mensajería masiva | 27 | 0.08547008547008547 |
 | Panel de campañas y seguimiento | 27 | 0.09401709401709402 |
 | Formularios, orientación de pago y | 25 | 0.11333333333333333 |
 | Seguimientos con beca activados sin | 25 | 0.11 |
+| test language complexity.py | 25 | 0.16666666666666666 |
 | siie preicfes.py | 25 | 0.23666666666666666 |
-| siie webhook.py | 25 | 0.14333333333333334 |
+| Espacio institucional | 25 | 0.09333333333333334 |
 | InboxPresentation.tsx | 25 | 0.10666666666666667 |
 | Guardado concurrente y baja expresa | 24 | 0.10869565217391304 |
 | Seguimientos con beca aprobados por | 23 | 0.1225296442687747 |
-| Workers | 22 | 0.1341991341991342 |
+| comment automation.py | 23 | 0.1541501976284585 |
+| whatsapp gemini.py | 23 | 0.17391304347826086 |
 | Seguimiento por tiempo y lista | 21 | 0.12857142857142856 |
+| Importación de prospectos | 21 | 0.13333333333333333 |
+| Strict | 21 | 0.10952380952380952 |
 | Seguimientos con beca desde campañas | 20 | 0.1368421052631579 |
+| Baja global y negociación con | 20 | 0.1 |
 | Evidencia posterior de seguimiento —27Nov2026 | 19 | 0.16374269005847952 |
-| Preferencias y exclusiones | 19 | 0.19883040935672514 |
-| Importación de prospectos | 19 | 0.15204678362573099 |
-| test siie environment finance.py | 19 | 0.14619883040935672 |
+| HTTPException | 19 | 0.19883040935672514 |
 | Tres seguimientos por avance activados | 18 | 0.1568627450980392 |
-| HTTPException | 18 | 0.2679738562091503 |
-| source() | 18 | 0.1568627450980392 |
+| language resilience.py | 18 | 0.17647058823529413 |
+| siie webhook.py | 18 | 0.16993464052287582 |
 | Inbox: remarketing e identidad de | 18 | 0.1111111111111111 |
-| whatsapp gemini.py | 17 | 0.18382352941176472 |
-| current() | 17 | 0.19852941176470587 |
+| generation.py | 17 | 0.15441176470588236 |
+| test siie environment finance.py | 17 | 0.16911764705882354 |
 | Precios recuperados, comentarios y escala | 17 | 0.125 |
 | Seguimiento y preferencias | 16 | 0.16666666666666666 |
 | Evidencia final de seguimiento desde | 16 | 0.19166666666666668 |
 | Entrega y listas de seguimiento | 16 | 0.175 |
 | Evidencia final de bloqueos y | 16 | 0.19166666666666668 |
+| siie api.py | 16 | 0.275 |
 | Bloqueos del servidor y prioridad | 16 | 0.19166666666666668 |
 | Contrato y límites SIIE | 16 | 0.14166666666666666 |
 | ChannelOperations.tsx | 16 | 0.14166666666666666 |
 | SiiePreicfes.tsx | 16 | 0.18333333333333332 |
 | Espacio institucional | 16 | 0.20833333333333334 |
-| program commercial.py | 15 | 0.17142857142857143 |
-| siie local.py | 15 | 0.20952380952380953 |
+| test language stages.py | 15 | 0.24761904761904763 |
 | siie preicfes client.py | 15 | 0.26666666666666666 |
+| test siie validation diagnostics.py | 15 | 0.24761904761904763 |
 | Continuidad del Inbox, voces y | 15 | 0.13333333333333333 |
 | Inbox: stickers, turnos pendientes y | 15 | 0.13333333333333333 |
 | Inbox: página acotada y recuperación | 15 | 0.13333333333333333 |
 | Evidencia agregada de baja global | 14 | 0.14285714285714285 |
+| current() | 13 | 0.23076923076923078 |
 | Información pendiente por programa — | 13 | 0.15384615384615385 |
 | Auditoría integral de fichas y | 13 | 0.1794871794871795 |
 | Importación del lote 2026 | 12 | 0.16666666666666666 |
-| Cursor | 12 | 0.25757575757575757 |
+| siie local.py | 12 | 0.2727272727272727 |
 | Duraciones, jornadas y herencia de | 12 | 0.16666666666666666 |
 | SIIE: diagnóstico mínimo de rechazos | 12 | 0.16666666666666666 |
 | Políticas de campañas | 11 | 0.2727272727272727 |
-| Registration | 11 | 0.32727272727272727 |
-| model config() | 10 | 0.37777777777777777 |
-| postgres sql() | 10 | 0.35555555555555557 |
-| test storage contention.py | 10 | 0.24444444444444444 |
+| AgentsPanel.tsx | 11 | 0.2545454545454545 |
+| ExtractedProgram | 10 | 0.2222222222222222 |
 | Motores por etapa | 10 | 0.2222222222222222 |
 | InboxDelivery.tsx | 10 | 0.24444444444444444 |
 | Campaña PRE-ICFES y destinos | 9 | 0.2222222222222222 |
+| program commercial.py | 9 | 0.3055555555555556 |
 | Piloto y recepción SIIE | 9 | 0.2222222222222222 |
+| Diagnóstico de listas | 9 | 0.2222222222222222 |
 | reply turns.py | 8 | 0.25 |
-| project() | 8 | 0.35714285714285715 |
 | Informe y consultas agregadas | 8 | 0.25 |
 | Horarios y costes | 8 | 0.25 |
+| install() | 7 | 0.38095238095238093 |
+| voice transcripts.py | 7 | 0.2857142857142857 |
+| LanguageResilience.tsx | 7 | 0.3333333333333333 |
 | readCoordinator.ts | 7 | 0.38095238095238093 |
+| Event | 6 | 0.4 |
 | Respuesta y entrada al Inbox | 6 | 0.3333333333333333 |
 | Ediciones y remitentes | 6 | 0.3333333333333333 |
 | Prospectos y promoción PRE-ICFES | 6 | 0.3333333333333333 |
 | Campañas por programa | 6 | 0.3333333333333333 |
 | Corte SIIE entorno y piloto | 6 | 0.3333333333333333 |
-| simulation route.py | 5 | 0.4 |
+| CommercialProfile | 5 | 0.4 |
 | Espera interna y continuidad | 5 | 0.5 |
 | Recuperación de respuestas | 5 | 0.4 |
+| Espacio institucional | 5 | 0.5 |
 | Cierre vigente de siete días | 4 | 0.6666666666666666 |
 | # P22 · Costo y | 4 | 0.5 |
+| Preferencias y exclusiones | 4 | 0.6666666666666666 |
 | Política de abono inicial | 4 | 0.5 |
 | Contención de almacenamiento | 4 | 0.5 |
 | Intereses en clases abiertas | 4 | 0.5 |
@@ -120,6 +131,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | BroadcastProspectSetup.tsx | 4 | 0.5 |
 | Métricas de campañas | 3 | 0.6666666666666666 |
 | Métricas de seguimiento | 3 | 0.6666666666666666 |
+| # P22 · Selección económica | 2 | 1.0 |
 | # SIIE: financiación y diagnóstico | 2 | 1.0 |
 | { | 2 | 1.0 |
 | Evidencia agregada SIIE Test | 1 | 1.0 |
@@ -136,21 +148,21 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
   {
     "id": "backend_app_institutional_siie_webhook_strict",
     "label": "Strict",
-    "degree": 33
+    "degree": 34
   },
   {
     "id": "backend_app_institutional_campaigns_key",
     "label": "key()",
+    "degree": 32
+  },
+  {
+    "id": "backend_app_institutional_campaign_runtime_guard",
+    "label": "guard()",
     "degree": 29
   },
   {
     "id": "docs_adaptation_followup_sequence_policy_20261127_document",
     "label": "Seguimiento por tiempo y lista No contactar —27Nov2026",
-    "degree": 29
-  },
-  {
-    "id": "global_optout_20261127_report_document",
-    "label": "Baja global y negociación con beneficios verificados — 27Nov2026",
     "degree": 29
   }
 ]
@@ -246,4 +258,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `679a66100a735cd5f013e78e638cdc5a81658082a2e836415e64ce74f4d64de6`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `2a790f601072a0ac772cb34aac8108162950336863fbbe4f64fe13e839d98f70`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
