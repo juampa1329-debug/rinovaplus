@@ -43,6 +43,7 @@ def apply(selection, route):
     if route["output_limit"]:
         config["max_tokens"] = min(config["max_tokens"], route["output_limit"])
     return {**selection, "configuration": config, "trial_temperature_supported": route.get("temperature_supported", True),
+            "trial_output_tokens_override": route.get("output_tokens_override"), "trial_output_limit": route["output_limit"],
             "trial_reasoning_effort": route.get("reasoning_effort"), "binding": digest([selection["binding"], route])}
 
 

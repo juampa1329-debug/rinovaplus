@@ -24,6 +24,7 @@ class LanguageResilience(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     enabled: bool = False
     fallback_on_timeout: bool = False
+    routing_mode: Literal["crm_stages", "turn_complexity"] = "crm_stages"
     primary: LanguageRoute | None = None
     opening: LanguageRoute | None = None
     opening_stage_keys: list[str] = Field(default_factory=list, max_length=100)
@@ -32,8 +33,10 @@ class LanguageResilience(BaseModel):
 
     @model_validator(mode="after")
     def unique(self):
-        if self.opening and (not self.primary or not self.opening_stage_keys):
+        if self.opening and (not self.primary or self.routing_mode == "crm_stages" and not self.opening_stage_keys):
             raise ValueError("language_opening_primary_and_stages_required")
+        if self.routing_mode == "turn_complexity" and not (self.primary and self.opening):
+            raise ValueError("language_complexity_models_required")
         if len(set(self.opening_stage_keys)) != len(self.opening_stage_keys) or any(
             not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", key)
             for key in self.opening_stage_keys

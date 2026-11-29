@@ -96,7 +96,7 @@ def test_trial_output_override_is_bounded_and_requires_an_isolated_route():
         asyncio.run(prepare(ai, request(output_tokens_override=2000)))
     assert len(calls) == 1
     with pytest.raises(ValidationError):
-        request(output_tokens_override=2001)
+        request(output_tokens_override=8001)
     with pytest.raises(ValidationError):
         SimulationRequest(agent_id=uuid4(), config_version=1, question="Hola", request_id=uuid4(), output_tokens_override=2000)
 

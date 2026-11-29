@@ -29,16 +29,14 @@ def snapshot(c, settings, *, turn=None, crm_stage=None, media_route=None, vision
               "fallback_on_timeout": policy.enabled and policy.fallback_on_timeout, "primary": None}
     if not policy.enabled:
         return result
-    from app.institutional.language_stages import choose
+    from app.institutional.language_stages import choose, backups
     primary, routing = choose(policy, turn, crm_stage)
     if media_route or vision_route:
         from app.modules.ai.domain.resilience import LanguageRoute
         primary = LanguageRoute.model_validate(media_route or vision_route)
         routing = {"source": "configured_media_engine", "route": "transcription" if media_route else "vision"}
     result["routing"] = routing
-    routes = list(policy.routes)
-    if primary and policy.primary and primary != policy.primary:
-        routes.insert(0, policy.primary)
+    routes = backups(policy, primary, interpretation=bool(media_route or vision_route))
     if media_route:
         # A text-fallback approval does not silently authorize forwarding raw
         # voice to another provider. Media stays with its selected destination.

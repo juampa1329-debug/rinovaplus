@@ -46,6 +46,15 @@ def choose(value, turn=None, crm_stage=None):
     if not value.enabled or not value.primary:
         return None, None
     phase = (turn or {}).get("turn_plan", {}).get("phase")
+    if value.routing_mode == "turn_complexity":
+        plan = (turn or {}).get("turn_plan", {})
+        routine = bool(value.opening and plan.get("model_complexity") == "routine")
+        return (value.opening if routine else value.primary), {
+            "source": "institutional_language_policy", "stage": (crm_stage or {}).get("key"),
+            "phase": phase, "route": "routine" if routine else "complex",
+            "routing_mode": value.routing_mode,
+            "complexity_reasons": plan.get("model_complexity_reasons", ["missing_turn_context"]),
+        }
     # The current question/whole pending turn overrides an early CRM stage.
     # Missing context and objections never downgrade to an opening model.
     opening = bool(value.opening and crm_stage and crm_stage.get("key") in value.opening_stage_keys
@@ -71,12 +80,27 @@ def configuration(config, route, backup=None, max_tokens=None):
 
 def compose(c, selected, configured, conversation=None):
     # Explicit P22 trials retain their exact model and do not alter production.
-    if "trial_temperature_supported" in selected:
-        return
     value = policy(configured["document"])
+    if "trial_temperature_supported" in selected:
+        maximum = selected.get("trial_output_tokens_override")
+        if maximum is None:
+            maximum = value.reply_max_tokens if value.enabled and value.primary else selected["configuration"]["max_tokens"]
+        if selected.get("trial_output_limit"):
+            maximum = min(maximum, selected["trial_output_limit"])
+        selected["configuration"] = {**selected["configuration"], "max_tokens": maximum}
+        selected["binding"] = digest([selected.get("binding"), "trial_effective_output", maximum])
+        return
     route, trace = choose(value, getattr(c, "agent_turn_policy", None), stage(c, conversation) if value.opening else None)
     if route:
-        backup = value.primary if route != value.primary else next(iter(value.routes), None)
+        backup = next(iter(backups(value, route)), None)
         selected["configuration"] = configuration(selected["configuration"], route, backup, value.reply_max_tokens)
         selected["language_routing"] = trace
         selected["binding"] = digest([selected.get("binding"), route.model_dump(), trace])
+
+
+def backups(value, route, *, interpretation=False):
+    routes = list(value.routes)
+    if route and value.primary and route != value.primary and (interpretation or value.routing_mode == "crm_stages"):
+        routes.insert(0, value.primary)
+    return [candidate for index, candidate in enumerate(routes)
+            if candidate != route and candidate not in routes[:index]]

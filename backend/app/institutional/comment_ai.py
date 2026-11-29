@@ -267,7 +267,8 @@ class Drafts:
                 raise HTTPException(409, "comment_changed_or_deleted")
             configured = setting(c, self.settings, "ai")
             ai = configured["document"]
-            backup = language_resilience.snapshot(c, self.settings)
+            from app.modules.agents.skill_policy import turn_plan
+            backup = language_resilience.snapshot(c, self.settings, turn={"turn_plan": turn_plan(comment["Body"], public=True)})
             central = backup.get("primary")
             if central:
                 ai = {**ai, "provider": central["provider"], "model": central["model"]}

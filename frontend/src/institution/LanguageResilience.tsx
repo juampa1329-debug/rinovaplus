@@ -17,6 +17,7 @@ type Route = {
 export type LanguagePolicy = {
   enabled: boolean;
   fallback_on_timeout?: boolean;
+  routing_mode?: "crm_stages" | "turn_complexity";
   primary?: Route | null;
   opening?: Route | null;
   opening_stage_keys?: string[];
@@ -72,6 +73,7 @@ export function LanguageResilience({
   onSave?: () => Promise<void>;
 }) {
   const policy = (value ?? { enabled: false, routes: [] }) as LanguagePolicy;
+  const byComplexity = policy.routing_mode === "turn_complexity";
   const update = (index: number, patch: Partial<Route>) =>
     onChange({
       ...policy,
@@ -121,7 +123,11 @@ export function LanguageResilience({
       </label>
       {policy.primary && (
         <fieldset>
-          <legend>Principal de conversaciones</legend>
+          <legend>
+            {byComplexity
+              ? "Modelo para casos complejos"
+              : "Principal de conversaciones"}
+          </legend>
           <SelectField
             id="language-primary-provider"
             label="Proveedor principal de conversaciones"
@@ -205,6 +211,24 @@ export function LanguageResilience({
       )}
       {policy.primary && (
         <>
+          <SelectField
+            id="language-routing-mode"
+            label="Selección del modelo de conversación"
+            value={policy.routing_mode ?? "crm_stages"}
+            options={[
+              { value: "crm_stages", label: "Por etapas CRM de apertura" },
+              {
+                value: "turn_complexity",
+                label: "Por complejidad de la consulta",
+              },
+            ]}
+            onChange={(e) =>
+              onChange({
+                ...policy,
+                routing_mode: e.target.value as LanguagePolicy["routing_mode"],
+              })
+            }
+          />
           <Field
             id="language-reply-tokens"
             label="Máximo de tokens por respuesta de los agentes"
@@ -241,11 +265,17 @@ export function LanguageResilience({
                 })
               }
             />
-            Usar otro modelo para apertura y orientación
+            {byComplexity
+              ? "Usar otro modelo para consultas habituales"
+              : "Usar otro modelo para apertura y orientación"}
           </label>
           {policy.opening && (
             <fieldset>
-              <legend>Modelo de apertura</legend>
+              <legend>
+                {byComplexity
+                  ? "Modelo para consultas habituales"
+                  : "Modelo de apertura"}
+              </legend>
               <SelectField
                 id="language-opening-provider"
                 label="Proveedor de apertura"
@@ -264,7 +294,11 @@ export function LanguageResilience({
               />
               <LiveModelSelect
                 id="language-opening-model"
-                label="Modelo de apertura y orientación"
+                label={
+                  byComplexity
+                    ? "Modelo para consultas habituales"
+                    : "Modelo de apertura y orientación"
+                }
                 category="text"
                 provider={policy.opening.provider}
                 value={policy.opening.model}
@@ -291,14 +325,28 @@ export function LanguageResilience({
                 USD/millón. Salida: {policy.opening.output_usd_per_million}{" "}
                 USD/millón. Se cargan al elegir el modelo.
               </p>
-              <OpeningStages policy={policy} onChange={onChange} />
-              <p>
-                Financiación, objeciones, cierre y seguimiento usan el principal
-                comercial, incluso si la ficha aún está en una etapa inicial. Si
-                falla la apertura, se intenta el principal comercial y después
-                sus respaldos. Todas las rutas conservan las mismas skills y
-                memoria.
-              </p>
+              {!byComplexity && (
+                <OpeningStages policy={policy} onChange={onChange} />
+              )}
+              {byComplexity ? (
+                <p>
+                  Saludos, información del programa, precios publicados e
+                  inscripción usan el modelo habitual en cualquier etapa.
+                  Objeciones, comparaciones, ajustes financieros y
+                  contradicciones usan el modelo complejo. Si falta contexto de
+                  la consulta, se usa el complejo. Ambos pasan directamente a
+                  los respaldos indicados abajo y conservan las mismas skills y
+                  memoria.
+                </p>
+              ) : (
+                <p>
+                  Financiación, objeciones, cierre y seguimiento usan el
+                  principal comercial, incluso si la ficha aún está en una etapa
+                  inicial. Si falla la apertura, se intenta el principal
+                  comercial y después sus respaldos. Todas las rutas conservan
+                  las mismas skills y memoria.
+                </p>
+              )}
             </fieldset>
           )}
         </>
@@ -324,7 +372,9 @@ export function LanguageResilience({
       <p>
         Orden de preferencia:{" "}
         {policy.primary
-          ? "primero el principal elegido aquí"
+          ? byComplexity
+            ? "primero el modelo elegido según la consulta"
+            : "primero el principal elegido aquí"
           : "primero el modelo del agente"}
         , después esta lista. Aplica a texto y audio ya transcrito. La
         interpretación de audio usa el modelo de audio elegido en APIs y

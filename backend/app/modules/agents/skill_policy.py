@@ -72,7 +72,16 @@ def turn_plan(question, *, has_history=False, public=False):
                        or re.fullmatch(r"\W*hablar\s+con\s+juan\s+pablo\W*", current))
     phase = "objection" if objection else "financial" if financial else "comparison" if comparison else "next_step" if commitment else "specific_information" if detail else "value_alignment" if goal else "orientation" if orientation or not has_history else "continue"
     price_objection = bool(re.search(r"caro|costoso|barat|presupuesto|plata|dinero|no puedo pagar", current))
+    # Fixed routing signals, never customer-supplied model IDs or permissions.
+    # Standard prices and enrolment steps are routine; negotiation is not.
+    complexity = [key for key, matches in (
+        ("objection", objection), ("comparison", comparison),
+        ("financial_exception", bool(re.search(r"reajust|renegoci|(?:cambi|modific|baj|reduc).{0,30}(?:cuota|plan|pago)|(?:abon|pag).{0,25}(?:mas|mayor)|(?:cuota|pago).{0,25}(?:diferente|especial)", current))),
+        ("contradiction", bool(re.search(r"me dij|me habian dicho|antes dij|no coincide|contradic|equivoc|no entiendo|reclam|queja", current))),
+    ) if matches]
     return {"phase": phase, "money_relevant": financial or commitment or price_objection,
+            "model_complexity": "complex" if complexity else "routine",
+            "model_complexity_reasons": complexity,
             "possible_cost_scope_ambiguity": cost_scope_ambiguity,
             "preserve_program_interest": comparison or objection,
             "retrieval_targets": ["presentation", "duration", "certification", "career_outcomes"] if phase == "orientation" else
@@ -117,6 +126,9 @@ def for_turn(question, *, history=(), public=False, simulation_focus=None):
             plan = {**plan, "money_relevant": True, "financial_continuity": True}
             active.update({"pricing", "deal-value-calc"})
             reasons.append("financial_continuity")
+        if prior and prior["model_complexity"] == "complex":
+            plan = {**plan, "model_complexity": "complex",
+                    "model_complexity_reasons": ["complex_continuity"]}
     manual = consultative_manual.select(question, plan["phase"])
     for reason, pattern, skills in GROUPS:
         if reason == "pricing" and not plan["money_relevant"]:

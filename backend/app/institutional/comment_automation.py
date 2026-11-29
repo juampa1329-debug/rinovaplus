@@ -275,7 +275,8 @@ class Worker:
                 item, ai, text, reply = current(c, settings, integration, data)
                 adapter, _ = provider_account(c, settings, item)
                 document = ai["document"]
-                backup = language_resilience.snapshot(c, settings)
+                from app.modules.agents.skill_policy import turn_plan
+                backup = language_resilience.snapshot(c, settings, turn={"turn_plan": turn_plan(text, public=True)})
                 from app.institutional.language_stages import capability_route
                 configured_vision = capability_route(document, "vision")
                 vision_backup = language_resilience.snapshot(c, settings, vision_route=configured_vision.model_dump()) if configured_vision else backup

@@ -2064,11 +2064,12 @@ export function AgentsPanel() {
                             options={[
                               {
                                 value: "0",
-                                label: "Usar límite publicado del agente",
+                                label: "Usar límite efectivo del motor",
                               },
                               { value: "700", label: "700 tokens" },
                               { value: "1500", label: "1500 tokens" },
                               { value: "2000", label: "2000 tokens" },
+                              { value: "4000", label: "4000 tokens" },
                             ]}
                             onChange={(e) => {
                               setSimulationTokens(Number(e.target.value));

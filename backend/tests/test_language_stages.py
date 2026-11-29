@@ -87,7 +87,7 @@ def test_general_and_specialists_inherit_without_changing_prompts_or_trials(monk
         assert effective["fallback_model"] == "anthropic/commercial"
     trial = {"trial_temperature_supported": True, "configuration": config}
     stages.compose(cursor, trial, {"document": {"language_resilience": document()}})
-    assert trial["configuration"] == config
+    assert trial["configuration"] == {**config, "max_tokens": 4000}
 
 
 def test_openrouter_text_does_not_require_gemini_key_or_profile_model(monkeypatch):

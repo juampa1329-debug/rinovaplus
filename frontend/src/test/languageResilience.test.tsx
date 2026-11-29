@@ -2,6 +2,45 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { LanguageResilience } from "../institution/LanguageResilience";
 
+it("selects complexity routing without saving, hiding only the legacy stage filter", () => {
+  const change = vi.fn(),
+    save = vi.fn(async () => {});
+  const route = {
+    provider: "openrouter" as const,
+    model: "fixture",
+    input_usd_per_million: 1,
+    output_usd_per_million: 2,
+  };
+  const policy = {
+    enabled: true,
+    primary: route,
+    opening: route,
+    opening_stage_keys: ["nuevo"],
+    routes: [{ ...route, model: "backup" }],
+    reply_max_tokens: 4000,
+  };
+  const { rerender } = render(
+    <LanguageResilience value={policy} onChange={change} onSave={save} />,
+  );
+  fireEvent.change(
+    screen.getByLabelText("Selección del modelo de conversación"),
+    { target: { value: "turn_complexity" } },
+  );
+  const next = change.mock.lastCall![0];
+  expect(next).toEqual({ ...policy, routing_mode: "turn_complexity" });
+  rerender(<LanguageResilience value={next} onChange={change} onSave={save} />);
+  expect(
+    screen.queryByRole("checkbox", { name: "Nuevo" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByLabelText("Modelo para consultas habituales"),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/precios publicados e inscripción/),
+  ).toBeInTheDocument();
+  expect(save).not.toHaveBeenCalled();
+});
+
 vi.mock("../modules/crm-configuration/hooks/useCrmConfiguration", () => ({
   useCrmConfiguration: () => ({
     ready: true,
