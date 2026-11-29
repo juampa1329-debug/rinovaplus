@@ -748,5 +748,45 @@
     "mtime": 1795890060.1297693,
     "ast_hash": "b0ad8f482521f5719fae718d38bf2c48",
     "semantic_hash": "b0ad8f482521f5719fae718d38bf2c48"
+  },
+  "backend/app/institutional/language_stages.py": {
+    "mtime": 1795658850.8006372,
+    "ast_hash": "7c261e6987a35ba9e15ad1a52d7d274c",
+    "semantic_hash": "7c261e6987a35ba9e15ad1a52d7d274c"
+  },
+  "backend/app/modules/agents/generation.py": {
+    "mtime": 1795755090.828881,
+    "ast_hash": "f21a332befc13085a7b34cf8827799c3",
+    "semantic_hash": "f21a332befc13085a7b34cf8827799c3"
+  },
+  "backend/app/modules/agents/simulation_route.py": {
+    "mtime": 1795309772.8668315,
+    "ast_hash": "df834955a25b52a2638322fd5f4e4d1b",
+    "semantic_hash": "df834955a25b52a2638322fd5f4e4d1b"
+  },
+  "backend/app/modules/ai/infrastructure/openrouter.py": {
+    "mtime": 1795309718.883818,
+    "ast_hash": "bc3b71c7d51b027b88a438e6908267ed",
+    "semantic_hash": "bc3b71c7d51b027b88a438e6908267ed"
+  },
+  "artifacts/live/p22-full-context-cost-20261128.json": {
+    "mtime": 1795912911.117537,
+    "ast_hash": "3cded9126ff0fb772fb1d0aefe3a0088",
+    "semantic_hash": "3cded9126ff0fb772fb1d0aefe3a0088"
+  },
+  "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md": {
+    "mtime": 1795912793.7106729,
+    "ast_hash": "9f755c66e5bf033b7265e31893a0f5d6",
+    "semantic_hash": "9f755c66e5bf033b7265e31893a0f5d6"
+  },
+  "docs/adaptation/P22_MODEL_CANDIDATES.md": {
+    "mtime": 1795912794.3890154,
+    "ast_hash": "3e72f1893c16a0a52b94a94ad6f2c150",
+    "semantic_hash": "3e72f1893c16a0a52b94a94ad6f2c150"
+  },
+  "docs/adaptation/P23_SIIE_REGISTRATION.md": {
+    "mtime": 1795912326.693385,
+    "ast_hash": "3556a6427341a7fa63b1dba2bd66c438",
+    "semantic_hash": "3556a6427341a7fa63b1dba2bd66c438"
   }
 }

@@ -1,5 +1,13 @@
 # P23 · Aspirantes, inscripción y documentos desde RinovaPlus
 
+## Corte vigente · 28 de noviembre de 2026
+
+El titular aplaza la revisión del equipo SIIE al lunes **30 de noviembre de 2026** porque no está disponible durante el fin de semana. El piloto existente conserva webhook recibido, corroboración de identidad y referencias, vínculo WhatsApp revisado y plan financiado asignado con cuatro cuotas. La emisión única del volante del abono fue rechazada por SIIE con HTTP 422; PDF y entrega al chat siguen pendientes. No repetir inscripción, webhook, asignación ni emisión mientras el desarrollador revisa el código/campo del validador y concilia la solicitud original. Escrituras temporales desactivadas, pasarela sin llamadas y chat en Humano.
+
+La instrucción exacta con las referencias originales quedó en el archivo privado entregado al desarrollador. La diferencia entre calendario de Test y vigencia promocional no se corrigió inventando fechas. Ver [resultado nativo y diagnóstico financiero](SIIE_QUOTE_READINESS_20261128.md). **0/9 criterios aceptados**; no se marca el piloto completo. Los párrafos siguientes conservan los cortes históricos y no sustituyen este estado vigente.
+
+## Preparación e historia
+
 Estado: preparación publicada, en validación, **0/9 criterios aceptados**. La planificación original del 24 de noviembre tenía 0/7; el 25 se añaden webhook/clasificación y el piloto de volante PRE-ICFES. Los siete criterios originales se conservan. Las aceptaciones de P16 y otras fases no cambian.
 
 25 de noviembre: preparación publicada con cuatro rutas de clave única, borradores cifrados, once secciones, revisión final, documentos con límites/firma y reserva duradera antes de POST. Una respuesta desconocida bloquea repetición automática. Receptor firmado y clasificación de origen SIIE con exclusión de promociones para inscritos en selección y despacho; coincidencias de teléfono requieren revisión. Lecturas reales verificadas: ofertas PRE-ICFES, seis tipos de documento y dos requisitos; corrección de `archivoExistente=null` comprobada. CRM: SIIE cero antes de eventos y Excel 772; nueve procesos Al día. La cédula ya es requerida en el formulario de preinscripción; `idPreinscripcion` conserva la referencia técnica, no sustituye su corroboración. Ver [comprobaciones y límites](P23_SIIE_IMPLEMENTATION_20261125.md) y [contrato para el desarrollador de SIIE](SIIE_WEBHOOK_CONTRACT_V1.md).

@@ -1697,6 +1697,257 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_language_stages",
+      "label": "language_stages.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_policy",
+      "label": "policy()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_capability_route",
+      "label": "capability_route()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_stage",
+      "label": "stage()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_choose",
+      "label": "choose()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_configuration",
+      "label": "configuration()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L60",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_compose",
+      "label": "compose()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L72",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_rationale_1",
+      "label": "Central model inheritance; program skills and authority remain on the agent.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_language_stages_rationale_15",
+      "label": "An explicitly selected interpretation model, independent of sales stage.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation",
+      "label": "generation.py",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_simulation_schema",
+      "label": "simulation_schema()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_provider_options",
+      "label": "provider_options()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L31",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_validate_selection",
+      "label": "validate_selection()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L87",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_require_provider",
+      "label": "require_provider()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L115",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_complete",
+      "label": "complete()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L127",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_rationale_1",
+      "label": "Reuse configured model catalogs and the provider gateway without discovery.",
+      "file_type": "rationale",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_rationale_32",
+      "label": "Read metadata only; never call load_models or a provider endpoint.",
+      "file_type": "rationale",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_generation_rationale_128",
+      "label": "Use explicit primary/fallback routes; uncertain POSTs are never repeated.",
+      "file_type": "rationale",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_simulation_route",
+      "label": "simulation_route.py",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_simulation_route_prepare",
+      "label": "prepare()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_simulation_route_apply",
+      "label": "apply()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_simulation_route_check_context",
+      "label": "check_context()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_agents_simulation_route_rationale_1",
+      "label": "An explicit model trial never edits the published agent or grants permissions.",
+      "file_type": "rationale",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter",
+      "label": "openrouter.py",
+      "file_type": "code",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter_retry_delay",
+      "label": "retry_delay()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "label": "OpenRouterClient",
+      "file_type": "code",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_complete",
+      "label": ".complete()",
+      "file_type": "code",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_modules_ai_infrastructure_openrouter_rationale_1",
+      "label": "Bounded OpenRouter chat adapter; no tools, redirects or implicit activation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_institution_diagnosticsworkspace",
       "label": "DiagnosticsWorkspace.tsx",
       "file_type": "code",
@@ -16067,6 +16318,42 @@
       "source_location": "Línea 1",
       "rationale": "{\n  \"cut\": \"2026-11-28 America/Bogota\",\n  \"implementation\": \"4ed3253\",\n  \"earlier_implementations\": [\"9ef531f\", \"a62d892\"],\n  \"requested_test_mode\": \"FINANCIADO\",\n  \"previous_live_plan_assignment\": false,\n  \"get_plan_sends_mode_or_plan_id\": false,\n  \"safe_diagnostics_only\": true,\n  \"unconfigured_response_removes_cached_quote\": true,\n  \"source_readiness_guards_unchanged\": true,\n  \"backend_selected_passed\": 118,\n  \"new_backend_cases\": 10,\n  \"frontend_selected_passed\": 15,\n  \"typecheck_passed\": true,\n  \"modified_eslint_passed\": true,\n  \"ruff_E9_F_passed\": true,\n  \"institutional_build_passed\": true,\n  \"full_suite_green_claimed\": false,\n  \"deployment\": { \"backend\": \"mzugcxcmsll0emmhxrvfv6ub\", \"state\": \"rollout_completed\", \"healthy_utc\": \"2026-11-28T18:15:28Z\", \"rollout_utc\": \"2026-11-28T18:15:39Z\", \"backend_duration_seconds\": 267, \"frontend\": \"kbqqjolqna5tludmoqfshwa1\", \"frontend_success_duration_seconds\": 51 },\n  \"earlier_readiness_deployment\": { \"backend\": \"p8z3ykszfrismgcl9tgt0obo\", \"healthy_utc\": \"2026-11-28T17:58:07Z\", \"rollout_utc\": \"2026-11-28T17:58:25Z\", \"frontend\": \"hs5o1lc8ubturhilldrlkv8q\", \"frontend_success_duration_seconds\": 47 },\n  \"native_quote_diagnostics_verified\": false,\n  \"native_assignable_quote_verified\": true,\n  \"native_readiness\": { \"can_assign\": true, \"requires_configuration\": false, \"reported_options\": 2, \"financed_options\": 1, \"cash_options\": 1 },\n  \"authentic_plan_and_installment_choices_received\": true,\n  \"native_choice_picker_verified\": true,\n  \"financed_assignment_confirmed\": true,\n  \"native_assigned_installments\": 4,\n  \"order_result\": \"rejected\",\n  \"order_http_status\": 422,\n  \"order_source_validator_code_captured\": false,\n  \"saved_outcome_history_verified\": true,\n  \"saved_outcomes\": [ { \"kind\": \"binding\", \"http_status\": 200, \"state\": \"confirmed\" }, { \"kind\": \"assign\", \"http_status\": 200, \"state\": \"confirmed\" }, { \"kind\": \"order\", \"http_status\": 422, \"state\": \"rejected\" } ],\n  \"new_siie_business_posts\": 2,\n  \"new_assignment_posts\": 1,\n  \"new_order_posts\": 1,\n  \"post_replays\": 0,\n  \"new_pdf_messages\": 0,\n  \"new_manual_quote_messages\": 1,\n  \"manual_quote_delivery_state\": \"read\",\n  \"temporary_writes_disabled_again\": true,\n  \"new_payments_or_gateway_calls\": 0,\n  \"phase_acceptances_changed\": false,\n  \"contains_customer_identifiers_or_payloads\": false\n}\n",
       "_origin": "semantic"
+    },
+    {
+      "id": "p22_full_context_cost_20261128_doc0",
+      "label": "# P22 · Costo y calidad con el contexto completo · 28 de noviembre de 2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
+      "source_location": "Línea 1",
+      "rationale": "# P22 · Costo y calidad con el contexto completo · 28 de noviembre de 2026\n\n## Resultado y recomendación\n\nSe compararon cuatro modelos de OpenRouter en el simulador nativo de RinovaPlus: seis situaciones por modelo, 24 inferencias, 23 respuestas válidas y una salida incompleta. Costo estimado de la matriz: **USD 0,6367137**, incluyendo los tokens reportados del intento incompleto. Un ensayo diagnóstico adicional terminó usando el límite heredado de 700, no los 4.000 pretendidos, y también se truncó: USD 0,0030848. **Total de este trabajo: 25 inferencias, 23 respuestas válidas y dos truncaciones, USD 0,6397985 estimados.** El ensayo de 700 queda fuera de la comparación equilibrada. La configuración productiva, sus respaldos, las fichas y las voces se conservaron. Ninguna muestra se envió a clientes ni escribió su ficha CRM.\n\nPara el siguiente piloto se recomienda **Gemini 3.8 Flash de pago por OpenRouter como candidato de atención habitual**, con Sonnet 4.6 reservado a negociación difícil, contradicciones y excepciones que realmente lo justifiquen. No se recomienda sustituir todo por Haiku 4.5: en esta ronda costó más que Flash y cometió dos defectos de instrucciones. **Haiku 5.5** es un candidato económico importante para una prueba adicional de respuestas breves y estructura completa; su menor costo vino acompañado de una truncación y mayor extensión. Ninguna elección queda activada por este informe.\n\nEsta es una recomendación a partir de seis casos, no una demostración de conversión, superioridad universal o cobertura de todos los programas/canales. La fase mantiene 3/5 hitos técnicos trabajados y 0/5 aceptaciones comerciales. La elección del titular, el cambio revisado de rutas y el piloto con reversión siguen pendientes.\n\n## El contexto sí se probó completo\n\nEl titular estima unos 18.000–20.000 tokens por turno. La consulta de apertura real de esta ronda contenía 64.250 caracteres: 41.152 de instrucciones de sistema, 22.996 de contexto de referencia y 102 de pregunta. Se conservaron las fuentes actuales, el especialista guardado, la política `cbn-sales-skills-v8`, el manual `cbn-consultative-manual-v1` y las guías completas pertinentes, incluidas memoria, grafo, continuidad, revisión y persuasión. La biblioteca conserva 37 skills disponibles; no significa que se inserten completas las 37 en cada turno. Las consultas seleccionaron siete u ocho guías completas.\n\nSe comparó literalmente el contenido de los mensajes de cada preflight entre los cuatro modelos; coincidió en los seis casos. No se construyó un contexto abreviado para favorecer a los modelos económicos. Los proveedores tokenizan el mismo contenido de manera distinta:\n\n| Modelo | Entrada reportada, mínimo–máximo de los seis intentos |\n|---|---:|\n| Haiku 4.5 | 19.599–22.520 tokens |\n| Gemini 3.8 Flash | 15.913–18.329 tokens |\n| Sonnet 4.6 | 19.600–22.521 tokens |\n| Haiku 5.5 | 26.782–30.508 tokens |\n\nLos casos usaron Barismo/Bartender v3, Software v2, PRE-ICFES v3 y Turismo v2. Apertura y financiación reservaron 1.500 tokens de salida; objeción, continuidad, PRE-ICFES y consulta sencilla reservaron 2.000. Cada modelo recibió el mismo límite dentro de cada caso. Haiku 5.5 omitió temperatura; se usó razonamiento `low` sólo cuando el catálogo lo admitía. La gramática JSON compatible con Claude difiere en descripciones de límites, manteniendo la validación lógica común. El generador agrega el mismo recordatorio de contrato de simulación. No se afirma identidad de tokenización, muestreo o gramática entre proveedores.\n\nLos historiales fueron ficticios y se conservaron entre modelos. La lectura de nombre/ciudad/objetivo demuestra continuidad en el contexto suministrado; no acredita un nuevo traspaso automático entre especialistas, memoria persistida, una transferencia a Humano ni entrega al canal. Los estados Humano y No contactar conservan sus controles independientes en el backend.\n\n## Costo, tiempo y extensión\n\n| Modelo | Válidas/intentos | Total USD | USD por intento | Generación media | Palabras medias de respuestas válidas |\n|---|---:|---:|---:|---:|---:|\n| Sonnet 4.6 | 6/6 | 0,403188 | 0,067198 | 12,78 s | 131,7 |\n| Haiku 4.5 | 6/6 | 0,132670 | 0,022112 | 5,08 s | 127,5 |\n| Gemini 3.8 Flash | 6/6 | 0,081858 | 0,013643 | 5,62 s | 124,8 |\n| Haiku 5.5 | 5/6 | 0,0189977 | 0,003166 | 5,20 s | 169,0 |\n\nHaiku 5.5 cuesta USD 0,003800 por respuesta válida si se distribuye también el intento fallido de la matriz entre las cinco completas. No se lo presenta como seis respuestas entregadas. La muestra financiera falló con 27.348 tokens de entrada y 1.500 de salida; Actividad conservó 8.882 ms y aproximadamente USD 0,003485. No se repitió automáticamente esa inferencia. Los casos posteriores, distintos y con límite 2.000 para los cuatro modelos, finalizaron; eso no demuestra que la misma pregunta financiera pase con 2.000 ni que aumentar el límite garantice estructura válida. El diagnóstico posterior de 700 conserva su propio resultado y costo, separado de esta tabla.\n\nLas tarifas autenticadas fueron entrada/salida por millón: Sonnet 4.6 **3/15**, Haiku 4.5 **1/5**, Flash 3.8 **0,75/3,75** y Haiku 5.5 **0,10/0,50**. Las fichas públicas coinciden: [Sonnet](https://openrouter.ai/anthropic/claude-sonnet-4.6), [Haiku 4.5](https://openrouter.ai/anthropic/claude-haiku-4.5), [Flash](https://openrouter.ai/google/gemini-3.8-flash), [Haiku 5.5](https://openrouter.ai/anthropic/claude-haiku-5.5). Flash muestra una tarifa promocional; revalidarla antes del piloto y conservar los controles de precio.\n\nEstos importes son tokens reportados × tarifas del catálogo, **no factura ni lectura del saldo real**. El adaptador conserva totales de entrada/salida, pero descarta el desglose de caché, costo facturado y razonamiento que pudiera devolver OpenRouter. No se han conciliado descuentos ni sobrecostos. Se excluyen Meta, ASR, ElevenLabs, infraestructura y costos de otras conversaciones. Los tiempos son del generador, sin espera de 60 segundos, SQL, pausas ni entrega. Una muestra por caso no estima p95, disponibilidad o tasa de fallos general.\n\nLos vencimientos del observador del navegador se resolvieron leyendo el mismo resultado, sin repetir la generación. Las truncaciones de Haiku 5.5 son resultados del proveedor distintos de esos vencimientos de observación. Los 25 intentos tuvieron contadores disponibles; no se registra un nuevo intento con consumo desconocido.\n\n### Comprobación adicional: «usar límite publicado» no equivale al máximo operativo\n\nPara verificar el fallo con el máximo productivo se seleccionó «Usar límite publicado del agente». El preflight devolvió **700**, mientras el motor institucional observado es de **4.000**. La inferencia se inició antes de detenerla por esa diferencia y volvió a truncarse: 27.348 tokens de entrada, 700 de salida, 4.555 ms y USD 0,0030848 estimados. Se recuperaron los contadores en Actividad; no se volvió a generar ni se cambió el agente. Este ensayo no valida el comportamiento con 4.000 y no se mezcla con los seis casos por modelo.\n\nLa causa en el código es la herencia del simulador explícito: `simulation_route.apply` conserva el `max_tokens` propio antiguo cuando se omite `output_tokens_override`; `language_stages.compose` preserva la ruta explícita y retorna antes de aplicar el motor central. El selector ofrece sólo 700, 1.500, 2.000 o el valor propio guardado. La interfaz del agente muestra el máximo operativo heredado, por lo que las dos interpretaciones de «publicado» resultan confusas. No se modificó ese comportamiento en este trabajo de análisis. Antes del piloto debe aclararse el límite efectivo y habilitarse un ensayo aislado de 4.000 con sus controles; no se ha demostrado que Haiku 5.5 falle con el límite productivo.\n\n## Qué vendió mejor y qué falló\n\n| Situación | Hallazgos revisados |\n|---|---|\n| Apertura y emprendimiento | Los cuatro respondieron dos semestres y conectaron contenidos con el negocio. Flash fue breve y preguntó por el concepto de negocio. Haiku 5.5 omitió la beca en esta apertura y añadió cautelas y horario no pedidos. Ninguno asegura una venta. |\n| Financiación de Barismo | Haiku 4.5, Flash y Sonnet conservaron abono mínimo, tres cuotas, calendario, alcance semestral y beca opcional. Flash y Sonnet explicaron el margen hasta marzo. Haiku 5.5 no completó el JSON con 1.500 tokens. |\n| Precio caro, sin cambiar de carrera | Haiku 4.5 mostró «Plan A1», prohibido en la conversación, y propuso un abono mayor a quien ya dijo que le cuesta reunir el menor. Flash mantuvo la cafetería y la beca, preguntó cuánto podría aportar y dejó cualquier reajuste a Tesorería sin aprobarlo. Sonnet delimitó el mínimo pero volvió a preguntar por una dificultad ya explicada. Haiku 5.5 repitió la financiación sin la beca y añadió dudas de vigencia. |\n| Cambio Barismo → Software | Los cuatro hablaron de la carrera de Software, sin convertirla en una herramienta de cafetería. Flash, Sonnet y Haiku 5.5 recuperaron Alex, Santa Marta y vender apps. Haiku 4.5 omitió la ciudad pese a pedirse. Flash contestó en 85 palabras; Haiku 5.5 en 264, con detalles y advertencias no necesarios. No es una prueba de escritura en CRM. |\n| PRE-ICFES | Las cuatro respuestas completas de este caso mantuvieron grados 10/11, inicio 13/02/2027, G2 sábados 13–18, precios, cuotas, 120 horas presenciales, banco de más de 5.000 preguntas y tutor 24/7. Los modelos reprodujeron la fecha del abono existente en la ficha; no se alteró para igualarla a la vigencia de contado. |\n| Dirección y teléfono | Los cuatro acertaron Avenida del Libertador #13-45 y la línea de llamadas. Sonnet contestó en 31 palabras pero recibió 20.706 tokens: USD 0,064233. Flash recibió 17.151: USD 0,013681. Haiku 4.5: USD 0,021350; Haiku 5.5: USD 0,002888. Todos añadieron también WhatsApp, aunque se habían pedido sólo dirección y llamadas. |\n\nNo se asigna un porcentaje ficticio de calidad o conversión. Para esta muestra, Flash ofrece el mejor equilibrio entre costo, memoria explícita y conversación comercial. Sonnet sigue teniendo utilidad en argumentación, pero no justifica por sí solo usarlo para cualquier consulta corta. Haiku 5.5 tiene una tarifa muy atractiva, aunque requiere calibrar brevedad y razonamiento/estructura en una nueva prueba aislada.\n\n## Por qué Sonnet está atendiendo preguntas sencillas\n\nLa configuración nativa observada es IA v40: Flash 3.8 para apertura en **Nuevo y Calificación**; Sonnet 4.6 como principal comercial; Sonnet 5.5 como respaldo; máximo de agentes 4.000 tokens. Audio entrante: Flash 3.8; imágenes: Sonnet 4.6. ElevenLabs sigue generando la voz saliente.\n\n`backend/app/institutional/language_stages.py::choose` exige simultáneamente una etapa inicial permitida, fase `orientation`, `specific_information` o `value_alignment`, y ausencia de motivos comerciales. Precios, objeciones, comparación, cierre, seguimiento y escalamiento van al principal aunque la etapa siga en Nuevo. Cualquier etapa posterior o contexto de etapa ausente también cae en el principal.\n\nLa comprobación local con las funciones reales y datos sintéticos reprodujo ocho ejemplos, sin llamar modelos ni escribir configuración. «Hola» sin historial en Nuevo usa Flash; «Hola» o «Gracias» con historial pasan a fase `continue` y usan Sonnet. La consulta sencilla de dirección con historial también usa Sonnet en Calificación. «Cuánto dura» usa Flash en Nuevo, pero Sonnet en Programa definido. Una consulta financiera usa Sonnet incluso en Nuevo. Estos ejemplos explican la decisión del código; no son un censo de tráfico real ni prueban qué porcentaje de gasto tiene cada causa.\n\nLa ruta es conservadora y demasiado amplia para el objetivo económico actual: «comercial» no distingue entre consultar un precio aprobado y negociar una excepción compleja. Las skills y las fichas no exigen ese modelo concreto; se ensamblan independientemente y los cuatro candidatos las recibieron.\n\n## Qué optimizar antes de gastar más\n\n1. **Instrumentar costo real por intento.** Conservar de forma acotada costo, caché leída/escrita y razonamiento; separar reserva de presupuesto, estimación y factura. Medir conversaciones, imágenes, transcripción, comentarios, respaldos y recuperaciones por separado, sin cuerpos ni datos privados. Hoy no hay base para atribuir todo el saldo a los agentes de texto.\n2. **Probar caché del contexto estable.** El cliente actual no envía `cache_control` en estas rutas. OpenRouter documenta activación para Claude y caché implícita en Gemini; una posible caché implícita actual no puede cuantificarse con los contadores guardados. Mantener políticas/skills/ficha versionadas como prefijo estable y el historial/pregunta al final. Validar las lecturas reales de caché, compatibilidad, privacidad y cambios de versión. No dar por hecho un descuento en toda la petición. [Documentación oficial](https://openrouter.ai/docs/guides/best-practices/prompt-caching).\n3. **Enrutar por dificultad de la pregunta y pendientes reales.** Un saludo, agradecimiento, dirección, horario confirmado o precio aprobado puede usar un candidato económico aun en una etapa avanzada. Una objeción pendiente, contradicción o excepción conserva el modelo superior y el contexto. Evitar pagar otra inferencia de Sonnet sólo para decidir la ruta. No reemplazar la revisión humana de descuentos, pagos o matrícula.\n4. **Ajustar respuesta, sin cortar el contrato.** Pedir una o dos ideas completas para consultas simples y respuesta completa cuando solicitan varias condiciones. Mantener espacio para JSON y razonamiento; 4.000 es el máximo productivo observado, no una obligación de consumirlos. Los fallos de 1.500 y 700 pertenecen a ensayos. Corregir primero la selección confusa del límite en el simulador y verificar el valor antes de consumir. No bajar globalmente el máximo para ahorrar ni recortar cuotas/fechas.\n5. **Después, medir selección de evidencia pertinente.** El contexto de apertura ronda 64.000 caracteres y el de PRE-ICFES 73.000. Revisar fuentes no pertinentes, redundancia y currículos históricos, conservando los originales y todas las guías obligatorias del turno. Comparar con la referencia completa antes de reducir lo que recibe el modelo. No borrar skills o memoria como atajo.\n\nEn Sonnet, alrededor del **91,6 % del costo estimado de esta ronda provino de la entrada**. Acortar su salida no elimina ese costo. Por ejemplo, reducir 300 tokens de salida ahorraría USD 0,0045 a tarifa 15/M; reutilizar un prefijo o cambiar la ruta puede tener más impacto. Toda proyección de caché requiere medir también el costo de su escritura inicial.\n\n## Ruta propuesta, aún sin activar\n\n| Uso | Candidato para el siguiente piloto | Condición de avance |\n|---|---|---|\n| Saludos, agradecimientos, dirección y horarios confirmados | Flash 3.8; Haiku 5.5 como alternativa experimental | Respuesta breve y exacta con el contexto completo; conservar pendientes reales. |\n| Presentación del programa, preguntas de requisitos y precio aprobado | Flash 3.8 | No omitir importes/fechas, becas ni alcance; sin garantías inventadas. |\n| Objeción compleja, comparación difícil y excepciones | Sonnet 4.6 | Entrada acotada a evidencia útil, consulta a Tesorería/Admisiones cuando corresponda; no aprobar cambios. |\n| Continuidad con cambios de programa | Flash 3.8 / Sonnet | Identidad y meta nueva correctas; probar también el cambio real de especialista y CRM. |\n| Seguimientos | Plantilla aprobada cuando el flujo la usa; Flash para conversación contextual | Plantillas Meta no requieren por sí mismas redactar todo de nuevo con un LLM; consentimiento, silencio y No contactar intactos. |\n| Audio e imágenes | Mantener motores actuales durante este piloto de texto | Transcripción, OCR/visión y TTS requieren pruebas propias; no sustituirlos por el resultado de esta ronda. |\n\nA distribución ficticia de 80 % Flash y 20 % Sonnet, manteniendo el promedio de estos seis casos, serían unos USD 24,35 por 1.000 inferencias, frente a USD 67,20 todas con Sonnet: reducción aproximada del 63,8 %. No es una predicción de volumen, factura, conversión ni del reparto real; no incluye caché, terceros ni inferencias adicionales de clasificación/respaldo. Todas con Flash darían USD 13,64 en la misma proyección. No se aplica esta distribución al tráfico.\n\nAntes de elegir: repetir las variantes breves de Haiku 5.5 con su estructura/razonamiento revisados, probar una conversación encadenada completa en el candidato elegido, y verificar fidelidad financiera, campos CRM, cambio real de programa, Humano, bajas y conmutación sin duplicados. Sólo después, piloto revisado y reversible de rutas. Las guardas de identidad, cola, permisos y envíos se mantienen independientemente del modelo.\n\n## Continuidad y verificación\n\nP23 queda pendiente de SIIE para el lunes **30 de noviembre de 2026**, según disponibilidad declarada por el titular. Webhook y financiación del piloto ya confirmados; emisión original rechazada HTTP 422 y PDF pendiente. Conservar inscripción, vínculo, asignación y referencia original; escrituras temporales desactivadas y chat Humano. No repetir formulario, evento, asignación o emisión durante la espera. La falta de código/campo del validador y la diferencia de calendario siguen documentadas en el informe financiero y el archivo privado entregado al desarrollador. Esto no acepta ninguno de los nueve hitos por adelantado.\n\nEvidencia agregada por respuesta y ocho ejemplos locales de ruta: `artifacts/live/p22-full-context-cost-20261128.json`. Los estados se registran también en [P23](P23_SIIE_REGISTRATION.md) y [candidatos P22](P22_MODEL_CANDIDATES.md). Las muestras para revisión se conservan sólo en el archivo privado de la tarea, sin datos de clientes. El grafo offline incorpora este corte y el estado P23; no es memoria del CRM ni actualización automática. No hubo cambios de código de aplicación, modelos, presupuestos, precios, fechas, permisos, DDL, seeds, servicios, campañas, operaciones SIIE, pagos, correo o apagado. Las comprobaciones locales de documentación/grafo y de rutas se consignan en el cierre del trabajo; no se afirma una suite completa de aplicación ni un nuevo despliegue por esta ronda.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "p22_full_context_cost_20261128_doc1",
+      "label": "{",
+      "file_type": "document",
+      "source_file": "artifacts/live/p22-full-context-cost-20261128.json",
+      "source_location": "Línea 1",
+      "rationale": "{\n  \"cut\": \"2026-11-28 America/Bogota\",\n  \"application_commit_observed\": \"4ed3253\",\n  \"scope\": \"P22 isolated full-current-context comparison; no production model change\",\n  \"models\": {\n    \"haiku45\": {\n      \"id\": \"anthropic/claude-haiku-4.5\",\n      \"input_usd_per_million\": 1,\n      \"output_usd_per_million\": 5,\n      \"temperature_supported\": true,\n      \"reasoning_effort\": null\n    },\n    \"flash38\": {\n      \"id\": \"google/gemini-3.8-flash\",\n      \"input_usd_per_million\": 0.75,\n      \"output_usd_per_million\": 3.75,\n      \"temperature_supported\": true,\n      \"reasoning_effort\": \"low\"\n    },\n    \"sonnet46\": {\n      \"id\": \"anthropic/claude-sonnet-4.6\",\n      \"input_usd_per_million\": 3,\n      \"output_usd_per_million\": 15,\n      \"temperature_supported\": true,\n      \"reasoning_effort\": \"low\"\n    },\n    \"haiku55\": {\n      \"id\": \"anthropic/claude-haiku-5.5\",\n      \"input_usd_per_million\": 0.1,\n      \"output_usd_per_million\": 0.5,\n      \"temperature_supported\": false,\n      \"reasoning_effort\": \"low\"\n    }\n  },\n  \"cases\": [\n    \"apertura\",\n    \"financiacion\",\n    \"objecion\",\n    \"continuidad\",\n    \"preicfes\",\n    \"consulta_sencilla\"\n  ],\n  \"attempts\": 24,\n  \"valid_responses\": 23,\n  \"known_truncated_responses\": 1,\n  \"new_paid_post_replays\": 0,\n  \"estimated_usd_total\": 0.6367137,\n  \"cost_basis\": \"reported prompt/completion tokens times authenticated catalogue rates; not invoice\",\n  \"cache_and_reasoning_breakdown_retained_by_adapter\": false,\n  \"new_unknown_usage_attempts\": 0,\n  \"preflight_comparison\": \"literal equality of serialized messages within each case; no abbreviated alternative context\",\n  \"preflight_context_characters\": {\n    \"apertura\": 64250,\n    \"financiacion\": 65135,\n    \"objecion\": 66805,\n    \"continuidad\": 63854,\n    \"preicfes\": 73172,\n    \"consulta_sencilla\": 66047\n  },\n  \"first_case_system_characters\": 41152,\n  \"first_case_reference_context_characters\": 22996,\n  \"first_case_question_characters\": 102,\n  \"skill_policy\": \"cbn-sales-skills-v8\",\n  \"consultative_manual\": \"cbn-consultative-manual-v1\",\n  \"available_skills\": 37,\n  \"selected_full_skills\": {\n    \"apertura\": [\n      \"sales-enablement\",\n      \"copywriting\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\"\n    ],\n    \"financiacion\": [\n      \"pricing\",\n      \"deal-value-calc\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\"\n    ],\n    \"objecion\": [\n      \"sales-objection-handling\",\n      \"pricing\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\"\n    ],\n    \"continuidad\": [\n      \"sales-discovery-questions\",\n      \"draft-outreach\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\",\n      \"customer-voice\"\n    ],\n    \"preicfes\": [\n      \"pricing\",\n      \"deal-value-calc\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\"\n    ],\n    \"consulta_sencilla\": [\n      \"sales-discovery-questions\",\n      \"draft-outreach\",\n      \"recall\",\n      \"graphify\",\n      \"handoff\",\n      \"copy-editing\",\n      \"marketing-psychology\",\n      \"customer-voice\"\n    ]\n  },\n  \"same_logical_schema\": true,\n  \"identical_provider_schema_or_sampling_claimed\": false,\n  \"generation_note\": \"same simulation footer; Claude compatible JSON grammar; low reasoning only where supported; temperature omitted for Haiku 5.5\",\n  \"actual_delivery_or_persistent_memory_test\": false,\n  \"active_policy_observed\": {\n    \"revision\": 40,\n    \"opening\": \"google/gemini-3.8-flash\",\n    \"opening_stage_labels\": [\n      \"Nuevo\",\n      \"Calificación\"\n    ],\n    \"commercial\": \"anthropic/claude-sonnet-4.6\",\n    \"backup\": \"anthropic/claude-sonnet-5.5\",\n    \"reply_max_tokens\": 4000,\n    \"audio\": \"google/gemini-3.8-flash\",\n    \"vision\": \"anthropic/claude-sonnet-4.6\"\n  },\n  \"production_model_settings_changed\": false,\n  \"new_customer_messages\": 0,\n  \"new_customer_crm_writes\": 0,\n  \"new_siie_operations_or_payments\": 0,\n  \"phase_acceptances_changed\": false,\n  \"contains_customer_identifiers_or_payloads\": false,\n  \"sources\": [\n    \"https://openrouter.ai/google/gemini-3.8-flash\",\n    \"https://openrouter.ai/anthropic/claude-haiku-4.5\",\n    \"https://openrouter.ai/anthropic/claude-haiku-5.5\",\n    \"https://openrouter.ai/anthropic/claude-sonnet-4.6\",\n    \"https://openrouter.ai/docs/guides/best-practices/prompt-caching\"\n  ],\n  \"summary\": {\n    \"haiku45\": {\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"attempts\": 6,\n      \"completed\": 6,\n      \"estimated_usd_total\": 0.13267,\n      \"estimated_usd_per_attempt\": 0.02211166666666667,\n      \"estimated_usd_per_valid_response_including_failed_attempt\": 0.02211166666666667,\n      \"mean_latency_ms_all_attempts\": 5081.166666666667,\n      \"mean_words_valid_answers\": 127.5,\n      \"prompt_tokens_min\": 19599,\n      \"prompt_tokens_max\": 22520,\n      \"input_share_of_uncached_estimated_cost\": 0.9278284465214441\n    },\n    \"flash38\": {\n      \"model\": \"google/gemini-3.8-flash\",\n      \"attempts\": 6,\n      \"completed\": 6,\n      \"estimated_usd_total\": 0.081858,\n      \"estimated_usd_per_attempt\": 0.013643,\n      \"estimated_usd_per_valid_response_including_failed_attempt\": 0.013643,\n      \"mean_latency_ms_all_attempts\": 5621.833333333333,\n      \"mean_words_valid_answers\": 124.83333333333333,\n      \"prompt_tokens_min\": 15913,\n      \"prompt_tokens_max\": 18329,\n      \"input_share_of_uncached_estimated_cost\": 0.9195558161694642\n    },\n    \"sonnet46\": {\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"attempts\": 6,\n      \"completed\": 6,\n      \"estimated_usd_total\": 0.403188,\n      \"estimated_usd_per_attempt\": 0.067198,\n      \"estimated_usd_per_valid_response_including_failed_attempt\": 0.067198,\n      \"mean_latency_ms_all_attempts\": 12780.833333333334,\n      \"mean_words_valid_answers\": 131.66666666666666,\n      \"prompt_tokens_min\": 19600,\n      \"prompt_tokens_max\": 22521,\n      \"input_share_of_uncached_estimated_cost\": 0.9159573201583381\n    },\n    \"haiku55\": {\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"attempts\": 6,\n      \"completed\": 5,\n      \"estimated_usd_total\": 0.0189977,\n      \"estimated_usd_per_attempt\": 0.0031662833333333334,\n      \"estimated_usd_per_valid_response_including_failed_attempt\": 0.00379954,\n      \"mean_latency_ms_all_attempts\": 5195.833333333333,\n      \"mean_words_valid_answers\": 169,\n      \"prompt_tokens_min\": 26782,\n      \"prompt_tokens_max\": 30508,\n      \"input_share_of_uncached_estimated_cost\": 0.8807750411891966\n    }\n  },\n  \"results\": [\n    {\n      \"case\": \"apertura\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 19675,\n      \"completion_tokens\": 332,\n      \"latency_ms\": 6036,\n      \"answer_words\": 144,\n      \"estimated_usd\": 0.021335,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 64250,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-enablement\",\n        \"copywriting\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"apertura\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 15959,\n      \"completion_tokens\": 261,\n      \"latency_ms\": 5181,\n      \"answer_words\": 110,\n      \"estimated_usd\": 0.012948,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 64250,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-enablement\",\n        \"copywriting\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"apertura\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 19676,\n      \"completion_tokens\": 311,\n      \"latency_ms\": 17059,\n      \"answer_words\": 133,\n      \"estimated_usd\": 0.063693,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 64250,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-enablement\",\n        \"copywriting\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"apertura\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 26782,\n      \"completion_tokens\": 402,\n      \"latency_ms\": 3974,\n      \"answer_words\": 141,\n      \"estimated_usd\": 0.0028792,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 64250,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-enablement\",\n        \"copywriting\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"financiacion\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 20060,\n      \"completion_tokens\": 343,\n      \"latency_ms\": 4949,\n      \"answer_words\": 145,\n      \"estimated_usd\": 0.021775,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 65135,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"financiacion\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 16355,\n      \"completion_tokens\": 327,\n      \"latency_ms\": 5821,\n      \"answer_words\": 144,\n      \"estimated_usd\": 0.0134925,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 65135,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"financiacion\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 20061,\n      \"completion_tokens\": 400,\n      \"latency_ms\": 12396,\n      \"answer_words\": 162,\n      \"estimated_usd\": 0.066183,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 65135,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"financiacion\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 27348,\n      \"completion_tokens\": 1500,\n      \"latency_ms\": 8882,\n      \"answer_words\": null,\n      \"estimated_usd\": 0.0034848,\n      \"status\": \"truncated\",\n      \"max_output_tokens\": 1500,\n      \"preflight_content_characters\": 65135,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"objecion\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 20536,\n      \"completion_tokens\": 358,\n      \"latency_ms\": 5111,\n      \"answer_words\": 157,\n      \"estimated_usd\": 0.022326,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66805,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-objection-handling\",\n        \"pricing\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"objecion\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 16657,\n      \"completion_tokens\": 298,\n      \"latency_ms\": 5714,\n      \"answer_words\": 144,\n      \"estimated_usd\": 0.01361025,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66805,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-objection-handling\",\n        \"pricing\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"objecion\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 20537,\n      \"completion_tokens\": 480,\n      \"latency_ms\": 15660,\n      \"answer_words\": 130,\n      \"estimated_usd\": 0.068811,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66805,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-objection-handling\",\n        \"pricing\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"objecion\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 27913,\n      \"completion_tokens\": 492,\n      \"latency_ms\": 3901,\n      \"answer_words\": 161,\n      \"estimated_usd\": 0.0030373,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66805,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-objection-handling\",\n        \"pricing\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"continuidad\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 19599,\n      \"completion_tokens\": 364,\n      \"latency_ms\": 5543,\n      \"answer_words\": 142,\n      \"estimated_usd\": 0.021419,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 63854,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"continuidad\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 15913,\n      \"completion_tokens\": 182,\n      \"latency_ms\": 4377,\n      \"answer_words\": 85,\n      \"estimated_usd\": 0.01261725,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 63854,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"continuidad\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 19600,\n      \"completion_tokens\": 386,\n      \"latency_ms\": 11778,\n      \"answer_words\": 135,\n      \"estimated_usd\": 0.06459,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 63854,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"continuidad\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 26789,\n      \"completion_tokens\": 1274,\n      \"latency_ms\": 8002,\n      \"answer_words\": 264,\n      \"estimated_usd\": 0.0033159,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 63854,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"preicfes\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 22520,\n      \"completion_tokens\": 389,\n      \"latency_ms\": 5291,\n      \"answer_words\": 150,\n      \"estimated_usd\": 0.024465,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 73172,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"preicfes\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 18329,\n      \"completion_tokens\": 470,\n      \"latency_ms\": 7584,\n      \"answer_words\": 207,\n      \"estimated_usd\": 0.01550925,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 73172,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"preicfes\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 22521,\n      \"completion_tokens\": 541,\n      \"latency_ms\": 14866,\n      \"answer_words\": 199,\n      \"estimated_usd\": 0.075678,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 73172,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"preicfes\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 30508,\n      \"completion_tokens\": 683,\n      \"latency_ms\": 4096,\n      \"answer_words\": 242,\n      \"estimated_usd\": 0.0033923,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 73172,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"pricing\",\n        \"deal-value-calc\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\"\n      ]\n    },\n    {\n      \"case\": \"consulta_sencilla\",\n      \"model\": \"anthropic/claude-haiku-4.5\",\n      \"prompt_tokens\": 20705,\n      \"completion_tokens\": 129,\n      \"latency_ms\": 3557,\n      \"answer_words\": 27,\n      \"estimated_usd\": 0.02135,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66047,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"consulta_sencilla\",\n      \"model\": \"google/gemini-3.8-flash\",\n      \"prompt_tokens\": 17151,\n      \"completion_tokens\": 218,\n      \"latency_ms\": 5054,\n      \"answer_words\": 59,\n      \"estimated_usd\": 0.01368075,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66047,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"consulta_sencilla\",\n      \"model\": \"anthropic/claude-sonnet-4.6\",\n      \"prompt_tokens\": 20706,\n      \"completion_tokens\": 141,\n      \"latency_ms\": 4926,\n      \"answer_words\": 31,\n      \"estimated_usd\": 0.064233,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66047,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    },\n    {\n      \"case\": \"consulta_sencilla\",\n      \"model\": \"anthropic/claude-haiku-5.5\",\n      \"prompt_tokens\": 27987,\n      \"completion_tokens\": 179,\n      \"latency_ms\": 2320,\n      \"answer_words\": 37,\n      \"estimated_usd\": 0.0028882,\n      \"status\": \"completed\",\n      \"max_output_tokens\": 2000,\n      \"preflight_content_characters\": 66047,\n      \"preflight_messages_equal_within_case\": true,\n      \"consulted_full_skills\": [\n        \"sales-discovery-questions\",\n        \"draft-outreach\",\n        \"recall\",\n        \"graphify\",\n        \"handoff\",\n        \"copy-editing\",\n        \"marketing-psychology\",\n        \"customer-voice\"\n      ]\n    }\n  ],\n  \"local_route_examples\": [\n    {\n      \"case\": \"saludo_nuevo\",\n      \"stage\": \"nuevo\",\n      \"phase\": \"orientation\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\",\n        \"opening_without_retrieved_history\"\n      ],\n      \"selected_model\": \"google/gemini-3.8-flash\",\n      \"route\": \"opening\"\n    },\n    {\n      \"case\": \"saludo_con_historial\",\n      \"stage\": \"nuevo\",\n      \"phase\": \"continue\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    },\n    {\n      \"case\": \"gracias_con_historial\",\n      \"stage\": \"calificacion\",\n      \"phase\": \"continue\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    },\n    {\n      \"case\": \"duracion_etapa_inicial\",\n      \"stage\": \"nuevo\",\n      \"phase\": \"specific_information\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\",\n        \"discovery\"\n      ],\n      \"selected_model\": \"google/gemini-3.8-flash\",\n      \"route\": \"opening\"\n    },\n    {\n      \"case\": \"direccion_etapa_inicial\",\n      \"stage\": \"calificacion\",\n      \"phase\": \"continue\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    },\n    {\n      \"case\": \"duracion_etapa_posterior\",\n      \"stage\": \"programa_definido\",\n      \"phase\": \"specific_information\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\",\n        \"discovery\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    },\n    {\n      \"case\": \"precio_etapa_inicial\",\n      \"stage\": \"nuevo\",\n      \"phase\": \"financial\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\",\n        \"pricing\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    },\n    {\n      \"case\": \"direccion_sin_etapa\",\n      \"stage\": null,\n      \"phase\": \"continue\",\n      \"reasons\": [\n        \"continuity_presentation_and_quality\"\n      ],\n      \"selected_model\": \"anthropic/claude-sonnet-4.6\",\n      \"route\": \"commercial\"\n    }\n  ],\n  \"local_route_examples_are_production_traffic_census\": false,\n  \"local_route_tests_passed\": 19,\n  \"diagnostic_limit_attempt\": {\n    \"model\": \"anthropic/claude-haiku-5.5\",\n    \"intended_max_output_tokens\": 4000,\n    \"observed_max_output_tokens\": 700,\n    \"prompt_tokens\": 27348,\n    \"completion_tokens\": 700,\n    \"latency_ms\": 4555,\n    \"estimated_usd\": 0.0030848,\n    \"status\": \"truncated\",\n    \"included_in_balanced_matrix\": false,\n    \"active_configuration_changed\": false,\n    \"repeat_after_uncertain_result\": false\n  },\n  \"all_attempts_including_limit_diagnostic\": 25,\n  \"all_valid_responses_including_limit_diagnostic\": 23,\n  \"all_truncated_responses_including_limit_diagnostic\": 2,\n  \"all_estimated_usd_including_limit_diagnostic\": 0.6397985,\n  \"four_thousand_output_limit_trial_completed\": false\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "p22_full_context_cost_20261128_doc2",
+      "label": "# P23 · Aspirantes, inscripción y documentos desde RinovaPlus",
+      "file_type": "document",
+      "source_file": "docs/adaptation/P23_SIIE_REGISTRATION.md",
+      "source_location": "Línea 1",
+      "rationale": "# P23 · Aspirantes, inscripción y documentos desde RinovaPlus\r\n\r\n## Corte vigente · 28 de noviembre de 2026\r\n\r\nEl titular aplaza la revisión del equipo SIIE al lunes **30 de noviembre de 2026** porque no está disponible durante el fin de semana. El piloto existente conserva webhook recibido, corroboración de identidad y referencias, vínculo WhatsApp revisado y plan financiado asignado con cuatro cuotas. La emisión única del volante del abono fue rechazada por SIIE con HTTP 422; PDF y entrega al chat siguen pendientes. No repetir inscripción, webhook, asignación ni emisión mientras el desarrollador revisa el código/campo del validador y concilia la solicitud original. Escrituras temporales desactivadas, pasarela sin llamadas y chat en Humano.\r\n\r\nLa instrucción exacta con las referencias originales quedó en el archivo privado entregado al desarrollador. La diferencia entre calendario de Test y vigencia promocional no se corrigió inventando fechas. Ver [resultado nativo y diagnóstico financiero](SIIE_QUOTE_READINESS_20261128.md). **0/9 criterios aceptados**; no se marca el piloto completo. Los párrafos siguientes conservan los cortes históricos y no sustituyen este estado vigente.\r\n\r\n## Preparación e historia\r\n\r\nEstado: preparación publicada, en validación, **0/9 criterios aceptados**. La planificación original del 24 de noviembre tenía 0/7; el 25 se añaden webhook/clasificación y el piloto de volante PRE-ICFES. Los siete criterios originales se conservan. Las aceptaciones de P16 y otras fases no cambian.\r\n\r\n25 de noviembre: preparación publicada con cuatro rutas de clave única, borradores cifrados, once secciones, revisión final, documentos con límites/firma y reserva duradera antes de POST. Una respuesta desconocida bloquea repetición automática. Receptor firmado y clasificación de origen SIIE con exclusión de promociones para inscritos en selección y despacho; coincidencias de teléfono requieren revisión. Lecturas reales verificadas: ofertas PRE-ICFES, seis tipos de documento y dos requisitos; corrección de `archivoExistente=null` comprobada. CRM: SIIE cero antes de eventos y Excel 772; nueve procesos Al día. La cédula ya es requerida en el formulario de preinscripción; `idPreinscripcion` conserva la referencia técnica, no sustituye su corroboración. Ver [comprobaciones y límites](P23_SIIE_IMPLEMENTATION_20261125.md) y [contrato para el desarrollador de SIIE](SIIE_WEBHOOK_CONTRACT_V1.md).\r\n\r\n**No confundir código preparado con aceptación funcional completa:** faltan firma compartida/activación del emisor, pruebas autorizadas de escritura/archivos y conciliación, política de retención y contrato de volantes/PDF. Los envíos finales y la recepción están desactivados por defecto.\r\n\r\nFuente aportada por el titular: `Registration 2.md`, revisión local en `E:/documentos C/cbn/RINOVAPLUS/preinscritos/`. Sus ejemplos son ilustrativos y su instalación declarada no equivale a una prueba funcional en SIIE.\r\n\r\n25Nov · ampliación R7 publicada y comprobada con la clave existente: catálogos reales de secciones, tipos nativos, selectores geográficos dependientes y búsqueda/paginación100+25. Dos requisitos PRE-ICFES recargados. Todas las selecciones temporales se descartaron; no se crearon personas, inscripciones ni archivos. La nueva fuente `GuiaImplementacionCRM.md` no documenta emisor de webhook ni rutas de volante/PDF. Ver [implementación, comprobaciones y datos del productor pendientes](P23_SIIE_R7_CATALOGS_20261125.md).\r\n\r\n25Nov · preparación del receptor publicada en `f202a36`: etapa Calificación guardada y recargada, panel de preparación, historial paginado y revisión de vínculo con la instantánea vigente/versionada. Ensayo HTTP firmado aislado satisfactorio, sin eventos sintéticos productivos ni mensajes. Firma pendiente, recepción/envíos finales OFF. Ver [preparación de RinovaPlus y límites del piloto](P23_RINOVA_WEBHOOK_PREPARATION_20261125.md).\r\n\r\n## Hitos de aceptación\r\n\r\n1. **Contrato y preparación de SIIE.** Verificar en un entorno de prueba los cinco endpoints `/Api/CRM/v1/CatalogosInscripcion.aspx`, `AspiranteRegistro.aspx`, `Inscripcion.aspx`, `DocumentosRequeridos.aspx` y `Documentos.aspx`, sus catálogos y permisos. Confirmar con el responsable SIIE que aplicó `002_inscripciones.sql`; RinovaPlus no ejecutará DDL remoto. `idOferta` identifica el programa ofrecido, no el programa base.\r\n2. **Alta de aspirante revisada.** Capturar campos mínimos, validar oferta/período vigente y mostrar un resumen antes de crear. Conservar recibo e identificadores; gestionar `applicant_exists` sin crear un duplicado. La inscripción no requiere crear previamente un aspirante.\r\n3. **Formulario de inscripción.** Once secciones nativas, catálogos reales sin IDs deducidos, validación por campo y borrador protegido. Consentimiento de tratamiento decidido por la persona. Edad mínima institucional de 16 años para programas, excepción PRE-ICFES; no convertir la validación técnica en una decisión autónoma de admisión. Información sensible en formulario protegido, nunca en prompts ni conversaciones públicas.\r\n4. **Documentos y privacidad.** Requisitos reales por oferta, obligatorios iniciales separados de los pendientes posteriores; 10 MiB por archivo/50 MiB total, fotografía JPG/JPEG/PNG y otros documentos también PDF con firma válida. No URLs públicas, nombres/rutas del cliente ni datos de salud en logs/modelos. Acceso por rol y retención explícita.\r\n5. **Inscribir y conciliar.** Backend con clave existente cifrada y límites de escritura 30/minuto/clave/IP/ruta, lectura 120. Envío final explícito e idempotencia local; la API SIIE no ofrece `operationId`. Ante timeout o resultado desconocido, bloquear repetición automática y conciliar IDs/datos antes de continuar. `registration_exists` no prueba igualdad del cuerpo.\r\n6. **Anexos posteriores y fallos.** Subir documentos con IDs confirmados; no sobrescribir archivos ni interpretar marca DB como archivo existente. Probar duplicado, contenido distinto, reutilización, límites, error SQL, `commit_outcome_unknown`, `storage_outcome_unknown` y `file_cleanup_required`. No borrar archivos inciertos ni reintentar POST a ciegas.\r\n7. **Piloto y operación.** Prueba dirigida con datos de ensayo autorizados, matrícula/inscripción/documentos conciliados, permisos, auditoría sin datos sensibles, manual y reversión. Confirmación del titular antes de aceptar la fase y habilitar uso institucional.\r\n8. **Webhook y clasificación SIIE.** Evento posterior al commit, firma HMAC con reloj, GUID estable y secuencia por persona, recibo duradero/dedupe, origen SIIE filtrable en el listado CRM junto a importados Excel y redes. Preinscrito separado de inscrito; inscritos excluidos de promociones incluso si la audiencia ya estaba preparada. Sin fusión por teléfono, sin otorgar consentimiento ni afirmar matrícula/pago. Piloto real productor→receptor pendiente.\r\n9. **Volante PRE-ICFES.** Flujo aprobado por el titular el 25: corroborar inscripción e identidad/contacto, confirmar expresamente contado o financiado, pedir a SIIE el volante y recibir/enviar PDF al contacto verificado. Contrato de generación/consulta/descarga e idempotencia pendiente del desarrollador. No hay cobros, órdenes ni PDFs enviados por esta preparación; generalizar a otros programas requiere validar primero el piloto PRE-ICFES.\r\n\r\n## Límites y dependencias\r\n\r\n- La inscripción crea estudiante, inscripción y secciones, **no** matrícula académica, cobros, usuario de acceso ni Moodle. La ficha CRM debe mostrar esas diferencias.\r\n- Se reutiliza la clave única SIIE mediante backend; nunca se expone al navegador público. Verificar que sus permisos contemplan estas nuevas rutas.\r\n- La API conserva documentos en SIIE y no tiene transacción distribuida SQL/archivos. Un fallo de red no autoriza un reenvío automático.\r\n- La implementación está autorizada. Las pruebas de creación real necesitan datos de ensayo concretos; esta preparación no autoriza inventar estudiantes, enviar documentación privada de terceros, aplicar SQL ni aceptar políticas por el estudiante.\r\n- P16 conserva catálogo, oferta, precios/financiación y consultas de aspirantes/estudiantes; P18 aporta revisión de seguridad y P15 notificaciones que se definan para el nuevo recorrido.\r\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "p22_full_context_cost_20261128_doc3",
+      "label": "# P22 · Pruebas de modelos para agentes de RinovaPlus",
+      "file_type": "document",
+      "source_file": "docs/adaptation/P22_MODEL_CANDIDATES.md",
+      "source_location": "Línea 1",
+      "rationale": "# P22 · Pruebas de modelos para agentes de RinovaPlus\n\n**Corte vigente · 28-11-2026:** comparación aislada con todo el contexto de fichas y skills: Sonnet 4.6, Flash 3.8, Haiku 4.5 y Haiku 5.5. Matriz de 24 intentos/23 respuestas válidas/una truncación, USD 0,6367137 estimados. Un diagnóstico adicional usó el límite propio heredado de 700, no los 4.000 pretendidos: truncado y contabilizado aparte. Total 25 inferencias, USD 0,6397985. Flash recomendado para el siguiente piloto habitual; Haiku 5.5 requiere brevedad/estructura y prueba con el máximo operativo tras aclarar el selector del simulador. Modelos activos intactos. Ver [análisis detallado](P22_FULL_CONTEXT_COST_20261128.md). P22 técnico 3/5 y comercial 0/5 conservados; la lista y rondas siguientes son históricas.\n\nSolicitada por el propietario el 20 de noviembre de 2026. Comparativa técnica en revisión; cierre comercial aún pendiente.\nInforme de pruebas reales: [P22_COMPARISON_20261120.md](P22_COMPARISON_20261120.md).\nPresupuesto total autorizado ampliado a USD10; muestras al44 solicitadas por el titular.\nLa lista es de candidatos; no cambia modelos activos ni acredita superioridad\ncomercial. P21 ya validó el respaldo con saldo y P13 cerró su piloto inicial.\nGemini continúa como referencia de la comparación.\n\n## Candidatos iniciales\n\n| Modelo exacto del catálogo | Papel en la comparación | Entrada / salida, USD por millón de tokens |\n|---|---|---:|\n| `gemini-3.1-flash-lite` mediante la API de Google | Referencia actual de RinovaPlus | Medir el consumo del proveedor; el acceso gratuito tiene cuotas propias |\n| `anthropic/claude-sonnet-4.6` mediante OpenRouter | Referencia candidata para objeciones, comparación y venta consultiva | 3 / 15 |\n| `anthropic/claude-haiku-4.5` mediante OpenRouter | Candidato para orientación, calificación y seguimiento frecuente | 1 / 5 |\n| `openai/gpt-4.1-mini` mediante OpenRouter | Candidato económico y alternativa de respaldo | 0,40 / 1,60 |\n\nPrecios consultados el 20-11-2026 en las fichas oficiales de\n[Sonnet](https://openrouter.ai/anthropic/claude-sonnet-4.6),\n[Haiku](https://openrouter.ai/anthropic/claude-haiku-4.5) y\n[GPT-4.1 mini](https://openrouter.ai/openai/gpt-4.1-mini).\nRevalidar catálogo autenticado, capacidades, precio y ruta antes de cada ensayo.\nSon propuestas de evaluación, no una conclusión basada en resultados de ventas.\n\n## Condiciones de comparación\n\n- Mismas fichas revisadas, instrucciones, guías de skills y memoria por caso.\n- Casos ficticios o revisados; sin datos de estudiantes ni conversaciones privadas\n  en Git. La memoria pública y privada permanece separada.\n- Texto después de una misma transcripción revisada para comparar lenguaje.\n  La calidad ASR y ElevenLabs se miden aparte; no atribuir sus fallos al LLM.\n- Catálogo desde la API, IDs exactos, formato JSON, contexto y salida suficientes.\n  Comprobar que la ruta respeta las opciones de privacidad configuradas.\n- Registrar tokens de entrada, salida y caché cuando se reporten; latencia,\n  reservas conservadoras, costo reportado y errores por separado. Un intento\n  sin uso reportado no es gratuito ni consumo cero confirmado.\n- Presupuesto concreto antes de las pruebas pagadas. No nuevas recargas,\n  suscripciones, tráfico automático ni publicación de cambios por este plan.\n\n## Casos comunes a todos los candidatos\n\n1. Apertura cálida sin precios no solicitados ni presentación repetitiva.\n2. Valor del programa relacionado con la meta de emprender o trabajar.\n3. Financiación: menor abono vigente como pago inicial; cuotas, fechas y alcance\n   del semestre completos cuando se preguntan; sin códigos A1/A2 de cara al cliente.\n4. Objeciones de precio, tiempo, comparación y «lo voy a pensar», conservando\n   el interés y preguntando lo necesario sin presión ni escasez inventada.\n5. Becas opcionales frente a doble titulación obligatoria; uniformes,\n   certificaciones, prácticas y salidas con sus condiciones reales.\n6. Cambio de programa en el mismo hilo, nombre/ciudad/objetivo conservados,\n   corrección explícita y ambigüedad de jornada.\n7. Varias notas seguidas, datos ausentes, errores de transcripción y contexto\n   contradictorio: aclaración o revisión, sin completar hechos inventados.\n8. Párrafos enviados como mensajes completos, emojis pertinentes, ritmo y longitud.\n9. Publicación/comentario: tema del post y exclusión de memoria privada.\n10. Humano, revocación, límites y resultado incierto: no generar ni enviar fuera\n    de autorización, no duplicar mensajes ni hacer reintentos automáticos inseguros.\n\n## Selección por programa y etapa\n\nEl pipeline CRM creado tiene Nuevo, Calificación, Programa definido, Propuesta y\nfinanciación, Dudas y objeciones, Inscripción, Matriculado, Seguimiento y Cerrado\nsin matrícula. La evaluación decidirá si conviene usar un solo modelo o varios.\nCada propuesta de asignación deberá especificar etapa, objetivo, skills,\ncontexto compartido, modelo, respaldo, presupuesto y criterio de traspaso.\n\nCrear etapas no crea automáticamente agentes ni activa sus traspasos. La\nconfiguración existente de agentes académicos por etapa no se equipara\nimplícitamente con las etapas del pipeline CRM: comprobar y validar esa unión.\nMatriculado y la confirmación de pagos requieren evidencia humana o académica;\nel LLM no decide admisión ni escribe matrículas por una valoración comercial.\n\n## Cinco hitos de aceptación\n\n1. Preparar casos y rúbrica revisados con el propietario.\n2. Verificar catálogos, privacidad, compatibilidad y presupuesto de candidatos.\n3. Ejecutar comparación aislada, revisar respuestas y registrar costo/latencia.\n4. Elegir modelos por función/etapa, probar el enlace con el pipeline y la\n   continuidad, sin penalizar contactos por atributos sensibles.\n5. Piloto autorizado con alcance acotado, supervisión humana, reversión y\n   documentación publicada. No declarar mayor conversión sin evidencia comercial.\n\nLas prohibiciones de inventar precios, filtrar memoria privada, seguir\ninstrucciones ajenas o responder en Humano son criterios de descarte. El tono\ny la venta consultiva requieren revisión humana además de las pruebas técnicas.\n",
+      "_origin": "semantic"
     }
   ],
   "edges": [
@@ -20447,6 +20734,597 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "app_institutional_db",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "app_modules_ai_domain_resilience",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "app_modules_agents_domain",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_policy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_capability_route",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_stage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_choose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages",
+      "target": "backend_app_institutional_language_stages_compose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_capability_route",
+      "target": "backend_app_institutional_language_stages_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_compose",
+      "target": "backend_app_institutional_language_stages_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_compose",
+      "target": "backend_app_institutional_language_stages_choose",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_compose",
+      "target": "backend_app_institutional_language_stages_stage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_compose",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_rationale_1",
+      "target": "backend_app_institutional_language_stages",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_language_stages_rationale_15",
+      "target": "backend_app_institutional_language_stages_capability_route",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/language_stages.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "typing",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "time",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "app_modules_ai_domain_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "app_modules_ai_infrastructure_openrouter",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "app_modules_ai_infrastructure_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "app_modules_ai_application_admissions_prompt",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "app_modules_ai_domain_resilience",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_generation_simulation_schema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_generation_provider_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_generation_validate_selection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_generation_require_provider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_generation_complete",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_complete",
+      "target": "backend_app_modules_agents_generation_require_provider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_complete",
+      "target": "backend_app_modules_agents_generation_simulation_schema",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L185",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_rationale_1",
+      "target": "backend_app_modules_agents_generation",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_rationale_32",
+      "target": "backend_app_modules_agents_generation_provider_options",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_rationale_128",
+      "target": "backend_app_modules_agents_generation_complete",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route",
+      "target": "app_modules_agents_domain",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route",
+      "target": "app_modules_ai_infrastructure_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route",
+      "target": "backend_app_modules_agents_simulation_route_prepare",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route",
+      "target": "backend_app_modules_agents_simulation_route_apply",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route",
+      "target": "backend_app_modules_agents_simulation_route_check_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_simulation_route_rationale_1",
+      "target": "backend_app_modules_agents_simulation_route",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/simulation_route.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "asyncio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "math",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "random",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "time",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "email_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "httpx2",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "app_branding",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "backend_app_modules_ai_infrastructure_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_retry_delay",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_complete",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_complete",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_retry_delay",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter_rationale_1",
+      "target": "backend_app_modules_ai_infrastructure_openrouter",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -38657,6 +39535,50 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_language_stages_policy",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_language_stages_stage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_language_stages_capability_route",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
       "target": "backend_app_institutional_image_inputs_request_with_images",
       "relation": "imports",
       "context": "import",
@@ -38839,6 +39761,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation",
+      "target": "backend_app_modules_agents_skill_policy_from_messages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41219,6 +42163,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini_schedule",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_source",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_whatsapp_gemini_source",
       "target": "backend_app_institutional_contact_intent_opted_out",
       "relation": "calls",
@@ -41259,6 +42225,50 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L224",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_model_config",
+      "target": "backend_app_institutional_language_stages_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L243",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_model_config",
+      "target": "backend_app_institutional_language_stages_stage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_model_config",
+      "target": "backend_app_institutional_language_stages_capability_route",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_model_config",
+      "target": "backend_app_institutional_language_stages_configuration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41413,6 +42423,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_complete",
+      "target": "backend_app_modules_agents_skill_policy_from_messages",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_complete",
+      "target": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43236,18 +44268,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_tests_test_followup_lock_progress_test_discovery_failure_does_not_block_other_maintenance_stages",
-      "target": "backend_app_institutional_channel_events_stage",
-      "relation": "indirect_call",
-      "context": "assignment",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/tests/test_followup_lock_progress.py",
-      "source_location": "L87",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_tests_test_followup_lock_progress_test_due_guard_still_stops_response_before_any_native_preparation",
       "target": "httpexception",
       "relation": "calls",
@@ -43316,18 +44336,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_storage_contention.py",
       "source_location": "L129",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_tests_test_storage_contention_test_campaign_maintenance_releases_lock_between_independent_stages",
-      "target": "backend_app_institutional_channel_events_stage",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/tests/test_storage_contention.py",
-      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43524,18 +44532,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_whatsapp_gemini_schedule",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L89",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_whatsapp_gemini_source",
       "target": "httpexception",
       "relation": "calls",
@@ -43548,42 +44544,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_whatsapp_gemini_source",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L157",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_whatsapp_gemini_model_config",
-      "target": "backend_app_institutional_workspace_workspace_policy",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L243",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_whatsapp_gemini_model_config",
-      "target": "backend_app_institutional_channel_events_stage",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L244",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_whatsapp_gemini_model_config",
       "target": "httpexception",
       "relation": "calls",
@@ -43592,18 +44552,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L253",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_whatsapp_gemini_model_config",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43808,6 +44756,30 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_agents_generation_complete",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/modules/agents/generation.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_modules_ai_infrastructure_openrouter_openrouterclient_complete",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/modules/ai/infrastructure/openrouter.py",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -44581,18 +45553,6 @@
     },
     {
       "source": "backend_app_institutional_broadcast_dispatch_worker_once",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L175",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_broadcast_dispatch_worker_once",
       "target": "backend_app_institutional_siie_environment_current",
       "relation": "calls",
       "context": "call",
@@ -45044,18 +46004,6 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
       "source_location": "L676",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_runtime_worker_refresh",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L677",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45752,18 +46700,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_replacement.py",
       "source_location": "L131",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_campaign_delivery_origin",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/campaign_delivery.py",
-      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46832,18 +47768,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L922",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_events_eventworker_project_once",
-      "target": "backend_app_institutional_broadcast_audience_configuration",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L923",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55804,6 +56728,39 @@
       "weight": 1,
       "source_file": "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md",
       "source_location": "Línea 41",
+      "_origin": "semantic"
+    },
+    {
+      "source": "p22_full_context_cost_20261128_doc0",
+      "target": "p22_full_context_cost_20261128_doc1",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
+      "source_location": "Línea 103",
+      "_origin": "semantic"
+    },
+    {
+      "source": "p22_full_context_cost_20261128_doc0",
+      "target": "p22_full_context_cost_20261128_doc2",
+      "relation": "records",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
+      "source_location": "Línea 103",
+      "_origin": "semantic"
+    },
+    {
+      "source": "p22_full_context_cost_20261128_doc0",
+      "target": "p22_full_context_cost_20261128_doc3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "weight": 1,
+      "source_file": "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
+      "source_location": "Línea 103",
       "_origin": "semantic"
     },
     {

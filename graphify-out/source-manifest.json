@@ -82,6 +82,11 @@
       "lines": 112,
       "kind": "semantic"
     },
+    "artifacts/live/p22-full-context-cost-20261128.json": {
+      "sha256": "4a75edeec1af0c9ff0db04028f17960c30ae9aed3b3c7bf8760daab5f260e597",
+      "lines": 852,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-campaign-launch-20261125.json": {
       "sha256": "7d67e4b272b3b383b8403d3771aaed56c3f9b8c1fd56a0c25a7a7bb922abdf66",
       "lines": 23,
@@ -287,6 +292,11 @@
       "lines": 65,
       "kind": "code"
     },
+    "backend/app/institutional/language_stages.py": {
+      "sha256": "aee05731359cada245f82ec7082b5ba49313ecdd6e38f0eb8b92f9a5688f0860",
+      "lines": 82,
+      "kind": "code"
+    },
     "backend/app/institutional/postgres_dialect.py": {
       "sha256": "7a5f66a73418a45a8b1699a87cc01c6849887d95692cbd3657e4351e9298fba7",
       "lines": 328,
@@ -382,6 +392,16 @@
       "lines": 43,
       "kind": "code"
     },
+    "backend/app/modules/agents/generation.py": {
+      "sha256": "12ec8ed9f812e4f0b78f4084883d7ca97ca92bb9e5a383dc37e4e196fdb15fc7",
+      "lines": 276,
+      "kind": "code"
+    },
+    "backend/app/modules/agents/simulation_route.py": {
+      "sha256": "71518211fc0e2eea6b35309969bd62f49377ca61f2aee55940dd49fa2f7b6708",
+      "lines": 56,
+      "kind": "code"
+    },
     "backend/app/modules/agents/skill_policy.py": {
       "sha256": "d114cc57675f83425117c4b23b610324e8a4475026263c169f2a73aff4241247",
       "lines": 314,
@@ -390,6 +410,11 @@
     "backend/app/modules/ai/application/admissions_prompt.py": {
       "sha256": "1cf13369da0743955fcf87c8685bc963a2f680fe4b153ea2a354ed04799d2aa6",
       "lines": 151,
+      "kind": "code"
+    },
+    "backend/app/modules/ai/infrastructure/openrouter.py": {
+      "sha256": "f521952cbff3a6a52882c938a898481708db56fba36feb874ff3ce9a1b98d5bb",
+      "lines": 135,
       "kind": "code"
     },
     "backend/tests/test_campaign_bounded_worker.py": {
@@ -418,8 +443,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "e687c44401a1f25caf8d345892d17cc63082fa79f93dc6b42ba730f48edd98fd",
-      "lines": 695,
+      "sha256": "8b2992ffc43973c17bfa2dbea6c4d87a5de7a8ea8812c361a4164f473016ff39",
+      "lines": 699,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -582,6 +607,16 @@
       "lines": 11,
       "kind": "semantic"
     },
+    "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md": {
+      "sha256": "55905c6a1ac31d3c6039e82317bd6da0520a8c2a51b84405ae7a74288c72da4b",
+      "lines": 103,
+      "kind": "semantic"
+    },
+    "docs/adaptation/P22_MODEL_CANDIDATES.md": {
+      "sha256": "85f0dbed68d919606f6139ec3b048abf8624a1600d9a5f1bb9f88234039f6aef",
+      "lines": 88,
+      "kind": "semantic"
+    },
     "docs/adaptation/P23_RINOVA_WEBHOOK_PREPARATION_20261125.md": {
       "sha256": "219353abe3e1505dca4860e5af6c6c5bfcfae5896c17aab517aca7f536af3056",
       "lines": 21,
@@ -595,6 +630,11 @@
     "docs/adaptation/P23_SIIE_R7_CATALOGS_20261125.md": {
       "sha256": "a46a01007e510017500d9b0c30f56854d44dd879bf4eab1ae86fcb4f7e8a1e22",
       "lines": 31,
+      "kind": "semantic"
+    },
+    "docs/adaptation/P23_SIIE_REGISTRATION.md": {
+      "sha256": "1f950bed32a88f21e353a2d38860fa5ccc4f6d6ee992dc23ad02e961f7a5566c",
+      "lines": 41,
       "kind": "semantic"
     },
     "docs/adaptation/P24_INBOX_LIST_DIAGNOSIS_20261125.md": {
@@ -807,6 +847,11 @@
       "lines": 48,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261128-14.json": {
+      "sha256": "8fcb058896483fa2edcadc411486f607f3ccf1081372927d7ba49a339d9671c0",
+      "lines": 92,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "f1e5b223bf4657de90785118adb02ef37aaf42d51e42a244103c6bf6e348b3b9",
       "lines": 360,
@@ -917,6 +962,7 @@
     "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
     "docs/adaptation/INBOX_STORAGE_CONTENTION_20261124.md",
     "docs/adaptation/MASTERCLASS_INTERESTS_20261124.md",
+    "docs/adaptation/P22_FULL_CONTEXT_COST_20261128.md",
     "docs/adaptation/P23_RINOVA_WEBHOOK_PREPARATION_20261125.md",
     "docs/adaptation/P23_SIIE_IMPLEMENTATION_20261125.md",
     "docs/adaptation/P23_SIIE_R7_CATALOGS_20261125.md",
@@ -964,34 +1010,35 @@
     "docs/adaptation/fragments/continuity-20261128-10.json",
     "docs/adaptation/fragments/continuity-20261128-11.json",
     "docs/adaptation/fragments/continuity-20261128-12.json",
-    "docs/adaptation/fragments/continuity-20261128-13.json"
+    "docs/adaptation/fragments/continuity-20261128-13.json",
+    "docs/adaptation/fragments/continuity-20261128-14.json"
   ],
   "counts": {
-    "semantic_sources": 76,
-    "code_sources": 74,
-    "semantic_nodes": 641,
-    "semantic_edges": 749,
-    "ast_nodes": 899,
-    "ast_edges": 2902,
+    "semantic_sources": 80,
+    "code_sources": 78,
+    "semantic_nodes": 645,
+    "semantic_edges": 752,
+    "ast_nodes": 928,
+    "ast_edges": 2963,
     "literal_code_references": 31,
-    "raw_edges": 3682,
-    "nodes": 1540,
-    "edges": 2988,
-    "communities": 91
+    "raw_edges": 3746,
+    "nodes": 1573,
+    "edges": 3029,
+    "communities": 89
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 688,
+    "excluded_dangling_edges": 711,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 246,
-      "imports_from": 442
+      "imports": 253,
+      "imports_from": 458
     },
     "duplicate_pair_groups": 5,
     "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "cc1773e02e0befc695cbea140342efafcb895afc315894b10513c7bf33afe827",
+  "input_fingerprint": "679a66100a735cd5f013e78e638cdc5a81658082a2e836415e64ce74f4d64de6",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
@@ -1064,12 +1111,12 @@
       ]
     }
   ],
-  "graph_sha256": "a8266881017d9efe418d7985a1c06445340fa487d80e0e7110e1c1ca69f7a7f4",
+  "graph_sha256": "7a550b266bd4b8a93bbd05b171387be1fde7ad8ffa5ac6c3a1579df64e0135a4",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "5226e4927fe58d7ae397b19f2f102cce54fd0769b68f0c917a0a4171d0a7ed11"
+  "query_sha256": "651bf7bf94999b99bec5d7bafceefaa8cd1f7ce8aa2c7bd14f71d1782541d9ea"
 }

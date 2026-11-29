@@ -1,5 +1,7 @@
 # P22 · Pruebas de modelos para agentes de RinovaPlus
 
+**Corte vigente · 28-11-2026:** comparación aislada con todo el contexto de fichas y skills: Sonnet 4.6, Flash 3.8, Haiku 4.5 y Haiku 5.5. Matriz de 24 intentos/23 respuestas válidas/una truncación, USD 0,6367137 estimados. Un diagnóstico adicional usó el límite propio heredado de 700, no los 4.000 pretendidos: truncado y contabilizado aparte. Total 25 inferencias, USD 0,6397985. Flash recomendado para el siguiente piloto habitual; Haiku 5.5 requiere brevedad/estructura y prueba con el máximo operativo tras aclarar el selector del simulador. Modelos activos intactos. Ver [análisis detallado](P22_FULL_CONTEXT_COST_20261128.md). P22 técnico 3/5 y comercial 0/5 conservados; la lista y rondas siguientes son históricas.
+
 Solicitada por el propietario el 20 de noviembre de 2026. Comparativa técnica en revisión; cierre comercial aún pendiente.
 Informe de pruebas reales: [P22_COMPARISON_20261120.md](P22_COMPARISON_20261120.md).
 Presupuesto total autorizado ampliado a USD10; muestras al44 solicitadas por el titular.

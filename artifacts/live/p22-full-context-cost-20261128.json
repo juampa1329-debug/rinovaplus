@@ -1,0 +1,852 @@
+{
+  "cut": "2026-11-28 America/Bogota",
+  "application_commit_observed": "4ed3253",
+  "scope": "P22 isolated full-current-context comparison; no production model change",
+  "models": {
+    "haiku45": {
+      "id": "anthropic/claude-haiku-4.5",
+      "input_usd_per_million": 1,
+      "output_usd_per_million": 5,
+      "temperature_supported": true,
+      "reasoning_effort": null
+    },
+    "flash38": {
+      "id": "google/gemini-3.8-flash",
+      "input_usd_per_million": 0.75,
+      "output_usd_per_million": 3.75,
+      "temperature_supported": true,
+      "reasoning_effort": "low"
+    },
+    "sonnet46": {
+      "id": "anthropic/claude-sonnet-4.6",
+      "input_usd_per_million": 3,
+      "output_usd_per_million": 15,
+      "temperature_supported": true,
+      "reasoning_effort": "low"
+    },
+    "haiku55": {
+      "id": "anthropic/claude-haiku-5.5",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.5,
+      "temperature_supported": false,
+      "reasoning_effort": "low"
+    }
+  },
+  "cases": [
+    "apertura",
+    "financiacion",
+    "objecion",
+    "continuidad",
+    "preicfes",
+    "consulta_sencilla"
+  ],
+  "attempts": 24,
+  "valid_responses": 23,
+  "known_truncated_responses": 1,
+  "new_paid_post_replays": 0,
+  "estimated_usd_total": 0.6367137,
+  "cost_basis": "reported prompt/completion tokens times authenticated catalogue rates; not invoice",
+  "cache_and_reasoning_breakdown_retained_by_adapter": false,
+  "new_unknown_usage_attempts": 0,
+  "preflight_comparison": "literal equality of serialized messages within each case; no abbreviated alternative context",
+  "preflight_context_characters": {
+    "apertura": 64250,
+    "financiacion": 65135,
+    "objecion": 66805,
+    "continuidad": 63854,
+    "preicfes": 73172,
+    "consulta_sencilla": 66047
+  },
+  "first_case_system_characters": 41152,
+  "first_case_reference_context_characters": 22996,
+  "first_case_question_characters": 102,
+  "skill_policy": "cbn-sales-skills-v8",
+  "consultative_manual": "cbn-consultative-manual-v1",
+  "available_skills": 37,
+  "selected_full_skills": {
+    "apertura": [
+      "sales-enablement",
+      "copywriting",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology"
+    ],
+    "financiacion": [
+      "pricing",
+      "deal-value-calc",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology"
+    ],
+    "objecion": [
+      "sales-objection-handling",
+      "pricing",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology"
+    ],
+    "continuidad": [
+      "sales-discovery-questions",
+      "draft-outreach",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology",
+      "customer-voice"
+    ],
+    "preicfes": [
+      "pricing",
+      "deal-value-calc",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology"
+    ],
+    "consulta_sencilla": [
+      "sales-discovery-questions",
+      "draft-outreach",
+      "recall",
+      "graphify",
+      "handoff",
+      "copy-editing",
+      "marketing-psychology",
+      "customer-voice"
+    ]
+  },
+  "same_logical_schema": true,
+  "identical_provider_schema_or_sampling_claimed": false,
+  "generation_note": "same simulation footer; Claude compatible JSON grammar; low reasoning only where supported; temperature omitted for Haiku 5.5",
+  "actual_delivery_or_persistent_memory_test": false,
+  "active_policy_observed": {
+    "revision": 40,
+    "opening": "google/gemini-3.8-flash",
+    "opening_stage_labels": [
+      "Nuevo",
+      "Calificación"
+    ],
+    "commercial": "anthropic/claude-sonnet-4.6",
+    "backup": "anthropic/claude-sonnet-5.5",
+    "reply_max_tokens": 4000,
+    "audio": "google/gemini-3.8-flash",
+    "vision": "anthropic/claude-sonnet-4.6"
+  },
+  "production_model_settings_changed": false,
+  "new_customer_messages": 0,
+  "new_customer_crm_writes": 0,
+  "new_siie_operations_or_payments": 0,
+  "phase_acceptances_changed": false,
+  "contains_customer_identifiers_or_payloads": false,
+  "sources": [
+    "https://openrouter.ai/google/gemini-3.8-flash",
+    "https://openrouter.ai/anthropic/claude-haiku-4.5",
+    "https://openrouter.ai/anthropic/claude-haiku-5.5",
+    "https://openrouter.ai/anthropic/claude-sonnet-4.6",
+    "https://openrouter.ai/docs/guides/best-practices/prompt-caching"
+  ],
+  "summary": {
+    "haiku45": {
+      "model": "anthropic/claude-haiku-4.5",
+      "attempts": 6,
+      "completed": 6,
+      "estimated_usd_total": 0.13267,
+      "estimated_usd_per_attempt": 0.02211166666666667,
+      "estimated_usd_per_valid_response_including_failed_attempt": 0.02211166666666667,
+      "mean_latency_ms_all_attempts": 5081.166666666667,
+      "mean_words_valid_answers": 127.5,
+      "prompt_tokens_min": 19599,
+      "prompt_tokens_max": 22520,
+      "input_share_of_uncached_estimated_cost": 0.9278284465214441
+    },
+    "flash38": {
+      "model": "google/gemini-3.8-flash",
+      "attempts": 6,
+      "completed": 6,
+      "estimated_usd_total": 0.081858,
+      "estimated_usd_per_attempt": 0.013643,
+      "estimated_usd_per_valid_response_including_failed_attempt": 0.013643,
+      "mean_latency_ms_all_attempts": 5621.833333333333,
+      "mean_words_valid_answers": 124.83333333333333,
+      "prompt_tokens_min": 15913,
+      "prompt_tokens_max": 18329,
+      "input_share_of_uncached_estimated_cost": 0.9195558161694642
+    },
+    "sonnet46": {
+      "model": "anthropic/claude-sonnet-4.6",
+      "attempts": 6,
+      "completed": 6,
+      "estimated_usd_total": 0.403188,
+      "estimated_usd_per_attempt": 0.067198,
+      "estimated_usd_per_valid_response_including_failed_attempt": 0.067198,
+      "mean_latency_ms_all_attempts": 12780.833333333334,
+      "mean_words_valid_answers": 131.66666666666666,
+      "prompt_tokens_min": 19600,
+      "prompt_tokens_max": 22521,
+      "input_share_of_uncached_estimated_cost": 0.9159573201583381
+    },
+    "haiku55": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 6,
+      "completed": 5,
+      "estimated_usd_total": 0.0189977,
+      "estimated_usd_per_attempt": 0.0031662833333333334,
+      "estimated_usd_per_valid_response_including_failed_attempt": 0.00379954,
+      "mean_latency_ms_all_attempts": 5195.833333333333,
+      "mean_words_valid_answers": 169,
+      "prompt_tokens_min": 26782,
+      "prompt_tokens_max": 30508,
+      "input_share_of_uncached_estimated_cost": 0.8807750411891966
+    }
+  },
+  "results": [
+    {
+      "case": "apertura",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 19675,
+      "completion_tokens": 332,
+      "latency_ms": 6036,
+      "answer_words": 144,
+      "estimated_usd": 0.021335,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 64250,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-enablement",
+        "copywriting",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "apertura",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 15959,
+      "completion_tokens": 261,
+      "latency_ms": 5181,
+      "answer_words": 110,
+      "estimated_usd": 0.012948,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 64250,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-enablement",
+        "copywriting",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "apertura",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 19676,
+      "completion_tokens": 311,
+      "latency_ms": 17059,
+      "answer_words": 133,
+      "estimated_usd": 0.063693,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 64250,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-enablement",
+        "copywriting",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "apertura",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 26782,
+      "completion_tokens": 402,
+      "latency_ms": 3974,
+      "answer_words": 141,
+      "estimated_usd": 0.0028792,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 64250,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-enablement",
+        "copywriting",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "financiacion",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 20060,
+      "completion_tokens": 343,
+      "latency_ms": 4949,
+      "answer_words": 145,
+      "estimated_usd": 0.021775,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 65135,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "financiacion",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 16355,
+      "completion_tokens": 327,
+      "latency_ms": 5821,
+      "answer_words": 144,
+      "estimated_usd": 0.0134925,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 65135,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "financiacion",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 20061,
+      "completion_tokens": 400,
+      "latency_ms": 12396,
+      "answer_words": 162,
+      "estimated_usd": 0.066183,
+      "status": "completed",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 65135,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "financiacion",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 27348,
+      "completion_tokens": 1500,
+      "latency_ms": 8882,
+      "answer_words": null,
+      "estimated_usd": 0.0034848,
+      "status": "truncated",
+      "max_output_tokens": 1500,
+      "preflight_content_characters": 65135,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "objecion",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 20536,
+      "completion_tokens": 358,
+      "latency_ms": 5111,
+      "answer_words": 157,
+      "estimated_usd": 0.022326,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66805,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-objection-handling",
+        "pricing",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "objecion",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 16657,
+      "completion_tokens": 298,
+      "latency_ms": 5714,
+      "answer_words": 144,
+      "estimated_usd": 0.01361025,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66805,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-objection-handling",
+        "pricing",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "objecion",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 20537,
+      "completion_tokens": 480,
+      "latency_ms": 15660,
+      "answer_words": 130,
+      "estimated_usd": 0.068811,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66805,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-objection-handling",
+        "pricing",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "objecion",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 27913,
+      "completion_tokens": 492,
+      "latency_ms": 3901,
+      "answer_words": 161,
+      "estimated_usd": 0.0030373,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66805,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-objection-handling",
+        "pricing",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "continuidad",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 19599,
+      "completion_tokens": 364,
+      "latency_ms": 5543,
+      "answer_words": 142,
+      "estimated_usd": 0.021419,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 63854,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "continuidad",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 15913,
+      "completion_tokens": 182,
+      "latency_ms": 4377,
+      "answer_words": 85,
+      "estimated_usd": 0.01261725,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 63854,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "continuidad",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 19600,
+      "completion_tokens": 386,
+      "latency_ms": 11778,
+      "answer_words": 135,
+      "estimated_usd": 0.06459,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 63854,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "continuidad",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 26789,
+      "completion_tokens": 1274,
+      "latency_ms": 8002,
+      "answer_words": 264,
+      "estimated_usd": 0.0033159,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 63854,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "preicfes",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 22520,
+      "completion_tokens": 389,
+      "latency_ms": 5291,
+      "answer_words": 150,
+      "estimated_usd": 0.024465,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 73172,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "preicfes",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 18329,
+      "completion_tokens": 470,
+      "latency_ms": 7584,
+      "answer_words": 207,
+      "estimated_usd": 0.01550925,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 73172,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "preicfes",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 22521,
+      "completion_tokens": 541,
+      "latency_ms": 14866,
+      "answer_words": 199,
+      "estimated_usd": 0.075678,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 73172,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "preicfes",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 30508,
+      "completion_tokens": 683,
+      "latency_ms": 4096,
+      "answer_words": 242,
+      "estimated_usd": 0.0033923,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 73172,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "pricing",
+        "deal-value-calc",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology"
+      ]
+    },
+    {
+      "case": "consulta_sencilla",
+      "model": "anthropic/claude-haiku-4.5",
+      "prompt_tokens": 20705,
+      "completion_tokens": 129,
+      "latency_ms": 3557,
+      "answer_words": 27,
+      "estimated_usd": 0.02135,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66047,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "consulta_sencilla",
+      "model": "google/gemini-3.8-flash",
+      "prompt_tokens": 17151,
+      "completion_tokens": 218,
+      "latency_ms": 5054,
+      "answer_words": 59,
+      "estimated_usd": 0.01368075,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66047,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "consulta_sencilla",
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt_tokens": 20706,
+      "completion_tokens": 141,
+      "latency_ms": 4926,
+      "answer_words": 31,
+      "estimated_usd": 0.064233,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66047,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    },
+    {
+      "case": "consulta_sencilla",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt_tokens": 27987,
+      "completion_tokens": 179,
+      "latency_ms": 2320,
+      "answer_words": 37,
+      "estimated_usd": 0.0028882,
+      "status": "completed",
+      "max_output_tokens": 2000,
+      "preflight_content_characters": 66047,
+      "preflight_messages_equal_within_case": true,
+      "consulted_full_skills": [
+        "sales-discovery-questions",
+        "draft-outreach",
+        "recall",
+        "graphify",
+        "handoff",
+        "copy-editing",
+        "marketing-psychology",
+        "customer-voice"
+      ]
+    }
+  ],
+  "local_route_examples": [
+    {
+      "case": "saludo_nuevo",
+      "stage": "nuevo",
+      "phase": "orientation",
+      "reasons": [
+        "continuity_presentation_and_quality",
+        "opening_without_retrieved_history"
+      ],
+      "selected_model": "google/gemini-3.8-flash",
+      "route": "opening"
+    },
+    {
+      "case": "saludo_con_historial",
+      "stage": "nuevo",
+      "phase": "continue",
+      "reasons": [
+        "continuity_presentation_and_quality"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    },
+    {
+      "case": "gracias_con_historial",
+      "stage": "calificacion",
+      "phase": "continue",
+      "reasons": [
+        "continuity_presentation_and_quality"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    },
+    {
+      "case": "duracion_etapa_inicial",
+      "stage": "nuevo",
+      "phase": "specific_information",
+      "reasons": [
+        "continuity_presentation_and_quality",
+        "discovery"
+      ],
+      "selected_model": "google/gemini-3.8-flash",
+      "route": "opening"
+    },
+    {
+      "case": "direccion_etapa_inicial",
+      "stage": "calificacion",
+      "phase": "continue",
+      "reasons": [
+        "continuity_presentation_and_quality"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    },
+    {
+      "case": "duracion_etapa_posterior",
+      "stage": "programa_definido",
+      "phase": "specific_information",
+      "reasons": [
+        "continuity_presentation_and_quality",
+        "discovery"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    },
+    {
+      "case": "precio_etapa_inicial",
+      "stage": "nuevo",
+      "phase": "financial",
+      "reasons": [
+        "continuity_presentation_and_quality",
+        "pricing"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    },
+    {
+      "case": "direccion_sin_etapa",
+      "stage": null,
+      "phase": "continue",
+      "reasons": [
+        "continuity_presentation_and_quality"
+      ],
+      "selected_model": "anthropic/claude-sonnet-4.6",
+      "route": "commercial"
+    }
+  ],
+  "local_route_examples_are_production_traffic_census": false,
+  "local_route_tests_passed": 19,
+  "diagnostic_limit_attempt": {
+    "model": "anthropic/claude-haiku-5.5",
+    "intended_max_output_tokens": 4000,
+    "observed_max_output_tokens": 700,
+    "prompt_tokens": 27348,
+    "completion_tokens": 700,
+    "latency_ms": 4555,
+    "estimated_usd": 0.0030848,
+    "status": "truncated",
+    "included_in_balanced_matrix": false,
+    "active_configuration_changed": false,
+    "repeat_after_uncertain_result": false
+  },
+  "all_attempts_including_limit_diagnostic": 25,
+  "all_valid_responses_including_limit_diagnostic": 23,
+  "all_truncated_responses_including_limit_diagnostic": 2,
+  "all_estimated_usd_including_limit_diagnostic": 0.6397985,
+  "four_thousand_output_limit_trial_completed": false
+}
