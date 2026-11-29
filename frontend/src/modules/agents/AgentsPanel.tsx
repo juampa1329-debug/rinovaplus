@@ -1230,10 +1230,13 @@ export function AgentsPanel() {
                             <Notice>
                               Este agente hereda el motor institucional:{" "}
                               {catalog.language_policy.opening
-                                ? `${catalog.language_policy.opening.model} para apertura en las etapas elegidas; `
+                                ? `${catalog.language_policy.opening.model} ${catalog.language_policy.routing_mode === "turn_complexity" ? "para atención habitual y precios publicados en cualquier etapa; " : "para apertura en las etapas elegidas; "}`
                                 : ""}
                               {catalog.language_policy.primary.model} para
-                              atención comercial, financiación y objeciones.{" "}
+                              {catalog.language_policy.routing_mode ===
+                              "turn_complexity"
+                                ? " objeciones, comparaciones y casos complejos. "
+                                : " atención comercial, financiación y objeciones. "}
                               Respaldo:{" "}
                               {catalog.language_policy.routes
                                 .map((route) => route.model)
@@ -1244,7 +1247,7 @@ export function AgentsPanel() {
                               abajo queda fuera de las conversaciones
                               automáticas y del simulador sin modelo explícito.{" "}
                               <a href="#/settings/ai">
-                                Editar motor por etapas
+                                Editar motor de conversaciones
                               </a>
                             </Notice>
                           )}
