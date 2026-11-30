@@ -1010,13 +1010,13 @@
     "semantic_hash": "ea22cc81cf51e9bf5602406ae6ed22e9"
   },
   "artifacts/live/social-delivery-recovery-20261130.json": {
-    "mtime": 1796075247.7619052,
-    "ast_hash": "c6c33574ab28a5ca9bb24ae80cc1cdab",
-    "semantic_hash": "c6c33574ab28a5ca9bb24ae80cc1cdab"
+    "mtime": 1796075522.0014098,
+    "ast_hash": "6642906b17159b23f71cddecb34cf39d",
+    "semantic_hash": "6642906b17159b23f71cddecb34cf39d"
   },
   "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-    "mtime": 1796075058.3120668,
-    "ast_hash": "0502287d8e819743fb773fbe2e01189a",
-    "semantic_hash": "0502287d8e819743fb773fbe2e01189a"
+    "mtime": 1796075522.4530697,
+    "ast_hash": "0dff670373bb19617f2dbb798be39cb0",
+    "semantic_hash": "0dff670373bb19617f2dbb798be39cb0"
   }
 }

@@ -1,3 +1,7 @@
+## Corte final social: interfaz publicada; solicitudes pendientes — 2026-11-30
+
+34d2923 publicado ambasramas/mainintacto. Verificación pública sin sesión: frontend-version build1796075182191 y HTML /assets/workspace-Bq0nOlx_.js contienen comment_auto_review_required/aclaraciónsinenvío/diagnósticopuntual/Actualizarhilo. Publicación frontend acreditada porartefacto; rendernativofinal ylogCoolifyfinal no releídos: navegador se desconectó, inventario vacíoyreaperturaIABindisponible, se pidióaltitular reabrir. Backendd19ff16 healthy ya acreditado. Dos respuestas revisadasInstagram Enviado enMeta; unprivadoFacebook+acuse Aceptados; privadoautomáticoInstagramLeído+acusePublicado comprobados. EntradaDMnueva delparticipante y casoSolicitudesMessenger siguenpendientes; no aceptaciónuniversal ni causaespecíficaretroactiva inventadas. Evidencia/informe/grafo actualizados;44Humano/simulaciónterminada, sinaceptacióndelpiloto. SinoperacionesSIIE/pagos/correos/apagadosnuevos.
+
 ## Instagram, privados de anuncios y solicitudes en revisión — 2026-11-30
 
 D19ff16 publicado ambas ramas/main intacto. Dos chats Instagram26Nov: generación OpenRouterFlash3.8 terminada, primera parte fallida provider_permission_or_request_rejected/1intento porcaso y4partes descartadas0intentos. HTTP/subcódigo antiguos no conservados, causa específica no reconstruible. Se contrastó Meta Business Suite y se enviaron2respuestas revisadas distintas desde su interfaz, ambas Enviado; no lectura acreditada ni replay de trabajos CRM. No confundir recuperación manual con automatización fuera24h.

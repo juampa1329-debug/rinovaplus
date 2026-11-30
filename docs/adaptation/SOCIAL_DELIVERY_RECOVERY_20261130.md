@@ -40,4 +40,10 @@ El titular incluyó expresamente ambos canales. La revisión de los dos pendient
 
 Quedan pendientes la respuesta nueva al privado de Instagram, un caso atribuible de solicitud de Messenger y la causa precisa de un rechazo actual del transporte, si ocurre. Los fallos antiguos mantienen su código histórico; los números nuevos no se les atribuyen retrospectivamente. Los resultados de comentarios, DM continuados y solicitudes se aceptan por separado.
 
+## Publicación final y límite de la revisión nativa
+
+`34d2923` publicó la presentación de comentarios que requieren revisión, el roadmap y el grafo. Después se desconectó la superficie del navegador: el inventario no devolvió navegadores y no fue posible reabrir la sesión desde la herramienta. Se pidió al titular reabrir el navegador del chat. No se declara completada la prueba de Solicitudes por esa interrupción.
+
+Se completó la comprobación pública independiente del frontend, sin sesión ni datos de clientes. `/frontend-version.json` devolvió build `1796075182191`; el HTML sirvió `/assets/workspace-Bq0nOlx_.js`. Ese archivo contiene el código `comment_auto_review_required`, la nueva aclaración de que no acredita un mensaje enviado, el enlace al diagnóstico puntual y la actualización de hilo. Esto acredita la publicación del código de interfaz; no sustituye la inspección del render nativo final ni el log final de Coolify, que no se pudieron releer tras la desconexión. El backend saludable ya se había observado nativamente.
+
 Main, modelos, fichas, precios, fechas, identidades, control Humano, bajas y operaciones SIIE se conservan. No hay DDL, semillas, servicios, campañas o consentimientos nuevos, pagos, correos ni apagados. Las aceptaciones previas de fases se mantienen.

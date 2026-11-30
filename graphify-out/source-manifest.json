@@ -148,8 +148,8 @@
       "kind": "semantic"
     },
     "artifacts/live/social-delivery-recovery-20261130.json": {
-      "sha256": "b55eb874b543224d30d38c4aa1f72127bfb0341c9e01888423d1abd7bfc299f3",
-      "lines": 88,
+      "sha256": "398e4ae5221aab473771372125c474e1686251c7d4a622bfddf9d7c81b138f54",
+      "lines": 99,
       "kind": "semantic"
     },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
@@ -883,8 +883,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-      "sha256": "978c6bdcf4d7498586a2bea1104903fff8480309b212e8e4d79a75a46204eaff",
-      "lines": 43,
+      "sha256": "2ebd1919a40347dfd6f5c1b18b6b839e67a6c0bf7459b20abb214fd1da7974d3",
+      "lines": 49,
       "kind": "semantic"
     },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
@@ -1048,7 +1048,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-05.json": {
-      "sha256": "f8bbad878f2b53df16c4a730acd05191f27af67622d8caae9889c1f0a4f5dc82",
+      "sha256": "d6b6c5fdee8653e0c61386452d6cb974e5c5c2a5cb566b06d26a686c2e8cf2b1",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1310,7 +1310,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "f6feb20202020df88692a3e9dbf188cf790b7dbc9c8b88c49416f825df8aadcc",
+  "input_fingerprint": "54cb5ce499e7f9f3dabbd3c6cf501d1d02e5901a175d5e83df3a7be56f1ab8a1",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_institution_comments",
@@ -1503,12 +1503,12 @@
       ]
     }
   ],
-  "graph_sha256": "26f865a47e450f491a289c087256ffaba6446037d045d45075c4045503a0d8fc",
+  "graph_sha256": "54bed336167f75c01509e6209965b460847b2eaab94205709f544a3df557596d",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "29f60322a28622467f35212d04040d3c9d90973b2a8321314480e53be022d234"
+  "query_sha256": "152ac11152c2e3197e94e7e0f9e94ddffa9750fba44cd1648c893ec309cfdfdc"
 }

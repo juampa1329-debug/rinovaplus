@@ -80,8 +80,19 @@
       "status": "success",
       "duration_seconds": 46
     },
-    "frontend_review_label": "pending_publication"
+    "frontend_review_label": {
+      "commit": "34d2923",
+      "public_asset": "/assets/workspace-Bq0nOlx_.js",
+      "public_build": "1796075182191",
+      "review_code_present": true,
+      "unsent_review_copy_present": true,
+      "comment_diagnostics_present": true,
+      "thread_refresh_present": true,
+      "native_render_verified": false,
+      "coolify_final_log_verified": false
+    }
   },
+  "final_native_verification": "browser_surface_disconnected_awaiting_reopen",
   "developer_graph_contains_nominal_data": false,
   "siie_operations": 0,
   "phase_acceptances_changed": false

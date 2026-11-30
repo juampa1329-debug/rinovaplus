@@ -52,7 +52,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Eventos y recibos entrantes | 27 | 0.1737891737891738 |
 | Panel de campañas y seguimiento | 26 | 0.09230769230769231 |
 | Seguimientos con beca activados sin | 25 | 0.11 |
-| HTTPException | 25 | 0.27 |
 | Seguimiento con cierre a sesenta | 24 | 0.10869565217391304 |
 | .transaction() | 24 | 0.16666666666666666 |
 | rows() | 24 | 0.23550724637681159 |
@@ -64,6 +63,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Comments.tsx | 23 | 0.11067193675889328 |
 | Becas opcionales y valor de | 22 | 0.12987012987012986 |
 | whatsapp gemini.py | 22 | 0.19047619047619047 |
+| siie preicfes.py | 22 | 0.29004329004329005 |
 | workspace.py | 22 | 0.14285714285714285 |
 | Workers | 21 | 0.1380952380952381 |
 | channel outbox.py | 21 | 0.1761904761904762 |
@@ -75,12 +75,12 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Seguimiento por tiempo y lista | 20 | 0.13157894736842105 |
 | Baja global y negociación con | 20 | 0.1 |
 | siie local.py | 19 | 0.2046783625730994 |
-| siie webhook.py | 19 | 0.16374269005847952 |
 | Guardado concurrente y baja expresa | 19 | 0.14035087719298245 |
 | Tres seguimientos por avance activados | 18 | 0.1568627450980392 |
 | Formularios, orientación de pago y | 18 | 0.1503267973856209 |
 | comment automation.py | 18 | 0.23529411764705882 |
 | test reply turns.py | 18 | 0.20915032679738563 |
+| siie webhook.py | 18 | 0.16993464052287582 |
 | Inbox: remarketing e identidad de | 18 | 0.1111111111111111 |
 | grounded replies.py | 17 | 0.19852941176470587 |
 | Precios recuperados, comentarios y escala | 17 | 0.125 |
@@ -107,6 +107,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | test siie validation diagnostics.py | 14 | 0.26373626373626374 |
 | Evidencia agregada de baja global | 14 | 0.14285714285714285 |
 | api.py | 13 | 0.28205128205128205 |
+| HTTPException | 13 | 0.32051282051282054 |
 | admissions prompt.py | 13 | 0.23076923076923078 |
 | Cursor | 13 | 0.23076923076923078 |
 | Información pendiente por programa — | 13 | 0.15384615384615385 |
@@ -121,7 +122,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Motores por etapa | 10 | 0.2222222222222222 |
 | Campaña PRE-ICFES y destinos | 9 | 0.2222222222222222 |
 | reply recovery.py | 9 | 0.2777777777777778 |
-| Registration | 9 | 0.4166666666666667 |
 | LanguageRoute | 9 | 0.2222222222222222 |
 | Piloto y recepción SIIE | 9 | 0.2222222222222222 |
 | Diagnóstico de listas | 9 | 0.2222222222222222 |
@@ -283,4 +283,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `f6feb20202020df88692a3e9dbf188cf790b7dbc9c8b88c49416f825df8aadcc`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `54cb5ce499e7f9f3dabbd3c6cf501d1d02e5901a175d5e83df3a7be56f1ab8a1`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
