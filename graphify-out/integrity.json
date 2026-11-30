@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 2005,
+    "node_count": 2006,
     "unverified_node_count": 0,
-    "raw_edge_count": 5331,
+    "raw_edge_count": 5338,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 1032,
+    "dangling_endpoint_edges": 1033,
     "self_loop_edges": 2,
-    "valid_candidate_edges": 4299,
+    "valid_candidate_edges": 4305,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4284,
-    "directed_same_endpoint_collapsed_edges": 15,
-    "undirected_unique_endpoint_pairs": 4281,
-    "undirected_same_endpoint_collapsed_edges": 18,
-    "same_endpoint_group_count": 13,
+    "directed_unique_endpoint_pairs": 4289,
+    "directed_same_endpoint_collapsed_edges": 16,
+    "undirected_unique_endpoint_pairs": 4286,
+    "undirected_same_endpoint_collapsed_edges": 19,
+    "same_endpoint_group_count": 14,
     "relation_variant_groups": 4,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 9,
+    "source_location_variant_groups": 10,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2005,
-    "post_build_edge_count": 4283,
+    "post_build_node_count": 2006,
+    "post_build_edge_count": 4288,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -117,6 +117,24 @@
         ]
       },
       {
+        "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
+        "target": "backend_tests_test_social_delivery_diagnostics_py_parametrize",
+        "edge_count": 2,
+        "relations": [
+          "references"
+        ],
+        "source_files": [
+          "backend/tests/test_social_delivery_diagnostics.py"
+        ],
+        "source_locations": [
+          "L17",
+          "L18"
+        ],
+        "contexts": [
+          "decorator"
+        ]
+      },
+      {
         "source": "frontend_src_institution_comments",
         "target": "frontend_src_institution_api",
         "edge_count": 2,
@@ -169,36 +187,18 @@
         "contexts": [
           ""
         ]
-      },
-      {
-        "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
-        "target": "backend_tests_test_storage_contention_py_parametrize",
-        "edge_count": 2,
-        "relations": [
-          "references"
-        ],
-        "source_files": [
-          "backend/tests/test_storage_contention.py"
-        ],
-        "source_locations": [
-          "L57",
-          "L58"
-        ],
-        "contexts": [
-          "decorator"
-        ]
       }
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 1032,
+    "excluded_dangling_edges": 1033,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports_from": 678,
+      "imports_from": 679,
       "imports": 354
     },
-    "duplicate_pair_groups": 13,
-    "compacted_parallel_edges": 15,
+    "duplicate_pair_groups": 14,
+    "compacted_parallel_edges": 16,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
@@ -524,7 +524,7 @@
     },
     {
       "source": "backend_tests_test_social_delivery_diagnostics",
-      "target": "app_institutional_operations_policy",
+      "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -535,12 +535,23 @@
     },
     {
       "source": "backend_tests_test_social_delivery_diagnostics",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_social_delivery_diagnostics.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_social_delivery_diagnostics",
       "target": "app_modules_channels",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_delivery_diagnostics.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11582,6 +11593,30 @@
   ],
   "duplicate_pairs": [
     {
+      "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
+      "target": "backend_tests_test_social_delivery_diagnostics_py_parametrize",
+      "assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_social_delivery_diagnostics.py",
+          "source_location": "L17",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_social_delivery_diagnostics.py",
+          "source_location": "L18",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "frontend_src_institution_comments",
       "target": "frontend_src_institution_api",
       "assertions": [
@@ -11843,7 +11878,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L770",
+          "source_location": "L769",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -11853,7 +11888,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L774",
+          "source_location": "L773",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -11913,18 +11948,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 2005,
+    "node_count": 2006,
     "unverified_node_count": 0,
-    "raw_edge_count": 4282,
+    "raw_edge_count": 4287,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 4282,
+    "valid_candidate_edges": 4287,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4282,
+    "directed_unique_endpoint_pairs": 4287,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 4279,
+    "undirected_unique_endpoint_pairs": 4284,
     "undirected_same_endpoint_collapsed_edges": 3,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -11932,8 +11967,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2005,
-    "post_build_edge_count": 4282,
+    "post_build_node_count": 2006,
+    "post_build_edge_count": 4287,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

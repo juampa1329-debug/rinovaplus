@@ -8,9 +8,29 @@ from fastapi import HTTPException
 from pglast import parse_sql
 
 from app.institutional import diagnostics
+from app.institutional import channel_events
 from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
 from app.modules.channels import providers
+
+
+@pytest.mark.parametrize('channel,object_kind', [('instagram', 'instagram'), ('messenger', 'page')])
+@pytest.mark.parametrize('folder', ['requests', 'inbox', 'pending'])
+def test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants(channel, object_kind, folder):
+    payload = {'object': object_kind, 'entry': [{'id': 'owned', 'messaging': [{
+        'sender': {'id': 'person'}, 'recipient': {'id': 'owned'}, 'timestamp': 1796077373000,
+        'folder': folder, 'is_unapproved': True,
+        'message': {'mid': 'm.authentic', 'text': 'Quiero los requisitos de Salud Oral'}}]}]}
+    effects = channel_events.normalize('meta', payload)
+    assert len(effects) == 1
+    incoming = effects[0]
+    assert incoming['channel'] == channel and incoming['kind'] == 'message'
+    assert incoming['valid_source_ids'] and channel_events.replyable_message(channel, incoming['provider'])
+    # Folder hints neither impersonate CRM authority nor enable bypassing the
+    # normal account/identity/control/opt-out checks in the transactional path.
+    assert 'folder' not in incoming['provider'] and 'is_unapproved' not in incoming['provider']
+    incoming['provider']['message']['text'] = 'No quiero recibir más mensajes'
+    assert not channel_events.replyable_message(channel, incoming['provider'])
 
 
 @pytest.mark.parametrize('status,subcode,expected,uncertain', [

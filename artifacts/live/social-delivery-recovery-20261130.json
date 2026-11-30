@@ -63,7 +63,8 @@
     "specific_messenger_case_requested": true,
     "instagram_fresh_inbound_pending": false,
     "meta_access_or_routing_changed": false,
-    "universal_automatic_acceptance_claimed": false
+    "universal_automatic_acceptance_claimed": false,
+    "native_instagram_requests_login_required": true
   },
   "deployment": {
     "backend": {
@@ -141,8 +142,34 @@
     "read_receipt_verified": false,
     "automatic_quoted_continuation_proven": false
   },
-  "final_native_verification": "corrected_route_manual_send_accepted_automatic_quote_and_requests_pending",
+  "final_native_verification": "automatic_quote_rejected_again_plain_preflight_guard_prepared_requests_pending",
   "developer_graph_contains_nominal_data": false,
   "siie_operations": 0,
-  "phase_acceptances_changed": false
+  "phase_acceptances_changed": false,
+  "postdeployment_quoted_continuation": {
+    "authentic_input_received": true,
+    "ai_generation_completed": true,
+    "send_at_bogota": "2026-11-30T17:24:10-05:00",
+    "first_send_attempts": 1,
+    "http_status": 400,
+    "provider_code": 100,
+    "provider_subcode": 2534002,
+    "following_parts_cancelled_without_attempt": 2,
+    "delivered": false,
+    "old_jobs_replayed": 0
+  },
+  "instagram_automatic_quote_guard": {
+    "applies_before_first_post": true,
+    "automatic_instagram_quotes": false,
+    "whatsapp_messenger_quotes_preserved": true,
+    "manual_explicit_quotes_unchanged": true,
+    "pending_input_batch_and_latest_fence_preserved": true,
+    "post_retry_added": false,
+    "focused_backend_passed": 129,
+    "new_quote_cases": 2,
+    "new_request_normalization_cases": 6,
+    "ruff_E9_F": true,
+    "live_automatic_continuation_proven": false,
+    "deployment_verified": false
+  }
 }

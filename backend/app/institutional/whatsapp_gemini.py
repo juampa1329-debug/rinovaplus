@@ -550,8 +550,7 @@ class Worker:
                     data.pop("uncertain_continuation_ids", None)
                 typing_adapter, _ = provider_account(c, settings, item)
                 data["supports_quoted_reply"] = (
-                    data.get("channel", "whatsapp") != "instagram"
-                    or typing_adapter.get("configuration", {}).get("instagramLogin") == "facebook"
+                    data.get("channel", "whatsapp") in {"whatsapp", "messenger"}
                 )
                 incoming_external = one(
                     c,

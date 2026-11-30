@@ -106,7 +106,12 @@ def quote_reference(data, part):
     if (
         data.get("quote_first_reply")
         and data.get("supports_quoted_reply", True)
-        and channel in {"whatsapp", "messenger", "instagram"}
+        # Keep the pending-input batch and latest-input fence even when a
+        # channel cannot reliably send the optional visual quote. Instagram's
+        # live quoted sends are rejected while plain sends are accepted; do
+        # not let that decoration block a fresh automatic reply, nor retry an
+        # already rejected/uncertain POST without its reference.
+        and channel in {"whatsapp", "messenger"}
         and part["index"] == 0
         and isinstance(reference, str)
         and reference

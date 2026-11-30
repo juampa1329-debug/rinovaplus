@@ -570,9 +570,9 @@
     "semantic_hash": "fcfc55a87f1043b552b4da013d0cd28b"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796056338.6983712,
-    "ast_hash": "dc18535440614250abf4b6788a006874",
-    "semantic_hash": "dc18535440614250abf4b6788a006874"
+    "mtime": 1796077935.8825665,
+    "ast_hash": "f009169964d4b6691273ad466d02595d",
+    "semantic_hash": "f009169964d4b6691273ad466d02595d"
   },
   "backend/app/institutional/grounded_replies.py": {
     "mtime": 1796056307.7939513,
@@ -980,9 +980,9 @@
     "semantic_hash": "4b34dfe6daa615559bb7f0ecb8499892"
   },
   "backend/tests/test_social_delivery_diagnostics.py": {
-    "mtime": 1796076485.0727947,
-    "ast_hash": "452050a31de4c21c5b6b82d52875c1dc",
-    "semantic_hash": "452050a31de4c21c5b6b82d52875c1dc"
+    "mtime": 1796077952.285245,
+    "ast_hash": "bb0632f8acf6aebdd760cd905b429c3d",
+    "semantic_hash": "bb0632f8acf6aebdd760cd905b429c3d"
   },
   "backend/tests/test_comment_private.py": {
     "mtime": 1796073639.3748686,
@@ -1010,13 +1010,13 @@
     "semantic_hash": "ea22cc81cf51e9bf5602406ae6ed22e9"
   },
   "artifacts/live/social-delivery-recovery-20261130.json": {
-    "mtime": 1796077279.1816418,
-    "ast_hash": "8b8e06290a02a135a79fa979f80b0241",
-    "semantic_hash": "8b8e06290a02a135a79fa979f80b0241"
+    "mtime": 1796078018.347645,
+    "ast_hash": "06b7c3344855300823c39386b0a1dccf",
+    "semantic_hash": "06b7c3344855300823c39386b0a1dccf"
   },
   "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-    "mtime": 1796077278.7073767,
-    "ast_hash": "00027fdc480270615d121f7d446f1035",
-    "semantic_hash": "00027fdc480270615d121f7d446f1035"
+    "mtime": 1796078018.347645,
+    "ast_hash": "b67ac1b6b6f499250cf7a5ddaded11a3",
+    "semantic_hash": "b67ac1b6b6f499250cf7a5ddaded11a3"
   }
 }

@@ -1,3 +1,8 @@
+
+## Instagram: segundo rechazo con cita y continuidad preparada — 2026-11-30
+
+Entrada auténtica17:22→Flash3.8confirmado→primerenvío17:24:10HTTP400/100/2534002/1intento;2partesdescartadas0. Ruta908noresolviócita;manualsin cita17:16aceptado. CorrecciónomitecitaautomáticaIGantesPOST,conservalote/historial/frontera;WhatsApp/Messenger/manualexplícito intactos,noretryPOSTantiguo.129backendincl2grupo+6solicitudes/RuffE9F/diffcheckpasan,nosuitecompletaverde. BusinessSuitefiltrosListo/Spam;IGnativoSolicitudesrequiere login, sinpermisos/routing/credenciales nuevos. Despliegue/pruebaauténticaposterior ySolicitudesIG/Messengerpendientes;noaceptacionesnuevas. SIIEesperaequipo,escriturasOFF,ningunaoperaciónnueva;sin correo/apagadohistórico.
+
 ## Instagram: ruta publicada y recuperación puntual confirmada — 2026-11-30
 
 908b79a publicado ramastrabajo/despliegue/mainintacto. Backendujnzg8rnhtijn73khhdirkdi Finished269s/healthy22:12:47UTC/rollout22:12:57.77backendfocalizadas+109adicionales incl4hashgrafo/RuffE9F pasan;nofrontendnuevo/PGaislado/suitecompleta. Diagnósticoconversaciónya17registrosincloperacionestransporteyHTTP400/100/2534002 original. Fichaacadémicavigenterevisada;Humano temporalsólohilo prueba,1respuestamanualnuevaRinova sin cita Aceptada17:16:38Bogotá/1intento/sinerror,Meta1mensajenuevoEnviado;IAoriginalrestauradaariafalse. Un eco importado adicional visibleInbox se registra comoproyección, nosegundoenvíoexterno nidedeupeprobado. Oldjobsfallidos/descartadosintactos. Entradaauténticanueva para probarIAconcitapedida;SolicitudesIG/Messenger/perfilnuevo NOaceptados. RecuperaciónmanualPREICFES adicionalMetaEnviado/ecovisibleInbox;sinlecturanuevaacreditada.

@@ -148,8 +148,8 @@
       "kind": "semantic"
     },
     "artifacts/live/social-delivery-recovery-20261130.json": {
-      "sha256": "e7475f926b8e408a55afe19468cfe2d1cd324ccb1731d8faec6100c0ec74a699",
-      "lines": 148,
+      "sha256": "23bcaa4a043b8ef2ec7d0b160ee60b79ba23f9851b2cda5426221acb1d8d667e",
+      "lines": 175,
       "kind": "semantic"
     },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
@@ -448,8 +448,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "b6563108654a65a0cdfbe770296a94138f6e94e7c2b0e461b4e54d728adc2922",
-      "lines": 1013,
+      "sha256": "c66ec10c35f1917164446b75f2c17bc1e69cfea8722f69b4636c0390ab265106",
+      "lines": 1012,
       "kind": "code"
     },
     "backend/app/institutional/workspace.py": {
@@ -568,8 +568,8 @@
       "kind": "code"
     },
     "backend/tests/test_social_delivery_diagnostics.py": {
-      "sha256": "02fb4c317ecc64d7ac8074ca4bc0a7eec7837ad80a9effb99b23c086be7de5e9",
-      "lines": 123,
+      "sha256": "d7ac0e079ce5542070d30ffd1a832812713cff866444d6f041e52cdaf5408dc9",
+      "lines": 143,
       "kind": "code"
     },
     "backend/tests/test_storage_contention.py": {
@@ -883,8 +883,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-      "sha256": "90607499b4ef3754e12e164691e8df22feed9eb7f81d7ef33ccaa21133a44368",
-      "lines": 73,
+      "sha256": "7d05714917562583795604cd0d918ff5fd716d9dca6b04ea5727306f5f4fa687",
+      "lines": 84,
       "kind": "semantic"
     },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
@@ -1048,7 +1048,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-05.json": {
-      "sha256": "c49175700a299a2b6c2a775ab08d490dbe790f67f1552f4becf7e66b3b8cc0e6",
+      "sha256": "af2d5a1793c2a2307a32ce49136aaed4ca8eb9d1c4245cabd3f0199605e4f253",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1290,28 +1290,42 @@
     "code_sources": 112,
     "semantic_nodes": 686,
     "semantic_edges": 812,
-    "ast_nodes": 1319,
-    "ast_edges": 4488,
+    "ast_nodes": 1320,
+    "ast_edges": 4495,
     "literal_code_references": 31,
-    "raw_edges": 5331,
-    "nodes": 2005,
-    "edges": 4282,
-    "communities": 107
+    "raw_edges": 5338,
+    "nodes": 2006,
+    "edges": 4287,
+    "communities": 114
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1032,
+    "excluded_dangling_edges": 1033,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports_from": 678,
+      "imports_from": 679,
       "imports": 354
     },
-    "duplicate_pair_groups": 13,
-    "compacted_parallel_edges": 15,
+    "duplicate_pair_groups": 14,
+    "compacted_parallel_edges": 16,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "9d908095d7b86991cb5440e9386982399c316f4026469009a7fa6f832eea7389",
+  "input_fingerprint": "a13e937d525efc4a9920dde36f9759a26f251d89b6692f92a1d98ede0bce1c8e",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
+      "target": "backend_tests_test_social_delivery_diagnostics_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_social_delivery_diagnostics.py",
+          "source_location": "L17"
+        },
+        {
+          "source_file": "backend/tests/test_social_delivery_diagnostics.py",
+          "source_location": "L18"
+        }
+      ]
+    },
     {
       "source": "frontend_src_institution_comments",
       "target": "frontend_src_institution_api",
@@ -1466,11 +1480,11 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L770"
+          "source_location": "L769"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L774"
+          "source_location": "L773"
         }
       ]
     },
@@ -1503,12 +1517,12 @@
       ]
     }
   ],
-  "graph_sha256": "043a789604a1dcae1e361295b3e88102f0b0a29e7ded19ce48eba80494686f10",
+  "graph_sha256": "60970f2d936a4da70be06319d46676e1bba140e0c0df7fbb7d7feba0130b1c5e",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "cc224419d8245d1d02d838a616045e10505c6dae66da4fcd8f37060554a089b9"
+  "query_sha256": "c4ee91ffd81b51b88cd53a0b873b0183494aaec8db61ac329dd23831ce8bb8cf"
 }

@@ -285,7 +285,7 @@ def test_quote_only_first_whatsapp_part_and_allow_disabling(enabled):
             "replyToMessageId": "wamid.source",
             "replyToInternalId": data["incoming"],
         }
-    assert bool(delivery.quote_reference({**data, "channel": "instagram"}, parts[0])) == enabled
+    assert not delivery.quote_reference({**data, "channel": "instagram"}, parts[0])
     assert not delivery.quote_reference({**data, "external_incoming": None}, parts[0])
 
 
@@ -296,10 +296,36 @@ def test_quote_anchors_oldest_pending_input_only_once_without_changing_latest_fe
     data = {"quote_first_reply": True, "channel": channel, "incoming": newest,
             "external_incoming": "latest", "quote_incoming": oldest, "quote_external": reference}
     parts = delivery.plan("Idea completa. " * 20, {"chars_per_message": 80}, channel)
-    assert delivery.quote_reference(data, parts[0]) == {"replyToMessageId": reference, "replyToInternalId": oldest}
+    assert delivery.quote_reference(data, parts[0]) == (
+        {} if channel == "instagram" else {"replyToMessageId": reference, "replyToInternalId": oldest}
+    )
     assert all(not delivery.quote_reference(data, part) for part in parts[1:])
     assert data["incoming"] == newest
     assert not delivery.quote_reference({**data, "supports_quoted_reply": False}, parts[0])
+
+
+@pytest.mark.parametrize("mode", ["facebook", "instagram"])
+def test_new_instagram_group_keeps_all_answers_and_context_without_optional_quote(monkeypatch, mode):
+    oldest, newest = str(uuid4()), str(uuid4())
+    data = {"channel": "instagram", "quote_first_reply": True,
+            "supports_quoted_reply": True, "incoming": newest,
+            "quote_incoming": oldest, "quote_external": "m.oldest",
+            "reply_turn": {"pending": ["Salud Oral", "Sí, envía el formulario"]}}
+    text = "Con gusto, Ángel.\n\nAdelanta tu inscripción aquí: https://example.test/inscripciones\n\nElige Salud Oral."
+    parts = delivery.plan(text, {"chars_per_message": 80}, "instagram")
+    calls = []
+    monkeypatch.setattr(providers, "request", lambda _a, method, path, body:
+                        calls.append((method, path, body)) or {"message_id": "accepted"})
+    account = {"channel": "instagram", "configuration": {
+        "pageId": "page", "accountId": "ig", "instagramLogin": mode}}
+    for part in parts:
+        providers.send(account, {"kind": "chat", "target": "person", "body": part["text"],
+                                 **delivery.quote_reference(data, part)})
+    assert len(calls) == len(parts) and all(c[0] == "POST" and "reply_to" not in c[2] for c in calls)
+    assert all(c[1] == ("page/messages" if mode == "facebook" else "ig/messages") for c in calls)
+    assert "".join(text.split()) == "".join("".join(c[2]["message"]["text"] for c in calls).split())
+    assert data["incoming"] == newest and data["quote_incoming"] == oldest
+    assert data["reply_turn"]["pending"] == ["Salud Oral", "Sí, envía el formulario"]
 
 
 @pytest.mark.parametrize("channel", ["messenger", "instagram"])
