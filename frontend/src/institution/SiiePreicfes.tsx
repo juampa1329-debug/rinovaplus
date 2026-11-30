@@ -108,6 +108,7 @@ export function SiiePreicfes({
   };
   const mutation = async (kind: "binding" | "assign" | "order") => {
     if (!work || !reviewed) return;
+    setOrderLookup("");
     const chosen = work.plans?.options.find(
       (v) => `${v.planId}:${v.mode}:${v.quoteRevisionId}` === option,
     );

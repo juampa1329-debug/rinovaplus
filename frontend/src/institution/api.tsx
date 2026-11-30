@@ -105,6 +105,8 @@ const messages: Record<string, string> = {
     "La cuota debe pertenecer a la asignación confirmada por SIIE.",
   siie_finance_invalid_response:
     "La respuesta o el PDF de SIIE no pasó la validación. Conserva el trabajo y revisa su contrato.",
+  siie_finance_operation_not_found:
+    "SIIE no encontró la operación consultada. El trámite sigue pendiente; no vuelvas a emitir el volante hasta conciliar sus posibles efectos con SIIE.",
   siie_finance_rejected:
     "SIIE rechazó esta operación. Conserva su referencia y revisa identidad, revisión y configuración antes de continuar.",
   siie_finance_unavailable:
