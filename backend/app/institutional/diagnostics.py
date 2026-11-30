@@ -17,6 +17,8 @@ def projection(value):
             "context_changes": data.get("dispatch_context_changes", [])[:30],
             "context_replans": min(3, max(0, data.get("context_replans", 0))) if type(data.get("context_replans", 0)) is int else 0,
             "context_recovery_scheduled": isinstance(data.get("recovery_operation"), str) and len(data["recovery_operation"]) == 36,
+            "uncertain_continuation_count": min(24, len(data["uncertain_continuation_ids"])) if isinstance(data.get("uncertain_continuation_ids"), list) else 0,
+            "uncertain_echo_parts_skipped": min(6, max(0, data["uncertain_echo_parts_skipped"])) if type(data.get("uncertain_echo_parts_skipped")) is int else 0,
             "own_projection_context_refreshed": data.get("own_projection_context_refreshed") is True,
             "own_projection_binding_refreshed": data.get("own_projection_binding_refreshed") is True,
             "handoff_task_created": isinstance(data.get("handoff_task"), str) and len(data["handoff_task"]) == 36,

@@ -198,9 +198,17 @@ def test_context_uses_saved_prompts_history_and_reviewed_programs_without_privat
     assert "trátalo como duda" in grouped["system"] and "no repitas lo que ya recibió" in grouped["system"]
     assert "Software" in catalog_queries[-1]
     assert grouped["fingerprint"] != private["fingerprint"]
+    continuation = {**turn, "uncertain_prior": [{"id": "private-id", "text": "Con gusto te cuento.", "state": "uncertain"}]}
+    resumed = grounding.context(None, settings, "Estoy atento a la información", selection=selection, conversation="own", sequence=3, reply_turn=continuation)
+    resumed_payload = json.loads(resumed["query"])
+    assert resumed_payload["envios_anteriores_sin_confirmar"] == [{"text": "Con gusto te cuento.", "state": "uncertain"}]
+    assert "No las repitas" in resumed["system"] and not resumed_payload["puede_cerrar_sin_respuesta"]
+    assert "private-id" not in resumed["query"] and resumed["fingerprint"] != grouped["fingerprint"]
     public_turn = grounding.context(None, settings, "Precio", public=True, post="Software", reply_turn=turn)
     assert "mensajes_pendientes" not in json.loads(public_turn["query"])
     assert "reply_turn" not in public_turn
+    public_uncertain = grounding.context(None, settings, "Precio", public=True, post="Software", reply_turn=continuation)
+    assert "envios_anteriores_sin_confirmar" not in json.loads(public_uncertain["query"])
 
 
 @pytest.mark.parametrize("post", [

@@ -225,7 +225,7 @@ function SalesMemory({
           guidance={{
             title: "Recuperar respuesta de IA",
             detail:
-              "Se comprobará que no haya una respuesta enviada ni un envío incierto, que el chat siga en IA y que éste sea el último mensaje. Sólo se recuperan generaciones sin salida o con todas sus partes canceladas antes de intentar enviarlas. La nueva generación puede consumir tokens.",
+              "Se comprobará que esta generación no tenga envíos intentados o inciertos, que el chat siga en IA y que éste sea el último mensaje. Sólo se recuperan generaciones sin salida o con todas sus partes canceladas antes de intentar enviarlas. Los envíos antiguos sin confirmar se conservan y no se repiten. La nueva generación puede consumir tokens.",
           }}
           dismiss={() => setRecover(false)}
           dismissLabel="Cancelar"

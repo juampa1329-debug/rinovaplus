@@ -543,7 +543,11 @@ class Worker:
                 item, context, budget = source(c, settings, integration, data)
                 if reply_turns.supersede_queued(c, settings, data, context):
                     return True
-                reply_turns.require_settled(c, settings, data, context)
+                uncertain_prior = reply_turns.require_settled(c, settings, data, context)
+                if uncertain_prior:
+                    data["uncertain_continuation_ids"] = uncertain_prior
+                else:
+                    data.pop("uncertain_continuation_ids", None)
                 typing_adapter, _ = provider_account(c, settings, item)
                 data["supports_quoted_reply"] = (
                     data.get("channel", "whatsapp") != "instagram"
@@ -806,6 +810,14 @@ class Worker:
             state, code = "uncertain", "gemini_whatsapp_result_unknown"
         audio, voice_reason = None, None
         parts = []
+        if state == "confirmed" and generated:
+            try:
+                generated, skipped = reply_turns.continuation_text(
+                    generated, grounded.get("reply_turn"), delivery_options, data.get("channel", "whatsapp"))
+                if skipped:
+                    data["uncertain_echo_parts_skipped"] = skipped
+            except HTTPException as error:
+                state, code = "failed", error.detail
         if state == "confirmed" and generated:
             # The grounded text is the sole speech source; no second model invents facts.
             schools = grounded.get("voice_schools", [])

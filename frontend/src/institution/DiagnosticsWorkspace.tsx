@@ -20,6 +20,8 @@ type Entry = {
   context_changes?: string[];
   context_replans?: number;
   context_recovery_scheduled?: boolean;
+  uncertain_continuation_count?: number;
+  uncertain_echo_parts_skipped?: number;
   own_projection_context_refreshed?: boolean;
   own_projection_binding_refreshed?: boolean;
   handoff_task_created?: boolean;
@@ -198,6 +200,8 @@ export function DiagnosticsWorkspace() {
                   {item.section === "ai" && <p>Contexto del botón comercial: {item.campaign_entry_context ? "incluido" : "no acreditado"}. Opciones de masterclass: {item.masterclass_context ? "incluidas" : "no incluidas"}.</p>}
                   {!!item.context_changes?.length && <p>Partes del contexto que cambiaron: {item.context_changes.join(", ")}</p>}
                   {item.context_recovery_scheduled && <p>Se puso un nuevo turno en cola para reconstruir el contexto. Su envío se verifica por separado.</p>}
+                  {!!item.uncertain_continuation_count && <p>Se preparó la continuidad de una entrada nueva conservando {item.uncertain_continuation_count} envíos anteriores sin confirmar. Esos envíos no se repitieron ni se marcaron como entregados.</p>}
+                  {!!item.uncertain_echo_parts_skipped && <p>Se retiraron {item.uncertain_echo_parts_skipped} partes repetidas antes de preparar la respuesta.</p>}
                   {!!item.context_replans && <p>Revisión automática del contexto: {item.context_replans}. Se releen los mensajes y las instrucciones vigentes antes de responder.</p>}
                   {item.own_projection_context_refreshed && <p>La ficha se actualizó y la autorización quedó ligada a esa misma versión, dentro de la transacción.</p>}
                   {item.own_projection_binding_refreshed && <p>Se actualizó el interés declarado conservando el mismo agente, modelo y permisos de respuesta.</p>}

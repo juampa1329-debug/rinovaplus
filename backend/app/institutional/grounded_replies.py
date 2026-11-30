@@ -125,7 +125,7 @@ def context(
         ]
     if reply_turn and not public:
         from app.institutional.reply_turns import can_wait
-        reply_turn = {**reply_turn, "can_wait": can_wait(reply_turn["pending"], history)}
+        reply_turn = {**reply_turn, "can_wait": not reply_turn.get("uncertain_prior") and can_wait(reply_turn["pending"], history)}
     from app.modules.agents.skill_policy import for_turn, prompt_trace, instructions as skill_instructions, project_facts
     prior_history = history[:-1] if history and history[-1]["direction"] == "incoming" and history[-1]["text"] == redact(question[:1600]) else history
     turn_text = "\n".join(reply_turn["pending"]) if reply_turn and not public else ""
@@ -239,6 +239,9 @@ def context(
     if reply_turn and not public:
         from app.institutional.reply_turns import RULES as TURN_RULES
         system += TURN_RULES
+        if reply_turn.get("uncertain_prior"):
+            from app.institutional.reply_turns import UNCERTAIN_RULES
+            system += UNCERTAIN_RULES
     if public:
         system += PUBLICATION_RULES
     if campaign_entry:
@@ -280,6 +283,10 @@ def context(
         if reply_turn:
             payload["mensajes_pendientes"] = [redact(v) for v in reply_turn["pending"]]
             payload["puede_cerrar_sin_respuesta"] = reply_turn["can_wait"]
+            if reply_turn.get("uncertain_prior"):
+                payload["envios_anteriores_sin_confirmar"] = [
+                    {"text": redact(v["text"]), "state": v["state"]} for v in reply_turn["uncertain_prior"]
+                ]
         payload["memoria_privada_revisada"] = memory.get("conversation", [])
         payload["contacto_crm"] = getattr(c, "contact_personalization", lambda *_: None)(conversation, sequence)
     if conversation and not public and config.get("sales_memory_enabled") and "customer_profile" in memories:

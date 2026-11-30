@@ -89,16 +89,20 @@ def test_prior_work_waits_and_uncertain_delivery_is_not_automatically_replayed(m
     settings, data, _ = fixture()
     calls = []
 
+    def rows(_c, sql, *args):
+        sql_check(sql, args)
+        calls.append(sql)
+        return [{"State": state, "Continuable": 0}] if state in {"queued", "sending", "uncertain"} else []
+
     def one(_c, sql, *args):
         sql_check(sql, args)
         calls.append(sql)
-        if "SendJob" in sql:
-            return {"State": state} if state in {"queued", "sending", "uncertain"} else None
         return {"OperationId": "older"} if state == "running" else None
 
+    monkeypatch.setattr(reply_turns.db, "rows", rows)
     monkeypatch.setattr(reply_turns.db, "one", one)
     if state:
-        with pytest.raises(HTTPException, match="reply_turn_delivery_uncertain" if state == "uncertain" else "reply_turn_waiting_previous"):
+        with pytest.raises(HTTPException, match="reply_turn_waiting_previous"):
             reply_turns.require_settled(None, settings, data, {"Sequence": 5})
     else:
         reply_turns.require_settled(None, settings, data, {"Sequence": 5})
@@ -119,8 +123,8 @@ def test_worker_observes_configured_quiet_window_before_any_model_or_typing(monk
     assert whatsapp_gemini.Worker(settings, gateway_factory=lambda *_: pytest.fail("No model before wait")).once() is False
 
 
-@pytest.mark.parametrize("reason", ["voice_input_pending", "image_input_pending"])
-def test_pending_attachment_defers_its_turn_without_blocking_other_chats_or_spending(monkeypatch, reason):
+@pytest.mark.parametrize("reason", ["voice_input_pending", "image_input_pending", "reply_turn_waiting_previous"])
+def test_pending_input_defers_its_turn_without_blocking_other_chats_or_spending(monkeypatch, reason):
     settings, data, _ = fixture()
     operation = str(uuid4())
     statements = []
