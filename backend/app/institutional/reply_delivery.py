@@ -173,12 +173,46 @@ def typing(adapter, target, incoming, *, before=None, enabled=True):
         return error.code  # Optional indicator cannot turn a good reply into failure.
 
 
+def confirmed_meta_echo(alias="m"):
+    """Recognize a redundant projection only by the provider's accepted ID.
+
+    An echo can beat our acceptance transaction. Keep its stored history but,
+    once the original SendJob is confirmed, do not treat it as another speaker
+    or a new conversation turn. Never infer a duplicate from matching text.
+    """
+    if alias not in {"m", "other"}:
+        raise ValueError("unsupported_message_alias")
+    return (
+        f"({alias}.Direction='outgoing' AND EXISTS(SELECT 1 "
+        "FROM crm_channels2.ExternalMessage echo "
+        "JOIN crm_channels2.MessageRoute echoRoute ON echoRoute.InstitutionId=echo.InstitutionId "
+        "AND echoRoute.IntegrationId=echo.IntegrationId AND echoRoute.MessageId=echo.MessageId "
+        "AND echoRoute.ActorKind='external' "
+        "JOIN crm_channels2.Integration echoAccount ON echoAccount.InstitutionId=echo.InstitutionId "
+        "AND echoAccount.IntegrationId=echo.IntegrationId AND echoAccount.Channel IN('instagram','messenger') "
+        "JOIN crm_channels2.SendJob ownSend ON ownSend.InstitutionId=echo.InstitutionId "
+        "AND ownSend.IntegrationId=echo.IntegrationId AND ownSend.IdentityId=echoRoute.IdentityId "
+        "AND ownSend.ExternalId COLLATE Latin1_General_100_BIN2=echo.ExternalId COLLATE Latin1_General_100_BIN2 "
+        "AND ownSend.State IN('accepted','sent','delivered','read') "
+        "JOIN crm_channels2.MessageRoute ownRoute ON ownRoute.InstitutionId=ownSend.InstitutionId "
+        "AND ownRoute.IntegrationId=ownSend.IntegrationId AND ownRoute.IdentityId=ownSend.IdentityId "
+        "AND ownRoute.QueueId=ownSend.QueueId AND ownRoute.MessageId=ownSend.MessageId "
+        "AND ownRoute.ActorKind IN('bot','human') "
+        "JOIN crm.Message original ON original.MessageId=ownSend.MessageId "
+        f"AND original.ConversationId={alias}.ConversationId AND original.Direction='outgoing' "
+        f"AND original.Body COLLATE Latin1_General_100_BIN2={alias}.Body COLLATE Latin1_General_100_BIN2 "
+        f"WHERE echo.MessageId={alias}.MessageId AND original.MessageId<>{alias}.MessageId "
+        "AND JSON_VALUE(echo.Payload,'$.meta_outgoing')='true'))"
+    )
+
+
 def pending_bot_history(alias="m"):
     return (
         "NOT EXISTS(SELECT 1 FROM crm_channels2.MessageRoute br JOIN crm_channels2.SendJob bj "
         "ON bj.InstitutionId=br.InstitutionId AND bj.QueueId=br.QueueId "
         f"WHERE br.MessageId={alias}.MessageId AND br.ActorKind='bot' "
-        "AND bj.State NOT IN('accepted','sent','delivered','read'))"
+        "AND bj.State NOT IN('accepted','sent','delivered','read')) "
+        "AND NOT " + confirmed_meta_echo(alias)
     )
 
 

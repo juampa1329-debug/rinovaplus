@@ -145,6 +145,27 @@ def test_optional_story_projection_failure_never_blocks_message_history(monkeypa
     assert result["items"][0]["body"] == "hello" and result["socialPresentationUnavailable"]
 
 
+def test_inbox_uses_accepted_original_once_without_erasing_early_meta_echo(monkeypatch):
+    from app.institutional import channel_workspace
+    original, echo, native = [str(uuid4()) for _ in range(3)]
+    items = [{"id": v, "body": "Same text"} for v in (original, echo, native)]
+    monkeypatch.setattr(channel_workspace.Parent, "messages", lambda *_: {"items": items, "before": "preserved"})
+    workspace = object.__new__(channel_workspace.Workspace)
+    workspace.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    workspace.transaction = lambda: nullcontext(None)
+    def rows(_c, query, *args):
+        assert query.count("?") == len(args) and query.startswith("SELECT")
+        parse_sql(postgres_sql(query, layout()["tables"]).replace("%s", "NULL"))
+        if "AS OwnEcho" in query:
+            return [{"MessageId": v, "OwnEcho": v == echo, "State": None,
+                     "DisplayName": "Instagram test", "QueueId": None} for v in (echo, native)]
+        return []
+    monkeypatch.setattr(channel_workspace.db, "rows", rows)
+    result = workspace.messages(str(uuid4()))
+    assert [v['id'] for v in result['items']] == [original, native]
+    assert result['before'] == 'preserved' and len(items) == 3
+
+
 @pytest.mark.parametrize("state,attempts,external,origin,discarded", [
     ("cancelled", 0, None, "gemini_whatsapp", True),
     ("cancelled", 1, None, "gemini_whatsapp", False),

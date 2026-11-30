@@ -204,6 +204,8 @@ def source(c, settings, integration, data):
             if reply_ids
             else ""
         )
+        + (" AND NOT " + reply_delivery.confirmed_meta_echo("other")
+           if channel in {"instagram", "messenger"} else "")
         + ")",
         institution(settings),
         integration,

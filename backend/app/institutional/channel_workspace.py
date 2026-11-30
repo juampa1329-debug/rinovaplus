@@ -491,13 +491,21 @@ class Workspace(Parent):
                     *ids,
                 )
                 by_id = {str(v["MessageId"]).lower(): v for v in values}
+                from app.institutional.reply_delivery import confirmed_meta_echo
                 imported = db.rows(c,
-                    "SELECT x.MessageId,x.Payload,i.DisplayName,q.State,q.QueueId,q.LastErrorCode FROM crm_channels2.ExternalMessage x "
+                    "SELECT x.MessageId,x.Payload,i.DisplayName,q.State,q.QueueId,q.LastErrorCode,"
+                    "CASE WHEN " + confirmed_meta_echo("m") + " THEN 1 ELSE 0 END AS OwnEcho "
+                    "FROM crm_channels2.ExternalMessage x JOIN crm.Message m ON m.MessageId=x.MessageId "
                     "JOIN crm_channels2.Integration i ON i.InstitutionId=x.InstitutionId AND i.IntegrationId=x.IntegrationId "
                     "LEFT JOIN crm_channels2.SendJob q ON q.InstitutionId=x.InstitutionId AND q.QueueId=TRY_CONVERT(uniqueidentifier,JSON_VALUE(x.Payload,'$.private_queue_id')) "
                     "WHERE x.InstitutionId=? AND JSON_VALUE(x.Payload,'$.meta_outgoing')='true' AND x.MessageId IN(" + ",".join("?" for _ in ids) + ")",
                     db.institution(self.profile), *ids)
                 imported_by_id = {str(v["MessageId"]).lower(): v for v in imported}
+                # An early echo may have been imported before our SendJob
+                # acceptance committed. Its immutable row remains available,
+                # but the visible thread uses the original accepted message.
+                result["items"] = [v for v in result["items"]
+                                   if not imported_by_id.get(v["id"], {}).get("OwnEcho")]
                 for message in result["items"]:
                     stored = imported_by_id.get(message["id"])
                     if stored:

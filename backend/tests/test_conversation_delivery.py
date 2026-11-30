@@ -202,8 +202,9 @@ def test_disabled_typing_or_changed_human_control_never_calls_provider(monkeypat
         )
 
 
+@pytest.mark.parametrize("channel", ["whatsapp", "instagram", "messenger"])
 def test_source_excludes_all_own_parts_but_still_fences_new_incoming_and_control(
-    monkeypatch,
+    monkeypatch, channel,
 ):
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     integration, conversation, identity, incoming = [str(uuid4()) for _ in range(4)]
@@ -211,6 +212,7 @@ def test_source_excludes_all_own_parts_but_still_fences_new_incoming_and_control
         "Una respuesta con contexto. " * 20, {"chars_per_message": 100}, "whatsapp"
     )
     data = {
+        "channel": channel,
         "conversation": conversation,
         "identity": identity,
         "incoming": incoming,
@@ -237,7 +239,7 @@ def test_source_excludes_all_own_parts_but_still_fences_new_incoming_and_control
         messaging,
         "account",
         lambda *_: {
-            "Channel": "whatsapp",
+            "Channel": channel,
             "RequestedStatus": "connected",
             "VerifiedStatus": "verified",
             "ApplicationState": "active",
@@ -257,6 +259,7 @@ def test_source_excludes_all_own_parts_but_still_fences_new_incoming_and_control
     assert "other.Sequence>m.Sequence" in sql and "other.MessageId NOT IN(" in sql
     assert args[-len(parts) :] == tuple(p["id"] for p in parts)
     assert "v.ControlMode='ai'" in sql
+    assert ("echoRoute.ActorKind='external'" in sql) == (channel in {"instagram", "messenger"})
     with pytest.raises(HTTPException, match="control_or_history_changed"):
         messaging.source(None, settings, integration, {**data, "epoch": 8})
 

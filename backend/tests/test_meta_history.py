@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from uuid import uuid4
@@ -10,6 +11,79 @@ from pglast import parse_sql
 from app.institutional import meta_history, channel_events, channel_workspace
 from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
+from app.institutional.reply_delivery import confirmed_meta_echo
+
+
+def echo_race_database():
+    c = sqlite3.connect(':memory:')
+    c.execute("ATTACH DATABASE ':memory:' AS crm")
+    c.execute("ATTACH DATABASE ':memory:' AS crm_channels2")
+    c.create_collation('Latin1_General_100_BIN2', lambda a, b: (a > b) - (a < b))
+    c.create_function('JSON_VALUE', 2, lambda raw, path:
+                      'true' if json.loads(raw).get(path[2:]) is True else None)
+    c.executescript('''
+      CREATE TABLE crm.Message(MessageId TEXT,ConversationId TEXT,Direction TEXT,Body TEXT,Sequence INT);
+      CREATE TABLE crm_channels2.ExternalMessage(InstitutionId TEXT,IntegrationId TEXT,MessageId TEXT,ExternalId TEXT,Payload TEXT);
+      CREATE TABLE crm_channels2.MessageRoute(InstitutionId TEXT,IntegrationId TEXT,IdentityId TEXT,MessageId TEXT,QueueId TEXT,ActorKind TEXT);
+      CREATE TABLE crm_channels2.Integration(InstitutionId TEXT,IntegrationId TEXT,Channel TEXT);
+      CREATE TABLE crm_channels2.SendJob(InstitutionId TEXT,IntegrationId TEXT,IdentityId TEXT,MessageId TEXT,QueueId TEXT,ExternalId TEXT,State TEXT);
+      INSERT INTO crm.Message VALUES('input','chat','incoming','Envíame el formulario',1);
+      INSERT INTO crm.Message VALUES('part','chat','outgoing','Aquí tienes el formulario',2);
+      INSERT INTO crm.Message VALUES('echo','chat','outgoing','Aquí tienes el formulario',3);
+      INSERT INTO crm_channels2.Integration VALUES('institution','account','instagram');
+      INSERT INTO crm_channels2.MessageRoute VALUES('institution','account','person','part','queue','bot');
+      INSERT INTO crm_channels2.MessageRoute VALUES('institution','account','person','echo',NULL,'external');
+      INSERT INTO crm_channels2.ExternalMessage VALUES('institution','account','echo','mid.same','{"meta_outgoing":true}');
+      INSERT INTO crm_channels2.SendJob VALUES('institution','account','person','part','queue',NULL,'sending');
+    ''')
+    return c
+
+
+def test_early_echo_only_stops_being_a_new_turn_after_matching_acceptance_commits():
+    with echo_race_database() as c:
+        fence = "SELECT MessageId FROM crm.Message other WHERE ConversationId='chat' AND Sequence>1 AND MessageId<>'part' AND NOT " + confirmed_meta_echo('other')
+        # Echo arrived first: no identity is guessed from text or an active send.
+        assert c.execute(fence).fetchall() == [('echo',)]
+        c.execute("UPDATE crm_channels2.SendJob SET State='accepted',ExternalId='mid.same'")
+        assert c.execute(fence).fetchall() == []
+        # A genuinely new incoming message still invalidates the old answer.
+        c.execute("INSERT INTO crm.Message VALUES('new','chat','incoming','Ahora prefiero Inglés',4)")
+        assert c.execute(fence).fetchall() == [('new',)]
+        c.execute("DELETE FROM crm.Message WHERE MessageId='new'")
+        # A native human answer has no accepted canonical send and still fences.
+        c.execute("INSERT INTO crm.Message VALUES('native','chat','outgoing','Interviene Admisiones',4)")
+        assert c.execute(fence).fetchall() == [('native',)]
+        assert c.execute("SELECT COUNT(*) FROM crm.Message WHERE MessageId='echo'").fetchone() == (1,)
+
+
+@pytest.mark.parametrize('mutation', [
+    "UPDATE crm_channels2.SendJob SET State='uncertain'",
+    "UPDATE crm_channels2.SendJob SET ExternalId='MID.SAME'",
+    "UPDATE crm_channels2.SendJob SET InstitutionId='other'",
+    "UPDATE crm_channels2.SendJob SET IntegrationId='other'",
+    "UPDATE crm_channels2.SendJob SET IdentityId='other'",
+    "UPDATE crm_channels2.SendJob SET QueueId='other'",
+    "UPDATE crm_channels2.MessageRoute SET ActorKind='external' WHERE MessageId='part'",
+    "UPDATE crm_channels2.MessageRoute SET ActorKind='human' WHERE MessageId='echo'",
+    "UPDATE crm_channels2.ExternalMessage SET Payload='{}'",
+    "UPDATE crm.Message SET Direction='incoming' WHERE MessageId='echo'",
+    "UPDATE crm.Message SET ConversationId='other' WHERE MessageId='part'",
+    "UPDATE crm.Message SET Body='Otro contenido' WHERE MessageId='echo'",
+    "UPDATE crm_channels2.Integration SET Channel='whatsapp'",
+])
+def test_echo_deduplication_never_guesses_across_scope_content_direction_or_receipts(mutation):
+    with echo_race_database() as c:
+        c.execute("UPDATE crm_channels2.SendJob SET State='accepted',ExternalId='mid.same'")
+        assert c.execute('SELECT MessageId FROM crm.Message m WHERE ' + confirmed_meta_echo()).fetchall() == [('echo',)]
+        c.execute(mutation)
+        assert c.execute('SELECT MessageId FROM crm.Message m WHERE ' + confirmed_meta_echo()).fetchall() == []
+
+
+def test_echo_guard_is_valid_in_production_postgres_and_rejects_untrusted_sql_alias():
+    for alias in ('m', 'other'):
+        parse_sql(postgres_sql('SELECT * FROM crm.Message ' + alias + ' WHERE NOT ' + confirmed_meta_echo(alias), layout()['tables']))
+    with pytest.raises(ValueError):
+        confirmed_meta_echo('input;DELETE')
 
 
 @pytest.mark.parametrize(
