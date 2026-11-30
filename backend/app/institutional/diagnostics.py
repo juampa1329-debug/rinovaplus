@@ -65,6 +65,8 @@ def read(c, settings, conversation=None):
 
 
 def install(app, settings):
+    from app.institutional.continuity_pilot import install as install_pilot
+    install_pilot(app, settings)
     from app.institutional.reply_recovery import install as install_recovery
     install_recovery(app, settings)
     from app.institutional.advisor_recovery import install as install_advisor_recovery

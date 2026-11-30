@@ -47,6 +47,8 @@ def core_permission(path, method):
         return "settings.budgets.read", "settings"
     if path in {"/api/institution/reply-recovery", "/api/institution/advisor-recovery"}:
         return "inbox." + ("read" if method == "GET" else "write"), "inbox"
+    if path.startswith("/api/institution/continuity-pilot/"):
+        return "users.manage", "inbox"
     if path.startswith("/api/institution/language-rehearsals"):
         return "settings.ai." + ("read" if method == "GET" else "write"), "settings"
     if path.startswith("/api/institution/notifications"):

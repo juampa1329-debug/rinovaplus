@@ -3,6 +3,7 @@ import { Button, Notice, SelectField } from "../shared/ui";
 import { useResource, ResourceState } from "./Settings";
 import { explainInboxError } from "./InboxDelivery";
 import { MissingReplies } from "./MissingReplies";
+import { ContinuityPilot } from "./ContinuityPilot";
 
 type Entry = {
   id: string;
@@ -145,9 +146,11 @@ export function DiagnosticsWorkspace() {
       {data.error && <Notice error>{data.error}</Notice>}
       <MissingReplies conversation={selectedConversation} />
       <MissingReplies conversation={selectedConversation} advisor />
+      {selectedConversation && <ContinuityPilot conversation={selectedConversation} />}
       {!items.length && <Notice>No hay registros para estos filtros.</Notice>}
       <ol className="diagnostic-timeline">
         {items.map((item) => {
+          const simulated = item.code?.startsWith("continuity_pilot_simulated_");
           const issue = [
             "cancelled",
             "abandoned",
@@ -165,7 +168,7 @@ export function DiagnosticsWorkspace() {
               <article>
                 <header>
                   <strong>{item.account}</strong>
-                  <span>{item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
+                  <span>{simulated ? "Simulación · " : ""}{item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
                   <time dateTime={item.at}>
                     {new Date(item.at).toLocaleString("es-CO")}
                   </time>
@@ -173,10 +176,12 @@ export function DiagnosticsWorkspace() {
                 <p>
                   {sections.find((v) => v.value === item.section)?.label} ·{" "}
                   {item.channel}
-                  {item.attempt_count !== undefined &&
-                    ` · ${item.attempt_count} intentos de envío`}
+                  {item.attempt_count !== undefined && (simulated
+                    ? " · 1 intento sintético · 0 envíos a WhatsApp"
+                    : ` · ${item.attempt_count} intentos de envío`)}
                 </p>
-                {issue && (
+                {simulated && <p>Registro de prueba aislado, sin llamada al canal. Las respuestas posteriores se verifican por separado.</p>}
+                {issue && !simulated && (
                   <>
                     <h3>{explanation.title}</h3>
                     <p>{explanation.detail}</p>
