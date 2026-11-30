@@ -271,7 +271,11 @@ def process(profile, workspace, body, commit=False):
                     customValues=custom_values(entry),
                 )
                 result = workspace.apply(
-                    c, "create", contact_id, SimpleNamespace(client=contact), actor_id
+                    c,
+                    "create",
+                    contact_id,
+                    SimpleNamespace(client=contact, baseClient=None),
+                    actor_id,
                 )
                 c.execute(
                     "UPDATE crm.Conversation SET ControlMode='human' "

@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from pydantic import ValidationError
 
 from app.institutional import prospect_import as imports
+from app.institutional import workspace
 from app.institutional.api import core_permission
 
 
@@ -130,12 +131,24 @@ def test_commit_only_creates_clear_contacts_and_never_calls_message_action(
     monkeypatch.setattr(imports.db, "replay", lambda *a: (b"digest", None))
     monkeypatch.setattr(imports.db, "record_operation", lambda *a: records.append(a))
     monkeypatch.setattr(imports.db, "audit", lambda *a, **k: None)
+    monkeypatch.setattr(workspace, "primary", lambda c, resource: resource)
+    validated = []
+    monkeypatch.setattr(
+        workspace, "validate_contact",
+        lambda c, contact, previous, **kwargs: validated.append(
+            (contact.id, previous, kwargs)
+        ),
+    )
 
     def apply(c, action, resource, body, actor):
         assert action == "create"
         assert body.client.programId is None and body.client.program == ""
         calls.append(body.client)
-        return {"conversationId": str(uuid4())}
+        # Exercise the production create path as well as the importer. A stubbed
+        # apply previously hid a missing command field after CRM edit changes.
+        return workspace.Workspace.apply(
+            SimpleNamespace(profile=profile), c, action, resource, body, actor
+        )
 
     body = imports.Batch(
         operation_id=str(uuid4()),
@@ -150,6 +163,7 @@ def test_commit_only_creates_clear_contacts_and_never_calls_message_action(
     assert len(calls) == len(records) == 1
     assert calls[0].stage == expected_stage
     assert calls[0].customValues["pre_estado"] == source_stage
+    assert validated == [(calls[0].id, None, {"foundation": True})]
     assert result["messages_created"] == result["consents_granted"] == 0
     assert any("ControlMode='human'" in sql for sql, _ in executed)
     assert not any(
