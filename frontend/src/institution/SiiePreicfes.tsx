@@ -90,6 +90,7 @@ export function SiiePreicfes({
   const [operations, setOperations] = useState<SavedOperation[]>([]);
   const [operationPage, setOperationPage] = useState(0);
   const [moreOperations, setMoreOperations] = useState(false);
+  const [orderLookup, setOrderLookup] = useState("");
   const [installment, setInstallment] = useState("");
   const retained = useRef<{ signature: string; id: string } | null>(null);
   const load = async (id: string) => {
@@ -100,6 +101,7 @@ export function SiiePreicfes({
       setOperations([]);
       setOperationPage(0);
       setMoreOperations(false);
+      setOrderLookup("");
     }
     setWork(value);
     return value;
@@ -326,8 +328,42 @@ export function SiiePreicfes({
                 : `HTTP ${item.http_status}`}
               . Referencia: <code>{item.operation_id}</code>
               {item.code && <> · {item.code}</>}
+              {item.kind === "order" && item.state === "rejected" && (
+                <Button
+                  variant="quiet"
+                  disabled={
+                    task.busy ||
+                    !editable ||
+                    !work.environment_current ||
+                    !work.binding ||
+                    work.binding_expired ||
+                    !!work.pending ||
+                    !!work.order
+                  }
+                  onClick={() =>
+                    void task.run(async () => {
+                      const result = await call<{
+                        work: Flow;
+                        lookup: { state: string };
+                      }>(
+                        `${prefix}/${work.id}/operations/${item.operation_id}/review`,
+                        "POST",
+                      );
+                      setWork(result.work);
+                      setOrderLookup(
+                        result.lookup.state === "confirmed"
+                          ? "SIIE confirmó la orden original. Ya puedes descargar su PDF sin emitir otra."
+                          : "SIIE no encontró la operación original. Esto no acredita un volante ni autoriza una emisión automática; revisa el resultado antes de otra solicitud.",
+                      );
+                    })
+                  }
+                >
+                  Consultar resultado original en SIIE
+                </Button>
+              )}
             </p>
           ))}
+          {orderLookup && <Notice>{orderLookup}</Notice>}
           {moreOperations && (
             <Button
               variant="quiet"

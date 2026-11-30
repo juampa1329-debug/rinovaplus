@@ -199,6 +199,15 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                                headers={"X-API-Key": token, "Accept": "application/pdf" if pdf else "application/json"},
                                **({"json": payload} if method == "POST" else {"params": payload})) as response:
                 if response.status_code != 200:
+                    if kind == "operation" and response.status_code == 404:
+                        missing_raw = bytearray()
+                        for chunk in response.iter_bytes():
+                            missing_raw.extend(chunk)
+                            if len(missing_raw) > 65536:
+                                raise ValueError()
+                        missing = strict_json(missing_raw)
+                        if missing.get("status") == "error" and missing.get("code") == "operation_not_found" and type(missing.get("schemaVersion")) is int and missing["schemaVersion"] == 1:
+                            return {"state": "not_found", "http_status": 404, "code": "siie_finance_operation_not_found"}
                     code = "siie_finance_rejected" if response.status_code in {400,401,403,404,405,409,413,415,422} else "siie_finance_unavailable"
                     if method == "POST":
                         return {"state": "rejected" if code.endswith("rejected") else "uncertain", "http_status": response.status_code, "code": code}

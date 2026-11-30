@@ -140,6 +140,43 @@ class Finance:
                     "code":code if code in {"siie_finance_rejected", "siie_finance_unavailable", "siie_finance_outcome_unknown", "siie_finance_pending_reconciliation"} else None})
             return {"items":items,"has_more":page["has_more"],"offset":offset}
 
+    def review_order(self, identity, operation):
+        """Query a rejected original order; never repeat its POST or change plans."""
+        with self.tx() as c:
+            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            op=records.get(c,self.settings,"sx",operation)
+            if (not op or op["private"].get("flow_id") != identity or op["private"].get("kind") != "order"
+                    or op["private"].get("environment") != private["environment"]
+                    or op["private"].get("result",{}).get("state") != "rejected"
+                    or private.get("pending") or private.get("order")):
+                raise HTTPException(409,"siie_finance_reconciliation_required")
+            original=op["private"]["payload"]
+            assigned=private.get("assignment",{})
+            if (assigned.get("assignmentId") != original.get("assignmentId")
+                    or not any(v["installmentId"] == original.get("installmentId") for v in assigned.get("plan",{}).get("installments",[]))):
+                raise HTTPException(409,"siie_finance_assignment_required")
+            request={**payload(private),"requestId":operation,"operation":"Volante"}
+        result=source.request("operation",request,private["environment"])
+        if result.get("state") == "not_found":
+            with self.tx() as c:
+                actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+                current_op=records.get(c,self.settings,"sx",operation)
+                if current["revision"] != value["revision"] or not current_op or current_op["revision"] != op["revision"]:
+                    raise HTTPException(409,"revision_conflict")
+            return {"work":self.read(identity),"lookup":{"state":"not_found","operation_id":operation}}
+        source.validate("order",result["data"],original)
+        with self.tx(True) as c:
+            who=actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+            current_op=records.get(c,self.settings,"sx",operation)
+            if current["revision"] != value["revision"] or not current_op or current_op["revision"] != op["revision"]:
+                raise HTTPException(409,"revision_conflict")
+            records.put(c,self.settings,"sx",operation,{**op["metadata"],"state":"confirmed"},
+                {**op["private"],"original_result":op["private"]["result"],"result":result,"recovered_by_query":True},current_op)
+            records.put(c,self.settings,"sf",identity,{**current["metadata"],"state":"confirmed"},
+                {**current["private"],"order":result["data"]},current)
+            db.audit(c,self.settings,who["UserId"],"siie.finance.recovered_order",operation)
+        return {"work":self.read(identity),"lookup":{"state":"confirmed","operation_id":operation}}
+
     def prepare(self, body):
         body = body.model_copy(update={"event_id":db.uid(body.event_id),"conversation_id":db.uid(body.conversation_id)})
         environment = environments.require(body.environment).document()
@@ -296,6 +333,8 @@ class Finance:
             request={**payload(private,binding=kind!="binding"),"requestId":operation,
                      "operation":{"binding":"Conversacion","assign":"Plan","order":"Volante"}[kind]}
         result=source.request("operation",request,private["environment"])
+        if result.get("state") == "not_found":
+            raise HTTPException(409,"siie_finance_operation_not_found")
         source.validate(kind,result["data"],op["private"]["payload"])
         self.settle(identity,operation,result)
         return self.read(identity)
@@ -338,6 +377,8 @@ def install(app, settings):
         return service.operations(db.uid(identity),offset)
     @app.post(PREFIX+"/{identity}/reconcile")
     def reconcile(identity:str):return service.reconcile(db.uid(identity))
+    @app.post(PREFIX+"/{identity}/operations/{operation}/review")
+    def review_order(identity:str,operation:str):return service.review_order(db.uid(identity),db.uid(operation))
     @app.post(PREFIX+"/{identity}/{kind}")
     def command(identity:str,kind:Literal["binding","assign","order"],body:Command):return service.command(db.uid(identity),kind,body)
     @app.get(PREFIX+"/{identity}/pdf")

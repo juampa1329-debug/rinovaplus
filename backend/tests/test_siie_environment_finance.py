@@ -79,7 +79,10 @@ def pilot(monkeypatch,env):
             assert any(k=='sx' and v['metadata']['state']=='pending_review' for (k,_),v in store.items())
             if fail['assign']:fail['assign']=False;raise httpx.ReadTimeout('uncertain fixture',request=request)
             data=assignment
-        elif name=='ConsultaOperacion.aspx':data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed","result":assignment}
+        elif name=='ConsultaOperacion.aspx':
+            if fail.get('operation_missing'):
+                return httpx.Response(404,json={'status':'error','schemaVersion':1,'code':'operation_not_found'})
+            data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed","result":order if body['operation']=='Volante' else assignment}
         elif name=='Volante.aspx':
             assert body['assignmentId']==301 and body['installmentId']==401
             if fail.get('order_rejected'):
@@ -265,6 +268,49 @@ def test_expired_binding_can_renew_without_losing_uncertain_assignment(pilot):
     assert p.service.read(p.id)['pending']==body.operation_id
     assert p.service.reconcile(p.id)['assignment']['assignmentId']==301
     assert sum(v==('POST','Plan.aspx') for v in p.calls)==1
+
+
+def test_rejected_order_query_recovers_original_without_another_write_and_preserves_rejection(pilot):
+    p=pilot;assigned(p);p.fail['order_rejected']=True
+    command,_=p.command('order',installment_id=401)
+    before=len(p.calls)
+    result=p.service.review_order(p.id,command.operation_id)
+    assert p.calls[before:]==[('GET','ConsultaOperacion.aspx')]
+    assert result['work']['order']==p.order and result['lookup']['state']=='confirmed'
+    op=p.store[('sx',command.operation_id)]['private']
+    assert op['original_result']['state']=='rejected' and op['result']['state']=='confirmed'
+    assert sum(v==('POST','Volante.aspx') for v in p.calls)==1
+    assert p.service.pdf(p.id).body==p.pdf
+
+
+def test_missing_original_order_never_authorizes_or_creates_a_new_order(pilot):
+    p=pilot;assigned(p);p.fail['order_rejected']=True
+    command,_=p.command('order',installment_id=401)
+    p.fail['operation_missing']=True;before=deepcopy(p.store)
+    result=p.service.review_order(p.id,command.operation_id)
+    assert result['lookup']['state']=='not_found' and p.store==before
+    assert 'order' not in result['work'] and p.calls[-1]==('GET','ConsultaOperacion.aspx')
+
+
+@pytest.mark.parametrize('change',['other_flow','other_environment','other_assignment','pending','expired'])
+def test_original_order_review_requires_same_work_environment_assignment_and_live_binding(pilot,change):
+    p=pilot;assigned(p);p.fail['order_rejected']=True
+    command,_=p.command('order',installment_id=401)
+    op=p.store[('sx',command.operation_id)]['private'];work=p.store[('sf',p.id)]['private']
+    if change=='other_flow':op['flow_id']=str(uuid4())
+    elif change=='other_environment':op['environment']={**p.env,'fingerprint':'b'*64}
+    elif change=='other_assignment':work['assignment']['assignmentId']=999
+    elif change=='pending':work['pending']=str(uuid4())
+    else:work['binding']['expiresAtUtc']='2020-01-01T00:00:00Z'
+    before=len(p.calls)
+    with pytest.raises(HTTPException):p.service.review_order(p.id,command.operation_id)
+    assert len(p.calls)==before
+
+
+def test_unknown_pending_operation_stays_pending_when_source_explicitly_reports_missing(pilot):
+    p=pilot;p.fail['assign']=True;command,_=assigned(p);p.fail['operation_missing']=True
+    with pytest.raises(HTTPException,match='siie_finance_operation_not_found'):p.service.reconcile(p.id)
+    assert p.service.read(p.id)['pending']==command.operation_id
 
 
 def test_revoked_authority_preserves_receipt_without_exposing_result(pilot,monkeypatch):

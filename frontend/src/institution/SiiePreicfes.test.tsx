@@ -11,6 +11,63 @@ const environment = {
   fingerprint: "a".repeat(64),
 };
 beforeEach(() => mock.call.mockReset());
+
+it("queries an original rejected order only on request without emitting or assigning again", async () => {
+  const work = {
+    id: "fixture",
+    revision: 4,
+    state: "rejected",
+    environment,
+    environment_current: true,
+    writes_enabled: false,
+    binding_expired: false,
+    binding: { bindingId: "bound", expiresAtUtc: "2099-01-01T00:00:00Z" },
+  };
+  mock.call
+    .mockResolvedValueOnce(work)
+    .mockResolvedValueOnce({
+      items: [
+        {
+          operation_id: "original-request",
+          kind: "order",
+          state: "rejected",
+          http_status: 422,
+          code: "siie_finance_rejected",
+        },
+      ],
+      has_more: false,
+    })
+    .mockResolvedValueOnce({
+      work: {
+        ...work,
+        revision: 5,
+        state: "confirmed",
+        order: { orderId: "recovered" },
+      },
+      lookup: { state: "confirmed" },
+    });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: "Ver operaciones guardadas del trámite",
+    }),
+  );
+  const query = await screen.findByRole("button", {
+    name: "Consultar resultado original en SIIE",
+  });
+  expect(mock.call).toHaveBeenCalledTimes(2);
+  fireEvent.click(query);
+  await screen.findByText(/SIIE confirmó la orden original/);
+  expect(mock.call.mock.calls[2]).toEqual([
+    "siie-registration/preicfes/fixture/operations/original-request/review",
+    "POST",
+  ]);
+  expect(mock.call).toHaveBeenCalledTimes(3);
+});
 it("does not write on mount and keeps another environment's work read-only", async () => {
   mock.call.mockResolvedValue({
     id: "fixture",
