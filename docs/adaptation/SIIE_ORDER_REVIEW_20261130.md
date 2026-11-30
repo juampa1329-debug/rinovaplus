@@ -1,0 +1,29 @@
+# SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026
+
+El titular comunica que SIIE corrigió la emisión y autoriza repetir el ensayo sobre la inscripción ficticia existente. La referencia del evento, la inscripción y el plan financiado se conservan; no se repite el formulario ni la asignación, y la pasarela permanece sin llamadas.
+
+## Preparación de RinovaPlus
+
+El historial nativo conservaba el rechazo anterior de emisión HTTP 422 y confirmaciones HTTP 200 del vínculo y la asignación. El panel sólo permitía conciliar una operación pendiente, por lo que no podía consultar una ya rechazada. `e6b4865` añade la consulta explícita del resultado original, con transporte GET a ConsultaOperacion; nunca repite POST Volante ni modifica un plan en SIIE.
+
+La operación tiene que pertenecer al mismo trabajo y entorno, ser una emisión rechazada y corresponder a la asignación y cuota actuales. Se exige vínculo vigente y no puede haber otra operación pendiente u orden ya recuperada. La respuesta se valida contra la intención original antes de conservarla localmente, con revisión concurrente y autoridad vigente. Un resultado confirmado conserva también el rechazo original cifrado. No se exponen payloads, secretos ni errores libres.
+
+Sólo HTTP 404 con la envoltura contractual y código literal operation_not_found se distingue como no encontrado. No se convierte en éxito, no borra una operación incierta, no crea una orden ni autoriza una emisión automática. Los otros fallos mantienen las guardas existentes. El panel requiere una acción expresa de consulta y no realiza llamadas remotas al montarse.
+
+185 pruebas focalizadas de backend pasan, incluidas ocho nuevas de recuperación, referencias ajenas, entorno, asignación, vínculo vencido y ausencia de resultado. Seis pruebas del panel pasan, incluida la nueva consulta sin emisión ni reasignación. Tipos, ESLint modificado y Ruff E9/F pasan. La compilación con `vite.workspace.config.ts`, la misma entrada que utiliza Docker, pasa; también pasó la compilación general inicial. Persiste el aviso de tamaño del bundle. No se afirma suite completa verde.
+
+## Ensayo nativo
+
+El mensaje nuevo del participante llegó al chat autorizado y el modo Humano seguía activo. El titular autorizó temporalmente las escrituras revisadas. SIIE confirmó una sola renovación del vínculo HTTP 200; la asignación y las cuatro cuotas anteriores se conservaron. Las operaciones posteriores y el cierre de permisos se registran en la evidencia final de este corte.
+
+La consulta de la emisión anterior devolvió el código contractual `operation_not_found`; se conserva también su rechazo HTTP 422. Después de revisar esa respuesta y el contexto autorizado, se solicitó una única emisión nueva de la cuota nativa del abono de 220.000 pesos, con el vínculo renovado y una referencia nueva para el cuerpo actualizado. Se conservó el vencimiento del 15 de diciembre que devuelve Test; no se modificaron fechas de fichas ni se asignó otro plan.
+
+**El POST Volante nuevo devolvió HTTP 500 de SIIE** y Rinova guardó `uncertain`/`siie_finance_unavailable`. No se repitió. Se solicitó una consulta de conciliación; no confirmó la operación y el panel mostró conflicto. El código/HTTP de origen de esa consulta no quedaron capturados en la evidencia; no se reconstruyen a partir del texto genérico. El trabajo conserva la operación pendiente para revisión. No se puede afirmar que la emisión no produjo ningún efecto.
+
+`472dfca` incorpora un aviso específico para `siie_finance_operation_not_found` y limpia el mensaje de una consulta anterior al iniciar otra intención revisada. El frontend terminó Success en 47 s y volvió a Running. Una segunda consulta nativa, sin repetir la emisión y con escrituras OFF, confirmó ese código: el cliente sólo lo produce ante HTTP 404 con `status=error`, `schemaVersion=1` y `code=operation_not_found`. El pendiente sigue conservado. Este corte final aclara el código de la segunda consulta, sin inventar el de la primera.
+
+El PDF no quedó confirmado, descargado ni enviado, y no hubo pagos o llamadas a la pasarela. Las escrituras volvieron a desactivarse: configuración guardada y trabajo releído con aviso de escrituras desactivadas; recepción firmada habilitada y chat Humano conservados. El backend de esta entrega terminó Success en 335 s, y el nuevo control de consulta original se comprobó nativamente en frontend. P23 sigue 0/9, sin nuevas aceptaciones de otras fases.
+
+SIIE debe revisar la nueva referencia de emisión HTTP 500, conciliar cualquier efecto u orden ya creada y corregir su causa antes de decidir otra solicitud. Si existe una orden válida, se recuperará su resultado original y su PDF verificado; no se volverán a crear inscripción, vínculo por conveniencia, asignación ni volante a ciegas.
+
+Los identificadores de seguimiento se mantienen en el archivo privado del piloto. La evidencia agregada se encuentra en `artifacts/live/siie-order-review-20261130.json`; el grafo de desarrollo no contiene datos nominales ni sustituye la memoria del CRM.

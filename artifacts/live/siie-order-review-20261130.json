@@ -1,0 +1,89 @@
+{
+  "schema": "rinova-siie-order-review-v1",
+  "date_bogota": "2026-11-30",
+  "implementation_commit": "e6b4865",
+  "tests": {
+    "backend_focused": 185,
+    "new_backend_cases": 8,
+    "frontend_panel": 6,
+    "new_frontend_cases": 1,
+    "typecheck": true,
+    "eslint_modified": true,
+    "ruff_E9_F": true,
+    "workspace_build": true,
+    "full_suite_claimed": false
+  },
+  "native": {
+    "existing_registration_preserved": true,
+    "existing_financed_assignment_preserved": true,
+    "native_installments_preserved": 4,
+    "new_registrations": 0,
+    "new_plan_assignments": 0,
+    "fresh_test_message_received": true,
+    "human_mode_preserved": true,
+    "temporary_writes_authorized": true,
+    "binding_renewals": 1,
+    "binding_http": 200,
+    "original_order_query": {
+      "transport": "GET",
+      "state": "not_found",
+      "validated_literal_code": "operation_not_found",
+      "original_rejection_http": 422,
+      "replayed_original_post": false
+    },
+    "new_reviewed_issuance": {
+      "attempts": 1,
+      "installment": "initial_deposit",
+      "amount_pesos": 220000,
+      "due_date_from_test": "2026-12-15",
+      "http": 500,
+      "state": "uncertain",
+      "code": "siie_finance_unavailable",
+      "new_request_id_for_renewed_binding": true,
+      "is_original_post_replay": false,
+      "effect_absence_claimed": false
+    },
+    "pending_reconciliation": {
+      "query_requests": 2,
+      "confirmed": false,
+      "first_visible_result": "conflict",
+      "first_source_http_or_code_not_captured": true,
+      "final_visible_result": "siie_finance_operation_not_found",
+      "final_source_http": 404,
+      "final_validated_source_code": "operation_not_found",
+      "pending_preserved": true,
+      "issuance_replayed": false
+    },
+    "pdf_generated_confirmed": false,
+    "pdf_downloads": 0,
+    "customer_pdf_deliveries": 0,
+    "payments": 0,
+    "gateway_calls": 0,
+    "final_writes_enabled": false,
+    "final_reception_enabled": true,
+    "final_configuration_saved_and_work_reloaded": true
+  },
+  "deployment": {
+    "backend": {
+      "id": "5smk1dzt3knaamdgipievme6",
+      "commit": "e6b4865",
+      "status": "success",
+      "duration_seconds": 335
+    },
+    "frontend": {
+      "new_original_lookup_control_observed": true,
+      "commit": "472dfca",
+      "id": "nmmnhaqvai83prarxupcmkqg",
+      "status": "success",
+      "duration_seconds": 47,
+      "pending_message_observed": true
+    }
+  },
+  "phase_acceptance": {
+    "P23": "0/9",
+    "other_acceptances_changed": false
+  },
+  "crm_memory_changed": false,
+  "developer_graph_contains_nominal_data": false,
+  "next_step": "SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay."
+}

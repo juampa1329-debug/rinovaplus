@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
-FRAGMENT_GLOB = "continuity-2026112[78]*.json"
+FRAGMENT_GLOBS = ("continuity-2026112[78]*.json", "continuity-20261130*.json")
 CODE_SOURCES = (
     "backend/app/institutional/siie_webhook.py",
     "backend/tests/test_siie_validation_diagnostics.py",
@@ -62,6 +62,7 @@ CODE_SOURCES = (
     "backend/app/modules/agents/simulation_route.py",
     "backend/app/modules/ai/infrastructure/openrouter.py",
     "frontend/src/institution/DiagnosticsWorkspace.tsx",
+    "frontend/src/institution/api.tsx",
     "frontend/src/institution/InboxDelivery.tsx",
     "backend/app/institutional/siie_environment.py",
     "backend/app/institutional/siie_preicfes.py",
@@ -118,7 +119,7 @@ CODE_SOURCES = (
     "frontend/src/institution/contactEditing.ts",
 )
 SNAPSHOT_NOTE = (
-    "Vista específica de continuidad compilada el 28 de noviembre de 2026. "
+    "Vista específica de continuidad compilada el 30 de noviembre de 2026. "
     "Conserva los cortes históricos 24–27 y las fechas propias de nuevas fuentes; "
     "el AST refleja el checkout al construir. No equivale por sí sola a una lectura "
     "productiva en vivo ni a un inventario completo del repositorio o sus conversaciones."
@@ -257,7 +258,7 @@ def save_followup_query() -> dict:
 def read_fragments() -> tuple[dict, dict, list[str]]:
     semantic = {"nodes": [], "edges": [], "hyperedges": []}
     sources: dict[str, dict] = {}
-    fragments = sorted(FRAGMENTS.glob(FRAGMENT_GLOB))
+    fragments = sorted({path for pattern in FRAGMENT_GLOBS for path in FRAGMENTS.glob(pattern)})
     if not fragments:
         raise ValueError("No reviewed semantic fragments were found")
     for fragment in fragments:
@@ -676,7 +677,7 @@ def check() -> dict:
     query_changed = not query_path.is_file() or sha(query_path) != manifest.get("query_sha256")
     if not query_changed:
         query_changed = load(query_path).get("graph_sha256") != manifest["graph_sha256"]
-    actual_fragments = sorted(p.relative_to(ROOT).as_posix() for p in FRAGMENTS.glob(FRAGMENT_GLOB))
+    actual_fragments = sorted({p.relative_to(ROOT).as_posix() for pattern in FRAGMENT_GLOBS for p in FRAGMENTS.glob(pattern)})
     new_fragments = sorted(set(actual_fragments) - set(manifest["semantic_fragments"]))
     covered = {path for path, metadata in manifest["sources"].items() if metadata["kind"] == "semantic"}
     new_documents = sorted(set(discover_document_scope()) - covered)
