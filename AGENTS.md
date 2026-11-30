@@ -1,3 +1,7 @@
+## Nuevo Test guardado por titular, webhook con reloj adelantado — 2026-11-30
+
+Titularenvióformularioficticiopreparado;comprobantenativoSIIEinscripciónregistradaG1, IDs sólo protocolo privado. No pulsarConfirmarotra vez. Rinovarelectura8recibosanteriores/sinrecibonuevoatribuible. Backendnativo23:47:50UTC403reasonclock_skew/skew_seconds=-10801; código confirmaHMACcoincidente y encabezadoadelantado3h, distintooccurred_at. No eventID antesrechazo, SIIEdebecorrelacionarcolayreenviarmismoeventofreshUnixUTC sin AddHours manual; no cambiarsecreto/ventana300s.8regresionesfirma pasan. MDprivadounicoactualizadocontrescasos.0vínculo/asignación/orden/PDF/envío/pago nuevos, escriturasOFF/pasarelaOFF, pilotosanterioresintactos/P23=0/9.
+
 ## Corte posterior: diagnóstico Meta publicado y nuevo Test preparado — 2026-11-30
 
 e44e3ee backend healthy23:34:37UTC/rollout23:34:44; diagnósticolecturanativo23:35:26 sampled9/provider_id2/accepted2/identity0/route0/conversation0/body0/exact0. Sóloconteos,no inferirnamespace/igualdad por texto/causauniversal; continuidadÁngelaúnnoacreditada, enlacefaltantemanualaceptado1intento/MetaEnviado/IArestaurada. No bajar guardas ni replay. Titular propone nueva inscripción SIIETest; G1datosficticios/PDFNOESDOCUMENTODEIDENTIDAD/tel44 preparado, políticanocheck/Confirmarnoaccionado; aprobaciónpuntualpendiente.0registro/webhook/orden/PDFvolante/pago nuevos. Pilotos previosintactos,16894orderexternobloqueaconversationIdcontext_mismatch,16904eventofirmadopendiente;MDprivadounicopreparado. P23=0/9/demásaceptacionesconservados.

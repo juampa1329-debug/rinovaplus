@@ -109,7 +109,7 @@
   },
   "crm_memory_changed": false,
   "developer_graph_contains_nominal_data": false,
-  "next_step": "SIIE reconcile existing order conversation binding and original uncertain issuance; separate second registration requires its own signed event; no POST replay.",
+  "next_step": "SIIE correlate and resend existing new-test event with correct fresh Unix UTC timestamp; preserve prior orders and independent conversation mismatch; no duplicate registration.",
   "existing_order_read_prepared": {
     "source_contract": "ConsultaOperacion orderId variant",
     "only_source_get": true,
@@ -186,10 +186,31 @@
     "synthetic_data_labelled": true,
     "authorized_test_phone_reused": true,
     "synthetic_attachment_not_identity": true,
-    "privacy_acceptance_pending": true,
-    "submitted": false,
+    "privacy_acceptance_pending": false,
+    "submitted": true,
     "new_registration_id": null,
     "new_webhook_received": false,
-    "previous_registrations_unchanged": true
+    "previous_registrations_unchanged": true,
+    "submitted_by_owner": true,
+    "native_registration_success_observed": true,
+    "new_registration_id_recorded_privately": true
+  },
+  "new_test_webhook_observation": {
+    "verified_receipts_visible": 8,
+    "new_receipt_attributable_to_test": false,
+    "rejection_log_utc": "2026-11-30T23:47:50Z",
+    "http": 403,
+    "reason": "clock_skew",
+    "skew_seconds": -10801,
+    "signature_matches_by_validator_branch": true,
+    "event_id_not_available_before_rejection": true,
+    "emitter_correlation_required": true,
+    "signature_regressions_passed": 8,
+    "secret_or_window_changed": false,
+    "new_source_posts_by_agent": 0,
+    "new_plan_assignment": false,
+    "new_order": false,
+    "pdf_downloaded_or_delivered": false,
+    "final_writes_enabled": false
   }
 }

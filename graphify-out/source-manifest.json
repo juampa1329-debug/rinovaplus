@@ -128,8 +128,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-order-review-20261130.json": {
-      "sha256": "bcd09f69ffd9b4096ebb566cd8d81d9d775af5aea7bf681e339468032b0ebd30",
-      "lines": 195,
+      "sha256": "31e4519943fec68955b52775e5ad187587cbab9d221471a821c4291bb0709f4e",
+      "lines": 216,
       "kind": "semantic"
     },
     "artifacts/live/siie-quote-readiness-20261128.json": {
@@ -888,8 +888,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-      "sha256": "3aedb6c6bb37eff0087fd5f19e8a29a9dc7711969656d344ab0edd326ed7a2ed",
-      "lines": 70,
+      "sha256": "ef5463f626c9e072b91a2e2a167e3c6913fcfcc106e71323838a920da9ff996d",
+      "lines": 79,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
@@ -1058,7 +1058,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-01.json": {
-      "sha256": "a6ae1904d5f3d4f0f0732d98b847b76381a583a5e645c870c35fef3106f3fbe1",
+      "sha256": "d5e728053175d85988586a7d480edd2891eb8b42e91400af0b9d06220cb60d17",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1326,7 +1326,7 @@
     "raw_edges": 5771,
     "nodes": 2105,
     "edges": 4642,
-    "communities": 116
+    "communities": 115
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1109,
@@ -1340,7 +1340,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "21849aa6cb8c392db566dc9f20426d18f834a8d55a1e92b0a7e1a75aba321262",
+  "input_fingerprint": "19749376ba168cbb9e885763af3fa8e2253f81f550a4534eff5de9058ffb914b",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_meta_history",
@@ -1575,12 +1575,12 @@
       ]
     }
   ],
-  "graph_sha256": "70dab311ff12d88a4e79ddfa9c702a048087237bcbe05c8fc27576280c8c3d7a",
+  "graph_sha256": "b10dd7880edca8a1e80ab8357daec6027d27cb6fe627a96bcb4e6752187df6ba",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "b326ce0a4ceb4cd5389ed198d23ecc3eaa4db256e305fb6bec3c2b98bd409421"
+  "query_sha256": "e26833dc919a64676ebedce5c84a19e0c764ea8d9e85eaa1ca8232f1858a6022"
 }

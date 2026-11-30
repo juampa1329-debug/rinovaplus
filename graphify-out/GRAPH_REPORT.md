@@ -6,7 +6,7 @@ Esta vista específica complementa el grafo general histórico en `graphify-out/
 
 ## Alcance y procedencia
 
-92 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 118 archivos de código por AST. La vista dirigida contiene 2105 nodos y 4642 aristas en 116 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
+92 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 118 archivos de código por AST. La vista dirigida contiene 2105 nodos y 4642 aristas en 115 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
 
 Candidatos fechados presentes pero fuera de la selección semántica: []. Su aparición se informa; no se finge haberlos extraído.
 
@@ -44,15 +44,15 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Strict | 43 | 0.06976744186046512 |
 | test language complexity.py | 41 | 0.11951219512195121 |
 | grounded replies.py | 37 | 0.0990990990990991 |
+| Gestión de campañas | 37 | 0.16216216216216217 |
 | Seguimiento comercial | 36 | 0.10952380952380952 |
-| Gestión de campañas | 35 | 0.17478991596638654 |
+| Worker | 35 | 0.0907563025210084 |
 | domain.py | 35 | 0.0907563025210084 |
+| campaign runtime.py | 33 | 0.1534090909090909 |
 | Avance comercial y exclusiones | 32 | 0.08064516129032258 |
 | Importación de noviembre y campañas | 31 | 0.11827956989247312 |
-| campaign runtime.py | 31 | 0.16774193548387098 |
 | channel workspace.py | 31 | 0.11612903225806452 |
 | .transaction() | 30 | 0.15402298850574714 |
-| Worker | 29 | 0.11083743842364532 |
 | Panel de mensajería masiva | 29 | 0.0812807881773399 |
 | useInstitution() | 29 | 0.15270935960591134 |
 | actor() | 26 | 0.24307692307692308 |
@@ -115,7 +115,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Políticas de campañas | 10 | 0.28888888888888886 |
 | language resilience.py | 10 | 0.26666666666666666 |
 | test social diagnostics contacts.py | 10 | 0.24444444444444444 |
-| test storage contention.py | 10 | 0.24444444444444444 |
 | Motores por etapa | 10 | 0.2222222222222222 |
 | Campaña PRE-ICFES y destinos | 9 | 0.2222222222222222 |
 | Piloto y recepción SIIE | 9 | 0.2222222222222222 |
@@ -273,4 +272,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `21849aa6cb8c392db566dc9f20426d18f834a8d55a1e92b0a7e1a75aba321262`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `19749376ba168cbb9e885763af3fa8e2253f81f550a4534eff5de9058ffb914b`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.

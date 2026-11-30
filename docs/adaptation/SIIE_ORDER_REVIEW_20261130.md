@@ -68,3 +68,12 @@ Antes de atribuir ese formato a un fallo SIIE se prepara compatibilidad de núme
 ## Nueva inscripción ficticia preparada a petición del titular
 
 El titular propone una inscripción nueva para ensayar con el vínculo de Rinova desde el principio. Se preparó en el formulario público del entorno Test, grupoG1, con datos sintéticos rotulados NO MATRICULAR y el mismo teléfono de prueba autorizado; no se modificaron los registros previos. El PDF adjunto es sintético y dice NO ES DOCUMENTO DE IDENTIDAD, sin documento personal. Se extrajo y comprobó su texto con pypdf; reportlab no está instalado y no se instaló software adicional. La política de datos sigue sin aceptar y Confirmar inscripción no se ha pulsado. Se pidió confirmación puntual de esa aceptación conforme a la política del navegador. Todavía no existen número de inscripción, webhook, vínculo, asignación, orden, PDF de volante ni pago nuevos de este ensayo.
+
+
+## Inscripción nueva enviada por el titular; desfase del encabezado detectado
+
+El titular confirmó el envío y el formulario nativo de SIIE mostró inscripción registrada, GrupoA. No se volvió a pulsar Confirmar. Los identificadores y la referencia técnica quedan sólo en el protocolo privado. Rinova se reconsultó y siguen visibles ocho recibos anteriores, sin recepción verificada nueva atribuible a ese ensayo.
+
+En los registros nativos del backend apareció23:47:50UTC del30Nov un intento403 con reason=clock_skew y skew_seconds=-10801. Se revisó el código desplegado: esa razón distingue HMAC coincidente de firma incorrecta; el timestamp del encabezado se adelanta unas tres horas respecto al receptor. No se capturan evento ni cuerpo antes del rechazo, por lo que el emisor debe confirmar su correlación con el nuevo registro. No se confunde occurred_at con X-SIIE-Timestamp ni se infiere el event_id de otro piloto. Las ocho regresiones existentes de firma/ventana/diagnóstico seguro pasan.
+
+Se actualizó el único Markdown privado para SIIE: conservar el evento/inscripción, sincronizar reloj y usar UnixUTC fresco sin desplazamiento manual, recalcular HMAC sobre los bytes exactos y reenviar el mismo evento, aportando sólo acuse seguro. No se cambia secreto, ventana300s, receptor ni guardas. No hay vínculo, asignación, emisión, PDF, envío o pago nuevos; escrituras finales y pasarela siguen desactivadas. El bloqueo de conversationId del piloto anterior y el evento faltante del segundo no se borran por esta prueba. P23=0/9 y demás aceptaciones conservadas.
