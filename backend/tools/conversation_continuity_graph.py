@@ -5,8 +5,8 @@ Run with the Python interpreter that has graphifyy installed:
     python backend/tools/conversation_continuity_graph.py check
 
 Semantic fragments are reviewed inputs, not generated assertions about current
-production. To extend the documentary scope, add another continuity-2026112[78]*.json
-fragment with complete EOF coverage and source_sha256, then rebuild. Source hashes
+production. To extend the documentary scope, add a fragment matching FRAGMENT_GLOBS
+with complete EOF coverage and source_sha256, then rebuild. Source hashes
 must only be refreshed after re-reading/re-extracting the changed document.
 """
 
@@ -26,6 +26,8 @@ OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
 FRAGMENT_GLOBS = ("continuity-2026112[78]*.json", "continuity-20261130*.json")
 CODE_SOURCES = (
+    "backend/app/institutional/prospect_import.py",
+    "backend/tests/test_prospect_import.py",
     "backend/app/institutional/siie_webhook.py",
     "backend/tests/test_siie_validation_diagnostics.py",
     "backend/app/institutional/channel_edits.py",
@@ -120,7 +122,7 @@ CODE_SOURCES = (
 )
 SNAPSHOT_NOTE = (
     "Vista específica de continuidad compilada el 30 de noviembre de 2026. "
-    "Conserva los cortes históricos 24–27 y las fechas propias de nuevas fuentes; "
+    "Conserva los cortes históricos 24–28 y las fechas propias de nuevas fuentes; "
     "el AST refleja el checkout al construir. No equivale por sí sola a una lectura "
     "productiva en vivo ni a un inventario completo del repositorio o sus conversaciones."
 )
@@ -423,7 +425,8 @@ def current_sources(semantic_sources: dict, fragments: list[str]) -> dict:
 
 def discover_document_scope() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix()
-                  for p in (ROOT / "docs/adaptation").glob("*2026112[45678].md"))
+                  for pattern in ("*2026112[45678].md", "*20261130.md")
+                  for p in (ROOT / "docs/adaptation").glob(pattern))
 
 
 def spanish_report(manifest: dict, analysis: dict) -> str:

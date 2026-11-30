@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "cut_utc": "2026-11-30T17:15:15.006808+00:00",
+  "cut_local_bogota": "30/11/2026 12:15:15",
+  "observation": "Corte secuencial de exportaciones nativas y panel recargado, no transacción global. Los 16 despachos están completados; pueden seguir llegando recibos de Meta.",
+  "earlier_cut": {
+    "cut_local_bogota": "30/11/2026 12:05:06",
+    "accepted": 34,
+    "delivered": 23,
+    "read": 4,
+    "replies": 4,
+    "failed": 7,
+    "awaiting_dispatch": 11,
+    "new_completed": 11,
+    "new_running": 5,
+    "cadence_wait": 1
+  },
+  "source": {
+    "filename": "Noviembre_Preinscritos.xls",
+    "sha256": "6dfc997daf4ea40b1dccf2eaf6078519584f2cfe0c8c9b925468f57f3f41d71a",
+    "source_rows": 485,
+    "grouped_entries": 431,
+    "repeated_source_rows": 54,
+    "distinct_valid_mobile_numbers": 425
+  },
+  "import_result": {
+    "created": 45,
+    "existing_clear_matches": 345,
+    "source_review": 41,
+    "ready_remaining": 0,
+    "imported_ids_equal_preflight": true,
+    "import_did_not_send_messages": true
+  },
+  "authorization": {
+    "new_contacts_enabled": 45,
+    "held_during_setup": 0,
+    "source": "Declaración previa del titular sobre políticas de formularios y medios CBN; orden de envío del nuevo lote el 30/11/2026. El Excel no contiene columna individual de consentimiento.",
+    "expiry_local_entered": "2026-12-02T10:00",
+    "native_maximum_days": 2,
+    "scope": "Sólo las 45 fichas nuevas claras; revocaciones e historiales previos protegidos."
+  },
+  "new_campaigns": {
+    "count": 16,
+    "recipients": 45,
+    "unique_recipient_ids": 45,
+    "unique_phones": 45,
+    "phone_sets_match_created_exactly": true,
+    "max_attempts": 1,
+    "bodies_resolved": true,
+    "panel_states": {
+      "Completada": 16
+    },
+    "recipient_states": {
+      "sent": 5,
+      "read": 7,
+      "delivered": 25,
+      "failed": 8
+    },
+    "attempts": 45,
+    "accepted": 45,
+    "sent_observed": 37,
+    "delivered": 32,
+    "read": 7,
+    "replies": 7,
+    "errors": {
+      "whatsapp_recipient_unreachable": 2,
+      "provider_delivery_failed": 6
+    },
+    "waiting_diagnostics": {},
+    "campaigns": [
+      {
+        "index": 1,
+        "name": "Noviembre 2026 · Cocina Nacional e Internacional · Nuevos · 30Nov",
+        "template": "cbn_retoma_cocina_juan_pablo_v1",
+        "recipients": 9,
+        "panel_state": "Completada",
+        "states": {
+          "sent": 1,
+          "read": 1,
+          "delivered": 6,
+          "failed": 1
+        },
+        "attempts": 9,
+        "accepted": 9,
+        "delivered": 7,
+        "read": 1,
+        "replies": 1,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 2,
+        "name": "Noviembre 2026 · Servicios Hoteleros y Agencias Turísticas · Nuevos · 30Nov",
+        "template": "cbn_retoma_turismo_juan_pablo_v1",
+        "recipients": 3,
+        "panel_state": "Completada",
+        "states": {
+          "failed": 2,
+          "delivered": 1
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {
+          "provider_delivery_failed": 2
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 3,
+        "name": "Noviembre 2026 · Auxiliar en Enfermería · Nuevos · 30Nov",
+        "template": "cbn_retoma_enfermeria_juan_pablo_v1",
+        "recipients": 2,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1,
+          "failed": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 4,
+        "name": "Noviembre 2026 · Atención Integral a Primera Infancia / Preescolar · Nuevos · 30Nov",
+        "template": "cbn_retoma_primera_infancia_juan_pablo_v1",
+        "recipients": 1,
+        "panel_state": "Completada",
+        "states": {
+          "failed": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 0,
+        "read": 0,
+        "replies": 0,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 5,
+        "name": "Noviembre 2026 · Repostería y Pastelería · Nuevos · 30Nov",
+        "template": "cbn_retoma_reposteria_juan_pablo_v1",
+        "recipients": 7,
+        "panel_state": "Completada",
+        "states": {
+          "read": 3,
+          "delivered": 2,
+          "failed": 1,
+          "sent": 1
+        },
+        "attempts": 7,
+        "accepted": 7,
+        "delivered": 5,
+        "read": 3,
+        "replies": 2,
+        "errors": {
+          "provider_delivery_failed": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 6,
+        "name": "Noviembre 2026 · Desarrollo Multimedia y Comunicación Gráfica · Nuevos · 30Nov",
+        "template": "cbn_retoma_multimedia_juan_pablo_v1",
+        "recipients": 1,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 7,
+        "name": "Noviembre 2026 · Auxiliar en Salud Oral · Nuevos · 30Nov",
+        "template": "cbn_retoma_salud_oral_juan_pablo_v1",
+        "recipients": 2,
+        "panel_state": "Completada",
+        "states": {
+          "read": 1,
+          "delivered": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered": 2,
+        "read": 1,
+        "replies": 1,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 8,
+        "name": "Noviembre 2026 · Inglés A1 y A2 · Nuevos · 30Nov",
+        "template": "cbn_retoma_ingles_juan_pablo_v1",
+        "recipients": 1,
+        "panel_state": "Completada",
+        "states": {
+          "sent": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 0,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 9,
+        "name": "Noviembre 2026 · Barismo y Bartender · Nuevos · 30Nov",
+        "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+        "recipients": 2,
+        "panel_state": "Completada",
+        "states": {
+          "failed": 1,
+          "delivered": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 10,
+        "name": "Noviembre 2026 · Cocina Colombiana: Sabor, Esencia y Tradición · Nuevos · 30Nov",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 5,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 4,
+          "read": 1
+        },
+        "attempts": 5,
+        "accepted": 5,
+        "delivered": 5,
+        "read": 1,
+        "replies": 1,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 11,
+        "name": "Noviembre 2026 · Masterclass El Secreto De La Pasta Artesanal Italiana · Nuevos · 30Nov",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 1,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 12,
+        "name": "Noviembre 2026 · Masterclass Sabores De Latinoamérica · Nuevos · 30Nov",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 2,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 2
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered": 2,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 13,
+        "name": "Noviembre 2026 · Auxiliar Administrativo en Salud · Nuevos · 30Nov",
+        "template": "cbn_retoma_administrativo_salud_juan_pablo_v1",
+        "recipients": 3,
+        "panel_state": "Completada",
+        "states": {
+          "failed": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered": 2,
+        "read": 0,
+        "replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        },
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 14,
+        "name": "Noviembre 2026 · Auxiliar en Servicios Farmacéuticos · Nuevos · 30Nov",
+        "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+        "recipients": 2,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1,
+          "sent": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 15,
+        "name": "Noviembre 2026 · Contabilidad Sistematizada y Finanzas · Nuevos · 30Nov",
+        "template": "cbn_retoma_contabilidad_juan_pablo_v1",
+        "recipients": 3,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1,
+          "sent": 1,
+          "read": 1
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered": 2,
+        "read": 1,
+        "replies": 2,
+        "errors": {},
+        "waiting_diagnostics": {}
+      },
+      {
+        "index": 16,
+        "name": "Noviembre 2026 · Asistente Administrativo · Nuevos · 30Nov",
+        "template": "cbn_retoma_administrativo_juan_pablo_v1",
+        "recipients": 1,
+        "panel_state": "Completada",
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "replies": 0,
+        "errors": {},
+        "waiting_diagnostics": {}
+      }
+    ]
+  },
+  "configuration": {
+    "account": "WhatsApp · CBN",
+    "templates": "Meta aprobadas/es/Marketing, retoma_* de Juan Pablo",
+    "first_variable": "Primer nombre",
+    "short_course_second_variable": "Nombre literal del curso, sin beca ni condiciones de carrera técnica",
+    "selected_stages": [
+      "Calificación",
+      "Seguimiento"
+    ],
+    "stage_after_confirmed_send": "Seguimiento",
+    "native_post_receipt_stage_sample_verified": 1,
+    "cadence_max_per_24h": 3000,
+    "minimum_interval_seconds": 30,
+    "existing_followup_flows_active": 6,
+    "existing_followup_configuration_changed": false,
+    "excluded_source_review": 41,
+    "existing_clear_matches_recontacted_by_this_batch": 0
+  },
+  "historical_inventory": {
+    "latest_panel_total": 122,
+    "latest_panel_completed": 92,
+    "latest_panel_in_progress": 5,
+    "latest_panel_drafts": 25,
+    "before_new_batch_total": 106,
+    "before_new_batch_completed": 76,
+    "completed_real_campaigns": 71,
+    "completed_controlled_tests": 5,
+    "before_new_batch_drafts": 25,
+    "completed_lote_2026": [
+      "Lote 2026 · Masterclass Sabores De Latinoamérica · Reactivación",
+      "Lote 2026 · Masterclass Turismo · Reactivación",
+      "Lote 2026 · Masterclass Centro Idiomas · Reactivación",
+      "Lote 2026 · Masterclass Gastronomia · Reactivación",
+      "Lote 2026 · Diplomado En Comunicación Y Marketing Estratégico · Reactivación",
+      "Lote 2026 · Diplomado En Atención Al Paciente Crítico En Unidad De Cuidados Intensivos · Reactivación",
+      "Lote 2026 · Travel English: Comunica Y Viaja Sin Límites · Reactivación",
+      "Lote 2026 · Cocina Colombiana: Sabor, Esencia Y Tradición · Reactivación",
+      "Lote 2026 · Inglés Para El Servicio Al Cliente · Reactivación",
+      "Lote 2026 · Diplomado Internacional En Atención Integral A La Persona Mayor · Reactivación",
+      "Lote 2026 · Diplomado En Creación De Contenidos Educativos Con Inteligencia Artificial · Reactivación",
+      "Lote 2026 · Diplomado En Seguridad Y Salud En El Trabajo (Sg-Sst) · Reactivación",
+      "Lote 2026 · Producción De Contenido Digital Para Redes · Reactivación",
+      "Lote 2026 · Fundamentos De Programación Y Lógica · Reactivación",
+      "Lote 2026 · Prepárate Para Tu Entrevista Laboral · Reactivación",
+      "Lote 2026 · Diplomado Internacional En Cibersecurity · Reactivación",
+      "Lote 2026 · Diplomado En El Arte Del Dulce Saludable: Repostería Vegana Y Sin Azúcar (Teórico-Practico · Reactivación",
+      "Lote 2026 · Energia Solar Fotovoltaica · Reactivación",
+      "Lote 2026 · Marketing Digital Para Turismo · Reactivación",
+      "Lote 2026 · Diplomado En Analítica De Datos Con Power Bi E Inteligencia Artificial · Reactivación",
+      "Lote 2026 · Adobe Ilustrator Para Diseño Gráfico · Reactivación",
+      "Lote 2026 · Diplomado En Comercio Exterior Y Gestión Aduanera · Reactivación",
+      "Lote 2026 · Diplomado En Servicio Al Cliente En Hotelería De Alto Nivel · Reactivación",
+      "Lote 2026 · Diplomado Internacional En Radioprotección Y Odontología Digital Segura Para Auxiliares En · Reactivación",
+      "Lote 2026 · Servicio De Mesa, Bar Y Atención Al Cliente · Reactivación",
+      "Lote 2026 · Servicio Y Atención Al Cliente Digital · Reactivación",
+      "Lote 2026 · Diplomado Internacional En Gestión Administrativa En Salud, Facturación, Auditoría Y Trans · Reactivación",
+      "Lote 2026 · Bpm, Inocuidad Alimentaria Y Producción Segura · Reactivación",
+      "Lote 2026 · Diplomado En Atención Integral A La Primera Infancia: Estrategias Lúdicas, Educación Emoci · Reactivación",
+      "Lote 2026 · Plan De Prevención, Preparación Y Respuesta A Emergencias · Reactivación",
+      "Lote 2026 · Arte Culinario Italiano: Sabores Y Tradición De La Nonna · Reactivación",
+      "Lote 2026 · Diplomado En Operaciones Logisticas Sostenibles · Reactivación",
+      "Lote 2026 · Negocios Del Sector Gastronómico Y Catering · Reactivación",
+      "Lote 2026 · Mantenimiento Electrónico y Energías Renovables · Reactivación",
+      "Lote 2026 · Administración De Costos Y Estandarización Para Cocina Profesional · Reactivación",
+      "Lote 2026 · Barismo y Bartender · Reactivación",
+      "Lote 2026 · Desarrollo Multimedia y Comunicación Gráfica · Reactivación",
+      "Lote 2026 · Auxiliar en Enfermería · Reactivación",
+      "Lote 2026 · Servicios Hoteleros y Agencias Turísticas · Reactivación",
+      "Lote 2026 · Auxiliar en Servicios Farmacéuticos · Reactivación",
+      "Lote 2026 · Desarrollo de Software y Aplicaciones Móviles · Reactivación",
+      "Lote 2026 · Excel Aplicado Al Sector Logístico · Reactivación",
+      "Lote 2026 · Aduanas y Procesos Logísticos y Automatización · Reactivación",
+      "Lote 2026 · Auxiliar Administrativo en Salud · Reactivación",
+      "Lote 2026 · Ventas y Marketing Digital con IA · Reactivación",
+      "Lote 2026 · Logística Portuaria y Marítima · Reactivación",
+      "Lote 2026 · Asistente Administrativo · Reactivación",
+      "Lote 2026 · Atención Integral a Primera Infancia / Preescolar · Reactivación",
+      "Lote 2026 · Analítica De Datos E Inteligencia Artificial · Reactivación",
+      "Lote 2026 · Cocina Nacional e Internacional · Reactivación",
+      "Lote 2026 · Auxiliar en Salud Oral · Reactivación",
+      "Lote 2026 · Asistente En Ciberseguridad · Reactivación",
+      "Lote 2026 · Contabilidad Sistematizada y Finanzas · Reactivación",
+      "Lote 2026 · Repostería y Pastelería · Reactivación"
+    ],
+    "completed_cbn": [
+      "CBN · PRE-ICFES Alta Competencia · Teléfonos alternativos revisados · 25Nov2026",
+      "CBN · PRE-ICFES Alta Competencia · Promoción 50 % · Solicitudes noviembre 2026",
+      "CBN · Atención Integral a Primera Infancia / Preescolar · Bienvenida · 2027",
+      "CBN · Auxiliar Administrativo en Salud · Bienvenida · 2027",
+      "CBN · Auxiliar en Servicios Farmacéuticos · Bienvenida · 2027",
+      "CBN · Auxiliar en Salud Oral · Bienvenida · 2027",
+      "CBN · Desarrollo de Software y Aplicaciones Móviles · Bienvenida · 2027",
+      "CBN · Barismo y Bartender · Retomar interés · 2027",
+      "CBN · Repostería · Retomar interés · 2027",
+      "CBN · Turismo · Retomar interés · 2027",
+      "CBN · Inglés A1-A2 · Retomar interés",
+      "CBN · Cocina · Retomar interés · 2027",
+      "CBN · Agente de Ventas, Mercadeo y Call Center · Bienvenida · 2027",
+      "CBN · Desarrollo Multimedia y Comunicación Gráfica · Bienvenida · 2027",
+      "CBN · Mantenimiento Electrónico y Energías Renovables · Bienvenida · 2027",
+      "CBN · Logística · Retomar interés · 2027",
+      "CBN · Aduanas · Retomar interés · 2027"
+    ],
+    "prior_panel_in_progress": [
+      {
+        "name": "Lote 2026 · Inglés A1 y A2 · Reactivación",
+        "panel_state": "En curso",
+        "states": {
+          "sent": 2,
+          "read": 122,
+          "delivered": 285,
+          "uncertain": 1,
+          "failed": 111
+        },
+        "replies": 75
+      },
+      {
+        "name": "CBN · Auxiliar en Enfermería · Bienvenida · 2027",
+        "panel_state": "En curso",
+        "states": {
+          "read": 8,
+          "delivered": 20,
+          "failed": 3
+        },
+        "replies": 5
+      },
+      {
+        "name": "CBN · Cursos y masterclasses · Bienvenida",
+        "panel_state": "En curso",
+        "states": {
+          "sent": 1,
+          "read": 96,
+          "delivered": 220,
+          "uncertain": 1,
+          "failed": 17
+        },
+        "replies": 97
+      },
+      {
+        "name": "CBN · Asistente Administrativo · Bienvenida · 2027",
+        "panel_state": "En curso",
+        "states": {
+          "uncertain": 2,
+          "failed": 2,
+          "delivered": 15
+        },
+        "replies": 2
+      },
+      {
+        "name": "CBN · Contabilidad Sistematizada y Finanzas · Bienvenida · 2027",
+        "panel_state": "En curso",
+        "states": {
+          "delivered": 9,
+          "failed": 1,
+          "read": 3,
+          "uncertain": 1
+        },
+        "replies": 5
+      }
+    ],
+    "prior_in_progress_caveat": "Cinco siguen con etiqueta En curso; sus informes nativos no mostraron preparados/pendientes, pero conservaron tres enviados sin recibo posterior y cinco inciertos. No equivale a un censo de SendJobs ni se reintentaron."
+  },
+  "repair": {
+    "commit": "42c5ac913f4f5a5bb76f1ebde484521584c31841",
+    "cause": "AttributeError: SimpleNamespace has no attribute baseClient",
+    "change": "El comando interno de alta declara baseClient=None; no modifica la mezcla por campos ni las guardas del escritor.",
+    "red_regression_cases": 4,
+    "focused_backend_passed": 49,
+    "ruff_E9_F": "passed",
+    "diff_check": "passed",
+    "full_suite_claimed": false,
+    "isolated_postgres_used": false,
+    "backend_deployment": "h2evqrpid6jfoarqctzalfqd",
+    "backend_duration": "4m25s",
+    "healthy_utc": "2026-11-30T16:32:56Z",
+    "rollout_completed_utc": "2026-11-30T16:33:03Z",
+    "published_branches": [
+      "codex/preinscritos-segmentacion",
+      "deploy/coolify-rinovaplus"
+    ],
+    "main_changed": false
+  },
+  "runtime_sample": {
+    "configured_log_lines": 100,
+    "attribute_error": 0,
+    "writer_lock_55P03": 0,
+    "sql_timeout_57014": 0,
+    "slow_read_entries": 8,
+    "slow_write_entries": 0,
+    "limitation": "Muestra acotada posterior al rollout, no evidencia de SLA ni ausencia universal de contención."
+  },
+  "limits": {
+    "no_automatic_retries": true,
+    "no_manual_message_tests": true,
+    "no_ddl": true,
+    "no_services_or_seeds": true,
+    "no_siie_writes": true,
+    "no_model_changes": true,
+    "no_new_acceptance_claims": true,
+    "no_historical_shutdown_or_email": true,
+    "raw_contacts_and_receipts_private": true,
+    "graph": "Offline, separado de memoria CRM; incorpora evidencia agregada y AST, sin fichas nominales."
+  }
+}
