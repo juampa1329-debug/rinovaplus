@@ -17,6 +17,11 @@
       "lines": 14,
       "kind": "semantic"
     },
+    "artifacts/live/continuity-live-pilot-20261130.json": {
+      "sha256": "7848586c59759c5b915bb27153d9a04d3516af29fa8709efd5e702b8fb424042",
+      "lines": 58,
+      "kind": "semantic"
+    },
     "artifacts/live/crm-contact-save-optout-20261127.json": {
       "sha256": "de6c6ca1a11b20b0e68e62a83415275396d9c6e67bc2e8dc2036ea49e6a7206b",
       "lines": 106,
@@ -597,6 +602,11 @@
       "lines": 33,
       "kind": "semantic"
     },
+    "docs/adaptation/CONTINUITY_LIVE_PILOT_20261130.md": {
+      "sha256": "265058bfb74ce7e6a8a573d9de9469d1550895d671c322308a87f1e4a422c4c1",
+      "lines": 25,
+      "kind": "semantic"
+    },
     "docs/adaptation/CRM_CONTACT_SAVE_OPTOUT_20261127.md": {
       "sha256": "aa5bfcbfe2a426dc851e363a6541e40108bb69a21348b757f7e822ccb00592ff",
       "lines": 35,
@@ -997,6 +1007,11 @@
       "lines": 1574,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261130-04.json": {
+      "sha256": "a043f7d7ec9d8689f1cc18bb47a03b8b9bc59c706ec61cc11b611f5c1ba31a67",
+      "lines": 48,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "f1e5b223bf4657de90785118adb02ef37aaf42d51e42a244103c6bf6e348b3b9",
       "lines": 360,
@@ -1124,6 +1139,7 @@
     "docs/adaptation/CAMPAIGN_ADVISOR_ENTRY_20261124.md",
     "docs/adaptation/CAMPAIGN_LAUNCH_2026_20261126.md",
     "docs/adaptation/COMMERCIAL_PROGRESS_FOLLOWUP_20261125.md",
+    "docs/adaptation/CONTINUITY_LIVE_PILOT_20261130.md",
     "docs/adaptation/CRM_CONTACT_SAVE_OPTOUT_20261127.md",
     "docs/adaptation/CRM_FOLLOWUPS_20261124.md",
     "docs/adaptation/CRM_IMPORT_2026_20261126.md",
@@ -1204,20 +1220,21 @@
     "docs/adaptation/fragments/continuity-20261128-15.json",
     "docs/adaptation/fragments/continuity-20261130-01.json",
     "docs/adaptation/fragments/continuity-20261130-02.json",
-    "docs/adaptation/fragments/continuity-20261130-03.json"
+    "docs/adaptation/fragments/continuity-20261130-03.json",
+    "docs/adaptation/fragments/continuity-20261130-04.json"
   ],
   "counts": {
-    "semantic_sources": 88,
+    "semantic_sources": 90,
     "code_sources": 103,
-    "semantic_nodes": 682,
-    "semantic_edges": 810,
+    "semantic_nodes": 684,
+    "semantic_edges": 811,
     "ast_nodes": 1207,
     "ast_edges": 4082,
     "literal_code_references": 31,
-    "raw_edges": 4923,
-    "nodes": 1889,
-    "edges": 3943,
-    "communities": 108
+    "raw_edges": 4924,
+    "nodes": 1891,
+    "edges": 3944,
+    "communities": 105
   },
   "integrity_counts": {
     "excluded_dangling_edges": 966,
@@ -1231,7 +1248,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "4b4be3d8e9f582d26fb8175a3441c4a6a28f442b4f6f28ba13632d36ff7b767c",
+  "input_fingerprint": "91a408c62581ab4e42503516488e4f3b70191b67de5694780df5e6eea1a8a77d",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_prospect_import",
@@ -1396,12 +1413,12 @@
       ]
     }
   ],
-  "graph_sha256": "0026ca3ce5c23f3a1028e13d738b90df7b0d786028e2d8a1499e036dc6fd93fe",
+  "graph_sha256": "304d9c18a7313e8f1f322bd29dd5a1a28cb523abf0f44dd0a9a36ec4b3055de3",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "1556934f4faac1d48d36b2e7d73276dabdadf6075ba267dae7ed2e952226f802"
+  "query_sha256": "c5bf912dc4da054ea53d149ba197b6902d6f583548713f6f08974daa69f1f7f5"
 }

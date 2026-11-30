@@ -6,7 +6,7 @@ Esta vista específica complementa el grafo general histórico en `graphify-out/
 
 ## Alcance y procedencia
 
-88 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 103 archivos de código por AST. La vista dirigida contiene 1889 nodos y 3943 aristas en 108 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
+90 fuentes documentales/JSON agregados con lectura completa hasta EOF y SHA-256, más 103 archivos de código por AST. La vista dirigida contiene 1891 nodos y 3944 aristas en 105 comunidades. No incluye fichas nominales, teléfonos ni conversaciones privadas. El número de nodos no mide implementación ni aceptación.
 
 Candidatos fechados presentes pero fuera de la selección semántica: []. Su aparición se informa; no se finge haberlos extraído.
 
@@ -34,47 +34,49 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 
 | Comunidad | Nodos | Cohesión |
 |---|---:|---:|
-| Gestión de campañas | 139 | 0.05421749556876238 |
-| Eventos y recibos entrantes | 72 | 0.05516431924882629 |
-| domain.py | 69 | 0.052429667519181586 |
+| Gestión de campañas | 129 | 0.05874515503875969 |
+| Eventos y recibos entrantes | 73 | 0.05441400304414003 |
 | Strict | 55 | 0.0531986531986532 |
 | Seguimiento comercial | 51 | 0.0784313725490196 |
 | Espacio institucional | 47 | 0.0786308973172988 |
-| grounded replies.py | 36 | 0.10158730158730159 |
+| Becas opcionales y valor de | 46 | 0.05893719806763285 |
 | api.tsx | 35 | 0.09411764705882353 |
-| .transaction() | 33 | 0.13636363636363635 |
+| test language complexity.py | 34 | 0.14616755793226383 |
+| .transaction() | 33 | 0.13446969696969696 |
 | Avance comercial y exclusiones | 32 | 0.08064516129032258 |
 | Importación de noviembre y campañas | 31 | 0.11827956989247312 |
 | Panel de mensajería masiva | 29 | 0.0812807881773399 |
-| test language stages.py | 28 | 0.15343915343915343 |
+| comment automation.py | 28 | 0.14814814814814814 |
+| grounded replies.py | 27 | 0.13675213675213677 |
+| workspace.py | 27 | 0.10826210826210826 |
+| Baja global y negociación con | 27 | 0.07407407407407407 |
 | useInstitution() | 27 | 0.15954415954415954 |
-| comment automation.py | 26 | 0.16307692307692306 |
 | whatsapp gemini.py | 26 | 0.16 |
-| workspace.py | 26 | 0.11384615384615385 |
-| siie preicfes.py | 26 | 0.23692307692307693 |
 | Panel de campañas y seguimiento | 26 | 0.09230769230769231 |
-| Formularios, orientación de pago y | 25 | 0.11333333333333333 |
 | Seguimientos con beca activados sin | 25 | 0.11 |
+| prospect import.py | 25 | 0.18 |
+| test uncertain turn continuation.py | 25 | 0.11333333333333333 |
 | siie webhook.py | 25 | 0.14333333333333334 |
+| Guardado concurrente y baja expresa | 24 | 0.10869565217391304 |
+| siie preicfes.py | 24 | 0.2608695652173913 |
 | InboxPresentation.tsx | 24 | 0.10507246376811594 |
-| Seguimiento con cierre a sesenta | 23 | 0.11462450592885376 |
-| Becas opcionales y valor de | 23 | 0.1225296442687747 |
 | Seguimientos con beca aprobados por | 23 | 0.1225296442687747 |
-| prospect import.py | 23 | 0.2015810276679842 |
-| Seguimiento por tiempo y lista | 21 | 0.12857142857142856 |
-| test uncertain turn continuation.py | 21 | 0.14285714285714285 |
+| for turn() | 23 | 0.14624505928853754 |
+| domain.py | 23 | 0.14624505928853754 |
+| Worker | 22 | 0.17316017316017315 |
+| Importación de prospectos | 21 | 0.14285714285714285 |
 | test siie environment finance.py | 21 | 0.1523809523809524 |
+| Evidencia posterior de seguimiento —27Nov2026 | 20 | 0.1631578947368421 |
+| api.py | 20 | 0.1736842105263158 |
 | Seguimientos con beca desde campañas | 20 | 0.1368421052631579 |
-| Baja global y negociación con | 20 | 0.1 |
-| Evidencia posterior de seguimiento —27Nov2026 | 19 | 0.16374269005847952 |
-| Importación de prospectos | 19 | 0.16374269005847952 |
-| Guardado concurrente y baja expresa | 19 | 0.14035087719298245 |
+| Seguimiento por tiempo y lista | 20 | 0.13157894736842105 |
+| test continuity pilot.py | 19 | 0.18128654970760233 |
+| language resilience.py | 19 | 0.1286549707602339 |
 | Tres seguimientos por avance activados | 18 | 0.1568627450980392 |
+| Formularios, orientación de pago y | 18 | 0.1503267973856209 |
 | HTTPException | 18 | 0.2679738562091503 |
 | Inbox: remarketing e identidad de | 18 | 0.1111111111111111 |
-| api.py | 17 | 0.19852941176470587 |
-| test continuity pilot.py | 17 | 0.19852941176470587 |
-| test reply turns.py | 17 | 0.21323529411764705 |
+| test reply turns.py | 17 | 0.22058823529411764 |
 | current() | 17 | 0.19852941176470587 |
 | siie registration.py | 17 | 0.19852941176470587 |
 | Precios recuperados, comentarios y escala | 17 | 0.125 |
@@ -87,25 +89,25 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Cursor | 15 | 0.19047619047619047 |
 | siie local.py | 15 | 0.20952380952380953 |
 | siie preicfes client.py | 15 | 0.26666666666666666 |
+| test simulation route.py | 15 | 0.3047619047619048 |
 | generation.py | 15 | 0.17142857142857143 |
 | Continuidad del Inbox, voces y | 15 | 0.13333333333333333 |
 | DiagnosticsWorkspace.tsx | 15 | 0.17142857142857143 |
 | Inbox: stickers, turnos pendientes y | 15 | 0.13333333333333333 |
 | Inbox: página acotada y recuperación | 15 | 0.13333333333333333 |
-| test grounded social replies.py | 14 | 0.25274725274725274 |
 | postgres sql() | 14 | 0.23076923076923078 |
 | Evidencia agregada de baja global | 14 | 0.14285714285714285 |
-| test language complexity.py | 13 | 0.32051282051282054 |
 | Información pendiente por programa — | 13 | 0.15384615384615385 |
 | Auditoría integral de fichas y | 13 | 0.1794871794871795 |
 | Importación del lote 2026 | 12 | 0.16666666666666666 |
 | Políticas de campañas | 12 | 0.24242424242424243 |
-| language resilience.py | 12 | 0.21212121212121213 |
 | program commercial.py | 12 | 0.22727272727272727 |
 | Duraciones, jornadas y herencia de | 12 | 0.16666666666666666 |
 | SIIE: diagnóstico mínimo de rechazos | 12 | 0.16666666666666666 |
+| Evidencia agregada de formularios, pago | 11 | 0.2 |
+| StrictModel | 11 | 0.18181818181818182 |
 | AgentsPanel.tsx | 11 | 0.2545454545454545 |
-| diagnostics.py | 10 | 0.26666666666666666 |
+| test storage contention.py | 10 | 0.24444444444444444 |
 | Motores por etapa | 10 | 0.2222222222222222 |
 | Campaña PRE-ICFES y destinos | 9 | 0.2222222222222222 |
 | project() | 9 | 0.3055555555555556 |
@@ -113,7 +115,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Diagnóstico de listas | 9 | 0.2222222222222222 |
 | Informe y consultas agregadas | 8 | 0.25 |
 | Horarios y costes | 8 | 0.25 |
-| voice transcripts.py | 7 | 0.2857142857142857 |
 | LanguageResilience.tsx | 7 | 0.3333333333333333 |
 | Respuesta y entrada al Inbox | 6 | 0.3333333333333333 |
 | Ediciones y remitentes | 6 | 0.3333333333333333 |
@@ -123,22 +124,18 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | ConversationSalesMemory.tsx | 6 | 0.3333333333333333 |
 | Espera interna y continuidad | 5 | 0.5 |
 | Recuperación de respuestas | 5 | 0.4 |
-| Cierre vigente de siete días | 4 | 0.6666666666666666 |
 | # P22 · Costo y | 4 | 0.5 |
 | FinancialInstallment | 4 | 0.5 |
-| Entry | 4 | 0.5 |
 | Política de abono inicial | 4 | 0.5 |
 | Contención de almacenamiento | 4 | 0.5 |
 | Intereses en clases abiertas | 4 | 0.5 |
 | Preparación del receptor SIIE | 4 | 0.6666666666666666 |
 | Métricas de campañas | 3 | 0.6666666666666666 |
-| Métricas de seguimiento | 3 | 0.6666666666666666 |
-| Baja manual con motivo, confirmación, | 3 | 0.6666666666666666 |
 | # P22 · Selección económica | 2 | 1.0 |
 | # SIIE · Consulta del | 2 | 1.0 |
 | # SIIE: financiación y diagnóstico | 2 | 1.0 |
-| contact changes.py | 2 | 1.0 |
 | env() | 2 | 1.0 |
+| { | 2 | 1.0 |
 | { | 2 | 1.0 |
 | { | 2 | 1.0 |
 | Evidencia agregada SIIE Test | 1 | 1.0 |
@@ -265,4 +262,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `4b4be3d8e9f582d26fb8175a3441c4a6a28f442b4f6f28ba13632d36ff7b767c`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `91a408c62581ab4e42503516488e4f3b70191b67de5694780df5e6eea1a8a77d`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.

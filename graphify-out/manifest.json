@@ -953,5 +953,15 @@
     "mtime": 1796059221.5863612,
     "ast_hash": "6709770f4ef6ec60ce32bc6e79bb7f09",
     "semantic_hash": "6709770f4ef6ec60ce32bc6e79bb7f09"
+  },
+  "artifacts/live/continuity-live-pilot-20261130.json": {
+    "mtime": 1796060066.3825276,
+    "ast_hash": "c5b7469b4a722a37bba3fa4e255cae5e",
+    "semantic_hash": "c5b7469b4a722a37bba3fa4e255cae5e"
+  },
+  "docs/adaptation/CONTINUITY_LIVE_PILOT_20261130.md": {
+    "mtime": 1796060039.3625498,
+    "ast_hash": "a227d2a22200e675a694dae70c2f0519",
+    "semantic_hash": "a227d2a22200e675a694dae70c2f0519"
   }
 }
