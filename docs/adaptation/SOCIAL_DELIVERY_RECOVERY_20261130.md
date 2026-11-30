@@ -58,4 +58,16 @@ La revisión del transporte reprodujo otra diferencia concreta: el chat de Insta
 
 Cuatro regresiones nuevas fallaron primero y después pasan junto con las pruebas de citas, multimedia por Página y privados: 77 pruebas focalizadas, sin inferencias ni mensajes reales de prueba. No equivale a una suite completa ni a resolución universal de solicitudes.
 
+También pasan otras 109 pruebas de paridad y ejecución de canales, diagnóstico y huellas del grafo, además de Ruff E9/F. La corrección se publicó en ambas ramas como `908b79a`, sin tocar main; el despliegue del backend quedó iniciado en Coolify. Un comando preliminar apuntó a dos nombres de pruebas inexistentes y no ejecutó pruebas; se corrigieron las rutas antes de registrar esta batería. No se acredita una prueba con base PostgreSQL aislada.
+
 Se recuperó una consulta adicional de Instagram con una respuesta manual nueva por Meta. Su publicación compartida era legiblemente de PRE-ICFES; se respondieron fecha de inicio, importes vigentes y los tres grupos sin preguntar de nuevo qué programa era. Meta confirmó «Enviado» y su eco apareció en el Inbox, sin repetir trabajos antiguos ni afirmar lectura. Este envío manual no cuenta como prueba del arreglo automático.
+
+## Ruta publicada y respuesta nueva aceptada por RinovaPlus
+
+Backend `ujnzg8rnhtijn73khhdirkdi` de `908b79a` terminó en 269 segundos, con estado saludable a las 22:12:47 UTC y actualización gradual completada a las 22:12:57 UTC. No se repitió el despliegue ni se ejecutó una migración. El diagnóstico del chat ahora incluye las operaciones de transporte antes omitidas: se observan los tres números del rechazo histórico nuevo dentro del hilo, sin leer cuerpos privados del proveedor.
+
+Para atender al participante se releyeron ambos historiales y se verificaron los importes, cuotas, fechas y duración en la ficha académica vigente. Con Humano temporal sólo en ese chat se creó una respuesta manual nueva por el compositor de RinovaPlus, sin cita. La cola confirmó «Aceptado», un intento y código sin error a las 17:16:38 de Bogotá; Meta Business Suite mostró exactamente ese mensaje nuevo como «Enviado». Los trabajos anteriores fallidos y descartados permanecen intactos. El modo original IA se restauró y se comprobó `aria-checked=false`.
+
+La vista de Rinova mostró además una representación importada del eco del mismo mensaje, mientras Meta sólo mostró un envío nuevo y el diagnóstico un único intento. Esa representación adicional del Inbox no se considera un segundo envío externo ni una deduplicación de proyección acreditada; queda registrada por separado para revisar. No hay lectura nueva acreditada.
+
+Este resultado comprueba el transporte de texto por la ruta corregida, pero la respuesta fue manual y no citaba otro mensaje. Se pidió una entrada auténtica nueva para comprobar la continuación automática con cita; no se considera aceptada hasta observarla. Tampoco cierra la prueba de perfil nuevo ni solicitudes de Instagram o Messenger. Se pidieron los identificadores de otros pendientes para recuperar sus hilos sin confundir personas. Los números de rechazo, la discrepancia de ruta comprobada y el envío nuevo aceptado se registran separados; no se afirma que el subcódigo aislado pruebe una causa universal.

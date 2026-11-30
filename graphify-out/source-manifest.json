@@ -128,8 +128,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-order-review-20261130.json": {
-      "sha256": "d35f1f389a8e363c2266e0a6a3296a87e85ccc832ce02947dcf50d9e13b95c2c",
-      "lines": 89,
+      "sha256": "d6ebecb0c72347ba2f0d0c5b5bfd547869954f305f80667197c453575474f297",
+      "lines": 113,
       "kind": "semantic"
     },
     "artifacts/live/siie-quote-readiness-20261128.json": {
@@ -148,8 +148,8 @@
       "kind": "semantic"
     },
     "artifacts/live/social-delivery-recovery-20261130.json": {
-      "sha256": "449a1ed2ea89e464c4ddfe1bb20260fa041954274705eab8caf9f4df546a045b",
-      "lines": 126,
+      "sha256": "e7475f926b8e408a55afe19468cfe2d1cd324ccb1731d8faec6100c0ec74a699",
+      "lines": 148,
       "kind": "semantic"
     },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
@@ -858,8 +858,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-      "sha256": "5e31c608c7765bd391b5dc465c1fc0081aad7f077998266db4bcedc5538163fd",
-      "lines": 29,
+      "sha256": "f908397ca50e2f9129f46cfb0b1f63d255f0c364c2966e6aa103a777a4a31d96",
+      "lines": 37,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
@@ -883,8 +883,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-      "sha256": "f9a4ab8042e78b15e076c242a9a892f2731070b51d04b2685a5787a0f8251e8c",
-      "lines": 61,
+      "sha256": "90607499b4ef3754e12e164691e8df22feed9eb7f81d7ef33ccaa21133a44368",
+      "lines": 73,
       "kind": "semantic"
     },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
@@ -1028,7 +1028,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-01.json": {
-      "sha256": "def8c74ffc1edd69848c3e368d286571de81c6e066b38aea7bff17d1a3025d3a",
+      "sha256": "b07d067daf9d3382c88a4c07d1db6dab96b64879dbcc694ec763c9263794669a",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1048,7 +1048,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-05.json": {
-      "sha256": "ef78b3fe0c4d9f5e9d5c334aa96eef03d7847d9514b4d4fd8cef209e68b62931",
+      "sha256": "c49175700a299a2b6c2a775ab08d490dbe790f67f1552f4becf7e66b3b8cc0e6",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1296,7 +1296,7 @@
     "raw_edges": 5331,
     "nodes": 2005,
     "edges": 4282,
-    "communities": 108
+    "communities": 107
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1032,
@@ -1310,7 +1310,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "34ad45918faacc4c3753ad6214ffa34fa4ffbb845a33765a40defd746aa3911b",
+  "input_fingerprint": "9d908095d7b86991cb5440e9386982399c316f4026469009a7fa6f832eea7389",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_institution_comments",
@@ -1503,12 +1503,12 @@
       ]
     }
   ],
-  "graph_sha256": "54b1f1dc49837bb9bc27d821ae013d2d21ced443113f0e7adf4aff37b851707d",
+  "graph_sha256": "043a789604a1dcae1e361295b3e88102f0b0a29e7ded19ce48eba80494686f10",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "50e4cfd6d134b6d80850b8e931f170a64d1290e8b2112b11afe0805c773bad41"
+  "query_sha256": "cc224419d8245d1d02d838a616045e10505c6dae66da4fcd8f37060554a089b9"
 }

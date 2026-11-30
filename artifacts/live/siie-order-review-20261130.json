@@ -83,6 +83,30 @@
     "P23": "0/9",
     "other_acceptances_changed": false
   },
+  "later_source_update": {
+    "document_read_to_eof": true,
+    "source_reported_runs": 2,
+    "source_reported_requests_per_run": 13,
+    "source_used_other_registrations": true,
+    "source_used_application_access": true,
+    "source_webhook_deliveries": 0,
+    "source_results_independently_reproduced_by_rinova": false
+  },
+  "later_native_reconciliation": {
+    "local_work_loaded": true,
+    "previous_signed_receipt_visible": true,
+    "first_action_permission_rejected": true,
+    "native_session_reload_completed": true,
+    "remote_query_after_reload": "GET ConsultaOperacion",
+    "result_code": "siie_finance_operation_not_found",
+    "validated_source_http": 404,
+    "pending_preserved": true,
+    "external_post_replays": 0,
+    "new_registrations_or_assignments": 0,
+    "pdf_downloads_or_deliveries": 0,
+    "final_writes_enabled": false,
+    "final_reception_enabled": true
+  },
   "crm_memory_changed": false,
   "developer_graph_contains_nominal_data": false,
   "next_step": "SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay."
