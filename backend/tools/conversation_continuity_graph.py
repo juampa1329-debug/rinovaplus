@@ -5,7 +5,7 @@ Run with the Python interpreter that has graphifyy installed:
     python backend/tools/conversation_continuity_graph.py check
 
 Semantic fragments are reviewed inputs, not generated assertions about current
-production. To extend the documentary scope, add another continuity-2026112[78]*.json
+production. To extend the documentary scope, add another reviewed continuity fragment
 fragment with complete EOF coverage and source_sha256, then rebuild. Source hashes
 must only be refreshed after re-reading/re-extracting the changed document.
 """
@@ -41,6 +41,10 @@ CODE_SOURCES = (
     "backend/app/institutional/whatsapp_gemini.py",
     "backend/app/institutional/grounded_replies.py",
     "backend/app/institutional/reply_turns.py",
+    "backend/tests/test_uncertain_turn_continuation.py",
+    "backend/tests/test_reply_turns.py",
+    "backend/tests/test_reply_turn_human_checkpoint.py",
+    "backend/tests/test_grounded_social_replies.py",
     "backend/app/institutional/image_inputs.py",
     "backend/app/institutional/context_recovery.py",
     "backend/app/institutional/reply_recovery.py",
@@ -62,6 +66,7 @@ CODE_SOURCES = (
     "backend/app/modules/agents/simulation_route.py",
     "backend/app/modules/ai/infrastructure/openrouter.py",
     "frontend/src/institution/DiagnosticsWorkspace.tsx",
+    "frontend/src/institution/ConversationSalesMemory.tsx",
     "frontend/src/institution/api.tsx",
     "frontend/src/institution/InboxDelivery.tsx",
     "backend/app/institutional/siie_environment.py",

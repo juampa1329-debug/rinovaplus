@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 1739,
+    "node_count": 1795,
     "unverified_node_count": 0,
-    "raw_edge_count": 4400,
+    "raw_edge_count": 4603,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 844,
+    "dangling_endpoint_edges": 888,
     "self_loop_edges": 1,
-    "valid_candidate_edges": 3556,
+    "valid_candidate_edges": 3715,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 3547,
-    "directed_same_endpoint_collapsed_edges": 9,
-    "undirected_unique_endpoint_pairs": 3544,
-    "undirected_same_endpoint_collapsed_edges": 12,
-    "same_endpoint_group_count": 9,
+    "directed_unique_endpoint_pairs": 3703,
+    "directed_same_endpoint_collapsed_edges": 12,
+    "undirected_unique_endpoint_pairs": 3700,
+    "undirected_same_endpoint_collapsed_edges": 15,
+    "same_endpoint_group_count": 10,
     "relation_variant_groups": 4,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 5,
+    "source_location_variant_groups": 6,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 1739,
-    "post_build_edge_count": 3547,
+    "post_build_node_count": 1795,
+    "post_build_edge_count": 3703,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -97,6 +97,26 @@
     },
     "examples": [
       {
+        "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+        "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+        "edge_count": 4,
+        "relations": [
+          "references"
+        ],
+        "source_files": [
+          "backend/tests/test_grounded_social_replies.py"
+        ],
+        "source_locations": [
+          "L241",
+          "L244",
+          "L245",
+          "L246"
+        ],
+        "contexts": [
+          "decorator"
+        ]
+      },
+      {
         "source": "backend_tests_test_storage_contention_test_snapshot_reads_and_serialized_writes_both_require_live_scope_and_authority",
         "target": "backend_tests_test_storage_contention_py_parametrize",
         "edge_count": 2,
@@ -169,36 +189,18 @@
         "contexts": [
           ""
         ]
-      },
-      {
-        "source": "backend_app_institutional_commercial_followup",
-        "target": "backend_app_institutional_commercial_followup_apply",
-        "edge_count": 2,
-        "relations": [
-          "contains"
-        ],
-        "source_files": [
-          "backend/app/institutional/commercial_followup.py"
-        ],
-        "source_locations": [
-          "L525",
-          "L552"
-        ],
-        "contexts": [
-          ""
-        ]
       }
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 844,
+    "excluded_dangling_edges": 888,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 301,
-      "imports_from": 543
+      "imports": 313,
+      "imports_from": 575
     },
-    "duplicate_pair_groups": 9,
-    "compacted_parallel_edges": 9,
+    "duplicate_pair_groups": 10,
+    "compacted_parallel_edges": 12,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
@@ -1663,6 +1665,380 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_turns.py",
       "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "sqlite3",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_uncertain_turn_continuation",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_uncertain_turn_continuation.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "asyncio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turns",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turns.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "sqlite3",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_reply_turn_human_checkpoint",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_reply_turn_human_checkpoint.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "app_institutional_agent_catalog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "app_modules_agents",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "app_modules_ai_infrastructure_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3874,6 +4250,105 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/DiagnosticsWorkspace.tsx",
       "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_modules_agents_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_modules_agents_api_api",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_institution_sales",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_institution_errorfeedback",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_conversationsalesmemory",
+      "target": "frontend_src_institution_errorfeedback_operationdialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ConversationSalesMemory.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8675,28 +9150,6 @@
     },
     {
       "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_conversationsalesmemory",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_conversationsalesmemory_conversationsalesmemory",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_institution_workspace",
       "target": "frontend_src_institution_knowledgeworkspace",
       "relation": "imports_from",
       "context": "import",
@@ -9180,6 +9633,39 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_app_modules_agents_service",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_app_institutional_channel_outbox",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_app_modules_inbox_application_state",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_image_inputs",
       "target": "backend_app_institutional_db",
       "relation": "imports_from",
@@ -9527,6 +10013,48 @@
       ]
     },
     {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L241",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L244",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L245",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L246",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "backend_tests_test_language_complexity_test_current_need_not_crm_stage_selects_cost_route",
       "target": "backend_tests_test_language_complexity_py_parametrize",
       "assertions": [
@@ -9652,7 +10180,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L766",
+          "source_location": "L770",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -9662,7 +10190,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L770",
+          "source_location": "L774",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -9722,18 +10250,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 1739,
+    "node_count": 1795,
     "unverified_node_count": 0,
-    "raw_edge_count": 3546,
+    "raw_edge_count": 3702,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 3546,
+    "valid_candidate_edges": 3702,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 3546,
+    "directed_unique_endpoint_pairs": 3702,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 3543,
+    "undirected_unique_endpoint_pairs": 3699,
     "undirected_same_endpoint_collapsed_edges": 3,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -9741,8 +10269,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 1739,
-    "post_build_edge_count": 3546,
+    "post_build_node_count": 1795,
+    "post_build_edge_count": 3702,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

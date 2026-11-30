@@ -570,19 +570,19 @@
     "semantic_hash": "fcfc55a87f1043b552b4da013d0cd28b"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1795876572.039612,
-    "ast_hash": "ca96288df159c37df2c9d3508c5cc043",
-    "semantic_hash": "ca96288df159c37df2c9d3508c5cc043"
+    "mtime": 1796056338.6983712,
+    "ast_hash": "dc18535440614250abf4b6788a006874",
+    "semantic_hash": "dc18535440614250abf4b6788a006874"
   },
   "backend/app/institutional/grounded_replies.py": {
-    "mtime": 1795876353.9866152,
-    "ast_hash": "a334e106c5a9835fa978b95ec07e85e4",
-    "semantic_hash": "a334e106c5a9835fa978b95ec07e85e4"
+    "mtime": 1796056307.7939513,
+    "ast_hash": "9f37a0235e473bc5720e8221c9c4afa4",
+    "semantic_hash": "9f37a0235e473bc5720e8221c9c4afa4"
   },
   "backend/app/institutional/reply_turns.py": {
-    "mtime": 1795739164.9465756,
-    "ast_hash": "6e3df93dd753176dde72e28c97fb935f",
-    "semantic_hash": "6e3df93dd753176dde72e28c97fb935f"
+    "mtime": 1796056338.2203324,
+    "ast_hash": "0b3ed9f15f32b3ee45ff4358ce072923",
+    "semantic_hash": "0b3ed9f15f32b3ee45ff4358ce072923"
   },
   "backend/app/institutional/image_inputs.py": {
     "mtime": 1795649212.6765172,
@@ -600,14 +600,14 @@
     "semantic_hash": "4bb9760c31741dd1d9acebe6b19e0b96"
   },
   "backend/app/institutional/diagnostics.py": {
-    "mtime": 1795876354.9566174,
-    "ast_hash": "402ee944bd0731f5ed39895b7023e9ba",
-    "semantic_hash": "402ee944bd0731f5ed39895b7023e9ba"
+    "mtime": 1796056500.2355075,
+    "ast_hash": "0f2ee58354e0e98934e8b9743a90a5f7",
+    "semantic_hash": "0f2ee58354e0e98934e8b9743a90a5f7"
   },
   "frontend/src/institution/DiagnosticsWorkspace.tsx": {
-    "mtime": 1795876494.7623632,
-    "ast_hash": "1f5e79da4b3a35e852cd0551f1cdeb4c",
-    "semantic_hash": "1f5e79da4b3a35e852cd0551f1cdeb4c"
+    "mtime": 1796056526.1805305,
+    "ast_hash": "05de38fdd23ba9f4b8d869c4737ed7c1",
+    "semantic_hash": "05de38fdd23ba9f4b8d869c4737ed7c1"
   },
   "frontend/src/institution/InboxDelivery.tsx": {
     "mtime": 1795876494.2903638,
@@ -873,5 +873,40 @@
     "mtime": 1796052410.0226378,
     "ast_hash": "0eea374199215095e9fbb4737e76181a",
     "semantic_hash": "0eea374199215095e9fbb4737e76181a"
+  },
+  "backend/tests/test_uncertain_turn_continuation.py": {
+    "mtime": 1796056502.1647577,
+    "ast_hash": "0daf96b6ae7f8dd87765fdd6f89474e3",
+    "semantic_hash": "0daf96b6ae7f8dd87765fdd6f89474e3"
+  },
+  "backend/tests/test_reply_turns.py": {
+    "mtime": 1796056613.830765,
+    "ast_hash": "4fe64a2765dcc6b5be7b7ba0f7065e3f",
+    "semantic_hash": "4fe64a2765dcc6b5be7b7ba0f7065e3f"
+  },
+  "backend/tests/test_reply_turn_human_checkpoint.py": {
+    "mtime": 1796056414.5674956,
+    "ast_hash": "e33688378bbf2dd03877f60e1e573c30",
+    "semantic_hash": "e33688378bbf2dd03877f60e1e573c30"
+  },
+  "backend/tests/test_grounded_social_replies.py": {
+    "mtime": 1796056501.6804276,
+    "ast_hash": "fa1c61ab2d02df197f784412eedb984d",
+    "semantic_hash": "fa1c61ab2d02df197f784412eedb984d"
+  },
+  "frontend/src/institution/ConversationSalesMemory.tsx": {
+    "mtime": 1796056501.1943748,
+    "ast_hash": "e6d4eb471059f2fe1249d1f14147d5be",
+    "semantic_hash": "e6d4eb471059f2fe1249d1f14147d5be"
+  },
+  "artifacts/live/uncertain-turn-continuation-20261130.json": {
+    "mtime": 1796057337.207667,
+    "ast_hash": "5a27d858787293209f1d005ad9fdcd94",
+    "semantic_hash": "5a27d858787293209f1d005ad9fdcd94"
+  },
+  "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
+    "mtime": 1796057332.963561,
+    "ast_hash": "229cd9f0b8f6796aaee94e1e0caf06d1",
+    "semantic_hash": "229cd9f0b8f6796aaee94e1e0caf06d1"
   }
 }

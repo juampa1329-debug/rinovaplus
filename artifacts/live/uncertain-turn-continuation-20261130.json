@@ -1,0 +1,68 @@
+{
+  "schema": "rinova-uncertain-turn-continuation-v1",
+  "date_bogota": "2026-11-30",
+  "implementation_commit": "94a58a6",
+  "integrated_commit": "74ebb21",
+  "concurrent_commit_preserved": "42c5ac9",
+  "tests": {
+    "backend_first_focused": 244,
+    "backend_postmerge_overlapping": 71,
+    "expanded_overlapping_passed": 94,
+    "known_sql_fixture_failures": 3,
+    "frontend": 21,
+    "typecheck": true,
+    "eslint_modified": true,
+    "ruff_E9_F": true,
+    "institutional_build": true,
+    "full_suite_green_claimed": false
+  },
+  "native": {
+    "prior_send_state": "uncertain",
+    "prior_send_attempts": 1,
+    "prior_unsent_parts": 5,
+    "prior_unsent_part_attempts": 0,
+    "prior_job_replayed": false,
+    "prior_state_fabricated": false,
+    "new_manual_messages": 3,
+    "new_manual_delivered": 3,
+    "new_automatic_messages": 0,
+    "production_automatic_continuation_exercised": false,
+    "original_ai_control_restored": true,
+    "customer_test_questions_sent": 0,
+    "delivery_time_bogota": [
+      "11:40",
+      "11:41"
+    ]
+  },
+  "deployment": {
+    "backend": {
+      "id": "viblj7t5kuncb4ulnj6hsq8j",
+      "commit": "74ebb21",
+      "status": "success",
+      "duration_seconds": 258,
+      "healthy_at_utc": "2026-11-30T16:43:12Z",
+      "rollout_completed_at_utc": "2026-11-30T16:43:18Z"
+    },
+    "frontend": {
+      "id": "hy9o5gbhmfnepfrrwpawt37h",
+      "commit": "74ebb21",
+      "status": "success",
+      "duration_seconds": 27,
+      "existing_same_commit_image": true,
+      "running": true
+    },
+    "native_inbox_reloaded": true,
+    "native_session_preserved": true
+  },
+  "unchanged": [
+    "models",
+    "academic_records",
+    "prices",
+    "dates",
+    "consent",
+    "human_control_rules",
+    "siie_operations",
+    "phase_acceptance"
+  ],
+  "developer_graph_contains_nominal_data": false
+}
