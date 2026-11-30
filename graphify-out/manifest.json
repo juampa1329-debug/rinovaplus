@@ -865,14 +865,14 @@
     "semantic_hash": "f1a017a0986279a99a0282eb33bd6c05"
   },
   "artifacts/live/siie-order-review-20261130.json": {
-    "mtime": 1796081567.8501487,
-    "ast_hash": "fc1f154511fc21803599429c2f5dc215",
-    "semantic_hash": "fc1f154511fc21803599429c2f5dc215"
+    "mtime": 1796082096.029238,
+    "ast_hash": "95a83e95ee398b33f3894798e0a044d9",
+    "semantic_hash": "95a83e95ee398b33f3894798e0a044d9"
   },
   "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-    "mtime": 1796081567.8491514,
-    "ast_hash": "92139df0d04ee786a81ed77b909f3c47",
-    "semantic_hash": "92139df0d04ee786a81ed77b909f3c47"
+    "mtime": 1796082096.0282376,
+    "ast_hash": "fb2964e542e33839d981447d2cae77ed",
+    "semantic_hash": "fb2964e542e33839d981447d2cae77ed"
   },
   "backend/tests/test_uncertain_turn_continuation.py": {
     "mtime": 1796056502.1647577,
@@ -1010,14 +1010,14 @@
     "semantic_hash": "ea22cc81cf51e9bf5602406ae6ed22e9"
   },
   "artifacts/live/social-delivery-recovery-20261130.json": {
-    "mtime": 1796081567.8501487,
-    "ast_hash": "e2cf034c70b21431a764ad1c3594cb22",
-    "semantic_hash": "e2cf034c70b21431a764ad1c3594cb22"
+    "mtime": 1796082096.0282376,
+    "ast_hash": "0468f24fa58abc645c4f87b70883eafd",
+    "semantic_hash": "0468f24fa58abc645c4f87b70883eafd"
   },
   "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-    "mtime": 1796081567.8501487,
-    "ast_hash": "c8e9d7a0f7212bfe7d86ad32a7b7f416",
-    "semantic_hash": "c8e9d7a0f7212bfe7d86ad32a7b7f416"
+    "mtime": 1796082096.0222368,
+    "ast_hash": "2c08e60d690951db9b60eb0de864dcbf",
+    "semantic_hash": "2c08e60d690951db9b60eb0de864dcbf"
   },
   "backend/app/institutional/reply_delivery.py": {
     "mtime": 1796081473.555322,

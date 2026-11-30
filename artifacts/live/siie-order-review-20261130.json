@@ -178,5 +178,18 @@
     "healthy_utc": "2026-11-30T23:25:50Z",
     "rollout_utc": "2026-11-30T23:25:56Z",
     "log_utc": "2026-11-30T23:26:42Z"
+  },
+  "new_test_registration_prepared": {
+    "requested_by_owner": true,
+    "environment": "Test",
+    "group": "G1",
+    "synthetic_data_labelled": true,
+    "authorized_test_phone_reused": true,
+    "synthetic_attachment_not_identity": true,
+    "privacy_acceptance_pending": true,
+    "submitted": false,
+    "new_registration_id": null,
+    "new_webhook_received": false,
+    "previous_registrations_unchanged": true
   }
 }

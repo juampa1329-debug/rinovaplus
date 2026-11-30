@@ -1295,3 +1295,5 @@ Backend ouufzhjxijmn17jswcqqjgwm f528684 Success262s/healthy17:28:03UTC/rollout1
 
 
 - SIIE 30Nov, corte posterior: consulta externa del piloto anterior publicada y GET nativo rechazado por validación de respuesta; diagnóstico acotado preparado, PDF todavía pendiente. Segundo registro espera su evento firmado, sin mezclar vínculos. P23=0/9 conservado.
+
+- Corte posterior30Nov: SIIE consulta externa supera importe numérico exacto y bloquea conversationId/context_mismatch; conciliación externa pendiente. Inscripción ficticia nueva preparada, sin aceptar política ni enviar todavía. Instagram nueva prueba automática incompleta; enlace recuperado manualmente y diagnóstico acotado publicado. No contabilizar esas recuperaciones como aceptación automática. P23=0/9 y demás aceptaciones conservadas.

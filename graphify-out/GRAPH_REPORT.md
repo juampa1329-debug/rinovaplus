@@ -38,6 +38,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | providers.py | 66 | 0.06806526806526807 |
 | test siie environment finance.py | 57 | 0.06265664160401002 |
 | test comment private.py | 48 | 0.08687943262411348 |
+| api.tsx | 44 | 0.07188160676532769 |
 | Espacio institucional | 44 | 0.0824524312896406 |
 | api.py | 43 | 0.08305647840531562 |
 | Strict | 43 | 0.06976744186046512 |
@@ -46,7 +47,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Seguimiento comercial | 36 | 0.10952380952380952 |
 | Gestión de campañas | 35 | 0.17478991596638654 |
 | domain.py | 35 | 0.0907563025210084 |
-| api.tsx | 34 | 0.0962566844919786 |
 | Avance comercial y exclusiones | 32 | 0.08064516129032258 |
 | Importación de noviembre y campañas | 31 | 0.11827956989247312 |
 | campaign runtime.py | 31 | 0.16774193548387098 |
@@ -70,7 +70,6 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Becas opcionales y valor de | 23 | 0.1225296442687747 |
 | Seguimientos con beca aprobados por | 23 | 0.1225296442687747 |
 | siie local.py | 23 | 0.16205533596837945 |
-| Comments.tsx | 23 | 0.11067193675889328 |
 | Gestión de campañas | 22 | 0.19480519480519481 |
 | Seguimiento por tiempo y lista | 22 | 0.11688311688311688 |
 | whatsapp gemini.py | 22 | 0.19480519480519481 |
@@ -106,6 +105,7 @@ La cohesión es el resultado numérico de Graphify, sin umbral de aprobación.
 | Cursor | 13 | 0.23076923076923078 |
 | Información pendiente por programa — | 13 | 0.15384615384615385 |
 | Auditoría integral de fichas y | 13 | 0.1794871794871795 |
+| Comments.tsx | 13 | 0.20512820512820512 |
 | Importación del lote 2026 | 12 | 0.16666666666666666 |
 | diagnostics.py | 12 | 0.22727272727272727 |
 | Duraciones, jornadas y herencia de | 12 | 0.16666666666666666 |
@@ -273,4 +273,4 @@ La generación del HTML es local. El visualizador estándar de Graphify carga vi
 
 ## Coste y reproducibilidad
 
-Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `a15a570c3bde8dd2530e191f393aa09b9b43d44af32334260aa376ad0ab673cf`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.
+Cero invocaciones externas de modelos desde este constructor. La extracción semántica fue realizada por la sesión y sus subagentes; sus tokens y coste no se midieron. Los ceros heredados del protocolo no representan consumo total nulo. AST y exportación son locales. Versión Graphify: `0.9.36`. Huella de entradas: `21849aa6cb8c392db566dc9f20426d18f834a8d55a1e92b0a7e1a75aba321262`. El informe nativo de la API Graphify se conserva como graphify-analysis-native.md; este es el informe en español.

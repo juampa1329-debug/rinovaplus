@@ -63,3 +63,8 @@ Antes de atribuir ese formato a un fallo SIIE se prepara compatibilidad de núme
 
 
 91ef62b backend gabgeq4miihvwpzq2hsjjb5u saludable23:25:50UTC/rollout23:25:56UTC. Tercer GET del mismo volante pasó el importe y el diagnóstico avanzó a data.conversationId/context_mismatch a las23:26:42UTC. Esto confirma que la compatibilidad numérica anterior era necesaria, pero la orden devuelta no coincide con el contexto WhatsApp actual. Se conserva el bloqueo de pertenencia y no se descarga PDF. El equipo SIIE debe conciliar el contexto de su orden externa con la clave y vínculo de Rinova; no editar referencias a ciegas ni repetir inscripción/asignación/emisión. Se preparó un Markdown privado único con ambos pilotos; el segundo aún necesita su evento firmado y vínculo propio. Escrituras OFF, pendiente original y cero pagos conservados.
+
+
+## Nueva inscripción ficticia preparada a petición del titular
+
+El titular propone una inscripción nueva para ensayar con el vínculo de Rinova desde el principio. Se preparó en el formulario público del entorno Test, grupoG1, con datos sintéticos rotulados NO MATRICULAR y el mismo teléfono de prueba autorizado; no se modificaron los registros previos. El PDF adjunto es sintético y dice NO ES DOCUMENTO DE IDENTIDAD, sin documento personal. Se extrajo y comprobó su texto con pypdf; reportlab no está instalado y no se instaló software adicional. La política de datos sigue sin aceptar y Confirmar inscripción no se ha pulsado. Se pidió confirmación puntual de esa aceptación conforme a la política del navegador. Todavía no existen número de inscripción, webhook, vínculo, asignación, orden, PDF de volante ni pago nuevos de este ensayo.

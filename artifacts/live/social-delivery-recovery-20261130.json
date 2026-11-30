@@ -241,6 +241,23 @@
       "original_ai_restored": true
     },
     "bounded_echo_diagnostic_prepared": true,
-    "backend_focused_passed": 144
+    "backend_focused_passed": 144,
+    "bounded_echo_diagnostic_native": {
+      "commit": "e44e3ee",
+      "deployment": "mkrjsc9wgbcgjxeiq29wq69t",
+      "healthy_utc": "2026-11-30T23:34:37Z",
+      "rollout_utc": "2026-11-30T23:34:44Z",
+      "log_utc": "2026-11-30T23:35:26Z",
+      "sampled": 9,
+      "provider_id": 2,
+      "accepted": 2,
+      "identity": 0,
+      "route": 0,
+      "conversation": 0,
+      "body": 0,
+      "exact": 0,
+      "relaxed_dispatch_guard": false,
+      "full_continuity_proven": false
+    }
   }
 }
