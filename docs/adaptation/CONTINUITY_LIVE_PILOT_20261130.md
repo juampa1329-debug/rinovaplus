@@ -23,3 +23,7 @@ Coolify confirmó backend `ouufzhjxijmn17jswcqqjgwm` en `f528684`, Success en 26
 El panel confirmó una única preparación, tras reautenticación rutinaria, y cero llamadas a WhatsApp. Diagnósticos mostró «Simulación · Sin confirmar» y «1 intento sintético · 0 envíos a WhatsApp». El Inbox contenía un solo mensaje sintético. Se esperaron más de 60 segundos antes de activar IA únicamente en el chat autorizado. Se solicitó una entrada auténtica de PRE-ICFES al titular. Aún no se acredita la continuación automática real ni la comprobación negativa de Humano; faltan esas entradas y resultados.
 
 P13, P19 y P21 iniciales, P22 técnico 3/5 y comercial 0/5, P23 0/9 y P24 aceptación 0/6 conservan sus estados. No se ejecutan operaciones de SIIE, pagos, correos o apagados durante este ensayo.
+
+## Cambio de prioridad a Instagram
+
+El titular pidió continuar las pruebas con Instagram antes de enviar la entrada del piloto de WhatsApp. Se devolvió el chat de prueba a Humano, se reconsultó ese control y se finalizó exclusivamente el registro simulado por el panel nativo. La confirmación visible indica que se conserva el registro y no se reenviará. Los mensajes reales anteriores permanecen intactos. No se acredita continuación automática ni prueba negativa de Humano por este cierre; el ensayo completo queda pendiente de entradas auténticas.

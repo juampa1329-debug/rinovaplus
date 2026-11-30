@@ -6,9 +6,24 @@ import re
 import httpx2 as httpx
 
 
+def safe_error_details(value):
+    """Only fixed numeric HTTP/Graph codes; never error text or response bodies."""
+    return {k: v for k, v in (value.items() if isinstance(value, dict) else [])
+            if k in {'http_status', 'provider_code', 'provider_subcode'}
+            and type(v) is int and 0 <= v <= 2_147_483_647}
+
+
+def graph_error_details(result, status):
+    error = result.get('error') if isinstance(result, dict) else None
+    error = error if isinstance(error, dict) else {}
+    return safe_error_details({'http_status': status, 'provider_code': error.get('code'),
+                               'provider_subcode': error.get('error_subcode')})
+
+
 class ProviderFailure(Exception):
-    def __init__(self, code, retry=False, uncertain=False):
+    def __init__(self, code, retry=False, uncertain=False, *, safe_details=None):
         self.code, self.retry, self.uncertain = code, retry, uncertain
+        self.safe_details = safe_error_details(safe_details)
 
 
 def whatsapp_user_id(value):
@@ -100,8 +115,12 @@ def request(
                         if reason:
                             raise ProviderFailure(reason)
                 if response.status_code >= 300:
+                    details = graph_error_details(result, response.status_code) if account['channel'] != 'tiktok' else {}
                     raise ProviderFailure(
-                        "provider_permission_or_request_rejected"
+                        "instagram_business_agent_owns_thread"
+                        if account['channel'] == 'instagram' and details.get('provider_code') == 100
+                        and details.get('provider_subcode') == 2534037
+                        else "provider_permission_or_request_rejected"
                         if response.status_code in (400, 401, 403)
                         else "provider_unavailable",
                         retry=response.status_code == 429
@@ -110,6 +129,7 @@ def request(
                             and response.status_code in (500, 502, 503, 504)
                         ),
                         uncertain=method != "GET" and response.status_code >= 500,
+                        safe_details=details,
                     )
                 if not isinstance(result, dict):
                     raise ProviderFailure(
@@ -118,7 +138,9 @@ def request(
                 if result.get("error") or (
                     account["channel"] == "tiktok" and result.get("code") != 0
                 ):
-                    raise ProviderFailure("provider_permission_or_request_rejected")
+                    raise ProviderFailure("provider_permission_or_request_rejected",
+                                          safe_details=graph_error_details(result, response.status_code)
+                                          if account['channel'] != 'tiktok' else None)
                 if response_metadata is not None and account["channel"] != "tiktok":
                     version = response.headers.get("facebook-api-version", "")
                     if re.fullmatch(r"v[0-9]{1,2}\.0", version):

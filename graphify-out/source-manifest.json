@@ -18,7 +18,7 @@
       "kind": "semantic"
     },
     "artifacts/live/continuity-live-pilot-20261130.json": {
-      "sha256": "7848586c59759c5b915bb27153d9a04d3516af29fa8709efd5e702b8fb424042",
+      "sha256": "0cb1d0fd560c5d58ff8d9dd85208d07f55340c50792bb7f11b30577ab2ef44a2",
       "lines": 58,
       "kind": "semantic"
     },
@@ -267,6 +267,11 @@
       "lines": 985,
       "kind": "code"
     },
+    "backend/app/institutional/channel_outbox.py": {
+      "sha256": "8ea39e7eff7377c11b595b90bb4177b46fd5dea6f8146bceaf5526e7715fe8cc",
+      "lines": 968,
+      "kind": "code"
+    },
     "backend/app/institutional/channel_reactions.py": {
       "sha256": "2861932618d4ab7efd017f1b232aee39b2cc7ab7d4197336a2fc74e712a8932d",
       "lines": 87,
@@ -290,6 +295,11 @@
     "backend/app/institutional/comment_automation.py": {
       "sha256": "80acc88383af8dd29067a3376869a2da54635a971c81dc53db1f847b3f743544",
       "lines": 508,
+      "kind": "code"
+    },
+    "backend/app/institutional/comment_private.py": {
+      "sha256": "13aa8717351870c6c109c0f304012d91ebae415fd3e74f5eb2e3992a4122865a",
+      "lines": 343,
       "kind": "code"
     },
     "backend/app/institutional/commercial_followup.py": {
@@ -323,8 +333,8 @@
       "kind": "code"
     },
     "backend/app/institutional/diagnostics.py": {
-      "sha256": "7ff6aa42f2b2951b517e63cfe473e93ff379fef75a50aab4e1947607de8a068c",
-      "lines": 78,
+      "sha256": "0f3ff0e7e3b572ebb1411919c5f45a2f71cf233b21465baf8524e45ac59e1777",
+      "lines": 89,
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
@@ -482,9 +492,19 @@
       "lines": 135,
       "kind": "code"
     },
+    "backend/app/modules/channels/providers.py": {
+      "sha256": "cdfaa59be2c8b3f7f142e46e941b7a047b1813d6b95ed0613b6f93216d189ec2",
+      "lines": 755,
+      "kind": "code"
+    },
     "backend/tests/test_campaign_bounded_worker.py": {
       "sha256": "562f2156ba0b8d8883cae61000041cdbb259d7ef992ae65633801c6772089505",
       "lines": 119,
+      "kind": "code"
+    },
+    "backend/tests/test_comment_private.py": {
+      "sha256": "885c0706cca0df48bb9c7c2567835f7e88acc64a4f42bde51733382418711cca",
+      "lines": 559,
       "kind": "code"
     },
     "backend/tests/test_continuity_pilot.py": {
@@ -542,6 +562,11 @@
       "lines": 109,
       "kind": "code"
     },
+    "backend/tests/test_social_delivery_diagnostics.py": {
+      "sha256": "03864abe3c9a920df1f7fecd5a1a5615b80a5caed75c0687e08e22cb3c1fa314",
+      "lines": 67,
+      "kind": "code"
+    },
     "backend/tests/test_storage_contention.py": {
       "sha256": "820013911c725670e983a89550566a8df16927260b102fba868b1601f9695be2",
       "lines": 162,
@@ -553,8 +578,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "bed51c41e4fcd0563cabcadcfde7f3dac0eca73a1f60c8c5051fcdc1c91cff39",
-      "lines": 725,
+      "sha256": "01e570a2b9482544254d2169df7cce1369bcbe78a8d9a5f9716d28a3de6c1059",
+      "lines": 733,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -603,8 +628,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/CONTINUITY_LIVE_PILOT_20261130.md": {
-      "sha256": "265058bfb74ce7e6a8a573d9de9469d1550895d671c322308a87f1e4a422c4c1",
-      "lines": 25,
+      "sha256": "e2e6e5a97d6745a30a0a26a02151cc0bf36a31d78631ffbe5690d540e17d908a",
+      "lines": 29,
       "kind": "semantic"
     },
     "docs/adaptation/CRM_CONTACT_SAVE_OPTOUT_20261127.md": {
@@ -1008,7 +1033,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-04.json": {
-      "sha256": "a043f7d7ec9d8689f1cc18bb47a03b8b9bc59c706ec61cc11b611f5c1ba31a67",
+      "sha256": "9960ac7a39f34fba673ee1d801633eeac984c8cc8b62a12eed36cea54c1ee40f",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1032,6 +1057,11 @@
       "lines": 1266,
       "kind": "code"
     },
+    "frontend/src/institution/Comments.tsx": {
+      "sha256": "0625ee5e007825f612cece4578e2ff32c74a50087b0074f680299c44754f11a4",
+      "lines": 1143,
+      "kind": "code"
+    },
     "frontend/src/institution/ContactPreference.tsx": {
       "sha256": "3687340ddb5a3744bce67979a7148a23e2c4aaffa07a253d40a214f1beaeb23f",
       "lines": 80,
@@ -1048,13 +1078,13 @@
       "kind": "code"
     },
     "frontend/src/institution/DiagnosticsWorkspace.tsx": {
-      "sha256": "cbc77ffa5234e19005dfd0b06ad02136b7cdbcfcd130e64dec3ada5628e07b68",
-      "lines": 237,
+      "sha256": "280514e660757b25d7b7e5c219ea6474bcda260da06122b281697799fa2eab7f",
+      "lines": 244,
       "kind": "code"
     },
     "frontend/src/institution/InboxDelivery.tsx": {
-      "sha256": "06c4b6972b5a1d81b85ba2f3400424e40ae25aaf3d19cd17d371dc4658d3e20a",
-      "lines": 296,
+      "sha256": "f43e75daf50ecd917e9a88744a443fc3fadff7c3561c1a442917558937342c64",
+      "lines": 301,
       "kind": "code"
     },
     "frontend/src/institution/InboxPresentation.tsx": {
@@ -1117,6 +1147,11 @@
       "lines": 149,
       "kind": "code"
     },
+    "frontend/src/test/commentThreads.test.tsx": {
+      "sha256": "863df1425b010781cee004e63316404c463b18f58416229d5dbed04e0eace94d",
+      "lines": 414,
+      "kind": "code"
+    },
     "frontend/src/test/continuityPilot.test.tsx": {
       "sha256": "e7a6c4cd38e79cda8f12e69d31e521472bb9392afe5f34ad44757751159e1e60",
       "lines": 43,
@@ -1125,6 +1160,11 @@
     "frontend/src/test/languageResilience.test.tsx": {
       "sha256": "1073670dcb6224e248fb39e31d8c6e55daaf6e395686d0ea95e5ef86ae6d8633",
       "lines": 264,
+      "kind": "code"
+    },
+    "frontend/src/test/socialDeliveryDiagnostics.test.tsx": {
+      "sha256": "61ac0198bf7aac6baedccb0077fc3c27ba36cd16b313223eb8ae38eb70daaafd",
+      "lines": 39,
       "kind": "code"
     }
   },
@@ -1225,31 +1265,59 @@
   ],
   "counts": {
     "semantic_sources": 90,
-    "code_sources": 103,
+    "code_sources": 111,
     "semantic_nodes": 684,
     "semantic_edges": 811,
-    "ast_nodes": 1207,
-    "ast_edges": 4082,
+    "ast_nodes": 1315,
+    "ast_edges": 4475,
     "literal_code_references": 31,
-    "raw_edges": 4924,
-    "nodes": 1891,
-    "edges": 3944,
-    "communities": 105
+    "raw_edges": 5317,
+    "nodes": 1999,
+    "edges": 4270,
+    "communities": 111
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 966,
-    "excluded_self_loop_edges": 1,
+    "excluded_dangling_edges": 1030,
+    "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 328,
-      "imports_from": 638
+      "imports": 354,
+      "imports_from": 676
     },
-    "duplicate_pair_groups": 11,
-    "compacted_parallel_edges": 13,
+    "duplicate_pair_groups": 13,
+    "compacted_parallel_edges": 15,
     "raw_missing_endpoints": 0,
-    "raw_self_loops": 1
+    "raw_self_loops": 2
   },
-  "input_fingerprint": "91a408c62581ab4e42503516488e4f3b70191b67de5694780df5e6eea1a8a77d",
+  "input_fingerprint": "eb6c29a166fa66ff0fc198c65c82edfd06bcc051fd25a86221b0c03141c0014a",
   "parallel_pair_summary": [
+    {
+      "source": "frontend_src_institution_comments",
+      "target": "frontend_src_institution_api",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/Comments.tsx",
+          "source_location": "L5"
+        },
+        {
+          "source_file": "frontend/src/institution/Comments.tsx",
+          "source_location": "L6"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_test_commentthreads_test",
+      "target": "frontend_src_institution_api",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/commentThreads.test.tsx",
+          "source_location": "L10"
+        },
+        {
+          "source_file": "frontend/src/test/commentThreads.test.tsx",
+          "source_location": "L11"
+        }
+      ]
+    },
     {
       "source": "backend_app_institutional_prospect_import",
       "target": "backend_app_institutional_prospect_import_prepare",
@@ -1413,12 +1481,12 @@
       ]
     }
   ],
-  "graph_sha256": "304d9c18a7313e8f1f322bd29dd5a1a28cb523abf0f44dd0a9a36ec4b3055de3",
+  "graph_sha256": "ec3bd591434fde15e9aab172cff537d58380ee9beb2a9e28a2759b846c82c279",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "c5bf912dc4da054ea53d149ba197b6902d6f583548713f6f08974daa69f1f7f5"
+  "query_sha256": "705265cbbae5d5408ff58250b7339369c3e39830f7c44529360ae3397536fe4f"
 }

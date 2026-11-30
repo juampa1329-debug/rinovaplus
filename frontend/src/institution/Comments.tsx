@@ -386,6 +386,7 @@ function ThreadedCommentDetail({
         >
           <header>
             <h3>{target.author} en esta publicación</h3>
+            <Button variant="quiet" onClick={() => void thread.reload().catch(() => {})}>Actualizar hilo</Button>
             <p>
               {thread.value.total}{" "}
               {thread.value.total === 1 ? "comentario" : "comentarios"} ·
@@ -604,6 +605,9 @@ function CommentDetail({
           </Notice>
         )}
         {task.notices}
+        {session.actions.includes("users.manage") && <p>
+          <a href={`#/settings/diagnostics?comment=${encodeURIComponent(comment.id)}`}>Ver diagnóstico de este comentario</a>
+        </p>}
         {comment.state === "unavailable" && (
           <Notice>
             Meta no permite consultar este comentario. Puede haberse eliminado o

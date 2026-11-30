@@ -145,6 +145,29 @@ def test_private_parser_rejects_invalid_or_truncated_result(result):
         private.parse(result, grounding())
 
 
+@pytest.mark.parametrize('question', ['Y que precio tiene', 'Información por favor', 'Quiero inscribirme'])
+def test_commercial_question_cannot_publish_the_details_even_if_model_labels_it_question(question):
+    source = grounding()
+    query = json.loads(source['query'])
+    query['consulta'] = question
+    source['query'] = json.dumps(query)
+    text, decision = private.parse(generated(intent='question', delivery='public'), source)
+    assert text and decision['delivery'] == 'private' and decision['intent'] == 'information'
+
+
+@pytest.mark.parametrize('question,program', [('precio', 'unknown'), ('No quiero información', '27')])
+def test_unconfirmed_program_or_refusal_never_becomes_a_public_quote_or_private_send(question, program):
+    source = grounding()
+    source['query'] = json.dumps({**json.loads(source['query']), 'consulta': question})
+    assert private.parse(generated(delivery='public', program=program), source)[0] is None
+
+
+def test_noncommercial_public_question_keeps_its_original_delivery():
+    source = grounding()
+    source['query'] = json.dumps({**json.loads(source['query']), 'consulta': '¿Dónde queda la sede?'})
+    assert private.parse(generated(intent='question', delivery='public'), source)[1]['delivery'] == 'public'
+
+
 def test_real_guides_are_loaded_hashed_and_bound_to_context():
     guides = resources(private.GUIDES)
     assert len(guides) == 3 and all(len(r["sha256"]) == 64 for r in guides)
@@ -434,7 +457,7 @@ def test_worker_enqueues_one_routed_reply_without_public_dm_claim(
     monkeypatch.setattr(worker, "key", lambda *_: b"fixture")
     monkeypatch.setattr(worker, "reserve_budget", lambda *_: None)
     monkeypatch.setattr(
-        worker.language_resilience, "snapshot", lambda *_: {"routes": [], "keys": {}}
+        worker.language_resilience, "snapshot", lambda *_, **__: {"routes": [], "keys": {}}
     )
     monkeypatch.setattr(
         comment_effects,

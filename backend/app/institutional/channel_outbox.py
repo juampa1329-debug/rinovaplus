@@ -686,6 +686,7 @@ class Dispatcher:
         # Recheck just before the provider effect; authority/account changes fence the
         # intent.
         transport_entered = False
+        provider_details = {}
         try:
             with transaction(self.settings, True, anonymous=True) as c:
                 current = one(
@@ -778,6 +779,7 @@ class Dispatcher:
                 None,
             )
         except providers.ProviderFailure as error:
+            provider_details = error.safe_details
             state, code, external = (
                 "uncertain" if error.uncertain else "failed",
                 error.code,
@@ -841,6 +843,8 @@ class Dispatcher:
                 else state,
                 code,
                 json.dumps({"accepted": state == "accepted", "external_id": external,
+                            **({"provider_error": providers.safe_error_details(provider_details)}
+                               if provider_details else {}),
                             **({"recipient_id": external.recipient_id} if getattr(external, "recipient_id", None) else {})}),
                 inst,
                 job["OperationId"],

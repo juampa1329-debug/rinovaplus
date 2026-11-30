@@ -10,6 +10,7 @@ from app.modules.agents.domain import digest
 
 GUIDES = ("social-comment-intent", "publication-context", "private-reply-care")
 POLICY = "cbn-comment-private-v1"
+ROUTING_VERSION = "commercial-delivery-v2"
 
 
 def support(text):
@@ -131,7 +132,7 @@ def context(grounded):
         "skill_policy": trace,
     }
     value["fingerprint"] = digest(
-        [grounded["fingerprint"], POLICY, records, value["system"]]
+        [grounded["fingerprint"], POLICY, ROUTING_VERSION, records, value["system"]]
     )
     return value
 
@@ -184,7 +185,18 @@ def parse(result, grounded):
     programs = (
         json.loads(grounded["query"]).get("catalogo", {}).get("queried_programs", [])
     )
-    if intent == "information" and program in {str(p["program_id"]) for p in programs}:
+    known_program = program in {str(p["program_id"]) for p in programs}
+    from app.institutional.agent_catalog import normalized
+    question = normalized(json.loads(grounded["query"]).get("consulta", ""))
+    commercial = bool(re.search(r"\b(?:informacion|precio|precios|costo|costos|cuesta|cuanto|valor|mensualidad|cuotas|inscripcion|inscribirme|inscribirse)\b", question))
+    # This guard chooses a delivery channel only after catalog grounding. It
+    # never guesses a program, changes interests or turns a complaint into a DM.
+    if intent == "information" or (intent == "question" and commercial):
+        if not known_program:
+            return None, {"intent": intent, "delivery": "review"}
+        if re.search(r"\b(?:no quiero|no deseo|no me envies|no me mandes|dejen de)\b", question):
+            return None, {"intent": intent, "delivery": "review"}
+        intent = "information"
         delivery = "private"
     if delivery == "private" and (
         intent != "information"

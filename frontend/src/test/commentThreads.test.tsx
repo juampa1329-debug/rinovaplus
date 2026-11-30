@@ -82,7 +82,7 @@ const ok = (value: unknown) =>
     status: 200,
     headers: { "Content-Type": "application/json" },
   });
-function setup(readOnly = false, initialComment = "") {
+function setup(readOnly = false, initialComment = "", admin = false) {
   const fetcher = vi
     .spyOn(globalThis, "fetch")
     .mockImplementation(async (path, init) => {
@@ -112,7 +112,7 @@ function setup(readOnly = false, initialComment = "") {
     <SessionBoundary
       initial={{
         ...session,
-        actions: readOnly ? ["inbox.read"] : session.actions,
+        actions: readOnly ? ["inbox.read"] : [...session.actions, ...(admin ? ["users.manage"] : [])],
       }}
       expire={() => {}}
     >
@@ -123,6 +123,22 @@ function setup(readOnly = false, initialComment = "") {
 }
 beforeEach(() => {
   vi.restoreAllMocks();
+});
+
+it("opens diagnostics for the chosen original comment and refreshes delivery without losing the draft or sending", async () => {
+  const fetcher = setup(false, "", true);
+  fireEvent.click(await screen.findByRole("button", { name: /Juan Pablo.*CBN · Nuevo/ }));
+  expect(await screen.findByRole("link", { name: "Ver diagnóstico de este comentario" })).toHaveAttribute("href", "#/settings/diagnostics?comment=second");
+  fireEvent.change(screen.getByLabelText("Respuesta pública"), { target: { value: "Borrador conservado" } });
+  const original = fetcher.getMockImplementation()!;
+  fetcher.mockImplementation(async (path, init) => String(path).includes("/thread?")
+    ? ok({ items: [first, { ...second, replies: [{ ...second.replies[0], body: "Privado verificado", state: "accepted", private_reply: true }] }], total: 2, has_more: false, focus_id: "second" })
+    : original(path, init));
+  fireEvent.click(screen.getByRole("button", { name: "Actualizar hilo" }));
+  expect(await screen.findByText("Privado verificado")).toBeInTheDocument();
+  expect(screen.getByText("Aceptado por el proveedor")).toBeInTheDocument();
+  expect(screen.getByLabelText("Respuesta pública")).toHaveValue("Borrador conservado");
+  expect(fetcher.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
 });
 
 it("sends a private reply for the chosen comment and keeps public sends distinct", async () => {

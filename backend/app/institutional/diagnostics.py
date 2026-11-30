@@ -1,7 +1,7 @@
 """Read-only operational timeline. No prompt, credentials, payload or customer body."""
 
 import json
-from fastapi import Request
+from fastapi import HTTPException, Request
 
 from app.institutional.auth import authorize
 from app.institutional.db import institution, rows, uid, utc
@@ -12,7 +12,12 @@ def projection(value):
     """Only explicitly selected telemetry crosses the administrative boundary."""
     data = json.loads(value or "{}")
     trace = data.get("language_execution") or {}
+    from app.modules.channels.providers import safe_error_details
+    social = data.get("social_decision") or {}
     return {"provider": str(trace.get("provider") or "")[:40], "model": str(trace.get("model") or "")[:180],
+            "provider_error": safe_error_details(data.get("provider_error")),
+            "social_intent": social.get("intent") if social.get("intent") in {"information", "support", "question", "complaint", "other"} else "",
+            "social_delivery": social.get("delivery") if social.get("delivery") in {"private", "public", "review"} else "",
             "fallback_used": trace.get("fallback_used") is True,
             "context_changes": data.get("dispatch_context_changes", [])[:30],
             "context_replans": min(3, max(0, data.get("context_replans", 0))) if type(data.get("context_replans", 0)) is int else 0,
@@ -31,20 +36,26 @@ def projection(value):
             "conversation_id": str(data.get("conversation") or "")[:36]}
 
 
-def read(c, settings, conversation=None):
+def read(c, settings, conversation=None, comment=None):
     inst = institution(settings)
     bind = uid(conversation) if conversation else None
+    comment_bind = uid(comment) if comment else None
+    if bind and comment_bind:
+        raise HTTPException(422, "diagnostics_single_scope_required")
     sends = rows(c, "SELECT TOP(50) q.QueueId,q.State,q.LastErrorCode,q.Attempts,q.CreatedAt,"
         "m.ConversationId,i.Channel,i.DisplayName FROM crm_channels2.SendJob q "
         "JOIN crm_channels2.Integration i ON i.InstitutionId=q.InstitutionId AND i.IntegrationId=q.IntegrationId "
         "LEFT JOIN crm.Message m ON m.MessageId=q.MessageId WHERE q.InstitutionId=? "
-        + ("AND m.ConversationId=? " if bind else "") + "ORDER BY q.CreatedAt DESC,q.QueueId", inst, *((bind,) if bind else ()))
+        + ("AND m.ConversationId=? " if bind else "AND q.CommentId=? " if comment_bind else "")
+        + "ORDER BY q.CreatedAt DESC,q.QueueId", inst, *((bind or comment_bind,) if bind or comment_bind else ()))
     operations = rows(c, "SELECT TOP(50) p.OperationId,p.Action,p.Status,p.ResultCode,p.CreatedAt,p.ResultMetadata,"
         "i.Channel,i.DisplayName FROM crm_channels2.ProviderOperation p "
         "JOIN crm_channels2.Integration i ON i.InstitutionId=p.InstitutionId AND i.IntegrationId=p.IntegrationId "
-        "WHERE p.InstitutionId=? " + ("AND JSON_VALUE(p.ResultMetadata,'$.conversation')=? " if bind else "")
-        + "ORDER BY p.CreatedAt DESC,p.OperationId", inst, *((bind,) if bind else ()))
-    events = [] if bind else rows(c, "SELECT TOP(50) e.EventId,e.Kind,e.Status,e.LastErrorCode,e.CreatedAt,"
+        "WHERE p.InstitutionId=? " + ("AND JSON_VALUE(p.ResultMetadata,'$.conversation')=? " if bind else
+        "AND (p.OperationId=? OR JSON_VALUE(p.ResultMetadata,'$.comment')=? OR EXISTS(SELECT 1 FROM crm_channels2.SendJob j "
+        "WHERE j.InstitutionId=p.InstitutionId AND j.IntegrationId=p.IntegrationId AND j.OperationId=p.OperationId AND j.CommentId=?)) " if comment_bind else "")
+        + "ORDER BY p.CreatedAt DESC,p.OperationId", inst, *((bind,) if bind else (comment_bind,) * 3 if comment_bind else ()))
+    events = [] if bind or comment_bind else rows(c, "SELECT TOP(50) e.EventId,e.Kind,e.Status,e.LastErrorCode,e.CreatedAt,"
         "i.Channel,i.DisplayName FROM crm_channels2.WebhookEvent e LEFT JOIN crm_channels2.Integration i "
         "ON i.InstitutionId=e.InstitutionId AND i.IntegrationId=e.IntegrationId WHERE e.InstitutionId=? "
         "ORDER BY e.CreatedAt DESC,e.EventId", inst)
@@ -72,7 +83,7 @@ def install(app, settings):
     from app.institutional.advisor_recovery import install as install_advisor_recovery
     install_advisor_recovery(app, settings)
     @app.get("/api/institution/diagnostics")
-    def overview(request: Request, conversation_id: str | None = None):
+    def overview(request: Request, conversation_id: str | None = None, comment_id: str | None = None):
         with transaction(settings, anonymous=True) as c:
             authorize(c, settings, request.state.authority, "users.manage")
-            return read(c, settings, conversation_id)
+            return read(c, settings, conversation_id, comment_id)

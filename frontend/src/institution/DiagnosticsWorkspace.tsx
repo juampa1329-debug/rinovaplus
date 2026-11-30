@@ -29,6 +29,9 @@ type Entry = {
   campaign_entry_context?: boolean;
   masterclass_context?: boolean;
   attempt_count?: number;
+  provider_error?: { http_status?: number; provider_code?: number; provider_subcode?: number };
+  social_intent?: string;
+  social_delivery?: "private" | "public" | "review" | "";
   conversation_id?: string;
   attempts?: {
     provider: string;
@@ -61,12 +64,11 @@ const stateLabels: Record<string, string> = {
   quarantined: "Revisión necesaria",
 };
 export function DiagnosticsWorkspace() {
-  const selectedConversation =
-    new URLSearchParams(window.location.hash.split("?")[1] ?? "").get(
-      "conversation",
-    ) ?? "";
+  const parameters = new URLSearchParams(window.location.hash.split("?")[1] ?? "");
+  const selectedConversation = parameters.get("conversation") ?? "";
+  const selectedComment = selectedConversation ? "" : parameters.get("comment") ?? "";
   const data = useResource<{ items: Entry[]; limit_per_section: number }>(
-    `diagnostics${selectedConversation ? `?conversation_id=${encodeURIComponent(selectedConversation)}` : ""}`,
+    `diagnostics${selectedConversation ? `?conversation_id=${encodeURIComponent(selectedConversation)}` : selectedComment ? `?comment_id=${encodeURIComponent(selectedComment)}` : ""}`,
   );
   const [section, setSection] = useState(""),
     [channel, setChannel] = useState(""),
@@ -143,9 +145,10 @@ export function DiagnosticsWorkspace() {
           <a href="#/settings/diagnostics">Ver todos los registros</a>
         </p>
       )}
+      {selectedComment && <p>Filtrado por comentario. <a href={`#/comments/${encodeURIComponent(selectedComment)}`}>Volver al comentario</a> · <a href="#/settings/diagnostics">Ver todos los registros</a></p>}
       {data.error && <Notice error>{data.error}</Notice>}
-      <MissingReplies conversation={selectedConversation} />
-      <MissingReplies conversation={selectedConversation} advisor />
+      {!selectedComment && <MissingReplies conversation={selectedConversation} />}
+      {!selectedComment && <MissingReplies conversation={selectedConversation} advisor />}
       {selectedConversation && <ContinuityPilot conversation={selectedConversation} />}
       {!items.length && <Notice>No hay registros para estos filtros.</Notice>}
       <ol className="diagnostic-timeline">
@@ -202,6 +205,10 @@ export function DiagnosticsWorkspace() {
                     Acción: {item.action}. Código: {item.code || "sin error"}.
                     Referencia: {item.id}
                   </p>
+                  {item.provider_error && Object.keys(item.provider_error).length > 0 && <p>
+                    Respuesta del canal: HTTP {item.provider_error.http_status ?? "sin dato"}; código {item.provider_error.provider_code ?? "sin dato"}; subcódigo {item.provider_error.provider_subcode ?? "sin dato"}.
+                  </p>}
+                  {item.social_delivery && <p>Decisión del comentario: {item.social_intent || "sin clasificación"} · destino {({ private: "privado", public: "público", review: "revisión" } as const)[item.social_delivery]}.</p>}
                   {item.section === "ai" && <p>Contexto del botón comercial: {item.campaign_entry_context ? "incluido" : "no acreditado"}. Opciones de masterclass: {item.masterclass_context ? "incluidas" : "no incluidas"}.</p>}
                   {!!item.context_changes?.length && <p>Partes del contexto que cambiaron: {item.context_changes.join(", ")}</p>}
                   {item.context_recovery_scheduled && <p>Se puso un nuevo turno en cola para reconstruir el contexto. Su envío se verifica por separado.</p>}

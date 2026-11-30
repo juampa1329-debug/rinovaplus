@@ -122,6 +122,11 @@ const details: Record<string, [string, string, string]> = {
     "La credencial de la cuenta venció.",
     "Actualiza el Access Token en Ajustes → Canales y verifica la cuenta.",
   ],
+  instagram_business_agent_owns_thread: [
+    "Meta mantiene el control de esta conversación",
+    "Instagram rechazó el envío porque el hilo está controlado por Meta Business Agent.",
+    "Revisa el enrutamiento de conversaciones en Meta. RinovaPlus debe recibir el control antes de responder; no repitas este envío.",
+  ],
   channel_media_not_supported: [
     "El canal no admite este adjunto",
     "El formato solicitado no está disponible para esta conexión.",
