@@ -95,3 +95,10 @@ La recepción del eco puede ocurrir antes del commit de aceptación del SendJob,
 La cuenta nativa de Instagram confirmó siete solicitudes visibles. Se aceptaron y atendieron seis con una respuesta nueva a cada una, revisando su contexto; una respuesta se vio leída. Una séptima ya tenía un saludo de Meta y no recibió otro mensaje. Su aceptación final y la carpeta oculta se verifican aparte. Esto es recuperación manual de la bandeja, no aceptación automática universal. En Messenger se revisaron recientes y no leídos: las consultas visibles tenían salida y el único último texto entrante era un agradecimiento. No se acreditó todavía una solicitud nueva de Messenger.
 
 Backend de b576f80: efc9zh4krms8ck8vzrn70bwx terminó en 265 segundos, saludable 22:35:52 UTC y rollout 22:36:01 UTC. El arreglo del eco requiere una nueva publicación y otra comprobación de respuesta completa. Main, historial de fallos, Humano, bajas y ventanas permanecen intactos. SIIE comunicó un volante existente emitido con acceso por aplicación; falta corroborarlo con el vínculo original y no se efectuó ninguna operación SIIE en esta revisión.
+
+
+## Publicación del arreglo del eco; prioridad trasladada a SIIE
+
+3ab76cc publicado en ambas ramas, main intacto. Backend duyzsq78ykouncoadslyxyhu Finished260s, saludable22:51:14UTC y rollout22:51:22UTC. Solicitudes visibles Instagram0 y ocultas0 comprobadas: siete aceptadas, seis respuestas nuevas manuales y una conversación ya atendida sin duplicar su saludo; el último traslado se confirmó en Principal. Una respuesta de las seis fue vista leída. No se afirma aceptación automática universal.
+
+El titular priorizó SIIE antes de la prueba final de Ángel. La primera parte automática anterior está aceptada, pero la entrega completa después de corregir el eco todavía no se acredita. Tampoco hay una nueva solicitud real de Messenger verificada. Se conservan esos pendientes sin reproducir mensajes antiguos.

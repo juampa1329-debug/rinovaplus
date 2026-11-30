@@ -80,6 +80,10 @@ def pilot(monkeypatch,env):
             if fail['assign']:fail['assign']=False;raise httpx.ReadTimeout('uncertain fixture',request=request)
             data=assignment
         elif name=='ConsultaOperacion.aspx':
+            if 'orderId' in body:
+                data={**order, 'conversationId':conv,'channelAccountId':proof['channelAccountId']}
+                if fail.get('existing_mismatch'):data[fail['existing_mismatch']]=999
+                return httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':data})
             if fail.get('operation_missing'):
                 return httpx.Response(404,json={'status':'error','schemaVersion':1,'code':'operation_not_found'})
             data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed","result":order if body['operation']=='Volante' else assignment}
@@ -136,6 +140,57 @@ def pilot(monkeypatch,env):
 def assigned(p):
     p.command('binding');p.service.query(p.id,'plans')
     return p.command('assign',plan_id=201,mode='CONTADO',quote_revision_id='a'*64,choice_message_id=p.choice)
+
+
+def test_existing_order_lookup_and_pdf_use_only_get_and_preserve_uncertain_post(pilot):
+    p=pilot; assigned(p)
+    p.fail['writes']=False
+    p.store['sf',p.id]['private']['pending']=str(uuid4())
+    before=deepcopy(p.store);count=len(p.calls);revision=p.service.read(p.id)['revision']
+    result=p.service.existing_order(p.id,p.order['orderId'],revision,401,501)
+    assert result['pending_unchanged'] and result['order']['idVolante']==501
+    pdf=p.service.existing_order(p.id,p.order['orderId'],revision,401,501,pdf_version=p.order['pdf']['version'])
+    assert pdf.body==p.pdf and p.store==before
+    assert p.calls[count:]==[('GET','ConsultaOperacion.aspx'),('GET','ConsultaOperacion.aspx'),('GET','VolantePdf.aspx')]
+
+
+@pytest.mark.parametrize('field',['orderId','conversationId','channelAccountId','idInscripcion',
+                                 'idVolante','assignmentId','installmentId','amountCop'])
+def test_existing_order_must_match_verified_flow_and_exact_reviewed_installment(pilot,field):
+    p=pilot;assigned(p);p.fail['existing_mismatch']=field
+    before=deepcopy(p.store);count=len(p.calls)
+    with pytest.raises(HTTPException):
+        p.service.existing_order(p.id,p.order['orderId'],p.service.read(p.id)['revision'],401,501)
+    assert p.store==before and p.calls[count:]==[('GET','ConsultaOperacion.aspx')]
+
+
+def test_existing_order_download_rejects_stale_revision_pdf_and_sender_before_returning_data(pilot,monkeypatch):
+    p=pilot;assigned(p);revision=p.service.read(p.id)['revision'];before=len(p.calls)
+    with pytest.raises(HTTPException,match='revision_conflict'):
+        p.service.existing_order(p.id,p.order['orderId'],revision-1,401,501)
+    assert len(p.calls)==before
+    with pytest.raises(HTTPException,match='existing_order_changed'):
+        p.service.existing_order(p.id,p.order['orderId'],revision,401,501,pdf_version='b'*64)
+    p.fail['pdf']=True
+    with pytest.raises(HTTPException,match='invalid_response'):
+        p.service.existing_order(p.id,p.order['orderId'],revision,401,501,pdf_version=p.order['pdf']['version'])
+    monkeypatch.setattr(journey,'sender',lambda *a:{**p.proof,'waId':'573000000001'})
+    before=len(p.calls)
+    with pytest.raises(HTTPException,match='sender_changed'):
+        p.service.existing_order(p.id,p.order['orderId'],revision,401,501)
+    assert len(p.calls)==before
+
+
+def test_existing_pdf_never_reaches_browser_if_sender_changes_during_source_download(pilot,monkeypatch):
+    p=pilot;assigned(p);before=deepcopy(p.store);request=client.request
+    def changed(kind,*args,**kwargs):
+        result=request(kind,*args,**kwargs)
+        if kind=='pdf':p.proof['waId']='573000000001'
+        return result
+    monkeypatch.setattr(client,'request',changed)
+    with pytest.raises(HTTPException,match='sender_changed'):
+        p.service.existing_order(p.id,p.order['orderId'],p.service.read(p.id)['revision'],401,501,pdf_version=p.order['pdf']['version'])
+    assert p.store==before
 
 
 def test_full_registration_binding_choice_assignment_order_and_verified_pdf(pilot):

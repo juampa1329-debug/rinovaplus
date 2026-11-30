@@ -64,6 +64,16 @@ type SavedOperation = {
   http_status: number | null;
   code: string | null;
 };
+type ExistingOrder = {
+  order: {
+    orderId: string;
+    idVolante: number;
+    amountCop: number;
+    pdf: { version: string };
+  };
+  revision: number;
+  pending_unchanged: boolean;
+};
 const money = (value: number) =>
   new Intl.NumberFormat("es-CO").format(value) + " pesos";
 
@@ -92,6 +102,11 @@ export function SiiePreicfes({
   const [moreOperations, setMoreOperations] = useState(false);
   const [orderLookup, setOrderLookup] = useState("");
   const [installment, setInstallment] = useState("");
+  const [existingId, setExistingId] = useState("");
+  const [existingVoucher, setExistingVoucher] = useState("");
+  const [existingOrder, setExistingOrder] = useState<
+    (ExistingOrder & { path: string }) | null
+  >(null);
   const retained = useRef<{ signature: string; id: string } | null>(null);
   const load = async (id: string) => {
     const value = await call<Flow>(`${prefix}/${id}`);
@@ -102,6 +117,9 @@ export function SiiePreicfes({
       setOperationPage(0);
       setMoreOperations(false);
       setOrderLookup("");
+      setExistingId("");
+      setExistingVoucher("");
+      setExistingOrder(null);
     }
     setWork(value);
     return value;
@@ -606,6 +624,7 @@ export function SiiePreicfes({
                   onChange={(e) => {
                     setInstallment(e.target.value);
                     setReviewed(false);
+                    setExistingOrder(null);
                   }}
                 >
                   <option value="">Selecciona una cuota asignada</option>
@@ -622,6 +641,128 @@ export function SiiePreicfes({
               >
                 Generar volante de esa cuota
               </Button>
+              <details>
+                <summary>Consultar un volante ya emitido por SIIE</summary>
+                {work.binding_expired && (
+                  <Notice>
+                    El vínculo de WhatsApp venció. Renuévalo antes de consultar
+                    o descargar el volante existente.
+                  </Notice>
+                )}
+                <p>
+                  Esta consulta no genera otro volante ni resuelve por sí sola
+                  una emisión pendiente. Usa la misma inscripción, vínculo y
+                  cuota seleccionada.
+                </p>
+                <Field
+                  label="OrderId del volante existente"
+                  id="siie-existing-order"
+                  value={existingId}
+                  onChange={(e) => {
+                    setExistingId(e.target.value);
+                    setExistingOrder(null);
+                  }}
+                />
+                <Field
+                  label="Número del volante esperado"
+                  id="siie-existing-voucher"
+                  type="number"
+                  value={existingVoucher}
+                  onChange={(e) => {
+                    setExistingVoucher(e.target.value);
+                    setExistingOrder(null);
+                  }}
+                />
+                <Button
+                  variant="secondary"
+                  disabled={
+                    task.busy ||
+                    !editable ||
+                    !reviewed ||
+                    !work.environment_current ||
+                    !work.binding ||
+                    work.binding_expired ||
+                    !installment ||
+                    !existingId ||
+                    !existingVoucher
+                  }
+                  onClick={() =>
+                    void task.run(async () => {
+                      setExistingOrder(null);
+                      const query = new URLSearchParams({
+                        revision: String(work.revision),
+                        installment_id: installment,
+                        voucher_id: existingVoucher,
+                      });
+                      const path = `${prefix}/${work.id}/existing-orders/${encodeURIComponent(existingId)}?${query}`;
+                      const result = await call<ExistingOrder>(path);
+                      setExistingOrder({ ...result, path });
+                    })
+                  }
+                >
+                  Consultar orden existente en SIIE
+                </Button>
+                {existingOrder && (
+                  <>
+                    <p>
+                      Volante {existingOrder.order.idVolante} ·{" "}
+                      {money(existingOrder.order.amountCop)} · validado para
+                      esta cuota.
+                    </p>
+                    {existingOrder.pending_unchanged && (
+                      <Notice>
+                        La emisión original sigue pendiente de conciliación.
+                        Esta consulta no la reintenta.
+                      </Notice>
+                    )}
+                    <Button
+                      disabled={
+                        task.busy ||
+                        !editable ||
+                        !work.environment_current ||
+                        work.binding_expired
+                      }
+                      onClick={() =>
+                        void task.run(async () => {
+                          const response = await fetch(
+                            `/api/institution/${existingOrder.path}&pdf_version=${encodeURIComponent(existingOrder.order.pdf.version)}`,
+                            {
+                              headers: {
+                                "X-CRM-Local": "1",
+                                ...institutionHeaders(),
+                                ...siieHeaders(prefix),
+                              },
+                              credentials: "same-origin",
+                              cache: "no-store",
+                              signal: AbortSignal.timeout(45000),
+                              redirect: "error",
+                            },
+                          );
+                          if (
+                            !response.ok ||
+                            !response.headers
+                              .get("Content-Type")
+                              ?.startsWith("application/pdf")
+                          )
+                            throw new Error(
+                              "SIIE no confirmó el PDF de esa orden con el vínculo vigente. Conserva la referencia para revisión.",
+                            );
+                          const url = URL.createObjectURL(
+                            await response.blob(),
+                          );
+                          const link = document.createElement("a");
+                          link.href = url;
+                          link.download = "volante-preicfes-test.pdf";
+                          link.click();
+                          setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        })
+                      }
+                    >
+                      Descargar PDF del volante existente
+                    </Button>
+                  </>
+                )}
+              </details>
             </>
           )}
           {work.order && (

@@ -128,8 +128,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-order-review-20261130.json": {
-      "sha256": "d6ebecb0c72347ba2f0d0c5b5bfd547869954f305f80667197c453575474f297",
-      "lines": 113,
+      "sha256": "8ef987c034c4298163ebe91aa119e655bb4fe0059e527879d47c37514c0096d7",
+      "lines": 136,
       "kind": "semantic"
     },
     "artifacts/live/siie-quote-readiness-20261128.json": {
@@ -148,8 +148,8 @@
       "kind": "semantic"
     },
     "artifacts/live/social-delivery-recovery-20261130.json": {
-      "sha256": "4dfd51dd8c6099b2d293f961155272dc3bc439cb917d62090541e0ec85a849fb",
-      "lines": 220,
+      "sha256": "9b573cbd3af03c6000c704da989f67356869a363c1f8cca44d84f0255996d7ae",
+      "lines": 229,
       "kind": "semantic"
     },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
@@ -428,13 +428,13 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "a0417d4a0b524ed7d58b3228f5465c215896f914db8d06ed5f50cc238809fd39",
-      "lines": 385,
+      "sha256": "bc4830d7bfa0e12b293854be11c7fca61377dadfa98bf4de4537161678708b91",
+      "lines": 425,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
-      "sha256": "c707039120e63db48172b4b03675db2323e770b91ec1fb20fe2a965bfbac5936",
-      "lines": 253,
+      "sha256": "8a972c2a967f1b9618090ed8b75f426168d5eb5b4aaba7984274889c04144a73",
+      "lines": 257,
       "kind": "code"
     },
     "backend/app/institutional/siie_records.py": {
@@ -578,8 +578,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
-      "sha256": "987d589f8fa15dd03da9203db90692c4c15577dabe867c62cf998cff74cdf10e",
-      "lines": 355,
+      "sha256": "3cfea942773e768967369c3f0fe9c8ab4fc4a38109c7dc2636ea0ad0fe906081",
+      "lines": 410,
       "kind": "code"
     },
     "backend/tests/test_siie_validation_diagnostics.py": {
@@ -888,8 +888,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-      "sha256": "f908397ca50e2f9129f46cfb0b1f63d255f0c364c2966e6aa103a777a4a31d96",
-      "lines": 37,
+      "sha256": "7f130045c62677f6e21b7c211904358897a757d3de08dd67f38d9e930bd80488",
+      "lines": 50,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
@@ -913,8 +913,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-      "sha256": "47665adcf0ba3cd34128d11a72b41e355ebb675e3be490852e12f4e29bd33116",
-      "lines": 97,
+      "sha256": "4ac87cee222a0504a5b0f752b8db305da435015a8dcae2f09e21bdbdca7d445b",
+      "lines": 104,
       "kind": "semantic"
     },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
@@ -1058,7 +1058,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-01.json": {
-      "sha256": "b07d067daf9d3382c88a4c07d1db6dab96b64879dbcc694ec763c9263794669a",
+      "sha256": "30696ebf7c85e436a3f6eab3af470b4f06280668c475af0e7d4dd0f47940bad3",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1078,7 +1078,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-05.json": {
-      "sha256": "a29acc3f3e2e44a511cdd8c27e45da085bd15c87c0ee034b245c565b60aaac59",
+      "sha256": "76ea4d405449dc0e914f8cb86ea6dd7d8f1df39b878dd3bf4f795619105e0340",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1148,13 +1148,13 @@
       "kind": "code"
     },
     "frontend/src/institution/SiiePreicfes.test.tsx": {
-      "sha256": "d896641a6a021eb20352ef1130a187bd9f809d22549caed64666c8b213d7b4ba",
-      "lines": 296,
+      "sha256": "95479d56e88c97f2555667061f134a5ef9895708496ad46d39640a7d1c78e4db",
+      "lines": 379,
       "kind": "code"
     },
     "frontend/src/institution/SiiePreicfes.tsx": {
-      "sha256": "1e1edde4fb980a7a53ee02836635478924c4682b156ba696f705e6d6234b4e67",
-      "lines": 655,
+      "sha256": "e2b3ef2e0fc5a3e0c721c6f265e6d3ff7036c0697f9cfcf7c320ff2cf39c22d1",
+      "lines": 796,
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
@@ -1163,8 +1163,8 @@
       "kind": "code"
     },
     "frontend/src/institution/api.tsx": {
-      "sha256": "d9788ef1bea01f87f500df3d69677e5e82cc635152de1ea3b22a0d19b6dbc31e",
-      "lines": 911,
+      "sha256": "4e365becec9bce8981f899165bcbaaebfd4d0aba27e0569cff1ccf6d85703dc0",
+      "lines": 915,
       "kind": "code"
     },
     "frontend/src/institution/contactEditing.ts": {
@@ -1320,13 +1320,13 @@
     "code_sources": 118,
     "semantic_nodes": 686,
     "semantic_edges": 812,
-    "ast_nodes": 1400,
-    "ast_edges": 4802,
+    "ast_nodes": 1407,
+    "ast_edges": 4821,
     "literal_code_references": 31,
-    "raw_edges": 5645,
-    "nodes": 2086,
-    "edges": 4523,
-    "communities": 124
+    "raw_edges": 5664,
+    "nodes": 2093,
+    "edges": 4542,
+    "communities": 123
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1104,
@@ -1340,7 +1340,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "a4a6bb1c270797d4f575c36f61995dcdcc3b690f8d0286f7cc41719f80becf46",
+  "input_fingerprint": "122d9a42d4a1e04d8515f72112445ef137dadce30290840a5ca163432b9ca96e",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
@@ -1547,12 +1547,12 @@
       ]
     }
   ],
-  "graph_sha256": "4511f1ee66aaa52d886c961ecedf51249c1e4adebd0d7e9dc2e9c691c2038ca6",
+  "graph_sha256": "4d4752346ef964a62d11bc48e571d7e825746a4d2bef4e469bb17fa43349c2ea",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "99da24d56960b5468c88d47bb3502e314018cf321396a24dba202a135d37cbb6"
+  "query_sha256": "fa075f133b74aa5258cc7ca28abaa0338a0e93913d75a0a9c1d29ee0f7bb4eba"
 }

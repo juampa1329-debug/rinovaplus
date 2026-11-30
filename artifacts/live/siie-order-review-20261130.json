@@ -109,5 +109,28 @@
   },
   "crm_memory_changed": false,
   "developer_graph_contains_nominal_data": false,
-  "next_step": "SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay."
+  "next_step": "SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay.",
+  "existing_order_read_prepared": {
+    "source_contract": "ConsultaOperacion orderId variant",
+    "only_source_get": true,
+    "same_verified_flow_and_binding_required": true,
+    "four_ids_pinned_environment": true,
+    "voucher_assignment_installment_amount_checked": true,
+    "pdf_requeried_and_hash_version_checked": true,
+    "post_download_sender_and_revision_rechecked": true,
+    "pending_original_untouched": true,
+    "writes_off_supported": true,
+    "backend_focused_passed": 61,
+    "new_backend_cases": 11,
+    "frontend_focused_passed": 7,
+    "new_frontend_case": 1,
+    "typecheck": true,
+    "eslint_modified": true,
+    "ruff_E9_F": true,
+    "workspace_build": true,
+    "full_suite_green_claimed": false,
+    "live_lookup_proven": false,
+    "pdf_downloaded": false,
+    "pdf_sent": false
+  }
 }

@@ -455,14 +455,14 @@
     "semantic_hash": "6e03004efd80a39b96aac9a2147c6fd5"
   },
   "backend/app/institutional/siie_preicfes.py": {
-    "mtime": 1796051372.5079024,
-    "ast_hash": "795de05607aa310705b23f2b3aa440cd",
-    "semantic_hash": "795de05607aa310705b23f2b3aa440cd"
+    "mtime": 1796079391.1535347,
+    "ast_hash": "e389fbf344a69bd850590e79baa5d3c4",
+    "semantic_hash": "e389fbf344a69bd850590e79baa5d3c4"
   },
   "backend/app/institutional/siie_preicfes_client.py": {
-    "mtime": 1796051220.587481,
-    "ast_hash": "cae471805fe9db6c9d02436c0b0bfd60",
-    "semantic_hash": "cae471805fe9db6c9d02436c0b0bfd60"
+    "mtime": 1796079390.683312,
+    "ast_hash": "ec48a842c10aca19a63fc6a5144a67b7",
+    "semantic_hash": "ec48a842c10aca19a63fc6a5144a67b7"
   },
   "backend/app/institutional/siie_registration.py": {
     "mtime": 1795815029.5519004,
@@ -480,9 +480,9 @@
     "semantic_hash": "098abe83c7974e44a4d6b32ec5e5b4ab"
   },
   "frontend/src/institution/SiiePreicfes.tsx": {
-    "mtime": 1796052067.376081,
-    "ast_hash": "0e34b674d86ae0763994f4ee511c9b10",
-    "semantic_hash": "0e34b674d86ae0763994f4ee511c9b10"
+    "mtime": 1796079708.2015295,
+    "ast_hash": "567137fa00619a22429022c27f4bf4b8",
+    "semantic_hash": "567137fa00619a22429022c27f4bf4b8"
   },
   "frontend/src/shared/siieEnvironment.ts": {
     "mtime": 1795815157.2128334,
@@ -730,14 +730,14 @@
     "semantic_hash": "0fd2e32f588dd30d7e7e0668f160230e"
   },
   "backend/tests/test_siie_environment_finance.py": {
-    "mtime": 1796051262.9668238,
-    "ast_hash": "22d8326a2c61532e6fa8166027550ead",
-    "semantic_hash": "22d8326a2c61532e6fa8166027550ead"
+    "mtime": 1796079592.7582998,
+    "ast_hash": "44f7ef8fdb85f7ed5deb3b9560f2af84",
+    "semantic_hash": "44f7ef8fdb85f7ed5deb3b9560f2af84"
   },
   "frontend/src/institution/SiiePreicfes.test.tsx": {
-    "mtime": 1796051299.445694,
-    "ast_hash": "b3c5ef7f4322500a606b69558019c6d7",
-    "semantic_hash": "b3c5ef7f4322500a606b69558019c6d7"
+    "mtime": 1796079514.7145567,
+    "ast_hash": "2ebf9511f16d5d935860d9f37680ea86",
+    "semantic_hash": "2ebf9511f16d5d935860d9f37680ea86"
   },
   "artifacts/live/siie-quote-readiness-20261128.json": {
     "mtime": 1795889976.0088553,
@@ -860,19 +860,19 @@
     "semantic_hash": "cf02b020c8d5d61de41c4c969ca7d21a"
   },
   "frontend/src/institution/api.tsx": {
-    "mtime": 1796052225.372485,
-    "ast_hash": "2e806d5f817a5f3c62b3a483049e8ce2",
-    "semantic_hash": "2e806d5f817a5f3c62b3a483049e8ce2"
+    "mtime": 1796079426.1348765,
+    "ast_hash": "f1a017a0986279a99a0282eb33bd6c05",
+    "semantic_hash": "f1a017a0986279a99a0282eb33bd6c05"
   },
   "artifacts/live/siie-order-review-20261130.json": {
-    "mtime": 1796076902.9335752,
-    "ast_hash": "3ed6f346dd20ec50c345336806f14d0c",
-    "semantic_hash": "3ed6f346dd20ec50c345336806f14d0c"
+    "mtime": 1796079671.3246136,
+    "ast_hash": "77113fc6c7fc87f5f9da350630dad34c",
+    "semantic_hash": "77113fc6c7fc87f5f9da350630dad34c"
   },
   "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-    "mtime": 1796076902.447723,
-    "ast_hash": "ead6cf536ed7d94994327d6d5342c870",
-    "semantic_hash": "ead6cf536ed7d94994327d6d5342c870"
+    "mtime": 1796079671.3236136,
+    "ast_hash": "93d38b3a8ab91d6c0e27728d13570e9e",
+    "semantic_hash": "93d38b3a8ab91d6c0e27728d13570e9e"
   },
   "backend/tests/test_uncertain_turn_continuation.py": {
     "mtime": 1796056502.1647577,
@@ -1010,14 +1010,14 @@
     "semantic_hash": "ea22cc81cf51e9bf5602406ae6ed22e9"
   },
   "artifacts/live/social-delivery-recovery-20261130.json": {
-    "mtime": 1796078929.8053577,
-    "ast_hash": "5c37e567bcfadcb5acf618ffa59f9877",
-    "semantic_hash": "5c37e567bcfadcb5acf618ffa59f9877"
+    "mtime": 1796079671.3246136,
+    "ast_hash": "80a325c15b1e12dc2e4f384388a21573",
+    "semantic_hash": "80a325c15b1e12dc2e4f384388a21573"
   },
   "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-    "mtime": 1796078929.8053577,
-    "ast_hash": "dc32aba2d0f18f3fe4940220427597cd",
-    "semantic_hash": "dc32aba2d0f18f3fe4940220427597cd"
+    "mtime": 1796079671.3246136,
+    "ast_hash": "93c6c661a534c12ebc8acf5aed15c7a5",
+    "semantic_hash": "93c6c661a534c12ebc8acf5aed15c7a5"
   },
   "backend/app/institutional/reply_delivery.py": {
     "mtime": 1796078749.246635,

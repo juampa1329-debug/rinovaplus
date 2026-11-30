@@ -3,7 +3,7 @@
 from typing import Literal
 from uuid import NAMESPACE_URL, uuid5
 
-from fastapi import HTTPException, Response
+from fastapi import HTTPException, Response, Query
 from pydantic import Field
 
 from app.institutional import db, siie_records as records, siie_environment as environments
@@ -354,6 +354,42 @@ class Finance:
         return Response(data,media_type="application/pdf",headers={"Cache-Control":"no-store",
             "Content-Disposition":'attachment; filename="volante-preicfes.pdf"',"X-Content-Type-Options":"nosniff"})
 
+    def existing_order(self, identity, order_id, revision, installment_id, voucher_id, *, pdf_version=None):
+        """Read an externally issued order with this flow's current binding.
+
+        Never settle the unrelated uncertain POST, replace its requestId, store
+        a new assignment or emit an order. A PDF read revalidates the descriptor.
+        """
+        order_id = db.uid(order_id)
+        source.positive(revision); source.positive(installment_id); source.positive(voucher_id)
+        with self.tx() as c:
+            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            if value["revision"] != revision:
+                raise HTTPException(409,"revision_conflict")
+            assigned=private.get("assignment",{})
+            installment=next((v for v in assigned.get("plan",{}).get("installments",[])
+                              if v["installmentId"] == installment_id),None)
+            if not installment:
+                raise HTTPException(409,"siie_finance_assignment_required")
+            request={**payload(private),"orderId":order_id}
+        order=source.request("existing_order",request,private["environment"])["data"]
+        if (order["idVolante"] != voucher_id or order["assignmentId"] != assigned["assignmentId"]
+                or order["installmentId"] != installment_id or order["amountCop"] != installment["amountCop"]):
+            raise HTTPException(409,"siie_finance_existing_order_mismatch")
+        result=order
+        if pdf_version is not None:
+            if not isinstance(pdf_version,str) or not source.HEX.fullmatch(pdf_version) or pdf_version != order["pdf"]["version"]:
+                raise HTTPException(409,"siie_finance_existing_order_changed")
+            result=source.request("pdf",{**request,"pdfVersion":pdf_version},private["environment"],pdf=order["pdf"])
+        with self.tx() as c:
+            actor(c,self.settings); current=flow(c,self.settings,identity); current_private=live(c,self.settings,current)
+            if current["revision"] != revision or payload(current_private) != payload(private):
+                raise HTTPException(409,"revision_conflict")
+        if pdf_version is None:
+            return {"order":order,"revision":revision,"pending_unchanged":bool(private.get("pending"))}
+        return Response(result,media_type="application/pdf",headers={"Cache-Control":"no-store",
+            "Content-Disposition":'attachment; filename="volante-preicfes-test.pdf"',"X-Content-Type-Options":"nosniff"})
+
 
 def install(app, settings):
     service=Finance(settings)
@@ -383,3 +419,7 @@ def install(app, settings):
     def command(identity:str,kind:Literal["binding","assign","order"],body:Command):return service.command(db.uid(identity),kind,body)
     @app.get(PREFIX+"/{identity}/pdf")
     def pdf(identity:str):return service.pdf(db.uid(identity))
+    @app.get(PREFIX+"/{identity}/existing-orders/{order_id}")
+    def existing_order(identity:str,order_id:str,revision:int=Query(ge=1),installment_id:int=Query(ge=1,le=2147483647),
+                       voucher_id:int=Query(ge=1,le=2147483647),pdf_version:str|None=Query(default=None,pattern=r"^[0-9a-f]{64}$")):
+        return service.existing_order(db.uid(identity),db.uid(order_id),revision,installment_id,voucher_id,pdf_version=pdf_version)

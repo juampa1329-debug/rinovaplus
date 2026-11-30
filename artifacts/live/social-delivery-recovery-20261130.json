@@ -143,7 +143,7 @@
     "read_receipt_verified": false,
     "automatic_quoted_continuation_proven": false
   },
-  "final_native_verification": "automatic_first_part_accepted_following_parts_stopped_by_imported_echo_guard_prepared",
+  "final_native_verification": "echo_fix_healthy_7_requests_accepted_full_automatic_answer_pending_user_prioritized_siie",
   "developer_graph_contains_nominal_data": false,
   "siie_operations": 0,
   "phase_acceptances_changed": false,
@@ -204,7 +204,13 @@
     "new_sql_cases": 15,
     "new_inbox_case": 1,
     "ruff_E9_F": true,
-    "live_full_answer_proven": false
+    "live_full_answer_proven": false,
+    "commit": "3ab76cc",
+    "backend_deployment_id": "duyzsq78ykouncoadslyxyhu",
+    "duration_seconds": 260,
+    "healthy_at_utc": "2026-11-30T22:51:14Z",
+    "rollout_completed_at_utc": "2026-11-30T22:51:22Z",
+    "deployment_verified": true
   },
   "native_request_recovery": {
     "instagram_visible_initial": 7,
@@ -212,9 +218,12 @@
     "accepted_and_responded": 6,
     "read_receipts_observed": 1,
     "already_answered_without_new_send": 1,
-    "last_acceptance_pending": true,
-    "hidden_folder_final_check_pending": true,
+    "last_acceptance_pending": false,
+    "hidden_folder_final_check_pending": false,
     "messenger_recent_and_unread_reviewed": true,
-    "fresh_messenger_request_proven": false
+    "fresh_messenger_request_proven": false,
+    "accepted": 7,
+    "visible_remaining": 0,
+    "hidden_remaining": 0
   }
 }

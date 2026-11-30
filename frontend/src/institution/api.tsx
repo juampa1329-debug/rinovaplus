@@ -107,6 +107,10 @@ const messages: Record<string, string> = {
     "La respuesta o el PDF de SIIE no pasó la validación. Conserva el trabajo y revisa su contrato.",
   siie_finance_operation_not_found:
     "SIIE no encontró la operación consultada. El trámite sigue pendiente; no vuelvas a emitir el volante hasta conciliar sus posibles efectos con SIIE.",
+  siie_finance_existing_order_mismatch:
+    "La orden de SIIE no coincide con el volante, asignación, cuota o importe revisados. No se descargó el PDF.",
+  siie_finance_existing_order_changed:
+    "La versión del PDF cambió. Consulta de nuevo la orden antes de descargarla.",
   siie_finance_rejected:
     "SIIE rechazó esta operación. Conserva su referencia y revisa identidad, revisión y configuración antes de continuar.",
   siie_finance_unavailable:

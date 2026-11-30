@@ -13,7 +13,7 @@ from app.institutional.channel_ingress import strict_json
 
 PATHS = {"registration": "Inscripcion", "binding": "Conversacion", "plans": "Plan",
          "assign": "Plan", "order": "Volante", "operation": "ConsultaOperacion",
-         "pdf": "VolantePdf", "payment": "PagoEstado"}
+         "pdf": "VolantePdf", "payment": "PagoEstado", "existing_order": "ConsultaOperacion"}
 WRITES = {"binding", "assign", "order"}
 IDS = ("idInscripcion", "idEstudiante", "idOferta", "idPeriodo")
 CONTEXT = (*IDS, "bindingId", "conversationId", "channelAccountId")
@@ -72,7 +72,7 @@ def parameters(kind, values):
         required |= {"planId", "mode", "quoteRevisionId", "requestId"}
     if kind == "order":
         required |= {"assignmentId", "installmentId", "requestId"}
-    if kind in {"pdf", "payment"}:
+    if kind in {"pdf", "payment", "existing_order"}:
         required.add("orderId")
     if kind == "pdf":
         required.add("pdfVersion")
@@ -144,11 +144,15 @@ def validate(kind, data, payload):
         if any(plan.get(k) != payload[k] for k in ("planId", "mode", "quoteRevisionId")):
             raise ValueError()
         installments(plan["installments"], native=True)
-    elif kind == "order":
+    elif kind in {"order", "existing_order"}:
         uuid(data["orderId"]); positive(data["amountCop"])
         if (data.get("state") != "issued" or data.get("currency") != "COP" or
-                any(data.get(k) != payload[k] for k in ("assignmentId", "installmentId"))):
+                (kind == "order" and any(data.get(k) != payload[k] for k in ("assignmentId", "installmentId")))):
             raise ValueError()
+        if kind == "existing_order":
+            positive(data["idVolante"]); positive(data["assignmentId"]); positive(data["installmentId"])
+            if any(data.get(k) != payload[k] for k in ("orderId", "conversationId", "channelAccountId")):
+                raise ValueError()
         descriptor(data["pdf"])
     elif kind == "payment":
         if (data.get("state") not in {"pending", "partial", "paid", "requires_review"} or

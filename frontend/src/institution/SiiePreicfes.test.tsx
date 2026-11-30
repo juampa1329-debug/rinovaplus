@@ -12,6 +12,89 @@ const environment = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it("queries an externally issued order with writes off without settling or repeating the pending POST", async () => {
+  const work = {
+    id: "fixture",
+    revision: 9,
+    state: "uncertain",
+    environment,
+    environment_current: true,
+    writes_enabled: false,
+    pending: "original-uncertain-request",
+    binding: { bindingId: "bound", expiresAtUtc: "2099-01-01T00:00:00Z" },
+    assignment: {
+      plan: {
+        installments: [
+          {
+            installmentId: 401,
+            amountCop: 220000,
+            concept: "ABONO INICIAL",
+            dueDate: "2026-12-15",
+          },
+        ],
+      },
+    },
+  };
+  mock.call
+    .mockResolvedValueOnce(work)
+    .mockResolvedValueOnce({
+      revision: 9,
+      pending_unchanged: true,
+      order: {
+        orderId: "existing-order",
+        idVolante: 501,
+        amountCop: 220000,
+        pdf: { version: "a".repeat(64) },
+      },
+    });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  fireEvent.click(
+    await screen.findByText("Consultar un volante ya emitido por SIIE"),
+  );
+  fireEvent.change(screen.getByLabelText("Cuota para el volante"), {
+    target: { value: "401" },
+  });
+  fireEvent.change(screen.getByLabelText("OrderId del volante existente"), {
+    target: { value: "existing-order" },
+  });
+  fireEvent.change(screen.getByLabelText("Número del volante esperado"), {
+    target: { value: "501" },
+  });
+  const query = screen.getByRole("button", {
+    name: "Consultar orden existente en SIIE",
+  });
+  expect(query).toBeDisabled();
+  fireEvent.click(screen.getByRole("checkbox"));
+  expect(query).toBeEnabled();
+  expect(
+    screen.getByRole("button", { name: "Generar volante de esa cuota" }),
+  ).toBeDisabled();
+  fireEvent.click(query);
+  await screen.findByText(/Volante 501/);
+  expect(mock.call.mock.calls[1]).toEqual([
+    "siie-registration/preicfes/fixture/existing-orders/existing-order?revision=9&installment_id=401&voucher_id=501",
+  ]);
+  expect(
+    screen.getByText(/La emisión original sigue pendiente/),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Descargar PDF del volante existente" }),
+  ).toBeEnabled();
+  fireEvent.change(screen.getByLabelText("Número del volante esperado"), {
+    target: { value: "502" },
+  });
+  expect(
+    screen.queryByRole("button", {
+      name: "Descargar PDF del volante existente",
+    }),
+  ).not.toBeInTheDocument();
+  expect(mock.call).toHaveBeenCalledTimes(2);
+});
+
 it("queries an original rejected order only on request without emitting or assigning again", async () => {
   const work = {
     id: "fixture",
