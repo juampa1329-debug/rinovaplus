@@ -1,9 +1,11 @@
 """Current Pre-ICFES finance contract; no gateway, redirect or POST retry."""
 
 import hashlib
+import json
 import logging
 import re
 from datetime import datetime, timezone
+from decimal import Decimal
 from uuid import UUID
 
 import httpx2 as httpx
@@ -37,9 +39,17 @@ def existing_order_contract(data, payload):
         if not ok:
             raise ExistingOrderContractError(path, code)
     require(type(data) is dict, "data", "object_required")
-    for key in ("idInscripcion", "idVolante", "assignmentId", "installmentId", "amountCop"):
+    for key in ("idInscripcion", "idVolante", "assignmentId", "installmentId"):
         value = data.get(key)
         require(type(value) is int and 1 <= value <= 2147483647, "data." + key, "positive_integer_required")
+    amount = data.get("amountCop")
+    # JSON has numbers, not a distinct wire integer type. ASP.NET Decimal may
+    # serialize whole pesos as 220000.00. Parse exactly; never round a fraction,
+    # coerce a string/bool or relax identifier and expected-installment checks.
+    require(type(amount) in {int, Decimal} and 1 <= amount <= 2147483647
+            and (type(amount) is int or amount == amount.to_integral_value()),
+            "data.amountCop", "positive_integer_required")
+    data["amountCop"] = int(amount)
     for key in ("idInscripcion", "orderId", "conversationId", "channelAccountId"):
         require(data.get(key) == payload[key], "data." + key, "context_mismatch")
     for key, expected in (("state", "issued"), ("currency", "COP")):
@@ -270,6 +280,10 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                     return bytes(raw)
                 stage = "envelope"
                 value = strict_json(raw)
+                if kind == "existing_order":
+                    # strict_json first enforces duplicate/nonfinite rejection;
+                    # this second bounded parse preserves decimal wire precision.
+                    value = json.loads(raw, parse_float=Decimal)
                 if (value.get("status") != "ok" or type(value.get("schemaVersion")) is not int or
                         value["schemaVersion"] != 1 or type(value.get("data")) is not dict):
                     raise ValueError()

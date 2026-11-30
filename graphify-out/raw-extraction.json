@@ -6501,7 +6501,7 @@
       "label": "ExistingOrderContractError",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L27",
+      "source_location": "L29",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6519,7 +6519,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L29",
+      "source_location": "L31",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6528,7 +6528,7 @@
       "label": "existing_order_contract()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L34",
+      "source_location": "L36",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6537,7 +6537,7 @@
       "label": "plan_readiness()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L57",
+      "source_location": "L67",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6546,7 +6546,7 @@
       "label": "PlanConfigurationRequired",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L74",
+      "source_location": "L84",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -6564,7 +6564,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L75",
+      "source_location": "L85",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6573,7 +6573,7 @@
       "label": "positive()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L80",
+      "source_location": "L90",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6582,7 +6582,7 @@
       "label": "uuid()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L86",
+      "source_location": "L96",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6591,7 +6591,7 @@
       "label": "future()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L90",
+      "source_location": "L100",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6600,7 +6600,7 @@
       "label": "parameters()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L97",
+      "source_location": "L107",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6609,7 +6609,7 @@
       "label": "validate()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L142",
+      "source_location": "L152",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6618,7 +6618,7 @@
       "label": "installments()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L201",
+      "source_location": "L211",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6627,7 +6627,7 @@
       "label": "descriptor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L217",
+      "source_location": "L227",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6636,7 +6636,7 @@
       "label": "request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L226",
+      "source_location": "L236",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6649,27 +6649,27 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_28",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_30",
       "label": "Fixed schema path/code only; never preserve the received value.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L28",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_35",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_37",
       "label": "Diagnose this read without logging IDs, source bodies or unknown keys.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L35",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_58",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_68",
       "label": "Bounded diagnostics, never source text, identifiers, prices or payloads.…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L58",
+      "source_location": "L68",
       "_origin": "ast"
     },
     {
@@ -6821,11 +6821,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
+      "label": "test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L202",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
       "label": "test_existing_order_must_match_verified_flow_and_exact_reviewed_installment()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L198",
+      "source_location": "L217",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6834,7 +6843,7 @@
       "label": "test_existing_order_download_rejects_stale_revision_pdf_and_sender_before_returning_data()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L206",
+      "source_location": "L225",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6843,7 +6852,7 @@
       "label": "test_existing_pdf_never_reaches_browser_if_sender_changes_during_source_download()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L223",
+      "source_location": "L242",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6852,7 +6861,7 @@
       "label": "test_full_registration_binding_choice_assignment_order_and_verified_pdf()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L235",
+      "source_location": "L254",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6861,7 +6870,7 @@
       "label": "test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L246",
+      "source_location": "L265",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6870,7 +6879,7 @@
       "label": "test_pending_test_work_never_uses_production_base()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L254",
+      "source_location": "L273",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6879,7 +6888,7 @@
       "label": "test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L262",
+      "source_location": "L281",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6888,7 +6897,7 @@
       "label": "test_bad_pdf_never_downloads_and_does_not_confirm_payment()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L270",
+      "source_location": "L289",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6897,7 +6906,7 @@
       "label": "test_plan_requires_ready_configuration_and_explicit_choice()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L276",
+      "source_location": "L295",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6906,7 +6915,7 @@
       "label": "test_disabled_writes_never_enter_transport()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L284",
+      "source_location": "L303",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6915,7 +6924,7 @@
       "label": "test_financed_plan_and_initial_installment_use_source_ids_without_cash_request()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L290",
+      "source_location": "L309",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6924,7 +6933,7 @@
       "label": "test_blocked_source_readiness_removes_old_quote_and_never_assigns_it()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L308",
+      "source_location": "L327",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6933,7 +6942,7 @@
       "label": "test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L326",
+      "source_location": "L345",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6942,7 +6951,7 @@
       "label": "test_plan_readiness_rejects_context_before_collecting_diagnostics()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L336",
+      "source_location": "L355",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6951,7 +6960,7 @@
       "label": "test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L342",
+      "source_location": "L361",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6960,7 +6969,7 @@
       "label": "test_expired_binding_can_renew_without_losing_uncertain_assignment()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L358",
+      "source_location": "L377",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6969,7 +6978,7 @@
       "label": "test_rejected_order_query_recovers_original_without_another_write_and_preserves_rejection()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L367",
+      "source_location": "L386",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6978,7 +6987,7 @@
       "label": "test_missing_original_order_never_authorizes_or_creates_a_new_order()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L380",
+      "source_location": "L399",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6987,7 +6996,7 @@
       "label": "test_original_order_review_requires_same_work_environment_assignment_and_live_binding()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L390",
+      "source_location": "L409",
       "_callable": true,
       "_origin": "ast"
     },
@@ -6996,7 +7005,7 @@
       "label": "test_unknown_pending_operation_stays_pending_when_source_explicitly_reports_missing()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L404",
+      "source_location": "L423",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7005,7 +7014,7 @@
       "label": "test_revoked_authority_preserves_receipt_without_exposing_result()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L410",
+      "source_location": "L429",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7014,7 +7023,7 @@
       "label": "test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L423",
+      "source_location": "L442",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7023,7 +7032,7 @@
       "label": "test_local_catalog_mapping_checks_full_environment_and_parses_pg()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L434",
+      "source_location": "L453",
       "_callable": true,
       "_origin": "ast"
     },
@@ -20699,7 +20708,7 @@
       "source_file": "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "# SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026\n\nEl titular comunica que SIIE corrigió la emisión y autoriza repetir el ensayo sobre la inscripción ficticia existente. La referencia del evento, la inscripción y el plan financiado se conservan; no se repite el formulario ni la asignación, y la pasarela permanece sin llamadas.\n\n## Preparación de RinovaPlus\n\nEl historial nativo conservaba el rechazo anterior de emisión HTTP 422 y confirmaciones HTTP 200 del vínculo y la asignación. El panel sólo permitía conciliar una operación pendiente, por lo que no podía consultar una ya rechazada. `e6b4865` añade la consulta explícita del resultado original, con transporte GET a ConsultaOperacion; nunca repite POST Volante ni modifica un plan en SIIE.\n\nLa operación tiene que pertenecer al mismo trabajo y entorno, ser una emisión rechazada y corresponder a la asignación y cuota actuales. Se exige vínculo vigente y no puede haber otra operación pendiente u orden ya recuperada. La respuesta se valida contra la intención original antes de conservarla localmente, con revisión concurrente y autoridad vigente. Un resultado confirmado conserva también el rechazo original cifrado. No se exponen payloads, secretos ni errores libres.\n\nSólo HTTP 404 con la envoltura contractual y código literal operation_not_found se distingue como no encontrado. No se convierte en éxito, no borra una operación incierta, no crea una orden ni autoriza una emisión automática. Los otros fallos mantienen las guardas existentes. El panel requiere una acción expresa de consulta y no realiza llamadas remotas al montarse.\n\n185 pruebas focalizadas de backend pasan, incluidas ocho nuevas de recuperación, referencias ajenas, entorno, asignación, vínculo vencido y ausencia de resultado. Seis pruebas del panel pasan, incluida la nueva consulta sin emisión ni reasignación. Tipos, ESLint modificado y Ruff E9/F pasan. La compilación con `vite.workspace.config.ts`, la misma entrada que utiliza Docker, pasa; también pasó la compilación general inicial. Persiste el aviso de tamaño del bundle. No se afirma suite completa verde.\n\n## Ensayo nativo\n\nEl mensaje nuevo del participante llegó al chat autorizado y el modo Humano seguía activo. El titular autorizó temporalmente las escrituras revisadas. SIIE confirmó una sola renovación del vínculo HTTP 200; la asignación y las cuatro cuotas anteriores se conservaron. Las operaciones posteriores y el cierre de permisos se registran en la evidencia final de este corte.\n\nLa consulta de la emisión anterior devolvió el código contractual `operation_not_found`; se conserva también su rechazo HTTP 422. Después de revisar esa respuesta y el contexto autorizado, se solicitó una única emisión nueva de la cuota nativa del abono de 220.000 pesos, con el vínculo renovado y una referencia nueva para el cuerpo actualizado. Se conservó el vencimiento del 15 de diciembre que devuelve Test; no se modificaron fechas de fichas ni se asignó otro plan.\n\n**El POST Volante nuevo devolvió HTTP 500 de SIIE** y Rinova guardó `uncertain`/`siie_finance_unavailable`. No se repitió. Se solicitó una consulta de conciliación; no confirmó la operación y el panel mostró conflicto. El código/HTTP de origen de esa consulta no quedaron capturados en la evidencia; no se reconstruyen a partir del texto genérico. El trabajo conserva la operación pendiente para revisión. No se puede afirmar que la emisión no produjo ningún efecto.\n\n`472dfca` incorpora un aviso específico para `siie_finance_operation_not_found` y limpia el mensaje de una consulta anterior al iniciar otra intención revisada. El frontend terminó Success en 47 s y volvió a Running. Una segunda consulta nativa, sin repetir la emisión y con escrituras OFF, confirmó ese código: el cliente sólo lo produce ante HTTP 404 con `status=error`, `schemaVersion=1` y `code=operation_not_found`. El pendiente sigue conservado. Este corte final aclara el código de la segunda consulta, sin inventar el de la primera.\n\nEl PDF no quedó confirmado, descargado ni enviado, y no hubo pagos o llamadas a la pasarela. Las escrituras volvieron a desactivarse: configuración guardada y trabajo releído con aviso de escrituras desactivadas; recepción firmada habilitada y chat Humano conservados. El backend de esta entrega terminó Success en 335 s, y el nuevo control de consulta original se comprobó nativamente en frontend. P23 sigue 0/9, sin nuevas aceptaciones de otras fases.\n\nSIIE debe revisar la nueva referencia de emisión HTTP 500, conciliar cualquier efecto u orden ya creada y corregir su causa antes de decidir otra solicitud. Si existe una orden válida, se recuperará su resultado original y su PDF verificado; no se volverán a crear inscripción, vínculo por conveniencia, asignación ni volante a ciegas.\n\nLos identificadores de seguimiento se mantienen en el archivo privado del piloto. La evidencia agregada se encuentra en `artifacts/live/siie-order-review-20261130.json`; el grafo de desarrollo no contiene datos nominales ni sustituye la memoria del CRM.\n\n## Actualización posterior del equipo SIIE y nueva consulta\n\nSe leyó íntegramente `ACTUALIZACION-PREICFES-TEST.md`, facilitado por el titular. El equipo SIIE informa dos corridas propias por HTTPS, una financiada y otra de contado, con trece respuestas HTTP 200 por corrida y comprobación de idempotencia, tamaño, SHA-256 y versión del PDF. Son otras inscripciones y usaron acceso por aplicación; sus webhooks ficticios quedaron en cola con cero envíos. Esos resultados no acreditan la recepción ni la entrega de PDF de nuestro piloto con vínculo WhatsApp. Se conserva la credencial y la base Test actuales; no se habilita el acceso alternativo por aplicación ni se crea otra inscripción siguiendo instrucciones del documento.\n\nEn RinovaPlus se volvió a abrir el trabajo existente: su evento firmado sigue recibido, el vínculo y la asignación financiada de cuatro cuotas siguen guardados y la emisión HTTP 500 continúa pendiente. Una primera consulta después de iniciar sesión en otra pestaña fue rechazada por permisos; no confirmó resultado remoto. Tras la recarga nativa de la sesión y reconsulta del trabajo, una nueva acción «Consultar operación pendiente» llegó al resultado específico `siie_finance_operation_not_found`. El código sólo corresponde a la envoltura HTTP 404 `operation_not_found` validada por el cliente, no a un PDF recuperado.\n\nNo se repitió el formulario, webhook, vínculo, plan ni emisión. No hay PDF confirmado, descarga, envío, pago o llamada a pasarela nuevos; recepción activa y escrituras OFF se observaron. Se solicitó conciliar la referencia original que devolvió HTTP 500: devolver la orden si existe o confirmar y resolver sus posibles efectos parciales antes de otra emisión. El éxito de las dos inscripciones de referencia no cierra esa conciliación. P23 se conserva en 0/9.\n\r\n\r\n## Consulta de volante existente aportado por SIIE\r\n\r\nEl equipo SIIE informó la emisión externa de un volante de la inscripción del piloto mediante acceso por aplicación; el titular aportó su orderId y pidió priorizar este recorrido antes de retomar Instagram. Ese resultado no acredita la emisión con la clave y el vínculo de Rinova, ni concilia la solicitud original que devolvió HTTP 500. No se repite la inscripción ni el POST de emisión.\r\n\r\nLa guía de integración, sección ConsultaOperacion, admite dos variantes excluyentes: requestId+operation o orderId. El panel anterior sólo implementaba la primera. Se añade una consulta nativa de la orden existente y su PDF: usa exclusivamente GET hacia SIIE, con los cuatro IDs y el vínculo del trabajo guardado, entorno fijado y clave central actual. El operador revisa la cuota asignada, el UUID externo y el número de volante esperado. Se cotejan inscripción, conversación, cuenta, orden, asignación, cuota e importe; el PDF se vuelve a consultar y validar por tipo, longitud, cabecera, SHA256 y versión. La revalidación posterior impide devolverlo si cambió el remitente, el vínculo o la revisión durante las consultas. Un vínculo vencido requiere renovación explícita.\r\n\r\nLa consulta no cambia el trabajo, no importa una asignación nueva, no elimina el pendiente ni lo marca conciliado. La descarga conserva la misma revisión y versión de PDF revisadas. Funciona con escrituras SIIE apagadas; no cambia la pasarela ni confirma un pago. No acepta una orden sólo porque coincida el UUID proporcionado por una persona.\r\n\r\n61 pruebas backend focalizadas pasan, incluidas 11 nuevas de consulta/PDF y sus guardas; siete de interfaz incluyen una nueva que acredita consulta GET con escrituras OFF y pendiente conservado. Tipos, ESLint modificado, Ruff E9/F y build workspace pasan. Una prueba inicial quedó insertada dentro de otra y falló por variable local inexistente; se separó y la batería pasó. El primer intento de npx fue bloqueado por el sandbox; se usó el Node instalado con aprobación. No se atribuyen esas fallas locales al servidor SIIE. Bundle por encima de 500 kB y Node local22 históricos; no suite completa verde ni prueba real aún acreditada.\r\n\r\nLa consulta real y entrega del PDF quedan pendientes de publicar y verificar nativamente. No hubo registros, asignaciones, emisiones, pagos ni llamadas SIIE nuevas durante la preparación local. P23 y las otras aceptaciones conservan su estado previo.\r\n\r\n\r\n## Reanudación del piloto anterior y diagnóstico acotado\r\n\r\nEl titular pidió continuar con el piloto anterior mientras el equipo SIIE no puede reenviar el evento del segundo registro. Se conservan ambas inscripciones separadas. El backend de consulta existente terminó healthy a las 23:04:12 UTC y rollout a las 23:04:18 UTC; la nueva interfaz quedó visible. Una consulta nativa de la orden externa del piloto anterior, con escrituras OFF, cuota asignada revisada y número de volante esperado, devolvió siie_finance_invalid_response. No se descargó PDF ni se llamó POST de emisión; el pendiente original se conserva. Este error no identifica por sí solo un campo ni demuestra que el UUID externo sea correcto.\r\n\r\nSe incorpora diagnóstico privado limitado a esa lectura: rutas fijas del contrato y códigos fijos de validación, sin valores, cuerpos, identificadores, secretos, firmas ni errores libres. Mantiene el rechazo genérico externo y todas las comprobaciones de pertenencia y PDF. No relaja el contrato para obtener un archivo sin validar. 81 pruebas focalizadas pasan, incluidas 20 nuevas de diagnóstico sin fuga; Ruff E9/F pasa. Un primer arnés nuevo duplicaba el argumento transport del fixture: se corrigió en las pruebas y no corresponde a SIIE. No se repite la suite frontend porque esta ampliación no modifica interfaz. La verificación nativa del campo sigue pendiente de publicar el diagnóstico y repetir únicamente el GET.\r\n",
+      "rationale": "# SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026\n\nEl titular comunica que SIIE corrigió la emisión y autoriza repetir el ensayo sobre la inscripción ficticia existente. La referencia del evento, la inscripción y el plan financiado se conservan; no se repite el formulario ni la asignación, y la pasarela permanece sin llamadas.\n\n## Preparación de RinovaPlus\n\nEl historial nativo conservaba el rechazo anterior de emisión HTTP 422 y confirmaciones HTTP 200 del vínculo y la asignación. El panel sólo permitía conciliar una operación pendiente, por lo que no podía consultar una ya rechazada. `e6b4865` añade la consulta explícita del resultado original, con transporte GET a ConsultaOperacion; nunca repite POST Volante ni modifica un plan en SIIE.\n\nLa operación tiene que pertenecer al mismo trabajo y entorno, ser una emisión rechazada y corresponder a la asignación y cuota actuales. Se exige vínculo vigente y no puede haber otra operación pendiente u orden ya recuperada. La respuesta se valida contra la intención original antes de conservarla localmente, con revisión concurrente y autoridad vigente. Un resultado confirmado conserva también el rechazo original cifrado. No se exponen payloads, secretos ni errores libres.\n\nSólo HTTP 404 con la envoltura contractual y código literal operation_not_found se distingue como no encontrado. No se convierte en éxito, no borra una operación incierta, no crea una orden ni autoriza una emisión automática. Los otros fallos mantienen las guardas existentes. El panel requiere una acción expresa de consulta y no realiza llamadas remotas al montarse.\n\n185 pruebas focalizadas de backend pasan, incluidas ocho nuevas de recuperación, referencias ajenas, entorno, asignación, vínculo vencido y ausencia de resultado. Seis pruebas del panel pasan, incluida la nueva consulta sin emisión ni reasignación. Tipos, ESLint modificado y Ruff E9/F pasan. La compilación con `vite.workspace.config.ts`, la misma entrada que utiliza Docker, pasa; también pasó la compilación general inicial. Persiste el aviso de tamaño del bundle. No se afirma suite completa verde.\n\n## Ensayo nativo\n\nEl mensaje nuevo del participante llegó al chat autorizado y el modo Humano seguía activo. El titular autorizó temporalmente las escrituras revisadas. SIIE confirmó una sola renovación del vínculo HTTP 200; la asignación y las cuatro cuotas anteriores se conservaron. Las operaciones posteriores y el cierre de permisos se registran en la evidencia final de este corte.\n\nLa consulta de la emisión anterior devolvió el código contractual `operation_not_found`; se conserva también su rechazo HTTP 422. Después de revisar esa respuesta y el contexto autorizado, se solicitó una única emisión nueva de la cuota nativa del abono de 220.000 pesos, con el vínculo renovado y una referencia nueva para el cuerpo actualizado. Se conservó el vencimiento del 15 de diciembre que devuelve Test; no se modificaron fechas de fichas ni se asignó otro plan.\n\n**El POST Volante nuevo devolvió HTTP 500 de SIIE** y Rinova guardó `uncertain`/`siie_finance_unavailable`. No se repitió. Se solicitó una consulta de conciliación; no confirmó la operación y el panel mostró conflicto. El código/HTTP de origen de esa consulta no quedaron capturados en la evidencia; no se reconstruyen a partir del texto genérico. El trabajo conserva la operación pendiente para revisión. No se puede afirmar que la emisión no produjo ningún efecto.\n\n`472dfca` incorpora un aviso específico para `siie_finance_operation_not_found` y limpia el mensaje de una consulta anterior al iniciar otra intención revisada. El frontend terminó Success en 47 s y volvió a Running. Una segunda consulta nativa, sin repetir la emisión y con escrituras OFF, confirmó ese código: el cliente sólo lo produce ante HTTP 404 con `status=error`, `schemaVersion=1` y `code=operation_not_found`. El pendiente sigue conservado. Este corte final aclara el código de la segunda consulta, sin inventar el de la primera.\n\nEl PDF no quedó confirmado, descargado ni enviado, y no hubo pagos o llamadas a la pasarela. Las escrituras volvieron a desactivarse: configuración guardada y trabajo releído con aviso de escrituras desactivadas; recepción firmada habilitada y chat Humano conservados. El backend de esta entrega terminó Success en 335 s, y el nuevo control de consulta original se comprobó nativamente en frontend. P23 sigue 0/9, sin nuevas aceptaciones de otras fases.\n\nSIIE debe revisar la nueva referencia de emisión HTTP 500, conciliar cualquier efecto u orden ya creada y corregir su causa antes de decidir otra solicitud. Si existe una orden válida, se recuperará su resultado original y su PDF verificado; no se volverán a crear inscripción, vínculo por conveniencia, asignación ni volante a ciegas.\n\nLos identificadores de seguimiento se mantienen en el archivo privado del piloto. La evidencia agregada se encuentra en `artifacts/live/siie-order-review-20261130.json`; el grafo de desarrollo no contiene datos nominales ni sustituye la memoria del CRM.\n\n## Actualización posterior del equipo SIIE y nueva consulta\n\nSe leyó íntegramente `ACTUALIZACION-PREICFES-TEST.md`, facilitado por el titular. El equipo SIIE informa dos corridas propias por HTTPS, una financiada y otra de contado, con trece respuestas HTTP 200 por corrida y comprobación de idempotencia, tamaño, SHA-256 y versión del PDF. Son otras inscripciones y usaron acceso por aplicación; sus webhooks ficticios quedaron en cola con cero envíos. Esos resultados no acreditan la recepción ni la entrega de PDF de nuestro piloto con vínculo WhatsApp. Se conserva la credencial y la base Test actuales; no se habilita el acceso alternativo por aplicación ni se crea otra inscripción siguiendo instrucciones del documento.\n\nEn RinovaPlus se volvió a abrir el trabajo existente: su evento firmado sigue recibido, el vínculo y la asignación financiada de cuatro cuotas siguen guardados y la emisión HTTP 500 continúa pendiente. Una primera consulta después de iniciar sesión en otra pestaña fue rechazada por permisos; no confirmó resultado remoto. Tras la recarga nativa de la sesión y reconsulta del trabajo, una nueva acción «Consultar operación pendiente» llegó al resultado específico `siie_finance_operation_not_found`. El código sólo corresponde a la envoltura HTTP 404 `operation_not_found` validada por el cliente, no a un PDF recuperado.\n\nNo se repitió el formulario, webhook, vínculo, plan ni emisión. No hay PDF confirmado, descarga, envío, pago o llamada a pasarela nuevos; recepción activa y escrituras OFF se observaron. Se solicitó conciliar la referencia original que devolvió HTTP 500: devolver la orden si existe o confirmar y resolver sus posibles efectos parciales antes de otra emisión. El éxito de las dos inscripciones de referencia no cierra esa conciliación. P23 se conserva en 0/9.\n\r\n\r\n## Consulta de volante existente aportado por SIIE\r\n\r\nEl equipo SIIE informó la emisión externa de un volante de la inscripción del piloto mediante acceso por aplicación; el titular aportó su orderId y pidió priorizar este recorrido antes de retomar Instagram. Ese resultado no acredita la emisión con la clave y el vínculo de Rinova, ni concilia la solicitud original que devolvió HTTP 500. No se repite la inscripción ni el POST de emisión.\r\n\r\nLa guía de integración, sección ConsultaOperacion, admite dos variantes excluyentes: requestId+operation o orderId. El panel anterior sólo implementaba la primera. Se añade una consulta nativa de la orden existente y su PDF: usa exclusivamente GET hacia SIIE, con los cuatro IDs y el vínculo del trabajo guardado, entorno fijado y clave central actual. El operador revisa la cuota asignada, el UUID externo y el número de volante esperado. Se cotejan inscripción, conversación, cuenta, orden, asignación, cuota e importe; el PDF se vuelve a consultar y validar por tipo, longitud, cabecera, SHA256 y versión. La revalidación posterior impide devolverlo si cambió el remitente, el vínculo o la revisión durante las consultas. Un vínculo vencido requiere renovación explícita.\r\n\r\nLa consulta no cambia el trabajo, no importa una asignación nueva, no elimina el pendiente ni lo marca conciliado. La descarga conserva la misma revisión y versión de PDF revisadas. Funciona con escrituras SIIE apagadas; no cambia la pasarela ni confirma un pago. No acepta una orden sólo porque coincida el UUID proporcionado por una persona.\r\n\r\n61 pruebas backend focalizadas pasan, incluidas 11 nuevas de consulta/PDF y sus guardas; siete de interfaz incluyen una nueva que acredita consulta GET con escrituras OFF y pendiente conservado. Tipos, ESLint modificado, Ruff E9/F y build workspace pasan. Una prueba inicial quedó insertada dentro de otra y falló por variable local inexistente; se separó y la batería pasó. El primer intento de npx fue bloqueado por el sandbox; se usó el Node instalado con aprobación. No se atribuyen esas fallas locales al servidor SIIE. Bundle por encima de 500 kB y Node local22 históricos; no suite completa verde ni prueba real aún acreditada.\r\n\r\nLa consulta real y entrega del PDF quedan pendientes de publicar y verificar nativamente. No hubo registros, asignaciones, emisiones, pagos ni llamadas SIIE nuevas durante la preparación local. P23 y las otras aceptaciones conservan su estado previo.\r\n\r\n\r\n## Reanudación del piloto anterior y diagnóstico acotado\r\n\r\nEl titular pidió continuar con el piloto anterior mientras el equipo SIIE no puede reenviar el evento del segundo registro. Se conservan ambas inscripciones separadas. El backend de consulta existente terminó healthy a las 23:04:12 UTC y rollout a las 23:04:18 UTC; la nueva interfaz quedó visible. Una consulta nativa de la orden externa del piloto anterior, con escrituras OFF, cuota asignada revisada y número de volante esperado, devolvió siie_finance_invalid_response. No se descargó PDF ni se llamó POST de emisión; el pendiente original se conserva. Este error no identifica por sí solo un campo ni demuestra que el UUID externo sea correcto.\r\n\r\nSe incorpora diagnóstico privado limitado a esa lectura: rutas fijas del contrato y códigos fijos de validación, sin valores, cuerpos, identificadores, secretos, firmas ni errores libres. Mantiene el rechazo genérico externo y todas las comprobaciones de pertenencia y PDF. No relaja el contrato para obtener un archivo sin validar. 81 pruebas focalizadas pasan, incluidas 20 nuevas de diagnóstico sin fuga; Ruff E9/F pasa. Un primer arnés nuevo duplicaba el argumento transport del fixture: se corrigió en las pruebas y no corresponde a SIIE. No se repite la suite frontend porque esta ampliación no modifica interfaz. La verificación nativa del campo sigue pendiente de publicar el diagnóstico y repetir únicamente el GET.\r\n\r\n\r\nEl diagnóstico se publicó en bb6aee5: backend ckr6k84sa1isnomp7vdryth5 saludable23:18:41UTC/rollout23:18:47UTC. La segunda consulta GET nativa del mismo volante falló y el registro privado fijo identificó data.amountCop / positive_integer_required a las23:19:08UTC. Acredita respuesta HTTP200 rechazada por ese campo, no su valor ni tipo concreto; no se descargó PDF ni se repitió POST.\r\n\r\nAntes de atribuir ese formato a un fallo SIIE se prepara compatibilidad de números JSON enteros representados con decimales (por ejemplo 220000.00). La lectura existente conserva una segunda deserialización decimal exacta después del control de JSON duplicado/no finito. Sólo amountCop admite número matemáticamente entero en el rango previo y se normaliza a int; nunca cadenas, booleanos, fracciones, redondeo ni referencias decimales. Se mantienen cotejo con cuota asignada, contexto, PDF y pendiente. 93 pruebas focalizadas pasan, incluidas12 de representación numérica exacta y rechazo de una fracción diminuta que float redondearía. El formato recibido real y el resultado posterior siguen pendientes de la nueva publicación.\r\n",
       "_origin": "semantic"
     },
     {
@@ -20708,7 +20717,7 @@
       "source_file": "artifacts/live/siie-order-review-20261130.json",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "{\r\n  \"schema\": \"rinova-siie-order-review-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"e6b4865\",\r\n  \"tests\": {\r\n    \"backend_focused\": 185,\r\n    \"new_backend_cases\": 8,\r\n    \"frontend_panel\": 6,\r\n    \"new_frontend_cases\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_claimed\": false\r\n  },\r\n  \"native\": {\r\n    \"existing_registration_preserved\": true,\r\n    \"existing_financed_assignment_preserved\": true,\r\n    \"native_installments_preserved\": 4,\r\n    \"new_registrations\": 0,\r\n    \"new_plan_assignments\": 0,\r\n    \"fresh_test_message_received\": true,\r\n    \"human_mode_preserved\": true,\r\n    \"temporary_writes_authorized\": true,\r\n    \"binding_renewals\": 1,\r\n    \"binding_http\": 200,\r\n    \"original_order_query\": {\r\n      \"transport\": \"GET\",\r\n      \"state\": \"not_found\",\r\n      \"validated_literal_code\": \"operation_not_found\",\r\n      \"original_rejection_http\": 422,\r\n      \"replayed_original_post\": false\r\n    },\r\n    \"new_reviewed_issuance\": {\r\n      \"attempts\": 1,\r\n      \"installment\": \"initial_deposit\",\r\n      \"amount_pesos\": 220000,\r\n      \"due_date_from_test\": \"2026-12-15\",\r\n      \"http\": 500,\r\n      \"state\": \"uncertain\",\r\n      \"code\": \"siie_finance_unavailable\",\r\n      \"new_request_id_for_renewed_binding\": true,\r\n      \"is_original_post_replay\": false,\r\n      \"effect_absence_claimed\": false\r\n    },\r\n    \"pending_reconciliation\": {\r\n      \"query_requests\": 2,\r\n      \"confirmed\": false,\r\n      \"first_visible_result\": \"conflict\",\r\n      \"first_source_http_or_code_not_captured\": true,\r\n      \"final_visible_result\": \"siie_finance_operation_not_found\",\r\n      \"final_source_http\": 404,\r\n      \"final_validated_source_code\": \"operation_not_found\",\r\n      \"pending_preserved\": true,\r\n      \"issuance_replayed\": false\r\n    },\r\n    \"pdf_generated_confirmed\": false,\r\n    \"pdf_downloads\": 0,\r\n    \"customer_pdf_deliveries\": 0,\r\n    \"payments\": 0,\r\n    \"gateway_calls\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true,\r\n    \"final_configuration_saved_and_work_reloaded\": true\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"5smk1dzt3knaamdgipievme6\",\r\n      \"commit\": \"e6b4865\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 335\r\n    },\r\n    \"frontend\": {\r\n      \"new_original_lookup_control_observed\": true,\r\n      \"commit\": \"472dfca\",\r\n      \"id\": \"nmmnhaqvai83prarxupcmkqg\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 47,\r\n      \"pending_message_observed\": true\r\n    }\r\n  },\r\n  \"phase_acceptance\": {\r\n    \"P23\": \"0/9\",\r\n    \"other_acceptances_changed\": false\r\n  },\r\n  \"later_source_update\": {\r\n    \"document_read_to_eof\": true,\r\n    \"source_reported_runs\": 2,\r\n    \"source_reported_requests_per_run\": 13,\r\n    \"source_used_other_registrations\": true,\r\n    \"source_used_application_access\": true,\r\n    \"source_webhook_deliveries\": 0,\r\n    \"source_results_independently_reproduced_by_rinova\": false\r\n  },\r\n  \"later_native_reconciliation\": {\r\n    \"local_work_loaded\": true,\r\n    \"previous_signed_receipt_visible\": true,\r\n    \"first_action_permission_rejected\": true,\r\n    \"native_session_reload_completed\": true,\r\n    \"remote_query_after_reload\": \"GET ConsultaOperacion\",\r\n    \"result_code\": \"siie_finance_operation_not_found\",\r\n    \"validated_source_http\": 404,\r\n    \"pending_preserved\": true,\r\n    \"external_post_replays\": 0,\r\n    \"new_registrations_or_assignments\": 0,\r\n    \"pdf_downloads_or_deliveries\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true\r\n  },\r\n  \"crm_memory_changed\": false,\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"next_step\": \"SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay.\",\r\n  \"existing_order_read_prepared\": {\r\n    \"source_contract\": \"ConsultaOperacion orderId variant\",\r\n    \"only_source_get\": true,\r\n    \"same_verified_flow_and_binding_required\": true,\r\n    \"four_ids_pinned_environment\": true,\r\n    \"voucher_assignment_installment_amount_checked\": true,\r\n    \"pdf_requeried_and_hash_version_checked\": true,\r\n    \"post_download_sender_and_revision_rechecked\": true,\r\n    \"pending_original_untouched\": true,\r\n    \"writes_off_supported\": true,\r\n    \"backend_focused_passed\": 61,\r\n    \"new_backend_cases\": 11,\r\n    \"frontend_focused_passed\": 7,\r\n    \"new_frontend_case\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"live_lookup_proven\": false,\r\n    \"pdf_downloaded\": false,\r\n    \"pdf_sent\": false\r\n  },\r\n  \"existing_order_native_read\": {\r\n    \"backend_commit\": \"6f0edc2\",\r\n    \"healthy_utc\": \"2026-11-30T23:04:12Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:04:18Z\",\r\n    \"frontend_control_observed\": true,\r\n    \"prior_pilot_resumed_by_user\": true,\r\n    \"separate_registration_event_pending\": true,\r\n    \"source_get_attempts\": 1,\r\n    \"result_code\": \"siie_finance_invalid_response\",\r\n    \"exact_field_known\": false,\r\n    \"source_post_calls\": 0,\r\n    \"pdf_downloads\": 0,\r\n    \"pdf_sends\": 0,\r\n    \"pending_preserved\": true,\r\n    \"writes_enabled\": false\r\n  },\r\n  \"existing_order_validation_diagnostics\": {\r\n    \"fixed_paths_and_codes_only\": true,\r\n    \"no_values_or_identifiers_or_body\": true,\r\n    \"backend_focused_passed\": 81,\r\n    \"new_diagnostic_cases\": 20,\r\n    \"ruff_E9_F\": true,\r\n    \"live_field_observed\": false\r\n  }\r\n}\r\n",
+      "rationale": "{\r\n  \"schema\": \"rinova-siie-order-review-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"e6b4865\",\r\n  \"tests\": {\r\n    \"backend_focused\": 185,\r\n    \"new_backend_cases\": 8,\r\n    \"frontend_panel\": 6,\r\n    \"new_frontend_cases\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_claimed\": false\r\n  },\r\n  \"native\": {\r\n    \"existing_registration_preserved\": true,\r\n    \"existing_financed_assignment_preserved\": true,\r\n    \"native_installments_preserved\": 4,\r\n    \"new_registrations\": 0,\r\n    \"new_plan_assignments\": 0,\r\n    \"fresh_test_message_received\": true,\r\n    \"human_mode_preserved\": true,\r\n    \"temporary_writes_authorized\": true,\r\n    \"binding_renewals\": 1,\r\n    \"binding_http\": 200,\r\n    \"original_order_query\": {\r\n      \"transport\": \"GET\",\r\n      \"state\": \"not_found\",\r\n      \"validated_literal_code\": \"operation_not_found\",\r\n      \"original_rejection_http\": 422,\r\n      \"replayed_original_post\": false\r\n    },\r\n    \"new_reviewed_issuance\": {\r\n      \"attempts\": 1,\r\n      \"installment\": \"initial_deposit\",\r\n      \"amount_pesos\": 220000,\r\n      \"due_date_from_test\": \"2026-12-15\",\r\n      \"http\": 500,\r\n      \"state\": \"uncertain\",\r\n      \"code\": \"siie_finance_unavailable\",\r\n      \"new_request_id_for_renewed_binding\": true,\r\n      \"is_original_post_replay\": false,\r\n      \"effect_absence_claimed\": false\r\n    },\r\n    \"pending_reconciliation\": {\r\n      \"query_requests\": 2,\r\n      \"confirmed\": false,\r\n      \"first_visible_result\": \"conflict\",\r\n      \"first_source_http_or_code_not_captured\": true,\r\n      \"final_visible_result\": \"siie_finance_operation_not_found\",\r\n      \"final_source_http\": 404,\r\n      \"final_validated_source_code\": \"operation_not_found\",\r\n      \"pending_preserved\": true,\r\n      \"issuance_replayed\": false\r\n    },\r\n    \"pdf_generated_confirmed\": false,\r\n    \"pdf_downloads\": 0,\r\n    \"customer_pdf_deliveries\": 0,\r\n    \"payments\": 0,\r\n    \"gateway_calls\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true,\r\n    \"final_configuration_saved_and_work_reloaded\": true\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"5smk1dzt3knaamdgipievme6\",\r\n      \"commit\": \"e6b4865\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 335\r\n    },\r\n    \"frontend\": {\r\n      \"new_original_lookup_control_observed\": true,\r\n      \"commit\": \"472dfca\",\r\n      \"id\": \"nmmnhaqvai83prarxupcmkqg\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 47,\r\n      \"pending_message_observed\": true\r\n    }\r\n  },\r\n  \"phase_acceptance\": {\r\n    \"P23\": \"0/9\",\r\n    \"other_acceptances_changed\": false\r\n  },\r\n  \"later_source_update\": {\r\n    \"document_read_to_eof\": true,\r\n    \"source_reported_runs\": 2,\r\n    \"source_reported_requests_per_run\": 13,\r\n    \"source_used_other_registrations\": true,\r\n    \"source_used_application_access\": true,\r\n    \"source_webhook_deliveries\": 0,\r\n    \"source_results_independently_reproduced_by_rinova\": false\r\n  },\r\n  \"later_native_reconciliation\": {\r\n    \"local_work_loaded\": true,\r\n    \"previous_signed_receipt_visible\": true,\r\n    \"first_action_permission_rejected\": true,\r\n    \"native_session_reload_completed\": true,\r\n    \"remote_query_after_reload\": \"GET ConsultaOperacion\",\r\n    \"result_code\": \"siie_finance_operation_not_found\",\r\n    \"validated_source_http\": 404,\r\n    \"pending_preserved\": true,\r\n    \"external_post_replays\": 0,\r\n    \"new_registrations_or_assignments\": 0,\r\n    \"pdf_downloads_or_deliveries\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true\r\n  },\r\n  \"crm_memory_changed\": false,\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"next_step\": \"SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay.\",\r\n  \"existing_order_read_prepared\": {\r\n    \"source_contract\": \"ConsultaOperacion orderId variant\",\r\n    \"only_source_get\": true,\r\n    \"same_verified_flow_and_binding_required\": true,\r\n    \"four_ids_pinned_environment\": true,\r\n    \"voucher_assignment_installment_amount_checked\": true,\r\n    \"pdf_requeried_and_hash_version_checked\": true,\r\n    \"post_download_sender_and_revision_rechecked\": true,\r\n    \"pending_original_untouched\": true,\r\n    \"writes_off_supported\": true,\r\n    \"backend_focused_passed\": 61,\r\n    \"new_backend_cases\": 11,\r\n    \"frontend_focused_passed\": 7,\r\n    \"new_frontend_case\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"live_lookup_proven\": false,\r\n    \"pdf_downloaded\": false,\r\n    \"pdf_sent\": false\r\n  },\r\n  \"existing_order_native_read\": {\r\n    \"backend_commit\": \"6f0edc2\",\r\n    \"healthy_utc\": \"2026-11-30T23:04:12Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:04:18Z\",\r\n    \"frontend_control_observed\": true,\r\n    \"prior_pilot_resumed_by_user\": true,\r\n    \"separate_registration_event_pending\": true,\r\n    \"source_get_attempts\": 2,\r\n    \"result_code\": \"siie_finance_invalid_response\",\r\n    \"exact_field_known\": true,\r\n    \"source_post_calls\": 0,\r\n    \"pdf_downloads\": 0,\r\n    \"pdf_sends\": 0,\r\n    \"pending_preserved\": true,\r\n    \"writes_enabled\": false,\r\n    \"rejected_field\": \"data.amountCop\",\r\n    \"validation_code\": \"positive_integer_required\",\r\n    \"received_field_type_or_value_recorded\": false\r\n  },\r\n  \"existing_order_validation_diagnostics\": {\r\n    \"fixed_paths_and_codes_only\": true,\r\n    \"no_values_or_identifiers_or_body\": true,\r\n    \"backend_focused_passed\": 81,\r\n    \"new_diagnostic_cases\": 20,\r\n    \"ruff_E9_F\": true,\r\n    \"live_field_observed\": true,\r\n    \"backend_commit\": \"bb6aee5\",\r\n    \"healthy_utc\": \"2026-11-30T23:18:41Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:18:47Z\",\r\n    \"log_utc\": \"2026-11-30T23:19:08Z\"\r\n  },\r\n  \"existing_order_exact_numeric_compatibility\": {\r\n    \"exact_decimal_parse\": true,\r\n    \"only_whole_numeric_amount\": true,\r\n    \"strings_bools_fractions_rejected\": true,\r\n    \"expected_installment_amount_still_checked\": true,\r\n    \"backend_focused_passed\": 93,\r\n    \"new_numeric_cases\": 12,\r\n    \"live_result_pending\": true\r\n  }\r\n}\r\n",
       "_origin": "semantic"
     },
     {
@@ -40425,7 +40434,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "logging",
+      "target": "json",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -40436,7 +40445,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "re",
+      "target": "logging",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -40447,8 +40456,8 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "datetime",
-      "relation": "imports_from",
+      "target": "re",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
@@ -40458,7 +40467,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "uuid",
+      "target": "datetime",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -40469,12 +40478,34 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "decimal",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "httpx2",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40485,7 +40516,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40496,7 +40527,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40507,7 +40538,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40517,7 +40548,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40527,7 +40558,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40537,7 +40568,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40547,7 +40578,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L34",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40557,7 +40588,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L57",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40567,7 +40598,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L74",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40577,7 +40608,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L74",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40587,7 +40618,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L75",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40597,7 +40628,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L80",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40607,7 +40638,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L86",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40617,7 +40648,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L90",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40627,7 +40658,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L97",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40637,7 +40668,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L142",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40647,7 +40678,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L201",
+      "source_location": "L211",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40657,7 +40688,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L217",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40667,7 +40698,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L226",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40678,7 +40709,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40689,7 +40720,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L77",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40700,7 +40731,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L82",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40711,7 +40742,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L93",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40722,7 +40753,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L99",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40733,7 +40764,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L120",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40744,7 +40775,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L122",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40755,7 +40786,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L125",
+      "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40766,7 +40797,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L144",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40777,7 +40808,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L146",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40788,7 +40819,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L148",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40799,7 +40830,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L156",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40810,7 +40841,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L156",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40821,7 +40852,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L162",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40832,7 +40863,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L172",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40843,7 +40874,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L190",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40854,7 +40885,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L203",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40865,7 +40896,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L206",
+      "source_location": "L216",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40876,7 +40907,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L223",
+      "source_location": "L233",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40887,7 +40918,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L227",
+      "source_location": "L237",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40898,7 +40929,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L231",
+      "source_location": "L241",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40909,7 +40940,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L246",
+      "source_location": "L256",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40920,7 +40951,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L262",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40931,7 +40962,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L288",
+      "source_location": "L302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40946,32 +40977,32 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_28",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_30",
       "target": "backend_app_institutional_siie_preicfes_client_existingordercontracterror",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L28",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_35",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_37",
       "target": "backend_app_institutional_siie_preicfes_client_existing_order_contract",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L35",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_58",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_68",
       "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L58",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41425,7 +41456,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
+      "source": "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
       "target": "backend_tests_test_siie_environment_finance_py_parametrize",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -41437,11 +41468,32 @@
     },
     {
       "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L215",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
       "target": "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L198",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41451,7 +41503,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L206",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41461,7 +41513,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L223",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41471,7 +41523,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L235",
+      "source_location": "L254",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41481,7 +41533,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L246",
+      "source_location": "L265",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41491,7 +41543,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L254",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41501,7 +41553,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L262",
+      "source_location": "L281",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41511,7 +41563,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L270",
+      "source_location": "L289",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41521,7 +41573,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L276",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41531,7 +41583,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L284",
+      "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41541,7 +41593,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L290",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41551,7 +41603,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L308",
+      "source_location": "L327",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41561,7 +41613,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L325",
+      "source_location": "L344",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -41572,7 +41624,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L326",
+      "source_location": "L345",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41582,7 +41634,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L336",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41592,7 +41644,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L342",
+      "source_location": "L361",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41602,7 +41654,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L358",
+      "source_location": "L377",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41612,7 +41664,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L367",
+      "source_location": "L386",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41622,7 +41674,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L380",
+      "source_location": "L399",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41632,7 +41684,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L389",
+      "source_location": "L408",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -41643,7 +41695,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L390",
+      "source_location": "L409",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41653,7 +41705,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L404",
+      "source_location": "L423",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41663,7 +41715,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L410",
+      "source_location": "L429",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41673,7 +41725,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L423",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41683,7 +41735,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L434",
+      "source_location": "L453",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41721,13 +41773,24 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
+      "target": "backend_tests_test_siie_environment_finance_assigned",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L203",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
       "target": "backend_tests_test_siie_environment_finance_assigned",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L199",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41738,7 +41801,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L207",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41749,7 +41812,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L224",
+      "source_location": "L243",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41760,7 +41823,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L236",
+      "source_location": "L255",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41771,7 +41834,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L247",
+      "source_location": "L266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41782,7 +41845,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L255",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41793,7 +41856,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L271",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41804,7 +41867,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L343",
+      "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41815,7 +41878,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L359",
+      "source_location": "L378",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41826,7 +41889,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L368",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41837,7 +41900,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L381",
+      "source_location": "L400",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41848,7 +41911,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L391",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41859,7 +41922,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L405",
+      "source_location": "L424",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62036,7 +62099,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62047,7 +62110,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62113,7 +62176,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L435",
+      "source_location": "L454",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -64423,7 +64486,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L426",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -64434,7 +64497,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L439",
+      "source_location": "L458",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -69409,7 +69472,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L39",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -69553,7 +69616,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L229",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -69565,7 +69628,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L417",
+      "source_location": "L436",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -69577,7 +69640,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L429",
+      "source_location": "L448",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -69589,7 +69652,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L444",
+      "source_location": "L463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74701,7 +74764,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L228",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74713,7 +74776,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L229",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74814,6 +74877,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
+      "target": "backend_app_institutional_siie_preicfes_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_environment_finance_test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case",
       "target": "backend_app_institutional_siie_preicfes_prepare",
       "relation": "calls",
@@ -74821,7 +74896,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L264",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74833,7 +74908,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L330",
+      "source_location": "L349",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74845,7 +74920,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L338",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74857,7 +74932,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L339",
+      "source_location": "L358",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74869,7 +74944,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L431",
+      "source_location": "L450",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74881,7 +74956,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L444",
+      "source_location": "L463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74893,7 +74968,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L445",
+      "source_location": "L464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -74905,7 +74980,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L449",
+      "source_location": "L468",
       "weight": 1.0,
       "_origin": "ast"
     },

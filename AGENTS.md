@@ -1,3 +1,7 @@
+## SIIE: campo de importe identificado, compatibilidad exacta preparada — 2026-11-30
+
+bb6aee5 backend healthy23:18:41UTC/rollout23:18:47; segundo GET existente registra data.amountCop/positive_integer_required23:19:08UTC. No valores/tipos recibidos ni cuerpos guardados, no inferirlos. Preparada lectura decimal exacta sólo amountCop numérico matemáticamente entero, sin redondear/cadenas/bools/fracciones; resto referencias/importe asignado/contexto/PDF/pending intactos.93backend incl12casos numéricos/RuffE9F pasan. Falta publicación y consulta real.0POSTSIIE/0PDF/0pagos, escriturasOFF. P23=0/9, Ángel espera nueva entrada auténtica; recepción manual de Solicitudes no prueba automática universal.
+
 ## SIIE: consulta existente nativa y diagnóstico pendiente — 2026-11-30
 
 6f0edc2 backend healthy23:04:12UTC/rollout23:04:18UTC, nueva interfaz visible. Titular retoma piloto anterior al no estar equipoSIIE disponible para evento del segundo registro; nunca mezclar vínculos. GET existente con escriturasOFF devuelve siie_finance_invalid_response, campo todavía desconocido; pendiente original conservado/0PDFdescargados-enviados/0POSTSIIEnuevos. Diagnóstico preparado sólo rutas/códigos fijos sin valores/IDs/cuerpos;81backend incl20nuevas/RuffE9F pasan, error inicial arnés transport corregido. Falta despliegue diagnóstico y GET/log real. P23=0/9/demás aceptaciones conservados.

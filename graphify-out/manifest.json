@@ -460,9 +460,9 @@
     "semantic_hash": "e389fbf344a69bd850590e79baa5d3c4"
   },
   "backend/app/institutional/siie_preicfes_client.py": {
-    "mtime": 1796080512.9947655,
-    "ast_hash": "167a80962174a78e53aebd33cb3e9c08",
-    "semantic_hash": "167a80962174a78e53aebd33cb3e9c08"
+    "mtime": 1796080995.017413,
+    "ast_hash": "a5becb6101b969cb62c8b986edab055e",
+    "semantic_hash": "a5becb6101b969cb62c8b986edab055e"
   },
   "backend/app/institutional/siie_registration.py": {
     "mtime": 1795815029.5519004,
@@ -730,9 +730,9 @@
     "semantic_hash": "0fd2e32f588dd30d7e7e0668f160230e"
   },
   "backend/tests/test_siie_environment_finance.py": {
-    "mtime": 1796080550.2018723,
-    "ast_hash": "80d98ad824efc8bf3ed0682479ce66d9",
-    "semantic_hash": "80d98ad824efc8bf3ed0682479ce66d9"
+    "mtime": 1796080995.5170832,
+    "ast_hash": "d7f1a634ccae6b80cc99727ce905e30f",
+    "semantic_hash": "d7f1a634ccae6b80cc99727ce905e30f"
   },
   "frontend/src/institution/SiiePreicfes.test.tsx": {
     "mtime": 1796079514.7145567,
@@ -865,14 +865,14 @@
     "semantic_hash": "f1a017a0986279a99a0282eb33bd6c05"
   },
   "artifacts/live/siie-order-review-20261130.json": {
-    "mtime": 1796080592.089492,
-    "ast_hash": "b8f7c168f8b06e28d5c4f2268a99916e",
-    "semantic_hash": "b8f7c168f8b06e28d5c4f2268a99916e"
+    "mtime": 1796081036.7773578,
+    "ast_hash": "f8f212c8e6c343e18b48914127aef24f",
+    "semantic_hash": "f8f212c8e6c343e18b48914127aef24f"
   },
   "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-    "mtime": 1796080592.089492,
-    "ast_hash": "9c448b8534695ffbcee1de38c3f92ada",
-    "semantic_hash": "9c448b8534695ffbcee1de38c3f92ada"
+    "mtime": 1796081036.77635,
+    "ast_hash": "9342faa55e86581e933d1a768d6f84cd",
+    "semantic_hash": "9342faa55e86581e933d1a768d6f84cd"
   },
   "backend/tests/test_uncertain_turn_continuation.py": {
     "mtime": 1796056502.1647577,

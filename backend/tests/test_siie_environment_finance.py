@@ -193,6 +193,25 @@ def test_existing_order_malformed_envelope_logs_only_fixed_stage(pilot,caplog,bo
     assert [r.getMessage() for r in caplog.records if r.name==client.__name__]==[f'siie_existing_order_invalid_response stage={stage}']
 
 
+@pytest.mark.parametrize('wire,accepted', [
+    ('800000.00',True),('8e5',True),('800000',True),
+    ('800000.000000000000000000000001',False),('"800000.00"',False),
+    ('true',False),('0.0',False),('-1.0',False),('2147483648.0',False),
+    ('NaN',False),('Infinity',False),('1e9999',False),
+])
+def test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding(pilot,wire,accepted):
+    p=pilot;assigned(p)
+    data={**deepcopy(p.order),'conversationId':p.proof['conversationId'],'channelAccountId':p.proof['channelAccountId']}
+    raw=json.dumps({'status':'ok','schemaVersion':1,'data':data}).replace('"amountCop": 800000','"amountCop": '+wire).encode()
+    request={**journey.payload(p.store['sf',p.id]['private']),'orderId':p.order['orderId']}
+    def call():return p.real_request('existing_order',request,p.env,transport=httpx.MockTransport(lambda req:httpx.Response(200,content=raw)))
+    if accepted:
+        result=call()
+        assert result['data']['amountCop']==800000 and type(result['data']['amountCop']) is int
+    else:
+        with pytest.raises(HTTPException,match='siie_finance_invalid_response'):call()
+
+
 @pytest.mark.parametrize('field',['orderId','conversationId','channelAccountId','idInscripcion',
                                  'idVolante','assignmentId','installmentId','amountCop'])
 def test_existing_order_must_match_verified_flow_and_exact_reviewed_installment(pilot,field):

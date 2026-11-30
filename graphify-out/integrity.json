@@ -1,17 +1,17 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 2101,
+    "node_count": 2102,
     "unverified_node_count": 0,
-    "raw_edge_count": 5753,
+    "raw_edge_count": 5759,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 1106,
+    "dangling_endpoint_edges": 1108,
     "self_loop_edges": 2,
-    "valid_candidate_edges": 4647,
+    "valid_candidate_edges": 4651,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4631,
+    "directed_unique_endpoint_pairs": 4635,
     "directed_same_endpoint_collapsed_edges": 16,
-    "undirected_unique_endpoint_pairs": 4628,
+    "undirected_unique_endpoint_pairs": 4632,
     "undirected_same_endpoint_collapsed_edges": 19,
     "same_endpoint_group_count": 14,
     "relation_variant_groups": 4,
@@ -19,8 +19,8 @@
     "source_location_variant_groups": 10,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2101,
-    "post_build_edge_count": 4630,
+    "post_build_node_count": 2102,
+    "post_build_edge_count": 4634,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -191,11 +191,11 @@
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 1106,
+    "excluded_dangling_edges": 1108,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 368,
-      "imports_from": 738
+      "imports": 369,
+      "imports_from": 739
     },
     "duplicate_pair_groups": 14,
     "compacted_parallel_edges": 16,
@@ -6992,7 +6992,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "logging",
+      "target": "json",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7003,7 +7003,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "re",
+      "target": "logging",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7014,8 +7014,8 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "datetime",
-      "relation": "imports_from",
+      "target": "re",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
@@ -7025,7 +7025,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "uuid",
+      "target": "datetime",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7036,12 +7036,34 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "decimal",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "httpx2",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7052,7 +7074,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7063,7 +7085,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7074,7 +7096,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12751,18 +12773,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 2101,
+    "node_count": 2102,
     "unverified_node_count": 0,
-    "raw_edge_count": 4629,
+    "raw_edge_count": 4633,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 4629,
+    "valid_candidate_edges": 4633,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4629,
+    "directed_unique_endpoint_pairs": 4633,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 4626,
+    "undirected_unique_endpoint_pairs": 4630,
     "undirected_same_endpoint_collapsed_edges": 3,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -12770,8 +12792,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2101,
-    "post_build_edge_count": 4629,
+    "post_build_node_count": 2102,
+    "post_build_edge_count": 4633,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

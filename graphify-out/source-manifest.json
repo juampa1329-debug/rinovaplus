@@ -128,8 +128,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-order-review-20261130.json": {
-      "sha256": "ac05011036ca213210f5057492c85e1515635f8c6b443548a6aa872361aee47d",
-      "lines": 160,
+      "sha256": "ca3e2b632af1b737dd45b218f04b590ae33a89facd22caba8081c5c94941c3f3",
+      "lines": 176,
       "kind": "semantic"
     },
     "artifacts/live/siie-quote-readiness-20261128.json": {
@@ -433,8 +433,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
-      "sha256": "ca3010ec3db8f9095fcb39c6b4d33a708139d043c8413767ae51cd05c7c2e8e1",
-      "lines": 300,
+      "sha256": "b5471894ea21fb175b76e649491eceb39ce2f143297f10bbbce6306fdcef4e86",
+      "lines": 314,
       "kind": "code"
     },
     "backend/app/institutional/siie_records.py": {
@@ -578,8 +578,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
-      "sha256": "7cf3be8b7a3a9c264c172ee03437df50b423261e162394d7ef41b46f7fb82e47",
-      "lines": 449,
+      "sha256": "a7e83c3ad168059637a4625f76a4927ed72c235a60fcba5e4ce58d3b78241451",
+      "lines": 468,
       "kind": "code"
     },
     "backend/tests/test_siie_validation_diagnostics.py": {
@@ -888,8 +888,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-      "sha256": "67947ce01d0c2851629b58c9d0c75d5532d902af796dffc0e3f9695abbddcbbc",
-      "lines": 57,
+      "sha256": "cecbfbf8c5af91ad269ee4336d2919a558cf5ffa7d8365572e2b805739ac854f",
+      "lines": 62,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
@@ -1058,7 +1058,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-01.json": {
-      "sha256": "69bd3f4ede2946b8419351d801867fead39938268e96fd0808b9b2eb1df5327e",
+      "sha256": "8240998253c71d8901e79c27bb0229cf0aac0909211bd9a57b7eff0ad10e07a8",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1320,27 +1320,27 @@
     "code_sources": 118,
     "semantic_nodes": 686,
     "semantic_edges": 812,
-    "ast_nodes": 1415,
-    "ast_edges": 4910,
+    "ast_nodes": 1416,
+    "ast_edges": 4916,
     "literal_code_references": 31,
-    "raw_edges": 5753,
-    "nodes": 2101,
-    "edges": 4629,
-    "communities": 108
+    "raw_edges": 5759,
+    "nodes": 2102,
+    "edges": 4633,
+    "communities": 123
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1106,
+    "excluded_dangling_edges": 1108,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 368,
-      "imports_from": 738
+      "imports": 369,
+      "imports_from": 739
     },
     "duplicate_pair_groups": 14,
     "compacted_parallel_edges": 16,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "5e5a24187219fedc1bf3b56f4106b4fdd38aea21abbc4eb792c5131c45650ddf",
+  "input_fingerprint": "fa27733b32b888568e2330523e1ee72d0ede78fbcd5b7192a9246b4fdd46d035",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
@@ -1547,12 +1547,12 @@
       ]
     }
   ],
-  "graph_sha256": "6b3af273fa0228face9a05782faf152e3c13c34b6581c7ec443d5872bfd1da2e",
+  "graph_sha256": "b99ba781c5331e777c3f4d76767d7b29f7b32aa08ddf018da41dd166276ddaac",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "8e552ff2fb40634efa071e07427f0ac9300d062b37b534e7341732f43d37af9c"
+  "query_sha256": "6083cafe1e3ab4ee2f6819f7780d7d47c5b8102bd35b067af9524b01a90bbbe7"
 }

@@ -140,14 +140,17 @@
     "frontend_control_observed": true,
     "prior_pilot_resumed_by_user": true,
     "separate_registration_event_pending": true,
-    "source_get_attempts": 1,
+    "source_get_attempts": 2,
     "result_code": "siie_finance_invalid_response",
-    "exact_field_known": false,
+    "exact_field_known": true,
     "source_post_calls": 0,
     "pdf_downloads": 0,
     "pdf_sends": 0,
     "pending_preserved": true,
-    "writes_enabled": false
+    "writes_enabled": false,
+    "rejected_field": "data.amountCop",
+    "validation_code": "positive_integer_required",
+    "received_field_type_or_value_recorded": false
   },
   "existing_order_validation_diagnostics": {
     "fixed_paths_and_codes_only": true,
@@ -155,6 +158,19 @@
     "backend_focused_passed": 81,
     "new_diagnostic_cases": 20,
     "ruff_E9_F": true,
-    "live_field_observed": false
+    "live_field_observed": true,
+    "backend_commit": "bb6aee5",
+    "healthy_utc": "2026-11-30T23:18:41Z",
+    "rollout_utc": "2026-11-30T23:18:47Z",
+    "log_utc": "2026-11-30T23:19:08Z"
+  },
+  "existing_order_exact_numeric_compatibility": {
+    "exact_decimal_parse": true,
+    "only_whole_numeric_amount": true,
+    "strings_bools_fractions_rejected": true,
+    "expected_installment_amount_still_checked": true,
+    "backend_focused_passed": 93,
+    "new_numeric_cases": 12,
+    "live_result_pending": true
   }
 }
