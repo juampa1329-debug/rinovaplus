@@ -26,6 +26,7 @@ OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
 FRAGMENT_GLOBS = ("continuity-2026112[78]*.json", "continuity-20261130*.json")
 CODE_SOURCES = (
+    "frontend/src/test/diagnosticHandoff.test.tsx",
     "backend/app/modules/channels/providers.py",
     "backend/app/institutional/channel_outbox.py",
     "backend/app/institutional/comment_private.py",

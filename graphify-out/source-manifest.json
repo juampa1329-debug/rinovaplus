@@ -147,6 +147,11 @@
       "lines": 49,
       "kind": "semantic"
     },
+    "artifacts/live/social-delivery-recovery-20261130.json": {
+      "sha256": "b55eb874b543224d30d38c4aa1f72127bfb0341c9e01888423d1abd7bfc299f3",
+      "lines": 88,
+      "kind": "semantic"
+    },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
       "sha256": "37bc4b0a6e19e5da54bc177b46ab468c146667a0964ad8be429d017aea704341",
       "lines": 68,
@@ -578,8 +583,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "01e570a2b9482544254d2169df7cce1369bcbe78a8d9a5f9716d28a3de6c1059",
-      "lines": 733,
+      "sha256": "60a9b54d4b1317f6216e072ccb57f695669f25a671ced08c9a8830c9dc4d4827",
+      "lines": 734,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -877,6 +882,11 @@
       "lines": 43,
       "kind": "semantic"
     },
+    "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
+      "sha256": "978c6bdcf4d7498586a2bea1104903fff8480309b212e8e4d79a75a46204eaff",
+      "lines": 43,
+      "kind": "semantic"
+    },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
       "sha256": "0c76ca8c881cd0b69efcad8df7c0763d882edfd20be87da2ed6b1c6d494b8a9f",
       "lines": 31,
@@ -1037,6 +1047,11 @@
       "lines": 48,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261130-05.json": {
+      "sha256": "f8bbad878f2b53df16c4a730acd05191f27af67622d8caae9889c1f0a4f5dc82",
+      "lines": 48,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "f1e5b223bf4657de90785118adb02ef37aaf42d51e42a244103c6bf6e348b3b9",
       "lines": 360,
@@ -1078,13 +1093,13 @@
       "kind": "code"
     },
     "frontend/src/institution/DiagnosticsWorkspace.tsx": {
-      "sha256": "280514e660757b25d7b7e5c219ea6474bcda260da06122b281697799fa2eab7f",
+      "sha256": "1b64bdfde6597aa427370f2637b0714d2cf65c9790c0056345ea71bff8ba379a",
       "lines": 244,
       "kind": "code"
     },
     "frontend/src/institution/InboxDelivery.tsx": {
-      "sha256": "f43e75daf50ecd917e9a88744a443fc3fadff7c3561c1a442917558937342c64",
-      "lines": 301,
+      "sha256": "fa5fba6aca6fd82d3b52b8f7f23ffdf962d9f5311d6340a1c103fa76851a8472",
+      "lines": 306,
       "kind": "code"
     },
     "frontend/src/institution/InboxPresentation.tsx": {
@@ -1157,6 +1172,11 @@
       "lines": 43,
       "kind": "code"
     },
+    "frontend/src/test/diagnosticHandoff.test.tsx": {
+      "sha256": "3d81c4316135d20ef129d432a704aca76775a98c9b884399d3be14ce9b56e773",
+      "lines": 36,
+      "kind": "code"
+    },
     "frontend/src/test/languageResilience.test.tsx": {
       "sha256": "1073670dcb6224e248fb39e31d8c6e55daaf6e395686d0ea95e5ef86ae6d8633",
       "lines": 264,
@@ -1227,6 +1247,7 @@
     "docs/adaptation/SIIE_TEST_BINDING_QUOTE_20261128.md",
     "docs/adaptation/SIIE_VALIDATION_DIAGNOSTICS_20261128.md",
     "docs/adaptation/SIIE_WEBHOOK_PILOT_20261125.md",
+    "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md",
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md"
   ],
   "uncovered_dated_documents": [],
@@ -1261,34 +1282,35 @@
     "docs/adaptation/fragments/continuity-20261130-01.json",
     "docs/adaptation/fragments/continuity-20261130-02.json",
     "docs/adaptation/fragments/continuity-20261130-03.json",
-    "docs/adaptation/fragments/continuity-20261130-04.json"
+    "docs/adaptation/fragments/continuity-20261130-04.json",
+    "docs/adaptation/fragments/continuity-20261130-05.json"
   ],
   "counts": {
-    "semantic_sources": 90,
-    "code_sources": 111,
-    "semantic_nodes": 684,
-    "semantic_edges": 811,
-    "ast_nodes": 1315,
-    "ast_edges": 4475,
+    "semantic_sources": 92,
+    "code_sources": 112,
+    "semantic_nodes": 686,
+    "semantic_edges": 812,
+    "ast_nodes": 1316,
+    "ast_edges": 4479,
     "literal_code_references": 31,
-    "raw_edges": 5317,
-    "nodes": 1999,
-    "edges": 4270,
-    "communities": 111
+    "raw_edges": 5322,
+    "nodes": 2002,
+    "edges": 4273,
+    "communities": 126
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1030,
+    "excluded_dangling_edges": 1032,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 354,
-      "imports_from": 676
+      "imports_from": 678,
+      "imports": 354
     },
     "duplicate_pair_groups": 13,
     "compacted_parallel_edges": 15,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "eb6c29a166fa66ff0fc198c65c82edfd06bcc051fd25a86221b0c03141c0014a",
+  "input_fingerprint": "f6feb20202020df88692a3e9dbf188cf790b7dbc9c8b88c49416f825df8aadcc",
   "parallel_pair_summary": [
     {
       "source": "frontend_src_institution_comments",
@@ -1481,12 +1503,12 @@
       ]
     }
   ],
-  "graph_sha256": "ec3bd591434fde15e9aab172cff537d58380ee9beb2a9e28a2759b846c82c279",
+  "graph_sha256": "26f865a47e450f491a289c087256ffaba6446037d045d45075c4045503a0d8fc",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "705265cbbae5d5408ff58250b7339369c3e39830f7c44529360ae3397536fe4f"
+  "query_sha256": "29f60322a28622467f35212d04040d3c9d90973b2a8321314480e53be022d234"
 }

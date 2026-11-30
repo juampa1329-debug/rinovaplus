@@ -127,6 +127,11 @@ const details: Record<string, [string, string, string]> = {
     "Instagram rechazó el envío porque el hilo está controlado por Meta Business Agent.",
     "Revisa el enrutamiento de conversaciones en Meta. RinovaPlus debe recibir el control antes de responder; no repitas este envío.",
   ],
+  comment_auto_review_required: [
+    "La IA dejó el comentario para revisión",
+    "La generación terminó, pero este resultado no creó una respuesta automática. No acredita un privado ni un comentario enviado.",
+    "Vuelve al comentario, revisa su contexto y los envíos actuales antes de responder. Las solicitudes comerciales deben atenderse por privado cuando corresponda.",
+  ],
   channel_media_not_supported: [
     "El canal no admite este adjunto",
     "El formato solicitado no está disponible para esta conexión.",

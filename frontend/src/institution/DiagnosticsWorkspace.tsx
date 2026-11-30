@@ -86,7 +86,7 @@ export function DiagnosticsWorkspace() {
               "failed",
               "uncertain",
               "quarantined",
-            ].includes(v.state) || v.code === "gemini_handoff"),
+            ].includes(v.state) || ["gemini_handoff", "comment_auto_review_required"].includes(v.code ?? "")),
       ),
     [data.value, section, channel, onlyProblems],
   );
@@ -160,7 +160,7 @@ export function DiagnosticsWorkspace() {
             "failed",
             "uncertain",
             "quarantined",
-          ].includes(item.state) || item.code === "gemini_handoff";
+          ].includes(item.state) || ["gemini_handoff", "comment_auto_review_required"].includes(item.code ?? "");
           const explanation = explainInboxError({
             code: item.code,
             message:
@@ -171,7 +171,7 @@ export function DiagnosticsWorkspace() {
               <article>
                 <header>
                   <strong>{item.account}</strong>
-                  <span>{simulated ? "Simulación · " : ""}{item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
+                  <span>{simulated ? "Simulación · " : ""}{item.code === "comment_auto_review_required" ? "Requiere revisión" : item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
                   <time dateTime={item.at}>
                     {new Date(item.at).toLocaleString("es-CO")}
                   </time>

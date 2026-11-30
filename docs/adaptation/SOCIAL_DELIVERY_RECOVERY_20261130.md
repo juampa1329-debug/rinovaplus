@@ -1,0 +1,43 @@
+# Instagram y privados desde anuncios · 30 de noviembre de 2026
+
+El titular señaló dos conversaciones de Instagram del 26 de noviembre y un comentario de precio en una publicación de Facebook de Enfermería. Los tres casos se revisaron mediante controles nativos de RinovaPlus, con sus historiales y sin reintentar operaciones antiguas.
+
+## Hechos observados y recuperación
+
+En ambos chats de Instagram la generación terminó con OpenRouter y Flash 3.8. La primera parte de cada respuesta falló con `provider_permission_or_request_rejected`, un intento; las dos partes siguientes se cancelaron antes del primer intento. Una generación anterior del segundo chat se detuvo por cambio de historial, pero la siguiente terminó correctamente. No fue ausencia de respuesta del modelo. El código genérico antiguo no conservó HTTP, código ni subcódigo de Meta: no permite afirmar retrospectivamente si fue configuración, permisos, formato o control del hilo. La ausencia de una entrada nueva y la ventana de respuesta actual son condiciones distintas del rechazo original.
+
+Se contrastaron los dos historiales en Meta Business Suite: sólo figuraban las consultas originales, sin las salidas rechazadas. Se envió una respuesta revisada a cada persona desde la interfaz nativa de Meta, que mostró «Enviado» y compositor vacío. Son dos mensajes manuales distintos, no recuperación ni reintento de los trabajos antiguos, ni prueba de respuesta automática fuera de ventana. No hay lectura acreditada. Se mantuvieron las reglas y la configuración global del motor.
+
+El comentario de Facebook sí estaba recibido en RinovaPlus y el contexto identificaba Enfermería, aunque el hilo no mostraba ninguna respuesta enviada antes de intervenir. Se consultó la ficha nativa y se preparó un mensaje privado sobre el primer semestre, empezando por el abono menor y conservando importes y fechas. Con Humano temporal sólo en ese comentario, se hizo un único envío privado y luego un aviso público breve. Meta aceptó ambos con un intento cada uno, sin acuse de lectura acreditado. El privado aparece en el Inbox, en «Desde comentarios», y el nombre se resolvió automáticamente. El control original del comentario volvió a IA. Esta recuperación manual no acredita por sí sola el envío privado automático de todos los anuncios.
+
+El diagnóstico puntual posteriormente acreditó que la operación original de ese comentario había terminado con Sonnet 4.6 y código `comment_auto_review_required`, clasificación «question» y destino «review». No creó un envío. «Confirmado» describía el fin de la generación y resultaba engañoso como señal de atención. La interfaz se corrigió para presentar «Requiere revisión», explicar que no se envió respuesta e incluirlo en «Sólo incidencias», conservando el registro original.
+
+El piloto de continuidad de WhatsApp se dejó en Humano y se finalizó únicamente su registro sintético, sin modificar mensajes reales. No hubo entrada auténtica para aceptar aquel ensayo. Su informe y evidencia se actualizaron por separado.
+
+## Cambios de aplicación
+
+`d19ff16` conserva las guías `social-comment-intent`, `publication-context` y `private-reply-care`, la autoridad histórica de origen y el catálogo vigente. Añade una versión independiente de la decisión de canal. Las solicitudes comerciales clasificadas como «pregunta» no pueden publicar la cotización por esa clasificación: con programa confirmado pasan al privado; sin programa confirmado o ante rechazo explícito quedan para revisión. Las quejas y consultas ambiguas no se convierten en campañas, y las felicitaciones conservan su tratamiento público. La protección decide el canal y nunca selecciona un programa por una palabra aislada. Los privados siguen limitados a un primer envío por comentario y a las guardas vigentes de origen, ventana, cuenta, consentimiento y control.
+
+El transporte conserva exclusivamente tres números del rechazo de Meta: HTTP, código y subcódigo. No guarda mensajes de error, cuerpos, claves, firmas ni cabeceras. El caso documentado por Meta `100/2534037` se distingue como control de Meta Business Agent; la aplicación no toma el control automáticamente. Otros rechazos conservan su clasificación anterior, intentos e incertidumbre. No hay reintento añadido.
+
+Comentarios incorpora un enlace administrativo al diagnóstico de ese comentario. El filtro se aplica en SQL antes del límite de 50 por sección, con institución y cuenta, e incluye la operación de decisión y sus envíos. No devuelve eventos globales para ese filtro, cuerpos ni programas nominales. La interfaz muestra destino público, privado o revisión cuando se guardó esa decisión. Un botón de actualización del hilo consulta su estado por GET sin reenviar ni borrar el borrador; antes, actualizar sólo la lista podía dejar «En cola» visible después de la aceptación real.
+
+## Verificación
+
+Pasan 73 pruebas focalizadas de decisiones privadas, diagnóstico, proyección y acuses; otras 282 de canales, comentarios, contexto y el piloto; 15 de frontend; tipos, ESLint modificado, Ruff E9/F y compilación institucional. No se suman estas baterías a resultados históricos. El doble de prueba del trabajador se ajustó para admitir el argumento de turno ya presente en la ruta vigente. La autoridad histórica de origen se conservó tras una primera regresión detectada. El aviso histórico del bundle continúa y no se afirma una suite completa verde. Cuatro controles de huellas del grafo pasaron antes de la documentación final.
+
+Frontend `vrc5x1v8jnpgrmmc95glslwz` de `d19ff16` quedó Success en 46 segundos. Backend `zi7ejtaksbo8uuo5r6zaqyo8` terminó Success en 261 segundos: saludable a las 21:27:59 UTC y actualización gradual completada a las 21:28:05 UTC. El enlace nativo al comentario mostró sólo sus cinco registros de decisión y envío, incluido el motivo original. La mejora final de la presentación de revisión repitió 12 pruebas de frontend solapadas y los controles de tipos y lint; su publicación final se registra en la evidencia agregada.
+
+## Prueba auténtica de comentario de Instagram
+
+El titular aportó una entrada nueva de un participante identificado: interés en Salud Oral, 30 de noviembre a las 16:31:08 de Bogotá. RinovaPlus recibió el comentario y Flash 3.8 por OpenRouter decidió `information/private`, sin error. Se creó un único privado de información del programa, aceptado por Meta con un intento, y un único acuse público, aceptado con un intento y observado como «Publicado en Meta». No se usó sugerencia ni envío manual para esa prueba. Meta Business Suite y el Inbox mostraron el mismo privado, que pasó a leído. El participante ya tenía historial anterior, por lo que este resultado no es una prueba de perfil nuevo ni de solicitud de mensaje nueva.
+
+Se solicitó una respuesta auténtica al privado para probar la continuación y su paso al Inbox principal. Inicialmente no aparecía ni en Meta ni en RinovaPlus; el titular aclaró que había pedido al participante no continuar y que ahora le pediría responder. No se atribuye esa ausencia a una pérdida del webhook. La continuación por DM sigue pendiente de una entrada nueva.
+
+## Solicitudes de mensajes de Instagram y Messenger
+
+El titular incluyó expresamente ambos canales. La revisión de los dos pendientes de Instagram y del recorrido de un comentario no acredita aceptación automática universal de solicitudes. En la vista reciente de Messenger de Meta se observaron hilos ya respondidos; se pidió un nombre concreto de la carpeta «Solicitudes» para comprobar su recorrido sin elegir un homónimo. No se modificaron permisos, enrutamiento, credenciales, automatizaciones ni opciones de Meta para ampliar acceso. No se sostiene que la carpeta se acepte mediante un botón genérico de la API sin evidencia.
+
+Quedan pendientes la respuesta nueva al privado de Instagram, un caso atribuible de solicitud de Messenger y la causa precisa de un rechazo actual del transporte, si ocurre. Los fallos antiguos mantienen su código histórico; los números nuevos no se les atribuyen retrospectivamente. Los resultados de comentarios, DM continuados y solicitudes se aceptan por separado.
+
+Main, modelos, fichas, precios, fechas, identidades, control Humano, bajas y operaciones SIIE se conservan. No hay DDL, semillas, servicios, campañas o consentimientos nuevos, pagos, correos ni apagados. Las aceptaciones previas de fases se mantienen.

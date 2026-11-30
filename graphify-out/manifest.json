@@ -605,14 +605,14 @@
     "semantic_hash": "a1ede58a2fc7f60a8e7afb747e165032"
   },
   "frontend/src/institution/DiagnosticsWorkspace.tsx": {
-    "mtime": 1796073748.123605,
-    "ast_hash": "ecd1d7e453d8e29dc6b80199246b7490",
-    "semantic_hash": "ecd1d7e453d8e29dc6b80199246b7490"
+    "mtime": 1796074380.9675355,
+    "ast_hash": "eda962501d556dbbc0681170fc4ec2d5",
+    "semantic_hash": "eda962501d556dbbc0681170fc4ec2d5"
   },
   "frontend/src/institution/InboxDelivery.tsx": {
-    "mtime": 1796073555.8182003,
-    "ast_hash": "0751847e709a330db97bcc069c458d35",
-    "semantic_hash": "0751847e709a330db97bcc069c458d35"
+    "mtime": 1796074381.4469416,
+    "ast_hash": "191fa1212224a9ebc881a11ee2a6364b",
+    "semantic_hash": "191fa1212224a9ebc881a11ee2a6364b"
   },
   "backend/app/institutional/campaign_inactivity.py": {
     "mtime": 1795886313.2117062,
@@ -1003,5 +1003,20 @@
     "mtime": 1796073725.889469,
     "ast_hash": "0295715b47c649f84aa5b40ac08fdb05",
     "semantic_hash": "0295715b47c649f84aa5b40ac08fdb05"
+  },
+  "frontend/src/test/diagnosticHandoff.test.tsx": {
+    "mtime": 1796074381.9209602,
+    "ast_hash": "ea22cc81cf51e9bf5602406ae6ed22e9",
+    "semantic_hash": "ea22cc81cf51e9bf5602406ae6ed22e9"
+  },
+  "artifacts/live/social-delivery-recovery-20261130.json": {
+    "mtime": 1796075247.7619052,
+    "ast_hash": "c6c33574ab28a5ca9bb24ae80cc1cdab",
+    "semantic_hash": "c6c33574ab28a5ca9bb24ae80cc1cdab"
+  },
+  "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
+    "mtime": 1796075058.3120668,
+    "ast_hash": "0502287d8e819743fb773fbe2e01189a",
+    "semantic_hash": "0502287d8e819743fb773fbe2e01189a"
   }
 }
