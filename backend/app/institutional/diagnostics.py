@@ -51,10 +51,12 @@ def read(c, settings, conversation=None, comment=None):
     operations = rows(c, "SELECT TOP(50) p.OperationId,p.Action,p.Status,p.ResultCode,p.CreatedAt,p.ResultMetadata,"
         "i.Channel,i.DisplayName FROM crm_channels2.ProviderOperation p "
         "JOIN crm_channels2.Integration i ON i.InstitutionId=p.InstitutionId AND i.IntegrationId=p.IntegrationId "
-        "WHERE p.InstitutionId=? " + ("AND JSON_VALUE(p.ResultMetadata,'$.conversation')=? " if bind else
+        "WHERE p.InstitutionId=? " + ("AND (JSON_VALUE(p.ResultMetadata,'$.conversation')=? OR EXISTS(SELECT 1 FROM crm_channels2.SendJob j "
+        "JOIN crm.Message m ON m.MessageId=j.MessageId WHERE j.InstitutionId=p.InstitutionId "
+        "AND j.IntegrationId=p.IntegrationId AND j.OperationId=p.OperationId AND m.ConversationId=?)) " if bind else
         "AND (p.OperationId=? OR JSON_VALUE(p.ResultMetadata,'$.comment')=? OR EXISTS(SELECT 1 FROM crm_channels2.SendJob j "
         "WHERE j.InstitutionId=p.InstitutionId AND j.IntegrationId=p.IntegrationId AND j.OperationId=p.OperationId AND j.CommentId=?)) " if comment_bind else "")
-        + "ORDER BY p.CreatedAt DESC,p.OperationId", inst, *((bind,) if bind else (comment_bind,) * 3 if comment_bind else ()))
+        + "ORDER BY p.CreatedAt DESC,p.OperationId", inst, *((bind,) * 2 if bind else (comment_bind,) * 3 if comment_bind else ()))
     events = [] if bind or comment_bind else rows(c, "SELECT TOP(50) e.EventId,e.Kind,e.Status,e.LastErrorCode,e.CreatedAt,"
         "i.Channel,i.DisplayName FROM crm_channels2.WebhookEvent e LEFT JOIN crm_channels2.Integration i "
         "ON i.InstitutionId=e.InstitutionId AND i.IntegrationId=e.IntegrationId WHERE e.InstitutionId=? "

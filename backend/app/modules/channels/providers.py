@@ -467,6 +467,14 @@ def send(account, payload, media=None, before_send=None):
         external = (result.get("messages") or [{}])[0].get("id")
     elif channel in ("messenger", "instagram") or (channel == "facebook" and payload["kind"] == "private_reply"):
         asset = config.get("accountId") if channel == "instagram" else config["pageId"]
+        # Facebook Login text and quoted replies use the linked Page endpoint.
+        # Keep the Instagram Login and comment-private transports unchanged;
+        # never retry a rejected/uncertain POST on a different asset.
+        if (channel == "instagram" and config.get("instagramLogin") == "facebook"
+                and payload["kind"] in {"chat", "message"}):
+            asset = config.get("pageId")
+            if not asset:
+                raise ProviderFailure("instagram_page_messages_required")
         recipient = (
             {"comment_id": payload["target"]}
             if payload["kind"] == "private_reply"

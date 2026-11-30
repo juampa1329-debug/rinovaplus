@@ -61,7 +61,7 @@
     "instagram_in_scope": true,
     "messenger_in_scope": true,
     "specific_messenger_case_requested": true,
-    "instagram_fresh_inbound_pending": true,
+    "instagram_fresh_inbound_pending": false,
     "meta_access_or_routing_changed": false,
     "universal_automatic_acceptance_claimed": false
   },
@@ -92,7 +92,34 @@
       "coolify_final_log_verified": false
     }
   },
-  "final_native_verification": "browser_surface_disconnected_awaiting_reopen",
+  "reopened_dm_test": {
+    "inbound_received": true,
+    "generation_completed": true,
+    "first_send_failed_attempts": 1,
+    "cancelled_unsent_parts": 3,
+    "http_status": 400,
+    "provider_code": 100,
+    "provider_subcode": 2534002,
+    "first_send_at_bogota": "2026-11-30T16:38:28-05:00",
+    "automatic_continuation_delivered": false,
+    "old_jobs_replayed": 0
+  },
+  "additional_manual_recovery": {
+    "native_meta_sent": 1,
+    "inbox_echo_observed": true,
+    "shared_program_visually_confirmed": true,
+    "read_receipt_verified": false
+  },
+  "instagram_text_route_correction": {
+    "scope": "facebook_login_chat_text_and_quotes_linked_page",
+    "comment_private_route_unchanged": true,
+    "instagram_login_route_unchanged": true,
+    "fallback_post_added": false,
+    "regressions_red_before": 4,
+    "backend_focused_passed": 77,
+    "authentic_postdeployment_acceptance_pending": true
+  },
+  "final_native_verification": "reopened_inbound_received_but_send_rejected_requests_not_accepted",
   "developer_graph_contains_nominal_data": false,
   "siie_operations": 0,
   "phase_acceptances_changed": false

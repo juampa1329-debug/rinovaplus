@@ -61,8 +61,8 @@ def provider_account(c, settings, item, *, require_access=True, require_account=
         "phoneNumberId": item["ExternalAccountId"],
         "wabaId": item["ParentExternalId"],
         "accountId": item["ExternalAccountId"],
-        # Instagram's binary attachment endpoint belongs to its linked Facebook
-        # Page. The Instagram account ID remains the target for profile/text APIs.
+        # Facebook Login uses the linked Page for chat text, quoted replies and
+        # binary attachments. Profile and comment-private APIs retain the IG ID.
         "pageId": (
             item["ParentExternalId"]
             if item["Channel"] == "instagram" and item["IssuerProfile"] == "facebook_login"

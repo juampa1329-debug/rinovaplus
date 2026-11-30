@@ -65,3 +65,59 @@ def test_comment_timeline_is_scoped_before_limit_and_never_reads_global_events(m
         diagnostics.read(None, settings, comment="' OR 1=1")
     with pytest.raises(HTTPException, match='diagnostics_single_scope_required'):
         diagnostics.read(None, settings, str(uuid4()), comment)
+
+
+def test_conversation_timeline_includes_send_operations_without_conversation_metadata(monkeypatch):
+    inst, conversation = str(uuid4()), str(uuid4())
+    settings = SimpleNamespace(ticket={'context': [[1, inst]]})
+    queries = []
+    def capture(_c, query, *args):
+        assert query.count('?') == len(args)
+        parse_sql(postgres_sql(query, layout()['tables']).replace('%s', 'NULL'))
+        queries.append(query)
+        assert args[0] == inst and all(v == conversation for v in args[1:])
+        return []
+    monkeypatch.setattr(diagnostics, 'rows', capture)
+    diagnostics.read(None, settings, conversation)
+    operations = queries[1]
+    assert 'j.OperationId=p.OperationId' in operations
+    assert 'j.InstitutionId=p.InstitutionId' in operations
+    assert 'j.IntegrationId=p.IntegrationId' in operations
+    assert 'm.ConversationId=?' in operations
+    assert 'WebhookEvent' not in '\n'.join(queries)
+
+
+@pytest.mark.parametrize('quoted', [False, True])
+def test_instagram_facebook_text_uses_linked_page_and_keeps_quote_without_post_retry(monkeypatch, quoted):
+    original, requests = httpx.Client, []
+    def respond(request):
+        requests.append(request)
+        return httpx.Response(400, json={'error': {'code': 100, 'error_subcode': 2534002}})
+    monkeypatch.setattr(providers.httpx, 'Client', lambda **kw: original(transport=httpx.MockTransport(respond), **kw))
+    account = {'channel': 'instagram', 'configuration': {'apiVersion': 'v23.0',
+        'instagramLogin': 'facebook', 'accountId': 'ig-account', 'pageId': 'linked-page'},
+        'secrets': {'accessToken': 'fixture'}}
+    payload = {'kind': 'chat', 'target': 'ig-person', 'body': 'Respuesta'}
+    if quoted:
+        payload['replyToMessageId'] = 'm.original'
+    with pytest.raises(providers.ProviderFailure) as caught:
+        providers.send(account, payload)
+    assert len(requests) == 1
+    assert requests[0].url.path == '/v23.0/linked-page/messages'
+    body = json.loads(requests[0].content)
+    assert body['recipient'] == {'id': 'ig-person'} and body['message'] == {'text': 'Respuesta'}
+    assert body.get('reply_to') == ({'mid': 'm.original'} if quoted else None)
+    assert caught.value.safe_details['provider_subcode'] == 2534002
+
+
+def test_instagram_text_requires_linked_page_only_for_facebook_chat(monkeypatch):
+    calls = []
+    monkeypatch.setattr(providers, 'request', lambda _a, _m, path, body: calls.append(path) or {'message_id': 'accepted'})
+    account = {'channel': 'instagram', 'configuration': {'instagramLogin': 'facebook', 'accountId': 'ig'}}
+    payload = {'kind': 'chat', 'target': 'person', 'body': 'Respuesta'}
+    with pytest.raises(providers.ProviderFailure, match='instagram_page_messages_required'):
+        providers.send(account, payload)
+    assert not calls
+    account['configuration']['instagramLogin'] = 'instagram'
+    assert providers.send(account, payload) == 'accepted'
+    assert calls == ['ig/messages']
