@@ -128,8 +128,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-order-review-20261130.json": {
-      "sha256": "ca3e2b632af1b737dd45b218f04b590ae33a89facd22caba8081c5c94941c3f3",
-      "lines": 176,
+      "sha256": "f9ba11d222e853f9fee8d255e82511e9af4ed1e105c5a16895093fadd9b98bd4",
+      "lines": 182,
       "kind": "semantic"
     },
     "artifacts/live/siie-quote-readiness-20261128.json": {
@@ -148,8 +148,8 @@
       "kind": "semantic"
     },
     "artifacts/live/social-delivery-recovery-20261130.json": {
-      "sha256": "9b573cbd3af03c6000c704da989f67356869a363c1f8cca44d84f0255996d7ae",
-      "lines": 229,
+      "sha256": "3e7042cbb94ea67ebb9ac565d5b910b3e9b039ccbca544599661c1b1d589cf88",
+      "lines": 246,
       "kind": "semantic"
     },
     "artifacts/live/uncertain-turn-continuation-20261130.json": {
@@ -343,8 +343,8 @@
       "kind": "code"
     },
     "backend/app/institutional/diagnostics.py": {
-      "sha256": "9a73dc0eb8e526030883fbeaafe115aa5d8b4aca1334a93a590abae6891baf86",
-      "lines": 91,
+      "sha256": "187bd9f1fd82a0b5c73e068ee014726f5fb53927ce1f097a9c840ccf772967f1",
+      "lines": 94,
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
@@ -393,8 +393,8 @@
       "kind": "code"
     },
     "backend/app/institutional/reply_delivery.py": {
-      "sha256": "12f05551a948a61a50a4323f9e85bfc47c7151be299e0522cd45c0ee7de0057d",
-      "lines": 251,
+      "sha256": "659d2dd1f4a3776be14cfeaff574039e68859c9d2c84360dfd42dfdeb49cad10",
+      "lines": 289,
       "kind": "code"
     },
     "backend/app/institutional/reply_recovery.py": {
@@ -558,8 +558,8 @@
       "kind": "code"
     },
     "backend/tests/test_meta_history.py": {
-      "sha256": "997920cfb2c77b1307de010fba6c6b4c0cf362b40a2d04079764ba687f4e5f8f",
-      "lines": 276,
+      "sha256": "9648f5d2dbf6fb65bd2163de810bdac34412aaddece2c2defb4b084f781f2005",
+      "lines": 297,
       "kind": "code"
     },
     "backend/tests/test_prospect_import.py": {
@@ -598,8 +598,8 @@
       "kind": "code"
     },
     "backend/tests/test_social_diagnostics_contacts.py": {
-      "sha256": "4c125d68defefc2ac3ccafc24bb816f13a50f0c63c4ebb6688408378a7ab859b",
-      "lines": 202,
+      "sha256": "21943d342701bfaf6339489966f0a14893bd50c029527694548b9096c4289517",
+      "lines": 203,
       "kind": "code"
     },
     "backend/tests/test_storage_contention.py": {
@@ -888,8 +888,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md": {
-      "sha256": "cecbfbf8c5af91ad269ee4336d2919a558cf5ffa7d8365572e2b805739ac854f",
-      "lines": 62,
+      "sha256": "ce47d6634d1a785b180db301e4878a8ef8bd2119d36f52ae0d9876eb7db87fff",
+      "lines": 65,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_QUOTE_READINESS_20261128.md": {
@@ -913,8 +913,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md": {
-      "sha256": "4ac87cee222a0504a5b0f752b8db305da435015a8dcae2f09e21bdbdca7d445b",
-      "lines": 104,
+      "sha256": "4c6b5ca3d689dbf12772267f194221015fe3b1c0b0f59896c68032aae1e4a00d",
+      "lines": 111,
       "kind": "semantic"
     },
     "docs/adaptation/UNCERTAIN_TURN_CONTINUATION_20261130.md": {
@@ -1058,7 +1058,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-01.json": {
-      "sha256": "8240998253c71d8901e79c27bb0229cf0aac0909211bd9a57b7eff0ad10e07a8",
+      "sha256": "faef78f20b7f3d012937d30ae44912b760d9fdfb28fa5fa687add30f2dc41d08",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1078,7 +1078,7 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261130-05.json": {
-      "sha256": "76ea4d405449dc0e914f8cb86ea6dd7d8f1df39b878dd3bf4f795619105e0340",
+      "sha256": "b647f9ffdd27305687bf618117006d49f5e3b1623abeab17014e72a366a26f3b",
       "lines": 48,
       "kind": "build_input"
     },
@@ -1320,28 +1320,42 @@
     "code_sources": 118,
     "semantic_nodes": 686,
     "semantic_edges": 812,
-    "ast_nodes": 1416,
-    "ast_edges": 4916,
+    "ast_nodes": 1419,
+    "ast_edges": 4928,
     "literal_code_references": 31,
-    "raw_edges": 5759,
-    "nodes": 2102,
-    "edges": 4633,
-    "communities": 123
+    "raw_edges": 5771,
+    "nodes": 2105,
+    "edges": 4642,
+    "communities": 116
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1108,
+    "excluded_dangling_edges": 1109,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 369,
+      "imports": 370,
       "imports_from": 739
     },
-    "duplicate_pair_groups": 14,
-    "compacted_parallel_edges": 16,
+    "duplicate_pair_groups": 16,
+    "compacted_parallel_edges": 18,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "fa27733b32b888568e2330523e1ee72d0ede78fbcd5b7192a9246b4fdd46d035",
+  "input_fingerprint": "a15a570c3bde8dd2530e191f393aa09b9b43d44af32334260aa376ad0ab673cf",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_meta_history",
+      "target": "backend_app_institutional_reply_delivery",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L14"
+        },
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L90"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
       "target": "backend_tests_test_social_delivery_diagnostics_py_parametrize",
@@ -1519,6 +1533,20 @@
       ]
     },
     {
+      "source": "backend_app_institutional_diagnostics_read",
+      "target": "backend_app_institutional_workspace_rows",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/diagnostics.py",
+          "source_location": "L45"
+        },
+        {
+          "source_file": "backend/app/institutional/diagnostics.py",
+          "source_location": "L78"
+        }
+      ]
+    },
+    {
       "source": "backend_app_institutional_comment_ai_drafts_suggest",
       "target": "backend_app_institutional_workspace_primary",
       "locations": [
@@ -1547,12 +1575,12 @@
       ]
     }
   ],
-  "graph_sha256": "b99ba781c5331e777c3f4d76767d7b29f7b32aa08ddf018da41dd166276ddaac",
+  "graph_sha256": "a8b2a66999422b154e927eb50e4f08002066d04b6d98afc448f1bf24d93814b3",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "6083cafe1e3ab4ee2f6819f7780d7d47c5b8102bd35b067af9524b01a90bbbe7"
+  "query_sha256": "abd809c1dc42e978416e445cae49b86ed533b8608a6645284b8f73cd44f915c8"
 }

@@ -225,5 +225,22 @@
     "accepted": 7,
     "visible_remaining": 0,
     "hidden_remaining": 0
+  },
+  "later_echo_live_test": {
+    "incoming_bogota": "18:20",
+    "first_part_accepted_bogota": "18:22",
+    "first_part_attempts": 1,
+    "remaining_parts_cancelled": 2,
+    "remaining_attempts": 0,
+    "code": "gemini_whatsapp_control_or_history_changed",
+    "full_automatic_success": false,
+    "manual_missing_link_recovery": {
+      "accepted_bogota": "18:25:24",
+      "attempts": 1,
+      "meta_sent": true,
+      "original_ai_restored": true
+    },
+    "bounded_echo_diagnostic_prepared": true,
+    "backend_focused_passed": 144
   }
 }

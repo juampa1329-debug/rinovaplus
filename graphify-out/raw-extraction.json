@@ -13,7 +13,7 @@
       "label": "chunks()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L15",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast"
     },
@@ -22,7 +22,7 @@
       "label": "plan()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L67",
+      "source_location": "L69",
       "_callable": true,
       "_origin": "ast"
     },
@@ -31,7 +31,7 @@
       "label": "part_for()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L95",
+      "source_location": "L97",
       "_callable": true,
       "_origin": "ast"
     },
@@ -40,7 +40,7 @@
       "label": "quote_reference()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L102",
+      "source_location": "L104",
       "_callable": true,
       "_origin": "ast"
     },
@@ -49,7 +49,7 @@
       "label": "require_previous()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L128",
+      "source_location": "L130",
       "_callable": true,
       "_origin": "ast"
     },
@@ -58,7 +58,7 @@
       "label": "typing()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L146",
+      "source_location": "L148",
       "_callable": true,
       "_origin": "ast"
     },
@@ -67,7 +67,7 @@
       "label": "confirmed_meta_echo()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L176",
+      "source_location": "L178",
       "_callable": true,
       "_origin": "ast"
     },
@@ -76,7 +76,16 @@
       "label": "pending_bot_history()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L209",
+      "source_location": "L211",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "label": "diagnose_meta_echoes()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L221",
       "_callable": true,
       "_origin": "ast"
     },
@@ -85,7 +94,7 @@
       "label": "next_typing()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L219",
+      "source_location": "L257",
       "_callable": true,
       "_origin": "ast"
     },
@@ -98,43 +107,51 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_16",
+      "id": "backend_app_institutional_reply_delivery_rationale_18",
       "label": "Prefer paragraphs/sentences. Never drop a tail or cut a word, URL or emoji.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L16",
+      "source_location": "L18",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_103",
+      "id": "backend_app_institutional_reply_delivery_rationale_105",
       "label": "Quote the oldest pending input once; the newest input still fences dispatch.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L103",
+      "source_location": "L105",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_147",
+      "id": "backend_app_institutional_reply_delivery_rationale_149",
       "label": "Best effort provider action, never a message receipt fabricated by the CRM.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L147",
+      "source_location": "L149",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_177",
+      "id": "backend_app_institutional_reply_delivery_rationale_179",
       "label": "Recognize a redundant projection only by the provider's accepted ID. An echo…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L177",
+      "source_location": "L179",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_220",
+      "id": "backend_app_institutional_reply_delivery_rationale_222",
+      "label": "Bounded flags for a scoped admin read, never source text or identifiers. This…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L222",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_258",
       "label": "Show processing during the actual persisted gap, after prior acceptance.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L220",
+      "source_location": "L258",
       "_origin": "ast"
     },
     {
@@ -393,11 +410,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags",
+      "label": "test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L89",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_meta_history_test_generated_social_names_are_candidates_for_background_resolution",
       "label": "test_generated_social_names_are_candidates_for_background_resolution()",
       "file_type": "code",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L93",
+      "source_location": "L114",
       "_callable": true,
       "_origin": "ast"
     },
@@ -406,7 +432,7 @@
       "label": "test_echo_normalization_keeps_actual_recipient_and_does_not_schedule_incoming()",
       "file_type": "code",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L99",
+      "source_location": "L120",
       "_callable": true,
       "_origin": "ast"
     },
@@ -415,7 +441,7 @@
       "label": "test_outgoing_projection_is_idempotent_and_never_opens_incoming_window()",
       "file_type": "code",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L132",
+      "source_location": "L153",
       "_callable": true,
       "_origin": "ast"
     },
@@ -424,7 +450,7 @@
       "label": "test_own_app_echo_is_not_imported_again_while_acceptance_is_committing()",
       "file_type": "code",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L192",
+      "source_location": "L213",
       "_callable": true,
       "_origin": "ast"
     },
@@ -433,7 +459,7 @@
       "label": "test_verified_profile_name_persists_over_placeholder_but_not_manual_name()",
       "file_type": "code",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L226",
+      "source_location": "L247",
       "_callable": true,
       "_origin": "ast"
     },
@@ -645,7 +671,7 @@
       "label": "test_cancelled_generation_recovery_never_repeats_an_attempted_send()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L62",
+      "source_location": "L63",
       "_callable": true,
       "_origin": "ast"
     },
@@ -654,7 +680,7 @@
       "label": "test_story_preview_registers_only_verified_incoming_media_and_never_sends()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L76",
+      "source_location": "L77",
       "_callable": true,
       "_origin": "ast"
     },
@@ -663,7 +689,7 @@
       "label": "test_story_preview_replay_does_not_repeat_registration()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L102",
+      "source_location": "L103",
       "_callable": true,
       "_origin": "ast"
     },
@@ -672,7 +698,7 @@
       "label": "test_workspace_history_projects_legacy_story_payload_without_mutating_body()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L112",
+      "source_location": "L113",
       "_callable": true,
       "_origin": "ast"
     },
@@ -681,7 +707,7 @@
       "label": "test_optional_story_projection_failure_never_blocks_message_history()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L132",
+      "source_location": "L133",
       "_callable": true,
       "_origin": "ast"
     },
@@ -690,7 +716,7 @@
       "label": "test_inbox_uses_accepted_original_once_without_erasing_early_meta_echo()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L148",
+      "source_location": "L149",
       "_callable": true,
       "_origin": "ast"
     },
@@ -699,7 +725,7 @@
       "label": "test_history_distinguishes_unsent_ai_drafts_without_rewriting_provider_status()",
       "file_type": "code",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L177",
+      "source_location": "L178",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4354,7 +4380,7 @@
       "label": "install()",
       "file_type": "code",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L80",
+      "source_location": "L83",
       "_callable": true,
       "_origin": "ast"
     },
@@ -20708,7 +20734,7 @@
       "source_file": "docs/adaptation/SIIE_ORDER_REVIEW_20261130.md",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "# SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026\n\nEl titular comunica que SIIE corrigió la emisión y autoriza repetir el ensayo sobre la inscripción ficticia existente. La referencia del evento, la inscripción y el plan financiado se conservan; no se repite el formulario ni la asignación, y la pasarela permanece sin llamadas.\n\n## Preparación de RinovaPlus\n\nEl historial nativo conservaba el rechazo anterior de emisión HTTP 422 y confirmaciones HTTP 200 del vínculo y la asignación. El panel sólo permitía conciliar una operación pendiente, por lo que no podía consultar una ya rechazada. `e6b4865` añade la consulta explícita del resultado original, con transporte GET a ConsultaOperacion; nunca repite POST Volante ni modifica un plan en SIIE.\n\nLa operación tiene que pertenecer al mismo trabajo y entorno, ser una emisión rechazada y corresponder a la asignación y cuota actuales. Se exige vínculo vigente y no puede haber otra operación pendiente u orden ya recuperada. La respuesta se valida contra la intención original antes de conservarla localmente, con revisión concurrente y autoridad vigente. Un resultado confirmado conserva también el rechazo original cifrado. No se exponen payloads, secretos ni errores libres.\n\nSólo HTTP 404 con la envoltura contractual y código literal operation_not_found se distingue como no encontrado. No se convierte en éxito, no borra una operación incierta, no crea una orden ni autoriza una emisión automática. Los otros fallos mantienen las guardas existentes. El panel requiere una acción expresa de consulta y no realiza llamadas remotas al montarse.\n\n185 pruebas focalizadas de backend pasan, incluidas ocho nuevas de recuperación, referencias ajenas, entorno, asignación, vínculo vencido y ausencia de resultado. Seis pruebas del panel pasan, incluida la nueva consulta sin emisión ni reasignación. Tipos, ESLint modificado y Ruff E9/F pasan. La compilación con `vite.workspace.config.ts`, la misma entrada que utiliza Docker, pasa; también pasó la compilación general inicial. Persiste el aviso de tamaño del bundle. No se afirma suite completa verde.\n\n## Ensayo nativo\n\nEl mensaje nuevo del participante llegó al chat autorizado y el modo Humano seguía activo. El titular autorizó temporalmente las escrituras revisadas. SIIE confirmó una sola renovación del vínculo HTTP 200; la asignación y las cuatro cuotas anteriores se conservaron. Las operaciones posteriores y el cierre de permisos se registran en la evidencia final de este corte.\n\nLa consulta de la emisión anterior devolvió el código contractual `operation_not_found`; se conserva también su rechazo HTTP 422. Después de revisar esa respuesta y el contexto autorizado, se solicitó una única emisión nueva de la cuota nativa del abono de 220.000 pesos, con el vínculo renovado y una referencia nueva para el cuerpo actualizado. Se conservó el vencimiento del 15 de diciembre que devuelve Test; no se modificaron fechas de fichas ni se asignó otro plan.\n\n**El POST Volante nuevo devolvió HTTP 500 de SIIE** y Rinova guardó `uncertain`/`siie_finance_unavailable`. No se repitió. Se solicitó una consulta de conciliación; no confirmó la operación y el panel mostró conflicto. El código/HTTP de origen de esa consulta no quedaron capturados en la evidencia; no se reconstruyen a partir del texto genérico. El trabajo conserva la operación pendiente para revisión. No se puede afirmar que la emisión no produjo ningún efecto.\n\n`472dfca` incorpora un aviso específico para `siie_finance_operation_not_found` y limpia el mensaje de una consulta anterior al iniciar otra intención revisada. El frontend terminó Success en 47 s y volvió a Running. Una segunda consulta nativa, sin repetir la emisión y con escrituras OFF, confirmó ese código: el cliente sólo lo produce ante HTTP 404 con `status=error`, `schemaVersion=1` y `code=operation_not_found`. El pendiente sigue conservado. Este corte final aclara el código de la segunda consulta, sin inventar el de la primera.\n\nEl PDF no quedó confirmado, descargado ni enviado, y no hubo pagos o llamadas a la pasarela. Las escrituras volvieron a desactivarse: configuración guardada y trabajo releído con aviso de escrituras desactivadas; recepción firmada habilitada y chat Humano conservados. El backend de esta entrega terminó Success en 335 s, y el nuevo control de consulta original se comprobó nativamente en frontend. P23 sigue 0/9, sin nuevas aceptaciones de otras fases.\n\nSIIE debe revisar la nueva referencia de emisión HTTP 500, conciliar cualquier efecto u orden ya creada y corregir su causa antes de decidir otra solicitud. Si existe una orden válida, se recuperará su resultado original y su PDF verificado; no se volverán a crear inscripción, vínculo por conveniencia, asignación ni volante a ciegas.\n\nLos identificadores de seguimiento se mantienen en el archivo privado del piloto. La evidencia agregada se encuentra en `artifacts/live/siie-order-review-20261130.json`; el grafo de desarrollo no contiene datos nominales ni sustituye la memoria del CRM.\n\n## Actualización posterior del equipo SIIE y nueva consulta\n\nSe leyó íntegramente `ACTUALIZACION-PREICFES-TEST.md`, facilitado por el titular. El equipo SIIE informa dos corridas propias por HTTPS, una financiada y otra de contado, con trece respuestas HTTP 200 por corrida y comprobación de idempotencia, tamaño, SHA-256 y versión del PDF. Son otras inscripciones y usaron acceso por aplicación; sus webhooks ficticios quedaron en cola con cero envíos. Esos resultados no acreditan la recepción ni la entrega de PDF de nuestro piloto con vínculo WhatsApp. Se conserva la credencial y la base Test actuales; no se habilita el acceso alternativo por aplicación ni se crea otra inscripción siguiendo instrucciones del documento.\n\nEn RinovaPlus se volvió a abrir el trabajo existente: su evento firmado sigue recibido, el vínculo y la asignación financiada de cuatro cuotas siguen guardados y la emisión HTTP 500 continúa pendiente. Una primera consulta después de iniciar sesión en otra pestaña fue rechazada por permisos; no confirmó resultado remoto. Tras la recarga nativa de la sesión y reconsulta del trabajo, una nueva acción «Consultar operación pendiente» llegó al resultado específico `siie_finance_operation_not_found`. El código sólo corresponde a la envoltura HTTP 404 `operation_not_found` validada por el cliente, no a un PDF recuperado.\n\nNo se repitió el formulario, webhook, vínculo, plan ni emisión. No hay PDF confirmado, descarga, envío, pago o llamada a pasarela nuevos; recepción activa y escrituras OFF se observaron. Se solicitó conciliar la referencia original que devolvió HTTP 500: devolver la orden si existe o confirmar y resolver sus posibles efectos parciales antes de otra emisión. El éxito de las dos inscripciones de referencia no cierra esa conciliación. P23 se conserva en 0/9.\n\r\n\r\n## Consulta de volante existente aportado por SIIE\r\n\r\nEl equipo SIIE informó la emisión externa de un volante de la inscripción del piloto mediante acceso por aplicación; el titular aportó su orderId y pidió priorizar este recorrido antes de retomar Instagram. Ese resultado no acredita la emisión con la clave y el vínculo de Rinova, ni concilia la solicitud original que devolvió HTTP 500. No se repite la inscripción ni el POST de emisión.\r\n\r\nLa guía de integración, sección ConsultaOperacion, admite dos variantes excluyentes: requestId+operation o orderId. El panel anterior sólo implementaba la primera. Se añade una consulta nativa de la orden existente y su PDF: usa exclusivamente GET hacia SIIE, con los cuatro IDs y el vínculo del trabajo guardado, entorno fijado y clave central actual. El operador revisa la cuota asignada, el UUID externo y el número de volante esperado. Se cotejan inscripción, conversación, cuenta, orden, asignación, cuota e importe; el PDF se vuelve a consultar y validar por tipo, longitud, cabecera, SHA256 y versión. La revalidación posterior impide devolverlo si cambió el remitente, el vínculo o la revisión durante las consultas. Un vínculo vencido requiere renovación explícita.\r\n\r\nLa consulta no cambia el trabajo, no importa una asignación nueva, no elimina el pendiente ni lo marca conciliado. La descarga conserva la misma revisión y versión de PDF revisadas. Funciona con escrituras SIIE apagadas; no cambia la pasarela ni confirma un pago. No acepta una orden sólo porque coincida el UUID proporcionado por una persona.\r\n\r\n61 pruebas backend focalizadas pasan, incluidas 11 nuevas de consulta/PDF y sus guardas; siete de interfaz incluyen una nueva que acredita consulta GET con escrituras OFF y pendiente conservado. Tipos, ESLint modificado, Ruff E9/F y build workspace pasan. Una prueba inicial quedó insertada dentro de otra y falló por variable local inexistente; se separó y la batería pasó. El primer intento de npx fue bloqueado por el sandbox; se usó el Node instalado con aprobación. No se atribuyen esas fallas locales al servidor SIIE. Bundle por encima de 500 kB y Node local22 históricos; no suite completa verde ni prueba real aún acreditada.\r\n\r\nLa consulta real y entrega del PDF quedan pendientes de publicar y verificar nativamente. No hubo registros, asignaciones, emisiones, pagos ni llamadas SIIE nuevas durante la preparación local. P23 y las otras aceptaciones conservan su estado previo.\r\n\r\n\r\n## Reanudación del piloto anterior y diagnóstico acotado\r\n\r\nEl titular pidió continuar con el piloto anterior mientras el equipo SIIE no puede reenviar el evento del segundo registro. Se conservan ambas inscripciones separadas. El backend de consulta existente terminó healthy a las 23:04:12 UTC y rollout a las 23:04:18 UTC; la nueva interfaz quedó visible. Una consulta nativa de la orden externa del piloto anterior, con escrituras OFF, cuota asignada revisada y número de volante esperado, devolvió siie_finance_invalid_response. No se descargó PDF ni se llamó POST de emisión; el pendiente original se conserva. Este error no identifica por sí solo un campo ni demuestra que el UUID externo sea correcto.\r\n\r\nSe incorpora diagnóstico privado limitado a esa lectura: rutas fijas del contrato y códigos fijos de validación, sin valores, cuerpos, identificadores, secretos, firmas ni errores libres. Mantiene el rechazo genérico externo y todas las comprobaciones de pertenencia y PDF. No relaja el contrato para obtener un archivo sin validar. 81 pruebas focalizadas pasan, incluidas 20 nuevas de diagnóstico sin fuga; Ruff E9/F pasa. Un primer arnés nuevo duplicaba el argumento transport del fixture: se corrigió en las pruebas y no corresponde a SIIE. No se repite la suite frontend porque esta ampliación no modifica interfaz. La verificación nativa del campo sigue pendiente de publicar el diagnóstico y repetir únicamente el GET.\r\n\r\n\r\nEl diagnóstico se publicó en bb6aee5: backend ckr6k84sa1isnomp7vdryth5 saludable23:18:41UTC/rollout23:18:47UTC. La segunda consulta GET nativa del mismo volante falló y el registro privado fijo identificó data.amountCop / positive_integer_required a las23:19:08UTC. Acredita respuesta HTTP200 rechazada por ese campo, no su valor ni tipo concreto; no se descargó PDF ni se repitió POST.\r\n\r\nAntes de atribuir ese formato a un fallo SIIE se prepara compatibilidad de números JSON enteros representados con decimales (por ejemplo 220000.00). La lectura existente conserva una segunda deserialización decimal exacta después del control de JSON duplicado/no finito. Sólo amountCop admite número matemáticamente entero en el rango previo y se normaliza a int; nunca cadenas, booleanos, fracciones, redondeo ni referencias decimales. Se mantienen cotejo con cuota asignada, contexto, PDF y pendiente. 93 pruebas focalizadas pasan, incluidas12 de representación numérica exacta y rechazo de una fracción diminuta que float redondearía. El formato recibido real y el resultado posterior siguen pendientes de la nueva publicación.\r\n",
+      "rationale": "# SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026\n\nEl titular comunica que SIIE corrigió la emisión y autoriza repetir el ensayo sobre la inscripción ficticia existente. La referencia del evento, la inscripción y el plan financiado se conservan; no se repite el formulario ni la asignación, y la pasarela permanece sin llamadas.\n\n## Preparación de RinovaPlus\n\nEl historial nativo conservaba el rechazo anterior de emisión HTTP 422 y confirmaciones HTTP 200 del vínculo y la asignación. El panel sólo permitía conciliar una operación pendiente, por lo que no podía consultar una ya rechazada. `e6b4865` añade la consulta explícita del resultado original, con transporte GET a ConsultaOperacion; nunca repite POST Volante ni modifica un plan en SIIE.\n\nLa operación tiene que pertenecer al mismo trabajo y entorno, ser una emisión rechazada y corresponder a la asignación y cuota actuales. Se exige vínculo vigente y no puede haber otra operación pendiente u orden ya recuperada. La respuesta se valida contra la intención original antes de conservarla localmente, con revisión concurrente y autoridad vigente. Un resultado confirmado conserva también el rechazo original cifrado. No se exponen payloads, secretos ni errores libres.\n\nSólo HTTP 404 con la envoltura contractual y código literal operation_not_found se distingue como no encontrado. No se convierte en éxito, no borra una operación incierta, no crea una orden ni autoriza una emisión automática. Los otros fallos mantienen las guardas existentes. El panel requiere una acción expresa de consulta y no realiza llamadas remotas al montarse.\n\n185 pruebas focalizadas de backend pasan, incluidas ocho nuevas de recuperación, referencias ajenas, entorno, asignación, vínculo vencido y ausencia de resultado. Seis pruebas del panel pasan, incluida la nueva consulta sin emisión ni reasignación. Tipos, ESLint modificado y Ruff E9/F pasan. La compilación con `vite.workspace.config.ts`, la misma entrada que utiliza Docker, pasa; también pasó la compilación general inicial. Persiste el aviso de tamaño del bundle. No se afirma suite completa verde.\n\n## Ensayo nativo\n\nEl mensaje nuevo del participante llegó al chat autorizado y el modo Humano seguía activo. El titular autorizó temporalmente las escrituras revisadas. SIIE confirmó una sola renovación del vínculo HTTP 200; la asignación y las cuatro cuotas anteriores se conservaron. Las operaciones posteriores y el cierre de permisos se registran en la evidencia final de este corte.\n\nLa consulta de la emisión anterior devolvió el código contractual `operation_not_found`; se conserva también su rechazo HTTP 422. Después de revisar esa respuesta y el contexto autorizado, se solicitó una única emisión nueva de la cuota nativa del abono de 220.000 pesos, con el vínculo renovado y una referencia nueva para el cuerpo actualizado. Se conservó el vencimiento del 15 de diciembre que devuelve Test; no se modificaron fechas de fichas ni se asignó otro plan.\n\n**El POST Volante nuevo devolvió HTTP 500 de SIIE** y Rinova guardó `uncertain`/`siie_finance_unavailable`. No se repitió. Se solicitó una consulta de conciliación; no confirmó la operación y el panel mostró conflicto. El código/HTTP de origen de esa consulta no quedaron capturados en la evidencia; no se reconstruyen a partir del texto genérico. El trabajo conserva la operación pendiente para revisión. No se puede afirmar que la emisión no produjo ningún efecto.\n\n`472dfca` incorpora un aviso específico para `siie_finance_operation_not_found` y limpia el mensaje de una consulta anterior al iniciar otra intención revisada. El frontend terminó Success en 47 s y volvió a Running. Una segunda consulta nativa, sin repetir la emisión y con escrituras OFF, confirmó ese código: el cliente sólo lo produce ante HTTP 404 con `status=error`, `schemaVersion=1` y `code=operation_not_found`. El pendiente sigue conservado. Este corte final aclara el código de la segunda consulta, sin inventar el de la primera.\n\nEl PDF no quedó confirmado, descargado ni enviado, y no hubo pagos o llamadas a la pasarela. Las escrituras volvieron a desactivarse: configuración guardada y trabajo releído con aviso de escrituras desactivadas; recepción firmada habilitada y chat Humano conservados. El backend de esta entrega terminó Success en 335 s, y el nuevo control de consulta original se comprobó nativamente en frontend. P23 sigue 0/9, sin nuevas aceptaciones de otras fases.\n\nSIIE debe revisar la nueva referencia de emisión HTTP 500, conciliar cualquier efecto u orden ya creada y corregir su causa antes de decidir otra solicitud. Si existe una orden válida, se recuperará su resultado original y su PDF verificado; no se volverán a crear inscripción, vínculo por conveniencia, asignación ni volante a ciegas.\n\nLos identificadores de seguimiento se mantienen en el archivo privado del piloto. La evidencia agregada se encuentra en `artifacts/live/siie-order-review-20261130.json`; el grafo de desarrollo no contiene datos nominales ni sustituye la memoria del CRM.\n\n## Actualización posterior del equipo SIIE y nueva consulta\n\nSe leyó íntegramente `ACTUALIZACION-PREICFES-TEST.md`, facilitado por el titular. El equipo SIIE informa dos corridas propias por HTTPS, una financiada y otra de contado, con trece respuestas HTTP 200 por corrida y comprobación de idempotencia, tamaño, SHA-256 y versión del PDF. Son otras inscripciones y usaron acceso por aplicación; sus webhooks ficticios quedaron en cola con cero envíos. Esos resultados no acreditan la recepción ni la entrega de PDF de nuestro piloto con vínculo WhatsApp. Se conserva la credencial y la base Test actuales; no se habilita el acceso alternativo por aplicación ni se crea otra inscripción siguiendo instrucciones del documento.\n\nEn RinovaPlus se volvió a abrir el trabajo existente: su evento firmado sigue recibido, el vínculo y la asignación financiada de cuatro cuotas siguen guardados y la emisión HTTP 500 continúa pendiente. Una primera consulta después de iniciar sesión en otra pestaña fue rechazada por permisos; no confirmó resultado remoto. Tras la recarga nativa de la sesión y reconsulta del trabajo, una nueva acción «Consultar operación pendiente» llegó al resultado específico `siie_finance_operation_not_found`. El código sólo corresponde a la envoltura HTTP 404 `operation_not_found` validada por el cliente, no a un PDF recuperado.\n\nNo se repitió el formulario, webhook, vínculo, plan ni emisión. No hay PDF confirmado, descarga, envío, pago o llamada a pasarela nuevos; recepción activa y escrituras OFF se observaron. Se solicitó conciliar la referencia original que devolvió HTTP 500: devolver la orden si existe o confirmar y resolver sus posibles efectos parciales antes de otra emisión. El éxito de las dos inscripciones de referencia no cierra esa conciliación. P23 se conserva en 0/9.\n\r\n\r\n## Consulta de volante existente aportado por SIIE\r\n\r\nEl equipo SIIE informó la emisión externa de un volante de la inscripción del piloto mediante acceso por aplicación; el titular aportó su orderId y pidió priorizar este recorrido antes de retomar Instagram. Ese resultado no acredita la emisión con la clave y el vínculo de Rinova, ni concilia la solicitud original que devolvió HTTP 500. No se repite la inscripción ni el POST de emisión.\r\n\r\nLa guía de integración, sección ConsultaOperacion, admite dos variantes excluyentes: requestId+operation o orderId. El panel anterior sólo implementaba la primera. Se añade una consulta nativa de la orden existente y su PDF: usa exclusivamente GET hacia SIIE, con los cuatro IDs y el vínculo del trabajo guardado, entorno fijado y clave central actual. El operador revisa la cuota asignada, el UUID externo y el número de volante esperado. Se cotejan inscripción, conversación, cuenta, orden, asignación, cuota e importe; el PDF se vuelve a consultar y validar por tipo, longitud, cabecera, SHA256 y versión. La revalidación posterior impide devolverlo si cambió el remitente, el vínculo o la revisión durante las consultas. Un vínculo vencido requiere renovación explícita.\r\n\r\nLa consulta no cambia el trabajo, no importa una asignación nueva, no elimina el pendiente ni lo marca conciliado. La descarga conserva la misma revisión y versión de PDF revisadas. Funciona con escrituras SIIE apagadas; no cambia la pasarela ni confirma un pago. No acepta una orden sólo porque coincida el UUID proporcionado por una persona.\r\n\r\n61 pruebas backend focalizadas pasan, incluidas 11 nuevas de consulta/PDF y sus guardas; siete de interfaz incluyen una nueva que acredita consulta GET con escrituras OFF y pendiente conservado. Tipos, ESLint modificado, Ruff E9/F y build workspace pasan. Una prueba inicial quedó insertada dentro de otra y falló por variable local inexistente; se separó y la batería pasó. El primer intento de npx fue bloqueado por el sandbox; se usó el Node instalado con aprobación. No se atribuyen esas fallas locales al servidor SIIE. Bundle por encima de 500 kB y Node local22 históricos; no suite completa verde ni prueba real aún acreditada.\r\n\r\nLa consulta real y entrega del PDF quedan pendientes de publicar y verificar nativamente. No hubo registros, asignaciones, emisiones, pagos ni llamadas SIIE nuevas durante la preparación local. P23 y las otras aceptaciones conservan su estado previo.\r\n\r\n\r\n## Reanudación del piloto anterior y diagnóstico acotado\r\n\r\nEl titular pidió continuar con el piloto anterior mientras el equipo SIIE no puede reenviar el evento del segundo registro. Se conservan ambas inscripciones separadas. El backend de consulta existente terminó healthy a las 23:04:12 UTC y rollout a las 23:04:18 UTC; la nueva interfaz quedó visible. Una consulta nativa de la orden externa del piloto anterior, con escrituras OFF, cuota asignada revisada y número de volante esperado, devolvió siie_finance_invalid_response. No se descargó PDF ni se llamó POST de emisión; el pendiente original se conserva. Este error no identifica por sí solo un campo ni demuestra que el UUID externo sea correcto.\r\n\r\nSe incorpora diagnóstico privado limitado a esa lectura: rutas fijas del contrato y códigos fijos de validación, sin valores, cuerpos, identificadores, secretos, firmas ni errores libres. Mantiene el rechazo genérico externo y todas las comprobaciones de pertenencia y PDF. No relaja el contrato para obtener un archivo sin validar. 81 pruebas focalizadas pasan, incluidas 20 nuevas de diagnóstico sin fuga; Ruff E9/F pasa. Un primer arnés nuevo duplicaba el argumento transport del fixture: se corrigió en las pruebas y no corresponde a SIIE. No se repite la suite frontend porque esta ampliación no modifica interfaz. La verificación nativa del campo sigue pendiente de publicar el diagnóstico y repetir únicamente el GET.\r\n\r\n\r\nEl diagnóstico se publicó en bb6aee5: backend ckr6k84sa1isnomp7vdryth5 saludable23:18:41UTC/rollout23:18:47UTC. La segunda consulta GET nativa del mismo volante falló y el registro privado fijo identificó data.amountCop / positive_integer_required a las23:19:08UTC. Acredita respuesta HTTP200 rechazada por ese campo, no su valor ni tipo concreto; no se descargó PDF ni se repitió POST.\r\n\r\nAntes de atribuir ese formato a un fallo SIIE se prepara compatibilidad de números JSON enteros representados con decimales (por ejemplo 220000.00). La lectura existente conserva una segunda deserialización decimal exacta después del control de JSON duplicado/no finito. Sólo amountCop admite número matemáticamente entero en el rango previo y se normaliza a int; nunca cadenas, booleanos, fracciones, redondeo ni referencias decimales. Se mantienen cotejo con cuota asignada, contexto, PDF y pendiente. 93 pruebas focalizadas pasan, incluidas12 de representación numérica exacta y rechazo de una fracción diminuta que float redondearía. El formato recibido real y el resultado posterior siguen pendientes de la nueva publicación.\r\n\r\n\r\n91ef62b backend gabgeq4miihvwpzq2hsjjb5u saludable23:25:50UTC/rollout23:25:56UTC. Tercer GET del mismo volante pasó el importe y el diagnóstico avanzó a data.conversationId/context_mismatch a las23:26:42UTC. Esto confirma que la compatibilidad numérica anterior era necesaria, pero la orden devuelta no coincide con el contexto WhatsApp actual. Se conserva el bloqueo de pertenencia y no se descarga PDF. El equipo SIIE debe conciliar el contexto de su orden externa con la clave y vínculo de Rinova; no editar referencias a ciegas ni repetir inscripción/asignación/emisión. Se preparó un Markdown privado único con ambos pilotos; el segundo aún necesita su evento firmado y vínculo propio. Escrituras OFF, pendiente original y cero pagos conservados.\r\n",
       "_origin": "semantic"
     },
     {
@@ -20717,7 +20743,7 @@
       "source_file": "artifacts/live/siie-order-review-20261130.json",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "{\r\n  \"schema\": \"rinova-siie-order-review-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"e6b4865\",\r\n  \"tests\": {\r\n    \"backend_focused\": 185,\r\n    \"new_backend_cases\": 8,\r\n    \"frontend_panel\": 6,\r\n    \"new_frontend_cases\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_claimed\": false\r\n  },\r\n  \"native\": {\r\n    \"existing_registration_preserved\": true,\r\n    \"existing_financed_assignment_preserved\": true,\r\n    \"native_installments_preserved\": 4,\r\n    \"new_registrations\": 0,\r\n    \"new_plan_assignments\": 0,\r\n    \"fresh_test_message_received\": true,\r\n    \"human_mode_preserved\": true,\r\n    \"temporary_writes_authorized\": true,\r\n    \"binding_renewals\": 1,\r\n    \"binding_http\": 200,\r\n    \"original_order_query\": {\r\n      \"transport\": \"GET\",\r\n      \"state\": \"not_found\",\r\n      \"validated_literal_code\": \"operation_not_found\",\r\n      \"original_rejection_http\": 422,\r\n      \"replayed_original_post\": false\r\n    },\r\n    \"new_reviewed_issuance\": {\r\n      \"attempts\": 1,\r\n      \"installment\": \"initial_deposit\",\r\n      \"amount_pesos\": 220000,\r\n      \"due_date_from_test\": \"2026-12-15\",\r\n      \"http\": 500,\r\n      \"state\": \"uncertain\",\r\n      \"code\": \"siie_finance_unavailable\",\r\n      \"new_request_id_for_renewed_binding\": true,\r\n      \"is_original_post_replay\": false,\r\n      \"effect_absence_claimed\": false\r\n    },\r\n    \"pending_reconciliation\": {\r\n      \"query_requests\": 2,\r\n      \"confirmed\": false,\r\n      \"first_visible_result\": \"conflict\",\r\n      \"first_source_http_or_code_not_captured\": true,\r\n      \"final_visible_result\": \"siie_finance_operation_not_found\",\r\n      \"final_source_http\": 404,\r\n      \"final_validated_source_code\": \"operation_not_found\",\r\n      \"pending_preserved\": true,\r\n      \"issuance_replayed\": false\r\n    },\r\n    \"pdf_generated_confirmed\": false,\r\n    \"pdf_downloads\": 0,\r\n    \"customer_pdf_deliveries\": 0,\r\n    \"payments\": 0,\r\n    \"gateway_calls\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true,\r\n    \"final_configuration_saved_and_work_reloaded\": true\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"5smk1dzt3knaamdgipievme6\",\r\n      \"commit\": \"e6b4865\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 335\r\n    },\r\n    \"frontend\": {\r\n      \"new_original_lookup_control_observed\": true,\r\n      \"commit\": \"472dfca\",\r\n      \"id\": \"nmmnhaqvai83prarxupcmkqg\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 47,\r\n      \"pending_message_observed\": true\r\n    }\r\n  },\r\n  \"phase_acceptance\": {\r\n    \"P23\": \"0/9\",\r\n    \"other_acceptances_changed\": false\r\n  },\r\n  \"later_source_update\": {\r\n    \"document_read_to_eof\": true,\r\n    \"source_reported_runs\": 2,\r\n    \"source_reported_requests_per_run\": 13,\r\n    \"source_used_other_registrations\": true,\r\n    \"source_used_application_access\": true,\r\n    \"source_webhook_deliveries\": 0,\r\n    \"source_results_independently_reproduced_by_rinova\": false\r\n  },\r\n  \"later_native_reconciliation\": {\r\n    \"local_work_loaded\": true,\r\n    \"previous_signed_receipt_visible\": true,\r\n    \"first_action_permission_rejected\": true,\r\n    \"native_session_reload_completed\": true,\r\n    \"remote_query_after_reload\": \"GET ConsultaOperacion\",\r\n    \"result_code\": \"siie_finance_operation_not_found\",\r\n    \"validated_source_http\": 404,\r\n    \"pending_preserved\": true,\r\n    \"external_post_replays\": 0,\r\n    \"new_registrations_or_assignments\": 0,\r\n    \"pdf_downloads_or_deliveries\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true\r\n  },\r\n  \"crm_memory_changed\": false,\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"next_step\": \"SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay.\",\r\n  \"existing_order_read_prepared\": {\r\n    \"source_contract\": \"ConsultaOperacion orderId variant\",\r\n    \"only_source_get\": true,\r\n    \"same_verified_flow_and_binding_required\": true,\r\n    \"four_ids_pinned_environment\": true,\r\n    \"voucher_assignment_installment_amount_checked\": true,\r\n    \"pdf_requeried_and_hash_version_checked\": true,\r\n    \"post_download_sender_and_revision_rechecked\": true,\r\n    \"pending_original_untouched\": true,\r\n    \"writes_off_supported\": true,\r\n    \"backend_focused_passed\": 61,\r\n    \"new_backend_cases\": 11,\r\n    \"frontend_focused_passed\": 7,\r\n    \"new_frontend_case\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"live_lookup_proven\": false,\r\n    \"pdf_downloaded\": false,\r\n    \"pdf_sent\": false\r\n  },\r\n  \"existing_order_native_read\": {\r\n    \"backend_commit\": \"6f0edc2\",\r\n    \"healthy_utc\": \"2026-11-30T23:04:12Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:04:18Z\",\r\n    \"frontend_control_observed\": true,\r\n    \"prior_pilot_resumed_by_user\": true,\r\n    \"separate_registration_event_pending\": true,\r\n    \"source_get_attempts\": 2,\r\n    \"result_code\": \"siie_finance_invalid_response\",\r\n    \"exact_field_known\": true,\r\n    \"source_post_calls\": 0,\r\n    \"pdf_downloads\": 0,\r\n    \"pdf_sends\": 0,\r\n    \"pending_preserved\": true,\r\n    \"writes_enabled\": false,\r\n    \"rejected_field\": \"data.amountCop\",\r\n    \"validation_code\": \"positive_integer_required\",\r\n    \"received_field_type_or_value_recorded\": false\r\n  },\r\n  \"existing_order_validation_diagnostics\": {\r\n    \"fixed_paths_and_codes_only\": true,\r\n    \"no_values_or_identifiers_or_body\": true,\r\n    \"backend_focused_passed\": 81,\r\n    \"new_diagnostic_cases\": 20,\r\n    \"ruff_E9_F\": true,\r\n    \"live_field_observed\": true,\r\n    \"backend_commit\": \"bb6aee5\",\r\n    \"healthy_utc\": \"2026-11-30T23:18:41Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:18:47Z\",\r\n    \"log_utc\": \"2026-11-30T23:19:08Z\"\r\n  },\r\n  \"existing_order_exact_numeric_compatibility\": {\r\n    \"exact_decimal_parse\": true,\r\n    \"only_whole_numeric_amount\": true,\r\n    \"strings_bools_fractions_rejected\": true,\r\n    \"expected_installment_amount_still_checked\": true,\r\n    \"backend_focused_passed\": 93,\r\n    \"new_numeric_cases\": 12,\r\n    \"live_result_pending\": true\r\n  }\r\n}\r\n",
+      "rationale": "{\r\n  \"schema\": \"rinova-siie-order-review-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"e6b4865\",\r\n  \"tests\": {\r\n    \"backend_focused\": 185,\r\n    \"new_backend_cases\": 8,\r\n    \"frontend_panel\": 6,\r\n    \"new_frontend_cases\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_claimed\": false\r\n  },\r\n  \"native\": {\r\n    \"existing_registration_preserved\": true,\r\n    \"existing_financed_assignment_preserved\": true,\r\n    \"native_installments_preserved\": 4,\r\n    \"new_registrations\": 0,\r\n    \"new_plan_assignments\": 0,\r\n    \"fresh_test_message_received\": true,\r\n    \"human_mode_preserved\": true,\r\n    \"temporary_writes_authorized\": true,\r\n    \"binding_renewals\": 1,\r\n    \"binding_http\": 200,\r\n    \"original_order_query\": {\r\n      \"transport\": \"GET\",\r\n      \"state\": \"not_found\",\r\n      \"validated_literal_code\": \"operation_not_found\",\r\n      \"original_rejection_http\": 422,\r\n      \"replayed_original_post\": false\r\n    },\r\n    \"new_reviewed_issuance\": {\r\n      \"attempts\": 1,\r\n      \"installment\": \"initial_deposit\",\r\n      \"amount_pesos\": 220000,\r\n      \"due_date_from_test\": \"2026-12-15\",\r\n      \"http\": 500,\r\n      \"state\": \"uncertain\",\r\n      \"code\": \"siie_finance_unavailable\",\r\n      \"new_request_id_for_renewed_binding\": true,\r\n      \"is_original_post_replay\": false,\r\n      \"effect_absence_claimed\": false\r\n    },\r\n    \"pending_reconciliation\": {\r\n      \"query_requests\": 2,\r\n      \"confirmed\": false,\r\n      \"first_visible_result\": \"conflict\",\r\n      \"first_source_http_or_code_not_captured\": true,\r\n      \"final_visible_result\": \"siie_finance_operation_not_found\",\r\n      \"final_source_http\": 404,\r\n      \"final_validated_source_code\": \"operation_not_found\",\r\n      \"pending_preserved\": true,\r\n      \"issuance_replayed\": false\r\n    },\r\n    \"pdf_generated_confirmed\": false,\r\n    \"pdf_downloads\": 0,\r\n    \"customer_pdf_deliveries\": 0,\r\n    \"payments\": 0,\r\n    \"gateway_calls\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true,\r\n    \"final_configuration_saved_and_work_reloaded\": true\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"5smk1dzt3knaamdgipievme6\",\r\n      \"commit\": \"e6b4865\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 335\r\n    },\r\n    \"frontend\": {\r\n      \"new_original_lookup_control_observed\": true,\r\n      \"commit\": \"472dfca\",\r\n      \"id\": \"nmmnhaqvai83prarxupcmkqg\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 47,\r\n      \"pending_message_observed\": true\r\n    }\r\n  },\r\n  \"phase_acceptance\": {\r\n    \"P23\": \"0/9\",\r\n    \"other_acceptances_changed\": false\r\n  },\r\n  \"later_source_update\": {\r\n    \"document_read_to_eof\": true,\r\n    \"source_reported_runs\": 2,\r\n    \"source_reported_requests_per_run\": 13,\r\n    \"source_used_other_registrations\": true,\r\n    \"source_used_application_access\": true,\r\n    \"source_webhook_deliveries\": 0,\r\n    \"source_results_independently_reproduced_by_rinova\": false\r\n  },\r\n  \"later_native_reconciliation\": {\r\n    \"local_work_loaded\": true,\r\n    \"previous_signed_receipt_visible\": true,\r\n    \"first_action_permission_rejected\": true,\r\n    \"native_session_reload_completed\": true,\r\n    \"remote_query_after_reload\": \"GET ConsultaOperacion\",\r\n    \"result_code\": \"siie_finance_operation_not_found\",\r\n    \"validated_source_http\": 404,\r\n    \"pending_preserved\": true,\r\n    \"external_post_replays\": 0,\r\n    \"new_registrations_or_assignments\": 0,\r\n    \"pdf_downloads_or_deliveries\": 0,\r\n    \"final_writes_enabled\": false,\r\n    \"final_reception_enabled\": true\r\n  },\r\n  \"crm_memory_changed\": false,\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"next_step\": \"SIIE reconcile existing order conversation binding and original uncertain issuance; separate second registration requires its own signed event; no POST replay.\",\r\n  \"existing_order_read_prepared\": {\r\n    \"source_contract\": \"ConsultaOperacion orderId variant\",\r\n    \"only_source_get\": true,\r\n    \"same_verified_flow_and_binding_required\": true,\r\n    \"four_ids_pinned_environment\": true,\r\n    \"voucher_assignment_installment_amount_checked\": true,\r\n    \"pdf_requeried_and_hash_version_checked\": true,\r\n    \"post_download_sender_and_revision_rechecked\": true,\r\n    \"pending_original_untouched\": true,\r\n    \"writes_off_supported\": true,\r\n    \"backend_focused_passed\": 61,\r\n    \"new_backend_cases\": 11,\r\n    \"frontend_focused_passed\": 7,\r\n    \"new_frontend_case\": 1,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"workspace_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"live_lookup_proven\": false,\r\n    \"pdf_downloaded\": false,\r\n    \"pdf_sent\": false\r\n  },\r\n  \"existing_order_native_read\": {\r\n    \"backend_commit\": \"6f0edc2\",\r\n    \"healthy_utc\": \"2026-11-30T23:04:12Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:04:18Z\",\r\n    \"frontend_control_observed\": true,\r\n    \"prior_pilot_resumed_by_user\": true,\r\n    \"separate_registration_event_pending\": true,\r\n    \"source_get_attempts\": 3,\r\n    \"result_code\": \"siie_finance_invalid_response\",\r\n    \"exact_field_known\": true,\r\n    \"source_post_calls\": 0,\r\n    \"pdf_downloads\": 0,\r\n    \"pdf_sends\": 0,\r\n    \"pending_preserved\": true,\r\n    \"writes_enabled\": false,\r\n    \"rejected_field\": \"data.conversationId\",\r\n    \"validation_code\": \"context_mismatch\",\r\n    \"received_field_type_or_value_recorded\": false\r\n  },\r\n  \"existing_order_validation_diagnostics\": {\r\n    \"fixed_paths_and_codes_only\": true,\r\n    \"no_values_or_identifiers_or_body\": true,\r\n    \"backend_focused_passed\": 81,\r\n    \"new_diagnostic_cases\": 20,\r\n    \"ruff_E9_F\": true,\r\n    \"live_field_observed\": true,\r\n    \"backend_commit\": \"bb6aee5\",\r\n    \"healthy_utc\": \"2026-11-30T23:18:41Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:18:47Z\",\r\n    \"log_utc\": \"2026-11-30T23:19:08Z\"\r\n  },\r\n  \"existing_order_exact_numeric_compatibility\": {\r\n    \"exact_decimal_parse\": true,\r\n    \"only_whole_numeric_amount\": true,\r\n    \"strings_bools_fractions_rejected\": true,\r\n    \"expected_installment_amount_still_checked\": true,\r\n    \"backend_focused_passed\": 93,\r\n    \"new_numeric_cases\": 12,\r\n    \"live_result_pending\": false,\r\n    \"amount_validation_passed\": true,\r\n    \"next_failure\": \"data.conversationId/context_mismatch\",\r\n    \"backend_commit\": \"91ef62b\",\r\n    \"healthy_utc\": \"2026-11-30T23:25:50Z\",\r\n    \"rollout_utc\": \"2026-11-30T23:25:56Z\",\r\n    \"log_utc\": \"2026-11-30T23:26:42Z\"\r\n  }\r\n}\r\n",
       "_origin": "semantic"
     },
     {
@@ -21707,7 +21733,7 @@
       "source_file": "docs/adaptation/SOCIAL_DELIVERY_RECOVERY_20261130.md",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "# Instagram y privados desde anuncios · 30 de noviembre de 2026\n\nEl titular señaló dos conversaciones de Instagram del 26 de noviembre y un comentario de precio en una publicación de Facebook de Enfermería. Los tres casos se revisaron mediante controles nativos de RinovaPlus, con sus historiales y sin reintentar operaciones antiguas.\n\n## Hechos observados y recuperación\n\nEn ambos chats de Instagram la generación terminó con OpenRouter y Flash 3.8. La primera parte de cada respuesta falló con `provider_permission_or_request_rejected`, un intento; las dos partes siguientes se cancelaron antes del primer intento. Una generación anterior del segundo chat se detuvo por cambio de historial, pero la siguiente terminó correctamente. No fue ausencia de respuesta del modelo. El código genérico antiguo no conservó HTTP, código ni subcódigo de Meta: no permite afirmar retrospectivamente si fue configuración, permisos, formato o control del hilo. La ausencia de una entrada nueva y la ventana de respuesta actual son condiciones distintas del rechazo original.\n\nSe contrastaron los dos historiales en Meta Business Suite: sólo figuraban las consultas originales, sin las salidas rechazadas. Se envió una respuesta revisada a cada persona desde la interfaz nativa de Meta, que mostró «Enviado» y compositor vacío. Son dos mensajes manuales distintos, no recuperación ni reintento de los trabajos antiguos, ni prueba de respuesta automática fuera de ventana. No hay lectura acreditada. Se mantuvieron las reglas y la configuración global del motor.\n\nEl comentario de Facebook sí estaba recibido en RinovaPlus y el contexto identificaba Enfermería, aunque el hilo no mostraba ninguna respuesta enviada antes de intervenir. Se consultó la ficha nativa y se preparó un mensaje privado sobre el primer semestre, empezando por el abono menor y conservando importes y fechas. Con Humano temporal sólo en ese comentario, se hizo un único envío privado y luego un aviso público breve. Meta aceptó ambos con un intento cada uno, sin acuse de lectura acreditado. El privado aparece en el Inbox, en «Desde comentarios», y el nombre se resolvió automáticamente. El control original del comentario volvió a IA. Esta recuperación manual no acredita por sí sola el envío privado automático de todos los anuncios.\n\nEl diagnóstico puntual posteriormente acreditó que la operación original de ese comentario había terminado con Sonnet 4.6 y código `comment_auto_review_required`, clasificación «question» y destino «review». No creó un envío. «Confirmado» describía el fin de la generación y resultaba engañoso como señal de atención. La interfaz se corrigió para presentar «Requiere revisión», explicar que no se envió respuesta e incluirlo en «Sólo incidencias», conservando el registro original.\n\nEl piloto de continuidad de WhatsApp se dejó en Humano y se finalizó únicamente su registro sintético, sin modificar mensajes reales. No hubo entrada auténtica para aceptar aquel ensayo. Su informe y evidencia se actualizaron por separado.\n\n## Cambios de aplicación\n\n`d19ff16` conserva las guías `social-comment-intent`, `publication-context` y `private-reply-care`, la autoridad histórica de origen y el catálogo vigente. Añade una versión independiente de la decisión de canal. Las solicitudes comerciales clasificadas como «pregunta» no pueden publicar la cotización por esa clasificación: con programa confirmado pasan al privado; sin programa confirmado o ante rechazo explícito quedan para revisión. Las quejas y consultas ambiguas no se convierten en campañas, y las felicitaciones conservan su tratamiento público. La protección decide el canal y nunca selecciona un programa por una palabra aislada. Los privados siguen limitados a un primer envío por comentario y a las guardas vigentes de origen, ventana, cuenta, consentimiento y control.\n\nEl transporte conserva exclusivamente tres números del rechazo de Meta: HTTP, código y subcódigo. No guarda mensajes de error, cuerpos, claves, firmas ni cabeceras. El caso documentado por Meta `100/2534037` se distingue como control de Meta Business Agent; la aplicación no toma el control automáticamente. Otros rechazos conservan su clasificación anterior, intentos e incertidumbre. No hay reintento añadido.\n\nComentarios incorpora un enlace administrativo al diagnóstico de ese comentario. El filtro se aplica en SQL antes del límite de 50 por sección, con institución y cuenta, e incluye la operación de decisión y sus envíos. No devuelve eventos globales para ese filtro, cuerpos ni programas nominales. La interfaz muestra destino público, privado o revisión cuando se guardó esa decisión. Un botón de actualización del hilo consulta su estado por GET sin reenviar ni borrar el borrador; antes, actualizar sólo la lista podía dejar «En cola» visible después de la aceptación real.\n\n## Verificación\n\nPasan 73 pruebas focalizadas de decisiones privadas, diagnóstico, proyección y acuses; otras 282 de canales, comentarios, contexto y el piloto; 15 de frontend; tipos, ESLint modificado, Ruff E9/F y compilación institucional. No se suman estas baterías a resultados históricos. El doble de prueba del trabajador se ajustó para admitir el argumento de turno ya presente en la ruta vigente. La autoridad histórica de origen se conservó tras una primera regresión detectada. El aviso histórico del bundle continúa y no se afirma una suite completa verde. Cuatro controles de huellas del grafo pasaron antes de la documentación final.\n\nFrontend `vrc5x1v8jnpgrmmc95glslwz` de `d19ff16` quedó Success en 46 segundos. Backend `zi7ejtaksbo8uuo5r6zaqyo8` terminó Success en 261 segundos: saludable a las 21:27:59 UTC y actualización gradual completada a las 21:28:05 UTC. El enlace nativo al comentario mostró sólo sus cinco registros de decisión y envío, incluido el motivo original. La mejora final de la presentación de revisión repitió 12 pruebas de frontend solapadas y los controles de tipos y lint; su publicación final se registra en la evidencia agregada.\n\n## Prueba auténtica de comentario de Instagram\n\nEl titular aportó una entrada nueva de un participante identificado: interés en Salud Oral, 30 de noviembre a las 16:31:08 de Bogotá. RinovaPlus recibió el comentario y Flash 3.8 por OpenRouter decidió `information/private`, sin error. Se creó un único privado de información del programa, aceptado por Meta con un intento, y un único acuse público, aceptado con un intento y observado como «Publicado en Meta». No se usó sugerencia ni envío manual para esa prueba. Meta Business Suite y el Inbox mostraron el mismo privado, que pasó a leído. El participante ya tenía historial anterior, por lo que este resultado no es una prueba de perfil nuevo ni de solicitud de mensaje nueva.\n\nSe solicitó una respuesta auténtica al privado para probar la continuación y su paso al Inbox principal. Inicialmente no aparecía ni en Meta ni en RinovaPlus; el titular aclaró que había pedido al participante no continuar y que ahora le pediría responder. No se atribuye esa ausencia a una pérdida del webhook. La continuación por DM sigue pendiente de una entrada nueva.\n\n## Solicitudes de mensajes de Instagram y Messenger\n\nEl titular incluyó expresamente ambos canales. La revisión de los dos pendientes de Instagram y del recorrido de un comentario no acredita aceptación automática universal de solicitudes. En la vista reciente de Messenger de Meta se observaron hilos ya respondidos; se pidió un nombre concreto de la carpeta «Solicitudes» para comprobar su recorrido sin elegir un homónimo. No se modificaron permisos, enrutamiento, credenciales, automatizaciones ni opciones de Meta para ampliar acceso. No se sostiene que la carpeta se acepte mediante un botón genérico de la API sin evidencia.\n\nQuedan pendientes la respuesta nueva al privado de Instagram, un caso atribuible de solicitud de Messenger y la causa precisa de un rechazo actual del transporte, si ocurre. Los fallos antiguos mantienen su código histórico; los números nuevos no se les atribuyen retrospectivamente. Los resultados de comentarios, DM continuados y solicitudes se aceptan por separado.\n\n## Publicación final y límite de la revisión nativa\n\n`34d2923` publicó la presentación de comentarios que requieren revisión, el roadmap y el grafo. Después se desconectó la superficie del navegador: el inventario no devolvió navegadores y no fue posible reabrir la sesión desde la herramienta. Se pidió al titular reabrir el navegador del chat. No se declara completada la prueba de Solicitudes por esa interrupción.\n\nSe completó la comprobación pública independiente del frontend, sin sesión ni datos de clientes. `/frontend-version.json` devolvió build `1796075182191`; el HTML sirvió `/assets/workspace-Bq0nOlx_.js`. Ese archivo contiene el código `comment_auto_review_required`, la nueva aclaración de que no acredita un mensaje enviado, el enlace al diagnóstico puntual y la actualización de hilo. Esto acredita la publicación del código de interfaz; no sustituye la inspección del render nativo final ni el log final de Coolify, que no se pudieron releer tras la desconexión. El backend saludable ya se había observado nativamente.\n\nMain, modelos, fichas, precios, fechas, identidades, control Humano, bajas y operaciones SIIE se conservan. No hay DDL, semillas, servicios, campañas o consentimientos nuevos, pagos, correos ni apagados. Las aceptaciones previas de fases se mantienen.\n\n## Reapertura: entrada auténtica y rechazo del DM\n\nTras reabrirse el navegador se observó una entrada auténtica a las 16:37:16 de Bogotá. Flash 3.8 por OpenRouter generó la continuación del mismo programa, pero el primer envío de las 16:38:28 falló con un intento; las otras tres partes se descartaron antes de intentarse. El diagnóstico global mostró `HTTP 400 / code 100 / error_subcode 2534002`. No es el subcódigo documentado de control por Meta Business Agent y no se le atribuye esa causa. Tampoco acredita que falte saldo, falle el modelo o se haya perdido la recepción. La aceptación automática de Solicitudes sigue pendiente en ambos canales.\n\nEl diagnóstico filtrado por conversación omitía la operación de transporte porque su resultado no contiene el identificador de conversación. Se incluye ahora mediante el vínculo durable SendJob → Message, acotado a la misma institución, cuenta y operación, antes del límite. No se cambia el resultado ni se reintenta ningún envío.\n\nLa revisión del transporte reprodujo otra diferencia concreta: el chat de Instagram con Facebook Login enviaba el texto y la cita a `IG-ID/messages`. La [documentación oficial de envío y citas](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/features/send-message) requiere `PAGE-ID/messages` para ese flujo. Se corrige la ruta de los chats de texto y sus citas a la Página ya vinculada, con rechazo local si falta esa configuración. Instagram Login, privados por comentario y las rutas de Messenger conservan su transporte. No se intenta un segundo POST por otra ruta cuando hay rechazo o incertidumbre. Esta discrepancia comprobada en código es una hipótesis de la causa del subcódigo observado; necesita una prueba auténtica después de publicar.\n\nCuatro regresiones nuevas fallaron primero y después pasan junto con las pruebas de citas, multimedia por Página y privados: 77 pruebas focalizadas, sin inferencias ni mensajes reales de prueba. No equivale a una suite completa ni a resolución universal de solicitudes.\n\nTambién pasan otras 109 pruebas de paridad y ejecución de canales, diagnóstico y huellas del grafo, además de Ruff E9/F. La corrección se publicó en ambas ramas como `908b79a`, sin tocar main; el despliegue del backend quedó iniciado en Coolify. Un comando preliminar apuntó a dos nombres de pruebas inexistentes y no ejecutó pruebas; se corrigieron las rutas antes de registrar esta batería. No se acredita una prueba con base PostgreSQL aislada.\n\nSe recuperó una consulta adicional de Instagram con una respuesta manual nueva por Meta. Su publicación compartida era legiblemente de PRE-ICFES; se respondieron fecha de inicio, importes vigentes y los tres grupos sin preguntar de nuevo qué programa era. Meta confirmó «Enviado» y su eco apareció en el Inbox, sin repetir trabajos antiguos ni afirmar lectura. Este envío manual no cuenta como prueba del arreglo automático.\n\n## Ruta publicada y respuesta nueva aceptada por RinovaPlus\n\nBackend `ujnzg8rnhtijn73khhdirkdi` de `908b79a` terminó en 269 segundos, con estado saludable a las 22:12:47 UTC y actualización gradual completada a las 22:12:57 UTC. No se repitió el despliegue ni se ejecutó una migración. El diagnóstico del chat ahora incluye las operaciones de transporte antes omitidas: se observan los tres números del rechazo histórico nuevo dentro del hilo, sin leer cuerpos privados del proveedor.\n\nPara atender al participante se releyeron ambos historiales y se verificaron los importes, cuotas, fechas y duración en la ficha académica vigente. Con Humano temporal sólo en ese chat se creó una respuesta manual nueva por el compositor de RinovaPlus, sin cita. La cola confirmó «Aceptado», un intento y código sin error a las 17:16:38 de Bogotá; Meta Business Suite mostró exactamente ese mensaje nuevo como «Enviado». Los trabajos anteriores fallidos y descartados permanecen intactos. El modo original IA se restauró y se comprobó `aria-checked=false`.\n\nLa vista de Rinova mostró además una representación importada del eco del mismo mensaje, mientras Meta sólo mostró un envío nuevo y el diagnóstico un único intento. Esa representación adicional del Inbox no se considera un segundo envío externo ni una deduplicación de proyección acreditada; queda registrada por separado para revisar. No hay lectura nueva acreditada.\n\nEste resultado comprueba el transporte de texto por la ruta corregida, pero la respuesta fue manual y no citaba otro mensaje. Se pidió una entrada auténtica nueva para comprobar la continuación automática con cita; no se considera aceptada hasta observarla. Tampoco cierra la prueba de perfil nuevo ni solicitudes de Instagram o Messenger. Se pidieron los identificadores de otros pendientes para recuperar sus hilos sin confundir personas. Los números de rechazo, la discrepancia de ruta comprobada y el envío nuevo aceptado se registran separados; no se afirma que el subcódigo aislado pruebe una causa universal.\n\r\n\r\n## Segundo turno auténtico: la cita no debe bloquear la continuidad\r\n\r\nLa entrada auténtica siguiente llegó a las 17:22 de Bogotá. La IA terminó la generación con Flash 3.8; el primer envío de las 17:24:10 volvió a recibir HTTP 400 / código 100 / subcódigo 2534002, con un intento. Las otras dos partes se cancelaron con cero intentos. El cambio de ruta anterior, por tanto, no resolvió la continuación con cita. El envío manual anterior sin cita sí había sido aceptado; no se presenta esta comparación como prueba de la semántica universal del subcódigo.\r\n\r\nLa corrección de continuidad evita adjuntar citas visuales en las respuestas automáticas de Instagram antes del primer POST. Conserva el lote completo de preguntas pendientes, el mensaje nuevo como frontera de envío y el historial para interpretar respuestas breves. WhatsApp y Messenger conservan sus citas; los envíos manuales explícitos y el adaptador documentado de citas siguen disponibles. No existe un segundo POST sin cita después de rechazar otro: los fallos antiguos permanecen intactos. Esta es una medida de compatibilidad hasta acreditar la cita de Instagram en este entorno, no una afirmación de que Meta nunca la soporte.\r\n\r\n129 pruebas backend focalizadas pasan, incluidas dos sobre conservación completa del grupo de respuesta sin cita y seis sobre normalización de solicitudes en ambos canales. Las etiquetas de carpeta de Meta no bloquean el texto auténtico ni conceden autoridad para saltar Humano o bajas. Ruff E9/F y diff-check pasan. No equivale a una prueba real de solicitud nueva ni a una suite completa verde.\r\n\r\nBusiness Suite no expuso una carpeta de Solicitudes: sus filtros sólo mostraron Listo y Spam. La vista nativa de solicitudes de Instagram requiere iniciar sesión y no se introdujeron credenciales. La aceptación real de solicitudes en Instagram y Messenger, y la continuación automática posterior a esta corrección, siguen pendientes de verificación; no se modificaron permisos ni enrutamiento.\r\n\r\n\r\n## Primera parte automática aceptada; carrera con el eco identificada\r\n\r\nLa nueva entrada auténtica de las 17:38:06 de Bogotá pidió el formulario. La generación terminó con Flash 3.8 y la primera parte, sin cita, fue aceptada a las 17:39:17 con un intento y observada como Enviado en Meta. No hubo envío manual de ese turno. Las dos partes siguientes, incluido el enlace correcto de inscripción general, fueron canceladas con cero intentos por `gemini_whatsapp_control_or_history_changed`. El Inbox mostró una segunda proyección «Importado de Meta» de la primera parte; Meta sólo mostró una salida. La aceptación del texto sin cita no equivale a respuesta completa.\r\n\r\nLa recepción del eco puede ocurrir antes del commit de aceptación del SendJob, cuando todavía no tiene su ExternalId. La corrección reconoce después esa representación redundante por el mismo ID externo binario de un envío realmente aceptado, institución, cuenta, identidad, rutas y conversación coincidentes, dirección saliente y cuerpo exacto. No deduce duplicación por texto. El eco se conserva en almacenamiento, pero no cuenta como un interlocutor nuevo, no altera la frontera entre partes y se presenta una sola vez en el hilo mediante su mensaje original. La consulta del historial para IA usa la misma regla. Una entrada nueva, respuesta humana nativa, contenido diferente, otra identidad/cuenta/institución o estado incierto conserva su protección.\r\n\r\n219 pruebas focalizadas pasan, incluidas 15 pruebas SQL de la carrera y sus límites, una de presentación del hilo y variantes del control en los tres canales; Ruff E9/F pasa. Una batería ampliada anterior dio 211 pases y una fixture ajena fallida en `test_inbox_operations.test_typed_filters_are_sql_predicates_before_paging`, cuyo cursor no contesta OBJECT_ID; no se modificó ese servicio ni se declara suite completa verde. Un comando preliminar con un archivo inexistente no ejecutó pruebas y fue corregido antes de esta batería.\r\n\r\nLa cuenta nativa de Instagram confirmó siete solicitudes visibles. Se aceptaron y atendieron seis con una respuesta nueva a cada una, revisando su contexto; una respuesta se vio leída. Una séptima ya tenía un saludo de Meta y no recibió otro mensaje. Su aceptación final y la carpeta oculta se verifican aparte. Esto es recuperación manual de la bandeja, no aceptación automática universal. En Messenger se revisaron recientes y no leídos: las consultas visibles tenían salida y el único último texto entrante era un agradecimiento. No se acreditó todavía una solicitud nueva de Messenger.\r\n\r\nBackend de b576f80: efc9zh4krms8ck8vzrn70bwx terminó en 265 segundos, saludable 22:35:52 UTC y rollout 22:36:01 UTC. El arreglo del eco requiere una nueva publicación y otra comprobación de respuesta completa. Main, historial de fallos, Humano, bajas y ventanas permanecen intactos. SIIE comunicó un volante existente emitido con acceso por aplicación; falta corroborarlo con el vínculo original y no se efectuó ninguna operación SIIE en esta revisión.\r\n\r\n\r\n## Publicación del arreglo del eco; prioridad trasladada a SIIE\r\n\r\n3ab76cc publicado en ambas ramas, main intacto. Backend duyzsq78ykouncoadslyxyhu Finished260s, saludable22:51:14UTC y rollout22:51:22UTC. Solicitudes visibles Instagram0 y ocultas0 comprobadas: siete aceptadas, seis respuestas nuevas manuales y una conversación ya atendida sin duplicar su saludo; el último traslado se confirmó en Principal. Una respuesta de las seis fue vista leída. No se afirma aceptación automática universal.\r\n\r\nEl titular priorizó SIIE antes de la prueba final de Ángel. La primera parte automática anterior está aceptada, pero la entrega completa después de corregir el eco todavía no se acredita. Tampoco hay una nueva solicitud real de Messenger verificada. Se conservan esos pendientes sin reproducir mensajes antiguos.\r\n",
+      "rationale": "# Instagram y privados desde anuncios · 30 de noviembre de 2026\n\nEl titular señaló dos conversaciones de Instagram del 26 de noviembre y un comentario de precio en una publicación de Facebook de Enfermería. Los tres casos se revisaron mediante controles nativos de RinovaPlus, con sus historiales y sin reintentar operaciones antiguas.\n\n## Hechos observados y recuperación\n\nEn ambos chats de Instagram la generación terminó con OpenRouter y Flash 3.8. La primera parte de cada respuesta falló con `provider_permission_or_request_rejected`, un intento; las dos partes siguientes se cancelaron antes del primer intento. Una generación anterior del segundo chat se detuvo por cambio de historial, pero la siguiente terminó correctamente. No fue ausencia de respuesta del modelo. El código genérico antiguo no conservó HTTP, código ni subcódigo de Meta: no permite afirmar retrospectivamente si fue configuración, permisos, formato o control del hilo. La ausencia de una entrada nueva y la ventana de respuesta actual son condiciones distintas del rechazo original.\n\nSe contrastaron los dos historiales en Meta Business Suite: sólo figuraban las consultas originales, sin las salidas rechazadas. Se envió una respuesta revisada a cada persona desde la interfaz nativa de Meta, que mostró «Enviado» y compositor vacío. Son dos mensajes manuales distintos, no recuperación ni reintento de los trabajos antiguos, ni prueba de respuesta automática fuera de ventana. No hay lectura acreditada. Se mantuvieron las reglas y la configuración global del motor.\n\nEl comentario de Facebook sí estaba recibido en RinovaPlus y el contexto identificaba Enfermería, aunque el hilo no mostraba ninguna respuesta enviada antes de intervenir. Se consultó la ficha nativa y se preparó un mensaje privado sobre el primer semestre, empezando por el abono menor y conservando importes y fechas. Con Humano temporal sólo en ese comentario, se hizo un único envío privado y luego un aviso público breve. Meta aceptó ambos con un intento cada uno, sin acuse de lectura acreditado. El privado aparece en el Inbox, en «Desde comentarios», y el nombre se resolvió automáticamente. El control original del comentario volvió a IA. Esta recuperación manual no acredita por sí sola el envío privado automático de todos los anuncios.\n\nEl diagnóstico puntual posteriormente acreditó que la operación original de ese comentario había terminado con Sonnet 4.6 y código `comment_auto_review_required`, clasificación «question» y destino «review». No creó un envío. «Confirmado» describía el fin de la generación y resultaba engañoso como señal de atención. La interfaz se corrigió para presentar «Requiere revisión», explicar que no se envió respuesta e incluirlo en «Sólo incidencias», conservando el registro original.\n\nEl piloto de continuidad de WhatsApp se dejó en Humano y se finalizó únicamente su registro sintético, sin modificar mensajes reales. No hubo entrada auténtica para aceptar aquel ensayo. Su informe y evidencia se actualizaron por separado.\n\n## Cambios de aplicación\n\n`d19ff16` conserva las guías `social-comment-intent`, `publication-context` y `private-reply-care`, la autoridad histórica de origen y el catálogo vigente. Añade una versión independiente de la decisión de canal. Las solicitudes comerciales clasificadas como «pregunta» no pueden publicar la cotización por esa clasificación: con programa confirmado pasan al privado; sin programa confirmado o ante rechazo explícito quedan para revisión. Las quejas y consultas ambiguas no se convierten en campañas, y las felicitaciones conservan su tratamiento público. La protección decide el canal y nunca selecciona un programa por una palabra aislada. Los privados siguen limitados a un primer envío por comentario y a las guardas vigentes de origen, ventana, cuenta, consentimiento y control.\n\nEl transporte conserva exclusivamente tres números del rechazo de Meta: HTTP, código y subcódigo. No guarda mensajes de error, cuerpos, claves, firmas ni cabeceras. El caso documentado por Meta `100/2534037` se distingue como control de Meta Business Agent; la aplicación no toma el control automáticamente. Otros rechazos conservan su clasificación anterior, intentos e incertidumbre. No hay reintento añadido.\n\nComentarios incorpora un enlace administrativo al diagnóstico de ese comentario. El filtro se aplica en SQL antes del límite de 50 por sección, con institución y cuenta, e incluye la operación de decisión y sus envíos. No devuelve eventos globales para ese filtro, cuerpos ni programas nominales. La interfaz muestra destino público, privado o revisión cuando se guardó esa decisión. Un botón de actualización del hilo consulta su estado por GET sin reenviar ni borrar el borrador; antes, actualizar sólo la lista podía dejar «En cola» visible después de la aceptación real.\n\n## Verificación\n\nPasan 73 pruebas focalizadas de decisiones privadas, diagnóstico, proyección y acuses; otras 282 de canales, comentarios, contexto y el piloto; 15 de frontend; tipos, ESLint modificado, Ruff E9/F y compilación institucional. No se suman estas baterías a resultados históricos. El doble de prueba del trabajador se ajustó para admitir el argumento de turno ya presente en la ruta vigente. La autoridad histórica de origen se conservó tras una primera regresión detectada. El aviso histórico del bundle continúa y no se afirma una suite completa verde. Cuatro controles de huellas del grafo pasaron antes de la documentación final.\n\nFrontend `vrc5x1v8jnpgrmmc95glslwz` de `d19ff16` quedó Success en 46 segundos. Backend `zi7ejtaksbo8uuo5r6zaqyo8` terminó Success en 261 segundos: saludable a las 21:27:59 UTC y actualización gradual completada a las 21:28:05 UTC. El enlace nativo al comentario mostró sólo sus cinco registros de decisión y envío, incluido el motivo original. La mejora final de la presentación de revisión repitió 12 pruebas de frontend solapadas y los controles de tipos y lint; su publicación final se registra en la evidencia agregada.\n\n## Prueba auténtica de comentario de Instagram\n\nEl titular aportó una entrada nueva de un participante identificado: interés en Salud Oral, 30 de noviembre a las 16:31:08 de Bogotá. RinovaPlus recibió el comentario y Flash 3.8 por OpenRouter decidió `information/private`, sin error. Se creó un único privado de información del programa, aceptado por Meta con un intento, y un único acuse público, aceptado con un intento y observado como «Publicado en Meta». No se usó sugerencia ni envío manual para esa prueba. Meta Business Suite y el Inbox mostraron el mismo privado, que pasó a leído. El participante ya tenía historial anterior, por lo que este resultado no es una prueba de perfil nuevo ni de solicitud de mensaje nueva.\n\nSe solicitó una respuesta auténtica al privado para probar la continuación y su paso al Inbox principal. Inicialmente no aparecía ni en Meta ni en RinovaPlus; el titular aclaró que había pedido al participante no continuar y que ahora le pediría responder. No se atribuye esa ausencia a una pérdida del webhook. La continuación por DM sigue pendiente de una entrada nueva.\n\n## Solicitudes de mensajes de Instagram y Messenger\n\nEl titular incluyó expresamente ambos canales. La revisión de los dos pendientes de Instagram y del recorrido de un comentario no acredita aceptación automática universal de solicitudes. En la vista reciente de Messenger de Meta se observaron hilos ya respondidos; se pidió un nombre concreto de la carpeta «Solicitudes» para comprobar su recorrido sin elegir un homónimo. No se modificaron permisos, enrutamiento, credenciales, automatizaciones ni opciones de Meta para ampliar acceso. No se sostiene que la carpeta se acepte mediante un botón genérico de la API sin evidencia.\n\nQuedan pendientes la respuesta nueva al privado de Instagram, un caso atribuible de solicitud de Messenger y la causa precisa de un rechazo actual del transporte, si ocurre. Los fallos antiguos mantienen su código histórico; los números nuevos no se les atribuyen retrospectivamente. Los resultados de comentarios, DM continuados y solicitudes se aceptan por separado.\n\n## Publicación final y límite de la revisión nativa\n\n`34d2923` publicó la presentación de comentarios que requieren revisión, el roadmap y el grafo. Después se desconectó la superficie del navegador: el inventario no devolvió navegadores y no fue posible reabrir la sesión desde la herramienta. Se pidió al titular reabrir el navegador del chat. No se declara completada la prueba de Solicitudes por esa interrupción.\n\nSe completó la comprobación pública independiente del frontend, sin sesión ni datos de clientes. `/frontend-version.json` devolvió build `1796075182191`; el HTML sirvió `/assets/workspace-Bq0nOlx_.js`. Ese archivo contiene el código `comment_auto_review_required`, la nueva aclaración de que no acredita un mensaje enviado, el enlace al diagnóstico puntual y la actualización de hilo. Esto acredita la publicación del código de interfaz; no sustituye la inspección del render nativo final ni el log final de Coolify, que no se pudieron releer tras la desconexión. El backend saludable ya se había observado nativamente.\n\nMain, modelos, fichas, precios, fechas, identidades, control Humano, bajas y operaciones SIIE se conservan. No hay DDL, semillas, servicios, campañas o consentimientos nuevos, pagos, correos ni apagados. Las aceptaciones previas de fases se mantienen.\n\n## Reapertura: entrada auténtica y rechazo del DM\n\nTras reabrirse el navegador se observó una entrada auténtica a las 16:37:16 de Bogotá. Flash 3.8 por OpenRouter generó la continuación del mismo programa, pero el primer envío de las 16:38:28 falló con un intento; las otras tres partes se descartaron antes de intentarse. El diagnóstico global mostró `HTTP 400 / code 100 / error_subcode 2534002`. No es el subcódigo documentado de control por Meta Business Agent y no se le atribuye esa causa. Tampoco acredita que falte saldo, falle el modelo o se haya perdido la recepción. La aceptación automática de Solicitudes sigue pendiente en ambos canales.\n\nEl diagnóstico filtrado por conversación omitía la operación de transporte porque su resultado no contiene el identificador de conversación. Se incluye ahora mediante el vínculo durable SendJob → Message, acotado a la misma institución, cuenta y operación, antes del límite. No se cambia el resultado ni se reintenta ningún envío.\n\nLa revisión del transporte reprodujo otra diferencia concreta: el chat de Instagram con Facebook Login enviaba el texto y la cita a `IG-ID/messages`. La [documentación oficial de envío y citas](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/features/send-message) requiere `PAGE-ID/messages` para ese flujo. Se corrige la ruta de los chats de texto y sus citas a la Página ya vinculada, con rechazo local si falta esa configuración. Instagram Login, privados por comentario y las rutas de Messenger conservan su transporte. No se intenta un segundo POST por otra ruta cuando hay rechazo o incertidumbre. Esta discrepancia comprobada en código es una hipótesis de la causa del subcódigo observado; necesita una prueba auténtica después de publicar.\n\nCuatro regresiones nuevas fallaron primero y después pasan junto con las pruebas de citas, multimedia por Página y privados: 77 pruebas focalizadas, sin inferencias ni mensajes reales de prueba. No equivale a una suite completa ni a resolución universal de solicitudes.\n\nTambién pasan otras 109 pruebas de paridad y ejecución de canales, diagnóstico y huellas del grafo, además de Ruff E9/F. La corrección se publicó en ambas ramas como `908b79a`, sin tocar main; el despliegue del backend quedó iniciado en Coolify. Un comando preliminar apuntó a dos nombres de pruebas inexistentes y no ejecutó pruebas; se corrigieron las rutas antes de registrar esta batería. No se acredita una prueba con base PostgreSQL aislada.\n\nSe recuperó una consulta adicional de Instagram con una respuesta manual nueva por Meta. Su publicación compartida era legiblemente de PRE-ICFES; se respondieron fecha de inicio, importes vigentes y los tres grupos sin preguntar de nuevo qué programa era. Meta confirmó «Enviado» y su eco apareció en el Inbox, sin repetir trabajos antiguos ni afirmar lectura. Este envío manual no cuenta como prueba del arreglo automático.\n\n## Ruta publicada y respuesta nueva aceptada por RinovaPlus\n\nBackend `ujnzg8rnhtijn73khhdirkdi` de `908b79a` terminó en 269 segundos, con estado saludable a las 22:12:47 UTC y actualización gradual completada a las 22:12:57 UTC. No se repitió el despliegue ni se ejecutó una migración. El diagnóstico del chat ahora incluye las operaciones de transporte antes omitidas: se observan los tres números del rechazo histórico nuevo dentro del hilo, sin leer cuerpos privados del proveedor.\n\nPara atender al participante se releyeron ambos historiales y se verificaron los importes, cuotas, fechas y duración en la ficha académica vigente. Con Humano temporal sólo en ese chat se creó una respuesta manual nueva por el compositor de RinovaPlus, sin cita. La cola confirmó «Aceptado», un intento y código sin error a las 17:16:38 de Bogotá; Meta Business Suite mostró exactamente ese mensaje nuevo como «Enviado». Los trabajos anteriores fallidos y descartados permanecen intactos. El modo original IA se restauró y se comprobó `aria-checked=false`.\n\nLa vista de Rinova mostró además una representación importada del eco del mismo mensaje, mientras Meta sólo mostró un envío nuevo y el diagnóstico un único intento. Esa representación adicional del Inbox no se considera un segundo envío externo ni una deduplicación de proyección acreditada; queda registrada por separado para revisar. No hay lectura nueva acreditada.\n\nEste resultado comprueba el transporte de texto por la ruta corregida, pero la respuesta fue manual y no citaba otro mensaje. Se pidió una entrada auténtica nueva para comprobar la continuación automática con cita; no se considera aceptada hasta observarla. Tampoco cierra la prueba de perfil nuevo ni solicitudes de Instagram o Messenger. Se pidieron los identificadores de otros pendientes para recuperar sus hilos sin confundir personas. Los números de rechazo, la discrepancia de ruta comprobada y el envío nuevo aceptado se registran separados; no se afirma que el subcódigo aislado pruebe una causa universal.\n\r\n\r\n## Segundo turno auténtico: la cita no debe bloquear la continuidad\r\n\r\nLa entrada auténtica siguiente llegó a las 17:22 de Bogotá. La IA terminó la generación con Flash 3.8; el primer envío de las 17:24:10 volvió a recibir HTTP 400 / código 100 / subcódigo 2534002, con un intento. Las otras dos partes se cancelaron con cero intentos. El cambio de ruta anterior, por tanto, no resolvió la continuación con cita. El envío manual anterior sin cita sí había sido aceptado; no se presenta esta comparación como prueba de la semántica universal del subcódigo.\r\n\r\nLa corrección de continuidad evita adjuntar citas visuales en las respuestas automáticas de Instagram antes del primer POST. Conserva el lote completo de preguntas pendientes, el mensaje nuevo como frontera de envío y el historial para interpretar respuestas breves. WhatsApp y Messenger conservan sus citas; los envíos manuales explícitos y el adaptador documentado de citas siguen disponibles. No existe un segundo POST sin cita después de rechazar otro: los fallos antiguos permanecen intactos. Esta es una medida de compatibilidad hasta acreditar la cita de Instagram en este entorno, no una afirmación de que Meta nunca la soporte.\r\n\r\n129 pruebas backend focalizadas pasan, incluidas dos sobre conservación completa del grupo de respuesta sin cita y seis sobre normalización de solicitudes en ambos canales. Las etiquetas de carpeta de Meta no bloquean el texto auténtico ni conceden autoridad para saltar Humano o bajas. Ruff E9/F y diff-check pasan. No equivale a una prueba real de solicitud nueva ni a una suite completa verde.\r\n\r\nBusiness Suite no expuso una carpeta de Solicitudes: sus filtros sólo mostraron Listo y Spam. La vista nativa de solicitudes de Instagram requiere iniciar sesión y no se introdujeron credenciales. La aceptación real de solicitudes en Instagram y Messenger, y la continuación automática posterior a esta corrección, siguen pendientes de verificación; no se modificaron permisos ni enrutamiento.\r\n\r\n\r\n## Primera parte automática aceptada; carrera con el eco identificada\r\n\r\nLa nueva entrada auténtica de las 17:38:06 de Bogotá pidió el formulario. La generación terminó con Flash 3.8 y la primera parte, sin cita, fue aceptada a las 17:39:17 con un intento y observada como Enviado en Meta. No hubo envío manual de ese turno. Las dos partes siguientes, incluido el enlace correcto de inscripción general, fueron canceladas con cero intentos por `gemini_whatsapp_control_or_history_changed`. El Inbox mostró una segunda proyección «Importado de Meta» de la primera parte; Meta sólo mostró una salida. La aceptación del texto sin cita no equivale a respuesta completa.\r\n\r\nLa recepción del eco puede ocurrir antes del commit de aceptación del SendJob, cuando todavía no tiene su ExternalId. La corrección reconoce después esa representación redundante por el mismo ID externo binario de un envío realmente aceptado, institución, cuenta, identidad, rutas y conversación coincidentes, dirección saliente y cuerpo exacto. No deduce duplicación por texto. El eco se conserva en almacenamiento, pero no cuenta como un interlocutor nuevo, no altera la frontera entre partes y se presenta una sola vez en el hilo mediante su mensaje original. La consulta del historial para IA usa la misma regla. Una entrada nueva, respuesta humana nativa, contenido diferente, otra identidad/cuenta/institución o estado incierto conserva su protección.\r\n\r\n219 pruebas focalizadas pasan, incluidas 15 pruebas SQL de la carrera y sus límites, una de presentación del hilo y variantes del control en los tres canales; Ruff E9/F pasa. Una batería ampliada anterior dio 211 pases y una fixture ajena fallida en `test_inbox_operations.test_typed_filters_are_sql_predicates_before_paging`, cuyo cursor no contesta OBJECT_ID; no se modificó ese servicio ni se declara suite completa verde. Un comando preliminar con un archivo inexistente no ejecutó pruebas y fue corregido antes de esta batería.\r\n\r\nLa cuenta nativa de Instagram confirmó siete solicitudes visibles. Se aceptaron y atendieron seis con una respuesta nueva a cada una, revisando su contexto; una respuesta se vio leída. Una séptima ya tenía un saludo de Meta y no recibió otro mensaje. Su aceptación final y la carpeta oculta se verifican aparte. Esto es recuperación manual de la bandeja, no aceptación automática universal. En Messenger se revisaron recientes y no leídos: las consultas visibles tenían salida y el único último texto entrante era un agradecimiento. No se acreditó todavía una solicitud nueva de Messenger.\r\n\r\nBackend de b576f80: efc9zh4krms8ck8vzrn70bwx terminó en 265 segundos, saludable 22:35:52 UTC y rollout 22:36:01 UTC. El arreglo del eco requiere una nueva publicación y otra comprobación de respuesta completa. Main, historial de fallos, Humano, bajas y ventanas permanecen intactos. SIIE comunicó un volante existente emitido con acceso por aplicación; falta corroborarlo con el vínculo original y no se efectuó ninguna operación SIIE en esta revisión.\r\n\r\n\r\n## Publicación del arreglo del eco; prioridad trasladada a SIIE\r\n\r\n3ab76cc publicado en ambas ramas, main intacto. Backend duyzsq78ykouncoadslyxyhu Finished260s, saludable22:51:14UTC y rollout22:51:22UTC. Solicitudes visibles Instagram0 y ocultas0 comprobadas: siete aceptadas, seis respuestas nuevas manuales y una conversación ya atendida sin duplicar su saludo; el último traslado se confirmó en Principal. Una respuesta de las seis fue vista leída. No se afirma aceptación automática universal.\r\n\r\nEl titular priorizó SIIE antes de la prueba final de Ángel. La primera parte automática anterior está aceptada, pero la entrega completa después de corregir el eco todavía no se acredita. Tampoco hay una nueva solicitud real de Messenger verificada. Se conservan esos pendientes sin reproducir mensajes antiguos.\r\n\r\n\r\n## Nuevo ensayo: respuesta aún incompleta y recuperación del enlace\r\n\r\nLa entrada auténtica posterior pidió de nuevo el formulario a las18:20. Flash3.8 terminó y una primera parte fue aceptada a las18:22 con un intento, pero las dos partes restantes se cancelaron con cero intentos por gemini_whatsapp_control_or_history_changed. Meta mostró una sola salida; Rinova presentó otra representación importada. El arreglo del eco no acredita por tanto continuidad completa en este caso. No se reactivan trabajos antiguos ni se elimina la evidencia.\r\n\r\nSe creó una respuesta manual nueva únicamente con el enlace y la orientación faltantes: aceptada18:25:24Bogotá con un intento, Meta Enviado una vez. Humano temporal sólo en ese chat; después se restauró IA y se observó aria-checked=false. No equivale a éxito automático. Se incorpora un diagnóstico de lectura administradora del hilo: máximo12 importados recientes, sólo conteos de coincidencia de ID de proveedor/aceptación/identidad/ruta/conversación/cuerpo/predicado completo. No registra textos, IDs ni cuerpos, no cambia ninguna frontera ni envío. 144 pruebas focalizadas backend pasan con SQL real de SQLite sintético y parseo PostgreSQL; dos fixtures se ajustaron a la lectura adicional, Ruff E9/F pasa. Falta publicar y observar esos conteos reales antes de decidir una corrección adicional.\r\n",
       "_origin": "semantic"
     },
     {
@@ -21716,7 +21742,7 @@
       "source_file": "artifacts/live/social-delivery-recovery-20261130.json",
       "source_location": "Línea 1",
       "file_type": "document",
-      "rationale": "{\r\n  \"schema\": \"rinova-social-delivery-recovery-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"d19ff16\",\r\n  \"tests\": {\r\n    \"backend_focused\": 73,\r\n    \"backend_additional\": 282,\r\n    \"frontend_initial\": 15,\r\n    \"frontend_review_overlapping\": 12,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"institutional_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"additional_unrelated_failure\": \"test_inbox_operations.test_typed_filters_are_sql_predicates_before_paging\"\r\n  },\r\n  \"historical_instagram\": {\r\n    \"conversations_reviewed\": 2,\r\n    \"completed_generations\": 2,\r\n    \"first_parts_failed\": 2,\r\n    \"attempts_per_failed_part\": 1,\r\n    \"cancelled_unsent_parts\": 4,\r\n    \"old_code\": \"provider_permission_or_request_rejected\",\r\n    \"original_http_or_subcode_recoverable\": false,\r\n    \"manual_native_meta_responses\": 2,\r\n    \"native_meta_sent_verified\": 2,\r\n    \"read_receipts_verified\": 0,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"facebook_comment\": {\r\n    \"original_received\": true,\r\n    \"original_ai_provider\": \"openrouter\",\r\n    \"original_ai_model\": \"anthropic/claude-sonnet-4.6\",\r\n    \"original_code\": \"comment_auto_review_required\",\r\n    \"original_intent\": \"question\",\r\n    \"original_delivery\": \"review\",\r\n    \"original_send_jobs\": 0,\r\n    \"new_manual_private_accepted\": 1,\r\n    \"new_manual_public_ack_accepted\": 1,\r\n    \"attempts_per_new_send\": 1,\r\n    \"read_receipt_verified\": false,\r\n    \"visible_in_comments_origin_inbox\": true,\r\n    \"original_ai_control_restored\": true\r\n  },\r\n  \"fresh_instagram_comment\": {\r\n    \"received_at_bogota\": \"2026-11-30T16:31:08-05:00\",\r\n    \"provider\": \"openrouter\",\r\n    \"model\": \"google/gemini-3.8-flash\",\r\n    \"intent\": \"information\",\r\n    \"delivery\": \"private\",\r\n    \"automatic_private_accepted\": 1,\r\n    \"private_attempts\": 1,\r\n    \"automatic_public_ack_published\": 1,\r\n    \"public_ack_attempts\": 1,\r\n    \"private_read_verified\": true,\r\n    \"manual_intervention_to_send\": false,\r\n    \"existing_profile_with_prior_history\": true,\r\n    \"new_message_request_proven\": false,\r\n    \"dm_continuation_proven\": false\r\n  },\r\n  \"message_requests\": {\r\n    \"instagram_in_scope\": true,\r\n    \"messenger_in_scope\": true,\r\n    \"specific_messenger_case_requested\": true,\r\n    \"instagram_fresh_inbound_pending\": false,\r\n    \"meta_access_or_routing_changed\": false,\r\n    \"universal_automatic_acceptance_claimed\": false,\r\n    \"native_instagram_requests_login_required\": false\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"zi7ejtaksbo8uuo5r6zaqyo8\",\r\n      \"commit\": \"d19ff16\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 261,\r\n      \"healthy_at_utc\": \"2026-11-30T21:27:59Z\",\r\n      \"rollout_completed_at_utc\": \"2026-11-30T21:28:05Z\"\r\n    },\r\n    \"frontend_initial\": {\r\n      \"id\": \"vrc5x1v8jnpgrmmc95glslwz\",\r\n      \"commit\": \"d19ff16\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 46\r\n    },\r\n    \"frontend_review_label\": {\r\n      \"commit\": \"34d2923\",\r\n      \"public_asset\": \"/assets/workspace-Bq0nOlx_.js\",\r\n      \"public_build\": \"1796075182191\",\r\n      \"review_code_present\": true,\r\n      \"unsent_review_copy_present\": true,\r\n      \"comment_diagnostics_present\": true,\r\n      \"thread_refresh_present\": true,\r\n      \"native_render_verified\": false,\r\n      \"coolify_final_log_verified\": false\r\n    }\r\n  },\r\n  \"reopened_dm_test\": {\r\n    \"inbound_received\": true,\r\n    \"generation_completed\": true,\r\n    \"first_send_failed_attempts\": 1,\r\n    \"cancelled_unsent_parts\": 3,\r\n    \"http_status\": 400,\r\n    \"provider_code\": 100,\r\n    \"provider_subcode\": 2534002,\r\n    \"first_send_at_bogota\": \"2026-11-30T16:38:28-05:00\",\r\n    \"automatic_continuation_delivered\": false,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"additional_manual_recovery\": {\r\n    \"native_meta_sent\": 1,\r\n    \"inbox_echo_observed\": true,\r\n    \"shared_program_visually_confirmed\": true,\r\n    \"read_receipt_verified\": false\r\n  },\r\n  \"instagram_text_route_correction\": {\r\n    \"scope\": \"facebook_login_chat_text_and_quotes_linked_page\",\r\n    \"comment_private_route_unchanged\": true,\r\n    \"instagram_login_route_unchanged\": true,\r\n    \"fallback_post_added\": false,\r\n    \"regressions_red_before\": 4,\r\n    \"backend_focused_passed\": 77,\r\n    \"backend_additional_passed\": 109,\r\n    \"ruff_E9_F\": true,\r\n    \"commit\": \"908b79a\",\r\n    \"backend_deployment_id\": \"ujnzg8rnhtijn73khhdirkdi\",\r\n    \"authentic_postdeployment_acceptance_pending\": true\r\n  },\r\n  \"postdeployment_manual_transport\": {\r\n    \"backend_healthy_at_utc\": \"2026-11-30T22:12:47Z\",\r\n    \"backend_rollout_completed_at_utc\": \"2026-11-30T22:12:57Z\",\r\n    \"backend_duration_seconds\": 269,\r\n    \"current_academic_values_reviewed\": true,\r\n    \"new_rinova_manual_messages_accepted\": 1,\r\n    \"attempts\": 1,\r\n    \"provider_error\": false,\r\n    \"native_meta_new_message_sent\": 1,\r\n    \"accepted_at_bogota\": \"2026-11-30T17:16:38-05:00\",\r\n    \"quoted\": false,\r\n    \"original_ai_control_restored\": true,\r\n    \"additional_inbox_imported_echo_observed\": true,\r\n    \"projection_deduplication_proven\": false,\r\n    \"old_jobs_replayed\": 0,\r\n    \"read_receipt_verified\": false,\r\n    \"automatic_quoted_continuation_proven\": false\r\n  },\r\n  \"final_native_verification\": \"echo_fix_healthy_7_requests_accepted_full_automatic_answer_pending_user_prioritized_siie\",\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"siie_operations\": 0,\r\n  \"phase_acceptances_changed\": false,\r\n  \"postdeployment_quoted_continuation\": {\r\n    \"authentic_input_received\": true,\r\n    \"ai_generation_completed\": true,\r\n    \"send_at_bogota\": \"2026-11-30T17:24:10-05:00\",\r\n    \"first_send_attempts\": 1,\r\n    \"http_status\": 400,\r\n    \"provider_code\": 100,\r\n    \"provider_subcode\": 2534002,\r\n    \"following_parts_cancelled_without_attempt\": 2,\r\n    \"delivered\": false,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"instagram_automatic_quote_guard\": {\r\n    \"applies_before_first_post\": true,\r\n    \"automatic_instagram_quotes\": false,\r\n    \"whatsapp_messenger_quotes_preserved\": true,\r\n    \"manual_explicit_quotes_unchanged\": true,\r\n    \"pending_input_batch_and_latest_fence_preserved\": true,\r\n    \"post_retry_added\": false,\r\n    \"focused_backend_passed\": 129,\r\n    \"new_quote_cases\": 2,\r\n    \"new_request_normalization_cases\": 6,\r\n    \"ruff_E9_F\": true,\r\n    \"live_automatic_continuation_proven\": false,\r\n    \"deployment_verified\": true,\r\n    \"commit\": \"b576f80\",\r\n    \"backend_deployment_id\": \"efc9zh4krms8ck8vzrn70bwx\",\r\n    \"duration_seconds\": 265,\r\n    \"healthy_at_utc\": \"2026-11-30T22:35:52Z\",\r\n    \"rollout_completed_at_utc\": \"2026-11-30T22:36:01Z\"\r\n  },\r\n  \"plain_automatic_continuation\": {\r\n    \"input_at_bogota\": \"2026-11-30T17:38:06-05:00\",\r\n    \"ai_generation_completed\": true,\r\n    \"first_part_accepted_at_bogota\": \"2026-11-30T17:39:17-05:00\",\r\n    \"first_part_attempts\": 1,\r\n    \"native_meta_new_sent\": 1,\r\n    \"manual_send\": false,\r\n    \"following_parts_cancelled_zero_attempt\": 2,\r\n    \"code\": \"gemini_whatsapp_control_or_history_changed\",\r\n    \"complete_answer_delivered\": false,\r\n    \"redundant_imported_echo_observed\": true,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"accepted_echo_guard\": {\r\n    \"exact_accepted_provider_id_required\": true,\r\n    \"binary_match\": true,\r\n    \"same_institution_account_identity_conversation_required\": true,\r\n    \"same_outgoing_body_and_owned_route_required\": true,\r\n    \"uncertain_sending_or_text_similarity_never_sufficient\": true,\r\n    \"historical_rows_preserved\": true,\r\n    \"thread_and_ai_projection_deduplication\": true,\r\n    \"fresh_incoming_and_native_human_fences_preserved\": true,\r\n    \"focused_backend_passed\": 219,\r\n    \"new_sql_cases\": 15,\r\n    \"new_inbox_case\": 1,\r\n    \"ruff_E9_F\": true,\r\n    \"live_full_answer_proven\": false,\r\n    \"commit\": \"3ab76cc\",\r\n    \"backend_deployment_id\": \"duyzsq78ykouncoadslyxyhu\",\r\n    \"duration_seconds\": 260,\r\n    \"healthy_at_utc\": \"2026-11-30T22:51:14Z\",\r\n    \"rollout_completed_at_utc\": \"2026-11-30T22:51:22Z\",\r\n    \"deployment_verified\": true\r\n  },\r\n  \"native_request_recovery\": {\r\n    \"instagram_visible_initial\": 7,\r\n    \"new_manual_responses_sent\": 6,\r\n    \"accepted_and_responded\": 6,\r\n    \"read_receipts_observed\": 1,\r\n    \"already_answered_without_new_send\": 1,\r\n    \"last_acceptance_pending\": false,\r\n    \"hidden_folder_final_check_pending\": false,\r\n    \"messenger_recent_and_unread_reviewed\": true,\r\n    \"fresh_messenger_request_proven\": false,\r\n    \"accepted\": 7,\r\n    \"visible_remaining\": 0,\r\n    \"hidden_remaining\": 0\r\n  }\r\n}\r\n",
+      "rationale": "{\r\n  \"schema\": \"rinova-social-delivery-recovery-v1\",\r\n  \"date_bogota\": \"2026-11-30\",\r\n  \"implementation_commit\": \"d19ff16\",\r\n  \"tests\": {\r\n    \"backend_focused\": 73,\r\n    \"backend_additional\": 282,\r\n    \"frontend_initial\": 15,\r\n    \"frontend_review_overlapping\": 12,\r\n    \"typecheck\": true,\r\n    \"eslint_modified\": true,\r\n    \"ruff_E9_F\": true,\r\n    \"institutional_build\": true,\r\n    \"full_suite_green_claimed\": false,\r\n    \"additional_unrelated_failure\": \"test_inbox_operations.test_typed_filters_are_sql_predicates_before_paging\"\r\n  },\r\n  \"historical_instagram\": {\r\n    \"conversations_reviewed\": 2,\r\n    \"completed_generations\": 2,\r\n    \"first_parts_failed\": 2,\r\n    \"attempts_per_failed_part\": 1,\r\n    \"cancelled_unsent_parts\": 4,\r\n    \"old_code\": \"provider_permission_or_request_rejected\",\r\n    \"original_http_or_subcode_recoverable\": false,\r\n    \"manual_native_meta_responses\": 2,\r\n    \"native_meta_sent_verified\": 2,\r\n    \"read_receipts_verified\": 0,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"facebook_comment\": {\r\n    \"original_received\": true,\r\n    \"original_ai_provider\": \"openrouter\",\r\n    \"original_ai_model\": \"anthropic/claude-sonnet-4.6\",\r\n    \"original_code\": \"comment_auto_review_required\",\r\n    \"original_intent\": \"question\",\r\n    \"original_delivery\": \"review\",\r\n    \"original_send_jobs\": 0,\r\n    \"new_manual_private_accepted\": 1,\r\n    \"new_manual_public_ack_accepted\": 1,\r\n    \"attempts_per_new_send\": 1,\r\n    \"read_receipt_verified\": false,\r\n    \"visible_in_comments_origin_inbox\": true,\r\n    \"original_ai_control_restored\": true\r\n  },\r\n  \"fresh_instagram_comment\": {\r\n    \"received_at_bogota\": \"2026-11-30T16:31:08-05:00\",\r\n    \"provider\": \"openrouter\",\r\n    \"model\": \"google/gemini-3.8-flash\",\r\n    \"intent\": \"information\",\r\n    \"delivery\": \"private\",\r\n    \"automatic_private_accepted\": 1,\r\n    \"private_attempts\": 1,\r\n    \"automatic_public_ack_published\": 1,\r\n    \"public_ack_attempts\": 1,\r\n    \"private_read_verified\": true,\r\n    \"manual_intervention_to_send\": false,\r\n    \"existing_profile_with_prior_history\": true,\r\n    \"new_message_request_proven\": false,\r\n    \"dm_continuation_proven\": false\r\n  },\r\n  \"message_requests\": {\r\n    \"instagram_in_scope\": true,\r\n    \"messenger_in_scope\": true,\r\n    \"specific_messenger_case_requested\": true,\r\n    \"instagram_fresh_inbound_pending\": false,\r\n    \"meta_access_or_routing_changed\": false,\r\n    \"universal_automatic_acceptance_claimed\": false,\r\n    \"native_instagram_requests_login_required\": false\r\n  },\r\n  \"deployment\": {\r\n    \"backend\": {\r\n      \"id\": \"zi7ejtaksbo8uuo5r6zaqyo8\",\r\n      \"commit\": \"d19ff16\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 261,\r\n      \"healthy_at_utc\": \"2026-11-30T21:27:59Z\",\r\n      \"rollout_completed_at_utc\": \"2026-11-30T21:28:05Z\"\r\n    },\r\n    \"frontend_initial\": {\r\n      \"id\": \"vrc5x1v8jnpgrmmc95glslwz\",\r\n      \"commit\": \"d19ff16\",\r\n      \"status\": \"success\",\r\n      \"duration_seconds\": 46\r\n    },\r\n    \"frontend_review_label\": {\r\n      \"commit\": \"34d2923\",\r\n      \"public_asset\": \"/assets/workspace-Bq0nOlx_.js\",\r\n      \"public_build\": \"1796075182191\",\r\n      \"review_code_present\": true,\r\n      \"unsent_review_copy_present\": true,\r\n      \"comment_diagnostics_present\": true,\r\n      \"thread_refresh_present\": true,\r\n      \"native_render_verified\": false,\r\n      \"coolify_final_log_verified\": false\r\n    }\r\n  },\r\n  \"reopened_dm_test\": {\r\n    \"inbound_received\": true,\r\n    \"generation_completed\": true,\r\n    \"first_send_failed_attempts\": 1,\r\n    \"cancelled_unsent_parts\": 3,\r\n    \"http_status\": 400,\r\n    \"provider_code\": 100,\r\n    \"provider_subcode\": 2534002,\r\n    \"first_send_at_bogota\": \"2026-11-30T16:38:28-05:00\",\r\n    \"automatic_continuation_delivered\": false,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"additional_manual_recovery\": {\r\n    \"native_meta_sent\": 1,\r\n    \"inbox_echo_observed\": true,\r\n    \"shared_program_visually_confirmed\": true,\r\n    \"read_receipt_verified\": false\r\n  },\r\n  \"instagram_text_route_correction\": {\r\n    \"scope\": \"facebook_login_chat_text_and_quotes_linked_page\",\r\n    \"comment_private_route_unchanged\": true,\r\n    \"instagram_login_route_unchanged\": true,\r\n    \"fallback_post_added\": false,\r\n    \"regressions_red_before\": 4,\r\n    \"backend_focused_passed\": 77,\r\n    \"backend_additional_passed\": 109,\r\n    \"ruff_E9_F\": true,\r\n    \"commit\": \"908b79a\",\r\n    \"backend_deployment_id\": \"ujnzg8rnhtijn73khhdirkdi\",\r\n    \"authentic_postdeployment_acceptance_pending\": true\r\n  },\r\n  \"postdeployment_manual_transport\": {\r\n    \"backend_healthy_at_utc\": \"2026-11-30T22:12:47Z\",\r\n    \"backend_rollout_completed_at_utc\": \"2026-11-30T22:12:57Z\",\r\n    \"backend_duration_seconds\": 269,\r\n    \"current_academic_values_reviewed\": true,\r\n    \"new_rinova_manual_messages_accepted\": 1,\r\n    \"attempts\": 1,\r\n    \"provider_error\": false,\r\n    \"native_meta_new_message_sent\": 1,\r\n    \"accepted_at_bogota\": \"2026-11-30T17:16:38-05:00\",\r\n    \"quoted\": false,\r\n    \"original_ai_control_restored\": true,\r\n    \"additional_inbox_imported_echo_observed\": true,\r\n    \"projection_deduplication_proven\": false,\r\n    \"old_jobs_replayed\": 0,\r\n    \"read_receipt_verified\": false,\r\n    \"automatic_quoted_continuation_proven\": false\r\n  },\r\n  \"final_native_verification\": \"echo_fix_healthy_7_requests_accepted_full_automatic_answer_pending_user_prioritized_siie\",\r\n  \"developer_graph_contains_nominal_data\": false,\r\n  \"siie_operations\": 0,\r\n  \"phase_acceptances_changed\": false,\r\n  \"postdeployment_quoted_continuation\": {\r\n    \"authentic_input_received\": true,\r\n    \"ai_generation_completed\": true,\r\n    \"send_at_bogota\": \"2026-11-30T17:24:10-05:00\",\r\n    \"first_send_attempts\": 1,\r\n    \"http_status\": 400,\r\n    \"provider_code\": 100,\r\n    \"provider_subcode\": 2534002,\r\n    \"following_parts_cancelled_without_attempt\": 2,\r\n    \"delivered\": false,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"instagram_automatic_quote_guard\": {\r\n    \"applies_before_first_post\": true,\r\n    \"automatic_instagram_quotes\": false,\r\n    \"whatsapp_messenger_quotes_preserved\": true,\r\n    \"manual_explicit_quotes_unchanged\": true,\r\n    \"pending_input_batch_and_latest_fence_preserved\": true,\r\n    \"post_retry_added\": false,\r\n    \"focused_backend_passed\": 129,\r\n    \"new_quote_cases\": 2,\r\n    \"new_request_normalization_cases\": 6,\r\n    \"ruff_E9_F\": true,\r\n    \"live_automatic_continuation_proven\": false,\r\n    \"deployment_verified\": true,\r\n    \"commit\": \"b576f80\",\r\n    \"backend_deployment_id\": \"efc9zh4krms8ck8vzrn70bwx\",\r\n    \"duration_seconds\": 265,\r\n    \"healthy_at_utc\": \"2026-11-30T22:35:52Z\",\r\n    \"rollout_completed_at_utc\": \"2026-11-30T22:36:01Z\"\r\n  },\r\n  \"plain_automatic_continuation\": {\r\n    \"input_at_bogota\": \"2026-11-30T17:38:06-05:00\",\r\n    \"ai_generation_completed\": true,\r\n    \"first_part_accepted_at_bogota\": \"2026-11-30T17:39:17-05:00\",\r\n    \"first_part_attempts\": 1,\r\n    \"native_meta_new_sent\": 1,\r\n    \"manual_send\": false,\r\n    \"following_parts_cancelled_zero_attempt\": 2,\r\n    \"code\": \"gemini_whatsapp_control_or_history_changed\",\r\n    \"complete_answer_delivered\": false,\r\n    \"redundant_imported_echo_observed\": true,\r\n    \"old_jobs_replayed\": 0\r\n  },\r\n  \"accepted_echo_guard\": {\r\n    \"exact_accepted_provider_id_required\": true,\r\n    \"binary_match\": true,\r\n    \"same_institution_account_identity_conversation_required\": true,\r\n    \"same_outgoing_body_and_owned_route_required\": true,\r\n    \"uncertain_sending_or_text_similarity_never_sufficient\": true,\r\n    \"historical_rows_preserved\": true,\r\n    \"thread_and_ai_projection_deduplication\": true,\r\n    \"fresh_incoming_and_native_human_fences_preserved\": true,\r\n    \"focused_backend_passed\": 219,\r\n    \"new_sql_cases\": 15,\r\n    \"new_inbox_case\": 1,\r\n    \"ruff_E9_F\": true,\r\n    \"live_full_answer_proven\": false,\r\n    \"commit\": \"3ab76cc\",\r\n    \"backend_deployment_id\": \"duyzsq78ykouncoadslyxyhu\",\r\n    \"duration_seconds\": 260,\r\n    \"healthy_at_utc\": \"2026-11-30T22:51:14Z\",\r\n    \"rollout_completed_at_utc\": \"2026-11-30T22:51:22Z\",\r\n    \"deployment_verified\": true\r\n  },\r\n  \"native_request_recovery\": {\r\n    \"instagram_visible_initial\": 7,\r\n    \"new_manual_responses_sent\": 6,\r\n    \"accepted_and_responded\": 6,\r\n    \"read_receipts_observed\": 1,\r\n    \"already_answered_without_new_send\": 1,\r\n    \"last_acceptance_pending\": false,\r\n    \"hidden_folder_final_check_pending\": false,\r\n    \"messenger_recent_and_unread_reviewed\": true,\r\n    \"fresh_messenger_request_proven\": false,\r\n    \"accepted\": 7,\r\n    \"visible_remaining\": 0,\r\n    \"hidden_remaining\": 0\r\n  },\r\n  \"later_echo_live_test\": {\r\n    \"incoming_bogota\": \"18:20\",\r\n    \"first_part_accepted_bogota\": \"18:22\",\r\n    \"first_part_attempts\": 1,\r\n    \"remaining_parts_cancelled\": 2,\r\n    \"remaining_attempts\": 0,\r\n    \"code\": \"gemini_whatsapp_control_or_history_changed\",\r\n    \"full_automatic_success\": false,\r\n    \"manual_missing_link_recovery\": {\r\n      \"accepted_bogota\": \"18:25:24\",\r\n      \"attempts\": 1,\r\n      \"meta_sent\": true,\r\n      \"original_ai_restored\": true\r\n    },\r\n    \"bounded_echo_diagnostic_prepared\": true,\r\n    \"backend_focused_passed\": 144\r\n  }\r\n}\r\n",
       "_origin": "semantic"
     }
   ],
@@ -21734,12 +21760,23 @@
     },
     {
       "source": "backend_app_institutional_reply_delivery",
+      "target": "logging",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
       "target": "uuid",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21750,7 +21787,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21761,7 +21798,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21772,7 +21809,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21782,7 +21819,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21792,7 +21829,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21802,7 +21839,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L95",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21812,7 +21849,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L102",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21822,7 +21859,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L128",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21832,7 +21869,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L146",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21842,7 +21879,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L176",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21852,7 +21889,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L209",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L221",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21862,7 +21909,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L219",
+      "source_location": "L257",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21873,7 +21920,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21884,7 +21931,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L215",
+      "source_location": "L217",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L234",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21895,7 +21953,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L242",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21906,7 +21964,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L247",
+      "source_location": "L285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21921,52 +21979,62 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_16",
+      "source": "backend_app_institutional_reply_delivery_rationale_18",
       "target": "backend_app_institutional_reply_delivery_chunks",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_103",
+      "source": "backend_app_institutional_reply_delivery_rationale_105",
       "target": "backend_app_institutional_reply_delivery_quote_reference",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L103",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_147",
+      "source": "backend_app_institutional_reply_delivery_rationale_149",
       "target": "backend_app_institutional_reply_delivery_typing",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L147",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_177",
+      "source": "backend_app_institutional_reply_delivery_rationale_179",
       "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L177",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_220",
+      "source": "backend_app_institutional_reply_delivery_rationale_222",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_258",
       "target": "backend_app_institutional_reply_delivery_next_typing",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L220",
+      "source_location": "L258",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22781,12 +22849,22 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_meta_history",
+      "target": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_meta_history_test_generated_social_names_are_candidates_for_background_resolution",
       "target": "backend_tests_test_meta_history_py_parametrize",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L89",
+      "source_location": "L110",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -22797,7 +22875,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L93",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22807,7 +22885,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L98",
+      "source_location": "L119",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -22818,7 +22896,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L99",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22828,7 +22906,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L131",
+      "source_location": "L152",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -22839,7 +22917,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L132",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22849,7 +22927,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L192",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22859,7 +22937,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L225",
+      "source_location": "L246",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -22870,7 +22948,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L226",
+      "source_location": "L247",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23477,7 +23555,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -23488,7 +23566,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23498,7 +23576,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -23509,7 +23587,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23519,7 +23597,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L102",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23529,7 +23607,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L112",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23539,7 +23617,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L132",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23549,7 +23627,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L148",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23559,7 +23637,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L169",
+      "source_location": "L170",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -23570,7 +23648,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L177",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33771,7 +33849,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L80",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -57655,7 +57733,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L224",
+      "source_location": "L262",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -57805,6 +57883,17 @@
     {
       "source": "backend_tests_test_meta_history",
       "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_meta_history",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -58838,12 +58927,23 @@
     },
     {
       "source": "backend_app_institutional_diagnostics",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/diagnostics.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_diagnostics",
       "target": "backend_app_institutional_continuity_pilot_install",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L81",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58854,7 +58954,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L83",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60988,7 +61088,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -61071,12 +61171,23 @@
     },
     {
       "source": "backend_tests_test_meta_history",
+      "target": "backend_app_institutional_reply_delivery",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_meta_history",
       "target": "backend_app_institutional_sales_contact",
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L230",
+      "source_location": "L251",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -61186,7 +61297,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -63122,7 +63233,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L245",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -63226,6 +63337,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_conversation_delivery_test_unaccepted_bot_parts_are_not_presented_as_spoken_history",
       "target": "backend_app_institutional_postgres_dialect_postgres_sql",
       "relation": "calls",
@@ -63298,7 +63431,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L122",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -63309,7 +63442,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L158",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -64095,13 +64228,24 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_diagnostics_read",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/diagnostics.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_diagnostics_install",
       "target": "backend_app_institutional_continuity_pilot_install",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L82",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -64112,7 +64256,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/diagnostics.py",
-      "source_location": "L84",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66328,7 +66472,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66340,7 +66484,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L141",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66352,7 +66496,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L184",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66364,7 +66508,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L228",
+      "source_location": "L266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66496,7 +66640,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L165",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66508,7 +66652,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L242",
+      "source_location": "L263",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66592,7 +66736,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66604,7 +66748,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L126",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66616,7 +66760,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66628,7 +66772,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -66640,7 +66784,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_social_diagnostics_contacts.py",
-      "source_location": "L198",
+      "source_location": "L199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -68501,6 +68645,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/diagnostics.py",
       "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_diagnostics_read",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/diagnostics.py",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -72832,7 +72988,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L170",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -72844,7 +73000,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L94",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -72856,7 +73012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L123",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -72868,7 +73024,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L164",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -72880,7 +73036,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L198",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast"
     },

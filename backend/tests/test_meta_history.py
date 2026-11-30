@@ -11,7 +11,7 @@ from pglast import parse_sql
 from app.institutional import meta_history, channel_events, channel_workspace
 from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
-from app.institutional.reply_delivery import confirmed_meta_echo
+from app.institutional.reply_delivery import confirmed_meta_echo, diagnose_meta_echoes
 
 
 def echo_race_database():
@@ -84,6 +84,27 @@ def test_echo_guard_is_valid_in_production_postgres_and_rejects_untrusted_sql_al
         parse_sql(postgres_sql('SELECT * FROM crm.Message ' + alias + ' WHERE NOT ' + confirmed_meta_echo(alias), layout()['tables']))
     with pytest.raises(ValueError):
         confirmed_meta_echo('input;DELETE')
+
+
+def test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags(monkeypatch,caplog):
+    from app.institutional import reply_delivery
+    context=SimpleNamespace(ticket={'context':[[1,str(uuid4())]]})
+    conversation=str(uuid4())
+    def flags(c,sql,*params):
+        assert sql.startswith('SELECT TOP(12)') and params[-1]==conversation
+        parse_sql(postgres_sql(sql,layout()['tables']).replace('%s','NULL'))
+        with echo_race_database() as db:
+            # Run the actual predicate/joins against a synthetic accepted echo.
+            db.execute("UPDATE crm_channels2.SendJob SET State='accepted',ExternalId='mid.same'")
+            sql=sql.replace('SELECT TOP(12)','SELECT')+' LIMIT 12'
+            # The private fields never leave the database in the selected columns.
+            result=db.execute(sql,('institution','chat'))
+            names=[v[0] for v in result.description]
+            return [dict(zip(names,row)) for row in result.fetchall()]
+    monkeypatch.setattr(reply_delivery,'rows',flags)
+    diagnose_meta_echoes(None,context,conversation)
+    assert 'sampled=1 provider_id=1 accepted=1 identity=1 route=1 conversation=1 body=1 exact=1' in caplog.text
+    assert conversation not in caplog.text and 'Aquí' not in caplog.text and 'mid.same' not in caplog.text
 
 
 @pytest.mark.parametrize(

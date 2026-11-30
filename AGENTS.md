@@ -1,3 +1,7 @@
+## SIIE contexto incompatible y reensayo social incompleto — 2026-11-30
+
+91ef62b backend healthy23:25:50UTC/rollout23:25:56; tercer GET existente supera amountCop y falla data.conversationId/context_mismatch23:26:42UTC. No bajar guarda ni asumirSIIEIDs correctos; falta conciliaciónvínculodeordenexternayPOST500original.0PDF/0POSTSIIE/0pagos/escriturasOFF; segundo registro esperaeventopropio. HandoffMD privado único preparado. Ángel nuevaentrada18:20→primeraaceptada18:22/1intento/2restantescancel0/history_changed; no paseautomático. Formulariofaltante manualnuevoaceptado18:25:24/1intento/MetaEnviado, IArestauradafalse. Diagnósticoespecíficolectura12ecos sóloconteospreparado,144backend/Ruff pasan; no modificaenvíos, faltaobservaciónreal. Fasesconservadas.
+
 ## SIIE: campo de importe identificado, compatibilidad exacta preparada — 2026-11-30
 
 bb6aee5 backend healthy23:18:41UTC/rollout23:18:47; segundo GET existente registra data.amountCop/positive_integer_required23:19:08UTC. No valores/tipos recibidos ni cuerpos guardados, no inferirlos. Preparada lectura decimal exacta sólo amountCop numérico matemáticamente entero, sin redondear/cadenas/bools/fracciones; resto referencias/importe asignado/contexto/PDF/pending intactos.93backend incl12casos numéricos/RuffE9F pasan. Falta publicación y consulta real.0POSTSIIE/0PDF/0pagos, escriturasOFF. P23=0/9, Ángel espera nueva entrada auténtica; recepción manual de Solicitudes no prueba automática universal.

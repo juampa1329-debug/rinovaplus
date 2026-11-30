@@ -109,7 +109,7 @@
   },
   "crm_memory_changed": false,
   "developer_graph_contains_nominal_data": false,
-  "next_step": "SIIE must reconcile the latest original request and resolve its HTTP500 before another issuance; reuse a valid saved order if present; no registration or plan replay.",
+  "next_step": "SIIE reconcile existing order conversation binding and original uncertain issuance; separate second registration requires its own signed event; no POST replay.",
   "existing_order_read_prepared": {
     "source_contract": "ConsultaOperacion orderId variant",
     "only_source_get": true,
@@ -140,7 +140,7 @@
     "frontend_control_observed": true,
     "prior_pilot_resumed_by_user": true,
     "separate_registration_event_pending": true,
-    "source_get_attempts": 2,
+    "source_get_attempts": 3,
     "result_code": "siie_finance_invalid_response",
     "exact_field_known": true,
     "source_post_calls": 0,
@@ -148,8 +148,8 @@
     "pdf_sends": 0,
     "pending_preserved": true,
     "writes_enabled": false,
-    "rejected_field": "data.amountCop",
-    "validation_code": "positive_integer_required",
+    "rejected_field": "data.conversationId",
+    "validation_code": "context_mismatch",
     "received_field_type_or_value_recorded": false
   },
   "existing_order_validation_diagnostics": {
@@ -171,6 +171,12 @@
     "expected_installment_amount_still_checked": true,
     "backend_focused_passed": 93,
     "new_numeric_cases": 12,
-    "live_result_pending": true
+    "live_result_pending": false,
+    "amount_validation_passed": true,
+    "next_failure": "data.conversationId/context_mismatch",
+    "backend_commit": "91ef62b",
+    "healthy_utc": "2026-11-30T23:25:50Z",
+    "rollout_utc": "2026-11-30T23:25:56Z",
+    "log_utc": "2026-11-30T23:26:42Z"
   }
 }

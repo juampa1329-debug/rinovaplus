@@ -73,6 +73,9 @@ def read(c, settings, conversation=None, comment=None):
     for v in events:
         result.append({"id": uid(str(v["EventId"])), "section": "webhook", "action": v["Kind"], "state": v["Status"],
             "code": v["LastErrorCode"], "at": utc(v["CreatedAt"]), "channel": v["Channel"] or "", "account": v["DisplayName"] or "Sin cuenta vinculada"})
+    if bind:
+        from app.institutional.reply_delivery import diagnose_meta_echoes
+        diagnose_meta_echoes(c, settings, bind, read_rows=rows)
     return {"items": sorted(result, key=lambda v: (v["at"], v["id"]), reverse=True), "limit_per_section": 50,
             "read_only": True, "contains_prompts_or_credentials": False}
 

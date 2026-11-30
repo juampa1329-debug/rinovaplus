@@ -53,7 +53,8 @@ def test_diagnostics_select_only_operational_metadata_and_parameterize_filters(m
     monkeypatch.setattr(diagnostics, "rows", capture)
     assert diagnostics.read(None, settings)["items"] == []
     assert diagnostics.read(None, settings, str(uuid4()))["read_only"]
-    assert len(queries) == 5 and not any("SELECT *" in q for q in queries)
+    assert len(queries) == 6 and not any("SELECT *" in q for q in queries)
+    assert queries[-1].startswith("SELECT TOP(12)") and "ExactEcho" in queries[-1]
     with pytest.raises(HTTPException):
         diagnostics.read(None, settings, "' OR 1=1")
 

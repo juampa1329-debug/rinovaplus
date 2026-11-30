@@ -1,15 +1,17 @@
 """Complete, ordered reply groups over the existing outbox, with no startup DDL."""
 
 import re
+import logging
 from uuid import uuid4
 
 from fastapi import HTTPException
 
-from app.institutional.db import institution, one
+from app.institutional.db import institution, one, rows
 from app.modules.channels import providers
 
 WAITING = "reply_group_waiting_previous"
 ACCEPTED = {"accepted", "sent", "delivered", "read"}
+logger = logging.getLogger(__name__)
 
 
 def chunks(text, target=350, *, enabled=True, channel="whatsapp"):
@@ -214,6 +216,42 @@ def pending_bot_history(alias="m"):
         "AND bj.State NOT IN('accepted','sent','delivered','read')) "
         "AND NOT " + confirmed_meta_echo(alias)
     )
+
+
+def diagnose_meta_echoes(c, settings, conversation, *, read_rows=None):
+    """Bounded flags for a scoped admin read, never source text or identifiers.
+
+    This observation does not relax the dispatch fence or rewrite projections.
+    A native Meta send without our accepted provider ID must remain distinct.
+    """
+    flags = (read_rows or rows)(c,
+        "SELECT TOP(12) CASE WHEN q.QueueId IS NOT NULL THEN 1 ELSE 0 END AS ProviderId,"
+        "CASE WHEN q.State IN('accepted','sent','delivered','read') THEN 1 ELSE 0 END AS Accepted,"
+        "CASE WHEN q.IdentityId=r.IdentityId THEN 1 ELSE 0 END AS SameIdentity,"
+        "CASE WHEN ownRoute.MessageId IS NOT NULL THEN 1 ELSE 0 END AS SameRoute,"
+        "CASE WHEN original.ConversationId=m.ConversationId THEN 1 ELSE 0 END AS SameConversation,"
+        "CASE WHEN original.Body COLLATE Latin1_General_100_BIN2=m.Body COLLATE Latin1_General_100_BIN2 THEN 1 ELSE 0 END AS SameBody,"
+        "CASE WHEN " + confirmed_meta_echo() + " THEN 1 ELSE 0 END AS ExactEcho "
+        "FROM crm.Message m JOIN crm_channels2.ExternalMessage x ON x.MessageId=m.MessageId "
+        "JOIN crm_channels2.Integration a ON a.InstitutionId=x.InstitutionId AND a.IntegrationId=x.IntegrationId "
+        "AND a.Channel IN('instagram','messenger') "
+        "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=x.InstitutionId AND r.IntegrationId=x.IntegrationId "
+        "AND r.MessageId=m.MessageId AND r.ActorKind='external' "
+        "LEFT JOIN crm_channels2.SendJob q ON q.InstitutionId=x.InstitutionId AND q.IntegrationId=x.IntegrationId "
+        "AND q.ExternalId COLLATE Latin1_General_100_BIN2=x.ExternalId COLLATE Latin1_General_100_BIN2 "
+        "LEFT JOIN crm.Message original ON original.MessageId=q.MessageId AND original.Direction='outgoing' "
+        "LEFT JOIN crm_channels2.MessageRoute ownRoute ON ownRoute.InstitutionId=q.InstitutionId "
+        "AND ownRoute.IntegrationId=q.IntegrationId AND ownRoute.IdentityId=q.IdentityId "
+        "AND ownRoute.MessageId=q.MessageId AND ownRoute.QueueId=q.QueueId AND ownRoute.ActorKind IN('bot','human') "
+        "WHERE x.InstitutionId=? AND m.ConversationId=? AND m.Direction='outgoing' "
+        "AND JSON_VALUE(x.Payload,'$.meta_outgoing')='true' ORDER BY m.Sequence DESC,m.MessageId",
+        institution(settings), conversation)
+    if flags:
+        # Column names and all numbers are locally bounded; no DB value is logged.
+        totals = [sum(v[name] == 1 for v in flags) for name in
+                  ("ProviderId", "Accepted", "SameIdentity", "SameRoute", "SameConversation", "SameBody", "ExactEcho")]
+        logger.warning("meta_echo_diagnostic sampled=%d provider_id=%d accepted=%d identity=%d route=%d conversation=%d body=%d exact=%d",
+                       len(flags), *totals)
 
 
 def next_typing(settings, job, payload):
