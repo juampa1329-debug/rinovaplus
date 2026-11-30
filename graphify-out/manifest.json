@@ -600,14 +600,14 @@
     "semantic_hash": "4bb9760c31741dd1d9acebe6b19e0b96"
   },
   "backend/app/institutional/diagnostics.py": {
-    "mtime": 1796056500.2355075,
-    "ast_hash": "0f2ee58354e0e98934e8b9743a90a5f7",
-    "semantic_hash": "0f2ee58354e0e98934e8b9743a90a5f7"
+    "mtime": 1796058881.3621564,
+    "ast_hash": "cb10753d3b023bb310450db35fef8c52",
+    "semantic_hash": "cb10753d3b023bb310450db35fef8c52"
   },
   "frontend/src/institution/DiagnosticsWorkspace.tsx": {
-    "mtime": 1796056526.1805305,
-    "ast_hash": "05de38fdd23ba9f4b8d869c4737ed7c1",
-    "semantic_hash": "05de38fdd23ba9f4b8d869c4737ed7c1"
+    "mtime": 1796058943.9938793,
+    "ast_hash": "f86e810e4d415bf74aef51260dbeba0a",
+    "semantic_hash": "f86e810e4d415bf74aef51260dbeba0a"
   },
   "frontend/src/institution/InboxDelivery.tsx": {
     "mtime": 1795876494.2903638,
@@ -908,5 +908,50 @@
     "mtime": 1796057332.963561,
     "ast_hash": "229cd9f0b8f6796aaee94e1e0caf06d1",
     "semantic_hash": "229cd9f0b8f6796aaee94e1e0caf06d1"
+  },
+  "backend/app/institutional/prospect_import.py": {
+    "mtime": 1796056655.7854075,
+    "ast_hash": "4a8a9f5a80a9d979dbe1d8538e7e305c",
+    "semantic_hash": "4a8a9f5a80a9d979dbe1d8538e7e305c"
+  },
+  "backend/tests/test_prospect_import.py": {
+    "mtime": 1796056655.7854075,
+    "ast_hash": "0f1871fbc271e1a06f6d81a7b67b5a13",
+    "semantic_hash": "0f1871fbc271e1a06f6d81a7b67b5a13"
+  },
+  "backend/app/institutional/continuity_pilot.py": {
+    "mtime": 1796059175.7414021,
+    "ast_hash": "d37e542d1f268e05f0c1d0992fcc48b1",
+    "semantic_hash": "d37e542d1f268e05f0c1d0992fcc48b1"
+  },
+  "backend/tests/test_continuity_pilot.py": {
+    "mtime": 1796059176.214141,
+    "ast_hash": "8da4c125502f1b80e11a5b1ee436750e",
+    "semantic_hash": "8da4c125502f1b80e11a5b1ee436750e"
+  },
+  "frontend/src/institution/ContinuityPilot.tsx": {
+    "mtime": 1796058943.531829,
+    "ast_hash": "2f6efe17de55bd8acd816f8bc9c4fc61",
+    "semantic_hash": "2f6efe17de55bd8acd816f8bc9c4fc61"
+  },
+  "frontend/src/test/continuityPilot.test.tsx": {
+    "mtime": 1796059046.7339678,
+    "ast_hash": "688648cae182593df4ab09dfb259903b",
+    "semantic_hash": "688648cae182593df4ab09dfb259903b"
+  },
+  "backend/app/institutional/api.py": {
+    "mtime": 1796059175.2685502,
+    "ast_hash": "a87b14e2160f4c3acd300ce90910ec0e",
+    "semantic_hash": "a87b14e2160f4c3acd300ce90910ec0e"
+  },
+  "artifacts/live/crm-import-november-20261130.json": {
+    "mtime": 1796059221.5853612,
+    "ast_hash": "2584df3b30e37f87c89e2c6139783b94",
+    "semantic_hash": "2584df3b30e37f87c89e2c6139783b94"
+  },
+  "docs/adaptation/CRM_IMPORT_NOVEMBER_20261130.md": {
+    "mtime": 1796059221.5863612,
+    "ast_hash": "6709770f4ef6ec60ce32bc6e79bb7f09",
+    "semantic_hash": "6709770f4ef6ec60ce32bc6e79bb7f09"
   }
 }
