@@ -5,6 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import logging
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -134,7 +135,7 @@ def pilot(monkeypatch,env):
         return body,service.command(work_id,kind,body)
     work_id=work['id']
     return SimpleNamespace(service=service,id=work_id,command=command,store=store,calls=calls,fail=fail,env=env,choice=choice,pdf=pdf,proof=proof,
-                           quote=quote,assignment=assignment,order=order)
+                           quote=quote,assignment=assignment,order=order,real_request=real_request)
 
 
 def assigned(p):
@@ -152,6 +153,44 @@ def test_existing_order_lookup_and_pdf_use_only_get_and_preserve_uncertain_post(
     pdf=p.service.existing_order(p.id,p.order['orderId'],revision,401,501,pdf_version=p.order['pdf']['version'])
     assert pdf.body==p.pdf and p.store==before
     assert p.calls[count:]==[('GET','ConsultaOperacion.aspx'),('GET','ConsultaOperacion.aspx'),('GET','VolantePdf.aspx')]
+
+
+@pytest.mark.parametrize('path,code', [
+    ('idInscripcion','positive_integer_required'), ('idVolante','positive_integer_required'),
+    ('assignmentId','positive_integer_required'), ('installmentId','positive_integer_required'),
+    ('amountCop','positive_integer_required'), ('orderId','context_mismatch'),
+    ('conversationId','context_mismatch'), ('channelAccountId','context_mismatch'),
+    ('state','literal_mismatch'), ('currency','literal_mismatch'), ('pdf','object_required'),
+    ('pdf.mime','literal_mismatch'), ('pdf.endpoint','literal_mismatch'),
+    ('pdf.maximumBytes','literal_mismatch'), ('pdf.requiresBinding','true_required'),
+    ('pdf.sizeBytes','size_out_of_range'), ('pdf.sha256','hex64_required'), ('pdf.version','hash_mismatch'),
+])
+def test_existing_order_diagnostic_never_logs_source_values(pilot,caplog,path,code):
+    p=pilot;assigned(p);before=deepcopy(p.store)
+    data={**deepcopy(p.order),'conversationId':p.proof['conversationId'],'channelAccountId':p.proof['channelAccountId']}
+    target=data
+    keys=path.split('.')
+    for key in keys[:-1]:target=target[key]
+    target[keys[-1]]='PRIVATE SOURCE VALUE private@example.invalid'
+    def response(request):
+        assert request.method=='GET'
+        return httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':data})
+    request={**journey.payload(p.store['sf',p.id]['private']),'orderId':p.order['orderId']}
+    with caplog.at_level(logging.WARNING),pytest.raises(HTTPException,match='siie_finance_invalid_response'):
+        p.real_request('existing_order',request,p.env,transport=httpx.MockTransport(response))
+    records=[r.getMessage() for r in caplog.records if r.name==client.__name__]
+    assert records==[f'siie_existing_order_invalid_field field=data.{path} code={code}']
+    assert 'PRIVATE' not in caplog.text and 'private@example.invalid' not in caplog.text
+    assert p.order['orderId'] not in caplog.text and p.store==before
+
+
+@pytest.mark.parametrize('body,stage',[(b'not json','envelope'),(b'{"status":"ok","schemaVersion":1,"data":[]}','envelope')])
+def test_existing_order_malformed_envelope_logs_only_fixed_stage(pilot,caplog,body,stage):
+    p=pilot;assigned(p)
+    request={**journey.payload(p.store['sf',p.id]['private']),'orderId':p.order['orderId']}
+    with caplog.at_level(logging.WARNING),pytest.raises(HTTPException,match='siie_finance_invalid_response'):
+        p.real_request('existing_order',request,p.env,transport=httpx.MockTransport(lambda req:httpx.Response(200,content=body)))
+    assert [r.getMessage() for r in caplog.records if r.name==client.__name__]==[f'siie_existing_order_invalid_response stage={stage}']
 
 
 @pytest.mark.parametrize('field',['orderId','conversationId','channelAccountId','idInscripcion',

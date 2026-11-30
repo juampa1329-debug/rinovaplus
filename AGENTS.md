@@ -1,3 +1,7 @@
+## SIIE: consulta existente nativa y diagnóstico pendiente — 2026-11-30
+
+6f0edc2 backend healthy23:04:12UTC/rollout23:04:18UTC, nueva interfaz visible. Titular retoma piloto anterior al no estar equipoSIIE disponible para evento del segundo registro; nunca mezclar vínculos. GET existente con escriturasOFF devuelve siie_finance_invalid_response, campo todavía desconocido; pendiente original conservado/0PDFdescargados-enviados/0POSTSIIEnuevos. Diagnóstico preparado sólo rutas/códigos fijos sin valores/IDs/cuerpos;81backend incl20nuevas/RuffE9F pasan, error inicial arnés transport corregido. Falta despliegue diagnóstico y GET/log real. P23=0/9/demás aceptaciones conservados.
+
 
 ## SIIE: consulta de orden externa preparada; Instagram final pendiente — 2026-11-30
 

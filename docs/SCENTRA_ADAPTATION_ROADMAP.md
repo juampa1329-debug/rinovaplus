@@ -1293,3 +1293,5 @@ El titular solicita Sonnet4.6 principal y Sonnet5.5 respaldo, en lugar de genera
 
 Backend ouufzhjxijmn17jswcqqjgwm f528684 Success262s/healthy17:28:03UTC/rollout17:28:09; frontend mismo commit Success47s. Una preparación nativa confirmada, Inbox1registro simulado/Diagnósticos0envíosWhatsApp; espera más60s y chat prueba en IA. Entrada real solicitada al titular: continuación automática/entrega/Humano negativo/finalización del registro aún pendientes. 191 backend focalizadas solapadas incl17nuevas/4frontend/tipos/ESLintmodificado/RuffE9F/buildinstitucional pasan;21postmerge incl4hashgrafo, no suite completa verde. Informe CONTINUITY_LIVE_PILOT_20261130.md/evidencia agregada/grafo offline separados de memoriaCRM. P13/P19/P21 iniciales/P22 técnico3/5 comercial0/5/P23=0/9/P24 aceptación0/6 conservados, sin correos o apagados históricos.
 
+
+- SIIE 30Nov, corte posterior: consulta externa del piloto anterior publicada y GET nativo rechazado por validación de respuesta; diagnóstico acotado preparado, PDF todavía pendiente. Segundo registro espera su evento firmado, sin mezclar vínculos. P23=0/9 conservado.

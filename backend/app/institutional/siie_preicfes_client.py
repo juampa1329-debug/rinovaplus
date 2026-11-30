@@ -1,6 +1,7 @@
 """Current Pre-ICFES finance contract; no gateway, redirect or POST retry."""
 
 import hashlib
+import logging
 import re
 from datetime import datetime, timezone
 from uuid import UUID
@@ -20,6 +21,37 @@ CONTEXT = (*IDS, "bindingId", "conversationId", "channelAccountId")
 PDF_PATH = "Api/CRM/v1/PreIcfes/VolantePdf.aspx"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_PDF = 1048576
+logger = logging.getLogger(__name__)
+
+
+class ExistingOrderContractError(ValueError):
+    """Fixed schema path/code only; never preserve the received value."""
+    def __init__(self, path, code):
+        self.path, self.code = path, code
+        super().__init__()
+
+
+def existing_order_contract(data, payload):
+    """Diagnose this read without logging IDs, source bodies or unknown keys."""
+    def require(ok, path, code):
+        if not ok:
+            raise ExistingOrderContractError(path, code)
+    require(type(data) is dict, "data", "object_required")
+    for key in ("idInscripcion", "idVolante", "assignmentId", "installmentId", "amountCop"):
+        value = data.get(key)
+        require(type(value) is int and 1 <= value <= 2147483647, "data." + key, "positive_integer_required")
+    for key in ("idInscripcion", "orderId", "conversationId", "channelAccountId"):
+        require(data.get(key) == payload[key], "data." + key, "context_mismatch")
+    for key, expected in (("state", "issued"), ("currency", "COP")):
+        require(data.get(key) == expected, "data." + key, "literal_mismatch")
+    pdf = data.get("pdf")
+    require(type(pdf) is dict, "data.pdf", "object_required")
+    for key, expected in (("mime", "application/pdf"), ("endpoint", PDF_PATH), ("maximumBytes", MAX_PDF)):
+        require(type(pdf.get(key)) is type(expected) and pdf[key] == expected, "data.pdf." + key, "literal_mismatch")
+    require(pdf.get("requiresBinding") is True, "data.pdf.requiresBinding", "true_required")
+    require(type(pdf.get("sizeBytes")) is int and 1 <= pdf["sizeBytes"] <= MAX_PDF, "data.pdf.sizeBytes", "size_out_of_range")
+    require(type(pdf.get("sha256")) is str and HEX.fullmatch(pdf["sha256"]), "data.pdf.sha256", "hex64_required")
+    require(pdf.get("version") == pdf["sha256"], "data.pdf.version", "hash_mismatch")
 
 
 def plan_readiness(data):
@@ -108,6 +140,8 @@ def parameters(kind, values):
 
 
 def validate(kind, data, payload):
+    if kind == "existing_order":
+        existing_order_contract(data, payload)
     if not isinstance(data, dict):
         raise ValueError()
     if kind != "payment":
@@ -196,6 +230,7 @@ def request(kind, values, environment, *, pdf=None, transport=None):
     if not 32 <= len(token) <= 8192 or any(not 33 <= ord(c) <= 126 for c in token):
         raise HTTPException(409, "siie_credential_invalid")
     method = "POST" if kind in WRITES else "GET"
+    stage = "transport"
     try:
         with httpx.Client(timeout=httpx.Timeout(30, connect=5), trust_env=False,
                           follow_redirects=False, transport=transport) as client:
@@ -217,6 +252,7 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                         return {"state": "rejected" if code.endswith("rejected") else "uncertain", "http_status": response.status_code, "code": code}
                     raise HTTPException(429 if response.status_code == 429 else 502, code,
                         headers={"Retry-After": response.headers["Retry-After"]} if re.fullmatch(r"[0-9]{1,8}",response.headers.get("Retry-After","")) else None)
+                stage = "body"
                 raw = bytearray()
                 for chunk in response.iter_bytes():
                     raw.extend(chunk)
@@ -232,11 +268,13 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                             response.headers.get("X-Content-SHA256") != digest or response.headers.get("X-PDF-Version") != pdf["version"]):
                         raise ValueError()
                     return bytes(raw)
+                stage = "envelope"
                 value = strict_json(raw)
                 if (value.get("status") != "ok" or type(value.get("schemaVersion")) is not int or
                         value["schemaVersion"] != 1 or type(value.get("data")) is not dict):
                     raise ValueError()
                 data = value["data"]
+                stage = "data"
                 if kind == "operation":
                     if (data.get("state") != "confirmed" or data.get("requestId") != payload["requestId"] or
                             data.get("operation") != payload["operation"]):
@@ -251,7 +289,12 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                 return {"state": "confirmed", "data": data}
     except HTTPException:
         raise
+    except ExistingOrderContractError as error:
+        logger.warning("siie_existing_order_invalid_field field=%s code=%s", error.path, error.code)
+        raise HTTPException(502, "siie_finance_invalid_response") from None
     except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError, httpx.HTTPError):
+        if kind == "existing_order":
+            logger.warning("siie_existing_order_invalid_response stage=%s", stage)
         if method == "POST":
             return {"state": "uncertain", "code": "siie_finance_outcome_unknown"}
         raise HTTPException(502, "siie_finance_invalid_response") from None
