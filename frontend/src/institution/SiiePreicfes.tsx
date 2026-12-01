@@ -26,6 +26,7 @@ type Flow = {
   environment_current: boolean;
   binding_expired?: boolean;
   writes_enabled: boolean;
+  agent_enabled?: boolean;
   pending?: string;
   registration?: {
     studentName: string;
@@ -307,6 +308,45 @@ export function SiiePreicfes({
             · {work.registration?.periodLabel}
           </p>
           <p>Origen del trabajo: {work.environment.base_url}</p>
+          <p>
+            Gestión automática por IA:{" "}
+            {work.agent_enabled
+              ? "Habilitada para este trámite y chat"
+              : "Desactivada"}
+          </p>
+          <Button
+            variant="secondary"
+            disabled={
+              task.busy ||
+              !editable ||
+              !reviewed ||
+              !work.environment_current ||
+              !work.binding
+            }
+            onClick={() =>
+              void task.run(async () => {
+                setWork(
+                  await call<Flow>(`${prefix}/${work.id}/automation`, "POST", {
+                    revision: work.revision,
+                    enabled: !work.agent_enabled,
+                    reviewed: true,
+                  }),
+                );
+                setReviewed(false);
+              })
+            }
+          >
+            {work.agent_enabled
+              ? "Desactivar gestión del trámite por IA"
+              : "Habilitar gestión del trámite por IA"}
+          </Button>
+          <p>
+            La IA usa únicamente esta inscripción corroborada y su vínculo
+            WhatsApp. Solicita una elección expresa del plan y envía el PDF
+            validado por la cola del Inbox. Humano y No contactar detienen la
+            automatización. Las escrituras en SIIE conservan su interruptor
+            independiente.
+          </p>
           <Button
             variant="quiet"
             disabled={task.busy || !editable}

@@ -1,3 +1,9 @@
+## SIIE: volante nativo confirmado; automatización del agente en preparación — 2026-12-01
+
+Piloto ficticio existente: webhook recibido, vínculo HTTP200, una asignación financiada y una emisión HTTP200; PDF descargado/validado, escrituras finales OFF, pasarela/pagos0. Titular exige entrega automática por IA; no hubo envío manual al44. Referencias y PDF sólo protocolo privado. Reutilizar orden existente: no repetir inscripción, asignación o emisión.
+
+Worktree codex/siie-preicfes-agent conserva eb2e154 de coexistencia. Herramientas del worker para planes, elección expresa y volante, con grant administrativo por trámite/entorno/remitente, apagado por defecto. No herramienta de registro/pago. Cola bot existente; fences Humano/baja/lease/contexto y dedupe del PDF. Renovación automática de vínculo vencido rechazada por revisión automática y excluida. 422backend focalizadas/18frontend/tipos/ESLintmodificado/RuffE9F/build pasan; bundle histórico. Falta publicar, habilitar sólo piloto, entrada auténtica en IA y recibo de entrega. No inferir aceptación automática del panel o tests. P23=0/9 y otras fases conservadas. Informe/evidencia/grafo aislado SIIE_AGENT_AUTOMATION_20261201, separado de memoriaCRM. Sin DDL/seeds/correos/apagados.
+
 
 ## SIIE: consulta de orden externa preparada; Instagram final pendiente — 2026-11-30
 

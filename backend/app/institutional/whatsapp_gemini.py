@@ -378,7 +378,11 @@ def dispatch_authorized(c, settings, job, payload):
                 c.execute("UPDATE crm_channels2.ProviderOperation SET ResultMetadata=? WHERE InstitutionId=? AND OperationId=? AND Status='confirmed'",
                           json.dumps(data), institution(settings), payload["automationId"])
             raise HTTPException(409, "gemini_reply_context_changed")
-    voice_audio.authorize_dispatch(c, settings, data, payload)
+    if data.get("siie_document"):
+        from app.institutional.siie_agent import authorize_dispatch
+        authorize_dispatch(c, settings, data, payload)
+    else:
+        voice_audio.authorize_dispatch(c, settings, data, payload)
 
 
 def reply_context(c, settings, data, source_value):
@@ -473,7 +477,8 @@ def reply_context(c, settings, data, source_value):
             result["fingerprint"] = grounded_replies.digest(
                 [result["fingerprint"], result["system"], profile.model_dump()]
             )
-    return result
+    from app.institutional import siie_agent
+    return siie_agent.enrich(result, siie_agent.snapshot(c, settings, data))
 
 
 def finish(c, settings, operation, state, code, data, lease=None):
@@ -671,6 +676,7 @@ class Worker:
         observations = []
         no_reply = False
         processing_deadline = monotonic() + 240
+        finance_active = False
 
         def before_attempt():
             if monotonic() >= processing_deadline - 30:
@@ -692,10 +698,15 @@ class Worker:
                 _, latest_context, _ = source(c, settings, integration, data)
                 if model_config(c, settings, data)[2] != binding:
                     raise HTTPException(409, "gemini_whatsapp_model_changed")
-                if (
-                    reply_context(c, settings, data, latest_context)["fingerprint"]
-                    != grounded["fingerprint"]
-                ):
+                checked = reply_context(c, settings, data, latest_context)
+                if finance_active:
+                    # This tool can update only the granted SIIE workflow. All
+                    # other context components, model, input and epoch stay fenced.
+                    if (checked.get("siie_tool_context", {}).get("flow_id") != grounded["siie_tool_context"]["flow_id"]
+                            or {k:v for k,v in checked["components"].items() if k != "tramite_preicfes_verificado"}
+                            != {k:v for k,v in grounded["components"].items() if k != "tramite_preicfes_verificado"}):
+                        raise HTTPException(409, "gemini_reply_context_changed")
+                elif checked["fingerprint"] != grounded["fingerprint"]:
                     raise HTTPException(409, "gemini_reply_context_changed")
             if len(active) > 1 and not active[1]:
                 from app.institutional.processing_lease import renew
@@ -795,6 +806,42 @@ class Worker:
             ) if result is not None else {}
             observations = raw.get("crm_observations", [])
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
+            from app.institutional import siie_agent
+            action = siie_agent.requested(raw, grounded.get("siie_tool_context"))
+            if action != "ninguna":
+                before_attempt()
+                finance_active = True
+                service = siie_agent.AgentFinance(settings, grounded["siie_tool_context"], operation, lease, data, before_attempt)
+                try:
+                    with transaction(settings, anonymous=True) as c:
+                        _, tool_incoming, _ = source(c, settings, integration, data)
+                    outcome = siie_agent.invoke(service, action, tool_incoming["Body"])
+                    if outcome.get("pdf"):
+                        document = siie_agent.store_pdf(service, outcome)
+                        if document.get("already_queued"):
+                            data["siie_needs_review"] = True
+                            generated = "Ese volante ya tiene un envío registrado en esta conversación. Revisaremos su estado antes de volver a enviarlo."
+                        else:
+                            data["siie_document"] = document
+                            generated = outcome["text"]
+                    else:
+                        generated = outcome["text"]
+                    data["siie_tool_action"] = action
+                    no_reply = False
+                except HTTPException as error:
+                    # Keep uncertain intents and report a real pending review,
+                    # never repeat a POST or let the model invent a receipt.
+                    if error.detail in {"gemini_whatsapp_control_or_history_changed", "gemini_whatsapp_claim_changed",
+                            "gemini_reply_context_changed", "contact_opted_out", "siie_agent_permission_required"}:
+                        raise
+                    data["siie_needs_review"] = True
+                    generated = "Tu inscripción sigue registrada. No pude completar el volante con una confirmación válida de SIIE; dejé el trámite para revisión, sin repetir la inscripción ni realizar pagos."
+                    no_reply = False
+                before_attempt()
+                with transaction(settings, anonymous=True) as c:
+                    _, current_source, _ = source(c, settings, integration, data)
+                    grounded = reply_context(c, settings, data, current_source)
+                finance_active = False
         except AiError as error:
             known_response = error.code in {"language_reply_truncated", "language_reply_incomplete",
                 "language_reply_invalid_contract", "language_backup_invalid_response"}
@@ -840,13 +887,13 @@ class Worker:
                 before_attempt,
                 incoming_voice=bool(grounded.get("input_audio", {}).get("voice")),
                 selected_profile=grounded.get("voice_profile_id", ""),
-            )
+            ) if not data.get("siie_document") else (None, "siie_document_delivery")
             try:
                 parts = reply_delivery.plan(
                     generated,
                     delivery_options,
                     data.get("channel", "whatsapp"),
-                    audio=bool(audio),
+                    audio=bool(audio or data.get("siie_document")),
                 )
             except HTTPException as error:
                 state, code = "failed", error.detail
@@ -883,7 +930,7 @@ class Worker:
                            getattr(error, "code", None) or error.detail)
                 return True
             reply = parts[0]["id"] if parts else None
-            handoff_task = str(uuid5(UUID(str(operation)), "admissions-handoff")) if not reply and not no_reply else None
+            handoff_task = str(uuid5(UUID(str(operation)), "admissions-handoff")) if (not reply and not no_reply) or data.get("siie_needs_review") else None
             if not finish(
                 c,
                 settings,
@@ -941,6 +988,8 @@ class Worker:
                         body,
                     )
                     media_id = (
+                        siie_agent.attach(c, settings, item, data, reply_id, data["siie_document"])
+                        if data.get("siie_document") else
                         voice_audio.attach(c, settings, item, data, reply_id, audio)
                         if audio
                         else None
@@ -986,6 +1035,12 @@ class Worker:
                     "WHERE ConversationId=?",
                     data["conversation"],
                 )
+                if data.get("siie_needs_review"):
+                    c.execute("INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
+                        "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
+                        "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
+                        handoff_task, institution(settings), data["conversation"], "Revisar volante PRE-ICFES pendiente en SIIE",
+                        institution(settings), handoff_task)
             c.execute(
                 "UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1"
             )

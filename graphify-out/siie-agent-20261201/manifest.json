@@ -1,0 +1,82 @@
+{
+  "backend/app/institutional/siie_agent.py": {
+    "mtime": 1796157695.3913395,
+    "ast_hash": "72d6a51f801b13be32aa68ff7785bea2",
+    "semantic_hash": "72d6a51f801b13be32aa68ff7785bea2"
+  },
+  "backend/app/institutional/siie_preicfes.py": {
+    "mtime": 1796156857.368025,
+    "ast_hash": "74b1ca4c4abb09d088f40fb569803ad8",
+    "semantic_hash": "74b1ca4c4abb09d088f40fb569803ad8"
+  },
+  "backend/app/institutional/siie_preicfes_client.py": {
+    "mtime": 1796156541.5665507,
+    "ast_hash": "ede6121cbd2f8aaf57da653e47ac2fe3",
+    "semantic_hash": "ede6121cbd2f8aaf57da653e47ac2fe3"
+  },
+  "backend/app/institutional/siie_records.py": {
+    "mtime": 1796156541.5675507,
+    "ast_hash": "6ba6b1a3746fc1dff09a4d569452d4f3",
+    "semantic_hash": "6ba6b1a3746fc1dff09a4d569452d4f3"
+  },
+  "backend/app/institutional/grounded_replies.py": {
+    "mtime": 1796157002.9318018,
+    "ast_hash": "bb3fd7b65fa1f6261e891fb095c11577",
+    "semantic_hash": "bb3fd7b65fa1f6261e891fb095c11577"
+  },
+  "backend/app/institutional/whatsapp_gemini.py": {
+    "mtime": 1796157533.5510187,
+    "ast_hash": "25dcafd6e3b6e420304c31402aaa0f0b",
+    "semantic_hash": "25dcafd6e3b6e420304c31402aaa0f0b"
+  },
+  "backend/app/institutional/channel_outbox.py": {
+    "mtime": 1796156541.5365508,
+    "ast_hash": "e969f41eec998ff4418addb201bbabea",
+    "semantic_hash": "e969f41eec998ff4418addb201bbabea"
+  },
+  "backend/app/institutional/channel_media.py": {
+    "mtime": 1796156541.5355506,
+    "ast_hash": "2bb8d4178da4be5c60dbecfb8a738ed1",
+    "semantic_hash": "2bb8d4178da4be5c60dbecfb8a738ed1"
+  },
+  "backend/tests/test_siie_agent.py": {
+    "mtime": 1796157695.3913395,
+    "ast_hash": "669e568e060469b94eac2e7855894689",
+    "semantic_hash": "669e568e060469b94eac2e7855894689"
+  },
+  "backend/tests/test_siie_environment_finance.py": {
+    "mtime": 1796156541.7435522,
+    "ast_hash": "7e7c6b98cd36ca3ad485ebad8a8d2ee8",
+    "semantic_hash": "7e7c6b98cd36ca3ad485ebad8a8d2ee8"
+  },
+  "backend/tests/test_grounded_social_replies.py": {
+    "mtime": 1796156541.7235515,
+    "ast_hash": "fa1c61ab2d02df197f784412eedb984d",
+    "semantic_hash": "fa1c61ab2d02df197f784412eedb984d"
+  },
+  "frontend/src/institution/SiiePreicfes.tsx": {
+    "mtime": 1796157364.6317813,
+    "ast_hash": "bc0cd070c8d2b20f3435d1cbeda261e0",
+    "semantic_hash": "bc0cd070c8d2b20f3435d1cbeda261e0"
+  },
+  "frontend/src/institution/SiiePreicfes.test.tsx": {
+    "mtime": 1796157364.657783,
+    "ast_hash": "f0b64c798bedfcbda3153bbe53962eb1",
+    "semantic_hash": "f0b64c798bedfcbda3153bbe53962eb1"
+  },
+  "backend/tools/siie_agent_graph.py": {
+    "mtime": 1796157695.3913395,
+    "ast_hash": "64215dc6f8c168b8ebaa13c943be8677",
+    "semantic_hash": "64215dc6f8c168b8ebaa13c943be8677"
+  },
+  "artifacts/live/siie-agent-automation-20261201.json": {
+    "mtime": 1796157654.2309544,
+    "ast_hash": "6cfe58c9459200b5501d146ffc2221bc",
+    "semantic_hash": "6cfe58c9459200b5501d146ffc2221bc"
+  },
+  "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md": {
+    "mtime": 1796157654.7639532,
+    "ast_hash": "ceb5a9cf9e15327f63412b1035ca5717",
+    "semantic_hash": "ceb5a9cf9e15327f63412b1035ca5717"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "snapshot_note": "SIIE agent scoped provenance; not CRM memory or live delivery acceptance.",
+  "sources": {
+    "artifacts/live/siie-agent-automation-20261201.json": {
+      "sha256": "f60c9a46fa9682d51025c5e7efcbde291c5b6fca63ddd61f6a695d978d06eea4",
+      "lines": 57,
+      "kind": "semantic"
+    },
+    "backend/app/institutional/channel_media.py": {
+      "sha256": "044c3adac44268f9d9efaf9dca72f0ef1a78787bcf7a42be0aac086339441b1f",
+      "lines": 509,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_outbox.py": {
+      "sha256": "8ea39e7eff7377c11b595b90bb4177b46fd5dea6f8146bceaf5526e7715fe8cc",
+      "lines": 968,
+      "kind": "code"
+    },
+    "backend/app/institutional/grounded_replies.py": {
+      "sha256": "02473750034e36838af99503998f4274b1e5f7132f92fd53e82c5af12635e3e4",
+      "lines": 371,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_agent.py": {
+      "sha256": "5c2502d83e5800bf7244f0450b2473658b94af574b9f5365db597094a2a0ee54",
+      "lines": 454,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_preicfes.py": {
+      "sha256": "9e5d50fee7badd0e89f648a8aa3773f6db4419857c8a473eb27fc88b58e3d787",
+      "lines": 517,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_preicfes_client.py": {
+      "sha256": "5c5ccc36758ef4aa547f290d968622ae3c2c8c51facef6969748058aa8642f92",
+      "lines": 391,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_records.py": {
+      "sha256": "d64df637d8835fca3e214418ed558fb6cfb50b702508a7cbd41e227303708296",
+      "lines": 105,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_gemini.py": {
+      "sha256": "76c058a1dcba38da9d38c066b3440accd4e2f27023a4145272550519b21dfb11",
+      "lines": 1077,
+      "kind": "code"
+    },
+    "backend/tests/test_grounded_social_replies.py": {
+      "sha256": "f72a12a5f70d6c664d7e06bc67732ef33cdee44baca82e1aaa6add4804718cfa",
+      "lines": 581,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_agent.py": {
+      "sha256": "87bbb9e9afb6856f5a68cc3a42d8fc7e63c21ed2a271bffc41cc132421e5b392",
+      "lines": 560,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_environment_finance.py": {
+      "sha256": "43f7b2cb430e01d794af5b2e8da314bfd1329214b04a0763252c1e451d50e4e0",
+      "lines": 617,
+      "kind": "code"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "backend/tools/siie_agent_graph.py": {
+      "sha256": "733416d4863b469cd4f37354e7a995e3a6072988ab8d0665a7218a2bca010bfd",
+      "lines": 107,
+      "kind": "code"
+    },
+    "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md": {
+      "sha256": "da97b5ad3d89b8d901beff9a91514d9338b558a8d4a97a7ff7c614867b709f4b",
+      "lines": 33,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261201-02.json": {
+      "sha256": "4ad47ca9d402d4ed8ddaea520cb8b566d90d0af628cf9d5f31dcb19b14f52d2d",
+      "lines": 32,
+      "kind": "build_input"
+    },
+    "frontend/src/institution/SiiePreicfes.test.tsx": {
+      "sha256": "18196f392a075c6f0f6e880139f1696d9018374c07096456da91ef7d0471ca18",
+      "lines": 413,
+      "kind": "code"
+    },
+    "frontend/src/institution/SiiePreicfes.tsx": {
+      "sha256": "44afe26aa49463c082b343b6f70354a0f345be47ca3001aff801c08146400747",
+      "lines": 836,
+      "kind": "code"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261201-02.json"
+  ],
+  "counts": {
+    "semantic_sources": 2,
+    "code_sources": 14,
+    "semantic_nodes": 2,
+    "semantic_edges": 0,
+    "ast_nodes": 240,
+    "ast_edges": 756,
+    "literal_code_references": 7,
+    "raw_edges": 763,
+    "nodes": 242,
+    "edges": 575,
+    "communities": 12
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 184,
+    "excluded_self_loop_edges": 0,
+    "dangling_by_relation": {
+      "imports": 42,
+      "imports_from": 142
+    },
+    "duplicate_pair_groups": 2,
+    "compacted_parallel_edges": 4,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 0
+  },
+  "input_fingerprint": "2a9e9d30dc5d8c96cb196162991dc0d55df83a4766e9b3760457728ada1755a4",
+  "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L295"
+        },
+        {
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L296"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L241"
+        },
+        {
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L244"
+        },
+        {
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L245"
+        },
+        {
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L246"
+        }
+      ]
+    }
+  ],
+  "graph_sha256": "d7af1b67268e6a36f06ea0dedb250554f967f1b78b153c308cc08d9a640421e8",
+  "graphify_version": "0.9.36",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "5fe9ec3032713cd1c8f8be7cd367a348a948b9031b82f19ee28aa97763ebbcd6"
+}

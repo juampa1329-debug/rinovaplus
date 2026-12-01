@@ -12,6 +12,42 @@ const environment = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it("enables the agent only for the reviewed existing workflow without issuing or sending a document", async () => {
+  const work = {
+    id: "fixture",
+    revision: 9,
+    state: "confirmed",
+    environment,
+    environment_current: true,
+    writes_enabled: false,
+    agent_enabled: false,
+    binding: { bindingId: "bound", expiresAtUtc: "2099-01-01T00:00:00Z" },
+  };
+  mock.call
+    .mockResolvedValueOnce(work)
+    .mockResolvedValueOnce({ ...work, revision: 10, agent_enabled: true });
+  render(<SiiePreicfes environment={environment} editable />);
+  fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+    target: { value: "fixture" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+  const enable = await screen.findByRole("button", {
+    name: "Habilitar gestión del trámite por IA",
+  });
+  expect(enable).toBeDisabled();
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(enable);
+  await screen.findByRole("button", {
+    name: "Desactivar gestión del trámite por IA",
+  });
+  expect(mock.call.mock.calls[1]).toEqual([
+    "siie-registration/preicfes/fixture/automation",
+    "POST",
+    { revision: 9, enabled: true, reviewed: true },
+  ]);
+  expect(mock.call).toHaveBeenCalledTimes(2);
+});
+
 it("queries an externally issued order with writes off without settling or repeating the pending POST", async () => {
   const work = {
     id: "fixture",
@@ -35,18 +71,16 @@ it("queries an externally issued order with writes off without settling or repea
       },
     },
   };
-  mock.call
-    .mockResolvedValueOnce(work)
-    .mockResolvedValueOnce({
-      revision: 9,
-      pending_unchanged: true,
-      order: {
-        orderId: "existing-order",
-        idVolante: 501,
-        amountCop: 220000,
-        pdf: { version: "a".repeat(64) },
-      },
-    });
+  mock.call.mockResolvedValueOnce(work).mockResolvedValueOnce({
+    revision: 9,
+    pending_unchanged: true,
+    order: {
+      orderId: "existing-order",
+      idVolante: 501,
+      amountCop: 220000,
+      pdf: { version: "a".repeat(64) },
+    },
+  });
   render(<SiiePreicfes environment={environment} editable />);
   fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
     target: { value: "fixture" },

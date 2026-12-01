@@ -1,0 +1,33 @@
+# PRE-ICFES: herramientas del agente y entrega del volante
+
+El panel de RinovaPlus permitió verificar un evento real de una inscripción ficticia ya existente, su vínculo WhatsApp, una asignación financiada y una emisión por el abono inicial. Las tres operaciones financieras quedaron confirmadas con HTTP 200. Se descargó un PDF de una página, con el documento ficticio y el importe esperado. Las escrituras se desactivaron al terminar; no se hicieron pagos. Las referencias nominales y el SHA del PDF permanecen en el protocolo privado del piloto.
+
+Ese recorrido desde el panel no prueba automatización. El titular aclaró que el agente de RinovaPlus debe resolverlo sin que Codex escriba o adjunte manualmente en su chat. No se envió el PDF manualmente. Este cambio conecta las herramientas al worker real de respuestas.
+
+## Alcance y autoridad
+
+Un administrador puede habilitar la gestión por IA de un trámite ya corroborado y con vínculo WhatsApp confirmado. Se exige permiso settings.webhooks.write, confirmación reciente, revisión del trabajo y su versión. La autorización se guarda cifrada, ligada a inscripción, entorno y remitente exactos. No se pueden habilitar dos trámites para el mismo chat. Los demás trámites y canales siguen sin herramientas financieras. Esta versión no crea inscripciones ni resuelve automáticamente vínculos de identidad ambiguos.
+
+El agente recibe hechos financieros acotados de SIIE y las acciones disponibles, sin documento, teléfono ni identificadores internos. Conserva el modelo activo, las skills, la memoria y el resto del contexto. La respuesta estructurada puede solicitar consultar planes, elegir contado, elegir financiado o enviar el volante. La etiqueta del modelo no concede autoridad: el backend vuelve a validar la entrada auténtica, su identidad, la cuenta, el control IA, el epoch, la ventana vigente, las bajas y el lease de generación.
+
+La elección financiera necesita una manifestación expresa en el texto actual. No se asigna un plan porque el modelo lo infiera de una pregunta, un mensaje citado o una imagen. Una asignación existente no cambia automáticamente. Las escrituras conservan el interruptor independiente de SIIE; descargar un PDF ya emitido no necesita reactivarlas. La renovación automática de un vínculo vencido fue rechazada por revisión automática y se excluyó: ese caso pasa a revisión.
+
+## Ejecución y entrega
+
+Se reutiliza el servicio financiero y su diario cifrado. Las intenciones se guardan antes de cualquier POST, con referencias estables. Un resultado incierto se consulta por GET; nunca se repite a ciegas ni se borra por un 404. Para el volante se utiliza la primera cuota del plan confirmado, sin importes o fechas propuestos por el modelo. Un volante existente se descarga, sin emitir otro.
+
+El adaptador conserva las verificaciones de entorno, cuatro referencias, vínculo, asignación, cuota, importe, MIME, longitud, cabecera PDF, SHA-256 y versión. Después se inspecciona y registra como adjunto privado del mismo chat. El worker sustituye la promesa del modelo por el resultado real de la herramienta y pone un solo mensaje con PDF en la cola habitual. El origen queda como IA, no como envío humano de Codex. No se convierte el documento en una nota de voz.
+
+El despacho conserva sus verificaciones de control, cuenta, identidad, historial y contexto. Si el usuario pasa a Humano antes del envío, éste se detiene. El mismo documento ya asociado a una salida no se vuelve a encolar; se deja una tarea de revisión. Una falla financiera también deja una respuesta explicativa y una tarea, conservando la operación pendiente.
+
+## Verificación y pendientes
+
+Las pruebas aisladas ejercitan el servicio y adaptador reales con HTTP simulado para contado y financiado, asignación única, emisión única, recuperación de inciertos, rechazo sin replay, PDF alterado, interruptor de escrituras, cambios de plan y vínculo vencido. El worker real se comprueba con una salida estructurada: ejecuta la herramienta, conserva su resultado, adjunta el PDF, crea una única salida bot y rechaza el despacho tras pasar a Humano. El panel sólo guarda una autorización revisada, sin emitir o enviar por ese botón.
+
+Pasaron 422 pruebas focalizadas de backend, incluidas 31 del agente, y 18 de frontend. Tipos, ESLint modificado, Ruff E9/F y compilación institucional pasan. La compilación mantiene el aviso anterior de tamaño de bundle. No se declara la suite completa verde.
+
+El ensayo productivo automático necesita publicar esta versión, habilitar solamente el trámite del participante, poner sólo ese chat en IA y recibir una entrada auténtica nueva. El mensaje anterior «Mi volante» llegó en Humano y no se reprocesa artificialmente. Se debe observar la salida y el recibo del proveedor antes de declarar entrega. La pasarela y los pagos quedan fuera del alcance.
+
+Fuentes: `backend/app/institutional/siie_agent.py`, `backend/app/institutional/siie_preicfes.py`, `backend/app/institutional/whatsapp_gemini.py`, `backend/app/institutional/grounded_replies.py` y `frontend/src/institution/SiiePreicfes.tsx`. Pruebas: `backend/tests/test_siie_agent.py` y `frontend/src/institution/SiiePreicfes.test.tsx`.
+
+P23 conserva su aceptación pendiente; no se declara 100 % por una emisión desde el panel o por pruebas unitarias. Las aceptaciones anteriores de P13/P19/P21, P22 técnico 3/5 y comercial 0/5 y P24 0/6 se conservan. La evidencia agregada está en `artifacts/live/siie-agent-automation-20261201.json`. El grafo offline de este alcance conserva los snapshots históricos y no sustituye la memoria CRM.

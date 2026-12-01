@@ -1,0 +1,444 @@
+{
+  "communities": {
+    "0": [
+      "backend_app_institutional_siie_agent",
+      "backend_app_institutional_siie_agent_agentfinance",
+      "backend_app_institutional_siie_agent_agentfinance_actor",
+      "backend_app_institutional_siie_agent_agentfinance_init",
+      "backend_app_institutional_siie_agent_agentfinance_request",
+      "backend_app_institutional_siie_agent_agentfinance_tx",
+      "backend_app_institutional_siie_agent_attach",
+      "backend_app_institutional_siie_agent_check_grant",
+      "backend_app_institutional_siie_agent_enrich",
+      "backend_app_institutional_siie_agent_explicit_mode",
+      "backend_app_institutional_siie_agent_granted_flows",
+      "backend_app_institutional_siie_agent_invoke",
+      "backend_app_institutional_siie_agent_rationale_1",
+      "backend_app_institutional_siie_agent_rationale_143",
+      "backend_app_institutional_siie_agent_rationale_209",
+      "backend_app_institutional_siie_agent_requested",
+      "backend_app_institutional_siie_agent_require_confirmed",
+      "backend_app_institutional_siie_agent_store_pdf",
+      "backend_tests_test_siie_agent",
+      "backend_tests_test_siie_agent_py_fixture",
+      "backend_tests_test_siie_agent_py_parametrize",
+      "backend_tests_test_siie_agent_rationale_1",
+      "backend_tests_test_siie_agent_test_agent_chooses_assigns_emits_and_downloads_without_registration_or_payment",
+      "backend_tests_test_siie_agent_test_existing_plan_cannot_be_changed_by_model_or_new_request",
+      "backend_tests_test_siie_agent_test_expired_binding_requires_review_without_automatic_renewal",
+      "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
+      "backend_tests_test_siie_agent_test_grant_lookup_is_bounded_and_portable",
+      "backend_tests_test_siie_agent_test_lease_loss_stops_tools_before_source_io",
+      "backend_tests_test_siie_agent_test_model_cannot_authorize_financing_without_explicit_choice",
+      "backend_tests_test_siie_agent_test_model_has_no_arbitrary_or_ungranted_action",
+      "backend_tests_test_siie_agent_test_pdf_integrity_error_never_returns_a_document",
+      "backend_tests_test_siie_agent_test_rejected_order_does_not_automatically_repeat_post",
+      "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
+      "backend_tests_test_siie_agent_test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids",
+      "backend_tests_test_siie_agent_test_uncertain_assignment_queries_original_instead_of_posting_again",
+      "backend_tests_test_siie_agent_test_unknown_operation_stays_pending_without_any_new_write",
+      "backend_tests_test_siie_agent_test_worker_tool_uses_same_human_optout_account_fences_before_source_io",
+      "backend_tests_test_siie_agent_test_write_switch_remains_mandatory_but_existing_pdf_can_be_read_with_it_off",
+      "backend_tests_test_siie_agent_tool",
+      "backend_tests_test_siie_environment_finance_env",
+      "backend_tests_test_siie_environment_finance_py_fixture"
+    ],
+    "1": [
+      "backend_app_institutional_siie_preicfes_payload",
+      "backend_tests_test_siie_environment_finance",
+      "backend_tests_test_siie_environment_finance_assigned",
+      "backend_tests_test_siie_environment_finance_py_parametrize",
+      "backend_tests_test_siie_environment_finance_rationale_1",
+      "backend_tests_test_siie_environment_finance_test_assignment_rejects_invalid_or_missing_payment_confirmation",
+      "backend_tests_test_siie_environment_finance_test_bad_pdf_never_downloads_and_does_not_confirm_payment",
+      "backend_tests_test_siie_environment_finance_test_blocked_source_readiness_removes_old_quote_and_never_assigns_it",
+      "backend_tests_test_siie_environment_finance_test_direct_order_and_recovery_validator_reject_invalid_scope_or_voucher_id",
+      "backend_tests_test_siie_environment_finance_test_disabled_writes_never_enter_transport",
+      "backend_tests_test_siie_environment_finance_test_existing_assignment_reports_payment_not_evaluated",
+      "backend_tests_test_siie_environment_finance_test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding",
+      "backend_tests_test_siie_environment_finance_test_existing_order_diagnostic_never_logs_source_values",
+      "backend_tests_test_siie_environment_finance_test_existing_order_download_rejects_stale_revision_pdf_and_sender_before_returning_data",
+      "backend_tests_test_siie_environment_finance_test_existing_order_lookup_and_pdf_use_only_get_and_preserve_uncertain_post",
+      "backend_tests_test_siie_environment_finance_test_existing_order_malformed_envelope_logs_only_fixed_stage",
+      "backend_tests_test_siie_environment_finance_test_existing_order_must_match_verified_flow_and_exact_reviewed_installment",
+      "backend_tests_test_siie_environment_finance_test_existing_order_rejects_partial_context_echo",
+      "backend_tests_test_siie_environment_finance_test_existing_pdf_never_reaches_browser_if_sender_changes_during_source_download",
+      "backend_tests_test_siie_environment_finance_test_expired_binding_can_renew_without_losing_uncertain_assignment",
+      "backend_tests_test_siie_environment_finance_test_financed_plan_and_initial_installment_use_source_ids_without_cash_request",
+      "backend_tests_test_siie_environment_finance_test_full_registration_binding_choice_assignment_order_and_verified_pdf",
+      "backend_tests_test_siie_environment_finance_test_invalid_base_rejected_before_transport",
+      "backend_tests_test_siie_environment_finance_test_local_catalog_mapping_checks_full_environment_and_parses_pg",
+      "backend_tests_test_siie_environment_finance_test_local_opt_in_never_allows_other_http_origins_or_paths",
+      "backend_tests_test_siie_environment_finance_test_loopback_http_requires_explicit_local_rinova_origin",
+      "backend_tests_test_siie_environment_finance_test_missing_original_order_never_authorizes_or_creates_a_new_order",
+      "backend_tests_test_siie_environment_finance_test_only_central_base_selects_the_entire_client",
+      "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
+      "backend_tests_test_siie_environment_finance_test_order_with_amount_mismatch_keeps_original_intent_until_reconciled",
+      "backend_tests_test_siie_environment_finance_test_original_order_review_requires_same_work_environment_assignment_and_live_binding",
+      "backend_tests_test_siie_environment_finance_test_pending_test_work_never_uses_production_base",
+      "backend_tests_test_siie_environment_finance_test_plan_readiness_never_coerces_invalid_flags_or_copies_source_text",
+      "backend_tests_test_siie_environment_finance_test_plan_requires_ready_configuration_and_explicit_choice",
+      "backend_tests_test_siie_environment_finance_test_rejected_order_query_recovers_original_without_another_write_and_preserves_rejection",
+      "backend_tests_test_siie_environment_finance_test_revoked_authority_preserves_receipt_without_exposing_result",
+      "backend_tests_test_siie_environment_finance_test_saved_operations_show_rejected_order_without_replaying_or_leaking_payload",
+      "backend_tests_test_siie_environment_finance_test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity",
+      "backend_tests_test_siie_environment_finance_test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers",
+      "backend_tests_test_siie_environment_finance_test_unknown_pending_operation_stays_pending_when_source_explicitly_reports_missing"
+    ],
+    "2": [
+      "backend_app_institutional_siie_preicfes_finance",
+      "backend_app_institutional_siie_preicfes_finance_actor",
+      "backend_app_institutional_siie_preicfes_finance_agent_permission",
+      "backend_app_institutional_siie_preicfes_finance_command",
+      "backend_app_institutional_siie_preicfes_finance_existing_order",
+      "backend_app_institutional_siie_preicfes_finance_init",
+      "backend_app_institutional_siie_preicfes_finance_operations",
+      "backend_app_institutional_siie_preicfes_finance_pdf",
+      "backend_app_institutional_siie_preicfes_finance_prepare",
+      "backend_app_institutional_siie_preicfes_finance_query",
+      "backend_app_institutional_siie_preicfes_finance_read",
+      "backend_app_institutional_siie_preicfes_finance_recent",
+      "backend_app_institutional_siie_preicfes_finance_reconcile",
+      "backend_app_institutional_siie_preicfes_finance_request",
+      "backend_app_institutional_siie_preicfes_finance_review_order",
+      "backend_app_institutional_siie_preicfes_finance_settle",
+      "backend_app_institutional_siie_preicfes_finance_tx",
+      "backend_app_institutional_siie_preicfes_flow",
+      "backend_app_institutional_siie_preicfes_live",
+      "backend_app_institutional_siie_preicfes_order_amount_matches",
+      "backend_app_institutional_siie_preicfes_rationale_127",
+      "backend_app_institutional_siie_preicfes_rationale_179",
+      "backend_app_institutional_siie_preicfes_rationale_203",
+      "backend_app_institutional_siie_preicfes_rationale_429",
+      "backend_app_institutional_siie_preicfes_sender",
+      "backend_app_institutional_siie_preicfes_validate_recovery",
+      "backend_tests_test_siie_environment_finance_pilot",
+      "httpexception"
+    ],
+    "3": [
+      "backend_app_institutional_grounded_replies",
+      "backend_app_institutional_grounded_replies_context",
+      "backend_app_institutional_grounded_replies_parse",
+      "backend_app_institutional_grounded_replies_rationale_1",
+      "backend_app_institutional_grounded_replies_redact",
+      "backend_app_institutional_grounded_replies_request_body",
+      "backend_tests_test_grounded_social_replies",
+      "backend_tests_test_grounded_social_replies_py_parametrize",
+      "backend_tests_test_grounded_social_replies_result",
+      "backend_tests_test_grounded_social_replies_test_composed_global_prompt_is_not_duplicated_in_private_reply",
+      "backend_tests_test_grounded_social_replies_test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory",
+      "backend_tests_test_grounded_social_replies_test_generated_array_is_a_contract_failure_not_an_unknown_result",
+      "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context",
+      "backend_tests_test_grounded_social_replies_test_generated_public_reply_must_match_the_confirmed_operation",
+      "backend_tests_test_grounded_social_replies_test_generated_replies_are_not_limited_to_greetings",
+      "backend_tests_test_grounded_social_replies_test_human_control_only_allows_explicit_reviewed_drafts",
+      "backend_tests_test_grounded_social_replies_test_meta_native_reply_does_not_silence_gemini_but_crm_send_does",
+      "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "backend_tests_test_grounded_social_replies_test_program_lookup_is_informational_and_price_requires_current_evidence",
+      "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "backend_tests_test_grounded_social_replies_test_publication_topic_precedes_generic_welcome_even_outside_catalog",
+      "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "backend_tests_test_siie_agent_test_scoped_tools_are_absent_from_normal_or_public_generation_schema"
+    ],
+    "4": [
+      "backend_app_institutional_siie_preicfes_client",
+      "backend_app_institutional_siie_preicfes_client_descriptor",
+      "backend_app_institutional_siie_preicfes_client_existing_order_contract",
+      "backend_app_institutional_siie_preicfes_client_financecontracterror",
+      "backend_app_institutional_siie_preicfes_client_financecontracterror_init",
+      "backend_app_institutional_siie_preicfes_client_future",
+      "backend_app_institutional_siie_preicfes_client_installments",
+      "backend_app_institutional_siie_preicfes_client_parameters",
+      "backend_app_institutional_siie_preicfes_client_plan_readiness",
+      "backend_app_institutional_siie_preicfes_client_planconfigurationrequired",
+      "backend_app_institutional_siie_preicfes_client_planconfigurationrequired_init",
+      "backend_app_institutional_siie_preicfes_client_positive",
+      "backend_app_institutional_siie_preicfes_client_rationale_1",
+      "backend_app_institutional_siie_preicfes_client_rationale_32",
+      "backend_app_institutional_siie_preicfes_client_rationale_48",
+      "backend_app_institutional_siie_preicfes_client_rationale_77",
+      "backend_app_institutional_siie_preicfes_client_request",
+      "backend_app_institutional_siie_preicfes_client_response_error_code",
+      "backend_app_institutional_siie_preicfes_client_uuid",
+      "backend_app_institutional_siie_preicfes_client_validate",
+      "backend_app_institutional_siie_preicfes_client_whole_order_amount",
+      "backend_tests_test_siie_environment_finance_test_plan_readiness_rejects_context_before_collecting_diagnostics",
+      "valueerror"
+    ],
+    "5": [
+      "backend_app_institutional_channel_media",
+      "backend_app_institutional_channel_media_attach",
+      "backend_app_institutional_channel_media_file_for",
+      "backend_app_institutional_channel_media_inspect_attachment",
+      "backend_app_institutional_channel_media_inspect_sticker",
+      "backend_app_institutional_channel_media_install",
+      "backend_app_institutional_channel_media_mark_ready",
+      "backend_app_institutional_channel_media_media",
+      "backend_app_institutional_channel_media_media_download",
+      "backend_app_institutional_channel_media_media_init",
+      "backend_app_institutional_channel_media_media_story_preview",
+      "backend_app_institutional_channel_media_media_upload",
+      "backend_app_institutional_channel_media_mediaworker",
+      "backend_app_institutional_channel_media_mediaworker_init",
+      "backend_app_institutional_channel_media_mediaworker_once",
+      "backend_app_institutional_channel_media_py_strict",
+      "backend_app_institutional_channel_media_quota",
+      "backend_app_institutional_channel_media_rationale_1",
+      "backend_app_institutional_channel_media_register_incoming",
+      "backend_app_institutional_channel_media_storypreview",
+      "backend_app_institutional_channel_media_upload"
+    ],
+    "6": [
+      "backend_app_institutional_channel_outbox_enqueue",
+      "backend_app_institutional_siie_agent_authorize_dispatch",
+      "backend_app_institutional_siie_agent_snapshot",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_307",
+      "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_schedule",
+      "backend_app_institutional_whatsapp_gemini_source",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once",
+      "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "backend_tests_test_siie_agent_test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch"
+    ],
+    "7": [
+      "backend_app_institutional_siie_preicfes",
+      "backend_app_institutional_siie_preicfes_actor",
+      "backend_app_institutional_siie_preicfes_agentpermission",
+      "backend_app_institutional_siie_preicfes_command",
+      "backend_app_institutional_siie_preicfes_install",
+      "backend_app_institutional_siie_preicfes_prepare",
+      "backend_app_institutional_siie_preicfes_py_strict",
+      "backend_app_institutional_siie_preicfes_rationale_1",
+      "backend_app_institutional_siie_records",
+      "backend_app_institutional_siie_records_get",
+      "backend_app_institutional_siie_records_put",
+      "backend_app_institutional_siie_records_rationale_1",
+      "backend_app_institutional_siie_records_recent",
+      "backend_app_institutional_siie_records_section",
+      "backend_tests_test_siie_agent_test_grant_requires_recent_operator_and_is_bound_to_one_existing_workflow",
+      "backend_tests_test_siie_environment_finance_test_same_event_and_chat_do_not_create_a_second_flow_due_to_uuid_case"
+    ],
+    "8": [
+      "frontend_src_institution_siiepreicfes",
+      "frontend_src_institution_siiepreicfes_choicemessage",
+      "frontend_src_institution_siiepreicfes_existingorder",
+      "frontend_src_institution_siiepreicfes_flow",
+      "frontend_src_institution_siiepreicfes_installment",
+      "frontend_src_institution_siiepreicfes_money",
+      "frontend_src_institution_siiepreicfes_option",
+      "frontend_src_institution_siiepreicfes_savedoperation",
+      "frontend_src_institution_siiepreicfes_siiepreicfes",
+      "frontend_src_institution_siiepreicfes_test",
+      "frontend_src_institution_siiepreicfes_test_environment",
+      "frontend_src_institution_siiepreicfes_test_mock",
+      "siie_agent_20261201_0_document"
+    ],
+    "9": [
+      "backend_app_institutional_channel_outbox",
+      "backend_app_institutional_channel_outbox_actor_allowed",
+      "backend_app_institutional_channel_outbox_dispatcher",
+      "backend_app_institutional_channel_outbox_dispatcher_frontier",
+      "backend_app_institutional_channel_outbox_dispatcher_init",
+      "backend_app_institutional_channel_outbox_dispatcher_once",
+      "backend_app_institutional_channel_outbox_increment_reservation",
+      "backend_app_institutional_channel_outbox_mark_sending",
+      "backend_app_institutional_channel_outbox_rationale_1",
+      "backend_app_institutional_channel_outbox_ready",
+      "backend_app_institutional_channel_outbox_reserve"
+    ],
+    "10": [
+      "backend_tools_siie_agent_graph",
+      "backend_tools_siie_agent_graph_main",
+      "backend_tools_siie_agent_graph_query",
+      "backend_tools_siie_agent_graph_rationale_1",
+      "backend_tools_siie_agent_graph_report"
+    ],
+    "11": [
+      "siie_agent_20261201_1_document"
+    ]
+  },
+  "cohesion": {
+    "0": 0.08170731707317073,
+    "1": 0.10256410256410256,
+    "2": 0.25396825396825395,
+    "3": 0.14624505928853754,
+    "4": 0.18972332015810275,
+    "5": 0.1523809523809524,
+    "6": 0.21052631578947367,
+    "7": 0.15833333333333333,
+    "8": 0.19230769230769232,
+    "9": 0.3090909090909091,
+    "10": 0.6,
+    "11": 1.0
+  },
+  "labels": {
+    "0": "test siie agent.py",
+    "1": "test siie environment finance.py",
+    "2": "HTTPException",
+    "3": "test grounded social replies.py",
+    "4": "siie preicfes client.py",
+    "5": "channel media.py",
+    "6": "whatsapp gemini.py",
+    "7": "siie preicfes.py",
+    "8": "SIIE AGENT AUTOMATION 20261201.md",
+    "9": "channel outbox.py",
+    "10": "siie agent graph.py",
+    "11": "siie-agent-automation-20261201.json"
+  },
+  "gods": [
+    {
+      "id": "backend_tests_test_siie_environment_finance_assigned",
+      "label": "assigned()",
+      "degree": 24
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_finance",
+      "label": "Finance",
+      "degree": 19
+    },
+    {
+      "id": "backend_app_institutional_siie_agent_invoke",
+      "label": "invoke()",
+      "degree": 17
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_flow",
+      "label": "flow()",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_payload",
+      "label": "payload()",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_client_validate",
+      "label": "validate()",
+      "degree": 13
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "label": "dispatch_authorized()",
+      "degree": 11
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_live",
+      "label": "live()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_siie_preicfes_client_request",
+      "label": "request()",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_gemini_source",
+      "label": "source()",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "reply_context()",
+      "target": "enrich()",
+      "source_files": [
+        "backend/app/institutional/whatsapp_gemini.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `enrich()` unexpectedly reaches hub `reply_context()`"
+    },
+    {
+      "source": "test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids()",
+      "target": "snapshot()",
+      "source_files": [
+        "backend/tests/test_siie_agent.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids()` unexpectedly reaches hub `snapshot()`"
+    },
+    {
+      "source": "test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch()",
+      "target": "invoke()",
+      "source_files": [
+        "backend/tests/test_siie_agent.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "pilot()",
+      "target": "put()",
+      "source_files": [
+        "backend/tests/test_siie_environment_finance.py",
+        "backend/app/institutional/siie_records.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity()",
+      "target": "sender()",
+      "source_files": [
+        "backend/tests/test_siie_environment_finance.py",
+        "backend/app/institutional/siie_preicfes.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity()` unexpectedly reaches hub `sender()`"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `dispatch_authorized()` connect `whatsapp gemini.py` to `HTTPException`?",
+      "why": "High betweenness centrality (0.002) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `flow()` connect `HTTPException` to `siie preicfes.py`?",
+      "why": "High betweenness centrality (0.002) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 2 inferred relationships involving `invoke()` (e.g. with `HTTPException` and `ValueError`) actually correct?",
+      "why": "`invoke()` has 2 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Installment`, `Option`, `Flow` to the rest of the system?",
+      "why": "8 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `test siie agent.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08170731707317073 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `test siie environment finance.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `test grounded social replies.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14624505928853754 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

@@ -312,6 +312,7 @@ def context(
 
 
 def request_body(value, max_tokens=1500, temperature=0.3):
+    from app.institutional.siie_agent import ACTIONS
     return {
         "systemInstruction": {"parts": [{"text": value["system"]}]},
         "contents": [{"role": "user", "parts": [{"text": value["query"]}]}],
@@ -325,6 +326,8 @@ def request_body(value, max_tokens=1500, temperature=0.3):
                 "properties": {
                     "decision": {"type": "STRING", "enum": ["responder"] if value.get("campaign_entry_turn") else ["responder", "revisar", *(["esperar"] if value.get("reply_turn", {}).get("can_wait") else [])]},
                     "text": {"type": "STRING"},
+                    **({"siie_action": {"type": "STRING", "enum": list(ACTIONS)}}
+                       if value.get("siie_tool_context") else {}),
                     "crm_observations": {"type": "ARRAY", "maxItems": 8, "items": {"type": "OBJECT", "required": ["field", "quote"], "properties": {
                         "field": {"type": "STRING", "enum": ["name", "city", "interests", "goal", "budget", "schedule", "start_time", "objection", "next_step", "objection_resolved"]},
                         "value": {"type": "STRING"},

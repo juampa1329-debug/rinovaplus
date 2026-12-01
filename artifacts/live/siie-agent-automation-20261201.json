@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01",
+  "scope": "preicfes_agent_tools_for_reviewed_environment_and_sender_bound_workflows",
+  "manual_native_pilot": {
+    "existing_registration_reused": true,
+    "binding_http": 200,
+    "assignment_http": 200,
+    "order_http": 200,
+    "new_assignments_by_codex": 1,
+    "new_orders_by_codex": 1,
+    "pdf_downloaded": true,
+    "pdf_pages": 1,
+    "pdf_bytes": 567797,
+    "manual_whatsapp_pdf_messages_sent": 0,
+    "final_writes_enabled": false,
+    "gateway_calls": 0,
+    "payments": 0
+  },
+  "automation": {
+    "per_workflow_opt_in": true,
+    "default_enabled": false,
+    "operator_recent_confirmation": true,
+    "model_receives_legal_identity": false,
+    "model_supplies_ids_prices_dates": false,
+    "new_registration_tool": false,
+    "payment_tool": false,
+    "automatic_binding_renewal": false,
+    "expired_binding_requires_review": true,
+    "uncertain_posts_replayed": false,
+    "transport": "existing_ia_outbox",
+    "human_and_optout_fences_preserved": true,
+    "already_queued_pdf_automatically_resent": false
+  },
+  "checks": {
+    "targeted_backend_prior_to_final_three": 283,
+    "targeted_backend_final": 422,
+    "new_agent_tests": 31,
+    "targeted_frontend": 18,
+    "typescript": true,
+    "eslint_modified": true,
+    "institutional_frontend_build": true,
+    "ruff_modified_backend": true,
+    "full_suite_green_claimed": false
+  },
+  "live_automatic_acceptance": {
+    "published": false,
+    "workflow_grant_enabled": false,
+    "fresh_input_after_activation": false,
+    "pdf_queued_by_agent": false,
+    "provider_delivery_observed": false
+  },
+  "new_domain_tables": 0,
+  "startup_ddl": false,
+  "seeds": false,
+  "acceptance_regraded": false,
+  "note": "Aggregated evidence. Identifiers, messages, credentials and original PDF remain private."
+}

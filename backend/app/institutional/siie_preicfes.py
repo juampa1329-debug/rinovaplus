@@ -36,6 +36,12 @@ class Command(Strict):
     installment_id: int | None = Field(default=None, ge=1, le=2147483647)
 
 
+class AgentPermission(Strict):
+    revision: int = Field(ge=1)
+    enabled: bool
+    reviewed: Literal[True]
+
+
 def actor(c, settings):
     return authorize(c, settings, request_authority.get(), "crm.write")
 
@@ -111,12 +117,42 @@ class Finance:
     def __init__(self, settings):
         self.settings = settings
 
+    def actor(self, c):
+        return actor(c, self.settings)
+
+    def request(self, kind, request, environment, **kwargs):
+        return source.request(kind, request, environment, **kwargs)
+
+    def agent_permission(self, identity, body):
+        """One reviewed registration/chat grant, never a provider-wide permission."""
+        with self.tx(True) as c:
+            who = authorize(c, self.settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            value = flow(c, self.settings, identity)
+            private = live(c, self.settings, value)
+            if value["revision"] != body.revision:
+                raise HTTPException(409, "revision_conflict")
+            if body.enabled:
+                from app.institutional.siie_agent import granted_flows
+                others = granted_flows(c, self.settings, private["sender"]["conversationId"])
+                if any(v != identity for v in others):
+                    raise HTTPException(409, "siie_agent_registration_ambiguous")
+                if not private.get("binding"):
+                    raise HTTPException(409, "siie_finance_binding_required")
+            grant = {"enabled": body.enabled, "environment": private["environment"],
+                     "sender": private["sender"], "authorized_by": str(who["UserId"])}
+            records.put(c, self.settings, "sf", identity,
+                {**value["metadata"], "automation_enabled": body.enabled,
+                 "automation_conversation": private["sender"]["conversationId"]},
+                {**private, "agent_permission": grant}, value)
+            db.audit(c, self.settings, who["UserId"], "siie.finance.agent_permission", identity)
+        return self.read(identity)
+
     def tx(self, write=False, *, anonymous=False):
         return transaction(self.settings, write, permission=None if anonymous else "crm.write", anonymous=anonymous)
 
     def read(self, identity):
         with self.tx() as c:
-            actor(c,self.settings)
+            self.actor(c)
             value = flow(c,self.settings,identity)
             private = value["private"]
             binding_expired = False
@@ -129,19 +165,20 @@ class Finance:
                     binding_expired = True
             return {"id":identity,"revision":value["revision"],**value["metadata"],
                     **{k:v for k,v in private.items() if k in {"environment","registration","binding","plans","plan_readiness","assignment","order","payment","pending"}},
+                    "agent_enabled": private.get("agent_permission", {}).get("enabled") is True,
                     "environment_current": private["environment"] == environments.current().document(),
                     "binding_expired":binding_expired,
                     "writes_enabled":config(c,self.settings)["writes_enabled"], "gateway_enabled":False}
 
     def recent(self, offset=0):
         with self.tx() as c:
-            actor(c,self.settings)
+            self.actor(c)
             return records.recent(c,self.settings,"sf",offset=offset)
 
     def operations(self, identity, offset=0):
         """Read saved outcomes without a source request or POST replay."""
         with self.tx() as c:
-            actor(c,self.settings)
+            self.actor(c)
             flow(c,self.settings,identity)
             page = records.recent(c,self.settings,"sx",offset=offset)
             items = []
@@ -165,7 +202,7 @@ class Finance:
     def review_order(self, identity, operation):
         """Query a rejected original order; never repeat its POST or change plans."""
         with self.tx() as c:
-            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             op=records.get(c,self.settings,"sx",operation)
             if (not op or op["private"].get("flow_id") != identity or op["private"].get("kind") != "order"
                     or op["private"].get("environment") != private["environment"]
@@ -178,10 +215,10 @@ class Finance:
                     or not any(v["installmentId"] == original.get("installmentId") for v in assigned.get("plan",{}).get("installments",[]))):
                 raise HTTPException(409,"siie_finance_assignment_required")
             request={**payload(private),"requestId":operation,"operation":"Volante"}
-        result=source.request("operation",request,private["environment"])
+        result=self.request("operation",request,private["environment"])
         if result.get("state") == "not_found":
             with self.tx() as c:
-                actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+                self.actor(c); current=flow(c,self.settings,identity); live(c,self.settings,current)
                 current_op=records.get(c,self.settings,"sx",operation)
                 if current["revision"] != value["revision"] or not current_op or current_op["revision"] != op["revision"]:
                     raise HTTPException(409,"revision_conflict")
@@ -189,7 +226,7 @@ class Finance:
             return {"work":self.read(identity),"lookup":{"state":"not_found","operation_id":operation}}
         validate_recovery("order", result, original, assigned)
         with self.tx(True) as c:
-            who=actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+            who=self.actor(c); current=flow(c,self.settings,identity); live(c,self.settings,current)
             current_op=records.get(c,self.settings,"sx",operation)
             if current["revision"] != value["revision"] or not current_op or current_op["revision"] != op["revision"]:
                 raise HTTPException(409,"revision_conflict")
@@ -205,7 +242,7 @@ class Finance:
         body = body.model_copy(update={"event_id":db.uid(body.event_id),"conversation_id":db.uid(body.conversation_id)})
         environment = environments.require(body.environment).document()
         with self.tx() as c:
-            actor(c,self.settings)
+            self.actor(c)
             receipt = records.get(c,self.settings,"se",db.uid(body.event_id))
             if not receipt or receipt["private"]["event"]["event_type"] != "registration.created":
                 raise HTTPException(409,"siie_finance_registration_event_required")
@@ -216,14 +253,14 @@ class Finance:
             if not linked or primary(c,str(linked)) != proof["contact_id"]:
                 raise HTTPException(409,"siie_finance_contact_link_required")
             ids = {k:event[k] for k in source.IDS}
-        registered = source.request("registration",ids,environment)["data"]
+        registered = self.request("registration",ids,environment)["data"]
         # A same-number or same-name candidate is never sufficient; SIIE's
         # subsequent binding also checks the original event and trusted sender.
         if registered["documento"] != event["documento"]:
             raise HTTPException(409,"siie_finance_registration_mismatch")
         identity = str(uuid5(NAMESPACE_URL,"siie-finance:"+environment["fingerprint"]+":"+body.event_id+":"+body.conversation_id))
         with self.tx(True) as c:
-            who = actor(c,self.settings)
+            who = self.actor(c)
             environments.require(environment)
             if sender(c,self.settings,body.conversation_id) != proof:
                 raise HTTPException(409,"siie_finance_sender_changed")
@@ -236,7 +273,7 @@ class Finance:
 
     def query(self, identity, kind):
         with self.tx() as c:
-            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             request=payload(private)
             if kind == "payment":
                 if not private.get("order"):
@@ -244,13 +281,13 @@ class Finance:
                 request["orderId"]=private["order"]["orderId"]
         blocked = None
         try:
-            result=source.request(kind,request,private["environment"])["data"]
+            result=self.request(kind,request,private["environment"])["data"]
         except source.PlanConfigurationRequired as error:
             if kind != "plans":
                 raise
             blocked = error
         with self.tx(True) as c:
-            actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+            self.actor(c); current=flow(c,self.settings,identity); live(c,self.settings,current)
             if current["revision"] != value["revision"]:
                 raise HTTPException(409,"revision_conflict")
             updated = {**current["private"]}
@@ -271,7 +308,7 @@ class Finance:
         operation=db.uid(body.operation_id)
         digest=db.bound_hash(self.settings,{"flow":identity,"kind":kind,"command":body.model_dump()},"siie_finance_command").hex()
         with self.tx(True) as c:
-            who=actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            who=self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             prior=records.get(c,self.settings,"sx",operation)
             if prior:
                 if prior["private"]["digest"] != digest:
@@ -325,14 +362,14 @@ class Finance:
                 {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),"pending":operation},value)
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
         finance_event(kind, "intent_saved", request_id=operation, state=result["state"], code=result["code"])
-        result=source.request(kind,request,private["environment"])
+        result=self.request(kind,request,private["environment"])
         if kind == "order" and result["state"] == "confirmed" and not order_amount_matches(assigned, request, result["data"]):
             finance_event(kind, "response_invalid", request_id=operation, http_status=200,
                           code="amount_mismatch", field="data.amountCop")
             result = {"state": "uncertain", "http_status": 200, "code": "siie_finance_outcome_unknown"}
         self.settle(identity,operation,result)
         with self.tx() as c:
-            actor(c,self.settings)
+            self.actor(c)
         return {"operation_id":operation,**result}
 
     def settle(self, identity, operation, result):
@@ -356,7 +393,7 @@ class Finance:
 
     def reconcile(self, identity):
         with self.tx() as c:
-            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             operation=private.get("pending")
             op=records.get(c,self.settings,"sx",operation) if operation else None
             if not op:
@@ -364,7 +401,7 @@ class Finance:
             kind=op["private"]["kind"]
             request={**payload(private,binding=kind!="binding"),"requestId":operation,
                      "operation":{"binding":"Conversacion","assign":"Plan","order":"Volante"}[kind]}
-        result=source.request("operation",request,private["environment"])
+        result=self.request("operation",request,private["environment"])
         if result.get("state") == "not_found":
             finance_event("reconcile", "lookup_result", request_id=operation, http_status=404, state="not_found",
                           code="siie_finance_operation_not_found")
@@ -375,14 +412,14 @@ class Finance:
 
     def pdf(self, identity):
         with self.tx() as c:
-            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             order=private.get("order")
             if not order:
                 raise HTTPException(409,"siie_finance_order_required")
             request={**payload(private),"orderId":order["orderId"],"pdfVersion":order["pdf"]["version"]}
-        data=source.request("pdf",request,private["environment"],pdf=order["pdf"])
+        data=self.request("pdf",request,private["environment"],pdf=order["pdf"])
         with self.tx() as c:
-            actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
+            self.actor(c); current=flow(c,self.settings,identity); live(c,self.settings,current)
             if current["revision"]!=value["revision"]:
                 raise HTTPException(409,"revision_conflict")
         return Response(data,media_type="application/pdf",headers={"Cache-Control":"no-store",
@@ -397,7 +434,7 @@ class Finance:
         order_id = db.uid(order_id)
         source.positive(revision); source.positive(installment_id); source.positive(voucher_id)
         with self.tx() as c:
-            actor(c,self.settings); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             if value["revision"] != revision:
                 raise HTTPException(409,"revision_conflict")
             assigned=private.get("assignment",{})
@@ -406,7 +443,7 @@ class Finance:
             if not installment:
                 raise HTTPException(409,"siie_finance_assignment_required")
             request={**payload(private),"orderId":order_id}
-        order=source.request("existing_order",request,private["environment"])["data"]
+        order=self.request("existing_order",request,private["environment"])["data"]
         if (order["idVolante"] != voucher_id or order["assignmentId"] != assigned["assignmentId"]
                 or order["installmentId"] != installment_id or order["amountCop"] != installment["amountCop"]):
             raise HTTPException(409,"siie_finance_existing_order_mismatch")
@@ -414,9 +451,9 @@ class Finance:
         if pdf_version is not None:
             if not isinstance(pdf_version,str) or not source.HEX.fullmatch(pdf_version) or pdf_version != order["pdf"]["version"]:
                 raise HTTPException(409,"siie_finance_existing_order_changed")
-            result=source.request("pdf",{**request,"pdfVersion":pdf_version},private["environment"],pdf=order["pdf"])
+            result=self.request("pdf",{**request,"pdfVersion":pdf_version},private["environment"],pdf=order["pdf"])
         with self.tx() as c:
-            actor(c,self.settings); current=flow(c,self.settings,identity); current_private=live(c,self.settings,current)
+            self.actor(c); current=flow(c,self.settings,identity); current_private=live(c,self.settings,current)
             if current["revision"] != revision or payload(current_private) != payload(private):
                 raise HTTPException(409,"revision_conflict")
         if pdf_version is None:
@@ -459,6 +496,9 @@ def install(app, settings):
     def review_order(identity:str,operation:str):
         with finance_scope("review_order", request_id=operation):
             return service.review_order(db.uid(identity),db.uid(operation))
+    @app.post(PREFIX+"/{identity}/automation")
+    def agent_permission(identity: str, body: AgentPermission):
+        return service.agent_permission(db.uid(identity), body)
     @app.post(PREFIX+"/{identity}/{kind}")
     def command(identity:str,kind:Literal["binding","assign","order"],body:Command):
         with finance_scope(kind, request_id=body.operation_id):
