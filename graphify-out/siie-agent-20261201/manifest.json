@@ -1,8 +1,8 @@
 {
   "backend/app/institutional/siie_agent.py": {
-    "mtime": 1796160388.749803,
-    "ast_hash": "476c8d3d88fc61e446603d6006dbf3d1",
-    "semantic_hash": "476c8d3d88fc61e446603d6006dbf3d1"
+    "mtime": 1796161032.3756754,
+    "ast_hash": "ed0646ab08a2faf9bb25f84e5299518f",
+    "semantic_hash": "ed0646ab08a2faf9bb25f84e5299518f"
   },
   "backend/app/institutional/siie_preicfes.py": {
     "mtime": 1796156857.368025,
@@ -40,9 +40,9 @@
     "semantic_hash": "2bb8d4178da4be5c60dbecfb8a738ed1"
   },
   "backend/tests/test_siie_agent.py": {
-    "mtime": 1796160388.749803,
-    "ast_hash": "d2b49e6165b65212ce0126784b67cd71",
-    "semantic_hash": "d2b49e6165b65212ce0126784b67cd71"
+    "mtime": 1796161032.3756754,
+    "ast_hash": "10af7fce2eca5abdcd0bfa609b468b30",
+    "semantic_hash": "10af7fce2eca5abdcd0bfa609b468b30"
   },
   "backend/tests/test_siie_environment_finance.py": {
     "mtime": 1796156541.7435522,
@@ -70,13 +70,13 @@
     "semantic_hash": "64215dc6f8c168b8ebaa13c943be8677"
   },
   "artifacts/live/siie-agent-automation-20261201.json": {
-    "mtime": 1796160486.872366,
-    "ast_hash": "a321b76edb91e340d7e38ea5dbab763f",
-    "semantic_hash": "a321b76edb91e340d7e38ea5dbab763f"
+    "mtime": 1796161094.061002,
+    "ast_hash": "cfc7f67bbb12d51b300e8bd5b662e92f",
+    "semantic_hash": "cfc7f67bbb12d51b300e8bd5b662e92f"
   },
   "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md": {
-    "mtime": 1796160487.344365,
-    "ast_hash": "9a8b49060b72a478f5217805d20a6194",
-    "semantic_hash": "9a8b49060b72a478f5217805d20a6194"
+    "mtime": 1796161094.5210018,
+    "ast_hash": "93a5caad6ec68f9a329b98f9dc2e94d0",
+    "semantic_hash": "93a5caad6ec68f9a329b98f9dc2e94d0"
   }
 }

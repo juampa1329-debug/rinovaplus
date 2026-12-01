@@ -176,7 +176,7 @@ def assignment_question(mode):
 def affirmative(body):
     return bool(
         re.fullmatch(
-            r"\s*(?:s[ií]|claro|dale|de acuerdo|por supuesto|adelante)"
+            r"\s*(?:s[ií](?:\s*[,!]?\s+(?:claro|por supuesto|adelante))?|claro|dale|de acuerdo|por supuesto|adelante)"
             r"(?:\s*[,!]?\s*por favor)?[.!\s]*",
             str(body).casefold(),
         )

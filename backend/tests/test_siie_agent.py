@@ -211,7 +211,17 @@ def confirmation_fixture():
 
 
 @pytest.mark.parametrize(
-    "body", ["Sí", "Si por favor", "Sí, por favor", "Claro", "Dale."]
+    "body",
+    [
+        "Sí",
+        "Si por favor",
+        "Sí, por favor",
+        "Claro",
+        "Dale.",
+        "Si claro",
+        "Sí, claro por favor",
+        "Sí por supuesto",
+    ],
 )
 def test_yes_to_same_accepted_tool_question_preserves_workflow_authority(body):
     scope, row, _ = confirmation_fixture()
