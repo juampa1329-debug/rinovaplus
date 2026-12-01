@@ -3,8 +3,8 @@
   "snapshot_note": "SIIE agent scoped provenance; not CRM memory or live delivery acceptance.",
   "sources": {
     "artifacts/live/siie-agent-automation-20261201.json": {
-      "sha256": "f60c9a46fa9682d51025c5e7efcbde291c5b6fca63ddd61f6a695d978d06eea4",
-      "lines": 57,
+      "sha256": "c8270df9828dd94605e6dbeecc0ee078d7b4316886a1f3d8a7a6244a8725a0b4",
+      "lines": 82,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_media.py": {
@@ -73,12 +73,12 @@
       "kind": "code"
     },
     "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md": {
-      "sha256": "da97b5ad3d89b8d901beff9a91514d9338b558a8d4a97a7ff7c614867b709f4b",
-      "lines": 33,
+      "sha256": "36576dad04adc7c834afcdc36c3dc73b7129087f869acf82384b4b4b5c3ee3ac",
+      "lines": 41,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261201-02.json": {
-      "sha256": "4ad47ca9d402d4ed8ddaea520cb8b566d90d0af628cf9d5f31dcb19b14f52d2d",
+      "sha256": "cc050305dae0211fdbc868aaa06458afe5bbfba8b476054a019ba54d416da344",
       "lines": 32,
       "kind": "build_input"
     },
@@ -126,7 +126,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "2a9e9d30dc5d8c96cb196162991dc0d55df83a4766e9b3760457728ada1755a4",
+  "input_fingerprint": "4a4773a08f50c52d2fac86d2f7480209ed15ff32bcfbc8c6e46015894a3001cf",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
@@ -165,12 +165,12 @@
       ]
     }
   ],
-  "graph_sha256": "d7af1b67268e6a36f06ea0dedb250554f967f1b78b153c308cc08d9a640421e8",
+  "graph_sha256": "0ece8ff851b1a99eeb51040d6a7834f4d8ca15aac86c93e214eab16c329eaaa1",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "5fe9ec3032713cd1c8f8be7cd367a348a948b9031b82f19ee28aa97763ebbcd6"
+  "query_sha256": "c7baf7a2eaf2b2dd7c64b2a5198741eb92c34510731784a7d45d0f80cd33c695"
 }

@@ -1,3 +1,9 @@
+## SIIE: PDF enviado automáticamente por el agente y leído — 2026-12-01
+
+96549fe publicado en codex/siie-preicfes-agent y deploy/coolify-rinovaplus, conserva coexistencia eb2e154/main intacto. Backend/frontend Finished/healthy/rollout completos; backend 20:45:58UTC. Titular autoriza grant sólo trámite ficticio ya corroborado y chat de prueba; guardado tras confirmación reciente. Escrituras SIIE OFF/pasarela OFF/pagos0. Entrada auténtica20:51:37UTC→OpenRouterFlash3.8 confirmado→GETPDF200/verificación servidor→una salida IA20:53:02UTC con documento/1intento/Leído. Aproximadamente85s en este caso, no SLA universal. Misma asignación/orden previas;0 nuevas por agente/0PDFmanuales/0replays. Al cerrar se restauró Humano; grant por trámite permanece, otros sin habilitar. Referencias/PDF sólo protocolo privado.
+
+422backend focalizadas incl31agente/18frontend/tipos/ESLintmodificado/RuffE9F/build pasan; no suite global verde. Asignación/emisión automáticas sólo aisladas, no piloto real; prueba negativa Humano con nueva entrada tampoco acreditada. Vínculo vencido requiere revisión: no renovación automática. Registro general/identidad ambigua sin automatizar. P23=0/9 y demás aceptaciones conservadas; no declarar fase100% por este envío. Informe/evidencia/grafo aislado SIIE_AGENT_AUTOMATION_20261201 actualizados; no memoriaCRM/DDL/seeds/correos/apagados históricos.
+
 ## SIIE: volante nativo confirmado; automatización del agente en preparación — 2026-12-01
 
 Piloto ficticio existente: webhook recibido, vínculo HTTP200, una asignación financiada y una emisión HTTP200; PDF descargado/validado, escrituras finales OFF, pasarela/pagos0. Titular exige entrega automática por IA; no hubo envío manual al44. Referencias y PDF sólo protocolo privado. Reutilizar orden existente: no repetir inscripción, asignación o emisión.

@@ -26,7 +26,15 @@ Las pruebas aisladas ejercitan el servicio y adaptador reales con HTTP simulado 
 
 Pasaron 422 pruebas focalizadas de backend, incluidas 31 del agente, y 18 de frontend. Tipos, ESLint modificado, Ruff E9/F y compilación institucional pasan. La compilación mantiene el aviso anterior de tamaño de bundle. No se declara la suite completa verde.
 
-El ensayo productivo automático necesita publicar esta versión, habilitar solamente el trámite del participante, poner sólo ese chat en IA y recibir una entrada auténtica nueva. El mensaje anterior «Mi volante» llegó en Humano y no se reprocesa artificialmente. Se debe observar la salida y el recibo del proveedor antes de declarar entrega. La pasarela y los pagos quedan fuera del alcance.
+La versión 96549fe quedó publicada en la rama de trabajo y en deploy/coolify-rinovaplus, conservando la integración concurrente de coexistencia. Coolify confirmó ambos despliegues terminados, contenedores saludables y actualización gradual completada. No se modificó main ni se hizo force push.
+
+Tras autorización puntual del titular y confirmación de identidad, el panel guardó la gestión automática habilitada solamente para el trámite ficticio del participante. Los envíos finales de SIIE permanecieron desactivados y la pasarela apagada. Se activó la IA únicamente en ese chat; la interfaz mostró el supervisor de PRE-ICFES. No se generaron otra asignación u orden por esa activación y no se adjuntó manualmente el PDF.
+
+El ensayo productivo automático quedó confirmado con una entrada auténtica nueva a las 20:51:37 UTC. El motor activo OpenRouter / google/gemini-3.8-flash completó el turno. El backend registró la descarga HTTP200 y la verificación del PDF del volante existente. A las 20:53:02 UTC se creó una única salida IA con el documento, aproximadamente 85 segundos después de la entrada. El Inbox mostró el prefijo IA y el recibo de lectura del proveedor con un solo intento. Las referencias privadas coinciden con la asignación y la emisión anteriores; la automatización no creó otras.
+
+No se escribió una respuesta manual ni se subió el PDF desde el navegador. El mensaje anterior recibido en Humano se conservó sin replay. Tras verificar la lectura se restauró Humano en el chat de prueba. El permiso por trámite permanece habilitado, pero Humano impide su ejecución. Las escrituras finales y la pasarela siguen apagadas; pagos cero.
+
+La asignación y emisión automáticas están cubiertas por pruebas aisladas, pero todavía no se acreditan en un turno real: este piloto recuperó un volante ya emitido. Tampoco se acredita una nueva prueba negativa con entrada auténtica posterior a restaurar Humano. Esta medición puntual no demuestra un SLA universal. La activación global para otros trámites y la resolución de vínculos ambiguos permanecen fuera de esta aceptación.
 
 Fuentes: `backend/app/institutional/siie_agent.py`, `backend/app/institutional/siie_preicfes.py`, `backend/app/institutional/whatsapp_gemini.py`, `backend/app/institutional/grounded_replies.py` y `frontend/src/institution/SiiePreicfes.tsx`. Pruebas: `backend/tests/test_siie_agent.py` y `frontend/src/institution/SiiePreicfes.test.tsx`.
 
