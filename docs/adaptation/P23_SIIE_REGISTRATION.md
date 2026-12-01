@@ -1,3 +1,9 @@
+## SIIE: plan financiado automático confirmado; PDF espera entrada nueva — 2026-12-01
+
+Segundo registro ficticio nuevo en Test: recibo/webhook/corroboración/vínculo propios confirmados, IA consultó planes y asignó FINANCIADO HTTP200 tras entrada auténtica. Grant previo OFF/nuevo ON; ninguna asignación manual ni orden/PDFnuevo acreditados. Sí a pregunta de PDF repetía confirmación: corregido con pregunta exacta de herramienta aceptada, mensaje anterior sin saltos, mismo hash financiero/revisión/epoch, cita compatible y15min; variantes sí por favor/sí claro/sí por supuesto. 452backend focalizadas incl61agente/30nuevas/Ruff/grafo pasan, frontend sin cambios nuevos. No suite global verde.
+
+Backend881c3ea saludable21:40:39UTC/rollout21:40:46. Última entrada observada es anterior; se pidió otra desde44, sin replay ni emisión manual. Ensayo sigue esperando entrada auténtica, chatIA/grant nuevo ON/escriturasTestONtemporales/pasarelaOFF/pagos0. Al finalizar/cancelar, escriturasOFF y Humano. No declarar entrega nueva ni fase100%: P23=0/9 y otras aceptaciones conservadas. Informe/evidencia/grafo aislado SIIE_AGENT_AUTOMATION_20261201 actualizados; IDs sólo protocolo privado. Sin DDL/seeds/correos/apagados históricos.
+
 # P23 · Aspirantes, inscripción y documentos desde RinovaPlus
 
 ## Corte vigente · 28 de noviembre de 2026
