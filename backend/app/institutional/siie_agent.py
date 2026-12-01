@@ -29,6 +29,8 @@ GUIDANCE = (
     "Si solicita planes de este trámite usa siie_action=consultar_planes. Si elige expresamente "
     "una modalidad cotizada usa elegir_financiado o elegir_contado. Si solicita su volante "
     "usa enviar_volante. 'Mi volante' también es una solicitud de su PDF. "
+    "Un sí a tu última pregunta sobre enviar ese PDF puede usar enviar_volante; el backend "
+    "comprueba la pregunta aceptada, el mismo trámite y su contexto antes de continuar. "
     "Sólo el backend puede asignar el plan, emitir o adjuntar el documento. No afirmes que "
     "ya lo hiciste. Devuelve decision=responder y un texto breve; el backend lo sustituirá "
     "por el resultado real de la herramienta. No envíes enlaces inventados. No elijas por "
@@ -158,6 +160,60 @@ def explicit_mode(body, mode):
     ) and not re.search(opposite, text)
 
 
+PDF_QUESTION = (
+    "¿Confirmas que quieres el PDF del volante de la primera cuota de tu plan?"
+)
+
+
+def assignment_question(mode):
+    return (
+        "SIIE confirmó tu plan "
+        + ("financiado" if mode == "FINANCIADO" else "de contado")
+        + ". ¿Quieres que te envíe el volante de la primera cuota? Todavía no se ha realizado ningún pago."
+    )
+
+
+def affirmative(body):
+    return bool(
+        re.fullmatch(
+            r"\s*(?:s[ií]|claro|dale|de acuerdo|por supuesto|adelante)"
+            r"(?:\s*[,!]?\s*por favor)?[.!\s]*",
+            str(body).casefold(),
+        )
+    )
+
+
+def confirmation_matches(row, scope, data, body):
+    """Only our accepted tool question in the unchanged workflow can authorize a yes."""
+    from app.modules.agents.domain import digest
+
+    if not affirmative(body) or not row or not row.get("Recent"):
+        return False
+    try:
+        metadata = json.loads(row.get("ResultMetadata") or "null")
+        mode = scope["public"]["plan_asignado"]
+        allowed = {
+            "enviar_volante",
+            "elegir_financiado" if mode == "FINANCIADO" else "elegir_contado",
+        }
+        return bool(
+            mode in {"CONTADO", "FINANCIADO"}
+            and row["Direction"] == "outgoing"
+            and row["ActorKind"] == "bot"
+            and row["State"] in {"accepted", "sent", "delivered", "read"}
+            and row["Body"] in {PDF_QUESTION, assignment_question(mode)}
+            and metadata["generated_text"] == row["Body"]
+            and metadata["reply"] == str(row["MessageId"]).lower()
+            and metadata["siie_tool_action"] in allowed
+            and metadata["contextComponents"]["tramite_preicfes_verificado"]
+            == digest(scope)
+            and metadata["epoch"] == data["epoch"]
+            and (not row.get("ReplyTo") or row["ReplyTo"] == row.get("ExternalId"))
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 class AgentFinance(finance.Finance):
     def __init__(self, settings, scope, operation, lease, data, guard):
         super().__init__(settings)
@@ -203,6 +259,46 @@ class AgentFinance(finance.Finance):
         with self.tx() as c:
             self.actor(c)
         return super().request(kind, request, environment, **kwargs)
+
+    def pdf_confirmation(self, incoming):
+        if not affirmative(incoming):
+            return False
+        self.guard()
+        from app.institutional.whatsapp_gemini import ACTION, ACTOR
+
+        with self.tx() as c:
+            self.actor(c)
+            # Select the immediately preceding message before checking its role;
+            # an intervening customer/human/failed output must not be skipped.
+            row = db.one(
+                c,
+                "SELECT TOP(1) m.MessageId,m.Body,m.Direction,r.ActorKind,j.State,j.ExternalId,op.ResultMetadata,"
+                "CASE WHEN m.CreatedAt>=DATEADD(minute,-15,incoming.CreatedAt) THEN 1 ELSE 0 END AS Recent,"
+                "JSON_VALUE(receipt.Payload,'$.provider.context.id') AS ReplyTo "
+                "FROM crm.Message incoming JOIN crm.Message m ON m.ConversationId=incoming.ConversationId "
+                "AND m.Sequence<incoming.Sequence "
+                "LEFT JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? "
+                "AND r.IntegrationId=? AND r.IdentityId=? "
+                "LEFT JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId "
+                "AND j.IntegrationId=r.IntegrationId AND j.IdentityId=r.IdentityId AND j.MessageId=m.MessageId "
+                "LEFT JOIN crm_channels2.ProviderOperation op ON op.InstitutionId=r.InstitutionId "
+                "AND op.IntegrationId=r.IntegrationId AND op.Action=? AND op.ActorRef=? AND op.Status='confirmed' "
+                "AND TRY_CONVERT(uniqueidentifier,JSON_VALUE(op.ResultMetadata,'$.reply'))=m.MessageId "
+                "LEFT JOIN crm_channels2.ExternalMessage receipt ON receipt.InstitutionId=? "
+                "AND receipt.IntegrationId=? AND receipt.MessageId=incoming.MessageId "
+                "WHERE incoming.MessageId=? AND incoming.ConversationId=? AND incoming.Direction='incoming' "
+                "ORDER BY m.Sequence DESC",
+                db.institution(self.settings),
+                self.data["integration"],
+                self.data["identity"],
+                ACTION,
+                ACTOR,
+                db.institution(self.settings),
+                self.data["integration"],
+                self.data["incoming"],
+                self.data["conversation"],
+            )
+        return confirmation_matches(row, self.scope, self.data, incoming)
 
 
 def invoke(service, action, incoming):
@@ -270,17 +366,13 @@ def invoke(service, action, incoming):
                 ),
             )
             require_confirmed(outcome)
-        return {
-            "text": "SIIE confirmó tu plan "
-            + ("financiado" if mode == "FINANCIADO" else "de contado")
-            + ". ¿Quieres que te envíe el volante de la primera cuota? Todavía no se ha realizado ningún pago."
-        }
+        return {"text": assignment_question(mode)}
     if action != "enviar_volante":
         raise ValueError("invalid_siie_action")
-    if not re.search(r"\b(?:volante|comprobante|recibo|pdf)\b", incoming, re.I):
-        return {
-            "text": "¿Confirmas que quieres el PDF del volante de la primera cuota de tu plan?"
-        }
+    if not re.search(
+        r"\b(?:volante|comprobante|recibo|pdf)\b", incoming, re.I
+    ) and not (getattr(service, "pdf_confirmation", lambda _incoming: False)(incoming)):
+        return {"text": PDF_QUESTION}
     if not work.get("assignment"):
         return {
             "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."

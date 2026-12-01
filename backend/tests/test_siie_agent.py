@@ -180,6 +180,191 @@ def test_explicit_financing_vocabulary(body):
     assert agent.explicit_mode(body, "FINANCIADO")
 
 
+def confirmation_fixture():
+    from app.modules.agents.domain import digest
+
+    scope = {
+        "flow_id": str(uuid4()),
+        "revision": 7,
+        "public": {"plan_asignado": "FINANCIADO"},
+    }
+    message = str(uuid4())
+    metadata = {
+        "reply": message,
+        "generated_text": agent.assignment_question("FINANCIADO"),
+        "siie_tool_action": "elegir_financiado",
+        "contextComponents": {"tramite_preicfes_verificado": digest(scope)},
+        "epoch": 4,
+    }
+    row = {
+        "MessageId": message,
+        "Body": metadata["generated_text"],
+        "Direction": "outgoing",
+        "ActorKind": "bot",
+        "State": "read",
+        "Recent": 1,
+        "ExternalId": "wamid.fixture",
+        "ReplyTo": None,
+        "ResultMetadata": json.dumps(metadata),
+    }
+    return scope, row, metadata
+
+
+@pytest.mark.parametrize(
+    "body", ["Sí", "Si por favor", "Sí, por favor", "Claro", "Dale."]
+)
+def test_yes_to_same_accepted_tool_question_preserves_workflow_authority(body):
+    scope, row, _ = confirmation_fixture()
+    assert agent.confirmation_matches(row, scope, {"epoch": 4}, body)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "flow",
+        "revision",
+        "mode",
+        "epoch",
+        "human",
+        "queued",
+        "old",
+        "incoming",
+        "unrelated_question",
+        "missing_context",
+        "different_quote",
+        "untrusted_action",
+        "other_reply",
+        "untrusted_text",
+    ],
+)
+def test_yes_cannot_confirm_a_different_or_unaccepted_question(change):
+    scope, row, metadata = confirmation_fixture()
+    data = {"epoch": 4}
+    if change == "flow":
+        scope["flow_id"] = str(uuid4())
+    elif change == "revision":
+        scope["revision"] += 1
+    elif change == "mode":
+        scope["public"]["plan_asignado"] = "CONTADO"
+    elif change == "epoch":
+        data["epoch"] += 1
+    elif change == "human":
+        row["ActorKind"] = "human"
+    elif change == "queued":
+        row["State"] = "queued"
+    elif change == "old":
+        row["Recent"] = 0
+    elif change == "incoming":
+        row["Direction"] = "incoming"
+    elif change == "unrelated_question":
+        row["Body"] = "¿Quieres otra carrera?"
+    elif change == "missing_context":
+        metadata.pop("contextComponents")
+    elif change == "different_quote":
+        row["ReplyTo"] = "wamid.another"
+    elif change == "untrusted_action":
+        metadata["siie_tool_action"] = "ninguna"
+    elif change == "other_reply":
+        metadata["reply"] = str(uuid4())
+    elif change == "untrusted_text":
+        metadata["generated_text"] = "Otra pregunta"
+    row["ResultMetadata"] = json.dumps(metadata)
+    assert not agent.confirmation_matches(row, scope, data, "Sí por favor")
+
+
+@pytest.mark.parametrize(
+    "body", ["No", "Sí, pero no lo envíes", "¿Sí?", "La imagen dice sí", '"Sí"']
+)
+def test_ambiguous_or_quoted_yes_does_not_authorize_pdf(body):
+    scope, row, _ = confirmation_fixture()
+    assert not agent.confirmation_matches(row, scope, {"epoch": 4}, body)
+
+
+def test_accepted_clarification_can_be_confirmed_without_repeating_pdf_word():
+    scope, row, metadata = confirmation_fixture()
+    metadata.update(
+        generated_text=agent.PDF_QUESTION, siie_tool_action="enviar_volante"
+    )
+    row.update(
+        Body=agent.PDF_QUESTION,
+        ReplyTo="wamid.fixture",
+        ResultMetadata=json.dumps(metadata),
+    )
+    assert agent.confirmation_matches(row, scope, {"epoch": 4}, "Sí")
+
+
+def test_real_finance_emits_once_after_bound_yes_and_rejects_unrelated_yes(
+    tool, monkeypatch
+):
+    p = tool
+    agent.invoke(p.service, "elegir_contado", "Elijo contado")
+    scope, row, metadata = confirmation_fixture()
+    scope["public"]["plan_asignado"] = "CONTADO"
+    from app.modules.agents.domain import digest
+
+    metadata.update(
+        generated_text=agent.assignment_question("CONTADO"),
+        siie_tool_action="elegir_contado",
+    )
+    metadata["contextComponents"]["tramite_preicfes_verificado"] = digest(scope)
+    row.update(Body=metadata["generated_text"], ResultMetadata=json.dumps(metadata))
+    monkeypatch.setattr(
+        p.service,
+        "pdf_confirmation",
+        lambda body: agent.confirmation_matches(row, scope, {"epoch": 4}, body),
+        raising=False,
+    )
+    row["ActorKind"] = "human"
+    assert (
+        agent.invoke(p.service, "enviar_volante", "Sí por favor")["text"]
+        == agent.PDF_QUESTION
+    )
+    assert ("POST", "Volante.aspx") not in p.calls
+    row["ActorKind"] = "bot"
+    assert agent.invoke(p.service, "enviar_volante", "Sí por favor")["pdf"] == p.pdf
+    assert agent.invoke(p.service, "enviar_volante", "Sí por favor")["pdf"] == p.pdf
+    assert p.calls.count(("POST", "Volante.aspx")) == 1
+
+
+def test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable(
+    monkeypatch,
+):
+    scope, row, _ = confirmation_fixture()
+    settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    data = {
+        "integration": str(uuid4()),
+        "identity": str(uuid4()),
+        "incoming": str(uuid4()),
+        "conversation": str(uuid4()),
+        "epoch": 4,
+    }
+    service = agent.AgentFinance(
+        settings, scope, str(uuid4()), str(uuid4()), data, lambda: None
+    )
+    seen, checks = [], []
+    monkeypatch.setattr(service, "tx", lambda *a, **kw: nullcontext(object()))
+    monkeypatch.setattr(service, "actor", lambda c: checks.append("actor"))
+    monkeypatch.setattr(
+        agent.db, "one", lambda c, q, *params: seen.append((q, params)) or row
+    )
+    assert service.pdf_confirmation("Sí por favor")
+    assert checks == ["actor"]
+    query, params = seen[0]
+    assert "ORDER BY m.Sequence DESC" in query and "op.Status='confirmed'" in query
+    assert "r.IdentityId=?" in query and "j.IdentityId=r.IdentityId" in query
+    assert "incoming.Direction='incoming'" in query
+    assert data["incoming"] in params and data["conversation"] in params
+    parse_sql(postgres_sql(query, layout()["tables"]).replace("%s", "NULL"))
+    monkeypatch.setattr(
+        service,
+        "actor",
+        lambda _: (_ for _ in ()).throw(HTTPException(409, "contact_opted_out")),
+    )
+    with pytest.raises(HTTPException, match="contact_opted_out"):
+        service.pdf_confirmation("Sí")
+    assert len(seen) == 1
+
+
 @pytest.mark.parametrize(
     "raw,current",
     [

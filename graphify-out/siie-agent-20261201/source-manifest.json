@@ -3,8 +3,8 @@
   "snapshot_note": "SIIE agent scoped provenance; not CRM memory or live delivery acceptance.",
   "sources": {
     "artifacts/live/siie-agent-automation-20261201.json": {
-      "sha256": "c8270df9828dd94605e6dbeecc0ee078d7b4316886a1f3d8a7a6244a8725a0b4",
-      "lines": 82,
+      "sha256": "1b0a14450a91f9e66e92c12ad03213654eba0927160fcfbe788e2f0e1323e5f7",
+      "lines": 105,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_media.py": {
@@ -23,8 +23,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_agent.py": {
-      "sha256": "5c2502d83e5800bf7244f0450b2473658b94af574b9f5365db597094a2a0ee54",
-      "lines": 454,
+      "sha256": "078420c3cfbfdd486ac73b7a313b9fb71efc10fd1fc2e5722a3d4dbf123d11de",
+      "lines": 546,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
@@ -53,8 +53,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_agent.py": {
-      "sha256": "87bbb9e9afb6856f5a68cc3a42d8fc7e63c21ed2a271bffc41cc132421e5b392",
-      "lines": 560,
+      "sha256": "f5ace5f9a1e50c5e5f0ca70ba4b5c7cf6cf1f40ed87257f8ecd647a973d44c33",
+      "lines": 745,
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
@@ -73,12 +73,12 @@
       "kind": "code"
     },
     "docs/adaptation/SIIE_AGENT_AUTOMATION_20261201.md": {
-      "sha256": "36576dad04adc7c834afcdc36c3dc73b7129087f869acf82384b4b4b5c3ee3ac",
-      "lines": 41,
+      "sha256": "e0770e1d00b9191b7957aa2518a56e1850ed0c23d4bdb970d26302972b8e6909",
+      "lines": 51,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261201-02.json": {
-      "sha256": "cc050305dae0211fdbc868aaa06458afe5bbfba8b476054a019ba54d416da344",
+      "sha256": "b431c6be009d02b92527983e293f53cd826d9af3341174a93f837936e5198358",
       "lines": 32,
       "kind": "build_input"
     },
@@ -106,12 +106,12 @@
     "code_sources": 14,
     "semantic_nodes": 2,
     "semantic_edges": 0,
-    "ast_nodes": 240,
-    "ast_edges": 756,
+    "ast_nodes": 252,
+    "ast_edges": 795,
     "literal_code_references": 7,
-    "raw_edges": 763,
-    "nodes": 242,
-    "edges": 575,
+    "raw_edges": 802,
+    "nodes": 254,
+    "edges": 614,
     "communities": 12
   },
   "integrity_counts": {
@@ -126,7 +126,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "4a4773a08f50c52d2fac86d2f7480209ed15ff32bcfbc8c6e46015894a3001cf",
+  "input_fingerprint": "1926b149f1707ac46f2558f4377d6f6c316062d0956042fa69bb3721fb5b158f",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
@@ -165,12 +165,12 @@
       ]
     }
   ],
-  "graph_sha256": "0ece8ff851b1a99eeb51040d6a7834f4d8ca15aac86c93e214eab16c329eaaa1",
+  "graph_sha256": "72110dc225fcc7a48beb1431890634c2da2e229d7651de7d80bbd660b15f5cd7",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "c7baf7a2eaf2b2dd7c64b2a5198741eb92c34510731784a7d45d0f80cd33c695"
+  "query_sha256": "13ab922176bfcaa7429f224c8f40ecd86d38f7e51e0b397770c7deef494abcbe"
 }
