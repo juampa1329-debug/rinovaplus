@@ -1,0 +1,22 @@
+{
+  "artifacts/live/siie-api-validation-plan-20261201.json": {
+    "mtime": 1796165917.0353148,
+    "ast_hash": "d85c434ff7ae68e984f60399b3c267bc",
+    "semantic_hash": "d85c434ff7ae68e984f60399b3c267bc"
+  },
+  "docs/adaptation/P25_SIIE_API_VALIDATION.md": {
+    "mtime": 1796166161.778852,
+    "ast_hash": "d5d02ea80aa848baf62b4045ea9fc519",
+    "semantic_hash": "d5d02ea80aa848baf62b4045ea9fc519"
+  },
+  "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
+    "mtime": 1796166161.7798512,
+    "ast_hash": "7c55dd6c1a10595383ac7f5aafff0d05",
+    "semantic_hash": "7c55dd6c1a10595383ac7f5aafff0d05"
+  },
+  "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
+    "mtime": 1796166161.7798512,
+    "ast_hash": "ea8b1084db58ecd3820dea62d92fb891",
+    "semantic_hash": "ea8b1084db58ecd3820dea62d92fb891"
+  }
+}

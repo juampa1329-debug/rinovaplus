@@ -1,3 +1,17 @@
+## Fases SIIE vigentes: P25 pruebas Test / P26 Producción — 2026-12-01
+
+El titular separa la validación de la guía y la futura activación institucional. El piloto financiado ya comprobado permanece como antecedente propio; no acredita el resto de las operaciones ni activa Producción.
+
+| Fase | Alcance | Estado y avance real | Documento |
+|---|---|---|---|
+| P25 | Validar 29 rutas / 32 operaciones SIIE en Test, webhook, PDF y negativos; excluir toda inscripción Moodle | Preparada; nueva campaña 0/32 revalidadas, 0/8 criterios de cierre | [Plan y matriz](adaptation/P25_SIIE_API_VALIDATION.md) |
+| P25 · informe | Registrar lo que funcionó, falló o bloqueó; asignar responsable y entregar ajustes corroborados a SIIE | Plantilla preparada; sin fallos nuevos inventados | [Informe para SIIE](adaptation/P25_SIIE_TEAM_HANDOFF.md) |
+| P26 | Automatizar preparación de todos los trámites autorizados de PRE-ICFES y pasar a Producción | Planificada, sin implementar/activar; 0/8 criterios | [Plan de Producción](adaptation/P26_PREICFES_PRODUCTION.md) |
+
+La guía no enumera Inscripción Moodle dentro de sus 32 operaciones; la exclusión queda explícita, sin eliminar la inscripción normal CRM/PRE-ICFES. Los POST de pago sólo se contemplan para verificar el circuito cerrado, tras confirmar pasarela apagada: nunca se realizan cobros. La matriz estructurada está en artifacts/live/siie-api-validation-plan-20261201.json.
+
+P25 precede a P26; un fallo se clasifica como SIIE, Rinova, configuración o pendiente de atribución con evidencia. La guía conserva antecedentes externos y nombres antiguos de automatización que no sustituyen al consumidor vigente. No se cambian URL base, claves, permisos, registros ni fases aceptadas por crear estos planes. P23/P16 mantienen sus aceptaciones y pendientes anteriores.
+
 ## SIIE: financiado y PDF automáticos confirmados — 2026-12-01
 
 Segundo piloto autorizado de Test completado por la IA: consulta de planes y asignación financiada HTTP200 ya registradas; pregunta antigua renovada una vez a22:28:42UTC; afirmación auténtica reciente22:29:28→emisiónHTTP200→salida IA con PDF22:31:05, un intento y Leído22:31:25. Titular confirma recepción. Aproximadamente97s desde la afirmación válida; no SLA universal. Diario nativo conserva una asignación y una emisión del trámite; ningún formulario, asignación, emisión o adjunto manual repetidos. OpenRouterFlash3.8, referencias sólo protocolo privado.

@@ -1,0 +1,34 @@
+# P26 · Automatización institucional de PRE-ICFES y paso a Producción
+
+Estado: **planificada, sin implementar ni activar**. **0/8 criterios aceptados.** El titular reserva expresamente el despliegue general para esta fase. P25 se ejecuta primero en Test; un piloto aislado satisfactorio no habilita el uso general.
+
+## Resultado esperado
+
+Al guardarse una inscripción real de PRE-ICFES en SIIE, Rinova recibe su evento, corrobora el registro, verifica a qué persona y conversación pertenece y prepara el trámite financiero. La IA consulta las opciones vigentes, recoge la elección expresa, asigna el plan, genera el volante de la cuota solicitada y entrega su PDF una sola vez al chat verificado. La emisión no acredita pago ni matrícula académica. La pasarela permanece fuera del alcance.
+
+## Qué ya existe y qué requiere implementación
+
+Ya existen receptor y clasificación CRM, cliente financiero con entorno ligado al trabajo, diario duradero de intenciones, consulta de operaciones, verificación del PDF y herramientas del worker. El piloto propio acreditó asignación/emisión/entrega financiadas por IA en Test. Los permisos siguen acotados por trámite y su preparación fue revisada desde el panel.
+
+Falta convertir esa preparación en una política institucional explícita y comprobable. No basta con cambiar SIIE_BASE_URL o quitar el límite del teléfono de prueba.
+
+## Ocho entregables y criterios de aceptación
+
+- [ ] **P26.1 · Preparación del productor y entorno.** SIIE confirma endpoints, permisos de la clave y configuración financiera de Producción. Configurar una sola base `https://siieplus.online/SIIEWEBPLUS/`, con barra final; recargar períodos, ofertas, planes y revisiones. Mantener trabajos Test en su origen y no copiar IDs/cotizaciones/vínculos.
+- [ ] **P26.2 · Eventos de origen inequívoco.** Acordar con SIIE cómo distinguir y verificar Test/Producción antes de preparar finanzas. Comprobar emisor, URL, credencial, evento después de commit, ACK duradero y dedupe. El receptor admite más tipos de los que el emisor actual declara producir; no prometer preinscritos/otras altas sin una fuente real.
+- [ ] **P26.3 · Preparación automática del trámite.** Crear una cola duradera desde el evento a la corroboración, al vínculo y a las herramientas autorizadas, con relectura de estado, idempotencia y diagnóstico. Sólo PRE-ICFES y referencias corroboradas; sin usar al LLM para decidir identidad, IDs, precios o permisos.
+- [ ] **P26.4 · Identidad y múltiples inscritos.** Diseñar la confirmación segura del inscrito con el participante; teléfono o nombre coincidentes no bastan. Resolver acudiente con varios estudiantes, varios trámites del mismo chat y ausencia de conversación verificable. Las ambigüedades pasan a revisión, sin enviar un PDF a otro destinatario.
+- [ ] **P26.5 · Política de habilitación y control.** Reemplazar la preparación individual del piloto por una regla administrativa revisada, auditada y reversible para el ámbito autorizado. Conservar Humano, No contactar, vigencia del vínculo, cuenta/remitente y límites de escritura. No ampliar el permiso del piloto ni quitar guardas por defecto.
+- [ ] **P26.6 · Aviso inicial y continuidad.** Conectar la inscripción recibida al aviso y elección contado/financiado. Elegir el mecanismo de WhatsApp según la ventana del canal y las plantillas aprobadas cuando correspondan. Los inscritos anteriores requieren conciliación y una política separada de incorporación; no lanzar mensajes o reemitir PDFs en bloque por activar la fase.
+- [ ] **P26.7 · Operación y excepciones.** Definir revalidación de vínculos vencidos, alertas/revisión, recuperación tras reinicios y conciliación de resultados inciertos. No renovación automática ni replay de POST mientras no exista diseño autorizado y probado. Mostrar estados para que un trámite bloqueado no quede silencioso ni parezca entregado.
+- [ ] **P26.8 · Piloto productivo y ampliación.** Tras P25 y cierre de bloqueos, ejecutar un recorrido productivo acotado y autorizado con la clave/vínculo de Rinova, comprobar ambas modalidades, PDF al destinatario correcto y cero pagos. Registrar monitorización, reversión y aceptación del titular antes de ampliar a los demás inscritos.
+
+## Dependencias y límites
+
+P25 aporta la matriz reproducible, sus resultados y los ajustes de SIIE/Rinova pendientes. El equipo SIIE prepara su entorno/configuración y corrige fallos propios corroborados; Rinova implementa orquestación, identidad, política, interfaz y operación. Los cambios de contrato requieren acuerdo de ambos.
+
+El paso general tendrá criterios propios: no cambia retrospectivamente las aceptaciones de P23/P16 ni resuelve por sí solo sus documentos, retención, otras familias o casos pendientes. Moodle y pagos reales están excluidos. Una lectura de estado contable no permite cobrar.
+
+## Estado actual que debe conservarse hasta esta fase
+
+Último cierre comprobado del piloto: SIIE Test, recepción habilitada, escrituras finales desactivadas, pasarela apagada y chat del participante en Humano. El permiso restante sigue limitado a su trámite; no se aplica a todos los inscritos. Ninguna acción de planificación activa Producción.

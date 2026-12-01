@@ -1,3 +1,11 @@
+## P25 y P26: pruebas SIIE separadas de Producción — 2026-12-01
+
+Por instrucción del titular se crea P25 para validar la guía GUIA-PRUEBAS-API-SIIE-RINOVA.md en Test, con Inscripción Moodle excluida expresamente. La guía enumera 29 rutas y 32 operaciones sin Moodle; inscripción CRM y PRE-ICFES permanecen incluidas. Nueva campaña preparada, todavía sin ejecutar: 0/32 operaciones revalidadas y 0/8 cierres aceptados. El piloto financiado anterior conserva su evidencia y no se cuenta como otra corrida.
+
+P25_SIIE_API_VALIDATION.md contiene inventario, casos, límites y criterios; siie-api-validation-plan-20261201.json registra los estados por operación. P25_SIIE_TEAM_HANDOFF.md separa positivos, fallos corroborados, bloqueos y tareas por responsable, sin atribuir a SIIE errores no reproducidos. Las variables/archivos de automatización citados por la guía no existen en este consumidor: se usa el permiso por trámite y siie_agent.py ya publicado.
+
+P26_PREICFES_PRODUCTION.md reserva la automatización institucional y el paso a Producción: 0/8, sin implementar ni activar. Mantener SIIE Test, escrituras OFF, pasarela OFF y el cierre Humano del piloto. P23/P16 y demás aceptaciones conservadas. No nuevos registros, API calls, pagos, permisos, correos ni apagados por esta planificación. Grafo offline de planes separado de memoria CRM y de la evidencia del piloto.
+
 ## SIIE: financiado y PDF automáticos confirmados — 2026-12-01
 
 Segundo piloto autorizado de Test completado por la IA: consulta de planes y asignación financiada HTTP200 ya registradas; pregunta antigua renovada una vez a22:28:42UTC; afirmación auténtica reciente22:29:28→emisiónHTTP200→salida IA con PDF22:31:05, un intento y Leído22:31:25. Titular confirma recepción. Aproximadamente97s desde la afirmación válida; no SLA universal. Diario nativo conserva una asignación y una emisión del trámite; ningún formulario, asignación, emisión o adjunto manual repetidos. OpenRouterFlash3.8, referencias sólo protocolo privado.

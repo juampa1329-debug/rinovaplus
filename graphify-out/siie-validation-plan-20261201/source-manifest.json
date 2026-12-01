@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "snapshot_note": "Planning provenance only; not a test run, CRM memory or production activation.",
+  "sources": {
+    "artifacts/live/siie-api-validation-plan-20261201.json": {
+      "sha256": "2dab8e78786c9ca99059ed63700b6db004f59ec4db6f621a9a1a14946da580c2",
+      "lines": 548,
+      "kind": "semantic"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "docs/adaptation/P25_SIIE_API_VALIDATION.md": {
+      "sha256": "329b9bf4e2e657b238b68cb62a350cf51455d0706d9bc7350638444656b08f02",
+      "lines": 118,
+      "kind": "semantic"
+    },
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
+      "sha256": "c3368e2a27f678c86671d46fccecb718ec411384f639e5d9c4a481698f30348e",
+      "lines": 70,
+      "kind": "semantic"
+    },
+    "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
+      "sha256": "7dbfa61c4d3ce4c81537c778a7bb6f80c3fc5d933cab65346467b06c2d392b02",
+      "lines": 34,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261201-03.json": {
+      "sha256": "5e09d52365137d16d5ee4f0aaa86faf9019f4ca8c3b8c7f3bf97835018007199",
+      "lines": 88,
+      "kind": "build_input"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
+    "docs/adaptation/P26_PREICFES_PRODUCTION.md",
+    "artifacts/live/siie-api-validation-plan-20261201.json"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261201-03.json"
+  ],
+  "counts": {
+    "semantic_sources": 4,
+    "code_sources": 0,
+    "semantic_nodes": 4,
+    "semantic_edges": 3,
+    "ast_nodes": 0,
+    "ast_edges": 0,
+    "literal_code_references": 0,
+    "raw_edges": 3,
+    "nodes": 4,
+    "edges": 3,
+    "communities": 1
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 0,
+    "excluded_self_loop_edges": 0,
+    "dangling_by_relation": {},
+    "duplicate_pair_groups": 0,
+    "compacted_parallel_edges": 0,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 0
+  },
+  "input_fingerprint": "356233bdb119601ac5e60ed18fb8c5d98b3e749b36da07881d91368e8b380cb3",
+  "parallel_pair_summary": [],
+  "graph_sha256": "77d091fdb0a33e1469b3969d1222b8e490f2eb8c420953d737e82efe5ea80db7",
+  "graphify_version": "0.9.36",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "d2f3632a3eb0d7cf866e15c6f128a8af01a615cbfa5599ae8330e6be272c9e7a"
+}

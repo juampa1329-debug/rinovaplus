@@ -1,0 +1,25 @@
+{
+  "communities": {
+    "0": [
+      "siie_validation_plan_0",
+      "siie_validation_plan_1",
+      "siie_validation_plan_2",
+      "siie_validation_plan_3"
+    ]
+  },
+  "cohesion": {
+    "0": 0.5
+  },
+  "labels": {
+    "0": "P25 SIIE API VALIDATION.md"
+  },
+  "gods": [],
+  "surprises": [],
+  "questions": [
+    {
+      "type": "no_signal",
+      "question": null,
+      "why": "Not enough signal to generate questions. This usually means the corpus has no AMBIGUOUS edges, no bridge nodes, no INFERRED relationships, and all communities are tightly cohesive. Add more files or run with --mode deep to extract richer edges."
+    }
+  ]
+}
