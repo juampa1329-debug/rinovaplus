@@ -7,7 +7,7 @@ import json
 import sqlite3
 import time
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -28,6 +28,8 @@ INSTITUTION = "1cddfb14-d7e0-44e0-a731-f3345452835c"
 
 @pytest.fixture
 def settings(monkeypatch):
+    monkeypatch.delenv("SIIE_WEBHOOK_AUTH_MODE", raising=False)
+    monkeypatch.delenv("SIIE_WEBHOOK_TOKEN", raising=False)
     monkeypatch.setenv("SIIE_BASE_URL", "https://siie.test/SIIEWebPlus/")
     monkeypatch.setenv("SIIE_API_HOSTS", "siie.test")
     monkeypatch.setenv("SIIE_API_TOKEN", "fixture-original-siie-token-1234567890")
@@ -286,6 +288,104 @@ def test_webhook_http_rejects_duplicate_headers_duplicate_json_keys_and_oversize
         browser.post(hook.HOOK_PATH, content=raw, headers=signed(raw)).status_code
         == 413
     )
+
+
+def test_webhook_log_correlates_only_committed_and_duplicate_receipts(
+    settings, memory, monkeypatch, caplog
+):
+    monkeypatch.setattr(hook, "project", lambda *args: {"projection": "review_required"})
+    app = FastAPI()
+    hook.install(app, settings)
+    payload = event()
+    raw = json.dumps(payload).encode()
+    headers = signed(raw)
+    logger = "uvicorn.error.siie_preicfes"
+    with TestClient(app) as browser, caplog.at_level("INFO", logger=logger):
+        rejected = browser.post(
+            hook.HOOK_PATH, content=raw, headers=signed(raw, int(time.time()) - 3600)
+        )
+        accepted = browser.post(hook.HOOK_PATH, content=raw, headers=headers)
+        duplicate = browser.post(hook.HOOK_PATH, content=raw, headers=headers)
+    assert [rejected.status_code, accepted.status_code, duplicate.status_code] == [403, 200, 200]
+    logs = [json.loads(record.message) for record in caplog.records if record.name == logger]
+    assert all(record["event"] == "siie_preicfes_webhook" for record in logs)
+    assert len({record["trace_id"] for record in logs}) == 3
+    receipts = [record for record in logs if "event_id" in record]
+    assert [(record["stage"], record["event_id"]) for record in receipts] == [
+        ("receipt_saved", payload["event_id"]), ("receipt_duplicate", payload["event_id"])
+    ]
+    rejection = next(record for record in logs if record["stage"] == "signature_rejected")
+    assert rejection["code"] == "clock_skew" and rejection["http_status"] == 403
+    assert payload["documento"] not in caplog.text
+    assert payload["persona"]["correo"] not in caplog.text
+    assert headers["x-siie-signature"] not in caplog.text
+    assert hook.secret() not in caplog.text
+
+
+TOKEN = "fixture_only_webhook_token_123456789"
+
+
+def test_shared_token_preserves_occurrence_and_deduplicates_without_request_time(
+    settings, memory, monkeypatch, caplog
+):
+    monkeypatch.setenv("SIIE_WEBHOOK_AUTH_MODE", "shared_token")
+    monkeypatch.setenv("SIIE_WEBHOOK_TOKEN", TOKEN)
+    projections = []
+
+    def project(cursor, settings, event, config):
+        projections.append(event)
+        return {"projection": "review_required"}
+
+    monkeypatch.setattr(hook, "project", project)
+    app = FastAPI()
+    hook.install(app, settings)
+    future = datetime.now(timezone.utc) + timedelta(hours=3)
+    body = event(occurred_at=future.isoformat())
+    headers = {"Authorization": "Bearer " + TOKEN}
+    with TestClient(app) as browser, caplog.at_level("INFO", logger="uvicorn.error.siie_preicfes"):
+        first = browser.post(hook.HOOK_PATH, json=body, headers=headers)
+        repeated = browser.post(hook.HOOK_PATH, json=body, headers=headers)
+        conflict = browser.post(hook.HOOK_PATH, json={**body, "sequence": 2}, headers=headers)
+        too_late = browser.post(hook.HOOK_PATH, json=event(occurred_at=(future + timedelta(minutes=6)).isoformat()), headers=headers)
+        no_zone = browser.post(hook.HOOK_PATH, json=event(occurred_at=future.replace(tzinfo=None).isoformat()), headers=headers)
+    assert first.status_code == 200 and first.json()["duplicate"] is False
+    assert repeated.status_code == 200 and repeated.json()["duplicate"] is True
+    assert conflict.status_code == 409
+    assert too_late.status_code == no_zone.status_code == 422
+    assert [item.occurred_at for item in projections] == [future.isoformat()]
+    assert '"stage":"token_verified"' in caplog.text
+    assert TOKEN not in caplog.text
+
+
+def test_webhook_modes_never_accept_the_other_mode_or_duplicate_bearer(
+    settings, memory, monkeypatch, caplog
+):
+    monkeypatch.setenv("SIIE_WEBHOOK_TOKEN", TOKEN)
+    app = FastAPI()
+    hook.install(app, settings)
+    raw = json.dumps(event()).encode()
+    bearer = {"Content-Type": "application/json", "Authorization": "Bearer " + TOKEN}
+    with TestClient(app) as browser:
+        hmac_ignored_bearer = browser.post(hook.HOOK_PATH, content=raw, headers=bearer)
+        monkeypatch.setenv("SIIE_WEBHOOK_AUTH_MODE", "shared_token")
+        token_ignored_hmac = browser.post(hook.HOOK_PATH, content=raw, headers=signed(raw))
+        duplicate = browser.post(hook.HOOK_PATH, content=raw, headers=[*bearer.items(), ("Authorization", "Bearer " + TOKEN)])
+        wrong = browser.post(hook.HOOK_PATH, content=raw, headers={**signed(raw), "Authorization": "Bearer " + "a" * 40})
+        malformed = browser.post(hook.HOOK_PATH, content=raw, headers={**bearer, "Authorization": "Bearer " + TOKEN + "+"})
+        invalid_settings = ("token short", "*" * 32, "x" * 513)
+        for invalid in invalid_settings:
+            monkeypatch.setenv("SIIE_WEBHOOK_TOKEN", invalid)
+            assert not hook.credentials_configured()
+            assert browser.post(hook.HOOK_PATH, content=raw, headers=bearer).status_code == 503
+        monkeypatch.setenv("SIIE_WEBHOOK_AUTH_MODE", "unknown-mode")
+        assert not hook.credentials_configured()
+        assert browser.post(hook.HOOK_PATH, content=raw, headers=signed(raw)).status_code == 503
+    assert hmac_ignored_bearer.status_code == 403
+    assert hmac_ignored_bearer.json()["detail"] == "siie_webhook_signature_rejected"
+    for rejected in (token_ignored_hmac, duplicate, wrong, malformed):
+        assert rejected.status_code == 403
+        assert rejected.json()["detail"] == "siie_webhook_token_rejected"
+    assert TOKEN not in caplog.text
 
 
 @pytest.mark.parametrize(

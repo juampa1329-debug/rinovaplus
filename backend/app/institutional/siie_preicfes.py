@@ -11,6 +11,7 @@ from app.institutional import siie_preicfes_client as source
 from app.institutional.auth import authorize, rate
 from app.institutional.models import Strict
 from app.institutional.policy import request_authority
+from app.institutional.siie_preicfes_log import finance_event, finance_scope
 from app.institutional.siie_webhook import config
 from app.institutional.store import transaction
 
@@ -83,6 +84,27 @@ def payload(private, *, binding=True):
         source.future(bound["expiresAtUtc"])
         result["bindingId"] = bound["bindingId"]
     return result
+
+
+def order_amount_matches(assignment, request, data):
+    if assignment.get("assignmentId") != request["assignmentId"]:
+        return False
+    return any(item["installmentId"] == request["installmentId"]
+               and item["amountCop"] == data.get("amountCop")
+               for item in assignment.get("plan", {}).get("installments", []))
+
+
+def validate_recovery(kind, result, original, assignment):
+    try:
+        source.validate(kind, result["data"], original)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        finance_event(kind, "recovery_invalid", request_id=original["requestId"], http_status=200,
+                      code=getattr(error, "code", "invalid_result"), field=getattr(error, "path", None))
+        raise HTTPException(502, "siie_finance_invalid_response") from None
+    if kind == "order" and not order_amount_matches(assignment, original, result["data"]):
+        finance_event(kind, "recovery_invalid", request_id=original["requestId"], http_status=200,
+                      code="amount_mismatch", field="data.amountCop")
+        raise HTTPException(502, "siie_finance_invalid_response")
 
 
 class Finance:
@@ -163,8 +185,9 @@ class Finance:
                 current_op=records.get(c,self.settings,"sx",operation)
                 if current["revision"] != value["revision"] or not current_op or current_op["revision"] != op["revision"]:
                     raise HTTPException(409,"revision_conflict")
+            finance_event("review_order", "lookup_result", request_id=operation, http_status=404, state="not_found")
             return {"work":self.read(identity),"lookup":{"state":"not_found","operation_id":operation}}
-        source.validate("order",result["data"],original)
+        validate_recovery("order", result, original, assigned)
         with self.tx(True) as c:
             who=actor(c,self.settings); current=flow(c,self.settings,identity); live(c,self.settings,current)
             current_op=records.get(c,self.settings,"sx",operation)
@@ -175,6 +198,7 @@ class Finance:
             records.put(c,self.settings,"sf",identity,{**current["metadata"],"state":"confirmed"},
                 {**current["private"],"order":result["data"]},current)
             db.audit(c,self.settings,who["UserId"],"siie.finance.recovered_order",operation)
+        finance_event("review_order", "outcome_saved", request_id=operation, http_status=200, state="confirmed")
         return {"work":self.read(identity),"lookup":{"state":"confirmed","operation_id":operation}}
 
     def prepare(self, body):
@@ -300,7 +324,12 @@ class Finance:
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":"pending_review"},
                 {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),"pending":operation},value)
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
+        finance_event(kind, "intent_saved", request_id=operation, state=result["state"], code=result["code"])
         result=source.request(kind,request,private["environment"])
+        if kind == "order" and result["state"] == "confirmed" and not order_amount_matches(assigned, request, result["data"]):
+            finance_event(kind, "response_invalid", request_id=operation, http_status=200,
+                          code="amount_mismatch", field="data.amountCop")
+            result = {"state": "uncertain", "http_status": 200, "code": "siie_finance_outcome_unknown"}
         self.settle(identity,operation,result)
         with self.tx() as c:
             actor(c,self.settings)
@@ -321,6 +350,9 @@ class Finance:
             records.put(c,self.settings,"sx",operation,{**op["metadata"],"state":result["state"]},{**op["private"],"result":result},op)
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":result["state"]},private,value)
             db.audit(c,self.settings,None,"siie.finance.result",operation,kind=kind)
+        finance_event(kind, "outcome_saved", request_id=operation, state=result["state"],
+                      http_status=200 if result["state"] == "confirmed" else result.get("http_status"),
+                      code=result.get("code"))
 
     def reconcile(self, identity):
         with self.tx() as c:
@@ -334,8 +366,10 @@ class Finance:
                      "operation":{"binding":"Conversacion","assign":"Plan","order":"Volante"}[kind]}
         result=source.request("operation",request,private["environment"])
         if result.get("state") == "not_found":
+            finance_event("reconcile", "lookup_result", request_id=operation, http_status=404, state="not_found",
+                          code="siie_finance_operation_not_found")
             raise HTTPException(409,"siie_finance_operation_not_found")
-        source.validate(kind,result["data"],op["private"]["payload"])
+        validate_recovery(kind, result, op["private"]["payload"], private.get("assignment", {}))
         self.settle(identity,operation,result)
         return self.read(identity)
 
@@ -399,27 +433,45 @@ def install(app, settings):
             raise HTTPException(422,"siie_invalid_parameter")
         return service.recent(offset)
     @app.post(PREFIX+"/prepare")
-    def prepare(body:Prepare):return service.prepare(body)
+    def prepare(body:Prepare):
+        with finance_scope("prepare"):
+            return service.prepare(body)
     @app.get(PREFIX+"/{identity}")
     def read(identity:str):return service.read(db.uid(identity))
     @app.get(PREFIX+"/{identity}/plans")
-    def plans(identity:str):return service.query(db.uid(identity),"plans")
+    def plans(identity:str):
+        with finance_scope("plans"):
+            return service.query(db.uid(identity),"plans")
     @app.get(PREFIX+"/{identity}/payment")
-    def payment(identity:str):return service.query(db.uid(identity),"payment")
+    def payment(identity:str):
+        with finance_scope("payment"):
+            return service.query(db.uid(identity),"payment")
     @app.get(PREFIX+"/{identity}/operations")
     def operations(identity:str,offset:int=0):
         if not 0 <= offset <= 1000000:
             raise HTTPException(422,"siie_invalid_parameter")
         return service.operations(db.uid(identity),offset)
     @app.post(PREFIX+"/{identity}/reconcile")
-    def reconcile(identity:str):return service.reconcile(db.uid(identity))
+    def reconcile(identity:str):
+        with finance_scope("reconcile"):
+            return service.reconcile(db.uid(identity))
     @app.post(PREFIX+"/{identity}/operations/{operation}/review")
-    def review_order(identity:str,operation:str):return service.review_order(db.uid(identity),db.uid(operation))
+    def review_order(identity:str,operation:str):
+        with finance_scope("review_order", request_id=operation):
+            return service.review_order(db.uid(identity),db.uid(operation))
     @app.post(PREFIX+"/{identity}/{kind}")
-    def command(identity:str,kind:Literal["binding","assign","order"],body:Command):return service.command(db.uid(identity),kind,body)
+    def command(identity:str,kind:Literal["binding","assign","order"],body:Command):
+        with finance_scope(kind, request_id=body.operation_id):
+            result = service.command(db.uid(identity),kind,body)
+            if result.get("repeated"):
+                finance_event(kind, "operation_reused", request_id=body.operation_id, state=result.get("state"))
+            return result
     @app.get(PREFIX+"/{identity}/pdf")
-    def pdf(identity:str):return service.pdf(db.uid(identity))
+    def pdf(identity:str):
+        with finance_scope("pdf"):
+            return service.pdf(db.uid(identity))
     @app.get(PREFIX+"/{identity}/existing-orders/{order_id}")
     def existing_order(identity:str,order_id:str,revision:int=Query(ge=1),installment_id:int=Query(ge=1,le=2147483647),
                        voucher_id:int=Query(ge=1,le=2147483647),pdf_version:str|None=Query(default=None,pattern=r"^[0-9a-f]{64}$")):
-        return service.existing_order(db.uid(identity),db.uid(order_id),revision,installment_id,voucher_id,pdf_version=pdf_version)
+        with finance_scope("existing_order"):
+            return service.existing_order(db.uid(identity),db.uid(order_id),revision,installment_id,voucher_id,pdf_version=pdf_version)

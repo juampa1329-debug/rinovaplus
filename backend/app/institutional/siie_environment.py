@@ -32,10 +32,19 @@ def current():
     value = os.getenv("SIIE_BASE_URL", "").strip()
     hosts = {v.strip().lower() for v in os.getenv("SIIE_API_HOSTS", "siieplus.online").split(",") if v.strip()}
     try:
-        checked = approved_url(value, hosts)
-    except HTTPException:
+        parsed = urlsplit(value)
+        local_http = (
+            os.getenv("SIIE_ALLOW_LOOPBACK_HTTP") == "true"
+            and os.getenv("CRM_PUBLIC_BASE_URL") == "https://localhost"
+            and parsed.scheme == "http"
+            and re.fullmatch(r"127\.0\.0\.1(?::[0-9]{1,5})?", parsed.netloc)
+            and parsed.port != 0
+            and not re.search(r"[\s\x00-\x1f\x7f\\]", value)
+            and re.fullmatch(r"/(?:[A-Za-z0-9_.-]+/)*", parsed.path)
+        )
+        checked = value if local_http else approved_url(value, hosts)
+    except (HTTPException, ValueError):
         raise HTTPException(409, "siie_base_url_invalid") from None
-    parsed = urlsplit(checked)
     if (not checked.endswith("/") or parsed.query or parsed.fragment or
             not parsed.path or any(p in {".", ".."} for p in parsed.path.split("/")) or
             "%" in parsed.path or "\\" in parsed.path):

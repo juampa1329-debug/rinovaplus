@@ -10,16 +10,19 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4, uuid5
 
 from fastapi import HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, ValidationInfo, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from app.institutional import siie_records as records
 from app.institutional.channel_ingress import strict_json
 from app.institutional.db import audit, bound_hash, institution, one
+from app.institutional.siie_preicfes_log import finance_event, finance_scope
 from app.institutional.store import transaction
 
 HOOK_PATH = "/hooks/siie/v1"
 MAX_BODY = 65536
+TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{32,512}")
+BEARER_PATTERN = re.compile(r"(?i:Bearer) (" + TOKEN_PATTERN.pattern + r")")
 LOG = logging.getLogger(__name__)
 Positive = Annotated[int, Field(strict=True, ge=1, le=2147483647)]
 
@@ -76,11 +79,14 @@ class Event(Strict):
 
     @field_validator("occurred_at")
     @classmethod
-    def event_time(cls, value):
+    def event_time(cls, value, info: ValidationInfo):
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # A token-authenticated sender may run three hours ahead. Preserve its
+        # occurrence instant; the event sequence still determines ordering.
+        lead = timedelta(hours=3, minutes=5) if info.context == "shared_token" else timedelta(minutes=5)
         if parsed.tzinfo is None or parsed > datetime.now(timezone.utc).replace(
             microsecond=0
-        ) + timedelta(minutes=5):
+        ) + lead:
             raise ValueError("invalid_event_time")
         return parsed.astimezone(timezone.utc).isoformat()
 
@@ -121,10 +127,39 @@ def secret():
     )
 
 
+def auth_mode():
+    value = os.getenv("SIIE_WEBHOOK_AUTH_MODE", "hmac")
+    return value if value in {"hmac", "shared_token"} else None
+
+
+def token():
+    value = os.getenv("SIIE_WEBHOOK_TOKEN", "")
+    return value if TOKEN_PATTERN.fullmatch(value) else ""
+
+
+def credentials_configured():
+    mode = auth_mode()
+    return bool((mode == "hmac" and secret()) or (mode == "shared_token" and token()))
+
+
+def verify_token(headers):
+    key = token()
+    if not key:
+        finance_event("webhook", "token_rejected", http_status=503, code="token_not_configured")
+        raise HTTPException(
+            503, "siie_webhook_not_configured", headers={"Retry-After": "300"}
+        )
+    match = BEARER_PATTERN.fullmatch(headers.get("authorization", ""))
+    if not match or not hmac.compare_digest(match[1], key):
+        finance_event("webhook", "token_rejected", http_status=403, code="siie_webhook_token_rejected")
+        raise HTTPException(403, "siie_webhook_token_rejected")
+
+
 def verify(headers, raw, *, now=None):
     key = secret()
     if not key:
         LOG.warning("siie_webhook_rejected status=503 reason=secret_not_configured")
+        finance_event("webhook", "signature_rejected", http_status=503, code="secret_not_configured")
         raise HTTPException(
             503, "siie_webhook_not_configured", headers={"Retry-After": "300"}
         )
@@ -134,9 +169,11 @@ def verify(headers, raw, *, now=None):
     )
     if not re.fullmatch(r"[0-9]{10,11}", timestamp):
         LOG.warning("siie_webhook_rejected status=403 reason=timestamp_format")
+        finance_event("webhook", "signature_rejected", http_status=403, code="timestamp_format")
         raise HTTPException(403, "siie_webhook_signature_rejected")
     if not re.fullmatch(r"sha256=[0-9a-f]{64}", signature):
         LOG.warning("siie_webhook_rejected status=403 reason=signature_format")
+        finance_event("webhook", "signature_rejected", http_status=403, code="signature_format")
         raise HTTPException(403, "siie_webhook_signature_rejected")
     expected = (
         "sha256="
@@ -161,6 +198,7 @@ def verify(headers, raw, *, now=None):
             reason,
             round(skew),
         )
+        finance_event("webhook", "signature_rejected", http_status=403, code=reason, skew_seconds=round(skew))
         raise HTTPException(403, "siie_webhook_signature_rejected")
 
 
@@ -383,9 +421,17 @@ class Ingress:
         self.settings = settings
 
     def receive(self, headers, raw):
-        verify(headers, raw)
+        mode = auth_mode()
+        if mode == "shared_token":
+            verify_token(headers)
+            finance_event("webhook", "token_verified")
+        elif mode == "hmac":
+            verify(headers, raw)
+            finance_event("webhook", "signature_verified")
+        else:
+            raise HTTPException(503, "siie_webhook_not_configured", headers={"Retry-After": "300"})
         try:
-            return self.receive_verified(raw)
+            result = self.receive_verified(raw, mode=mode)
         except HTTPException as error:
             # Verification succeeded before storage/configuration was consulted.
             # Fixed codes only: never log body, document, key, signature or IDs.
@@ -393,12 +439,16 @@ class Ingress:
                 reason = str(error.detail) if error.detail in {
                     "storage_busy", "general_storage_unavailable", "siie_webhook_disabled"
                 } else "unavailable"
-                LOG.warning("siie_webhook_rejected status=503 reason=%s signature_verified=true", reason)
+                method = "signature" if mode == "hmac" else "token"
+                LOG.warning("siie_webhook_rejected status=503 reason=%s %s_verified=true", reason, method)
             raise
+        finance_event("webhook", "receipt_duplicate" if result["duplicate"] else "receipt_saved",
+                      http_status=200, event_id=result["event_id"])
+        return result
 
-    def receive_verified(self, raw):
+    def receive_verified(self, raw, *, mode):
         try:
-            event = Event.model_validate(strict_json(raw))
+            event = Event.model_validate(strict_json(raw), context=mode)
         except ValidationError as error:
             invalid_fields(error)
             raise HTTPException(422, "siie_webhook_invalid_event") from None
@@ -468,19 +518,25 @@ def install(app, settings):
 
     @app.post(HOOK_PATH, include_in_schema=False)
     async def receive(request: Request):
-        if request.url.query or any(
-            len(request.headers.getlist(k)) != 1
-            for k in ("x-siie-timestamp", "x-siie-signature")
-        ):
-            raise HTTPException(403, "siie_webhook_signature_rejected")
-        if (
-            request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
-            != "application/json"
-        ):
-            raise HTTPException(415, "siie_webhook_json_required")
-        raw = bytearray()
-        async for chunk in request.stream():
-            raw.extend(chunk)
-            if len(raw) > MAX_BODY:
-                raise HTTPException(413, "siie_webhook_too_large")
-        return await run_in_threadpool(service.receive, request.headers, bytes(raw))
+        with finance_scope("webhook"):
+            mode = auth_mode()
+            if mode is None:
+                raise HTTPException(503, "siie_webhook_not_configured", headers={"Retry-After": "300"})
+            auth_headers = (("authorization",) if mode == "shared_token"
+                            else ("x-siie-timestamp", "x-siie-signature"))
+            if request.url.query or any(
+                len(request.headers.getlist(name)) != 1 for name in auth_headers
+            ):
+                code = "siie_webhook_token_rejected" if mode == "shared_token" else "siie_webhook_signature_rejected"
+                raise HTTPException(403, code)
+            if (
+                request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+                != "application/json"
+            ):
+                raise HTTPException(415, "siie_webhook_json_required")
+            raw = bytearray()
+            async for chunk in request.stream():
+                raw.extend(chunk)
+                if len(raw) > MAX_BODY:
+                    raise HTTPException(413, "siie_webhook_too_large")
+            return await run_in_threadpool(service.receive, request.headers, bytes(raw))

@@ -37,6 +37,43 @@ def test_invalid_base_rejected_before_transport(env,monkeypatch,url):
     with pytest.raises(HTTPException):environments.current()
 
 
+@pytest.mark.parametrize("base", [
+    "http://127.0.0.1/SIIEWEBPLUS/",
+    "http://127.0.0.1:8082/SIIEWEBPLUS/",
+])
+def test_loopback_http_requires_explicit_local_rinova_origin(env, monkeypatch, base):
+    monkeypatch.setenv("SIIE_BASE_URL", base)
+    monkeypatch.setenv("CRM_PUBLIC_BASE_URL", "https://localhost")
+    monkeypatch.setenv("SIIE_ALLOW_LOOPBACK_HTTP", "false")
+    with pytest.raises(HTTPException, match="siie_base_url_invalid"):
+        environments.current()
+    monkeypatch.setenv("SIIE_ALLOW_LOOPBACK_HTTP", "true")
+    assert environments.current().endpoint("Api/CRM/v1/Periodos.aspx") == base + "Api/CRM/v1/Periodos.aspx"
+    with pytest.raises(HTTPException, match="siie_environment_changed"):
+        environments.require(env)
+    monkeypatch.setenv("CRM_PUBLIC_BASE_URL", "https://app.example.test")
+    with pytest.raises(HTTPException, match="siie_base_url_invalid"):
+        environments.current()
+
+
+@pytest.mark.parametrize("base", [
+    "http://localhost/SIIEWEBPLUS/",
+    "http://127.0.0.1.example.test/SIIEWEBPLUS/",
+    "http://127.0.0.1@foreign.invalid/SIIEWEBPLUS/",
+    "http://127.0.0.1:0/SIIEWEBPLUS/",
+    "http://127.0.0.1:65536/SIIEWEBPLUS/",
+    "http://127.0.0.1/a/../SIIEWEBPLUS/",
+    "http://127.0.0.1/a%2f/SIIEWEBPLUS/",
+    "http://127.0.0.1/a/?id=/",
+])
+def test_local_opt_in_never_allows_other_http_origins_or_paths(env, monkeypatch, base):
+    monkeypatch.setenv("CRM_PUBLIC_BASE_URL", "https://localhost")
+    monkeypatch.setenv("SIIE_ALLOW_LOOPBACK_HTTP", "true")
+    monkeypatch.setenv("SIIE_BASE_URL", base)
+    with pytest.raises(HTTPException, match="siie_base_url_invalid"):
+        environments.current()
+
+
 def test_only_central_base_selects_the_entire_client(env,monkeypatch):
     monkeypatch.setenv("SIIE_API_BASE_URL","https://foreign.invalid/ignored/")
     assert environments.current().endpoint("Api/CRM/v1/Periodos.aspx")==env["base_url"]+"Api/CRM/v1/Periodos.aspx"
@@ -59,7 +96,8 @@ def pilot(monkeypatch,env):
     quote={**ids,"planId":201,"mode":"CONTADO","level":1,"currency":"COP","amountCop":800000,
         "quoteRevisionId":"a"*64,"expiresAtUtc":expires,"installments":[{"concept":"CONTADO","amountCop":800000,"dueDate":"2027-02-10"}]}
     assignment={"idInscripcion":101,"assignmentId":301,"state":"plan_assigned","academicEnrollmentApplied":False,
-        "paymentConfirmed":False,"plan":{"planId":201,"mode":"CONTADO","quoteRevisionId":"a"*64,
+        "paymentConfirmed":False,"conversationId":conv,"channelAccountId":proof["channelAccountId"],
+        "plan":{"planId":201,"mode":"CONTADO","quoteRevisionId":"a"*64,
         "installments":[{"installmentId":401,"concept":"CONTADO","amountCop":800000,"dueDate":"2027-02-10"}]}}
     order={"idInscripcion":101,"orderId":str(uuid4()),"idVolante":501,"assignmentId":301,"installmentId":401,
         "state":"issued","amountCop":800000,"currency":"COP","expiresAtUtc":expires,"paymentConfirmed":None,
@@ -82,17 +120,21 @@ def pilot(monkeypatch,env):
             data=assignment
         elif name=='ConsultaOperacion.aspx':
             if 'orderId' in body:
-                data={**order, 'conversationId':conv,'channelAccountId':proof['channelAccountId']}
+                data=dict(order)
+                if not fail.get('existing_omit_context'):
+                    data.update(conversationId=conv,channelAccountId=proof['channelAccountId'])
                 if fail.get('existing_mismatch'):data[fail['existing_mismatch']]=999
                 return httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':data})
             if fail.get('operation_missing'):
                 return httpx.Response(404,json={'status':'error','schemaVersion':1,'code':'operation_not_found'})
-            data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed","result":order if body['operation']=='Volante' else assignment}
+            data={"requestId":body['requestId'],"operation":body['operation'],"state":"confirmed",
+                  "result":{**order,'conversationId':conv,'channelAccountId':proof['channelAccountId']}
+                  if body['operation']=='Volante' else assignment}
         elif name=='Volante.aspx':
             assert body['assignmentId']==301 and body['installmentId']==401
             if fail.get('order_rejected'):
                 return httpx.Response(409,json={'detail':'private@example.invalid'})
-            data=order
+            data={**order,'conversationId':conv,'channelAccountId':proof['channelAccountId']}
         elif name=='VolantePdf.aspx':
             content=pdf+b'bad' if fail['pdf'] else pdf
             return httpx.Response(200,content=content,headers={'Content-Type':'application/pdf','Content-Length':str(len(content)),
@@ -143,9 +185,36 @@ def assigned(p):
     return p.command('assign',plan_id=201,mode='CONTADO',quote_revision_id='a'*64,choice_message_id=p.choice)
 
 
+@pytest.mark.parametrize('reconcile',[False,True])
+def test_existing_assignment_reports_payment_not_evaluated(pilot,reconcile):
+    p=pilot;p.assignment['paymentConfirmed']=None;p.fail['assign']=reconcile
+    command,result=assigned(p)
+    if reconcile:
+        assert result['state']=='uncertain'
+        assert p.service.read(p.id)['pending']==command.operation_id
+        p.service.reconcile(p.id)
+    else:
+        assert result['state']=='confirmed'
+    assert p.service.read(p.id)['assignment']['paymentConfirmed'] is None
+    assert p.calls.count(('POST','Plan.aspx'))==1
+
+
+@pytest.mark.parametrize('value',[True,0,'false','missing'])
+def test_assignment_rejects_invalid_or_missing_payment_confirmation(pilot,value):
+    p=pilot
+    if value=='missing':
+        del p.assignment['paymentConfirmed']
+    else:
+        p.assignment['paymentConfirmed']=value
+    command,result=assigned(p)
+    assert result['state']=='uncertain'
+    assert p.service.read(p.id)['pending']==command.operation_id
+
+
 def test_existing_order_lookup_and_pdf_use_only_get_and_preserve_uncertain_post(pilot):
     p=pilot; assigned(p)
     p.fail['writes']=False
+    p.fail['existing_omit_context']=True
     p.store['sf',p.id]['private']['pending']=str(uuid4())
     before=deepcopy(p.store);count=len(p.calls);revision=p.service.read(p.id)['revision']
     result=p.service.existing_order(p.id,p.order['orderId'],revision,401,501)
@@ -153,6 +222,17 @@ def test_existing_order_lookup_and_pdf_use_only_get_and_preserve_uncertain_post(
     pdf=p.service.existing_order(p.id,p.order['orderId'],revision,401,501,pdf_version=p.order['pdf']['version'])
     assert pdf.body==p.pdf and p.store==before
     assert p.calls[count:]==[('GET','ConsultaOperacion.aspx'),('GET','ConsultaOperacion.aspx'),('GET','VolantePdf.aspx')]
+
+
+@pytest.mark.parametrize('omitted',['conversationId','channelAccountId'])
+def test_existing_order_rejects_partial_context_echo(pilot,omitted):
+    p=pilot;assigned(p)
+    data={**p.order,'conversationId':p.proof['conversationId'],'channelAccountId':p.proof['channelAccountId']}
+    del data[omitted]
+    request={**journey.payload(p.store['sf',p.id]['private']),'orderId':p.order['orderId']}
+    transport=httpx.MockTransport(lambda _:httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':data}))
+    with pytest.raises(HTTPException,match='siie_finance_invalid_response'):
+        p.real_request('existing_order',request,p.env,transport=transport)
 
 
 @pytest.mark.parametrize('path,code', [
@@ -210,6 +290,48 @@ def test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding
         assert result['data']['amountCop']==800000 and type(result['data']['amountCop']) is int
     else:
         with pytest.raises(HTTPException,match='siie_finance_invalid_response'):call()
+
+
+@pytest.mark.parametrize('kind',['order','operation'])
+@pytest.mark.parametrize('wire,accepted',[('800000.00',True),('800000.0000000000001',False),('"800000.00"',False)])
+def test_order_and_reconciliation_preserve_only_exact_whole_amount(pilot,kind,wire,accepted):
+    p=pilot;assigned(p)
+    context=journey.payload(p.store['sf',p.id]['private'])
+    request_id=str(uuid4())
+    order={**p.order,'conversationId':context['conversationId'],'channelAccountId':context['channelAccountId'],
+           'paymentOptions':[{'surchargeCop':12.5}]}
+    request={**context,'requestId':request_id}
+    if kind=='operation':
+        request['operation']='Volante'
+        data={'requestId':request_id,'operation':'Volante','state':'confirmed','result':order}
+    else:
+        request.update(assignmentId=301,installmentId=401)
+        data=order
+    raw=json.dumps({'status':'ok','schemaVersion':1,'data':data}).replace('"amountCop": 800000','"amountCop": '+wire)
+    transport=httpx.MockTransport(lambda _:httpx.Response(200,content=raw.encode()))
+    if not accepted and kind=='operation':
+        with pytest.raises(HTTPException,match='siie_finance_invalid_response'):
+            p.real_request(kind,request,p.env,transport=transport)
+        return
+    result=p.real_request(kind,request,p.env,transport=transport)
+    if accepted:
+        assert result['state']=='confirmed'
+        assert type(result['data']['amountCop']) is int and result['data']['amountCop']==800000
+        assert type(result['data']['paymentOptions'][0]['surchargeCop']) is float
+    else:
+        assert result['state']=='uncertain'
+
+
+@pytest.mark.parametrize('invalid',['conversationId','channelAccountId','idVolante'])
+def test_direct_order_and_recovery_validator_reject_invalid_scope_or_voucher_id(pilot,invalid):
+    p=pilot;assigned(p)
+    request={**journey.payload(p.store['sf',p.id]['private']),'requestId':str(uuid4()),'assignmentId':301,'installmentId':401}
+    response={**p.order,'conversationId':request['conversationId'],'channelAccountId':request['channelAccountId']}
+    response[invalid]=None
+    transport=httpx.MockTransport(lambda _:httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':response}))
+    assert p.real_request('order',request,p.env,transport=transport)['state']=='uncertain'
+    with pytest.raises((ValueError,TypeError)):
+        client.validate('order',response,request)
 
 
 @pytest.mark.parametrize('field',['orderId','conversationId','channelAccountId','idInscripcion',
@@ -290,6 +412,31 @@ def test_bad_pdf_never_downloads_and_does_not_confirm_payment(pilot):
     p=pilot;assigned(p);p.command('order',installment_id=401);p.fail['pdf']=True
     with pytest.raises(HTTPException,match='siie_finance_invalid_response'):p.service.pdf(p.id)
     assert 'payment' not in p.service.read(p.id)
+
+
+def test_order_with_amount_mismatch_keeps_original_intent_until_reconciled(pilot):
+    p = pilot
+    assigned(p)
+    p.order["amountCop"] = 799999
+
+    command, result = p.command("order", installment_id=401)
+    assert result["state"] == "uncertain"
+    assert result["http_status"] == 200
+    work = p.service.read(p.id)
+    assert work["pending"] == command.operation_id
+    assert "order" not in work
+
+    with pytest.raises(HTTPException, match="siie_finance_invalid_response") as error:
+        p.service.reconcile(p.id)
+    assert error.value.status_code == 502
+    assert p.service.read(p.id)["pending"] == command.operation_id
+
+    p.order["amountCop"] = 800000
+    reconciled = p.service.reconcile(p.id)
+    assert reconciled["order"]["amountCop"] == 800000
+    assert "pending" not in reconciled
+    assert p.calls.count(("POST", "Volante.aspx")) == 1
+    assert p.calls.count(("GET", "ConsultaOperacion.aspx")) == 2
 
 
 def test_plan_requires_ready_configuration_and_explicit_choice(pilot):
@@ -389,7 +536,9 @@ def test_rejected_order_query_recovers_original_without_another_write_and_preser
     before=len(p.calls)
     result=p.service.review_order(p.id,command.operation_id)
     assert p.calls[before:]==[('GET','ConsultaOperacion.aspx')]
-    assert result['work']['order']==p.order and result['lookup']['state']=='confirmed'
+    assert result['work']['order']=={**p.order,'conversationId':p.proof['conversationId'],
+                                     'channelAccountId':p.proof['channelAccountId']}
+    assert result['lookup']['state']=='confirmed'
     op=p.store[('sx',command.operation_id)]['private']
     assert op['original_result']['state']=='rejected' and op['result']['state']=='confirmed'
     assert sum(v==('POST','Volante.aspx') for v in p.calls)==1

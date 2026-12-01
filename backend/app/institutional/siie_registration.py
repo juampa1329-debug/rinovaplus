@@ -19,7 +19,7 @@ from app.institutional.crypto import canonical
 from app.institutional.db import audit, bound_hash, institution, uid
 from app.institutional.models import Strict
 from app.institutional.policy import request_authority
-from app.institutional.siie_webhook import HOOK_PATH, config, person_ref, secret
+from app.institutional.siie_webhook import HOOK_PATH, auth_mode, config, credentials_configured, person_ref
 from app.institutional.store import transaction
 
 PREFIX = "/api/institution/siie-registration"
@@ -506,7 +506,8 @@ def install(app, settings):
             return {
                 **cfg,
                 "webhook_path": HOOK_PATH,
-                "webhook_secret_configured": bool(secret()),
+                "webhook_secret_configured": credentials_configured(),
+                "webhook_auth_mode": auth_mode(),
                 "api_configured": source.siie_api.configured("admissions"),
                 "environment": siie_environment.current().document() if siie_environment.configured() else None,
                 "gateway_enabled": False,
@@ -535,7 +536,7 @@ def install(app, settings):
                 raise HTTPException(409, "revision_conflict")
             crm, _ = read_configuration(c, foundation=True)
             if body.webhook_enabled and (
-                not secret()
+                not credentials_configured()
                 or not any(s.key == body.stage_key and s.active for s in crm.stages)
             ):
                 raise HTTPException(409, "siie_webhook_configuration_required")

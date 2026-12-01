@@ -77,3 +77,36 @@ El titular confirmó el envío y el formulario nativo de SIIE mostró inscripci�
 En los registros nativos del backend apareció23:47:50UTC del30Nov un intento403 con reason=clock_skew y skew_seconds=-10801. Se revisó el código desplegado: esa razón distingue HMAC coincidente de firma incorrecta; el timestamp del encabezado se adelanta unas tres horas respecto al receptor. No se capturan evento ni cuerpo antes del rechazo, por lo que el emisor debe confirmar su correlación con el nuevo registro. No se confunde occurred_at con X-SIIE-Timestamp ni se infiere el event_id de otro piloto. Las ocho regresiones existentes de firma/ventana/diagnóstico seguro pasan.
 
 Se actualizó el único Markdown privado para SIIE: conservar el evento/inscripción, sincronizar reloj y usar UnixUTC fresco sin desplazamiento manual, recalcular HMAC sobre los bytes exactos y reenviar el mismo evento, aportando sólo acuse seguro. No se cambia secreto, ventana300s, receptor ni guardas. No hay vínculo, asignación, emisión, PDF, envío o pago nuevos; escrituras finales y pasarela siguen desactivadas. El bloqueo de conversationId del piloto anterior y el evento faltante del segundo no se borran por esta prueba. P23=0/9 y demás aceptaciones conservadas.
+
+## Diagnóstico operativo en RinovaPlus
+
+Los registros del backend se pueden filtrar por el evento `siie_preicfes_finance`. Cada línea registra la hora UTC, la operación y su etapa. Cuando corresponde, incluye el HTTP de origen, un código acotado de SIIE o Rinova, la versión reconocida de la API, el campo contractual rechazado y el tiempo transcurrido. `trace_id` agrupa una acción del operador y `request_id` permite contrastar la intención de escritura con el historial y el registro de SIIE. Los eventos usan un vocabulario fijo y omiten las respuestas completas, datos de aspirantes, credenciales, cabeceras y documentos.
+
+Para conservar un archivo, se configura `SIIE_PREICFES_LOG_FILE` con una ruta absoluta terminada en `.log`, por ejemplo `/var/lib/crm-ai/siie-preicfes.log`. El directorio debe existir, ser privado y permitir la escritura por el proceso del backend. En Coolify, un volumen privado permite conservar el directorio entre despliegues. La configuración se lee al iniciar el proceso. La rotación guarda el archivo activo y hasta tres archivos previos de 1 MiB cada uno. Una falla del archivo se informa en el registro del backend.
+
+Para diagnosticar una emisión incierta, se busca el `request_id` en `intent_saved`, los eventos de respuesta y `outcome_saved`, y se contrasta con la misma referencia en SIIE. La consulta de conciliación conserva el pendiente si la respuesta falta o difiere de la intención. Un HTTP 500 de origen se mantiene incierto aunque incluya un código de error conocido.
+
+## Qué hacer después de cada resultado
+
+| Resultado | Acción |
+| --- | --- |
+| El formulario confirma la inscripción y el webhook falla | SIIE conserva la inscripción y su evento. Se diagnostica y recupera el evento original con una firma vigente. Se continúa cuando Rinova confirma el recibo del mismo evento. |
+| El webhook llegó, pero Rinova requiere revisar la identidad | Se comprueba el remitente del chat y se vincula al contacto correcto antes de corroborar la inscripción. |
+| SIIE confirma vínculo y cotización | El operador revisa la elección expresa del aspirante, asigna la modalidad y utiliza la cuota que devolvió SIIE. |
+| SIIE rechaza una operación financiera | Se consulta el código contractual del proveedor y se corrige la causa antes de iniciar otra operación. Un rechazo por configuración, vínculo vencido o revisión de Cartera requiere la acción correspondiente. |
+| La emisión queda incierta | Se consulta en SIIE la referencia de la intención original. Un `operation_not_found` deja el trámite pendiente hasta conciliar sus posibles efectos. |
+| SIIE confirma el volante | Rinova descarga el archivo y valida la versión, el tamaño y la huella SHA-256 antes de entregarlo al operador. |
+
+## Ensayo local con BAU del 1 de diciembre de 2026
+
+El IIS local guardó una inscripción ficticia en `DBSIIE_2026BAU`. El primer intento de webhook falló en el transporte. BAU registró un segundo intento rechazado con HTTP 403 fuera de las trazas de ambos procesos locales. El IIS local recuperó el mismo evento en el tercer intento con HTTP 200. Rinova verificó la firma, guardó el recibo y procesó la elección financiada mediante una entrada sintética local.
+
+Para las inscripciones del entorno local, SIIE retiene el evento al guardarlo y lo entrega desde IIS. Así el trabajador general de BAU no puede reclamarlo. La recuperación local selecciona el UUID original y el número exacto de intento. Si falla, el evento sigue retenido para revisión. Al confirmar el acuse, queda entregado y se retira el selector. El certificado fijado aplica sólo al receptor HTTPS local.
+
+La verificación de BAU confirmó una inscripción, un vínculo, un plan financiado de cuatro cuotas y un único volante para el abono inicial de $220.000 COP. Rinova descargó el PDF por HTTP 200 y verificó sus 554.327 bytes y su SHA-256 contra la orden de SIIE. El ensayo terminó con las escrituras financieras de Rinova desactivadas. No hubo pagos, matrícula académica ni llamadas a Meta.
+
+## Aceptación local antes de Desarrollo
+
+Se inició una corrida nueva con un corte de monitor vacío que conservó los registros anteriores. La inscripción ficticia, la primera entrega del webhook, la entrada sintética de financiación, la corroboración, el vínculo, la cotización, la asignación, la emisión y la descarga del PDF respondieron HTTP 200 en su primer intento. El corte registró 40 eventos de Rinova y 14 de SIIE, sin errores ni operaciones reutilizadas.
+
+BAU confirmó un evento entregado con `Intentos = 1`, una operación de vínculo, una de asignación y una de emisión. El único plan financiado tiene cuatro cuotas. El volante inicial de $220.000 COP tiene un PDF de 554.530 bytes cuya huella coincide con la orden. Al terminar se comprobó que las escrituras de Rinova y la pasarela seguían desactivadas. Cero pagos y matrículas académicas. El ensayo cumple el criterio local para preparar la publicación a Desarrollo.
