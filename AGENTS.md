@@ -1,3 +1,9 @@
+## SIIE: financiado y PDF automáticos confirmados — 2026-12-01
+
+Segundo piloto autorizado de Test completado por la IA: consulta de planes y asignación financiada HTTP200 ya registradas; pregunta antigua renovada una vez a22:28:42UTC; afirmación auténtica reciente22:29:28→emisiónHTTP200→salida IA con PDF22:31:05, un intento y Leído22:31:25. Titular confirma recepción. Aproximadamente97s desde la afirmación válida; no SLA universal. Diario nativo conserva una asignación y una emisión del trámite; ningún formulario, asignación, emisión o adjunto manual repetidos. OpenRouterFlash3.8, referencias sólo protocolo privado.
+
+Cierre guardado tras autenticación reciente del titular: escrituras finales SIIE OFF, recepción ON, chat44 Humano verificado. Grant nuevo acotado permanece, anterior OFF; pasarela OFF/pagos0. No nueva entrada negativa Humano acreditada, ni automatización general de identidad/registro. Backend881c3ea ya desplegado; cierre documental sin otro redeploy. 452backend/18frontend anteriores, no nueva suite global. Informe/evidencia/grafo aislado SIIE_AGENT_AUTOMATION_20261201 actualizados; P23=0/9 y otras aceptaciones conservadas, sin DDL/seeds/memoriaCRM/correos/apagados históricos.
+
 ## SIIE: plan financiado automático confirmado; PDF espera entrada nueva — 2026-12-01
 
 Segundo registro ficticio nuevo en Test: recibo/webhook/corroboración/vínculo propios confirmados, IA consultó planes y asignó FINANCIADO HTTP200 tras entrada auténtica. Grant previo OFF/nuevo ON; ninguna asignación manual ni orden/PDFnuevo acreditados. Sí a pregunta de PDF repetía confirmación: corregido con pregunta exacta de herramienta aceptada, mensaje anterior sin saltos, mismo hash financiero/revisión/epoch, cita compatible y15min; variantes sí por favor/sí claro/sí por supuesto. 452backend focalizadas incl61agente/30nuevas/Ruff/grafo pasan, frontend sin cambios nuevos. No suite global verde.
