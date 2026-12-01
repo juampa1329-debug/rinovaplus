@@ -233,8 +233,9 @@ class Recoveries:
                 version = stored_effect.get("normalizer_version")
                 effects = normalize(
                     value["Provider"], document,
-                    whatsapp_names=version in (2, 3),
-                    whatsapp_identifiers=version == 3,
+                    whatsapp_names=version in (2, 3, 4),
+                    whatsapp_identifiers=version in (3, 4),
+                    whatsapp_coexistence=version == 4,
                 )
                 if (
                     not value["SubeventPath"].isascii()
@@ -274,7 +275,7 @@ class Recoveries:
                     and not effect["author"]
                     and value["LastErrorCode"] == "provider_author_missing"
                 ):
-                    revised = normalize(value["Provider"], document)[index]
+                    revised = normalize(value["Provider"], document, whatsapp_coexistence=version == 4)[index]
                     if revised.get("whatsapp_user_id") and revised["author"] == revised["whatsapp_user_id"]:
                         effect = revised
                 duplicate = c.execute(

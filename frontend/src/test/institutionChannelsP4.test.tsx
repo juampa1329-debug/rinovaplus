@@ -485,6 +485,9 @@ it("syncs the saved WhatsApp account and registers its selected number only on r
     if (String(path).endsWith("routing-options")) return ok({ stages: [] });
     if (String(path).endsWith("account-one/history"))
       return ok({ queue: [], events: [], operations: [] });
+    if (String(path).endsWith("/coexistence")) return ok({ status: "confirmed", result: {
+      coexistence: { is_on_biz_app: false, platform_type: "CLOUD_API", active: false },
+    } });
     if (String(path).endsWith("/register")) {
       expect(JSON.parse(String(init?.body)).pin).toBe("123456");
       return ok({ status: "confirmed", result: { confirmed: true } });
@@ -512,6 +515,9 @@ it("syncs the saved WhatsApp account and registers its selected number only on r
   expect(fetcher.mock.calls.some(([url]) => String(url).endsWith("/register"))).toBe(false);
   fireEvent.click(screen.getByText("Registrar número en WhatsApp Cloud API"));
   fireEvent.change(screen.getByLabelText("PIN de seis dígitos"), { target: { value: "123456" } });
+  expect(screen.getByRole("button", { name: /^Registrar número$/ })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Comprobar coexistencia" }));
+  await waitFor(() => expect(screen.getByRole("button", { name: /^Registrar número$/ })).toBeEnabled());
   fireEvent.click(screen.getByRole("button", { name: /^Registrar número$/ }));
   expect(await screen.findByRole("dialog", { name: "Número registrado en WhatsApp" })).toBeVisible();
 });
@@ -760,4 +766,42 @@ it("saves the trusted callback origin with revision and a fresh operation id", a
     outbound_enabled: false,
     operation_id: expect.any(String),
   });
+});
+
+
+it("keeps conventional registration blocked for active coexistence without restarting onboarding", async () => {
+  const fetcher = vi.spyOn(globalThis, "fetch").mockImplementation(async path => {
+    if (String(path).endsWith("routing-options")) return ok({ stages: [] });
+    if (String(path).endsWith("/history")) return ok({ queue: [], events: [], operations: [] });
+    expect(String(path)).toMatch(/actions\/coexistence$/);
+    return ok({ status: "confirmed", result: { coexistence: { is_on_biz_app: true, platform_type: "CLOUD_API", active: true } } });
+  });
+  mount(<ChannelOperations account={{ id: "account-one", application_id: "app-one", channel: "whatsapp",
+    issuer_profile: "meta_whatsapp", display_name: "WhatsApp sintético", revision: 1, row_version: "version",
+    application_version: "version", verified_status: "verified", fields: {
+      "meta:whatsapp_phone_number_id": "321", "meta:whatsapp_business_account_id": "123",
+    } }} done={async () => {}} />, { ...base, actions: [...base.actions, "settings.channels.write"] });
+  fireEvent.click(screen.getByRole("button", { name: "Comprobar coexistencia" }));
+  expect(await screen.findByText(/Meta confirma coexistencia activa/)).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Preparar coexistencia" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByText("Registrar número en WhatsApp Cloud API"));
+  fireEvent.change(screen.getByLabelText("PIN de seis dígitos"), { target: { value: "123456" } });
+  expect(screen.getByRole("button", { name: /^Registrar número$/ })).toBeDisabled();
+  expect(fetcher.mock.calls.some(([url]) => String(url).endsWith("/register") || String(url).endsWith("/oauth"))).toBe(false);
+});
+
+it("shows Meta history decline and pending work without claiming an import is complete", async () => {
+  const fetcher = vi.spyOn(globalThis, "fetch").mockImplementation(async path => {
+    if (String(path).endsWith("routing-options")) return ok({ stages: [] });
+    if (String(path).endsWith("/history")) return ok({ queue: [], events: [], operations: [] });
+    expect(String(path)).toMatch(/account-one\/coexistence$/);
+    return ok({ requested: true, eligible: true, declined: true, observed_progress: null, counts: [] });
+  });
+  mount(<ChannelOperations account={{ id: "account-one", application_id: "app-one", channel: "whatsapp",
+    issuer_profile: "meta_whatsapp", display_name: "WhatsApp sintético", revision: 1, row_version: "version",
+    application_version: "version", verified_status: "verified", fields: {} }} done={async () => {}} />);
+  fireEvent.click(screen.getByText("Progreso del historial de WhatsApp Business"));
+  fireEvent.click(screen.getByRole("button", { name: "Actualizar importación" }));
+  expect(await screen.findByText(/El propietario decidió no compartir el historial/)).toBeVisible();
+  expect(fetcher.mock.calls.every(([, init]) => !init?.method || init.method === "GET")).toBe(true);
 });

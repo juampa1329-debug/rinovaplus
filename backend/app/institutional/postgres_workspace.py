@@ -4,7 +4,7 @@ from fastapi import HTTPException
 
 from app.institutional import db
 from app.institutional.channel_workspace import Workspace as ChannelWorkspace
-from app.institutional.workspace import PAGE, revision
+from app.institutional.workspace import MESSAGE_TIMELINE_SQL, PAGE, revision
 
 
 class Workspace(ChannelWorkspace):
@@ -65,9 +65,8 @@ class Workspace(ChannelWorkspace):
             raise HTTPException(422, "invalid_message_cursor")
         with self.transaction() as c:
             self.exists(c, conversation)
-            readings = c.native(
-                "SELECT * FROM rinovaplus_crm.message_page(%s,%s,%s)",
-                db.institution(self.profile), conversation, before,
+            readings = c.execute(
+                MESSAGE_TIMELINE_SQL, before, conversation, before,
             ).fetchall()
             entries = [
                 {"id": row[0], "body": row[1], "direction": row[2],

@@ -1,0 +1,31 @@
+{
+  "graph_sha256": "c987ee8a2bf90a5ce13d463b63e31b0f1a0325f2d8024843c09ec33e6b73e877",
+  "scope_sources": [
+    "artifacts/live/whatsapp-coexistence-20261201.json",
+    "docs/adaptation/WHATSAPP_COEXISTENCE_20261201.md"
+  ],
+  "nodes": [
+    "artifacts_live_whatsapp_coexistence_20261201_1_document",
+    "backend_app_institutional_channel_events",
+    "backend_app_institutional_channel_oauth",
+    "backend_app_institutional_channel_provider",
+    "backend_app_institutional_channel_recovery",
+    "backend_app_institutional_grounded_replies",
+    "backend_app_institutional_meta_history",
+    "backend_app_institutional_postgres_workspace",
+    "backend_app_institutional_whatsapp_coexistence",
+    "backend_app_institutional_whatsapp_gemini",
+    "backend_app_institutional_workspace",
+    "backend_tests_test_meta_history",
+    "backend_tests_test_p4_channel_operations",
+    "backend_tests_test_whatsapp_coexistence",
+    "backend_tools_whatsapp_coexistence_graph",
+    "docs_adaptation_whatsapp_coexistence_20261201_0_document",
+    "frontend_src_institution_channeloperations",
+    "frontend_src_institution_whatsappcoexistence",
+    "frontend_src_institution_whatsappembeddedsignup",
+    "frontend_src_test_institutionchannelsp4_test",
+    "frontend_src_test_whatsappembeddedsignup_test"
+  ],
+  "note": "Offline documentary references only; no live Meta/deployment acceptance."
+}

@@ -89,6 +89,10 @@ def provider_account(c, settings, item, *, require_access=True, require_account=
 
 def safe_result(action, result):
     # Never persist arbitrary provider error bodies, headers or credentials.
+    if action == "coexistence":
+        return {"coexistence": result["coexistence"]}
+    if action in {"coexistence_contacts", "coexistence_history"}:
+        return {"confirmed": result.get("success") is True, "request_id": result.get("request_id")}
     if action in {"verify", "numbers", "health"}:
         return {
             key: result[key]
@@ -119,6 +123,15 @@ def safe_result(action, result):
 def call_provider(adapter, action, item, pin=None):
     from app.institutional.channel_tokens import health, renew
 
+    if action in {"coexistence", "coexistence_contacts", "coexistence_history"}:
+        from app.institutional.whatsapp_coexistence import inspect, synchronize
+        if item["Channel"] != "whatsapp":
+            raise providers.ProviderFailure("unsupported_channel_action")
+        status = inspect(adapter, item)
+        if action == "coexistence":
+            return {"coexistence": status}
+        return synchronize(adapter, item, status,
+            "history" if action == "coexistence_history" else "smb_app_state_sync")
     if action == "health":
         return health(adapter, item)
     if action == "refresh":
@@ -166,6 +179,10 @@ def call_provider(adapter, action, item, pin=None):
             or not re.fullmatch(r"[0-9]{6}", pin)
         ):
             raise HTTPException(422, "whatsapp_six_digit_pin_required")
+        from app.institutional.whatsapp_coexistence import inspect
+        status = inspect(adapter, item)
+        if status["is_on_biz_app"] is not False:
+            raise providers.ProviderFailure("whatsapp_business_app_requires_coexistence")
         return providers.request(
             adapter,
             "POST",
@@ -181,7 +198,7 @@ def provider_effect_key(settings, operation, action, digest, provider):
     # replay of the same operation remains fenced by OperationId + digest.
     if action == "subscribe" and provider == "meta":
         return bound_hash(settings, operation, "meta-subscription-intent")
-    if action in {"verify", "numbers", "health"}:
+    if action in {"verify", "numbers", "health", "coexistence"}:
         return bound_hash(settings, operation, "provider-diagnostic")
     return digest
 
@@ -200,6 +217,9 @@ class ProviderOperations:
             "register",
             "health",
             "refresh",
+            "coexistence",
+            "coexistence_contacts",
+            "coexistence_history",
         }:
             raise HTTPException(404, "provider_action_not_found")
         operation = uid(body.operation_id)
@@ -250,9 +270,28 @@ class ProviderOperations:
                     "code": existing["ResultCode"],
                     "result": json.loads(existing["ResultMetadata"]),
                 }
+            onboarding_id = None
+            if action in {"coexistence_contacts", "coexistence_history"}:
+                from app.institutional.whatsapp_coexistence import recent_onboarding
+                onboarding_id = recent_onboarding(c, self.settings, item)
+                if not onboarding_id:
+                    raise HTTPException(409, "whatsapp_coexistence_recent_onboarding_required")
+                ep, _ = endpoint(c, self.settings, item)
+                if (item["RequestedStatus"] != "connected" or item["VerifiedStatus"] != "verified"
+                    or not configuration(c, self.settings)["IngressEnabled"]
+                    or not ep or not ep["active"] or not ep["challenge_verified_at"]):
+                    raise HTTPException(409, "whatsapp_coexistence_reception_required")
+                if c.execute(
+                    "SELECT 1 FROM crm_channels2.ProviderOperation WITH(UPDLOCK,HOLDLOCK) WHERE InstitutionId=? "
+                    "AND ApplicationId=? AND IntegrationId=? AND Action=? AND Status<>'failed' "
+                    "AND JSON_VALUE(ResultMetadata,'$.onboarding_id')=?",
+                    institution(self.settings), item["ApplicationId"], item["IntegrationId"], action, onboarding_id,
+                ).fetchone():
+                    raise HTTPException(409, "whatsapp_coexistence_sync_already_requested")
+                effect_key = bound_hash(self.settings, operation, "whatsapp-coexistence-sync-intent")
             if bytes(item["RowVersion"]).hex() != body.row_version:
                 raise HTTPException(409, "revision_conflict")
-            if action in {"numbers", "register"} and item["Channel"] != "whatsapp":
+            if action in {"numbers", "register", "coexistence", "coexistence_contacts", "coexistence_history"} and item["Channel"] != "whatsapp":
                 raise HTTPException(422, "unsupported_channel_action")
             if item["ApplicationState"] == "retired":
                 raise HTTPException(409, "application_retired")
@@ -337,6 +376,11 @@ class ProviderOperations:
                 effect_key,
                 str(uuid4()),
             )
+            if onboarding_id:
+                c.execute("UPDATE crm_channels2.ProviderOperation SET ResultMetadata=? "
+                    "WHERE InstitutionId=? AND OperationId=?",
+                    json.dumps({"phone_id": item["ExternalAccountId"], "onboarding_id": onboarding_id}),
+                    institution(self.settings), operation)
         try:
             result = self.transport(adapter, action, item, raw_pin)
             safe = safe_result(action, result)
@@ -345,7 +389,7 @@ class ProviderOperations:
                 or str(safe.get("asset", {}).get("id")) != item["ExternalAccountId"]
             ):
                 raise providers.ProviderFailure("provider_asset_mismatch")
-            if action in {"subscribe", "register", "refresh"} and not safe.get(
+            if action in {"subscribe", "register", "refresh", "coexistence_contacts", "coexistence_history"} and not safe.get(
                 "confirmed"
             ):
                 raise providers.ProviderFailure(
@@ -362,6 +406,9 @@ class ProviderOperations:
             # IO may have succeeded. No second POST after a timeout or a process
             # interruption.
             state, code, safe = "uncertain", "provider_result_unknown", {}
+        if action in {"coexistence_contacts", "coexistence_history"}:
+            safe["phone_id"] = item["ExternalAccountId"]
+            safe["onboarding_id"] = onboarding_id
         with transaction(self.settings, True, anonymous=True) as c:
             current = account(c, self.settings, identity)
             changed = bytes(current["RowVersion"]) != bytes(
@@ -477,6 +524,8 @@ class ProviderOperations:
 
 def install(app, settings):
     service = ProviderOperations(settings)
+    from app.institutional.whatsapp_coexistence import install as install_coexistence
+    install_coexistence(app, settings)
 
     @app.post("/api/institution/channels/{identity}/actions/{action}")
     def perform(request: Request, identity: str, action: str, body: ProviderAction):

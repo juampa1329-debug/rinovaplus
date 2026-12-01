@@ -1,0 +1,134 @@
+{
+  "backend/app/institutional/whatsapp_coexistence.py": {
+    "mtime": 1796154761.6996083,
+    "seen": 1796155873.0583844,
+    "ast_hash": "eaf71ca71354772ad72c4a4bf7293234",
+    "semantic_hash": "eaf71ca71354772ad72c4a4bf7293234"
+  },
+  "backend/app/institutional/channel_oauth.py": {
+    "mtime": 1796155805.8177133,
+    "seen": 1796155873.058388,
+    "ast_hash": "2841e1879c9e80f23f71ca418b0b7459",
+    "semantic_hash": "2841e1879c9e80f23f71ca418b0b7459"
+  },
+  "backend/app/institutional/channel_provider.py": {
+    "mtime": 1796154469.8601182,
+    "seen": 1796155873.0583894,
+    "ast_hash": "ada11ea0a895ef83e2487b695a169033",
+    "semantic_hash": "ada11ea0a895ef83e2487b695a169033"
+  },
+  "backend/app/institutional/channel_events.py": {
+    "mtime": 1796155968.6392684,
+    "seen": 1796155974.4439268,
+    "ast_hash": "69b654a9e90935205361b29b8d0a5803",
+    "semantic_hash": "69b654a9e90935205361b29b8d0a5803"
+  },
+  "backend/app/institutional/channel_recovery.py": {
+    "mtime": 1796155968.704268,
+    "seen": 1796155974.4439282,
+    "ast_hash": "42ec9a745e190ca2c816d61de274b272",
+    "semantic_hash": "42ec9a745e190ca2c816d61de274b272"
+  },
+  "backend/app/institutional/meta_history.py": {
+    "mtime": 1796155968.746268,
+    "seen": 1796155974.4439292,
+    "ast_hash": "d192b5534303019060054ef1659166ca",
+    "semantic_hash": "d192b5534303019060054ef1659166ca"
+  },
+  "backend/app/institutional/workspace.py": {
+    "mtime": 1796155968.8132677,
+    "seen": 1796155974.4439301,
+    "ast_hash": "bb692b9fa88edd02a5f6195bd90ee669",
+    "semantic_hash": "bb692b9fa88edd02a5f6195bd90ee669"
+  },
+  "backend/app/institutional/postgres_workspace.py": {
+    "mtime": 1796154064.9871094,
+    "seen": 1796155873.0583925,
+    "ast_hash": "8f16b3f04ee7462819f1db6c11bd0088",
+    "semantic_hash": "8f16b3f04ee7462819f1db6c11bd0088"
+  },
+  "backend/app/institutional/whatsapp_gemini.py": {
+    "mtime": 1796155968.7892685,
+    "seen": 1796155974.4439316,
+    "ast_hash": "5fb5fe440c8ce1858fa47bab9673ca42",
+    "semantic_hash": "5fb5fe440c8ce1858fa47bab9673ca42"
+  },
+  "backend/app/institutional/grounded_replies.py": {
+    "mtime": 1796155968.7262683,
+    "seen": 1796155974.4439325,
+    "ast_hash": "efc7b1ef09b0597be00aa8bc347c1a17",
+    "semantic_hash": "efc7b1ef09b0597be00aa8bc347c1a17"
+  },
+  "backend/tests/test_whatsapp_coexistence.py": {
+    "mtime": 1796155628.000769,
+    "seen": 1796155873.0583944,
+    "ast_hash": "84da9d98d536e81f796330d73b4b2b10",
+    "semantic_hash": "84da9d98d536e81f796330d73b4b2b10"
+  },
+  "backend/tests/test_p4_channel_operations.py": {
+    "mtime": 1795455093.733865,
+    "seen": 1796155873.058395,
+    "ast_hash": "700401a26917b902ad928b3aff900866",
+    "semantic_hash": "700401a26917b902ad928b3aff900866"
+  },
+  "backend/tests/test_meta_history.py": {
+    "mtime": 1796081455.2048311,
+    "seen": 1796155873.0583956,
+    "ast_hash": "fdbe022677cba5fa5be76320b2d62198",
+    "semantic_hash": "fdbe022677cba5fa5be76320b2d62198"
+  },
+  "frontend/src/institution/WhatsAppCoexistence.tsx": {
+    "mtime": 1796154181.517859,
+    "seen": 1796155873.058396,
+    "ast_hash": "8c4f71fbbc31825cd8203fe4a1ec606d",
+    "semantic_hash": "8c4f71fbbc31825cd8203fe4a1ec606d"
+  },
+  "frontend/src/institution/whatsappEmbeddedSignup.ts": {
+    "mtime": 1796154181.5408595,
+    "seen": 1796155873.0583966,
+    "ast_hash": "06f97a2b114527905cdfb45f78cd1f8f",
+    "semantic_hash": "06f97a2b114527905cdfb45f78cd1f8f"
+  },
+  "frontend/src/institution/ChannelOperations.tsx": {
+    "mtime": 1796155968.8352678,
+    "seen": 1796155974.4439373,
+    "ast_hash": "18e6f624a9a9c5ee9b18070299514465",
+    "semantic_hash": "18e6f624a9a9c5ee9b18070299514465"
+  },
+  "frontend/src/institution/channelErrors.ts": {
+    "mtime": 1796155968.8582692,
+    "seen": 1796155974.443938,
+    "ast_hash": "32ae9ec14c01087c2a32d5dce0d5437d",
+    "semantic_hash": "32ae9ec14c01087c2a32d5dce0d5437d"
+  },
+  "frontend/src/test/whatsappEmbeddedSignup.test.ts": {
+    "mtime": 1796154181.5578601,
+    "seen": 1796155873.0583982,
+    "ast_hash": "89907d7cd594243d5429eb4ad4164921",
+    "semantic_hash": "89907d7cd594243d5429eb4ad4164921"
+  },
+  "frontend/src/test/institutionChannelsP4.test.tsx": {
+    "mtime": 1796155968.8802683,
+    "seen": 1796155974.44394,
+    "ast_hash": "52792cb0eb71c7104ca5ec9af9e866cd",
+    "semantic_hash": "52792cb0eb71c7104ca5ec9af9e866cd"
+  },
+  "backend/tools/whatsapp_coexistence_graph.py": {
+    "mtime": 1796155903.677803,
+    "seen": 1796155904.895408,
+    "ast_hash": "e1ad855000d79ec3682eb4b6cebdee69",
+    "semantic_hash": "e1ad855000d79ec3682eb4b6cebdee69"
+  },
+  "artifacts/live/whatsapp-coexistence-20261201.json": {
+    "mtime": 1796155868.287477,
+    "seen": 1796155873.0584,
+    "ast_hash": "3353e5a1cdccfa1fa2ee769908b980ea",
+    "semantic_hash": "3353e5a1cdccfa1fa2ee769908b980ea"
+  },
+  "docs/adaptation/WHATSAPP_COEXISTENCE_20261201.md": {
+    "mtime": 1796155868.287477,
+    "seen": 1796155873.0584006,
+    "ast_hash": "f604f6746e1df6da5396ee8dba937250",
+    "semantic_hash": "f604f6746e1df6da5396ee8dba937250"
+  }
+}

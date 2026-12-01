@@ -93,7 +93,7 @@ def bounded_provider(value, depth=0):
         "id",
         "timestamp",
         "created_time", "comment_surface",
-        "is_echo", "app_id",
+        "is_echo", "app_id", "progress", "phase", "chunk_order",
         "text",
         "body",
         "type",
@@ -194,7 +194,7 @@ def whatsapp_profile_names(value, *, identifiers=False):
     return names
 
 
-def normalize(provider, payload, *, whatsapp_names=True, whatsapp_identifiers=True):
+def normalize(provider, payload, *, whatsapp_names=True, whatsapp_identifiers=True, whatsapp_coexistence=True):
     if provider == "tiktok":
         content = payload.get("content") or {}
         content = strict_json(content) if isinstance(content, str) else content
@@ -247,7 +247,10 @@ def normalize(provider, payload, *, whatsapp_names=True, whatsapp_identifiers=Tr
         for change in entry.get("changes", [])[:100]:
             value = change.get("value") or {}
             field = change.get("field")
-            if field == "messages" and value.get("messaging_product") == "whatsapp":
+            if whatsapp_coexistence and field in {"smb_message_echoes", "history", "smb_app_state_sync"} and value.get("messaging_product") == "whatsapp":
+                from app.institutional.whatsapp_coexistence import normalize as normalize_coexistence
+                effects.extend(normalize_coexistence(field, value, route))
+            elif field == "messages" and value.get("messaging_product") == "whatsapp":
                 phone = str((value.get("metadata") or {}).get("phone_number_id", ""))
                 names = whatsapp_profile_names(value, identifiers=whatsapp_identifiers) if whatsapp_names else {}
                 for message in value.get("messages", [])[:100]:
@@ -362,6 +365,9 @@ def normalize(provider, payload, *, whatsapp_names=True, whatsapp_identifiers=Tr
                         value,
                     )
                 )
+    if any(effect["kind"].startswith("wa_") for effect in effects):
+        for effect in effects:
+            effect["normalizer_version"] = 4
     if len(effects) > 1000:
         raise ValueError("webhook_event_limit")
     return effects
@@ -638,7 +644,10 @@ def delivery(previous, incoming):
 
 def project(c, settings, item, effect):
     inst = institution(settings)
-    if effect["kind"] == "message_echo":
+    if effect["kind"].startswith("wa_"):
+        from app.institutional.whatsapp_coexistence import project as coexistence_project
+        coexistence_project(c, settings, item, effect)
+    elif effect["kind"] == "message_echo":
         from app.institutional.meta_history import echo
         echo(c, settings, item, effect)
     elif effect["kind"] == "message":

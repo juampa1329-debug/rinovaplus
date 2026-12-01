@@ -3,7 +3,8 @@
 import hmac
 import json
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+from typing import Literal
 from urllib.parse import urlencode
 from uuid import uuid4
 
@@ -59,6 +60,8 @@ OAUTH_FAILURE_CODES = {
     "oauth_response_too_large",
     "oauth_result_unknown",
     "oauth_token_missing",
+    "whatsapp_coexistence_not_ready",
+    "whatsapp_coexistence_asset_mismatch",
     "token_application_mismatch_or_invalid",
 }
 
@@ -66,6 +69,17 @@ OAUTH_FAILURE_CODES = {
 class Start(Strict):
     operation_id: str
     scopes: list[str] = Field(min_length=1, max_length=12)
+    flow: Literal["standard", "whatsapp_coexistence"] = "standard"
+
+
+class EmbeddedComplete(Strict):
+    state: str = Field(min_length=16, max_length=256)
+    code: str = Field(min_length=1, max_length=4096)
+
+
+def requested_flow(session):
+    value = json.loads(session["RequestedScopes"])
+    return value if isinstance(value, dict) else {"scopes": value, "flow": "standard"}
 
 
 class SelectAsset(Strict):
@@ -323,7 +337,7 @@ def exchange(item, secret, code, redirect, verifier):
             "client_id": item["ClientId"],
             "client_secret": secret,
             "code": code,
-            "redirect_uri": redirect,
+            **({} if item.get("Coexistence") else {"redirect_uri": redirect}),
         },
     )
     access = value.get("access_token")
@@ -344,6 +358,33 @@ def exchange(item, secret, code, redirect, verifier):
     assets = []
     if issuer == "meta_whatsapp":
         assets = whatsapp_assets(base, item, secret, access)
+        if item.get("Coexistence"):
+            expected = str(item["ExternalAccountId"])
+            assets = [a for a in assets if a["id"] == expected
+                      and a.get("parent") == str(item["ParentExternalId"])]
+            if len(assets) != 1:
+                raise ProviderFailure("whatsapp_coexistence_asset_mismatch")
+            proof = http_json("GET", base + expected,
+                params={"fields": "id,is_on_biz_app,platform_type"},
+                headers={"Authorization": "Bearer " + access})
+            if (str(proof.get("id")) != expected or proof.get("is_on_biz_app") is not True
+                    or proof.get("platform_type") != "CLOUD_API"):
+                raise ProviderFailure("whatsapp_coexistence_not_ready")
+            debug = http_json("GET", base + "debug_token",
+                params={"input_token": access},
+                headers={"Authorization": "Bearer " + item["ClientId"] + "|" + secret}).get("data") or {}
+            if debug.get("is_valid") is not True or str(debug.get("app_id")) != item["ClientId"]:
+                raise ProviderFailure("token_application_mismatch_or_invalid")
+            expiry = debug.get("expires_at")
+            if expiry is not None:
+                if type(expiry) is not int or expiry < 0:
+                    raise ProviderFailure("oauth_invalid_assets")
+                lifetime = expiry - int(datetime.now(timezone.utc).timestamp()) if expiry else None
+                if lifetime is not None and lifetime <= 0:
+                    raise ProviderFailure("token_application_mismatch_or_invalid")
+                # Use Meta's observation, not the configuration's display name.
+                # Zero means no scheduled expiry; absence remains unknown.
+                value["expires_in"] = lifetime
     else:
         data = http_json(
             "GET",
@@ -470,6 +511,18 @@ class OAuth:
                         FACEBOOK_LOGIN_CONFIGURATION if item["IssuerProfile"] == "facebook_login"
                         else WHATSAPP_LOGIN_CONFIGURATION
                     )
+            coexistence = body.flow == "whatsapp_coexistence"
+            if coexistence and (
+                item["Channel"] != "whatsapp" or item["IssuerProfile"] != "meta_whatsapp"
+                or not graph_id(item["ExternalAccountId"])
+                or not graph_id(item["ParentExternalId"])
+            ):
+                raise HTTPException(409, "whatsapp_coexistence_saved_number_required")
+            if coexistence and not graph_id(configuration_id):
+                raise HTTPException(409, "whatsapp_embedded_configuration_required")
+            requested = ({"flow": body.flow, "scopes": body.scopes,
+                          "phone_id": item["ExternalAccountId"], "waba_id": item["ParentExternalId"]}
+                         if coexistence else body.scopes)
             url = authorization_url(
                 item, state, redirect, body.scopes, None, configuration_id=configuration_id
             )
@@ -494,12 +547,16 @@ class OAuth:
                 token_hash(state),
                 item["IssuerProfile"],
                 redirect,
-                json.dumps(body.scopes),
+                json.dumps(requested),
                 operation,
                 item["ApplicationVersion"],
                 secret_row["SecretId"],
                 secret_row["VersionNo"],
             )
+            if coexistence:
+                return {"oauth_session_id": oauth_id, "expires_in": 600,
+                        "embedded_signup": {"state": state, "app_id": item["ClientId"],
+                            "config_id": configuration_id, "api_version": item["ApiVersion"]}}
             return {
                 "oauth_session_id": oauth_id,
                 "authorization_url": url,
@@ -507,10 +564,11 @@ class OAuth:
                 "expires_in": 600,
             }
 
-    def callback(self, application, state, code, raw_session, *, denied=False):
+    def callback(self, application, state, code, raw_session, *, denied=False,
+                 embedded=False, request_authority=None, expected_session=None):
         if not state or len(state) > 256 or len(code) > 4096:
             raise HTTPException(403, "oauth_state_rejected")
-        authority = {
+        authority = request_authority or {
             "token": raw_session,
             "method": "GET",
             "permission": "settings.channels.write",
@@ -544,7 +602,17 @@ class OAuth:
                 )
             ):
                 raise HTTPException(403, "oauth_state_rejected")
+            flow = requested_flow(session)
+            if (flow["flow"] == "whatsapp_coexistence") != embedded or (
+                expected_session and uid(str(session["OAuthSessionId"])) != uid(expected_session)
+            ):
+                raise HTTPException(403, "oauth_state_rejected")
             item = account(c, self.settings, str(session["IntegrationId"]))
+            if embedded:
+                if (item["ExternalAccountId"] != flow["phone_id"]
+                        or item["ParentExternalId"] != flow["waba_id"]):
+                    raise HTTPException(409, "oauth_application_changed")
+                item = {**item, "Coexistence": True}
             expected_redirect = (
                 configuration(c, self.settings)["PublicBaseUrl"]
                 + "/hooks/oauth/"
@@ -569,7 +637,7 @@ class OAuth:
                 "integration_id": uid(str(item["IntegrationId"])),
                 "oauth_session_id": uid(str(session["OAuthSessionId"])),
             }
-            if json.loads(session["RequestedScopes"]) == ["ads_read"]:
+            if flow["scopes"] == ["ads_read"]:
                 item = {**item, "MarketingOnly": True}
                 return_context["marketing_only"] = True
             if not code or denied:
@@ -636,6 +704,8 @@ class OAuth:
                 unchanged = bytes(current["ApplicationVersion"]) == bytes(
                     item["ApplicationVersion"]
                 ) and str(active_secret["SecretId"]) == str(secret_row["SecretId"])
+                if embedded:
+                    unchanged = unchanged and current["ExternalAccountId"] == flow["phone_id"] and current["ParentExternalId"] == flow["waba_id"]
             except HTTPException:
                 unchanged = False
             if (
@@ -814,6 +884,11 @@ class OAuth:
             if session["Status"] != "assets_ready":
                 raise HTTPException(409, "oauth_selection_unavailable")
             item = account(c, self.settings, str(session["IntegrationId"]))
+            flow = requested_flow(session)
+            if flow["flow"] == "whatsapp_coexistence" and (
+                item["ExternalAccountId"] != flow["phone_id"] or item["ParentExternalId"] != flow["waba_id"]
+            ):
+                raise HTTPException(409, "oauth_account_mismatch")
             if item["VerifiedStatus"] == "retired":
                 raise HTTPException(409, "account_retired")
             if bytes(item["ApplicationVersion"]) != bytes(
@@ -942,6 +1017,20 @@ def install(app, settings):
     @app.post("/api/institution/channels/{identity}/oauth")
     def start(request: Request, identity: str, body: Start):
         return service.start(request.state.authority, identity, body)
+
+    @app.post("/api/institution/channels/oauth/{session_id}/embedded-complete")
+    def embedded_complete(request: Request, session_id: str, body: EmbeddedComplete):
+        # The SDK result is only a hint: the server exchanges the single-use code,
+        # checks the original session/actor and asks Meta for the bound phone's proof.
+        with transaction(settings, anonymous=True) as c:
+            authorize(c, settings, request.state.authority, "settings.channels.write", recent=True)
+            session = one(c, "SELECT ApplicationId FROM crm_channels2.OAuthSession "
+                "WHERE InstitutionId=? AND OAuthSessionId=?", institution(settings), uid(session_id))
+            if not session:
+                raise HTTPException(403, "oauth_state_rejected")
+        return service.callback(str(session["ApplicationId"]), body.state, body.code,
+            request.state.authority["token"], embedded=True,
+            request_authority=request.state.authority, expected_session=session_id)
 
     @app.get("/api/institution/channels/oauth/{session_id}/assets")
     def assets(request: Request, session_id: str):

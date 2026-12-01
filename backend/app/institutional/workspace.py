@@ -26,6 +26,19 @@ from app.sql_workspace import CONTACT_COLUMNS, CONTACT_KEYS, Contact, Identifier
 PAGE = 25
 
 
+# Sequence remains an opaque cursor. The anchor's date orders imported messages
+# alongside live messages without rewriting identities or immutable sequence values.
+MESSAGE_TIMELINE_SQL = (
+    "SELECT TOP(51) m.MessageId AS id,m.Body AS body,m.Direction AS direction,"
+    "m.CreatedAt AS createdAt,CONVERT(varchar(20),m.Sequence) AS sequence "
+    "FROM crm.Message m LEFT JOIN crm.Message anchor "
+    "ON anchor.ConversationId=m.ConversationId AND anchor.Sequence=? "
+    "WHERE m.ConversationId=? AND (? IS NULL OR m.CreatedAt<anchor.CreatedAt "
+    "OR (m.CreatedAt=anchor.CreatedAt AND m.Sequence<anchor.Sequence)) "
+    "ORDER BY m.CreatedAt DESC,m.Sequence DESC"
+)
+
+
 def rows(cursor):
     result = legacy_rows(cursor)
     identifiers = {
@@ -1149,17 +1162,9 @@ class Workspace:
             self.exists(c, conversation)
             items = rows(
                 c.execute(
-                    (
-                        "SELECT TOP(51) m.MessageId AS id,m.Body "
-                        "AS body,m.Direction AS direction,m.Creat"
-                        "edAt AS createdAt,CONVERT(varchar(20),m."
-                        "Sequence) AS sequence FROM crm.Message m"
-                        " WHERE m.ConversationId=? AND (? IS NULL"
-                        " OR m.Sequence<?) ORDER BY m.Sequence DE"
-                        "SC"
-                    ),
-                    conversation,
+                    MESSAGE_TIMELINE_SQL,
                     before,
+                    conversation,
                     before,
                 )
             )

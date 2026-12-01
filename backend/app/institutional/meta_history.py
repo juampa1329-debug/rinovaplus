@@ -28,16 +28,20 @@ def project(
     name="",
     queue=None,
     program=None,
+    whatsapp_effect=None,
+    direction="outgoing",
 ):
     from app.institutional.channel_events import create_contact, valid_external
     from app.institutional.comment_private import created_at, POLICY
 
     if (
-        item["Channel"] not in {"messenger", "instagram"}
+        (item["Channel"] not in {"messenger", "instagram"} and not (item["Channel"] == "whatsapp" and whatsapp_effect))
         or not valid_external(recipient)
         or not valid_external(external)
     ):
         raise HTTPException(409, "meta_history_identity_invalid")
+    if direction not in {"incoming", "outgoing"} or (direction == "incoming" and not whatsapp_effect):
+        raise HTTPException(409, "meta_history_direction_invalid")
     inst, integration = db.institution(settings), item["IntegrationId"]
     old = db.one(
         c,
@@ -72,9 +76,17 @@ def project(
         integration,
         recipient,
     )
+    if whatsapp_effect:
+        from app.institutional.whatsapp_aliases import matches, select
+        user = whatsapp_effect["provider"].get("peer_user_id")
+        if user:
+            linked = select(matches(c, inst, integration,
+                {"author": recipient, "whatsapp_user_id": user}), linked, recipient)
     if not linked:
         contact, conversation = create_contact(
-            c, settings, item, name or recipient, control_mode="ai"
+            c, settings, item, name or recipient,
+            control_mode="human" if whatsapp_effect else "ai",
+            phone=recipient if whatsapp_effect and recipient.isascii() and recipient.isdigit() else ""
         )
         linked = {
             "IdentityId": str(uuid4()),
@@ -114,8 +126,11 @@ def project(
     if created > datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(minutes=5):
         raise HTTPException(409, "meta_history_timestamp_invalid")
     metadata = {
-        "meta_outgoing": True,
-        "source": "meta_confirmed_outgoing",
+        "meta_outgoing": direction == "outgoing",
+        "source": whatsapp_effect["kind"] if whatsapp_effect else "meta_confirmed_outgoing",
+        **({"whatsappUserId": whatsapp_effect["provider"].get("peer_user_id"),
+            "whatsappPhone": recipient if recipient.isascii() and recipient.isdigit() else None,
+            "coexistence": True} if whatsapp_effect else {}),
         **({"private_queue_id": str(queue)} if queue else {}),
     }
     if program:
@@ -125,7 +140,9 @@ def project(
             "comment_id": "private:" + str(queue or external),
         }
     c.execute(
-        "INSERT crm.Message(MessageId,ConversationId,Body,Direction,CreatedAt) VALUES(?,?,?,'outgoing',?)",
+        ("INSERT crm.Message(MessageId,ConversationId,Body,Direction,CreatedAt) VALUES(?,?,?,'incoming',?)"
+         if direction == "incoming" else
+         "INSERT crm.Message(MessageId,ConversationId,Body,Direction,CreatedAt) VALUES(?,?,?,'outgoing',?)"),
         message,
         linked["ConversationId"],
         body[:4000] or "[multimedia]",

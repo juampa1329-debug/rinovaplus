@@ -1,6 +1,33 @@
 import type { ErrorGuidance, OperationFailure } from "./ErrorFeedback";
 
 const cases = new Map<string, ErrorGuidance>([
+  ["whatsapp_coexistence_reception_required", {
+    title: "Prepara la recepción antes de solicitar historial",
+    detail: "La cuenta debe estar verificada y conectada, con la recepción de webhooks activa y confirmada.",
+    nextStep: "Verifica la cuenta, configura la recepción en Meta y confirma que están suscritos history, smb_app_state_sync y smb_message_echoes antes de solicitar la sincronización inicial.",
+  }],
+  ["whatsapp_coexistence_recent_onboarding_required", {
+    title: "La sincronización inicial requiere un alta reciente",
+    detail: "Meta permite solicitar contactos e historial durante las primeras 24 horas del alta de coexistencia.",
+    nextStep: "Comprueba si esta cuenta ya sincronizó su historial. Conserva la conexión actual y no elimines el número para intentar repetirla.",
+  }],
+  ["whatsapp_history_media_waiting_for_message", {
+    title: "Adjunto histórico pendiente de su mensaje",
+    detail: "Meta entregó un adjunto antes de que su mensaje estuviera incorporado al historial.",
+    nextStep: "Espera a que se procese el mensaje y recupera este evento desde Actividad y recuperación.",
+  }],
+  ["whatsapp_embedded_configuration_required", {"title": "Falta la configuración de coexistencia", "detail": "Guarda el ID de una configuración de Facebook Login para empresas de tipo WhatsApp Embedded Signup.", "nextStep": "La app debe tener los permisos y la habilitación de proveedor exigidos por Meta."}],
+  ["whatsapp_coexistence_saved_number_required", {"title": "Guarda primero el número", "detail": "Cada alta de coexistencia queda ligada al Phone Number ID y WABA ID de este canal.", "nextStep": "Guarda ambos identificadores y vuelve a preparar la coexistencia."}],
+  ["whatsapp_business_app_requires_coexistence", {"title": "Este número utiliza WhatsApp Business", "detail": "El registro convencional se detuvo para conservar la app del teléfono.", "nextStep": "Utiliza «Preparar coexistencia». Si Meta ya confirma coexistencia activa, conserva la conexión actual."}],
+  ["whatsapp_coexistence_not_ready", {"title": "Coexistencia todavía no confirmada", "detail": "Meta aún no confirma WhatsApp Business junto con Cloud API para el número guardado.", "nextStep": "Completa el alta de coexistencia y la confirmación en el teléfono. Después comprueba otra vez."}],
+  ["whatsapp_coexistence_asset_mismatch", {"title": "Meta devolvió otro número", "detail": "La autorización no coincide con el número y la cuenta guardados en este canal.", "nextStep": "Selecciona en Meta el número de este canal. Cada número tiene una autorización independiente."}],
+  ["whatsapp_coexistence_status_unknown", {"title": "No se pudo comprobar la coexistencia", "detail": "Meta no devolvió un estado reconocible para el número.", "nextStep": "Revisa la credencial y los permisos. No registres el número para intentar corregir esta consulta."}],
+  ["whatsapp_coexistence_sync_already_requested", {"title": "Esta sincronización ya se solicitó", "detail": "Conservamos su resultado y no repetimos la solicitud de una sola ejecución.", "nextStep": "Revisa Actividad y recuperación. Si el resultado es incierto, compruébalo en Meta antes de cualquier acción adicional."}],
+  ["whatsapp_embedded_sdk_unavailable", {"title": "No se pudo abrir el alta de Meta", "detail": "El módulo de conexión de Facebook no cargó o fue bloqueado.", "nextStep": "Permite el contenido de Meta para este sitio, recarga y prepara un intento nuevo."}],
+  ["whatsapp_embedded_reload_required", {"title": "Vuelve a preparar la conexión", "detail": "Hay otro intento activo o cambió la aplicación de Meta en esta página.", "nextStep": "Recarga Canales y prepara un intento nuevo para esta cuenta."}],
+  ["whatsapp_embedded_cancelled", {"title": "Alta de coexistencia cancelada", "detail": "El flujo terminó sin completar la autorización de este número.", "nextStep": "Puedes preparar un intento nuevo conservando WhatsApp Business en el teléfono."}],
+  ["whatsapp_embedded_expired", {"title": "El intento de coexistencia venció", "detail": "No se recibió la confirmación completa dentro del plazo.", "nextStep": "Prepara un intento nuevo y completa la autorización en Meta y en el teléfono."}],
+  ["whatsapp_coexistence_contact_review_required", {"title": "Contacto de WhatsApp pendiente de revisión", "detail": "Se recibió un cambio de la libreta de WhatsApp Business y se conservó para revisión.", "nextStep": "Revisa el contacto antes de incorporarlo al CRM. Eliminarlo de la libreta no borra sus datos del CRM."}],
   [
     "gemini_whatsapp_previous_part_not_sent",
     {

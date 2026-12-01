@@ -1,3 +1,11 @@
+## Coexistencia de WhatsApp e historial autorizado — 2026-12-01
+
+Código reutilizable por número: alta integrada, diagnóstico real de Meta, bloqueo del registro convencional para usuarios de la app, ecos salientes e historial pasivo con fechas originales, deduplicación y adjuntos inspeccionados. La importación no concede consentimiento comercial ni dispara IA/ventana de respuesta. CBN existente confirma coexistencia; Gaira todavía no confirma Cloud API. No registrar, eliminar ni sacar estos números de WhatsApp Business.
+
+La configuración de Meta fue creada manualmente por el propietario con caducidad de 60 días; esa duración no puede modificarse después. Quedan por completar productos/requisitos, asociación con los canales y autorización en cada teléfono. El borrador de producto Cloud API no se guardó. Rinova admite la caducidad real observada por Meta, incluso sin vencimiento programado. No declarar todavía Gaira, segundo CBN ni historial real aceptados.
+
+Pruebas afectadas y comparación agregada en `docs/adaptation/WHATSAPP_COEXISTENCE_20261201.md` y `artifacts/live/whatsapp-coexistence-20261201.json`. La suite completa tiene los mismos 117 fallos y 87 errores que el commit base; no se presenta como verde. Publicación/redeploy solicitados se verifican por separado en GitHub/Coolify. Sin DDL/seeds/servicios nuevos/escrituras académicas ni mensajes externos de prueba. Roadmap sin recalificar; prevalecen los porcentajes del corte humano suministrado en la solicitud.
+
 ## Cocina enviada al titular y leída — 2026-11-23
 
 Por solicitud expresa posterior se envió una sola plantilla cbn_cocina_beca_2027_juan_pablo_v4 al WhatsApp del titular, en prueba aislada con 1 elegible/1 destinatario/1 intento. Meta aceptó y confirmó entrega y lectura. Veinte campañas comerciales siguen Borrador. Permiso temporal registrado desde la solicitud y revocado al acabar; cadencia restaurada apagada/límite100/intervalo30. No inferir coste facturado ni entrega futura a otros contactos. Sin cambio de código ni redeploy nuevo. Evidencia artifacts/live/cocina-whatsapp-single-test-20261123.json; recibo nominal y captura sólo.local. Roadmap y fases sin cambios.

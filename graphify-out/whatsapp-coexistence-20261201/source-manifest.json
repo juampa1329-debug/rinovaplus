@@ -1,0 +1,532 @@
+{
+  "schema": 1,
+  "snapshot_note": "Grafo aislado de coexistencia e historial; no modifica snapshots anteriores.",
+  "sources": {
+    "artifacts/live/whatsapp-coexistence-20261201.json": {
+      "sha256": "1e92e99a2e9d48d008679be99dc36ea1fcd349b35880d0c6d9af9c9fca5bccca",
+      "lines": 103,
+      "kind": "semantic"
+    },
+    "backend/app/institutional/channel_events.py": {
+      "sha256": "bff651bba181e6141c187c999940aee84553b1ef429d3436efbd731b8935b1ca",
+      "lines": 994,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_oauth.py": {
+      "sha256": "03d47b516261194c412dda57fea80ab3e360ccca549584d713646815670b8b42",
+      "lines": 1073,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_provider.py": {
+      "sha256": "4f0919d6ae20e7bb6731a6eaf0efb1bf73d767a2334e501caec52c573f76d63a",
+      "lines": 532,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_recovery.py": {
+      "sha256": "9a2a93774447871d12549dd94bf8af9101b36e5c5ebf31139876ed3446e03bac",
+      "lines": 434,
+      "kind": "code"
+    },
+    "backend/app/institutional/grounded_replies.py": {
+      "sha256": "d3246b7ecde81d4ab5d890fad640d17784dc303c287cdbef8a3d06375a145d33",
+      "lines": 368,
+      "kind": "code"
+    },
+    "backend/app/institutional/meta_history.py": {
+      "sha256": "2406c1cb36ae17b634970bbd8aa6f7b86c64ec2ac3611aa0d4f4934778238e69",
+      "lines": 448,
+      "kind": "code"
+    },
+    "backend/app/institutional/postgres_workspace.py": {
+      "sha256": "cec2bdf9d5eddad9bc1dcefa74d7137905d62af3bce854855387e6e350e22204",
+      "lines": 80,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_coexistence.py": {
+      "sha256": "91566cada80c8c9a7118152f95df1cff80fe79cd9e2bfe5fc322027fcfe1b0a3",
+      "lines": 347,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_gemini.py": {
+      "sha256": "fbade32aa467d82937f41b88cb4ff6d7ed185d739d6d5e7a5de7045d1ae1ea87",
+      "lines": 1022,
+      "kind": "code"
+    },
+    "backend/app/institutional/workspace.py": {
+      "sha256": "662992c24d09238a9de70620000af758209bc077f2a004a4b3b16f5aa40626df",
+      "lines": 1928,
+      "kind": "code"
+    },
+    "backend/tests/test_meta_history.py": {
+      "sha256": "9648f5d2dbf6fb65bd2163de810bdac34412aaddece2c2defb4b084f781f2005",
+      "lines": 297,
+      "kind": "code"
+    },
+    "backend/tests/test_p4_channel_operations.py": {
+      "sha256": "c9cae757e9616fe0fe4075618977a4f40c000399c1ff4ee36d16cf7c93f95032",
+      "lines": 1067,
+      "kind": "code"
+    },
+    "backend/tests/test_whatsapp_coexistence.py": {
+      "sha256": "ce32e86e2136cd1be25e15a18e5a9880f274a5ea51055d4f0ebcf99735df5ea0",
+      "lines": 642,
+      "kind": "code"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "5d2c610a429de618d499fa0305c989da2320e6d033aea739a252380c2c252885",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "backend/tools/whatsapp_coexistence_graph.py": {
+      "sha256": "669212c6afa0bdbb9c63dc9fa04609019039722b414bbbeaadbb1b2719288435",
+      "lines": 83,
+      "kind": "code"
+    },
+    "docs/adaptation/WHATSAPP_COEXISTENCE_20261201.md": {
+      "sha256": "bd3fc7452c4ffa823dc3564b535a0a023dfe0832ff62ed5ed84e1612b0648651",
+      "lines": 58,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261201-01.json": {
+      "sha256": "c808e7042356144cc7698406cd2aacc232f75a930144368edd3544b47d1d3cb6",
+      "lines": 48,
+      "kind": "build_input"
+    },
+    "frontend/src/institution/ChannelOperations.tsx": {
+      "sha256": "1cbe1c7ea8095923238f79e8ea2ee6e91fbcb790649d7669506e724cb9fca6d0",
+      "lines": 1278,
+      "kind": "code"
+    },
+    "frontend/src/institution/WhatsAppCoexistence.tsx": {
+      "sha256": "e2bfcff1f9ba07f99280a5daedf1975ec812d78f946d9a5f830f77729c8069f0",
+      "lines": 304,
+      "kind": "code"
+    },
+    "frontend/src/institution/channelErrors.ts": {
+      "sha256": "b3026a8260a8cd25a8e906792b7b54206cf8e3a36af674a57efe585d1d48b14d",
+      "lines": 332,
+      "kind": "code"
+    },
+    "frontend/src/institution/whatsappEmbeddedSignup.ts": {
+      "sha256": "29808e8faa29963af4f591f0376b6f1ed38da4446def0efa77b0edf1345d6652",
+      "lines": 172,
+      "kind": "code"
+    },
+    "frontend/src/test/institutionChannelsP4.test.tsx": {
+      "sha256": "1f2c200f15e7dca132ac5474a5837c063f430cca71a1fa488b84cfc726194e13",
+      "lines": 807,
+      "kind": "code"
+    },
+    "frontend/src/test/whatsappEmbeddedSignup.test.ts": {
+      "sha256": "c2002dfa4141fdf8b59a63cb5b4bfaf0b4eba12382344f80655364b4abd70141",
+      "lines": 146,
+      "kind": "code"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/WHATSAPP_COEXISTENCE_20261201.md"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261201-01.json"
+  ],
+  "counts": {
+    "semantic_sources": 2,
+    "code_sources": 20,
+    "semantic_nodes": 2,
+    "semantic_edges": 1,
+    "ast_nodes": 385,
+    "ast_edges": 1032,
+    "literal_code_references": 19,
+    "raw_edges": 1052,
+    "nodes": 387,
+    "edges": 766,
+    "communities": 19
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 255,
+    "excluded_self_loop_edges": 3,
+    "dangling_by_relation": {
+      "imports": 62,
+      "imports_from": 193
+    },
+    "duplicate_pair_groups": 25,
+    "compacted_parallel_edges": 28,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 3
+  },
+  "input_fingerprint": "8bed1f178746711c041242f99c4fad8cbb77bf4749c910ded8f2c57ea02b0381",
+  "parallel_pair_summary": [
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "target": "backend_app_institutional_whatsapp_coexistence_normalize_append",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+          "source_location": "L73"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+          "source_location": "L109"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "target": "backend_app_institutional_whatsapp_coexistence_normalize_message",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+          "source_location": "L81"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+          "source_location": "L100"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
+      "target": "backend_app_institutional_whatsapp_gemini_worker_once_before_attempt",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L675"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L712"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L723"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
+      "target": "backend_app_institutional_whatsapp_gemini_worker_once_transcription_primary",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L719"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L728"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L732"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
+      "target": "backend_app_institutional_whatsapp_gemini_worker_once_primary",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L768"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L779"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L783"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity",
+      "target": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity_request",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L81"
+        },
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L85"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window",
+      "target": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window_one",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L275"
+        },
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L280"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
+      "target": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry_transport",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L552"
+        },
+        {
+          "source_file": "backend/tests/test_whatsapp_coexistence.py",
+          "source_location": "L560"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations",
+      "target": "backend_app_institutional_channel_events",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L16"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L17"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations",
+      "target": "backend_app_institutional_channel_provider",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L33"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L20"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_gemini_resolves_the_agent_for_the_actual_channel",
+      "target": "backend_tests_test_p4_channel_operations_test_gemini_resolves_the_agent_for_the_actual_channel_resolve",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L84"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L94"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_instagram_preview_includes_carousel_images_and_video",
+      "target": "backend_tests_test_p4_channel_operations_test_instagram_preview_includes_carousel_images_and_video_request",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L103"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L115"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_meta_oauth_classifies_exchange_rejection_without_exposing_details",
+      "target": "backend_tests_test_p4_channel_operations_test_meta_oauth_classifies_exchange_rejection_without_exposing_details_reject",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L234"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L240"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_webhook_creation_issues_the_canonical_url_and_token_together",
+      "target": "backend_tests_test_p4_channel_operations_test_webhook_creation_issues_the_canonical_url_and_token_together_get_endpoint",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L359"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L375"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_webhook_creation_issues_the_canonical_url_and_token_together",
+      "target": "backend_tests_test_p4_channel_operations_test_webhook_creation_issues_the_canonical_url_and_token_together_record",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L365"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L377"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_meta_recovery_never_retries_a_failed_job_with_an_unresolved_provider_effect",
+      "target": "backend_tests_test_p4_channel_operations_test_meta_recovery_never_retries_a_failed_job_with_an_unresolved_provider_effect_no_enqueue",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L580"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L582"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_meta_debug_token_authenticates_with_app_token",
+      "target": "backend_tests_test_p4_channel_operations_test_meta_debug_token_authenticates_with_app_token_respond",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L716"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L730"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_saved_app_secret_is_reencrypted_for_the_destination",
+      "target": "backend_tests_test_p4_channel_operations_test_saved_app_secret_is_reencrypted_for_the_destination_secret",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L831"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L836"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_oauth_callback_redirects_back_without_provider_credentials",
+      "target": "backend_tests_test_p4_channel_operations_test_oauth_callback_redirects_back_without_provider_credentials_callback",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L1022"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L1027"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags",
+      "target": "backend_tests_test_meta_history_test_scoped_echo_diagnostic_runs_read_only_sql_and_logs_only_bounded_flags_flags",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L93"
+        },
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L104"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_meta_history_test_outgoing_projection_is_idempotent_and_never_opens_incoming_window",
+      "target": "backend_tests_test_meta_history_test_outgoing_projection_is_idempotent_and_never_opens_incoming_window_one",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L173"
+        },
+        {
+          "source_file": "backend/tests/test_meta_history.py",
+          "source_location": "L184"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_test_whatsappembeddedsignup_test",
+      "target": "frontend_src_test_whatsappembeddedsignup_test_prepare",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/whatsappEmbeddedSignup.test.ts",
+          "source_location": "L23"
+        },
+        {
+          "source_file": "frontend/src/test/whatsappEmbeddedSignup.test.ts",
+          "source_location": "L53"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_test_institutionchannelsp4_test",
+      "target": "frontend_src_test_institutionchannelsp4_test_ok",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/institutionChannelsP4.test.tsx",
+          "source_location": "L46"
+        },
+        {
+          "source_file": "frontend/src/test/institutionChannelsP4.test.tsx",
+          "source_location": "L89"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_test_institutionchannelsp4_test",
+      "target": "frontend_src_test_institutionchannelsp4_test_mount",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/institutionChannelsP4.test.tsx",
+          "source_location": "L51"
+        },
+        {
+          "source_file": "frontend/src/test/institutionChannelsP4.test.tsx",
+          "source_location": "L96"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p4_channel_operations_test_registration_pin_is_redacted_in_model_representation",
+      "target": "backend_app_institutional_channel_provider_provideraction",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L1064"
+        },
+        {
+          "source_file": "backend/tests/test_p4_channel_operations.py",
+          "source_location": "L1064"
+        }
+      ]
+    }
+  ],
+  "graph_sha256": "c987ee8a2bf90a5ce13d463b63e31b0f1a0325f2d8024843c09ec33e6b73e877",
+  "graphify_version": "0.9.65",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "3fc13fab1a7b651c823cfc7d759f2f7f0a57078770b379931ef19e4e8e90144d"
+}

@@ -5,6 +5,7 @@ import { Credentials, ResourceState, useResource } from "./Settings";
 import { ApiError, useInstitution, useIntent, useTask } from "./api";
 import { useDraftGuard } from "./drafts";
 import { OperationDialog } from "./ErrorFeedback";
+import { WhatsAppCoexistence } from "./WhatsAppCoexistence";
 
 const scopes: Record<string, string[]> = {
   meta_whatsapp: [
@@ -91,6 +92,7 @@ export function ChannelOperations({
   const options = useResource<{ stages: { key: string; label: string }[] }>(
     "channels/routing-options",
   );
+  const [businessApp, setBusinessApp] = useState<{ phone: unknown; account: string; onApp: boolean } | null>(null);
   const [pin, setPin] = useState(""),
     [stage, setStage] = useState(account.initial_stage_key || ""),
     [diagnosis, setDiagnosis] = useState(""),
@@ -330,6 +332,14 @@ export function ChannelOperations({
           </Button>
         )}
       </div>
+      {whatsapp && account.issuer_profile === "meta_whatsapp" && <WhatsAppCoexistence
+        key={`${account.id}:${phoneId}:${wabaId}`} account={account} writable={writable}
+        onInspection={proof => setBusinessApp({ phone: phoneId, account: account.id, onApp: proof.is_on_biz_app })}
+        onAuthorized={async sessionId => {
+          setOauth(sessionId); setAuthUrl("");
+          applyOAuthResult(await call<OAuthResult>(`channels/oauth/${sessionId}/assets`));
+        }}
+      />}
       <details ref={oauthSection} open={oauthProvider ? true : undefined}>
         <summary>
           {oauthProvider
@@ -342,8 +352,8 @@ export function ChannelOperations({
         </p>
         {account.channel === "whatsapp" && (
           <p>
-            Inicia sesión con Facebook y elige un número de WhatsApp de las
-            cuentas que autorices en Meta.
+            Este inicio de sesión autoriza cuentas existentes. Si quieres conservar la app
+            de WhatsApp Business en el teléfono, utiliza «Preparar coexistencia».
           </p>
         )}
         {account.oauth_ready && account.oauth_callback && (
@@ -518,6 +528,8 @@ export function ChannelOperations({
           )}
           <details>
             <summary>Registrar número en WhatsApp Cloud API</summary>
+            {(businessApp?.account !== account.id || businessApp?.phone !== phoneId || businessApp.onApp !== false) && <Notice>Primero pulsa «Comprobar coexistencia».
+              Si el número está en WhatsApp Business, utiliza el alta de coexistencia para conservar la app.</Notice>}
             <p>
               Registra el número solo si Meta indica que el registro está pendiente. Primero
               guárdalo en este canal. Usa el PIN de seis dígitos de verificación en dos pasos
@@ -535,7 +547,7 @@ export function ChannelOperations({
               autoComplete="off"
             />
             <Button
-              disabled={!writable || task.busy || !phoneId || !wabaId || !/^\d{6}$/.test(pin)}
+              disabled={!writable || task.busy || (businessApp?.account !== account.id || businessApp?.phone !== phoneId || businessApp.onApp !== false) || !phoneId || !wabaId || !/^\d{6}$/.test(pin)}
               onClick={() => perform("register")}
             >
               Registrar número

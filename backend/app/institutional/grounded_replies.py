@@ -108,7 +108,7 @@ def context(
                     "SELECT TOP(12) m.MessageId,m.Sequence,m.Direction,m.Body FROM crm.Message m WHERE m.ConversationId=? AND " + pending_bot_history() + " "
                     + ("AND Sequence>? " if boundary else "")
                     + ("AND (Sequence<=?" + continuation_sql + ") " if sequence is not None else "")
-                    + "ORDER BY Sequence DESC",
+                    + "ORDER BY CreatedAt DESC,Sequence DESC",
                     conversation,
                     *((boundary,) if boundary else ()),
                     *((sequence,) if sequence is not None else ()),

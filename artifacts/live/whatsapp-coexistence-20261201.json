@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-01",
+  "scope": "reusable_whatsapp_business_app_coexistence_and_authorized_history",
+  "baseline_sha": "c22e32d7242c55bc44e2394454ed7c6220da2fcf",
+  "runtime_observations": {
+    "source": "read_only_meta_graph_query",
+    "existing_cbn": {
+      "is_on_biz_app": true,
+      "platform_type": "CLOUD_API"
+    },
+    "gaira": {
+      "is_on_biz_app": true,
+      "platform_type": "NOT_APPLICABLE"
+    },
+    "second_cbn": "not_asserted",
+    "outbound_test_messages_sent": 0
+  },
+  "implementation": {
+    "new_domain_tables": 0,
+    "startup_ddl": false,
+    "seeds_run": false,
+    "academic_or_siie_writes": false,
+    "register_or_deregister_used_on_app_numbers": false,
+    "scope_bound_to_saved_phone_and_waba": true,
+    "credential_values_returned_to_browser": false,
+    "history_activates_ai": false,
+    "history_opens_reply_window": false,
+    "new_imported_conversations_control": "human",
+    "app_contacts": "quarantined_for_review",
+    "uncertain_sync_automatically_replayed": false,
+    "configured_token_lifetime_hardcoded": false,
+    "limits": {
+      "webhook_bytes": 1000000,
+      "normalized_events_per_receipt": 1000,
+      "status_observations_read": 200
+    }
+  },
+  "checks": {
+    "new_backend_tests_passed": 30,
+    "targeted_backend_before_final_six": 322,
+    "targeted_frontend_passed": 27,
+    "frontend_preexisting_case_excluded_after_baseline_reproduction": 1,
+    "typescript": true,
+    "eslint_modified_files": true,
+    "production_frontend_build": true,
+    "new_backend_ruff": true,
+    "full_backend_suite_green": false,
+    "full_suite_baseline": {
+      "passed": 4746,
+      "failed": 117,
+      "errors": 87,
+      "skipped": 3
+    },
+    "full_suite_modified_compared": {
+      "passed": 4770,
+      "failed": 117,
+      "errors": 87,
+      "skipped": 3
+    },
+    "comparison": {
+      "baseline_sha": "c22e32d7242c55bc44e2394454ed7c6220da2fcf",
+      "baseline_cases": 4953,
+      "current_cases": 4977,
+      "baseline_failed_or_error": 204,
+      "current_failed_or_error": 204,
+      "new_failure_cases": [],
+      "resolved_failure_cases": [],
+      "changed_failure_kind": [],
+      "extra_tests_in_full_comparison": 24,
+      "latest_targeted_additional_tests": 6,
+      "comparison_note": "UUID parameters normalized only in testcase IDs; raw logs retained privately. Same isolated environment; no real IO."
+    },
+    "targeted_backend_final_passed": 328
+  },
+  "meta_setup": {
+    "initial_configuration_creation_auto_review_rejected": true,
+    "configuration_later_created_manually_by_owner": true,
+    "selected_configuration_expiry_days": 60,
+    "expiry_change_disabled_for_existing_configuration": true,
+    "cloud_api_product_reviewed_in_unsaved_draft": true,
+    "phone_onboarding_or_real_history_import_verified": false,
+    "pending": [
+      "complete_configuration_products_and_requirements",
+      "associate_configuration_with_channels",
+      "verify_webhook_topic_subscriptions",
+      "owner_phone_authorization_and_history_choice",
+      "fresh_meta_coexistence_proof_and_observed_history_results"
+    ]
+  },
+  "delivery": {
+    "commit_push_redeploy_requested": true,
+    "branch": "deploy/coolify-rinovaplus",
+    "deployment_success_not_inferred_from_unit_tests": true
+  },
+  "roadmap_regraded": false,
+  "evidence_note": "Aggregated evidence only. No tokens, credentials, personal messages, complete phone numbers or operator paths.",
+  "graph": {
+    "path": "graphify-out/whatsapp-coexistence-20261201/",
+    "scope": "separate_coexistence_snapshot",
+    "historical_graphs_rewritten": false,
+    "general_snapshot_preexisting_stale_siie_extraction_preserved": true
+  }
+}
