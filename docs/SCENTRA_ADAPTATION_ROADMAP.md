@@ -1,11 +1,19 @@
+## P25 iniciada: lecturas, PDF y bloqueos corroborados — 2026-12-01
+
+Corte18:35Bogotá/23:35UTC:18/32operaciones con algún caso nativo observado, ninguna fila completa;1/8cierres(inventario/exclusiones).397backend aisladas/33interfaz pasan, sinsuiteglobalverde/nuevoappbuild;Node22localfrente24declarado. SIIETestbaseconservada/recepciónON/escriturasOFF/pasarelaOFF/44Humano comprobados.2borradores ficticioslocales,0POSTSIIEnuevos/0inscripciones nuevas/0asignaciones/0órdenes/0envíosWhatsApp/pagos0/Moodle0. Formulario públicoG1/PDFNOESDOCUMENTODEIDENTIDAD preparado, política noaceptada/Confirmarnopulsado; confirmacionespuntuales de política y switch temporal solicitadas pendientes, sin tomarlas por concedidas.
+
+Admisiones/estudiantes/filtros/dospáginas/vacíos/estado0 ycatálogos/requisitos observados. Oferta parcialbloqueada falta commercial.financial_plans[783].conditions/commercial.requirements; fuenteconmojibake,grado11Â°4caracteresfrentelímite3 reproduce422local; borradorCRMparcialguardadoalretirargradoinválidoycompletarfechas,sinPOST. G2públicoerróneamentematutino(debetarde);generated_at comercialcasi3hadelantado,nopruebadesfasefirma. SeguimientosPOST/PUTsinconsumidorRinova,adjuntoadministrativoyotrosfixturespendientes. GETplanesHTTP200canAssignfalse/requiresConfigurationfalse rechazadocomo409requiereconciliación,sinreasignar. GETPagoEstado23:29:36UTC HTTP200externo→502siie_finance_invalid_response/etapadata sincampo;atribuciónpendiente,noinventarcausaSIIE. PDFexistente23:30:19UTC HTTP200/pdf_verified descargado,noreenvío/nuevaemisión. Referencias nominales/PDF sóloanexoprivado.
+
+Informe P25_SIIE_TEAM_HANDOFF.md ymatriz JSON detallan responsables/reensayos. P25en curso,nocompleta;P26Producción0/8/noactivada. P23/P16/aceptacionesprevias conservadas. Grafooffline de proveniencia actualizado,separadodememoriaCRM;sinseeds/DDL/cambiosmodelos/fichas/secretos/correos/apagadoshistóricos. Este corte supersede únicamente el estado «campaña sin ejecutar» del plan anterior.
+
 ## Fases SIIE vigentes: P25 pruebas Test / P26 Producción — 2026-12-01
 
 El titular separa la validación de la guía y la futura activación institucional. El piloto financiado ya comprobado permanece como antecedente propio; no acredita el resto de las operaciones ni activa Producción.
 
 | Fase | Alcance | Estado y avance real | Documento |
 |---|---|---|---|
-| P25 | Validar 29 rutas / 32 operaciones SIIE en Test, webhook, PDF y negativos; excluir toda inscripción Moodle | Preparada; nueva campaña 0/32 revalidadas, 0/8 criterios de cierre | [Plan y matriz](adaptation/P25_SIIE_API_VALIDATION.md) |
-| P25 · informe | Registrar lo que funcionó, falló o bloqueó; asignar responsable y entregar ajustes corroborados a SIIE | Plantilla preparada; sin fallos nuevos inventados | [Informe para SIIE](adaptation/P25_SIIE_TEAM_HANDOFF.md) |
+| P25 | Validar 29 rutas / 32 operaciones SIIE en Test, webhook, PDF y negativos; excluir toda inscripción Moodle | En curso; 18/32 con algún caso nativo, 0 filas completas; 1/8 criterios de cierre | [Plan y matriz](adaptation/P25_SIIE_API_VALIDATION.md) |
+| P25 · informe | Registrar lo que funcionó, falló o bloqueó; asignar responsable y entregar ajustes corroborados a SIIE | Corrida documentada: 397 backend/33 UI aisladas; 2 fallos y 8 bloqueos, responsables diferenciados | [Informe para SIIE](adaptation/P25_SIIE_TEAM_HANDOFF.md) |
 | P26 | Automatizar preparación de todos los trámites autorizados de PRE-ICFES y pasar a Producción | Planificada, sin implementar/activar; 0/8 criterios | [Plan de Producción](adaptation/P26_PREICFES_PRODUCTION.md) |
 
 La guía no enumera Inscripción Moodle dentro de sus 32 operaciones; la exclusión queda explícita, sin eliminar la inscripción normal CRM/PRE-ICFES. Los POST de pago sólo se contemplan para verificar el circuito cerrado, tras confirmar pasarela apagada: nunca se realizan cobros. La matriz estructurada está en artifacts/live/siie-api-validation-plan-20261201.json.

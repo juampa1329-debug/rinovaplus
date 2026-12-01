@@ -1,4 +1,4 @@
-"""Offline provenance for the SIIE validation and production plans; no API calls."""
+"""Offline provenance for P25 test records and P26 plans; no API calls."""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ def query():
         "scope_sources": list(DOCUMENTS),
         "nodes": nodes,
         "complete": len(nodes) == len(DOCUMENTS),
-        "note": "Document anchors only; not a test run or live acceptance.",
+        "note": "Document anchors for recorded observations; not an independent test run or live acceptance.",
     })
     (graph.OUT / "query-followup.txt").write_text(
         "P25: pruebas Test y handoff SIIE. P26: automatización institucional y Producción.\n",
@@ -37,13 +37,14 @@ def main():
     graph.OUT = graph.ROOT / "graphify-out/siie-validation-plan-20261201"
     graph.FRAGMENT_GLOBS = ("continuity-20261201-03.json",)
     graph.CODE_SOURCES = ()
-    graph.SNAPSHOT_NOTE = "Planning provenance only; not a test run, CRM memory or production activation."
+    graph.SNAPSHOT_NOTE = "Test-report and plan provenance; not an independent execution, CRM memory or production activation."
     graph.discover_document_scope = lambda: list(DOCUMENTS)
     graph.save_followup_query = query
     graph.spanish_report = lambda _manifest, _analysis: (
         "# Grafo P25 / P26\n\n"
-        "Cuatro fuentes completas con SHA-256. Plan de pruebas Test y fase de Producción separados. "
-        "No acredita ejecución, aceptación ni entrenamiento de la IA del CRM.\n"
+        "Cuatro fuentes completas con SHA-256. P25 conserva observaciones nativas, pruebas aisladas "
+        "y bloqueos; P26 conserva el plan de Producción separado. "
+        "Este grafo no ejecuta pruebas ni acredita por sí solo aceptación o entrenamiento de la IA del CRM.\n"
     )
     if args.command == "build":
         fragment = {"nodes": [], "edges": [], "hyperedges": [], "coverage": {}, "source_sha256": {}}

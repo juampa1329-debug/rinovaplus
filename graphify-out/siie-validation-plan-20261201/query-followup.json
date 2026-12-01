@@ -1,5 +1,5 @@
 {
-  "graph_sha256": "77d091fdb0a33e1469b3969d1222b8e490f2eb8c420953d737e82efe5ea80db7",
+  "graph_sha256": "3ff1cd693a13f6792f51c93a1f20f2a306a9334a71ca4643977d6196dce421c6",
   "scope_sources": [
     "docs/adaptation/P25_SIIE_API_VALIDATION.md",
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
@@ -13,5 +13,5 @@
     "siie_validation_plan_3"
   ],
   "complete": true,
-  "note": "Document anchors only; not a test run or live acceptance."
+  "note": "Document anchors for recorded observations; not an independent test run or live acceptance."
 }

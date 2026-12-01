@@ -2,7 +2,7 @@
   "schema_version": "rinovaplus-siie-api-validation-plan-v1",
   "date": "2026-12-01",
   "phase": "P25",
-  "scope": "Plan de nueva campaña de pruebas en SIIE Test; no acredita una ejecución",
+  "scope": "P25 en curso: observaciones nativas e inferencias aisladas diferenciadas; no aceptación completa de 32 operaciones",
   "source": {
     "title": "GUIA-PRUEBAS-API-SIIE-RINOVA.md",
     "sha256": "d77c89013c4133d1d89fe01dfd86de184a9357e5e5e49cd3c16e4f9c08fe23dd",
@@ -22,9 +22,9 @@
     }
   ],
   "planned_operations": 32,
-  "executed_in_this_phase": 0,
+  "executed_in_this_phase": 18,
   "approved_in_this_phase": 0,
-  "failed_in_this_phase": 0,
+  "failed_in_this_phase": 2,
   "allowed_states": [
     "Pendiente",
     "Aprobado",
@@ -41,11 +41,16 @@
       "positive": "Período ofrecido/activo e históricos coherentes",
       "negative": "incluirHistoricos=2; filtros duplicados",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Consulta ofrecida y consulta histórica: 2027-A ofrecido y 2026-B activo diferenciados; selector histórico disponible.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 2,
@@ -56,11 +61,16 @@
       "positive": "Estados con ID y tipo válidos",
       "negative": "Clave inválida; estado ajeno al catálogo",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Catálogo recibido con 11 estados oficiales, sin confundirlos con matrícula.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 3,
@@ -71,11 +81,16 @@
       "positive": "Filtros corresponden al período efectivo",
       "negative": "Período inválido; filtros residuales",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Filtros del período ofrecido recibidos; al cambiar al histórico se limpian programa/jornada y se recargan 75 opciones incluido Todos.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 4,
@@ -86,11 +101,16 @@
       "positive": "Filtros y primera/segunda/última página consistentes",
       "negative": "offset fuera de rango; q excesivo; conjunto vacío",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Dos páginas de 25 presentaciones distintas; regreso restaura la primera. Filtro Software/diurna devuelve 2 filas y cierre. Búsqueda sin coincidencia devuelve vacío.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 5,
@@ -101,11 +121,16 @@
       "positive": "Ficha coincide con ID y contexto del listado",
       "negative": "ID cero, inexistente o ajeno",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Ficha leída desde fila del listado, conserva programa/jornada y períodos de aspirante y oferta. Datos de contacto no se publican.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 6,
@@ -116,11 +141,16 @@
       "positive": "Historial ordenado y paginado; nativos identificados",
       "negative": "Contexto ajeno; fila nativa protegida",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Historial vacío leído; anterior y siguiente deshabilitados. Historial con filas y paginación aún sin acreditar en P25.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 7,
@@ -130,12 +160,12 @@
       "expected": "201",
       "positive": "Una observación ficticia y recibo persistidos",
       "negative": "UUID/cuerpo repetidos o divergentes; revisión y estado inválidos",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Rinova",
+      "issue": "POST Seguimientos no implementado en el consumidor publicado; ninguna escritura SIIE."
     },
     {
       "number": 8,
@@ -145,12 +175,12 @@
       "expected": "200",
       "positive": "Corrección de la fila creada por la integración",
       "negative": "Revisión obsoleta; fila ajena; actualización concurrente",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Rinova",
+      "issue": "PUT Seguimientos no implementado en el consumidor publicado; ninguna escritura SIIE."
     },
     {
       "number": 9,
@@ -161,11 +191,16 @@
       "positive": "Programa, período, revisión y cursor coherentes",
       "negative": "Cursor de otro período o filtro",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "25 programas recibidos para período ofrecido; Más programas deshabilitado. Segunda página comercial necesita fixture/contexto con más resultados.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 10,
@@ -176,11 +211,16 @@
       "positive": "Ofertas por programa; offer_id compuesto conservado",
       "negative": "Confundir programa/oferta; cursor ajeno",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Oferta PRE-ICFES G1 recuperada con identificador compuesto oferta-nivel y período del contexto.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 11,
@@ -190,12 +230,17 @@
       "expected": "200 completa / 422 parcial",
       "positive": "Oferta completa utilizable; parcial bloqueada",
       "negative": "Datos incompletos; ID sin sufijo; 503 simulado",
-      "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "status": "Bloqueado por configuración",
+      "observed": "Oferta parcial recibida para revisión, cotización bloqueada: faltan condiciones del plan y requisitos. Importes conocidos visibles sin guardar. Textos de origen con caracteres mal codificados; generated_at aproximadamente 3h adelantado respecto a UTC requiere cotejo productor.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "SIIE · datos comerciales",
+      "issue": "Oferta parcial: faltan commercial.financial_plans[783].conditions y commercial.requirements. Bloqueo correcto; falta fixture completo.",
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 12,
@@ -206,11 +251,16 @@
       "positive": "Estado 0 y otros estados; dos páginas verificadas",
       "negative": "Filtro inválido; confundir listado con corroboración financiera",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Período ofrecido devuelve 3 filas y cierre. Histórico devuelve dos páginas de 25 presentaciones distintas; filtro Inscrito=0 devuelve 1 fila y cierre; búsqueda sin coincidencia vacía.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 13,
@@ -221,11 +271,16 @@
       "positive": "Matrículas, períodos, ofertas y nulos fieles",
       "negative": "Estudiante ajeno o inexistente",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Ficha de estudiante y su matrícula leídas con mismo programa/período/jornada y campos académicos. Sin publicar datos personales.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 14,
@@ -236,11 +291,16 @@
       "positive": "Filtros por período; preservar estado 0",
       "negative": "Período inválido y cambio de contexto",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Filtros de período ofrecido e histórico; estado Inscrito expone valor 0; al cambiar período el estado vuelve a Todos.",
+      "evidence_kind": "sitio publicado · UI de Rinova / SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:14:16Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 22,
@@ -255,7 +315,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Borrador de aspirante guardado localmente; escritura espera confirmación puntual del interruptor temporal. Sin POST nuevo a SIIE."
     },
     {
       "number": 23,
@@ -266,11 +326,16 @@
       "positive": "Iniciales/posteriores y reglas de menor verificadas",
       "negative": "Estudiante ajeno; marca SQL no equivale a archivo",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Requisitos consultados para borradores de aspirante e inscripción: documento de identidad inicial; acudiente posterior y aplicación por edad pendiente. Marca de entrega y archivo comprobado se muestran separados.",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 24,
@@ -280,12 +345,17 @@
       "expected": "201",
       "positive": "Once secciones y adjuntos; una inscripción corroborada",
       "negative": "Campos/archivo inválidos; contexto cruzado; timeout",
-      "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "status": "Bloqueado por configuración",
+      "observed": "Borrador CRM ficticio preparado; valor oficial de grado mal codificado rechazado localmente antes del envío. Tras retirar grado inválido y completar fechas se guardó un borrador parcial. Ningún POST Inscripcion a SIIE.",
+      "evidence_kind": "preparación / validación local · sin POST SIIE",
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "SIIE catálogo / Rinova diagnóstico",
+      "issue": "Grados 10/11 recibidos mal codificados son incompatibles con longitud del campo; no se sustituye el valor oficial ni se fuerza el POST. Aviso de formulario sin campo seguro.",
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": false,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 25,
@@ -295,12 +365,12 @@
       "expected": "201",
       "positive": "Documento posterior asignado y releído",
       "negative": "MIME/tamaño/requisito ajeno; archivo distinto en conflicto",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Fixture / inscripción CRM pendiente",
+      "issue": "Documento posterior exige inscripción CRM confirmada; sólo requisitos leídos. No inventar registro ni ID de requisito."
     },
     {
       "number": 26,
@@ -311,11 +381,16 @@
       "positive": "Campos y tipos; cascadas y paginación municipal",
       "negative": "Padres incompatibles; q excesivo; catalog_limit",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Catálogos por campo recibidos; país→departamento→municipio y búsqueda Santa Marta funcionan. Dos IDs distintos con igual etiqueta Santa Marta. Grados 10/11 con mojibake exceden longitud del campo; estados civiles y otras etiquetas también mal codificados.",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 27,
@@ -330,7 +405,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
     },
     {
       "number": 28,
@@ -345,7 +420,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
     },
     {
       "number": 29,
@@ -356,11 +431,16 @@
       "positive": "Opciones y revisiones vigentes por modalidad",
       "negative": "Vínculo vencido; canAssign=false; requiresConfiguration=true",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "GET del piloto ya asignado: HTTP200 externo, canAssign=false/requiresConfiguration=false, una opción financiada y una de contado; consumidor rechaza con 409 siie_finance_configuration_required. No se reasignó. Conciliar motivo de no asignable antes de atribuir configuración incorrecta.",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 30,
@@ -375,7 +455,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
     },
     {
       "number": 31,
@@ -390,7 +470,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
     },
     {
       "number": 32,
@@ -405,7 +485,7 @@
       "evidence_kind": null,
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
     },
     {
       "number": 33,
@@ -416,11 +496,16 @@
       "positive": "MIME, tamaño, cabecera, versión y SHA-256 válidos",
       "negative": "Orden/chat/versión ajenos; PDF truncado o adulterado simulado",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "PDF existente descargado de nuevo desde el panel. Backend confirma HTTP200/pdf_verified a 23:30:19 UTC; no nueva emisión ni reenvío al chat. Negativos de PDF inválido cubiertos aisladamente, sin prueba nativa adulterada.",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 34,
@@ -430,12 +515,17 @@
       "expected": "200",
       "positive": "Estado real de orden sin efectuar pagos",
       "negative": "Otros estados con fixtures; recibo anulado; contexto ajeno",
-      "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "status": "Fallido",
+      "observed": "GET PagoEstado del piloto existente: HTTP200 externo a 23:29:36 UTC, 412 ms; respuesta rechazada en etapa data con siie_finance_invalid_response / HTTP502 del consumidor. Campo exacto no registrado. Sin pago ni cambio contable.",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Pendiente de atribución conjunta",
+      "issue": "Contrato de respuesta rechazado; log genérico data sin ruta de campo. Diagnóstico Rinova y comparación saneada SIIE pendientes.",
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 35,
@@ -445,12 +535,12 @@
       "expected": "503 esperado",
       "positive": "Rechazo contractual antes de llamar a pasarela",
       "negative": "Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Alcance y consumidor Rinova",
+      "issue": "Sin pagos autorizados. No existe control publicado de prueba de circuito cerrado; no se llamó PagoIniciar ni se afirma 503 nativo."
     },
     {
       "number": 36,
@@ -460,12 +550,12 @@
       "expected": "503 esperado",
       "positive": "Callback sintético rechazado sin movimiento contable",
       "negative": "Sin credencial de proveedor; gateway apagado verificado",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Alcance y consumidor Rinova",
+      "issue": "Sin pagos autorizados. No existe control publicado de callback de prueba cerrado; no se llamó PagoNotificacion ni se afirma 503 nativo."
     },
     {
       "number": 37,
@@ -475,12 +565,17 @@
       "expected": "200",
       "positive": "Catálogo/grupos/requisitos; sesión y CSRF correctos",
       "negative": "Otra sesión o ambiente; ready no significa cupo",
-      "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "status": "Fallido",
+      "observed": "Formulario Test carga catálogos, municipios, grupos y requisito inicial; PDF ficticio seleccionado. G2 anuncia sábado por la mañana, contrario al horario final confirmado por el titular (sábado 1–6 p. m.).",
+      "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "SIIE · catálogo público",
+      "issue": "Horario de G2 incorrecto respecto de información final del titular; corregir a sábado 1–6 p. m.",
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 38,
@@ -491,11 +586,16 @@
       "positive": "Una inscripción ficticia y su evento correlacionados",
       "negative": "CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Fixture público ficticio de G1 preparado; política sin aceptar y Confirmar inscripción sin pulsar. Confirmación puntual solicitada; no nueva inscripción ni nuevo webhook de P25.",
+      "evidence_kind": "preparación / validación local · sin POST SIIE",
       "executed_at_utc": null,
       "owner": null,
-      "issue": null
+      "issue": null,
+      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "case_coverage": {
+        "native_case_observed": false,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 39,
@@ -505,34 +605,38 @@
       "expected": "200",
       "positive": "Adjunto correcto con sesión y permiso",
       "negative": "API key sin sesión; IDs ajenos; archivo ausente",
-      "status": "Pendiente",
+      "status": "Bloqueado por configuración",
       "observed": null,
       "evidence_kind": null,
       "executed_at_utc": null,
-      "owner": null,
-      "issue": null
+      "owner": "Acceso / fixture SIIE / consumidor Rinova",
+      "issue": "Descarga administrativa exige sesión y permiso SIIE. No hay control equivalente publicado ni sesión administrativa acreditada; sin bypass por API key."
     }
   ],
   "additional_scenarios": [
     {
       "id": "webhook",
       "status": "Pendiente",
-      "scope": "Autenticación, esquema, ACK después de commit, duplicados, secuencia, aislamiento y recuperación"
+      "scope": "Autenticación, esquema, ACK después de commit, duplicados, secuencia, aislamiento y recuperación",
+      "observed": "Pruebas aisladas y antecedente registrados por separado; nuevo recorrido nativo P25 aún pendiente."
     },
     {
       "id": "agent_delivery",
       "status": "Pendiente",
-      "scope": "Contado/financiado, sí natural, un PDF al chat correcto, control Humano/No contactar y aislamiento entre dos chats"
+      "scope": "Contado/financiado, sí natural, un PDF al chat correcto, control Humano/No contactar y aislamiento entre dos chats",
+      "observed": "Pruebas aisladas y antecedente registrados por separado; nuevo recorrido nativo P25 aún pendiente."
     },
     {
       "id": "reconciliation",
       "status": "Pendiente",
-      "scope": "Timeout y resultado incierto simulados o sobre fixtures; conservar intención y no repetir POST"
+      "scope": "Timeout y resultado incierto simulados o sobre fixtures; conservar intención y no repetir POST",
+      "observed": "Pruebas aisladas y antecedente registrados por separado; nuevo recorrido nativo P25 aún pendiente."
     },
     {
       "id": "shutdown",
-      "status": "Pendiente",
-      "scope": "Escrituras y gateway OFF, IA del piloto devuelta a Humano, permiso temporal deshabilitado o excepción revisada documentada"
+      "status": "Aprobado",
+      "scope": "Escrituras y gateway OFF, IA del piloto devuelta a Humano, permiso temporal deshabilitado o excepción revisada documentada",
+      "observed": "No se abrieron escrituras ni nuevos grants. OFF/pasarela OFF/recepción ON; chat de prueba Humano comprobado. Grant anterior autorizado conservado, sin generalizar."
     }
   ],
   "historical_evidence": {
@@ -544,5 +648,103 @@
   },
   "handoff": "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
   "production_phase": "P26",
-  "secrets_or_personal_data_in_report": false
+  "secrets_or_personal_data_in_report": false,
+  "blocked_in_this_phase": 8,
+  "campaign": {
+    "started": true,
+    "completed": false,
+    "observation_cut_utc": "2026-12-01T23:35:02Z",
+    "native_operations_with_observations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      23,
+      26,
+      29,
+      33,
+      34,
+      37
+    ],
+    "new_remote_writes": 0,
+    "payments": 0,
+    "moodle_calls": 0,
+    "production_changed": false,
+    "note": "Corte intermedio; política pública y escrituras temporales pendientes de confirmación puntual. No inferir códigos HTTP de lecturas cuyo panel no los expone. Logs directos sólo para plan, estado y PDF.",
+    "local_fictitious_drafts_created": 2,
+    "new_public_registration_submissions": 0,
+    "new_webhook_events_correlated": 0,
+    "new_assignments": 0,
+    "new_orders": 0,
+    "new_whatsapp_sends": 0
+  },
+  "counter_semantics": "executed cuenta operaciones con algún caso nativo observado; approved exige todos los positivos y negativos de la fila. Un caso parcial no es aceptación de toda la operación.",
+  "closure_criteria": {
+    "accepted": 1,
+    "total": 8,
+    "accepted_numbers": [
+      1
+    ],
+    "phase_complete": false
+  },
+  "isolated_checks": {
+    "backend": {
+      "passed": 397,
+      "files": [
+        "test_siie_api.py",
+        "test_siie_catalog.py",
+        "test_siie_registration.py",
+        "test_siie_r7_catalogs.py",
+        "test_siie_environment_finance.py",
+        "test_siie_agent.py",
+        "test_siie_signature_diagnostics.py",
+        "test_siie_validation_diagnostics.py",
+        "test_siie_proxy_observability.py",
+        "test_siie_preicfes_log.py",
+        "test_siie_local.py",
+        "test_siie_local_routes.py"
+      ],
+      "seconds": 2.11,
+      "external_calls": 0
+    },
+    "frontend": {
+      "passed": 33,
+      "files": [
+        "siieWorkspace.test.tsx",
+        "siieEnvironment.test.ts",
+        "SiieRegistration.test.tsx",
+        "SiiePreicfes.test.tsx",
+        "SiieGeography.test.tsx"
+      ],
+      "seconds": 6.56,
+      "runtime": "Node22.16.0/jsdom; proyecto declara Node24",
+      "external_calls": 0
+    },
+    "grade_diagnostic": {
+      "path": "estudiosSecundarios.ultimoGrado",
+      "observed_length": 4,
+      "maximum_length": 3,
+      "local_http": 422,
+      "code": "siie_form_invalid_fields"
+    },
+    "global_suite_claimed": false,
+    "new_application_build": false
+  },
+  "safety_at_cut": {
+    "siie_writes_enabled": false,
+    "gateway_enabled": false,
+    "webhook_reception_enabled": true,
+    "pilot_human_control": true,
+    "new_grants": 0,
+    "prior_reviewed_scope_preserved": true,
+    "public_policy_accepted": false
+  }
 }

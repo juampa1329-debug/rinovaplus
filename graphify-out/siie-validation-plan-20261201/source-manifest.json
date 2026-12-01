@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "snapshot_note": "Planning provenance only; not a test run, CRM memory or production activation.",
+  "snapshot_note": "Test-report and plan provenance; not an independent execution, CRM memory or production activation.",
   "sources": {
     "artifacts/live/siie-api-validation-plan-20261201.json": {
-      "sha256": "2dab8e78786c9ca99059ed63700b6db004f59ec4db6f621a9a1a14946da580c2",
-      "lines": 548,
+      "sha256": "9064e20634df79ca7666c28a26d3ba9f0ae1111f846a68afe3dd8cfb2927f91e",
+      "lines": 750,
       "kind": "semantic"
     },
     "backend/tools/conversation_continuity_graph.py": {
@@ -13,13 +13,13 @@
       "kind": "build_input"
     },
     "docs/adaptation/P25_SIIE_API_VALIDATION.md": {
-      "sha256": "329b9bf4e2e657b238b68cb62a350cf51455d0706d9bc7350638444656b08f02",
+      "sha256": "699366a7808b665bb766bc9b68a5a4498a53bf7cea841fe11d941ddeb38e5eac",
       "lines": 118,
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "c3368e2a27f678c86671d46fccecb718ec411384f639e5d9c4a481698f30348e",
-      "lines": 70,
+      "sha256": "8d641d27e1a13658b18dce1a2e80002019c96523468fcb674ddb2ef8ef72690f",
+      "lines": 95,
       "kind": "semantic"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
@@ -28,7 +28,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261201-03.json": {
-      "sha256": "5e09d52365137d16d5ee4f0aaa86faf9019f4ca8c3b8c7f3bf97835018007199",
+      "sha256": "a42cb35f27a6e5a3dc423db089c5bb23ac134374429c6e116a3b3b44e1c4e812",
       "lines": 88,
       "kind": "build_input"
     }
@@ -66,14 +66,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "356233bdb119601ac5e60ed18fb8c5d98b3e749b36da07881d91368e8b380cb3",
+  "input_fingerprint": "11ac20b171023aedcd5a013939aaf5e45f3aeba587f35f967574c018c0e827be",
   "parallel_pair_summary": [],
-  "graph_sha256": "77d091fdb0a33e1469b3969d1222b8e490f2eb8c420953d737e82efe5ea80db7",
+  "graph_sha256": "3ff1cd693a13f6792f51c93a1f20f2a306a9334a71ca4643977d6196dce421c6",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "d2f3632a3eb0d7cf866e15c6f128a8af01a615cbfa5599ae8330e6be272c9e7a"
+  "query_sha256": "efe15869d50983dd33420e96062a1a62fb37aff32596ab8b0ce1a26c7ff8bc74"
 }

@@ -1,6 +1,6 @@
 # P25 · Validación de las APIs SIIE en Test, sin Moodle
 
-Estado: fase creada y preparada; nueva campaña aún sin ejecutar. **0/32 operaciones revalidadas en esta campaña; 0/8 criterios de cierre aceptados.** La preparación de esta fase no habilita escrituras, no crea registros ni activa Producción.
+Estado: **P25 en curso, corte 1 de diciembre de 2026 a las 18:35 Bogotá. 18/32 operaciones con al menos un caso nativo observado; ninguna fila completamente aceptada; 1/8 criterios de cierre.** Pasaron 397 pruebas aisladas de backend y 33 de interfaz. No se realizaron nuevas escrituras SIIE, pagos ni llamadas Moodle. El [informe de ejecución y pendientes](P25_SIIE_TEAM_HANDOFF.md) distingue fallos, bloqueos y confirmaciones puntuales pendientes. P26 sigue planificada sin activar.
 
 ## Fuente y decisiones del titular
 
@@ -56,18 +56,18 @@ Cada fila exige positivo y negativos pertinentes, además de releer el resultado
 | 4 | GET `Api/CRM/v1/Aspirantes.aspx` | 200 | Filtros y primera/segunda/última página consistentes | offset fuera de rango; q excesivo; conjunto vacío | Pendiente |
 | 5 | GET `Api/CRM/v1/Aspirante.aspx` | 200 | Ficha coincide con ID y contexto del listado | ID cero, inexistente o ajeno | Pendiente |
 | 6 | GET `Api/CRM/v1/HistorialSeguimiento.aspx` | 200 | Historial ordenado y paginado; nativos identificados | Contexto ajeno; fila nativa protegida | Pendiente |
-| 7 | POST `Api/CRM/v1/Seguimientos.aspx` | 201 | Una observación ficticia y recibo persistidos | UUID/cuerpo repetidos o divergentes; revisión y estado inválidos | Pendiente |
-| 8 | PUT `Api/CRM/v1/Seguimientos.aspx` | 200 | Corrección de la fila creada por la integración | Revisión obsoleta; fila ajena; actualización concurrente | Pendiente |
+| 7 | POST `Api/CRM/v1/Seguimientos.aspx` | 201 | Una observación ficticia y recibo persistidos | UUID/cuerpo repetidos o divergentes; revisión y estado inválidos | Bloqueado por configuración |
+| 8 | PUT `Api/CRM/v1/Seguimientos.aspx` | 200 | Corrección de la fila creada por la integración | Revisión obsoleta; fila ajena; actualización concurrente | Bloqueado por configuración |
 | 9 | GET `Api/CRM/v1/Commercial/Programs.aspx` | 200 | Programa, período, revisión y cursor coherentes | Cursor de otro período o filtro | Pendiente |
 | 10 | GET `Api/CRM/v1/Commercial/ProgramOffers.aspx` | 200 | Ofertas por programa; offer_id compuesto conservado | Confundir programa/oferta; cursor ajeno | Pendiente |
-| 11 | GET `Api/CRM/v1/Commercial/Offer.aspx` | 200 completa / 422 parcial | Oferta completa utilizable; parcial bloqueada | Datos incompletos; ID sin sufijo; 503 simulado | Pendiente |
+| 11 | GET `Api/CRM/v1/Commercial/Offer.aspx` | 200 completa / 422 parcial | Oferta completa utilizable; parcial bloqueada | Datos incompletos; ID sin sufijo; 503 simulado | Bloqueado por configuración |
 | 12 | GET `Api/CRM/v1/Estudiantes.aspx` | 200 | Estado 0 y otros estados; dos páginas verificadas | Filtro inválido; confundir listado con corroboración financiera | Pendiente |
 | 13 | GET `Api/CRM/v1/Estudiante.aspx` | 200 | Matrículas, períodos, ofertas y nulos fieles | Estudiante ajeno o inexistente | Pendiente |
 | 14 | GET `Api/CRM/v1/FiltrosEstudiantes.aspx` | 200 | Filtros por período; preservar estado 0 | Período inválido y cambio de contexto | Pendiente |
 | 22 | POST `Api/CRM/v1/AspiranteRegistro.aspx` | 201 | Alta ficticia única; sin matrícula inferida | Duplicado; contexto cruzado; timeout sin repetir a ciegas | Pendiente |
 | 23 | GET `Api/CRM/v1/DocumentosRequeridos.aspx` | 200 | Iniciales/posteriores y reglas de menor verificadas | Estudiante ajeno; marca SQL no equivale a archivo | Pendiente |
-| 24 | POST `Api/CRM/v1/Inscripcion.aspx` | 201 | Once secciones y adjuntos; una inscripción corroborada | Campos/archivo inválidos; contexto cruzado; timeout | Pendiente |
-| 25 | POST `Api/CRM/v1/Documentos.aspx` | 201 | Documento posterior asignado y releído | MIME/tamaño/requisito ajeno; archivo distinto en conflicto | Pendiente |
+| 24 | POST `Api/CRM/v1/Inscripcion.aspx` | 201 | Once secciones y adjuntos; una inscripción corroborada | Campos/archivo inválidos; contexto cruzado; timeout | Bloqueado por configuración |
+| 25 | POST `Api/CRM/v1/Documentos.aspx` | 201 | Documento posterior asignado y releído | MIME/tamaño/requisito ajeno; archivo distinto en conflicto | Bloqueado por configuración |
 | 26 | GET `Api/CRM/v1/CatalogosInscripcion.aspx` | 200 | Campos y tipos; cascadas y paginación municipal | Padres incompatibles; q excesivo; catalog_limit | Pendiente |
 | 27 | GET `Api/CRM/v1/PreIcfes/Inscripcion.aspx` | 200 | Cuatro IDs y documento corresponden al evento | Uno de los IDs cruzado | Pendiente |
 | 28 | POST `Api/CRM/v1/PreIcfes/Conversacion.aspx` | 200 | Vínculo con evento, remitente y chat auténticos | Evento/remitente ajenos; revocación; celular compartido | Pendiente |
@@ -76,12 +76,12 @@ Cada fila exige positivo y negativos pertinentes, además de releer el resultado
 | 31 | POST `Api/CRM/v1/PreIcfes/Volante.aspx` | 200 | Una orden por cuota asignada; descriptor PDF válido | Cuota ajena/liquidada; orden existente; timeout con conciliación | Pendiente |
 | 32 | GET `Api/CRM/v1/PreIcfes/ConsultaOperacion.aspx` | 200 / 404 contractual | Variantes requestId y orderId con propiedad exacta | Combinación incompatible; chat ajeno; 404 no autoriza otro POST | Pendiente |
 | 33 | GET `Api/CRM/v1/PreIcfes/VolantePdf.aspx` | 200 | MIME, tamaño, cabecera, versión y SHA-256 válidos | Orden/chat/versión ajenos; PDF truncado o adulterado simulado | Pendiente |
-| 34 | GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx` | 200 | Estado real de orden sin efectuar pagos | Otros estados con fixtures; recibo anulado; contexto ajeno | Pendiente |
-| 35 | POST `Api/CRM/v1/PreIcfes/PagoIniciar.aspx` | 503 esperado | Rechazo contractual antes de llamar a pasarela | Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar | Pendiente |
-| 36 | POST `Api/CRM/v1/PreIcfes/PagoNotificacion.aspx` | 503 esperado | Callback sintético rechazado sin movimiento contable | Sin credencial de proveedor; gateway apagado verificado | Pendiente |
-| 37 | GET `PreIcfes/Api/Inscripcion.ashx` | 200 | Catálogo/grupos/requisitos; sesión y CSRF correctos | Otra sesión o ambiente; ready no significa cupo | Pendiente |
+| 34 | GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx` | 200 | Estado real de orden sin efectuar pagos | Otros estados con fixtures; recibo anulado; contexto ajeno | Fallido |
+| 35 | POST `Api/CRM/v1/PreIcfes/PagoIniciar.aspx` | 503 esperado | Rechazo contractual antes de llamar a pasarela | Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar | Bloqueado por configuración |
+| 36 | POST `Api/CRM/v1/PreIcfes/PagoNotificacion.aspx` | 503 esperado | Callback sintético rechazado sin movimiento contable | Sin credencial de proveedor; gateway apagado verificado | Bloqueado por configuración |
+| 37 | GET `PreIcfes/Api/Inscripcion.ashx` | 200 | Catálogo/grupos/requisitos; sesión y CSRF correctos | Otra sesión o ambiente; ready no significa cupo | Fallido |
 | 38 | POST `PreIcfes/Api/Inscripcion.ashx` | 200 | Una inscripción ficticia y su evento correlacionados | CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto | Pendiente |
-| 39 | GET `PreIcfes/Api/Documento.ashx` | 200 | Adjunto correcto con sesión y permiso | API key sin sesión; IDs ajenos; archivo ausente | Pendiente |
+| 39 | GET `PreIcfes/Api/Documento.ashx` | 200 | Adjunto correcto con sesión y permiso | API key sin sesión; IDs ajenos; archivo ausente | Bloqueado por configuración |
 
 Webhook entrante de Rinova `POST /hooks/siie/v1` y entrega WhatsApp se registran aparte: no aumentan artificialmente las 32 operaciones de negocio SIIE. OPTIONS tampoco se cuenta como negocio.
 
@@ -98,7 +98,7 @@ Webhook entrante de Rinova `POST /hooks/siie/v1` y entrega WhatsApp se registran
 
 ## Registro de resultados e incidencias
 
-La [matriz estructurada](../../artifacts/live/siie-api-validation-plan-20261201.json) comienza con 32 filas Pendiente. Por caso se conservarán: fecha UTC/Bogotá, entorno y build, operación, estímulo saneado, esperado, observado, HTTP/código seguro, tipo de evidencia (contrato, simulación, sitio publicado), recibo/efecto nativo y clasificación. Los identificadores necesarios para diagnóstico irán en anexo privado; no publicar cuerpos personales, firmas, claves, cookies ni PDFs.
+La [matriz estructurada](../../artifacts/live/siie-api-validation-plan-20261201.json) conserva las 32 filas y el corte de ejecución por caso; ninguna fila completamente aceptada en este corte. Por caso se conservarán: fecha UTC/Bogotá, entorno y build, operación, estímulo saneado, esperado, observado, HTTP/código seguro, tipo de evidencia (contrato, simulación, sitio publicado), recibo/efecto nativo y clasificación. Los identificadores necesarios para diagnóstico irán en anexo privado; no publicar cuerpos personales, firmas, claves, cookies ni PDFs.
 
 Estados: **Pendiente**, **Aprobado**, **Fallido**, **Bloqueado por configuración**. No probado no significa fallido. HTTP200 sin resultado de negocio no significa aprobado. Un negativo esperado se aprueba si rechazó correctamente y no produjo efectos indebidos.
 
@@ -106,7 +106,7 @@ Cada fallo se asigna con evidencia a **SIIE**, **Rinova**, **configuración/ento
 
 ## Criterios de cierre de P25
 
-- [ ] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.
+- [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.
 - [ ] 2. Lecturas de admisiones/estudiantes/comercial con filtros, paginación, nulos y parciales verificadas.
 - [ ] 3. POST/PUT de seguimiento conciliados, incluida revisión/idempotencia y protección de filas ajenas.
 - [ ] 4. Inscripción CRM, requisitos y documentos comprobados con recibos y límites.
