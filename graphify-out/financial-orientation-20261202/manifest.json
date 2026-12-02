@@ -1,0 +1,57 @@
+{
+  "backend/app/institutional/financial_guidance.py": {
+    "mtime": 1796222882.1682556,
+    "ast_hash": "459cbd69d1037dae4a24505177f599a4",
+    "semantic_hash": "459cbd69d1037dae4a24505177f599a4"
+  },
+  "backend/app/institutional/cbn_profile.py": {
+    "mtime": 1796222882.619255,
+    "ast_hash": "522dea7e7d985b0751c11e28a961a587",
+    "semantic_hash": "522dea7e7d985b0751c11e28a961a587"
+  },
+  "backend/app/institutional/grounded_replies.py": {
+    "mtime": 1796221877.0889452,
+    "ast_hash": "20e7620cebf4b63d51428c5f64134026",
+    "semantic_hash": "20e7620cebf4b63d51428c5f64134026"
+  },
+  "backend/app/institutional/siie_agent.py": {
+    "mtime": 1796222675.9134245,
+    "ast_hash": "82da63d26442df2cb2360e8c4d75a161",
+    "semantic_hash": "82da63d26442df2cb2360e8c4d75a161"
+  },
+  "backend/app/institutional/whatsapp_gemini.py": {
+    "mtime": 1796222676.368424,
+    "ast_hash": "37bd860a70d06aced60c9c93ef8aa240",
+    "semantic_hash": "37bd860a70d06aced60c9c93ef8aa240"
+  },
+  "backend/app/modules/agents/service.py": {
+    "mtime": 1796221838.0790226,
+    "ast_hash": "113899cb62bee89f486fe9647f1c9cfc",
+    "semantic_hash": "113899cb62bee89f486fe9647f1c9cfc"
+  },
+  "backend/app/modules/agents/skill_policy.py": {
+    "mtime": 1796222166.8813035,
+    "ast_hash": "97c6fce11d1a0c21079c365cc248c3c0",
+    "semantic_hash": "97c6fce11d1a0c21079c365cc248c3c0"
+  },
+  "backend/tests/test_financial_guidance.py": {
+    "mtime": 1796222883.0852559,
+    "ast_hash": "6a0a8f89eb1fcb0fec8c7341437d31dd",
+    "semantic_hash": "6a0a8f89eb1fcb0fec8c7341437d31dd"
+  },
+  "artifacts/live/financial-orientation-20261202.json": {
+    "mtime": 1796223031.9644115,
+    "ast_hash": "dcdcc820247e443586e57be69a0c9c33",
+    "semantic_hash": "dcdcc820247e443586e57be69a0c9c33"
+  },
+  "backend/app/modules/agents/skills/pricing/SKILL.md": {
+    "mtime": 1796222278.9046395,
+    "ast_hash": "1e1182c1993bb2c527575e898a78bacf",
+    "semantic_hash": "1e1182c1993bb2c527575e898a78bacf"
+  },
+  "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md": {
+    "mtime": 1796223186.1328366,
+    "ast_hash": "5b08d080998b1404e0915a4aa2ebc4d6",
+    "semantic_hash": "5b08d080998b1404e0915a4aa2ebc4d6"
+  }
+}

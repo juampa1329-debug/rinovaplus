@@ -14,6 +14,7 @@ from fastapi import HTTPException
 
 from app.institutional import db, siie_preicfes as finance
 from app.institutional import siie_environment as environments
+from app.institutional.financial_guidance import environment_name
 from app.institutional.store import transaction
 
 ACTIONS = (
@@ -29,6 +30,8 @@ GUIDANCE = (
     "Si solicita planes de este trámite usa siie_action=consultar_planes. Si elige expresamente "
     "una modalidad cotizada usa elegir_financiado o elegir_contado. Si solicita su volante "
     "usa enviar_volante. 'Mi volante' también es una solicitud de su PDF. "
+    "Preguntar dónde pagar, en qué banco o qué hacer después es orientación: usa ninguna "
+    "y responde con medios revisados; mencionar volante no pide reemitirlo ni reenviarlo. "
     "Un sí a tu última pregunta sobre enviar ese PDF puede usar enviar_volante; el backend "
     "comprueba la pregunta aceptada, el mismo trámite y su contexto antes de continuar. "
     "Sólo el backend puede asignar el plan, emitir o adjuntar el documento. No afirmes que "
@@ -87,6 +90,7 @@ def snapshot(c, settings, data):
         raise HTTPException(409, "siie_finance_sender_changed")
     options = private.get("plans", {}).get("options", [])
     public = {
+        "entorno": environment_name(private["environment"]),
         "programa": private["registration"]["programName"],
         "periodo": private["registration"].get("periodLabel"),
         "inscripcion_corroborada": True,

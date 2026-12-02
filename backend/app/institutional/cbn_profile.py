@@ -2,6 +2,8 @@
 
 from uuid import NAMESPACE_URL, uuid5
 
+from app.institutional.financial_guidance import BANK, BANK_LOCATIONS, POLICY as FINANCIAL_GUIDANCE
+
 REVIEWED = "2026-11-20"
 ADMISSIONS_LOCATION = "Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta"
 REGISTRATION_URL = "https://siieplus.online/SIIEWebPlus/inscripciones"
@@ -33,16 +35,24 @@ LOCATION_POLICY = (
     "Si preguntan expresamente si eres IA, responde con transparencia."
 )
 PAYMENT_POLICY = (
-    "\nPAGOS Y ALCANCE DE TARIFAS REVISADOS POR EL TITULAR (2026-11-26): "
+    "\nPAGOS Y ALCANCE DE TARIFAS REVISADOS POR EL TITULAR (2026-12-02): "
     "CBN no recibe pagos por Addi ni Sistecrédito. Se acepta pago en banco o con tarjeta "
     "en la oficina de Admisiones de " + ADMISSIONS_LOCATION + ". "
-    "No inventes banco, cuenta, convenio, enlace de pago ni cuotas de una tarjeta. "
+    "El banco indicado es " + BANK + ". El titular indica puntos en Santa Marta en "
+    + " y ".join(BANK_LOCATIONS) + ". No se confirmaron horarios ni direcciones de esos puntos. "
+    "El titular confirma que el volante oficial ya contiene los datos para pagar en el banco. "
+    "Orienta a llevar el volante a Davivienda; no pidas ni enumeres cuenta, convenio o NIT. "
+    "El canal específico para reportar el comprobante no se ha definido: si lo preguntan, "
+    "indica que Tesorería debe confirmarlo, sin exigir una nueva entrega de datos para pagar. "
+    "No inventes cuenta, convenio, enlace "
+    "de pago, transferencia digital ni cuotas de una tarjeta. "
     "Las tarifas de carreras se cotizan por semestre; Admisiones las actualiza cada año. "
     "Si preguntan cuánto vale toda la carrera, explica ese alcance y ofrece el semestre vigente: "
     "no multipliques su importe por el número de semestres. Conserva los conceptos expresos "
     "de cursos: PRE-ICFES tiene su tarifa de curso y A1+A2 de Inglés se cursan en un semestre. "
     "Estos medios de pago no confirman que una persona ya pagó ni sustituyen las condiciones "
     "financieras de la ficha o el volante de PRE-ICFES."
+    + FINANCIAL_GUIDANCE
 )
 SCHEDULE_PRACTICE_POLICY = (
     "\nJORNADAS Y PRÁCTICAS CONFIRMADAS POR EL TITULAR (2026-11-26): para las carreras técnicas, "
@@ -110,9 +120,17 @@ FACTS = [
     },
     {
         "topic": "pagos_y_tarifas_por_semestre",
-        "reviewed_at": "2026-11-26",
-        "source": "owner_reviewed:2026-11-26:payment-methods-and-semester-scope",
-        "text": PAYMENT_POLICY.strip(),
+        "reviewed_at": "2026-12-02",
+        "source": "owner_reviewed:2026-12-02:davivienda-payment-orientation",
+        "text": (
+            "Banco indicado por CBN: Davivienda; puntos informados en Santa Marta: "
+            + " y ".join(BANK_LOCATIONS) + ". Horarios y direcciones no confirmados. "
+            "También tarjeta en Admisiones, " + ADMISSIONS_LOCATION + ". No Addi/Sistecrédito. "
+            "El volante oficial contiene los datos de recaudo y se lleva a Davivienda para pagar. "
+            "Canal específico de reporte del comprobante no confirmado. "
+            "Tarifas técnicas por semestre; PRE-ICFES por curso; A1+A2 de Inglés en un semestre. "
+            "Estos datos no confirman el pago de una persona."
+        ),
     },
     {
         "topic": "preicfes_volante_provisional",

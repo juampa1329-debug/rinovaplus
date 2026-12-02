@@ -1,0 +1,79 @@
+{
+  "schema_version": "rinova-financial-orientation-v1",
+  "date": "2026-12-02",
+  "scope": "Orientación de pagos compartida; no nuevas operaciones financieras ni activación SIIE Producción",
+  "owner_review": {
+    "bank": "Davivienda",
+    "locations": [
+      "Centro Comercial Buenavista",
+      "Centro Comercial Las Olas"
+    ],
+    "voucher_contains_payment_details": true,
+    "publish_account_details": false,
+    "receipt_reporting_channel_confirmed": false
+  },
+  "native_observation": {
+    "date": "2026-12-01",
+    "time_bogota": "15:17:54",
+    "decision": "gemini_handoff",
+    "generation": "completed",
+    "provider": "openrouter",
+    "model": "google/gemini-3.8-flash",
+    "operator_task_created": true,
+    "reply_sent_for_turn": false,
+    "references_private": true
+  },
+  "implementation": {
+    "common_policy": true,
+    "crm_skill": "pricing",
+    "skill_pack": "cbn-sales-skills-v9",
+    "guides": 37,
+    "pricing_characters": 2855,
+    "prior_pricing_characters": 2938,
+    "skill_context_limit_raised": false,
+    "new_finance_permission": false,
+    "procedural_tool_actions_blocked": true,
+    "verified_test_warning_overrides_bank_text": true,
+    "unverified_environment_conditional_only": true,
+    "handoff_notice_for_genuine_reviews_changed": false
+  },
+  "checks": {
+    "backend_passed": 549,
+    "backend_seconds": 2.39,
+    "new_financial_tests": 50,
+    "provider_calls": 0,
+    "siie_calls": 0,
+    "channel_sends": 0,
+    "ruff_e9_f": "passed",
+    "global_suite_green": false,
+    "baseline_failure": {
+      "test": "test_program_context_budget.py::test_large_comparisons_keep_selected_financing_whole_and_mark_omissions",
+      "code": "admissions_context_limit",
+      "http": 413,
+      "baseline_commit": "64ae397",
+      "baseline_reproduced": true,
+      "baseline_system_chars": 27506,
+      "baseline_evidence_chars": 23649,
+      "production_limit_raised": false
+    }
+  },
+  "concurrent_commit_preserved": "15c6a2a242d623a989708a9a00c10630f134a2c3",
+  "deployment": {
+    "state": "pending publication",
+    "main_changed": false
+  },
+  "safety": {
+    "new_siie_writes": 0,
+    "new_assignments": 0,
+    "new_orders": 0,
+    "payments": 0,
+    "moodle_calls": 0,
+    "production_siie_activated": false,
+    "old_turns_replayed": false,
+    "human_optout_identity_account_history_fences_preserved": true
+  },
+  "phase_acceptance": {
+    "P25": "22/32 observed; 2/8 closure criteria; unchanged",
+    "P26": "0/8; not activated"
+  }
+}

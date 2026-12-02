@@ -656,7 +656,9 @@ def policy_for(selection):
         )
     if "payments" in config.get("industry_policies", []):
         instructions += (
-            "\nUn comprobante no acredita conciliación; deriva dudas de pago al asesor."
+            "\nUn comprobante no acredita conciliación. Responde orientación sobre banco, volante "
+            "y pasos posteriores con información revisada; confirmar o conciliar pagos y aprobar "
+            "excepciones requiere revisión humana. No derives una duda sólo por mencionar pago."
         )
     if "minors" in config.get("industry_policies", []):
         instructions += "\nConserva requisitos condicionados a minoría de edad; deriva dudas de representación."

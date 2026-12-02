@@ -1,3 +1,7 @@
+## 2 de diciembre de 2026 · contexto extenso preexistente
+
+`test_program_context_budget.py::test_large_comparisons_keep_selected_financing_whole_and_mark_omissions` devuelve `admissions_context_limit`/413 también en el backend original de64ae397. Mantener pendiente la comparación extensa; no ampliar el límite ni afirmar suite global verde. Ver FINANCIAL_ORIENTATION_20261202.md.
+
 # Pendientes con aceptación
 
 ## Nombres de canales editables — 2026-12-01

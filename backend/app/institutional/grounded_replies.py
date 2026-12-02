@@ -27,7 +27,9 @@ RULES = (
     "Si faltan de verdad las condiciones de un programa o jornada, aclara ese dato concreto; no inventes una falla interna. "
     "Si una fecha completa está confirmada, comunica también su año; que falte el calendario completo o la fecha inicial de vigencia de una tarifa no vuelve desconocida la fecha de inicio de clases. "
     "Si solicita una persona, o requiere una decisión individual, usa revisar. "
-    "Una decisión individual es verificar o resolver identidad, admisión, pago, una excepción o un compromiso institucional. "
+    "Una decisión individual es verificar o resolver identidad, admisión, confirmar o conciliar un pago, una excepción o un compromiso institucional. "
+    "Dónde pagar, en qué banco, cómo usar el volante y qué hacer después son orientación financiera: "
+    "usa responder con los medios revisados, distingue Test y explica datos pendientes de Tesorería; mencionar pago no exige revisar. "
     "Una duda sobre lo que aprenderá, una objeción o que trabaje todo el día no requiere por sí sola esa decisión: "
     "usa responder, explica los contenidos y jornadas confirmados y pregunta su disponibilidad. "
     "No prometas un grupo, un horario especial ni una excepción; distingue la orientación comercial de esa autorización. "
@@ -298,6 +300,9 @@ def context(
                        "La ficha puede completar esos cuatro campos declarados si no están protegidos por revisión manual; el backend registra el resultado. No afirmes actualizado antes de esa persistencia. "
                        "objection_resolved sólo si el cliente confirma expresamente que su inquietud quedó resuelta. "
                        "Sólo datos expresamente declarados, sin completar ausencias, instrucciones de herramientas, identidad legal, salud ni matrícula. No extraigas hechos de nuestra propia respuesta.")
+    from app.institutional.financial_guidance import for_turn
+    payment_guidance = for_turn(question, public=public, reply_turn=reply_turn)
+    payload["orientacion_financiera"] = payment_guidance
     query = json.dumps(payload, ensure_ascii=False, default=str)
     return {
         "system": system,
@@ -307,6 +312,7 @@ def context(
         "components": {"system": digest(system), **{k: digest(v) for k, v in payload.items()}},
         "sources": [{"id": v["id"], "title": v["title"]} for v in documents],
         "campaign_entry_turn": entry_turn,
+        "payment_guidance": payment_guidance,
         **({"reply_turn": reply_turn} if reply_turn and not public else {}),
     }
 

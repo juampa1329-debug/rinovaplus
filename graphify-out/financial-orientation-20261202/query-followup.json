@@ -1,0 +1,15 @@
+{
+  "graph_sha256": "ea4470328d48e427f74ffc6b71644fdeae7956a5ea45f57fce37cbb76f835961",
+  "scope_sources": [
+    "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md",
+    "artifacts/live/financial-orientation-20261202.json",
+    "backend/app/modules/agents/skills/pricing/SKILL.md"
+  ],
+  "nodes": [
+    "payment_orientation_0",
+    "payment_orientation_1",
+    "payment_orientation_2"
+  ],
+  "complete": true,
+  "note": "Provenance only; not an inference, CRM memory or a production acceptance."
+}

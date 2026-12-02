@@ -1,0 +1,89 @@
+"""Reviewed payment orientation, without authority to settle or alter a payment."""
+
+import re
+import unicodedata
+from urllib.parse import urlsplit
+
+VERSION = "cbn-payment-guidance-v1"
+BANK = "Davivienda"
+BANK_LOCATIONS = ("Centro Comercial Buenavista", "Centro Comercial Las Olas")
+MISSING_DETAILS = (
+    "canal y procedimiento para reportar el comprobante",
+)
+POLICY = (
+    "\nORIENTACIÓN FINANCIERA COMPARTIDA " + VERSION + ": en cualquier agente/etapa, dónde pagar, "
+    "banco, volante y pospago son orientación: responde; no la derives sólo por mencionar pago. "
+    "El volante oficial contiene los datos de recaudo: llevarlo a Davivienda, sin pedir o "
+    "repetir cuenta/convenio/NIT. Si falta el propio volante, orientar a obtenerlo por el trámite vigente. "
+    "Trámite verificado entorno=test: primero no pagar, sin instrucciones de consignación. "
+    "Sin contexto verificado, advertencia Test condicional; no infieras entorno por configuración, "
+    "número, cita o cliente. Conserva el volante existente. Comprobante/PDF no confirma pago ni "
+    "matrícula: conservarlo y usar canal revisado, sin pedir datos bancarios personales. Confirmar, "
+    "conciliar, devolver, modificar, excepciones o persona: revisión humana. No afirmes gestiones "
+    "que el backend no ejecutó."
+)
+
+
+def _normalized(value):
+    return "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
+                   if not unicodedata.combining(c))
+
+
+def for_turn(question, *, public=False, reply_turn=None):
+    """Only an unambiguous procedural question may recover a model's empty review."""
+    texts = [str(question)]
+    for item in (reply_turn or {}).get("pending", []):
+        if not isinstance(item, str):
+            return {"version": VERSION, "informational_only": False}
+        texts.append(item)
+    text = _normalized("\n".join(texts))
+    excluded = (
+        public or len(text) > 6000
+        or re.search(r"(?:quiero|necesito|hablar|contactar|pasame|comunica|atienda).{0,50}"
+                     r"(?:humano|persona|asesor|tesoreria|contabilidad)|\bllamame\b", text)
+        or re.search(r"reembols|devolu|concili|excepcion|reajust|renegoci|descuent|"
+                     r"(?:cambi|modific|baj|reduc).{0,35}(?:cuota|plan|pago)|"
+                     r"(?:confirma|verifica|revisa|aplico|registrado|recibieron|llego).{0,40}(?:pago|consign|transfer)|"
+                     r"(?:pago|consign|transfer).{0,40}(?:confirma|verifica|aplicado|registrado|recibido)|"
+                     r"\bya\s+(?:lo\s+)?(?:pague|consigne|transferi|pago|hice)|"
+                     r"\b(?:pague|consigne|transferi)\s+(?:ayer|hoy)|"
+                     r"(?:cedula|identidad).{0,35}(?:cambi|corrig|verifica)", text)
+    )
+    procedural = re.search(
+        r"\bdonde\b.{0,65}(?:pag|consign|banco)|"
+        r"(?:en\s+que|en\s+cual|cualquier|cuales?|que)\s+bancos?\b|"
+        r"\bcomo\b.{0,40}(?:pagar|consignar|usar.{0,15}volante)|"
+        r"\bque\b.{0,45}(?:despues|una vez|luego).{0,45}(?:pag|consign)|"
+        r"(?:despues|una vez|luego).{0,35}(?:pag|consign).{0,40}\bque\b",
+        text,
+    )
+    return {"version": VERSION, "informational_only": bool(procedural and not excluded)}
+
+
+def environment_name(environment):
+    path = urlsplit(environment.get("base_url", "")).path.casefold()
+    if path == "/siiewebplustest/":
+        return "test"
+    if path == "/siiewebplus/":
+        return "produccion"
+    return "desconocido"
+
+
+def review_fallback(context):
+    """Safe orientation only; never overrides wait, human requests or financial tools."""
+    if context.get("payment_guidance", {}).get("informational_only") is not True:
+        return None
+    scope = context.get("siie_tool_context", {}).get("public", {})
+    if scope.get("entorno") == "test":
+        return (
+            "Ese volante es de SIIE Test y no debes pagarlo. Estamos comprobando el proceso; "
+            "no corresponde realizar ninguna consignación con ese documento."
+        )
+    return (
+        "Si el volante está marcado como SIIE Test, no lo pagues.\n\n"
+        "Para un volante oficial, puedes hacer el pago en " + BANK + " llevando el volante, "
+        "que ya contiene los datos necesarios. En Santa Marta están los puntos del Centro "
+        "Comercial Buenavista y del Centro Comercial Las Olas; confirma su horario antes de ir.\n\n"
+        "Después del pago, conserva el comprobante. Tesorería debe verificar el pago antes "
+        "de confirmarlo; tener el volante no significa que ya esté pagado."
+    )

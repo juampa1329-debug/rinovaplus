@@ -244,10 +244,16 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None):
     from app.institutional import channel_outbox
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
+    from app.institutional import financial_guidance
+    question = payment_case[0] if payment_case else "Software"
+    tool_answer = {"siie_action": payment_case[2]} if payment_case and len(payment_case) > 2 else {}
+    payment_context = ({"payment_guidance": financial_guidance.for_turn(question),
+                        **({"siie_tool_context": {"public": {"entorno": payment_case[1]}}}
+                           if payment_case[1] else {})} if payment_case else {})
     route = {"provider": "openrouter", "model": "fixture:free", "input_usd_per_million": 0, "output_usd_per_million": 0}
     monkeypatch.setattr(messaging.language_resilience, "snapshot", lambda *_, **__: {"routes": [route] if with_backup else [], "keys": {"openrouter": "fixture"}, "fallback_on_timeout": with_backup == "timeout"})
     monkeypatch.setattr(messaging.language_resilience, "assert_snapshot", lambda *_: None)
@@ -305,7 +311,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             raise HTTPException(409, "gemini_whatsapp_control_or_history_changed")
         return (
             {"IntegrationId": integration},
-            {"Body": "Software", "Sequence": 3, "Epoch": 1},
+            {"Body": question, "Sequence": 3, "Epoch": 1},
             {"daily_tokens": 1000000, "daily_usd_micros": 1000000},
         )
     monkeypatch.setattr(messaging, "source", source)
@@ -335,6 +341,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             "system": "Prompt de ventas",
             "query": "Software: 3 semestres",
             "fingerprint": "after-own-projection" if projected[0] else "reviewed",
+            **payment_context,
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -364,7 +371,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         async def request(self, provider, method, path, body):
             assert provider == "openrouter" and method == "POST" and path == "chat/completions"
             changed[0] = interrupted
-            return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"decision": "esperar" if answer == "__wait__" else "responder" if answer else "revisar", "text": "" if answer == "__wait__" else answer or ""})}}]}
+            return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"decision": "esperar" if answer == "__wait__" else "responder" if answer else "revisar", "text": "" if answer == "__wait__" else answer or "", **tool_answer})}}]}
 
         async def gemini_generation(self, model, body, before_attempt):
             before_attempt()
@@ -374,7 +381,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
                     raise AiError("provider_response_timeout", 504)
                 raise AiError("provider_model_unavailable", 502, upstream_status=404)
             changed[0] = interrupted
-            return result("" if answer == "__wait__" else answer or "", "esperar" if answer == "__wait__" else "responder" if answer else "revisar")
+            value = result("" if answer == "__wait__" else answer or "", "esperar" if answer == "__wait__" else "responder" if answer else "revisar")
+            body = json.loads(value["candidates"][0]["content"]["parts"][0]["text"])
+            value["candidates"][0]["content"]["parts"][0]["text"] = json.dumps({**body, **tool_answer})
+            return value
 
     assert messaging.Worker(profile, Gateway).once()
     if interrupted:
@@ -383,8 +393,14 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert "response_parts" not in recorded[-1]
         return
     expected = answer if answer and answer != "__wait__" else ""
+    recover_orientation = payment_case and answer != "__wait__" and (answer is None or payment_case[1] == "test" or bool(tool_answer))
+    recovered = financial_guidance.review_fallback(payment_context) if recover_orientation else None
+    if recovered:
+        expected = recovered
+        assert recorded[-1]["financial_guidance_fallback"] is True
+        assert "no debes pagarlo" in expected if payment_case[1] == "test" else "Davivienda" in expected
     assert "".join("".join(sent).split()) == "".join(expected.split())
-    assert bool(handoffs) == (answer is None)
+    assert bool(handoffs) == (answer is None and not recovered)
     tasks = [v for v in statements if v[0].startswith("INSERT crm_workspace.Task")]
     assert bool(tasks) == bool(handoffs)
     if tasks:
@@ -414,7 +430,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert rebound[-1]["modelBinding"] == {**binding, "binding": "customer-declared-interest"}
         assert rebound[-1]["own_projection_binding_refreshed"] is True
     assert recorded[-1]["generation"] == "grounded-v1"
-    assert recorded[-1]["generated_text"] == (answer.strip() if answer and answer != "__wait__" else None)
+    assert recorded[-1]["generated_text"] == (recovered or (answer.strip() if answer and answer != "__wait__" else None))
     assert len(backup_reservations) == int(bool(with_backup))
     if with_backup:
         assert recorded[-1]["language_execution"]["fallback_used"]

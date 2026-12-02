@@ -807,7 +807,20 @@ class Worker:
             observations = raw.get("crm_observations", [])
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
+            orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
+            requested_action = raw.get("siie_action", "ninguna")
+            if orientation and requested_action in siie_agent.ACTIONS:
+                # A bank/procedure question never authorizes a financial action.
+                raw = {**raw, "siie_action": "ninguna"}
             action = siie_agent.requested(raw, grounded.get("siie_tool_context"))
+            test_orientation = orientation and grounded.get("siie_tool_context", {}).get("public", {}).get("entorno") == "test"
+            if action == "ninguna" and not no_reply and (not generated or test_orientation or orientation and requested_action != "ninguna"):
+                from app.institutional.financial_guidance import review_fallback
+
+                oriented = review_fallback(grounded)
+                if oriented:
+                    generated = oriented
+                    data["financial_guidance_fallback"] = True
             if action != "ninguna":
                 before_attempt()
                 finance_active = True

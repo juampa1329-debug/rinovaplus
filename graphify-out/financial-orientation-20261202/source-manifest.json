@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "snapshot_note": "Financial orientation source provenance; no live CRM or SIIE operations.",
+  "sources": {
+    "artifacts/live/financial-orientation-20261202.json": {
+      "sha256": "782cb1d8d9ebcdd3d4a04c82a2b98c1aa4a4c012982b4a326e5ce95068f47e50",
+      "lines": 79,
+      "kind": "semantic"
+    },
+    "backend/app/institutional/cbn_profile.py": {
+      "sha256": "9956b3872c7687bd02e079f1832a00b016e696f1c1c232ea738698b6cd7275b4",
+      "lines": 250,
+      "kind": "code"
+    },
+    "backend/app/institutional/financial_guidance.py": {
+      "sha256": "76e8d47734965f5cf07d4103f2a4702e2b0ec5c028144060d178746e097d7451",
+      "lines": 89,
+      "kind": "code"
+    },
+    "backend/app/institutional/grounded_replies.py": {
+      "sha256": "a6111bcb0ef084d3c288af4c2effdb3b63d757abc2e4aaf7f7ee0c38c946200a",
+      "lines": 377,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_agent.py": {
+      "sha256": "e8757691e98d1b1f86e499aaf50861f5f575683f496f4bc000f9f71a0c8ea5d4",
+      "lines": 550,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_gemini.py": {
+      "sha256": "dd3fbf935dc58511a5ead707eb129a34bec3744a41a88d30aa1c5ea52dc904d0",
+      "lines": 1090,
+      "kind": "code"
+    },
+    "backend/app/modules/agents/service.py": {
+      "sha256": "fe2142d44e4c302e0abfabd2699c8e0d2bc192615f213d66194cc8ec308f65ab",
+      "lines": 1737,
+      "kind": "code"
+    },
+    "backend/app/modules/agents/skill_policy.py": {
+      "sha256": "ff196f2d8ff5a549b8625b5a26bba34264494dafb284154e6f148025e67254e7",
+      "lines": 326,
+      "kind": "code"
+    },
+    "backend/app/modules/agents/skills/pricing/SKILL.md": {
+      "sha256": "72fdc6d0735eb1d58979851301618775eee8268549e151afd5a1654acc377916",
+      "lines": 28,
+      "kind": "semantic"
+    },
+    "backend/tests/test_financial_guidance.py": {
+      "sha256": "718d20ab8e56e55b15c8128f66331ea46b2bf689f3a5feb855b7813db92f4042",
+      "lines": 142,
+      "kind": "code"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md": {
+      "sha256": "dfd975e90e94f45b4fde516e8b321a3ab8992bb07784fbeaeafea29451bf4a1b",
+      "lines": 45,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261202-financial-orientation.json": {
+      "sha256": "afe08b5e1219f4db2ae62461f1000e5cbe1daa65ed0c60203cb72cc09da19c09",
+      "lines": 43,
+      "kind": "build_input"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md",
+    "artifacts/live/financial-orientation-20261202.json",
+    "backend/app/modules/agents/skills/pricing/SKILL.md"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261202-financial-orientation.json"
+  ],
+  "counts": {
+    "semantic_sources": 3,
+    "code_sources": 8,
+    "semantic_nodes": 3,
+    "semantic_edges": 0,
+    "ast_nodes": 131,
+    "ast_edges": 393,
+    "literal_code_references": 0,
+    "raw_edges": 393,
+    "nodes": 134,
+    "edges": 318,
+    "communities": 11
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 72,
+    "excluded_self_loop_edges": 0,
+    "dangling_by_relation": {
+      "imports": 18,
+      "imports_from": 54
+    },
+    "duplicate_pair_groups": 2,
+    "compacted_parallel_edges": 3,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 0
+  },
+  "input_fingerprint": "4b269d3ac01c4d049ee39c2e69e73960c52c238e3cedb69766da722b633571a2",
+  "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_financial_guidance_test_real_worker_recovers_only_orientation_and_still_fences_human_history_changes",
+      "target": "parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_financial_guidance.py",
+          "source_location": "L110"
+        },
+        {
+          "source_file": "backend/tests/test_financial_guidance.py",
+          "source_location": "L116"
+        },
+        {
+          "source_file": "backend/tests/test_financial_guidance.py",
+          "source_location": "L117"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_financial_guidance_test_procedure_question_cannot_trigger_tools_even_when_the_model_requests_them",
+      "target": "parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_financial_guidance.py",
+          "source_location": "L129"
+        },
+        {
+          "source_file": "backend/tests/test_financial_guidance.py",
+          "source_location": "L130"
+        }
+      ]
+    }
+  ],
+  "graph_sha256": "ea4470328d48e427f74ffc6b71644fdeae7956a5ea45f57fce37cbb76f835961",
+  "graphify_version": "0.9.36",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "3ea4d26bc209b95f7251f895b7f091d6f5375325622c378fbe963fd950d0aa6a"
+}

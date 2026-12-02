@@ -12,6 +12,8 @@ Ya existen receptor y clasificación CRM, cliente financiero con entorno ligado 
 
 Falta convertir esa preparación en una política institucional explícita y comprobable. No basta con cambiar SIIE_BASE_URL o quitar el límite del teléfono de prueba.
 
+La [orientación financiera común del 2 de diciembre](FINANCIAL_ORIENTATION_20261202.md) distingue preguntas sobre banco/volante de confirmar pagos y conserva los controles del trámite. Incorpora Davivienda y el uso de los datos del volante oficial, sin ampliar permisos. No completa por sí sola ningún criterio de activación de P26 ni acredita continuidad real para todos los inscritos.
+
 ## Ocho entregables y criterios de aceptación
 
 - [ ] **P26.1 · Preparación del productor y entorno.** SIIE confirma endpoints, permisos de la clave y configuración financiera de Producción. Configurar una sola base `https://siieplus.online/SIIEWEBPLUS/`, con barra final; recargar períodos, ofertas, planes y revisiones. Mantener trabajos Test en su origen y no copiar IDs/cotizaciones/vínculos.

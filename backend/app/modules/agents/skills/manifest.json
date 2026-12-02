@@ -167,8 +167,8 @@
     "pricing": {
       "name": "Presentación transparente de financiación",
       "source": "owner_requested_methodology_native_adaptation",
-      "sha256": "8d7ddbc004972293af1f4c06a95a57c04688445626d42203dd8ccfe85232cf31",
-      "bytes": 2988
+      "sha256": "72fdc6d0735eb1d58979851301618775eee8268549e151afd5a1654acc377916",
+      "bytes": 2905
     },
     "negotiation-concession-planner": {
       "name": "Límites de concesiones",

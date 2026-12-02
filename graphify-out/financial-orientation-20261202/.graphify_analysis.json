@@ -1,0 +1,322 @@
+{
+  "communities": {
+    "0": [
+      "backend_app_institutional_cbn_profile",
+      "backend_app_institutional_cbn_profile_facts_for",
+      "backend_app_institutional_cbn_profile_general_instructions",
+      "backend_app_institutional_cbn_profile_rationale_1",
+      "backend_app_institutional_cbn_profile_rationale_202",
+      "backend_app_institutional_cbn_profile_recommended_delivery",
+      "backend_app_institutional_cbn_profile_reviewed_sources",
+      "backend_app_institutional_financial_guidance",
+      "backend_app_institutional_financial_guidance_environment_name",
+      "backend_app_institutional_financial_guidance_for_turn",
+      "backend_app_institutional_financial_guidance_normalized",
+      "backend_app_institutional_financial_guidance_rationale_1",
+      "backend_app_institutional_financial_guidance_rationale_33",
+      "backend_app_institutional_financial_guidance_rationale_73",
+      "backend_app_institutional_financial_guidance_review_fallback",
+      "backend_tests_test_financial_guidance",
+      "backend_tests_test_financial_guidance_rationale_1",
+      "backend_tests_test_financial_guidance_test_actual_payment_verification_exceptions_and_human_requests_keep_review",
+      "backend_tests_test_financial_guidance_test_environment_comes_from_the_scoped_workflow",
+      "backend_tests_test_financial_guidance_test_financial_orientation_does_not_override_a_permitted_wait",
+      "backend_tests_test_financial_guidance_test_general_and_specialist_prompts_inherit_reviewed_bank_and_same_procedure",
+      "backend_tests_test_financial_guidance_test_procedural_questions_can_receive_orientation_without_a_payment_decision",
+      "backend_tests_test_financial_guidance_test_procedure_question_cannot_trigger_tools_even_when_the_model_requests_them",
+      "backend_tests_test_financial_guidance_test_public_or_mixed_pending_requests_cannot_be_silently_downgraded_to_orientation",
+      "backend_tests_test_financial_guidance_test_real_worker_recovers_only_orientation_and_still_fences_human_history_changes",
+      "backend_tests_test_financial_guidance_test_unknown_environment_is_not_inferred_from_global_test_configuration",
+      "backend_tests_test_financial_guidance_test_verified_test_context_never_sends_the_customer_to_a_bank",
+      "backend_tests_test_financial_guidance_test_verified_test_warning_overrides_generated_bank_instructions",
+      "parametrize"
+    ],
+    "1": [
+      "backend_app_institutional_siie_agent",
+      "backend_app_institutional_siie_agent_affirmative",
+      "backend_app_institutional_siie_agent_agentfinance",
+      "backend_app_institutional_siie_agent_agentfinance_actor",
+      "backend_app_institutional_siie_agent_agentfinance_init",
+      "backend_app_institutional_siie_agent_agentfinance_pdf_confirmation",
+      "backend_app_institutional_siie_agent_agentfinance_request",
+      "backend_app_institutional_siie_agent_agentfinance_tx",
+      "backend_app_institutional_siie_agent_assignment_question",
+      "backend_app_institutional_siie_agent_attach",
+      "backend_app_institutional_siie_agent_check_grant",
+      "backend_app_institutional_siie_agent_confirmation_matches",
+      "backend_app_institutional_siie_agent_enrich",
+      "backend_app_institutional_siie_agent_explicit_mode",
+      "backend_app_institutional_siie_agent_granted_flows",
+      "backend_app_institutional_siie_agent_invoke",
+      "backend_app_institutional_siie_agent_rationale_1",
+      "backend_app_institutional_siie_agent_rationale_149",
+      "backend_app_institutional_siie_agent_rationale_191",
+      "backend_app_institutional_siie_agent_rationale_309",
+      "backend_app_institutional_siie_agent_requested",
+      "backend_app_institutional_siie_agent_require_confirmed",
+      "backend_app_institutional_siie_agent_snapshot",
+      "backend_app_institutional_siie_agent_store_pdf"
+    ],
+    "2": [
+      "backend_app_institutional_grounded_replies",
+      "backend_app_institutional_grounded_replies_context",
+      "backend_app_institutional_grounded_replies_parse",
+      "backend_app_institutional_grounded_replies_rationale_1",
+      "backend_app_institutional_grounded_replies_redact",
+      "backend_app_institutional_grounded_replies_request_body",
+      "backend_app_modules_agents_skill_policy",
+      "backend_app_modules_agents_skill_policy_for_turn",
+      "backend_app_modules_agents_skill_policy_from_messages",
+      "backend_app_modules_agents_skill_policy_instructions",
+      "backend_app_modules_agents_skill_policy_project_facts",
+      "backend_app_modules_agents_skill_policy_prompt_trace",
+      "backend_app_modules_agents_skill_policy_rationale_1",
+      "backend_app_modules_agents_skill_policy_rationale_267",
+      "backend_app_modules_agents_skill_policy_rationale_274",
+      "backend_app_modules_agents_skill_policy_rationale_295",
+      "backend_app_modules_agents_skill_policy_resource_fingerprint",
+      "backend_app_modules_agents_skill_policy_turn_plan",
+      "backend_tests_test_financial_guidance_test_real_context_uses_pending_message_strings_and_tracks_procedure_in_fingerprint"
+    ],
+    "3": [
+      "backend_app_modules_agents_service_agentsservice",
+      "backend_app_modules_agents_service_agentsservice_approve_stage",
+      "backend_app_modules_agents_service_agentsservice_init",
+      "backend_app_modules_agents_service_agentsservice_reserve",
+      "backend_app_modules_agents_service_agentsservice_review_agent",
+      "backend_app_modules_agents_service_agentsservice_save_agent",
+      "backend_app_modules_agents_service_agentsservice_save_context",
+      "backend_app_modules_agents_service_agentsservice_save_stage",
+      "backend_app_modules_agents_service_agentsservice_settle",
+      "backend_app_modules_agents_service_agentsservice_simulate",
+      "backend_app_modules_agents_service_agentsservice_source_scope",
+      "backend_app_modules_agents_service_agentsservice_transaction",
+      "backend_app_modules_agents_service_check_available_scope",
+      "backend_app_modules_agents_service_check_program",
+      "backend_app_modules_agents_service_history",
+      "backend_app_modules_agents_service_invalidate",
+      "backend_app_modules_agents_service_packed",
+      "backend_app_modules_agents_service_rationale_909",
+      "backend_app_modules_agents_service_replay"
+    ],
+    "4": [
+      "backend_app_institutional_siie_agent_authorize_dispatch",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_307",
+      "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_schedule",
+      "backend_app_institutional_whatsapp_gemini_source",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once"
+    ],
+    "5": [
+      "admissionspolicy",
+      "backend_app_modules_agents_service",
+      "backend_app_modules_agents_service_agentpolicy",
+      "backend_app_modules_agents_service_agentsservice_catalog",
+      "backend_app_modules_agents_service_installed",
+      "backend_app_modules_agents_service_managed_conversation",
+      "backend_app_modules_agents_service_policy_for",
+      "backend_app_modules_agents_service_preflight",
+      "backend_app_modules_agents_service_programs",
+      "backend_app_modules_agents_service_public_sources",
+      "backend_app_modules_agents_service_rationale_1",
+      "backend_app_modules_agents_service_read_context",
+      "backend_app_modules_agents_service_require_schema",
+      "backend_app_modules_agents_service_scoped_sources",
+      "backend_app_modules_agents_service_source_rows"
+    ],
+    "6": [
+      "backend_app_modules_agents_service_agentsservice_assign",
+      "backend_app_modules_agents_service_agentsservice_conversation",
+      "backend_app_modules_agents_service_context_row",
+      "backend_app_modules_agents_service_identifier",
+      "backend_app_modules_agents_service_load",
+      "backend_app_modules_agents_service_resolve_conversation",
+      "backend_app_modules_agents_service_runtime_context"
+    ],
+    "7": [
+      "backend_app_modules_agents_service_rationale_60",
+      "backend_app_modules_agents_service_source_proof"
+    ],
+    "8": [
+      "payment_orientation_0"
+    ],
+    "9": [
+      "payment_orientation_1"
+    ],
+    "10": [
+      "payment_orientation_2"
+    ]
+  },
+  "cohesion": {
+    "0": 0.11822660098522167,
+    "1": 0.14855072463768115,
+    "2": 0.1695906432748538,
+    "3": 0.29239766081871343,
+    "4": 0.23333333333333334,
+    "5": 0.21904761904761905,
+    "6": 0.5714285714285714,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0
+  },
+  "labels": {
+    "0": "test financial guidance.py",
+    "1": "siie agent.py",
+    "2": "grounded replies.py",
+    "3": "AgentsService",
+    "4": "whatsapp gemini.py",
+    "5": "service.py",
+    "6": "load()",
+    "7": "source proof()",
+    "8": "FINANCIAL ORIENTATION 20261202.md",
+    "9": "financial-orientation-20261202.json",
+    "10": "SKILL.md"
+  },
+  "gods": [
+    {
+      "id": "backend_app_modules_agents_service_agentsservice",
+      "label": "AgentsService",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_modules_agents_service_load",
+      "label": "load()",
+      "degree": 14
+    },
+    {
+      "id": "backend_app_modules_agents_service_identifier",
+      "label": "identifier()",
+      "degree": 13
+    },
+    {
+      "id": "backend_app_modules_agents_service_resolve_conversation",
+      "label": "resolve_conversation()",
+      "degree": 11
+    },
+    {
+      "id": "backend_app_institutional_financial_guidance_for_turn",
+      "label": "for_turn()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_grounded_replies_context",
+      "label": "context()",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_modules_agents_service_history",
+      "label": "history()",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_modules_agents_service_check_program",
+      "label": "check_program()",
+      "degree": 8
+    },
+    {
+      "id": "backend_app_modules_agents_service_replay",
+      "label": "replay()",
+      "degree": 8
+    },
+    {
+      "id": "backend_app_modules_agents_service_invalidate",
+      "label": "invalidate()",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "reply_context()",
+      "target": "enrich()",
+      "source_files": [
+        "backend/app/institutional/whatsapp_gemini.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `enrich()` unexpectedly reaches hub `reply_context()`"
+    },
+    {
+      "source": "test_general_and_specialist_prompts_inherit_reviewed_bank_and_same_procedure()",
+      "target": "instructions()",
+      "source_files": [
+        "backend/tests/test_financial_guidance.py",
+        "backend/app/modules/agents/skill_policy.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "context()",
+      "target": "facts_for()",
+      "source_files": [
+        "backend/app/institutional/grounded_replies.py",
+        "backend/app/institutional/cbn_profile.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "context()",
+      "target": "for_turn()",
+      "source_files": [
+        "backend/app/institutional/grounded_replies.py",
+        "backend/app/institutional/financial_guidance.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "snapshot()",
+      "target": "environment_name()",
+      "source_files": [
+        "backend/app/institutional/siie_agent.py",
+        "backend/app/institutional/financial_guidance.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `resolve_conversation()` connect `load()` to `service.py`?",
+      "why": "High betweenness centrality (0.006) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `preflight()` connect `service.py` to `AgentsService`?",
+      "why": "High betweenness centrality (0.004) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `AgentsService` connect `AgentsService` to `service.py`, `load()`?",
+      "why": "High betweenness centrality (0.003) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `test financial guidance.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11822660098522167 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `siie agent.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14855072463768115 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
