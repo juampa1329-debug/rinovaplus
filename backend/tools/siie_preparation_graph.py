@@ -17,6 +17,8 @@ DOCUMENTS = (
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "artifacts/live/preicfes-next-installment-20261202.json",
     "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
+    "artifacts/live/siie-api-validation-plan-20261201.json",
 )
 CODE = (
     "backend/app/institutional/siie_onboarding.py",
@@ -44,6 +46,8 @@ CODE = (
     "backend/app/institutional/siie_preicfes_log.py",
     "backend/tests/test_siie_next_installment.py",
     "backend/tests/test_siie_environment_finance.py",
+    "frontend/src/institution/SiiePreicfes.tsx",
+    "frontend/src/institution/SiiePreicfes.test.tsx",
 )
 
 

@@ -12,6 +12,67 @@ const environment = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it.each([true, false])(
+  "uses the backend review decision for a successor while preserving the current voucher (%s)",
+  async (reviewable) => {
+    const work = {
+      id: "fixture",
+      revision: 9,
+      state: "rejected",
+      environment,
+      environment_current: true,
+      writes_enabled: false,
+      binding: { bindingId: "bound", expiresAtUtc: "2099-01-01T00:00:00Z" },
+      order: {
+        orderId: "paid-initial-voucher",
+        idVolante: 501,
+        amountCop: 220000,
+      },
+    };
+    mock.call
+      .mockResolvedValueOnce(work)
+      .mockResolvedValueOnce({
+        items: [
+          {
+            operation_id: "successor-request",
+            kind: "order",
+            state: "rejected",
+            http_status: 409,
+            code: "siie_finance_rejected",
+            reviewable,
+          },
+        ],
+        has_more: false,
+      })
+      .mockResolvedValueOnce({ work, lookup: { state: "not_found" } });
+    render(<SiiePreicfes environment={environment} editable />);
+    fireEvent.change(screen.getByLabelText("Trabajo guardado para consultar"), {
+      target: { value: "fixture" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Consultar trabajo" }));
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "Ver operaciones guardadas del trámite",
+      }),
+    );
+    const query = await screen.findByRole("button", {
+      name: "Consultar resultado original en SIIE",
+    });
+    if (!reviewable) {
+      expect(query).toBeDisabled();
+      return;
+    }
+    expect(query).toBeEnabled();
+    fireEvent.click(query);
+    await screen.findByText(/SIIE no encontró la operación original/);
+    expect(mock.call.mock.calls[2]).toEqual([
+      "siie-registration/preicfes/fixture/operations/successor-request/review",
+      "POST",
+    ]);
+    expect(mock.call).toHaveBeenCalledTimes(3);
+  },
+);
+
 it("enables the agent only for the reviewed existing workflow without issuing or sending a document", async () => {
   const work = {
     id: "fixture",

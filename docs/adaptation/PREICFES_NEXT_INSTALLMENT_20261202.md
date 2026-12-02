@@ -34,3 +34,29 @@ La implementación base `090cbe2a` quedó Finished/healthy a las **21:24:58 UTC*
 En la carpeta de integración entregada por el titular se encontró **Rinova-P25.md**, que documenta dos bases nuevas y la histórica. Se conserva copia de esa fuente en `docs/adaptation/contracts/siie/20261202/Rinova-P25.md`. El consumidor ahora acepta exactamente las tres cadenas documentadas, manteniendo orderId, COP, estados admitidos, booleano de confirmación, vínculo y todas las demás guardas. No se aceptan bases arbitrarias. Las instrucciones de ese archivo sobre otros módulos no se ejecutaron por esta corrección puntual.
 
 **562 pruebas backend focalizadas pasan**, incluidas las tres bases con emisión de la siguiente cuota mediante transporte HTTP sintético. Ruff E9/F pasa. La compatibilidad nueva queda preparada para publicar/reensayar; todavía no hay pago nativo aceptado ni segundo volante/PDF acreditados. No se atribuye el rechazo a SIIE: Rinova conservaba sólo la cadena histórica frente a la actualización documentada.
+
+
+## Compatibilidad desplegada: pago nativo aceptado
+
+`371331dd` quedó **Finished/healthy 21:39:06 UTC**, rollout **21:39:14 UTC**. Tras ese despliegue, el botón nativo Consultar estado de pago del mismo trámite devolvió **Estado informado por SIIE: paid**, sin modal de rechazo. El consumidor aceptó la respuesta con su contrato actualizado; no se registró ni alteró un pago desde Rinova. No se acredita un segundo volante todavía.
+
+Escrituras y preparación Test permanecen OFF y Soporte sigue en Humano. Se solicitó confirmación puntual para renovar exclusivamente el permiso de ese trámite, activar temporalmente las escrituras y dejar que la IA continúe desde la petición auténtica pendiente. La política general de nuevas inscripciones no necesita habilitarse para ese permiso revisado individual. Producción y pasarela siguen OFF. Al terminar o detener el ensayo se apagarán permiso y escrituras y se restaurará Humano.
+
+
+## Ensayo de continuación autorizado: rechazo de asignación en SIIE
+
+El titular aprobó reabrir exclusivamente el trámite de Soporte. Se renovó su permiso individual revisado, se guardaron/releyeron las escrituras Test ON y se activó IA en ese único chat. La política general de nuevas inscripciones quedó OFF. Se recuperó una sola entrada auténtica de las 15:59:06 que había llegado durante Humano, mediante el control nativo de Diagnósticos. No se repitió una generación fallida ni un envío incierto.
+
+OpenRouter Flash completó el turno. La herramienta consultó **PagoEstado HTTP200 confirmado a las 21:46:23.237 UTC**, preparó una intención durable y realizó **un POST Volante**. SIIE respondió **HTTP409 a las 21:46:24.829 UTC**, con código seguro **`assignment_changed`** a las 21:46:24.830 UTC. El diario guardó Rechazada/HTTP409. Esto identifica el rechazo; no demuestra qué referencia cambió ni quién debe actualizarla. La asignación y el volante iniciales se conservaron, y no se confirmó otra orden ni se obtuvo un PDF nuevo.
+
+El agente informó al contacto que el trámite requiere revisión, citando su petición de la siguiente cuota. Esa salida quedó **Leído, un intento de envío, 16:46:27 Bogotá**. La hora corresponde al registro de salida; no se registró la hora exacta de lectura. No hubo silencio ni afirmación falsa de emisión. Referencias y números del piloto constan sólo en el protocolo privado local.
+
+**Cierre nativo guardado y releído:** permiso individual OFF, escrituras Test OFF, política general Test OFF, recepción ON, pasarela OFF y Soporte Humano. La primera revocación detectó revisión antigua porque el agente había actualizado el trámite; se consultó la versión vigente y la revocación se guardó. No se sobreescribieron cambios financieros ni se repitió el POST. Producción, Moodle y pagos permanecieron sin activar.
+
+El panel original impedía consultar el resultado de una emisión rechazada si había un volante previo. Se preparó una corrección de lectura: el backend habilita sólo el sucesor inmediato del volante pagado, con asignación/envío/entorno comprobados. GET de conciliación no repite POST. Si SIIE confirma la orden original se preservan volante/evidencia anteriores y se limpia el pago del estado de la nueva cuota; si no la encuentra se conserva todo sin autorizar reemisión. No se permite adoptar una cuota arbitraria ni sustituir otra orden de la misma cuota.
+
+**565 backend focalizadas / 10 frontend / tipos / ESLint modificado / build institucional / Ruff E9F pasan.** Node local 22.16.0 frente a rango declarado 24; el build real usa Node24 en Coolify. El aviso de tamaño de bundle histórico permanece. No se presenta suite global verde. Falta publicar esta corrección de consulta y consultar la referencia original; no se habilitarán escrituras para hacerlo.
+
+### Pendiente conjunto sobre la asignación
+
+SIIE debe cotejar el `assignmentId` y el `installmentId` de la petición original con la asignación vigente de la misma inscripción. Si el registro del pago modifica esas referencias, aclarar el contrato para recuperar la asignación vigente por identidad/inscripción y vínculo, sin ejecutar otra asignación por POST. No basta con que PagoEstado indique paid para ignorar `assignment_changed`. Si ya existe una orden, recuperarla por la operación original; si no existe, confirmar la ausencia de efectos parciales y el procedimiento seguro de reintento. La continuidad hasta un segundo PDF real sigue pendiente.

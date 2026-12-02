@@ -122,6 +122,33 @@ def settled_order(payment, order):
                 and type(payment.get("verificationBasis")) is str and payment["verificationBasis"] in source.PAYMENT_VERIFICATION_BASES)
 
 
+def reviewable_successor(private, original):
+    """A prior paid voucher must not prevent GET reconciliation of its successor."""
+    if not private.get("order"):
+        return True
+    if not settled_order(private.get("payment", {}), private["order"]):
+        return False
+    try:
+        following = next_installment(private.get("assignment", {}), private["order"])
+    except HTTPException:
+        return False
+    return bool(following and following["installmentId"] == original.get("installmentId")
+                and private.get("assignment", {}).get("assignmentId") == original.get("assignmentId"))
+
+
+def accept_order(private, order, source_message=None):
+    old = private.get("order")
+    if old and old["orderId"] == order["orderId"] and old["installmentId"] != order["installmentId"]:
+        raise HTTPException(502, "siie_finance_invalid_response")
+    result = {**private, "order": order, "order_source_message_id": source_message}
+    if old and old["orderId"] != order["orderId"]:
+        result["order_history"] = {**private.get("order_history", {}), old["orderId"]: {
+            "order": old, "payment": private.get("payment"), "payment_checked_at": private.get("payment_checked_at")}}
+    result.pop("payment", None)
+    result.pop("payment_checked_at", None)
+    return result
+
+
 def validate_recovery(kind, result, original, assignment):
     try:
         source.validate(kind, result["data"], original)
@@ -201,7 +228,7 @@ class Finance:
         """Read saved outcomes without a source request or POST replay."""
         with self.tx() as c:
             self.actor(c)
-            flow(c,self.settings,identity)
+            current = flow(c,self.settings,identity)["private"]
             page = records.recent(c,self.settings,"sx",offset=offset)
             items = []
             for reference in page["items"]:
@@ -217,6 +244,8 @@ class Finance:
                 status = result.get("http_status")
                 code = result.get("code")
                 items.append({"operation_id":reference["id"], "kind":kind, "state":state,
+                    "reviewable": kind == "order" and state == "rejected" and not current.get("pending")
+                    and private.get("environment") == current["environment"] and reviewable_successor(current, private.get("payload", {})),
                     "http_status":200 if state == "confirmed" else status if type(status) is int and 100 <= status <= 599 else None,
                     "code":code if code in {"siie_finance_rejected", "siie_finance_unavailable", "siie_finance_outcome_unknown", "siie_finance_pending_reconciliation"} else None})
             return {"items":items,"has_more":page["has_more"],"offset":offset}
@@ -229,7 +258,7 @@ class Finance:
             if (not op or op["private"].get("flow_id") != identity or op["private"].get("kind") != "order"
                     or op["private"].get("environment") != private["environment"]
                     or op["private"].get("result",{}).get("state") != "rejected"
-                    or private.get("pending") or private.get("order")):
+                    or private.get("pending") or not reviewable_successor(private, op["private"].get("payload", {}))):
                 raise HTTPException(409,"siie_finance_reconciliation_required")
             original=op["private"]["payload"]
             assigned=private.get("assignment",{})
@@ -255,7 +284,7 @@ class Finance:
             records.put(c,self.settings,"sx",operation,{**op["metadata"],"state":"confirmed"},
                 {**op["private"],"original_result":op["private"]["result"],"result":result,"recovered_by_query":True},current_op)
             records.put(c,self.settings,"sf",identity,{**current["metadata"],"state":"confirmed"},
-                {**current["private"],"order":result["data"]},current)
+                accept_order(current["private"], result["data"], op["private"].get("source_message_id")),current)
             db.audit(c,self.settings,who["UserId"],"siie.finance.recovered_order",operation)
         finance_event("review_order", "outcome_saved", request_id=operation, http_status=200, state="confirmed")
         return {"work":self.read(identity),"lookup":{"state":"confirmed","operation_id":operation}}
@@ -430,12 +459,7 @@ class Finance:
                         finance_event(kind, "recovery_invalid", request_id=operation, http_status=200,
                                       code="context_mismatch", field="data.orderId")
                         raise HTTPException(502, "siie_finance_invalid_response")
-                    if old and old["orderId"] != result["data"]["orderId"]:
-                        private["order_history"] = {**private.get("order_history", {}), old["orderId"]: {
-                            "order": old, "payment": private.get("payment"), "payment_checked_at": private.get("payment_checked_at")}}
-                    private.pop("payment", None)
-                    private.pop("payment_checked_at", None)
-                    private["order_source_message_id"] = op["private"].get("source_message_id")
+                    private = accept_order(private, result["data"], op["private"].get("source_message_id"))
                 private[{"binding":"binding","assign":"assignment","order":"order"}[kind]]=result["data"]
             records.put(c,self.settings,"sx",operation,{**op["metadata"],"state":result["state"]},{**op["private"],"result":result},op)
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":result["state"]},private,value)

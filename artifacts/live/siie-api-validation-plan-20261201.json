@@ -24,7 +24,7 @@
   "planned_operations": 32,
   "executed_in_this_phase": 22,
   "approved_in_this_phase": 0,
-  "failed_in_this_phase": 2,
+  "failed_in_this_phase": 1,
   "allowed_states": [
     "Pendiente",
     "Aprobado",
@@ -530,17 +530,27 @@
       "expected": "200",
       "positive": "Estado real de orden sin efectuar pagos",
       "negative": "Otros estados con fixtures; recibo anulado; contexto ajeno",
-      "status": "Fallido",
-      "observed": "GET PagoEstado del piloto existente: HTTP200 externo a 23:29:36 UTC, 412 ms; respuesta rechazada en etapa data con siie_finance_invalid_response / HTTP502 del consumidor. Campo exacto no registrado. Sin pago ni cambio contable.",
+      "status": "Pendiente",
+      "observed": "2Dic2026: rechazo nativo HTTP200→data.verificationBasis/literal_mismatch identificado a21:30:15.593UTC. Fuente Rinova-P25.md documenta dos bases nuevas y la histórica; compatibilidad371331dd desplegada saludable21:39:06UTC. Consulta nativa posterior del mismo piloto aceptada, UI Estado informado por SIIE: paid. Sin pago ni cambio contable ejecutados por Rinova.",
       "evidence_kind": "sitio publicado · UI y logs saneados",
       "executed_at_utc": null,
-      "owner": "Pendiente de atribución conjunta",
-      "issue": "Contrato de respuesta rechazado; log genérico data sin ruta de campo. Diagnóstico Rinova y comparación saneada SIIE pendientes.",
-      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "owner": "Rinova: compatibilidad corregida; aceptación completa pendiente de casos restantes",
+      "issue": "Positivo paid nativo aceptado; otros estados, recibo anulado y contexto ajeno aún requieren la cobertura nativa planificada.",
+      "observation_cut_utc": null,
       "case_coverage": {
         "native_case_observed": true,
         "all_positive_and_negative_cases_completed": false
-      }
+      },
+      "historical_observations": [
+        {
+          "status": "Fallido",
+          "observed": "GET PagoEstado del piloto existente: HTTP200 externo a 23:29:36 UTC, 412 ms; respuesta rechazada en etapa data con siie_finance_invalid_response / HTTP502 del consumidor. Campo exacto no registrado. Sin pago ni cambio contable.",
+          "issue": "Contrato de respuesta rechazado; log genérico data sin ruta de campo. Diagnóstico Rinova y comparación saneada SIIE pendientes.",
+          "owner": "Pendiente de atribución conjunta",
+          "observation_cut_utc": "2026-12-01T23:35:02Z"
+        }
+      ],
+      "evidence_reference": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md"
     },
     {
       "number": 35,

@@ -3,15 +3,21 @@
   "scope": "preicfes_next_installment_test",
   "implementation": "fresh_payment_status_then_next_native_installment",
   "local_validation": {
-    "backend_passed": 562,
+    "backend_passed": 565,
     "global_suite_green_claimed": false,
     "synthetic_accounting_responses": true,
     "external_payments": 0,
-    "ruff_e9_f": true
+    "ruff_e9_f": true,
+    "frontend_passed": 10,
+    "frontend_typecheck": true,
+    "frontend_modified_eslint": true,
+    "institutional_frontend_build": true,
+    "local_node": "22.16.0",
+    "declared_node": ">=24.19.0 <25"
   },
   "native": {
     "initial_payment_query": "siie_finance_invalid_response",
-    "payment_confirmed": false,
+    "payment_confirmed": true,
     "next_order_issued": false,
     "next_pdf_delivered": false,
     "writes_enabled": false,
@@ -20,18 +26,27 @@
     "payment_query_http_status": 200,
     "payment_invalid_field": "data.verificationBasis",
     "payment_invalid_code": "literal_mismatch",
-    "observed_utc": "2026-12-02T21:30:15.593Z"
+    "observed_utc": "2026-12-02T21:30:15.593Z",
+    "payment_state": "paid",
+    "temporary_test_access": "closed",
+    "individual_agent_permission": false,
+    "next_order_attempts": 1,
+    "next_order_http_status": 409,
+    "next_order_provider_code": "assignment_changed",
+    "agent_review_message": "read",
+    "agent_review_message_send_attempts": 1
   },
   "deployment": {
     "state": "Finished",
-    "commit": "090cbe2acadef01ac57fe54f2eda567e609dd8d8",
-    "deployment_id": "srjptbclinjqfwrxyubpwgvu",
-    "healthy_utc": "2026-12-02T21:24:58Z",
-    "rollout_completed_utc": "2026-12-02T21:25:06Z",
-    "basis_compatibility_patch": "prepared"
+    "commit": "371331dd447182428db27fad525210ec0377c1dc",
+    "deployment_id": "6swrvslzutjveer0bkas6ym7",
+    "healthy_utc": "2026-12-02T21:39:06Z",
+    "rollout_completed_utc": "2026-12-02T21:39:14Z",
+    "basis_compatibility_patch": "deployed"
   },
   "no_repeated_registration_or_assignment": true,
   "production_enabled": false,
   "private_identifiers_included": false,
-  "documented_payment_bases": 3
+  "documented_payment_bases": 3,
+  "rejected_successor_read_review": "prepared_without_repeating_post"
 }

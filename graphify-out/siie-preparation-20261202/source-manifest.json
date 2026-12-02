@@ -13,8 +13,13 @@
       "kind": "semantic"
     },
     "artifacts/live/preicfes-next-installment-20261202.json": {
-      "sha256": "a388a2cb57f6f94607024e68d1d074a67ddf569dfd6ab6adb23cdf747a45bbae",
-      "lines": 37,
+      "sha256": "7b23c8f2e32bf1881fa22f00ddd551f5b2a6185ec58a674ac019b9c5dcbe6b2f",
+      "lines": 52,
+      "kind": "semantic"
+    },
+    "artifacts/live/siie-api-validation-plan-20261201.json": {
+      "sha256": "f174c6ccf408b15b4fb3213f6d37594006930113a4d8aa6c94d74fa70203d95e",
+      "lines": 859,
       "kind": "semantic"
     },
     "artifacts/live/voice-links-text-20261202.json": {
@@ -53,8 +58,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "d54fba20c475bed84036b1a71d82af18c43645f464b253b5a64a055afbca8f1a",
-      "lines": 573,
+      "sha256": "71f57c4658d96ff96d6dbc70d0479469b61b49b0d87f2ac2787450b6641188d5",
+      "lines": 597,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
@@ -113,13 +118,13 @@
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
-      "sha256": "43f7b2cb430e01d794af5b2e8da314bfd1329214b04a0763252c1e451d50e4e0",
+      "sha256": "fe864fddab581b92304a85347200cb42a85a573c53c66cf75600498cb69574f7",
       "lines": 617,
       "kind": "code"
     },
     "backend/tests/test_siie_next_installment.py": {
-      "sha256": "0e8522c0b118e2333113f71385494d9bf22a69104d10c1c01d42d30fcfaa9f62",
-      "lines": 235,
+      "sha256": "2e570d003b4801373883653477080cee499ef9d02b5437753ba23759139f6307",
+      "lines": 273,
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
@@ -142,6 +147,11 @@
       "lines": 740,
       "kind": "build_input"
     },
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
+      "sha256": "ffdc559e34b526a53156cf936b2c37c374c62552093b16814019289f7e9c5d18",
+      "lines": 261,
+      "kind": "semantic"
+    },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
       "sha256": "a316fb95119a3f9af67fac2c63e78c55ebd7e601f0f531d6bde70b89df063135",
       "lines": 46,
@@ -163,8 +173,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-      "sha256": "c1d5564ff6d61b25424d6155b94706d973d7588d47b744edad6ad28caa37a0e8",
-      "lines": 36,
+      "sha256": "e04c1c2878854b648c8199fc620b268c3f7a99d6b27c9f084011ea0a01346642",
+      "lines": 62,
       "kind": "semantic"
     },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
@@ -178,8 +188,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "393153bac825a261a72d2001b2fa12649bfa8edf5e0cb8dfe39b9ed29e973843",
-      "lines": 131,
+      "sha256": "6cb09e5f500ee6f11cd484aa78ead42017784572167839ec816e2f319d899b5b",
+      "lines": 153,
       "kind": "build_input"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
@@ -190,6 +200,16 @@
     "frontend/src/institution/SiieIdentification.tsx": {
       "sha256": "c3c22bc38851b5a05ad9e171491c5e9b6cc35b31be9b9610d23964f14b795a09",
       "lines": 48,
+      "kind": "code"
+    },
+    "frontend/src/institution/SiiePreicfes.test.tsx": {
+      "sha256": "3f3a6f4c3411d308bb1b7e1b3fa632c133d252cf7d649a98d75b6667432739c1",
+      "lines": 474,
+      "kind": "code"
+    },
+    "frontend/src/institution/SiiePreicfes.tsx": {
+      "sha256": "44a75f32d2a560ea1b92f0b21a94671310c01b2cd841329fbec3a33b0d717bb3",
+      "lines": 840,
       "kind": "code"
     }
   },
@@ -205,38 +225,40 @@
     "artifacts/live/voice-links-text-20261202.json",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "artifacts/live/preicfes-next-installment-20261202.json",
-    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md"
+    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
+    "artifacts/live/siie-api-validation-plan-20261201.json"
   ],
   "uncovered_dated_documents": [],
   "semantic_fragments": [
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 11,
-    "code_sources": 25,
-    "semantic_nodes": 11,
+    "semantic_sources": 13,
+    "code_sources": 27,
+    "semantic_nodes": 13,
     "semantic_edges": 0,
-    "ast_nodes": 504,
-    "ast_edges": 1541,
+    "ast_nodes": 521,
+    "ast_edges": 1587,
     "literal_code_references": 0,
-    "raw_edges": 1541,
-    "nodes": 515,
-    "edges": 1241,
-    "communities": 31
+    "raw_edges": 1587,
+    "nodes": 534,
+    "edges": 1272,
+    "communities": 29
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 295,
+    "excluded_dangling_edges": 310,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports": 66,
-      "imports_from": 229
+      "imports": 74,
+      "imports_from": 236
     },
     "duplicate_pair_groups": 3,
     "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "0cd371c078b1d598dc1566d37cf28d9edc8c3055c6dd6cce631d8c48d427b035",
+  "input_fingerprint": "43944061cd32faecd0642b2dc5293220c780cddbbf3686c84ea0718d685b66e7",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_voice_audio",
@@ -289,12 +311,12 @@
       ]
     }
   ],
-  "graph_sha256": "92af5c5d3aa087f164cf7b0bd3c62880dc513311e1578e14af0f6dcd33ae2f30",
+  "graph_sha256": "036ae6cf718ea5f2912695b38b1fffb892ed59e2f5e59d49e421a20c2b4fe22e",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "88f0e7bc8080b1f9fffd2ea556b023ce23415dfee672d667e03b24fd42e2f4a9"
+  "query_sha256": "82a8aacba36be6811d18acdea3978a5ef4dfee9f46780200776b9329b9535fda"
 }

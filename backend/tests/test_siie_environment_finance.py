@@ -516,7 +516,7 @@ def test_saved_operations_show_rejected_order_without_replaying_or_leaking_paylo
     assert len(values['items'])==3 and len(p.calls)==before
     rejected=next(v for v in values['items'] if v['operation_id']==command.operation_id)
     assert rejected=={'operation_id':command.operation_id,'kind':'order','state':'rejected',
-                      'http_status':409,'code':'siie_finance_rejected'}
+                      'http_status':409,'code':'siie_finance_rejected','reviewable':True}
     assert sum(v['http_status']==200 for v in values['items'])==2
     assert 'PRIVATE' not in json.dumps(values) and 'private@' not in json.dumps(values) and 'payload' not in json.dumps(values)
 

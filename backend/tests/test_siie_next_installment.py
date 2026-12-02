@@ -54,6 +54,8 @@ def financed(pilot, monkeypatch):  # noqa: F811
                     "pdf": {**p.order["pdf"], "sizeBytes": len(pdf), "sha256": sha, "version": sha}}
             p.orders[order_id], p.pdfs[order_id] = data, pdf
             p.requests[body["requestId"]] = data
+            if p.state.get("rejected_after_effect"):
+                return httpx.Response(409, json={"status": "error", "schemaVersion": 1, "code": "assignment_changed"})
             if p.state["timeout"]:
                 p.state["timeout"] = False
                 raise httpx.ReadTimeout("synthetic timeout after effect", request=request)
@@ -206,6 +208,42 @@ def test_repeated_next_request_cannot_skip_an_unpaid_new_installment(financed):
     p.service.data["incoming"] = str(uuid4())
     assert "pdf" not in agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
     assert p.calls.count(("POST", "Volante.aspx")) == 2
+
+
+@pytest.mark.parametrize("found", [True, False])
+def test_rejected_successor_can_be_queried_with_initial_voucher_preserved(financed, found):
+    p = financed
+    p.state.update(rejected_after_effect=True, missing=not found)
+    with pytest.raises(HTTPException):
+        agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
+    operation = next(key for (kind, key), value in p.store.items() if kind == "sx" and value["private"]["result"]["state"] == "rejected")
+    assert next(v for v in p.service.operations(p.id)["items"] if v["operation_id"] == operation)["reviewable"] is True
+    before = deepcopy(p.store)
+    p.fail["writes"] = False
+    result = p.service.review_order(p.id, operation)
+    assert result["lookup"]["state"] == ("confirmed" if found else "not_found")
+    if found:
+        private = p.store["sf", p.id]["private"]
+        assert private["order"]["installmentId"] == 402
+        assert private["order_history"][p.order["orderId"]]["payment"]["state"] == "paid"
+        assert "payment" not in private
+        assert p.service.pdf(p.id).body == p.pdfs[private["order"]["orderId"]]
+    else:
+        assert p.store == before
+    assert p.calls.count(("POST", "Volante.aspx")) == 2
+
+
+def test_rejected_successor_is_not_adopted_if_current_voucher_is_unpaid(financed):
+    p = financed
+    p.state["rejected_after_effect"] = True
+    with pytest.raises(HTTPException):
+        agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
+    operation = next(key for (kind, key), value in p.store.items() if kind == "sx" and value["private"]["result"]["state"] == "rejected")
+    p.store["sf", p.id]["private"]["payment"]["paymentConfirmed"] = False
+    count = len(p.calls)
+    with pytest.raises(HTTPException, match="reconciliation_required"):
+        p.service.review_order(p.id, operation)
+    assert len(p.calls) == count
 
 
 def test_payment_from_another_voucher_or_partial_report_never_confirms_this_order():

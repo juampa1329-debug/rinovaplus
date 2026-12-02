@@ -1,5 +1,5 @@
 {
-  "graph_sha256": "92af5c5d3aa087f164cf7b0bd3c62880dc513311e1578e14af0f6dcd33ae2f30",
+  "graph_sha256": "036ae6cf718ea5f2912695b38b1fffb892ed59e2f5e59d49e421a20c2b4fe22e",
   "scope_sources": [
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
@@ -11,12 +11,16 @@
     "artifacts/live/voice-links-text-20261202.json",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "artifacts/live/preicfes-next-installment-20261202.json",
-    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md"
+    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
+    "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
+    "artifacts/live/siie-api-validation-plan-20261201.json"
   ],
   "nodes": [
     "siie_preparation_0",
     "siie_preparation_1",
     "siie_preparation_10",
+    "siie_preparation_11",
+    "siie_preparation_12",
     "siie_preparation_2",
     "siie_preparation_3",
     "siie_preparation_4",

@@ -1,5 +1,7 @@
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
+> Actualización 2 de diciembre de 2026: el punto **P25-J01 / PagoEstado** ya tiene diagnóstico y positivo nativo. El rechazo se localizó en `data.verificationBasis / literal_mismatch`. La actualización del proveedor `Rinova-P25.md` documenta dos bases nuevas además de la histórica; Rinova incorporó esa lista cerrada en `371331dd`, desplegado saludable a las 21:39:06 UTC. La consulta del mismo piloto ahora muestra **paid**, sin efectuar pagos. El detalle y los pendientes de aceptación constan en [PREICFES_NEXT_INSTALLMENT_20261202.md](PREICFES_NEXT_INSTALLMENT_20261202.md). El punto 5 de abajo conserva el corte histórico del 1 de diciembre y no debe remitirse como un error de SIIE aún sin diagnosticar. Los demás puntos no se dan por reensayados por esta corrección. Producción sigue reservada a P26.
+
 ## Texto listo para enviar al equipo SIIE
 
 Equipo SIIE, realizamos una corrida parcial de P25 desde RinovaPlus contra **SIIE Test**. Necesitamos resolver los puntos siguientes para completar la validación. **Esto no autoriza pasar a Producción, inscribir en Moodle ni efectuar pagos.**

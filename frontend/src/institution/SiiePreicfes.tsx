@@ -65,6 +65,7 @@ type SavedOperation = {
   state: "confirmed" | "rejected" | "uncertain";
   http_status: number | null;
   code: string | null;
+  reviewable?: boolean;
 };
 type ExistingOrder = {
   order: {
@@ -399,7 +400,8 @@ export function SiiePreicfes({
                     !work.binding ||
                     work.binding_expired ||
                     !!work.pending ||
-                    !!work.order
+                    item.reviewable === false ||
+                    (!!work.order && item.reviewable !== true)
                   }
                   onClick={() =>
                     void task.run(async () => {
