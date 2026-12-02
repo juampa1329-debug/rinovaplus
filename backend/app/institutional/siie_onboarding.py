@@ -725,4 +725,3 @@ def install(app, settings):
             result = records.recent(c, settings, "so")
             public = {"id", "state", "event_id", "code", "conversation", "updated_at", "revision"}
             return {**result, "items": [{k: v for k, v in row.items() if k in public} for row in result["items"]]}
-

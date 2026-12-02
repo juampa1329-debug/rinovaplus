@@ -28,8 +28,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_onboarding.py": {
-      "sha256": "2a0a10582ca8bc18920e1a0bc15b36d891b243e926db52a138ea9c31a467c3d3",
-      "lines": 728,
+      "sha256": "cca7ea41a697ca942dceeeb0a053289396ad25d0564ec8dfa678cf1b522a0f36",
+      "lines": 727,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
@@ -123,7 +123,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "5f14eb0cdc58b2ff36d22eb3edc235cae8d00b5fcc1427b228ca5fb98f15ce2d",
+  "input_fingerprint": "030d058b32e048b34124dd5d25cf7d7fb2c1207ce6155c084bbf027de184199b",
   "parallel_pair_summary": [],
   "graph_sha256": "87d45f38472a3fb2d89534288d097fd69fa53c09f2cabe46a5897dd6248e0438",
   "graphify_version": "0.9.36",
