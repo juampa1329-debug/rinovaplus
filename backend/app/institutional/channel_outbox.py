@@ -230,6 +230,12 @@ def ready(c, settings, job, *, controlled=False):
 
     item = account(c, settings, str(job["IntegrationId"]))
     payload = json.loads(job["Payload"])
+    if job.get("IdentityId") and c.execute(
+        "SELECT 1 FROM crm_channels2.ExternalIdentity i JOIN crm.Contact p ON p.ContactId=i.ContactId "
+        "WHERE i.InstitutionId=? AND i.IdentityId=? AND JSON_VALUE(p.CustomValues,'$._rinovaDeleted')='true'",
+        institution(settings), job["IdentityId"],
+    ).fetchone():
+        raise HTTPException(409, "contact_deleted")
     config = configuration(c, settings)
     if not config["OutboundEnabled"] or not config["ModuleEnabled"]:
         raise HTTPException(409, "outbound_paused")

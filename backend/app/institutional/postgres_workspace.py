@@ -52,7 +52,8 @@ class Workspace(ChannelWorkspace):
                p.stage AS stage,p.tags AS tags,p.programid AS programId,p.updatedat AS updatedAt,
                count(*) OVER() AS total
                FROM rinovaplus_crm.crmcontacto p
-               WHERE (%s='' OR strpos(lower(p.name COLLATE "default"),lower(%s))>0
+               WHERE COALESCE(p.customvalues::jsonb->>'_rinovaDeleted','false')<>'true'
+                   AND (%s='' OR strpos(lower(p.name COLLATE "default"),lower(%s))>0
                          OR strpos(p.phone COLLATE "C",%s)>0)
                    AND (%s='' OR p.stage=%s)
                ORDER BY p.updatedat DESC,p.contactid LIMIT %s OFFSET %s""",

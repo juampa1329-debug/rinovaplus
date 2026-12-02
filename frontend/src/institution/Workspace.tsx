@@ -1,6 +1,7 @@
 import { ContactPreference } from "./ContactPreference";
 import { SiieIdentification } from "./SiieIdentification";
 import { NoContactList } from "./NoContactList";
+import { ContactDeletion, DeletedContacts } from "./ContactDeletion";
 import { contactConflicts, rebaseReviewedContact } from "./contactEditing";
 import {
   CommercialFollowupReview,
@@ -853,6 +854,7 @@ function WorkspaceView({
       ) : (
         <>
           {page === "clients" && <ProspectImport changed={changed} />}
+          {page === "clients" && <DeletedContacts changed={changed} />}
           {page === "clients" && <MasterclassInterests changed={changed} />}
           {page === "clients" && <CommercialFollowupReview changed={changed} />}
           {!inbox && (
@@ -1165,6 +1167,10 @@ function WorkspaceView({
                 }
                 changed={changed}
                 config={cfg.config}
+                removed={() => {
+                  setSelected("");
+                  changed();
+                }}
                 drafts={drafts}
                 messageDrafts={messages}
                 users={directory.value?.items ?? []}
@@ -1275,8 +1281,24 @@ function ContactEditor({
       }}
     >
       <h2>{create ? "Nuevo contacto" : "Ficha del contacto"}</h2>
+      {!create && (
+        <ContactDeletion
+          id={client.id}
+          disabled={dirty || command.busy}
+          deleted={() => {
+            drafts.delete(client.id);
+            cache.delete(baseKey);
+            saved({ deleted: true });
+          }}
+        />
+      )}
       {!create && <ContactPreference key={client.id} id={client.id} />}
-      {!create && <SiieIdentification key={`siie-identification-${client.id}`} id={client.id} />}
+      {!create && (
+        <SiieIdentification
+          key={`siie-identification-${client.id}`}
+          id={client.id}
+        />
+      )}
       {!create && (
         <CommercialFollowupCard key={`progress-${client.id}`} id={client.id} />
       )}
@@ -1429,6 +1451,7 @@ function Person({
   showContact,
   toggleContact,
   socialProfile,
+  removed,
 }: {
   receivingAccount?: Pick<Row, "accountName" | "accountPhone">;
   conversation: string;
@@ -1444,6 +1467,7 @@ function Person({
   showContact: boolean;
   toggleContact: () => void;
   socialProfile?: SocialProfile;
+  removed: () => void;
 }) {
   const [activityOpened, setActivityOpened] = useState(false);
   const contactPanelId = `inbox-contact-${conversation}`;
@@ -1538,7 +1562,7 @@ function Person({
           revision={detail.value.revision}
           config={config}
           drafts={drafts}
-          saved={() => changed()}
+          saved={(result) => (result.deleted ? removed() : changed())}
         />
         <ManualAssessment detail={detail.value} changed={changed} />
         <Notes detail={detail.value} changed={changed} />

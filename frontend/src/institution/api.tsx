@@ -594,6 +594,26 @@ const messages: Record<string, string> = {
     "Hay una versión más reciente. Tu borrador se conserva; consulta la versión guardada antes de volver a editar.",
   contact_fields_changed:
     "Otra edición cambió un dato que estás modificando en esta ficha. Tu borrador se conserva; revisa ambos valores antes de guardar.",
+  contact_deleted:
+    "Este contacto está en la papelera. Puedes consultarla desde CRM para restaurarlo.",
+  contact_deletion_admin_required:
+    "Sólo el propietario o un administrador puede eliminar o restaurar contactos.",
+  contact_deletion_changed:
+    "El contacto cambió después de revisarlo. Actualiza la ficha y revisa otra vez la eliminación.",
+  contact_deletion_review_expired:
+    "La revisión venció. Pulsa Revisar eliminación de nuevo antes de confirmar.",
+  contact_deletion_send_in_progress:
+    "Hay un envío en curso. Espera a que se conozca su resultado antes de eliminar el contacto.",
+  contact_deletion_finance_pending:
+    "Hay una operación de SIIE pendiente de conciliación. Consulta su resultado antes de eliminar el contacto.",
+  contact_deletion_merge_active:
+    "Este contacto está unificado con otra ficha. Revisa y deshaz la unificación antes de eliminarlo.",
+  contact_deletion_legacy_identity:
+    "Este contacto conserva una conexión antigua que debe migrarse antes de liberar su número.",
+  contact_deletion_identity_capacity:
+    "El contacto tiene demasiadas referencias históricas para una eliminación automática. Conserva la ficha y solicita una revisión técnica.",
+  contact_restore_number_in_use:
+    "El número ya está asociado a un contacto nuevo. La ficha anterior sigue en la papelera; no se mezclarán sus historiales.",
   conversation_control_changed:
     "Otra operación cambió el modo de atención de este chat. Revisa la posición actual del interruptor antes de volver a cambiarla.",
   conversation_closed:

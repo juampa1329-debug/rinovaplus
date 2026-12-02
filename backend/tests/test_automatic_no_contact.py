@@ -113,6 +113,8 @@ def test_legacy_reconciler_preserves_newer_consent_and_has_no_provider_io(monkey
 
 @pytest.mark.parametrize('channel',['whatsapp','instagram','messenger'])
 def test_provider_ingress_stops_before_any_reply_scheduling(monkeypatch,channel):
+ from app.institutional import contact_lifecycle
+ monkeypatch.setattr(contact_lifecycle, 'retired_identity', lambda *a: None)
  from datetime import datetime,timezone
  from app.institutional import channel_events,channel_media,comment_private,whatsapp_gemini,campaign_runtime
  settings,identity,_,contact,_,_,_,_=fixture(monkeypatch)

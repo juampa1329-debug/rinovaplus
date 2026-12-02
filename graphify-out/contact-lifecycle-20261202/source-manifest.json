@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "snapshot_note": "Recoverable CRM deletion; no SIIE mutation or production acceptance.",
+  "sources": {
+    "backend/app/institutional/channel_events.py": {
+      "sha256": "a344ba72e733e5c11a745c75cb8b6b3a367b3756a1bf0cb66b90655f9b81076f",
+      "lines": 999,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_outbox.py": {
+      "sha256": "555c38f2937922bfb45c1dbd298ae567985415d1461dcf1c91359889683a2179",
+      "lines": 974,
+      "kind": "code"
+    },
+    "backend/app/institutional/contact_lifecycle.py": {
+      "sha256": "039797da02085ab7eb20f4cd4b32d2e7f07f865c8aebbf0f3e375ca72b41d0fb",
+      "lines": 313,
+      "kind": "code"
+    },
+    "backend/app/institutional/meta_history.py": {
+      "sha256": "bd0415473c7c906c209ef9e0460695318754136181b5ca6d360e144606c26103",
+      "lines": 450,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_records.py": {
+      "sha256": "9a05a6d123570bcabd5920b3235783e9f274cdaa3c14aa1ba73e1a66cbe70868",
+      "lines": 105,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_aliases.py": {
+      "sha256": "d87db4996ca3f46c3ccba71665fdd3a1059e2eb1556a4ccb3da0102db9ffe39b",
+      "lines": 61,
+      "kind": "code"
+    },
+    "backend/app/institutional/workspace.py": {
+      "sha256": "60341b4faaaed26a37bcf7acff6b17221762a33cc0ada5ffca8e540cbf5d70a2",
+      "lines": 1932,
+      "kind": "code"
+    },
+    "backend/tests/test_contact_lifecycle.py": {
+      "sha256": "b1f37d04e16c180d26b9d723dd3458fd2790bc747c3647b9edfac8426fe140b1",
+      "lines": 315,
+      "kind": "code"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md": {
+      "sha256": "ea88ee3fdd77c2e6ad59502d044c3fbf4b5fac11980804ba6699ed1b20593eae",
+      "lines": 27,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
+      "sha256": "d4be1c7045036f8f84d21b40ef203edbec5d8854e26fd2b7747a1ac52806d40e",
+      "lines": 21,
+      "kind": "build_input"
+    },
+    "frontend/src/institution/ContactDeletion.test.tsx": {
+      "sha256": "badb4a335173d624163a3e47d515f3f0a4c0146a413f0b6804db19ae32f614b1",
+      "lines": 126,
+      "kind": "code"
+    },
+    "frontend/src/institution/ContactDeletion.tsx": {
+      "sha256": "05c1724f82fdc76304d455387a01cfe4801fa04b3aa1151365151d7635818981",
+      "lines": 211,
+      "kind": "code"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
+  ],
+  "counts": {
+    "semantic_sources": 1,
+    "code_sources": 10,
+    "semantic_nodes": 1,
+    "semantic_edges": 0,
+    "ast_nodes": 158,
+    "ast_edges": 470,
+    "literal_code_references": 0,
+    "raw_edges": 470,
+    "nodes": 159,
+    "edges": 350,
+    "communities": 11
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 120,
+    "excluded_self_loop_edges": 0,
+    "dangling_by_relation": {
+      "imports": 21,
+      "imports_from": 99
+    },
+    "duplicate_pair_groups": 0,
+    "compacted_parallel_edges": 0,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 0
+  },
+  "input_fingerprint": "d57f0d6182a37f11eb782a9b84766e9824333c67c37272250e4780974c000dc8",
+  "parallel_pair_summary": [],
+  "graph_sha256": "9e02fc7e210e29315c75ae3abae9175378dc07c0258dd1dfee93759ffa6901c3",
+  "graphify_version": "0.9.36",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "da201f939d42ad5333aea276a0539255a6371f543a728caae829fe911be59988"
+}

@@ -1,0 +1,66 @@
+"""Offline provenance of CRM contact deletion; no CRM data or acceptance inferred."""
+import argparse
+import json
+
+import conversation_continuity_graph as graph
+
+DOCUMENTS = ("docs/adaptation/CONTACT_LIFECYCLE_20261202.md",)
+CODE = (
+    "backend/app/institutional/contact_lifecycle.py",
+    "backend/app/institutional/channel_events.py",
+    "backend/app/institutional/channel_outbox.py",
+    "backend/app/institutional/meta_history.py",
+    "backend/app/institutional/whatsapp_aliases.py",
+    "backend/app/institutional/workspace.py",
+    "backend/app/institutional/siie_records.py",
+    "backend/tests/test_contact_lifecycle.py",
+    "frontend/src/institution/ContactDeletion.tsx",
+    "frontend/src/institution/ContactDeletion.test.tsx",
+)
+
+
+def query():
+    value = graph.load(graph.OUT / "graph.json")
+    nodes = sorted(v["id"] for v in value["nodes"] if v.get("source_file") in DOCUMENTS)
+    graph.write(graph.OUT / "query-followup.json", {
+        "graph_sha256": graph.sha(graph.OUT / "graph.json"), "scope_sources": list(DOCUMENTS),
+        "nodes": nodes, "complete": len(nodes) == len(DOCUMENTS),
+        "note": "Provenance only; not CRM memory or proof of live deletion.",
+    })
+    return {"ok": len(nodes) == len(DOCUMENTS), "nodes_found": len(nodes)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("build", "check"))
+    args = parser.parse_args()
+    graph.OUT = graph.ROOT / "graphify-out/contact-lifecycle-20261202"
+    graph.FRAGMENT_GLOBS = ("continuity-20261202-contact-lifecycle.json",)
+    graph.CODE_SOURCES = CODE
+    graph.SNAPSHOT_NOTE = "Recoverable CRM deletion; no SIIE mutation or production acceptance."
+    graph.discover_document_scope = lambda: list(DOCUMENTS)
+    graph.save_followup_query = query
+    graph.spanish_report = lambda *_: (
+        "# Papelera de contactos\n\nProveniencia completa de documentación y código. "
+        "Separa pruebas aisladas, publicación y ensayo nativo. No modifica memoria CRM.\n"
+    )
+    if args.command == "build":
+        fragment = {"nodes": [], "edges": [], "hyperedges": [], "coverage": {}, "source_sha256": {}}
+        for index, source in enumerate(DOCUMENTS):
+            path = graph.ROOT / source
+            body = path.read_text(encoding="utf-8-sig")
+            fragment["nodes"].append({
+                "id": f"contact_lifecycle_{index}", "label": path.name, "source_file": source,
+                "source_location": "Documento completo", "file_type": "document",
+                "rationale": body, "_origin": "semantic",
+            })
+            fragment["coverage"][source] = len(body.splitlines())
+            fragment["source_sha256"][source] = graph.sha(path)
+        graph.write(graph.FRAGMENTS / "continuity-20261202-contact-lifecycle.json", fragment)
+    result = graph.build() if args.command == "build" else graph.check()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["ok"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

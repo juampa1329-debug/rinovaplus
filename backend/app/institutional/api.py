@@ -536,6 +536,9 @@ def create_app(
 
         install_siie_webhook(app, settings)
         install_siie_registration(app, settings)
+        from app.institutional.contact_lifecycle import install as install_contact_lifecycle
+
+        install_contact_lifecycle(app, settings)
         from app.institutional.channel_provider import install as install_provider
 
         install_provider(app, settings)

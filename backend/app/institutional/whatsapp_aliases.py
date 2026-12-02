@@ -16,6 +16,8 @@ def matches(c, institution, integration, effect):
         "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId "
         "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
         "WHERE i.InstitutionId=? AND i.IntegrationId=? AND "
+        "NOT EXISTS(SELECT 1 FROM crm.Contact retired WHERE retired.ContactId=i.ContactId "
+        "AND JSON_VALUE(retired.CustomValues,'$._rinovaDeleted')='true' AND i.ExternalId LIKE 'deleted:%') AND "
         "(i.ExternalId IN(?,?) OR EXISTS(SELECT 1 FROM crm_channels2.MessageRoute r "
         "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
         "AND x.IntegrationId=r.IntegrationId AND x.MessageId=r.MessageId "

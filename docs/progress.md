@@ -1,3 +1,9 @@
+## Contactos: papelera y reutilización protegida en validación — 2026-12-02
+
+Titular pide eliminar contactos CRM con clave de administrador para reutilizar números. Implementada papelera recuperable, revisión firmada por actor/contacto/huella y contraseña posterior a revisión; sólo owner/admin en servidor. Cierra Humano, invalida contexto/envíos pendientes, libera rutas/teléfono y crea otra identidad/hilo con entrada nueva. Conserva recibos/historial/SIIE; eventos atrasados e importaciones se quedan en generación anterior. No contactar conserva teléfono/rutas/baja, no permite evadirla. Restauración rechaza números ocupados y no reactiva IA/campañas/finanzas. Sin DDL/purga física/SIIE writes/pagos/Moodle.
+
+549backend focalizadas incluyendo26nuevas/9UI incluyendo5nuevas/tipos/ESLintmodificado/RuffE9F/buildWorkspace pasan; no suite global verde. Build inicial apuntó a configuración inexistente y se corrigió comando. Publicación y eliminación nativa todavía pendientes: no afirmar número liberado por tests. Preparación previa sólo chatprueba: memoria reiniciada reversible/etapaNuevo/tipo-interéslimpios/grantanteriorOFF/Humano; SIIE recepciónON/escriturasOFF/pasarelaOFF/política generalOFF. Formulario nuevo cerrado sin enviar. P25=22/32 y2/8;P26=0/8sinProducción y otras aceptaciones conservadas. Informe CONTACT_LIFECYCLE_20261202 y grafooffline independientes de memoriaCRM; nominales sólo .local. No correos/apagados históricos.
+
 # Informe de avance — 2026-10-19
 
 ## Nombres de canales editables — 2026-12-01

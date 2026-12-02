@@ -1,0 +1,11 @@
+{
+  "graph_sha256": "9e02fc7e210e29315c75ae3abae9175378dc07c0258dd1dfee93759ffa6901c3",
+  "scope_sources": [
+    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md"
+  ],
+  "nodes": [
+    "contact_lifecycle_0"
+  ],
+  "complete": true,
+  "note": "Provenance only; not CRM memory or proof of live deletion."
+}

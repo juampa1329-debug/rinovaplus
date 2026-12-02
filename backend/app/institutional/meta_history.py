@@ -69,14 +69,16 @@ def project(
         external,
     ).fetchone():
         return False
-    linked = db.one(
+    from app.institutional.contact_lifecycle import retired_identity
+    retired = retired_identity(c, settings, integration, recipient, created_at(stamp))
+    linked = retired or db.one(
         c,
         "SELECT * FROM crm_channels2.ExternalIdentity WITH(UPDLOCK,HOLDLOCK) WHERE InstitutionId=? AND IntegrationId=? AND ExternalId=?",
         inst,
         integration,
         recipient,
     )
-    if whatsapp_effect:
+    if whatsapp_effect and not retired:
         from app.institutional.whatsapp_aliases import matches, select
         user = whatsapp_effect["provider"].get("peer_user_id")
         if user:

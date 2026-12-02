@@ -251,6 +251,8 @@ def test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present
 def test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window(
     monkeypatch, direction
 ):
+    from app.institutional import contact_lifecycle
+    monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *a: None)
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     account = item()
     statements = []

@@ -1,0 +1,347 @@
+{
+  "communities": {
+    "0": [
+      "backend_app_institutional_channel_events",
+      "backend_app_institutional_channel_events_bounded_provider",
+      "backend_app_institutional_channel_events_create_contact",
+      "backend_app_institutional_channel_events_delivery",
+      "backend_app_institutional_channel_events_event",
+      "backend_app_institutional_channel_events_eventworker",
+      "backend_app_institutional_channel_events_eventworker_init",
+      "backend_app_institutional_channel_events_eventworker_once",
+      "backend_app_institutional_channel_events_eventworker_project_once",
+      "backend_app_institutional_channel_events_incoming",
+      "backend_app_institutional_channel_events_message_time",
+      "backend_app_institutional_channel_events_normalize",
+      "backend_app_institutional_channel_events_project",
+      "backend_app_institutional_channel_events_rationale_1",
+      "backend_app_institutional_channel_events_rationale_38",
+      "backend_app_institutional_channel_events_rationale_76",
+      "backend_app_institutional_channel_events_replyable_message",
+      "backend_app_institutional_channel_events_stage",
+      "backend_app_institutional_channel_events_valid_external",
+      "backend_app_institutional_channel_events_whatsapp_profile_names",
+      "backend_app_institutional_channel_events_whatsapp_reply_text",
+      "backend_app_institutional_meta_history",
+      "backend_app_institutional_meta_history_echo",
+      "backend_app_institutional_meta_history_install",
+      "backend_app_institutional_meta_history_private_accepted",
+      "backend_app_institutional_meta_history_project",
+      "backend_app_institutional_meta_history_py_strict",
+      "backend_app_institutional_meta_history_rationale_1",
+      "backend_app_institutional_meta_history_sync",
+      "backend_app_institutional_whatsapp_aliases",
+      "backend_app_institutional_whatsapp_aliases_context_keys",
+      "backend_app_institutional_whatsapp_aliases_matches",
+      "backend_app_institutional_whatsapp_aliases_rationale_1",
+      "backend_app_institutional_whatsapp_aliases_rationale_36",
+      "backend_app_institutional_whatsapp_aliases_reviewed_person",
+      "backend_app_institutional_whatsapp_aliases_select"
+    ],
+    "1": [
+      "backend_app_institutional_workspace_members",
+      "backend_app_institutional_workspace_page_changed",
+      "backend_app_institutional_workspace_primary",
+      "backend_app_institutional_workspace_read_contact",
+      "backend_app_institutional_workspace_revision",
+      "backend_app_institutional_workspace_risk",
+      "backend_app_institutional_workspace_rows",
+      "backend_app_institutional_workspace_sla_join",
+      "backend_app_institutional_workspace_workspace",
+      "backend_app_institutional_workspace_workspace_activity",
+      "backend_app_institutional_workspace_workspace_apply",
+      "backend_app_institutional_workspace_workspace_conversation_risk",
+      "backend_app_institutional_workspace_workspace_detail",
+      "backend_app_institutional_workspace_workspace_directory",
+      "backend_app_institutional_workspace_workspace_exists",
+      "backend_app_institutional_workspace_workspace_groups",
+      "backend_app_institutional_workspace_workspace_inbox_account_columns",
+      "backend_app_institutional_workspace_workspace_inbox_channel_expression",
+      "backend_app_institutional_workspace_workspace_inbox_comment_columns",
+      "backend_app_institutional_workspace_workspace_inbox_outreach_columns",
+      "backend_app_institutional_workspace_workspace_init",
+      "backend_app_institutional_workspace_workspace_listing",
+      "backend_app_institutional_workspace_workspace_messages",
+      "backend_app_institutional_workspace_workspace_notes",
+      "backend_app_institutional_workspace_workspace_policy",
+      "backend_app_institutional_workspace_workspace_populate_inbox_risk",
+      "backend_app_institutional_workspace_workspace_populate_preview_senders",
+      "backend_app_institutional_workspace_workspace_read",
+      "backend_app_institutional_workspace_workspace_tasks",
+      "backend_app_institutional_workspace_workspace_transaction",
+      "backend_app_institutional_workspace_workspace_write"
+    ],
+    "2": [
+      "backend_app_institutional_workspace",
+      "backend_app_institutional_workspace_active_user",
+      "backend_app_institutional_workspace_command",
+      "backend_app_institutional_workspace_contactwrite",
+      "backend_app_institutional_workspace_contactwrite_sql_lengths",
+      "backend_app_institutional_workspace_controlwrite",
+      "backend_app_institutional_workspace_conversationread",
+      "backend_app_institutional_workspace_conversationwrite",
+      "backend_app_institutional_workspace_conversationwrite_observed_read",
+      "backend_app_institutional_workspace_install",
+      "backend_app_institutional_workspace_manualwrite",
+      "backend_app_institutional_workspace_mergewrite",
+      "backend_app_institutional_workspace_mergewrite_explicit",
+      "backend_app_institutional_workspace_messagewrite",
+      "backend_app_institutional_workspace_messagewrite_nonblank",
+      "backend_app_institutional_workspace_notewrite",
+      "backend_app_institutional_workspace_notewrite_nonblank",
+      "backend_app_institutional_workspace_policywrite",
+      "backend_app_institutional_workspace_py_field_validator",
+      "backend_app_institutional_workspace_py_strict",
+      "backend_app_institutional_workspace_rationale_1",
+      "backend_app_institutional_workspace_rationale_277",
+      "backend_app_institutional_workspace_risk_projection",
+      "backend_app_institutional_workspace_taskwrite",
+      "backend_app_institutional_workspace_taskwrite_validate_values",
+      "model_validator"
+    ],
+    "3": [
+      "backend_app_institutional_channel_outbox",
+      "backend_app_institutional_channel_outbox_actor_allowed",
+      "backend_app_institutional_channel_outbox_dispatcher",
+      "backend_app_institutional_channel_outbox_dispatcher_frontier",
+      "backend_app_institutional_channel_outbox_dispatcher_init",
+      "backend_app_institutional_channel_outbox_dispatcher_once",
+      "backend_app_institutional_channel_outbox_enqueue",
+      "backend_app_institutional_channel_outbox_increment_reservation",
+      "backend_app_institutional_channel_outbox_mark_sending",
+      "backend_app_institutional_channel_outbox_rationale_1",
+      "backend_app_institutional_channel_outbox_ready",
+      "backend_app_institutional_channel_outbox_reserve"
+    ],
+    "4": [
+      "backend_app_institutional_contact_lifecycle_administrator",
+      "backend_app_institutional_contact_lifecycle_remove",
+      "backend_tests_test_contact_lifecycle",
+      "backend_tests_test_contact_lifecycle_rationale_1",
+      "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
+      "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
+      "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
+      "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
+      "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
+      "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
+      "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation",
+      "parametrize"
+    ],
+    "5": [
+      "backend_app_institutional_contact_lifecycle_deletecontact",
+      "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
+      "backend_app_institutional_contact_lifecycle_py_field_validator",
+      "backend_app_institutional_contact_lifecycle_py_strict",
+      "backend_app_institutional_contact_lifecycle_restore",
+      "backend_app_institutional_contact_lifecycle_restorecontact",
+      "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
+      "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
+      "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
+      "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance"
+    ],
+    "6": [
+      "backend_app_institutional_contact_lifecycle",
+      "backend_app_institutional_contact_lifecycle_fingerprint",
+      "backend_app_institutional_contact_lifecycle_install",
+      "backend_app_institutional_contact_lifecycle_now",
+      "backend_app_institutional_contact_lifecycle_preview",
+      "backend_app_institutional_contact_lifecycle_rationale_1",
+      "backend_app_institutional_contact_lifecycle_snapshot",
+      "backend_app_institutional_contact_lifecycle_validate_review",
+      "backend_tests_test_contact_lifecycle_test_deployed_routes_are_registered_and_require_admin"
+    ],
+    "7": [
+      "backend_app_institutional_contact_lifecycle_stop_work",
+      "backend_app_institutional_siie_records",
+      "backend_app_institutional_siie_records_get",
+      "backend_app_institutional_siie_records_put",
+      "backend_app_institutional_siie_records_rationale_1",
+      "backend_app_institutional_siie_records_recent",
+      "backend_app_institutional_siie_records_section",
+      "backend_tests_test_contact_lifecycle_store",
+      "fixture"
+    ],
+    "8": [
+      "frontend_src_institution_contactdeletion",
+      "frontend_src_institution_contactdeletion_contactdeletion",
+      "frontend_src_institution_contactdeletion_deletedcontacts",
+      "frontend_src_institution_contactdeletion_review",
+      "frontend_src_institution_contactdeletion_test",
+      "frontend_src_institution_contactdeletion_test_mock",
+      "frontend_src_institution_contactdeletion_test_review",
+      "frontend_src_institution_contactdeletion_trash"
+    ],
+    "9": [
+      "backend_app_institutional_contact_lifecycle_rationale_69",
+      "backend_app_institutional_contact_lifecycle_retired_identity",
+      "backend_app_institutional_contact_lifecycle_route_key",
+      "backend_tests_test_contact_lifecycle_test_delayed_events_and_aliases_use_old_thread_while_fresh_input_can_create_new",
+      "backend_tests_test_contact_lifecycle_test_repeated_number_reuse_keeps_each_older_generation_in_its_original_thread"
+    ],
+    "10": [
+      "contact_lifecycle_0"
+    ]
+  },
+  "cohesion": {
+    "0": 0.11746031746031746,
+    "1": 0.17204301075268819,
+    "2": 0.12,
+    "3": 0.2727272727272727,
+    "4": 0.2878787878787879,
+    "5": 0.24444444444444444,
+    "6": 0.3611111111111111,
+    "7": 0.3055555555555556,
+    "8": 0.32142857142857145,
+    "9": 0.5,
+    "10": 1.0
+  },
+  "labels": {
+    "0": "Eventos y recibos entrantes",
+    "1": "Workspace",
+    "2": "workspace.py",
+    "3": "channel outbox.py",
+    "4": "test contact lifecycle.py",
+    "5": "restore()",
+    "6": "contact lifecycle.py",
+    "7": "put()",
+    "8": "ContactDeletion.test.tsx",
+    "9": "retired identity()",
+    "10": "CONTACT LIFECYCLE 20261202.md"
+  },
+  "gods": [
+    {
+      "id": "backend_app_institutional_workspace_workspace",
+      "label": "Workspace",
+      "degree": 24
+    },
+    {
+      "id": "backend_app_institutional_contact_lifecycle_remove",
+      "label": "remove()",
+      "degree": 19
+    },
+    {
+      "id": "backend_app_institutional_workspace_rows",
+      "label": "rows()",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_institutional_channel_events_valid_external",
+      "label": "valid_external()",
+      "degree": 11
+    },
+    {
+      "id": "backend_app_institutional_contact_lifecycle_retired_identity",
+      "label": "retired_identity()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_channel_events_incoming",
+      "label": "incoming()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_workspace_command",
+      "label": "Command",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_meta_history_project",
+      "label": "project()",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_institutional_workspace_revision",
+      "label": "revision()",
+      "degree": 8
+    },
+    {
+      "id": "backend_app_institutional_workspace_risk",
+      "label": "risk()",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "recent()",
+      "target": "rows()",
+      "source_files": [
+        "backend/app/institutional/siie_records.py",
+        "backend/app/institutional/workspace.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities; peripheral node `recent()` unexpectedly reaches hub `rows()`"
+    },
+    {
+      "source": "project()",
+      "target": "rows()",
+      "source_files": [
+        "backend/app/institutional/channel_events.py",
+        "backend/app/institutional/workspace.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "reserve()",
+      "target": "restore()",
+      "source_files": [
+        "backend/app/institutional/channel_outbox.py",
+        "backend/app/institutional/contact_lifecycle.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "matches()",
+      "target": "rows()",
+      "source_files": [
+        "backend/app/institutional/whatsapp_aliases.py",
+        "backend/app/institutional/workspace.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "store()",
+      "target": "rows()",
+      "source_files": [
+        "backend/tests/test_contact_lifecycle.py",
+        "backend/app/institutional/workspace.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `remove()` connect `test contact lifecycle.py` to `retired identity()`, `contact lifecycle.py`, `put()`?",
+      "why": "High betweenness centrality (0.004) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `project()` connect `Eventos y recibos entrantes` to `retired identity()`, `Workspace`?",
+      "why": "High betweenness centrality (0.003) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Review`, `mock`, `review` to the rest of the system?",
+      "why": "3 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Eventos y recibos entrantes` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11746031746031746 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `workspace.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.12 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

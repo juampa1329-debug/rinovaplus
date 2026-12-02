@@ -89,6 +89,8 @@ def test_edit_history_keeps_current_event_identity_and_points_quote_to_original(
 
 @pytest.mark.parametrize("text,matches,scheduled", [("Prefiero G2", 1, True), ("No recibir mensajes", 1, False), ("Prefiero G2", 0, False)])
 def test_new_edit_creates_separate_attributable_input_without_overwriting_original(monkeypatch, text, matches, scheduled):
+    from app.institutional import contact_lifecycle
+    monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *a: None)
     from app.institutional import channel_media, comment_private, whatsapp_gemini
     inst, integration, conversation, identity, contact = [str(uuid4()) for _ in range(5)]
     settings = SimpleNamespace(ticket={"context": [[1, inst]], "version": "fixture"})

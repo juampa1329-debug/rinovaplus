@@ -153,6 +153,8 @@ def test_echo_normalization_keeps_actual_recipient_and_does_not_schedule_incomin
 def test_outgoing_projection_is_idempotent_and_never_opens_incoming_window(
     monkeypatch, existing
 ):
+    from app.institutional import contact_lifecycle
+    monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *a: None)
     inst, integration, conversation, contact, identity = [
         str(uuid4()) for _ in range(5)
     ]

@@ -67,6 +67,8 @@ class ContactWrite(Command):
 
     @model_validator(mode="after")
     def sql_lengths(self):
+        if "_rinovaDeleted" in self.client.customValues:
+            raise ValueError("reserved_contact_field")
         for key, limit in {
             "name": 100,
             "phone": 40,
@@ -219,6 +221,8 @@ def read_contact(c, contact):
     result = dict(zip(CONTACT_KEYS, row, strict=True))
     result["id"] = db.uid(str(result["id"]))
     result["customValues"] = json.loads(result["customValues"])
+    if result["customValues"].get("_rinovaDeleted") is True:
+        raise HTTPException(410, "contact_deleted")
     from app.modules.contacts.api.router import PROFILE_COLUMNS, PROFILE_KEYS
 
     profile = c.execute(
@@ -687,7 +691,7 @@ class Workspace:
             changed_page = page_changed(area, offset, anchor, current_revision, live_pages=live_pages)
             if area == "inbox" and not offset and after_revision == current_revision:
                 return {"revision": current_revision, "unchanged": True}
-            where = ["1=1"]
+            where = ["COALESCE(JSON_VALUE(p.CustomValues,'$._rinovaDeleted'),'false')<>'true'"]
             params = []
             if area == "inbox" and not (
                 self.operational_channels and queue in {"remarketing_pending", "remarketing_origin"}

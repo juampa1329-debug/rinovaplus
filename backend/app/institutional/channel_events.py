@@ -432,6 +432,18 @@ def create_contact(c, settings, item, name, *, phone="", control_mode="human"):
     return contact, conversation
 
 
+def message_time(item, effect):
+    try:
+        seconds = float(effect["provider"].get("timestamp"))
+        if item["Channel"] in {"messenger", "instagram"}:
+            seconds /= 1000
+        if seconds < 0 or seconds > datetime.now(timezone.utc).timestamp() + 300:
+            raise ValueError()
+        return datetime.fromtimestamp(seconds, timezone.utc).replace(tzinfo=None)
+    except (ValueError, TypeError, OSError, OverflowError):
+        raise HTTPException(422, "provider_timestamp_invalid") from None
+
+
 def incoming(c, settings, item, effect):
     if not valid_external(effect["author"]):
         raise HTTPException(422, "provider_author_missing")
@@ -447,11 +459,14 @@ def incoming(c, settings, item, effect):
         effect["external"],
     ).fetchone():
         return
-    linked = one(
+    observed = message_time(item, effect)
+    from app.institutional.contact_lifecycle import retired_identity
+    retired = retired_identity(c, settings, integration, effect["author"], observed)
+    linked = retired or one(
         c,
         (
             "SELECT * FROM crm_channels2.ExternalId"
-            "entity WHERE InstitutionId=? AND Integ"
+            "entity WITH(UPDLOCK,HOLDLOCK) WHERE InstitutionId=? AND Integ"
             "rationId=? AND ExternalId=?"
         ),
         inst,
@@ -461,7 +476,7 @@ def incoming(c, settings, item, effect):
     user_id = effect.get("whatsapp_user_id")
     author = effect["author"]
     phone = author if item["Channel"] == "whatsapp" and author.isascii() and author.isdigit() else ""
-    if user_id:
+    if user_id and not retired:
         from app.institutional.whatsapp_aliases import matches, select
 
         linked = select(matches(c, inst, integration, effect), linked, author)
@@ -517,16 +532,6 @@ def incoming(c, settings, item, effect):
         edit_verified = bool(edited and len(targets(c, settings, linked["ConversationId"], integration,
                                                    linked["IdentityId"], edited["external"])) == 1)
         message_body = edited["text"] if edit_verified else "[edit]"
-    raw_time = effect["provider"].get("timestamp")
-    try:
-        seconds = float(raw_time)
-        if item["Channel"] in {"messenger", "instagram"}:
-            seconds /= 1000
-        if seconds < 0 or seconds > datetime.now(timezone.utc).timestamp() + 300:
-            raise ValueError()
-        observed = datetime.fromtimestamp(seconds, timezone.utc).replace(tzinfo=None)
-    except (ValueError, TypeError, OSError, OverflowError):
-        raise HTTPException(422, "provider_timestamp_invalid") from None
     message = str(uuid4())
     from app.institutional.comment_private import incoming_source
     comment_source = incoming_source(c, settings, item, effect["author"])
@@ -599,13 +604,13 @@ def incoming(c, settings, item, effect):
     replyable = replyable_message(item["Channel"], effect["provider"])
     if item["Channel"] == "whatsapp" and effect["provider"].get("type") == "edit":
         replyable = replyable and edit_verified
-    if replyable and not declined:
+    if replyable and not declined and not retired:
         from app.institutional.whatsapp_gemini import schedule
 
         schedule(c, settings, item, linked, message,
                  **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
                     and effect["provider"].get("type") == "unsupported" else {}))
-    if settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
+    if not retired and settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
         from app.institutional.campaign_runtime import observe_identity
 
         observe_identity(
@@ -617,7 +622,7 @@ def incoming(c, settings, item, effect):
             incoming_id=message,
         )
 
-    if getattr(settings, "postgres_deployment", False):
+    if not retired and getattr(settings, "postgres_deployment", False):
         from app.institutional.commercial_followup import observe
         canonical = one(c, "SELECT TargetContactId FROM crm_workspace.Merge WHERE SourceContactId=? AND Active=1", linked["ContactId"])
         observe(c, settings, canonical["TargetContactId"] if canonical else linked["ContactId"])

@@ -1,0 +1,57 @@
+{
+  "backend/app/institutional/contact_lifecycle.py": {
+    "mtime": 1796235967.9899106,
+    "ast_hash": "cde0952efd06650636469b30aad86169",
+    "semantic_hash": "cde0952efd06650636469b30aad86169"
+  },
+  "backend/app/institutional/channel_events.py": {
+    "mtime": 1796236068.0545528,
+    "ast_hash": "b5b402456830f5cbc6bce9491dd0445d",
+    "semantic_hash": "b5b402456830f5cbc6bce9491dd0445d"
+  },
+  "backend/app/institutional/channel_outbox.py": {
+    "mtime": 1796236068.078554,
+    "ast_hash": "6c7705f6671cb0bb88d5e98c2cbfe00d",
+    "semantic_hash": "6c7705f6671cb0bb88d5e98c2cbfe00d"
+  },
+  "backend/app/institutional/meta_history.py": {
+    "mtime": 1796236068.100552,
+    "ast_hash": "855e687808fbf854f3f02806beba765c",
+    "semantic_hash": "855e687808fbf854f3f02806beba765c"
+  },
+  "backend/app/institutional/whatsapp_aliases.py": {
+    "mtime": 1796236068.1715531,
+    "ast_hash": "e9c48b7616474a01bbb7201ec9247e4f",
+    "semantic_hash": "e9c48b7616474a01bbb7201ec9247e4f"
+  },
+  "backend/app/institutional/workspace.py": {
+    "mtime": 1796236068.198552,
+    "ast_hash": "4aa592a541c95b47c9139d63bf6924df",
+    "semantic_hash": "4aa592a541c95b47c9139d63bf6924df"
+  },
+  "backend/app/institutional/siie_records.py": {
+    "mtime": 1796236068.148554,
+    "ast_hash": "c585a87b5badd5980996d241dd5d36dd",
+    "semantic_hash": "c585a87b5badd5980996d241dd5d36dd"
+  },
+  "backend/tests/test_contact_lifecycle.py": {
+    "mtime": 1796235777.1570563,
+    "ast_hash": "f987f2cae38e3377a068d7b13eb97486",
+    "semantic_hash": "f987f2cae38e3377a068d7b13eb97486"
+  },
+  "frontend/src/institution/ContactDeletion.tsx": {
+    "mtime": 1796235996.0432386,
+    "ast_hash": "42522bb22cfcc85594ecd98db4353f9e",
+    "semantic_hash": "42522bb22cfcc85594ecd98db4353f9e"
+  },
+  "frontend/src/institution/ContactDeletion.test.tsx": {
+    "mtime": 1796235996.0672386,
+    "ast_hash": "d576736ae58abe5f174cfe60ef440fb8",
+    "semantic_hash": "d576736ae58abe5f174cfe60ef440fb8"
+  },
+  "docs/adaptation/CONTACT_LIFECYCLE_20261202.md": {
+    "mtime": 1796236183.7829244,
+    "ast_hash": "45583cc115a875e6fa11ed7ca8398192",
+    "semantic_hash": "45583cc115a875e6fa11ed7ca8398192"
+  }
+}
