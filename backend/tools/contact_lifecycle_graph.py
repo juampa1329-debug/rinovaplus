@@ -5,10 +5,22 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
+    "artifacts/live/service-reentry-prices-20261202.json",
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/service_resumption.py",
+    "backend/app/institutional/sales_context.py",
+    "backend/app/institutional/grounded_replies.py",
+    "backend/app/institutional/automatic_optout.py",
+    "backend/app/institutional/contact_preference.py",
+    "backend/app/institutional/whatsapp_gemini.py",
+    "backend/tests/test_service_resumption.py",
+    "backend/tests/test_current_interest_prices.py",
+    "frontend/src/institution/ContactPreference.tsx",
+    "frontend/src/institution/ContactPreference.test.tsx",
     "backend/app/institutional/contact_lifecycle.py",
     "backend/app/institutional/channel_events.py",
     "backend/app/institutional/channel_outbox.py",

@@ -25,9 +25,9 @@
     "semantic_hash": "e831d90c75b642ae4cfac446b9aabb15"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796245266.976478,
-    "ast_hash": "3388485334eb9f05ac040fea944d9fd7",
-    "semantic_hash": "3388485334eb9f05ac040fea944d9fd7"
+    "mtime": 1796251748.0336914,
+    "ast_hash": "81f62fa74b7ddbabcbaabc3fa6b11a2b",
+    "semantic_hash": "81f62fa74b7ddbabcbaabc3fa6b11a2b"
   },
   "backend/app/institutional/channel_workers.py": {
     "mtime": 1796228695.6790013,

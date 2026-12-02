@@ -130,6 +130,19 @@ def configure(c, settings):
                 detected = {"program_id": matched["program_id"], "candidates": [matched],
                             "status": "ad_program_mapping", "academic_confirmation": False,
                             "source_message_id": referral["source_message_id"], "sequence": referral["sequence"]}
+        # An imported/reviewed interest is a retrieval hint, not an academic
+        # assignment. Generic replies need it when no customer message names
+        # the program. Never override a newer explicit change/clarification or
+        # restore the old profile after a deliberate conversation reset.
+        if not detected and not suggested and not c.context_cutoff(conversation):
+            from app.institutional.sales_contact import contact
+            person = contact(c, conversation)
+            found = matches(programs, profiles, person.get("Interests") or "") if person else []
+            if found:
+                detected = {"program_id": found[0]["program_id"] if len(found) == 1 else None,
+                            "candidates": found, "status": "crm_interest_context",
+                            "academic_confirmation": False, "sequence": 0,
+                            "source": "current_canonical_crm_interest"}
         if not detected or not detected.get("program_id"):
             value = resolve(agents, stages, assignment, None, channel)
         else:

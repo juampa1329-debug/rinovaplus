@@ -1497,7 +1497,7 @@
       "label": "model_config()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L243",
+      "source_location": "L245",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1506,7 +1506,7 @@
       "label": "projection_model_binding()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L310",
+      "source_location": "L312",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1515,7 +1515,7 @@
       "label": "dispatch_authorized()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L326",
+      "source_location": "L328",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1524,7 +1524,7 @@
       "label": "reply_context()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L396",
+      "source_location": "L398",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1533,7 +1533,7 @@
       "label": "finish()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L494",
+      "source_location": "L496",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1542,7 +1542,7 @@
       "label": "Worker",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L540",
+      "source_location": "L542",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -1552,7 +1552,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L541",
+      "source_location": "L543",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1561,7 +1561,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L545",
+      "source_location": "L547",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1574,11 +1574,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_whatsapp_gemini_rationale_311",
+      "id": "backend_app_institutional_whatsapp_gemini_rationale_313",
       "label": "Refresh only our CRM routing evidence under the same write transaction. Saving…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L311",
+      "source_location": "L313",
       "_origin": "ast"
     },
     {
@@ -8514,7 +8514,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L243",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8524,7 +8524,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L310",
+      "source_location": "L312",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8534,7 +8534,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L326",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8544,7 +8544,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L396",
+      "source_location": "L398",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8554,7 +8554,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L494",
+      "source_location": "L496",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8564,7 +8564,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L540",
+      "source_location": "L542",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8574,7 +8574,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L541",
+      "source_location": "L543",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8584,7 +8584,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L545",
+      "source_location": "L547",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8628,7 +8628,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L318",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8639,7 +8639,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L370",
+      "source_location": "L372",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8650,7 +8650,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L374",
+      "source_location": "L376",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8661,7 +8661,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L381",
+      "source_location": "L383",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8672,7 +8672,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L568",
+      "source_location": "L570",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8683,7 +8683,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L597",
+      "source_location": "L599",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8694,7 +8694,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L600",
+      "source_location": "L602",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8705,7 +8705,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L665",
+      "source_location": "L667",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8716,7 +8716,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1096",
+      "source_location": "L1098",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8731,12 +8731,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_whatsapp_gemini_rationale_311",
+      "source": "backend_app_institutional_whatsapp_gemini_rationale_313",
       "target": "backend_app_institutional_whatsapp_gemini_projection_model_binding",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L311",
+      "source_location": "L313",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14586,7 +14586,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L328",
+      "source_location": "L330",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14597,7 +14597,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L390",
+      "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14608,7 +14608,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L489",
+      "source_location": "L491",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14619,7 +14619,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L908",
+      "source_location": "L910",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14905,7 +14905,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L488",
+      "source_location": "L490",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15279,7 +15279,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L329",
+      "source_location": "L331",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15290,7 +15290,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L491",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16302,7 +16302,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L238",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16314,7 +16314,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L257",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16326,7 +16326,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L267",
+      "source_location": "L269",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16338,7 +16338,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L322",
+      "source_location": "L324",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16350,7 +16350,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L343",
+      "source_location": "L345",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16362,7 +16362,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L684",
+      "source_location": "L686",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16374,7 +16374,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L808",
+      "source_location": "L810",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16386,7 +16386,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1028",
+      "source_location": "L1030",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16854,7 +16854,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L345",
+      "source_location": "L347",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16866,7 +16866,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L364",
+      "source_location": "L366",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16878,7 +16878,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16890,7 +16890,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L393",
+      "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16902,7 +16902,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L448",
+      "source_location": "L450",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16914,7 +16914,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L452",
+      "source_location": "L454",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16926,7 +16926,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L459",
+      "source_location": "L461",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16938,7 +16938,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L470",
+      "source_location": "L472",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16950,7 +16950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L491",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16962,7 +16962,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L491",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },

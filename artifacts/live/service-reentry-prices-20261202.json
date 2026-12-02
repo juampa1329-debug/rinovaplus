@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "scope": "service_reentry_and_price_context",
+  "backend_passed": 494,
+  "frontend_passed": 7,
+  "global_suite_green": false,
+  "native": {
+    "price_correction": "delivered",
+    "price_message_count": 1,
+    "price_sent_bogota": "2026-12-02T17:40:00-05:00",
+    "original_ai_restored": true,
+    "short_question_retrieval_after_deployment": "pending",
+    "reentry_active": "pending",
+    "reentry_reply": "pending"
+  },
+  "marketing_consent_changed": false,
+  "campaigns_reactivated": false,
+  "ddl": false,
+  "payments": 0,
+  "deployment": "pending",
+  "private_identifiers_included": false
+}

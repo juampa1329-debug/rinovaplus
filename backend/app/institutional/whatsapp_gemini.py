@@ -235,7 +235,9 @@ def source(c, settings, integration, data):
     if supported(settings):
         from app.institutional.contact_preference import blocked
         from app.institutional.workspace import primary
-        if blocked(c, settings, primary(c, str(context["ContactId"]))):
+        from app.institutional.service_resumption import allowed as service_allowed
+        if (blocked(c, settings, primary(c, str(context["ContactId"])))
+                and not service_allowed(c, settings, data["conversation"], data["identity"])):
             raise HTTPException(409, "contact_opted_out")
     return item, context, budget
 

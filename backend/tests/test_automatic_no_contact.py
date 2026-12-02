@@ -150,7 +150,7 @@ def test_idle_history_reconciliation_is_bounded_and_throttled(monkeypatch):
  tx=Mock(side_effect=lambda *a,**kw:nullcontext(None));monkeypatch.setattr(store,'transaction',tx)
  worker=target.Reconciler(settings)
  assert worker.once() is False and worker.once() is False
- assert reads.call_count==2 and tx.call_args.kwargs=={'anonymous':True}
+ assert reads.call_count==3 and tx.call_args.kwargs=={'anonymous':True}
 
 
 def test_unavailable_history_is_throttled_without_disabling_immediate_optouts(monkeypatch):
@@ -191,12 +191,13 @@ def test_existing_recorded_optout_finishes_closure_only_after_live_authority_che
   return {'ContactId':contact} if 'b.ContactId' in sql else None
  monkeypatch.setattr(target.db,'one',one)
  monkeypatch.setattr(contact_preference,'blocked',lambda *a:still_blocked)
+ from app.institutional import service_resumption
+ closure=Mock();monkeypatch.setattr(service_resumption,'close_unrequested',closure)
  from app.institutional import store
  tx=Mock(side_effect=lambda *a,**kw:nullcontext(None));monkeypatch.setattr(store,'transaction',tx)
  assert target.Reconciler(settings).once() is still_blocked
  assert tx.call_args.args[1] is True
- assert apply.called is still_blocked
+ assert closure.called is still_blocked and not apply.called
  if still_blocked:
-  assert apply.call_args.kwargs['source']=='recorded_no_contact_recovery'
-  assert apply.call_args.kwargs['proof']=={'authority':'existing_persisted_no_contact'}
+  assert closure.call_args.args[-1]==contact
  assert len(queries)==2 and "v.State<>'closed'" in queries[1]

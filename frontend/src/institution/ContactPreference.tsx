@@ -4,7 +4,7 @@ import { useResource } from "./Settings";
 import { useInstitution, useIntent, useTask } from "./api";
 
 export function ContactPreference({ id }: { id: string }) {
-  const data = useResource<{ no_contact: boolean }>(
+  const data = useResource<{ no_contact: boolean; service_resumed?: boolean }>(
     `workspace/contact-preference/${encodeURIComponent(id)}`,
   );
   const { session, call } = useInstitution(),
@@ -19,9 +19,10 @@ export function ContactPreference({ id }: { id: string }) {
   if (!data.value) return <p>Consultando preferencia de contacto…</p>;
   return data.value.no_contact ? (
     <Notice>
-      <Badge>No contactar</Badge> Esta persona pidió no recibir mensajes. Se
-      excluye de campañas y seguimientos. Una nueva autorización debe quedar
-      registrada antes de retomarlos.
+      <Badge>Sin campañas ni seguimientos</Badge>{" "}
+      {data.value.service_resumed
+        ? "Atención reabierta por una nueva consulta del contacto. Su solicitud de no recibir campañas ni seguimientos sigue vigente."
+        : "Esta persona pidió no recibir mensajes. Una nueva consulta puede reabrir la atención; las campañas y los seguimientos requieren una autorización independiente."}
     </Notice>
   ) : (
     <>

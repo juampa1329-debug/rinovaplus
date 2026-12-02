@@ -69,8 +69,8 @@ def store(monkeypatch):
                 data.threads[0]["Epoch"] += 1
             elif sql.startswith("INSERT crm_channels2.ExternalIdentity"):
                 data.identities.append(dict(zip(("InstitutionId", "IdentityId", "IntegrationId", "ExternalId", "ContactId", "ConversationId"), params)))
-            elif sql.startswith("SELECT 1 FROM crm.Conversation WHERE ConversationId="):
-                self.value = (1,) if any(v["ConversationId"] == params[0] and v["ContactId"] == params[1] for v in data.identities) else None
+            elif sql.startswith("SELECT 1,State FROM crm.Conversation WHERE ConversationId="):
+                self.value = (1, "open") if any(v["ConversationId"] == params[0] and v["ContactId"] == params[1] for v in data.identities) else None
             elif sql.startswith("INSERT crm.Message("):
                 data.messages.append({"id": params[0], "conversation": params[1], "body": params[2]})
             return self

@@ -5,9 +5,9 @@
     "semantic_hash": "cde0952efd06650636469b30aad86169"
   },
   "backend/app/institutional/channel_events.py": {
-    "mtime": 1796236068.0545528,
-    "ast_hash": "b5b402456830f5cbc6bce9491dd0445d",
-    "semantic_hash": "b5b402456830f5cbc6bce9491dd0445d"
+    "mtime": 1796251747.5706916,
+    "ast_hash": "8fa5f56b930f02a6e79dcdab7cd8e35d",
+    "semantic_hash": "8fa5f56b930f02a6e79dcdab7cd8e35d"
   },
   "backend/app/institutional/channel_outbox.py": {
     "mtime": 1796236068.078554,
@@ -35,9 +35,9 @@
     "semantic_hash": "c585a87b5badd5980996d241dd5d36dd"
   },
   "backend/tests/test_contact_lifecycle.py": {
-    "mtime": 1796237071.854219,
-    "ast_hash": "483efc1736931411366788cd8045b1a3",
-    "semantic_hash": "483efc1736931411366788cd8045b1a3"
+    "mtime": 1796252250.054862,
+    "ast_hash": "db645df59675da18e7cfb67130119950",
+    "semantic_hash": "db645df59675da18e7cfb67130119950"
   },
   "frontend/src/institution/ContactDeletion.tsx": {
     "mtime": 1796235996.0432386,
@@ -58,5 +58,65 @@
     "mtime": 1796244570.1657329,
     "ast_hash": "f6ed2c68fd7dcdcc607fb742453f8126",
     "semantic_hash": "f6ed2c68fd7dcdcc607fb742453f8126"
+  },
+  "backend/app/institutional/service_resumption.py": {
+    "mtime": 1796252249.5487816,
+    "ast_hash": "72cfb2e7a83a845b89062ade09150187",
+    "semantic_hash": "72cfb2e7a83a845b89062ade09150187"
+  },
+  "backend/app/institutional/sales_context.py": {
+    "mtime": 1796251630.8913383,
+    "ast_hash": "438e767625b763fd480a88549d551375",
+    "semantic_hash": "438e767625b763fd480a88549d551375"
+  },
+  "backend/app/institutional/grounded_replies.py": {
+    "mtime": 1796251631.3851945,
+    "ast_hash": "9ca6c5ba34d0a8f63289ed3cddc36858",
+    "semantic_hash": "9ca6c5ba34d0a8f63289ed3cddc36858"
+  },
+  "backend/app/institutional/automatic_optout.py": {
+    "mtime": 1796252017.75486,
+    "ast_hash": "20339d49f7feb12f02feaeae6053cb06",
+    "semantic_hash": "20339d49f7feb12f02feaeae6053cb06"
+  },
+  "backend/app/institutional/contact_preference.py": {
+    "mtime": 1796251694.2530537,
+    "ast_hash": "d1124dd1fcf4552acad42ca75a3baf3b",
+    "semantic_hash": "d1124dd1fcf4552acad42ca75a3baf3b"
+  },
+  "backend/app/institutional/whatsapp_gemini.py": {
+    "mtime": 1796251748.0336914,
+    "ast_hash": "81f62fa74b7ddbabcbaabc3fa6b11a2b",
+    "semantic_hash": "81f62fa74b7ddbabcbaabc3fa6b11a2b"
+  },
+  "backend/tests/test_service_resumption.py": {
+    "mtime": 1796252116.8186388,
+    "ast_hash": "1b70b22a7470464d156519a9e70314eb",
+    "semantic_hash": "1b70b22a7470464d156519a9e70314eb"
+  },
+  "backend/tests/test_current_interest_prices.py": {
+    "mtime": 1796251906.3236036,
+    "ast_hash": "1c4c82f4141c0220ed6f3e4c9b87f3b9",
+    "semantic_hash": "1c4c82f4141c0220ed6f3e4c9b87f3b9"
+  },
+  "frontend/src/institution/ContactPreference.tsx": {
+    "mtime": 1796252193.9335282,
+    "ast_hash": "d0d14388c7221160ce4b1f8393a42a3e",
+    "semantic_hash": "d0d14388c7221160ce4b1f8393a42a3e"
+  },
+  "frontend/src/institution/ContactPreference.test.tsx": {
+    "mtime": 1796252193.9504824,
+    "ast_hash": "bdde32a32eae530c539c0975edf39957",
+    "semantic_hash": "bdde32a32eae530c539c0975edf39957"
+  },
+  "artifacts/live/service-reentry-prices-20261202.json": {
+    "mtime": 1796252327.7041554,
+    "ast_hash": "51253f80433c153c94df1d0d2ed56303",
+    "semantic_hash": "51253f80433c153c94df1d0d2ed56303"
+  },
+  "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
+    "mtime": 1796252327.7041554,
+    "ast_hash": "e977860a2c609ac365b40034ddaa45d8",
+    "semantic_hash": "e977860a2c609ac365b40034ddaa45d8"
   }
 }

@@ -1,12 +1,16 @@
 {
-  "graph_sha256": "7a1400b5c1c6419c1728bc8969622c6abc73f4a8b3834877a0f7ca01274c0724",
+  "graph_sha256": "5ee4fd5ec162bd206b1f941c87bde2035a34f27272e889fad7037f11c10958da",
   "scope_sources": [
+    "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
+    "artifacts/live/service-reentry-prices-20261202.json",
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
     "artifacts/live/contact-lifecycle-20261202.json"
   ],
   "nodes": [
     "contact_lifecycle_0",
-    "contact_lifecycle_1"
+    "contact_lifecycle_1",
+    "contact_lifecycle_2",
+    "contact_lifecycle_3"
   ],
   "complete": true,
   "note": "Provenance only; not CRM memory or proof of live deletion."

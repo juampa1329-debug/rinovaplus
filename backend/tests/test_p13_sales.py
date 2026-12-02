@@ -188,7 +188,7 @@ def test_private_memory_does_not_reach_public_comment_prompt(monkeypatch):
 def test_commercial_risk_filter_keeps_bound_current_conversation_and_valid_sql(monkeypatch, level):
     from app.institutional import workspace
     from app.institutional.postgres_dialect import postgres_sql
-    from app.institutional.workspace_policy import layout
+    from app.institutional.operations_policy import layout
     from pglast import parse_sql
     class Captured(Exception):
         pass

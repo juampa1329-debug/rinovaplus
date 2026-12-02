@@ -512,7 +512,7 @@ def incoming(c, settings, item, effect):
             conversation,
         )
     valid = c.execute(
-        ("SELECT 1 FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
+        ("SELECT 1,State FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
         linked["ConversationId"],
         linked["ContactId"],
     ).fetchone()
@@ -605,6 +605,13 @@ def incoming(c, settings, item, effect):
     if item["Channel"] == "whatsapp" and effect["provider"].get("type") == "edit":
         replyable = replyable and edit_verified
     if replyable and not declined and not retired:
+        # Reopening service is distinct from consenting to another campaign.
+        # Reactions, edits, echoes and unsupported/history imports cannot do it.
+        kind = effect["provider"].get("type")
+        if (len(valid) > 1 and valid[1] == "closed"
+                and (item["Channel"] != "whatsapp" or kind in {"text", "button", "interactive", "audio", "image"})):
+            from app.institutional.service_resumption import receive as resume_service
+            resume_service(c, settings, linked["IdentityId"], message)
         from app.institutional.whatsapp_gemini import schedule
 
         schedule(c, settings, item, linked, message,

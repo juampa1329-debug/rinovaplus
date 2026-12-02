@@ -89,26 +89,28 @@ class Reconciler:
                 "ORDER BY e.CreatedAt,e.EventId", db.institution(self.settings))
             if not request:
                 from app.institutional.contact_preference import suppression_query
+                from app.institutional.service_resumption import active_sql
                 query, params = suppression_query(self.settings)
                 recorded = db.one(c, "SELECT TOP(1) b.ContactId FROM (" + query + ") b "
                     "JOIN crm.Conversation v ON 1=1 LEFT JOIN crm_workspace.Merge g "
                     "ON g.SourceContactId=v.ContactId AND g.Active=1 "
                     "WHERE COALESCE(g.TargetContactId,v.ContactId)=b.ContactId AND v.State<>'closed' "
-                    "ORDER BY v.UpdatedAt,v.ConversationId", *params)
+                    "AND NOT " + active_sql() + " ORDER BY v.UpdatedAt,v.ConversationId",
+                    *params, db.institution(self.settings))
         if not request:
             if not recorded:
-                return False
+                from app.institutional.service_resumption import resume_pending
+                return resume_pending(self.settings)
             # Existing suppression is already authoritative across channels.
             # Finish its missing closure without inventing a customer message.
-            from app.institutional.contact_preference import apply_no_contact, blocked
+            from app.institutional.contact_preference import blocked
+            from app.institutional.service_resumption import close_unrequested
             from app.institutional.workspace import primary
             with transaction(self.settings, True, anonymous=True) as c:
                 contact = primary(c, db.uid(str(recorded["ContactId"])))
                 if not blocked(c, self.settings, contact):
                     return False
-                apply_no_contact(c, self.settings, contact, contact,
-                    "Completar cierre de una solicitud de No contactar ya registrada.",
-                    source="recorded_no_contact_recovery", proof={"authority": "existing_persisted_no_contact"})
+                close_unrequested(c, self.settings, contact)
             self.next_check = 0
             return True
         with transaction(self.settings, True, anonymous=True) as c:

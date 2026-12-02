@@ -8,6 +8,50 @@ from app.institutional import agent_catalog, grounded_replies as replies
 from app.modules.agents.skill_policy import for_turn, project_facts
 
 
+@pytest.mark.parametrize("customer,reset,expected", [
+    ("cual es el valor", 0, 1),
+    ("YA TERMINE", 0, 1),
+    ("cual es el valor", 9, None),
+    ("ahora quiero Software", 0, 2),
+    ("quiero otro programa", 0, None),
+])
+def test_crm_interest_recovers_short_question_without_overriding_change_or_reset(monkeypatch, customer, reset, expected):
+    from uuid import uuid4
+    from app.institutional import sales_context, sales_contact, masterclass_interests, broadcast_conversation, sales_referrals, conversation_scope
+    programs = [{"program_id": 1, "name": "PRE-ICFES CBN · Alta Competencia", "schedule": "G2", "school": "PRE-ICFES"},
+                {"program_id": 2, "name": "Desarrollo de Software", "schedule": "Diurna", "school": "TIC"}]
+    monkeypatch.setattr(sales_context, "catalog_data", lambda *_: (programs, {}))
+    monkeypatch.setattr(sales_context, "history", lambda *_: [{"Direction": "incoming", "Body": customer, "Sequence": 10, "MessageId": str(uuid4())}])
+    monkeypatch.setattr(sales_contact, "contact", lambda *_: {"Interests": programs[0]["name"]})
+    monkeypatch.setattr(masterclass_interests, "orientation", lambda *_: None)
+    monkeypatch.setattr(broadcast_conversation, "origin", lambda *_: None)
+    monkeypatch.setattr(sales_referrals, "origin", lambda *_: None)
+    monkeypatch.setattr(conversation_scope, "configure", lambda c, s: setattr(c, "context_cutoff", lambda _: reset))
+    monkeypatch.setattr(sales_context, "resolve", lambda *a: {"binding": "server", "context": a[3]})
+    c = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchval=lambda: 10))
+    settings = SimpleNamespace()
+    sales_context.configure(c, settings)
+    guide = {"level": "guide", "state": "active", "enabled": True, "configuration": {"sales_routing_enabled": True}}
+    selected = c.agent_commercial_resolution({"guide": guide}, {}, {}, "whatsapp", str(uuid4()))
+    interest = selected.get("commercial_interest") or {}
+    assert interest.get("program_id") == expected
+    if expected == 1:
+        assert interest["status"] == "crm_interest_context" and interest["academic_confirmation"] is False
+        monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+        monkeypatch.setattr(replies, "search", lambda *_: [])
+        monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+        monkeypatch.setattr(replies, "rows", lambda *_: [])
+        def retrieve(_c, query, program):
+            assert program == 1 and "PRE-ICFES" in query
+            return {"material": {"selected_program": {"program_id": 1, "commercial": {
+                "price_cop": 800000, "financial_plans": [{"initial_payment_cop": 220000, "total_cop": 880000}],
+            }}}}
+        monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=retrieve))
+        selected["configuration"] = {}
+        result = replies.context(None, settings, "cual es el valor", conversation="own", selection=selected)
+        assert json.loads(result["query"])["catalogo"]["selected_program"]["commercial"]["price_cop"] == 800000
+
+
 @pytest.mark.parametrize("current,old,question", [
     ("INGLÉS", "", "Ver plan de pagos"),
     ("INGLÉS", "", "Diurna"),

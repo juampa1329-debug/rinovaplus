@@ -161,7 +161,9 @@ def install(app, s):
             contact = db.uid(contact_id)
             if not c.execute("SELECT 1 FROM crm.Contact WHERE ContactId=?", contact).fetchone():
                 raise HTTPException(404, "contact_not_found")
-            return {"no_contact": blocked(c, s, contact), "read_only": True,
+            suppressed = blocked(c, s, contact)
+            from app.institutional.service_resumption import contact_active
+            return {"no_contact": suppressed, "service_resumed": suppressed and contact_active(c, s, contact), "read_only": True,
                     "scope": "canonical_contact", "marketing_consent_unchanged": True}
 
 
