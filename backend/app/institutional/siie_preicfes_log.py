@@ -18,7 +18,7 @@ trace = ContextVar("siie_preicfes_trace", default=None)
 
 KINDS = frozenset({
     "registration", "binding", "plans", "assign", "order", "operation", "pdf",
-    "payment", "existing_order", "reconcile", "review_order", "prepare", "webhook",
+    "payment", "existing_order", "reconcile", "review_order", "prepare", "webhook", "agent",
 })
 STAGES = frozenset({
     "service_started", "service_failed", "service_completed", "intent_saved",
@@ -34,6 +34,7 @@ FAILURES = frozenset({
     "response_invalid", "transport_failed", "operation_not_found", "signature_rejected", "token_rejected",
 })
 CODES = frozenset({
+    "ai_processing_deadline", "siie_agent_existing_plan_review", "siie_agent_registration_ambiguous",
     "operation_conflict", "revision_conflict", "siie_base_url_invalid",
     "siie_credential_invalid", "siie_credential_unavailable", "siie_environment_changed",
     "siie_environment_refresh_required", "siie_registration_rate_limited",

@@ -3,6 +3,7 @@ import { Button, Field, Notice } from "../shared/ui";
 import { institutionHeaders } from "../shared/institutionSession";
 import { siieHeaders, type SiieEnvironment } from "../shared/siieEnvironment";
 import { useInstitution, useTask } from "./api";
+import { SiieAutomation } from "./SiieAutomation";
 
 type Installment = {
   installmentId: number;
@@ -224,6 +225,7 @@ export function SiiePreicfes({
           onChange={(e) => setResume(e.target.value)}
         />
       </div>
+      <SiieAutomation environment={environment} event={event} />
       <label>
         <input
           type="checkbox"

@@ -17,6 +17,8 @@ REGISTRATION_POLICY = (
     "el formulario no aprueba el plan, confirma pagos, reserva un cupo ni acredita una matrícula. "
     "Si pide ayuda, consulta las fuentes inscripcion_ayuda y explica sólo el paso pertinente. "
     "Los datos y documentos se completan directamente en el sitio oficial, no se solicitan por este chat. "
+    "Excepción acotada: el backend de preparación PRE-ICFES puede pedir el tipo y número de documento "
+    "para vincular una inscripción recibida con el remitente de WhatsApp; no lo repitas ni solicites fotos u otros datos. "
     "No afirmes que lo llenaste, enviaste o que ya se confirmó una inscripción sin evidencia del sistema. "
     "Si ya compartiste el formulario, continúa desde ese trámite y sus dificultades; no reinicies una "
     "promoción o presentación general. Si confirmó interés, concreta el siguiente paso solicitado. "

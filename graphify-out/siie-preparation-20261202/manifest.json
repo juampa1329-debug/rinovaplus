@@ -1,0 +1,77 @@
+{
+  "backend/app/institutional/siie_onboarding.py": {
+    "mtime": 1796231576.6038215,
+    "ast_hash": "a99b063ad6c64ab86a0961d7ab1b7ec1",
+    "semantic_hash": "a99b063ad6c64ab86a0961d7ab1b7ec1"
+  },
+  "backend/app/institutional/siie_agent.py": {
+    "mtime": 1796231359.1940305,
+    "ast_hash": "6d57dfa8e3b9631cc7faa595854d7ac1",
+    "semantic_hash": "6d57dfa8e3b9631cc7faa595854d7ac1"
+  },
+  "backend/app/institutional/siie_preicfes.py": {
+    "mtime": 1796229857.7300477,
+    "ast_hash": "0552a7a5a3a79458561e4c76682d7363",
+    "semantic_hash": "0552a7a5a3a79458561e4c76682d7363"
+  },
+  "backend/app/institutional/siie_webhook.py": {
+    "mtime": 1796228951.7928011,
+    "ast_hash": "9c8389ef92d2c1bb6f1e8e2edfb2ccdc",
+    "semantic_hash": "9c8389ef92d2c1bb6f1e8e2edfb2ccdc"
+  },
+  "backend/app/institutional/siie_classification.py": {
+    "mtime": 1796231432.1396475,
+    "ast_hash": "e831d90c75b642ae4cfac446b9aabb15",
+    "semantic_hash": "e831d90c75b642ae4cfac446b9aabb15"
+  },
+  "backend/app/institutional/whatsapp_gemini.py": {
+    "mtime": 1796231360.1470308,
+    "ast_hash": "f98b2c08269149788e2599213e407780",
+    "semantic_hash": "f98b2c08269149788e2599213e407780"
+  },
+  "backend/app/institutional/channel_workers.py": {
+    "mtime": 1796228695.6790013,
+    "ast_hash": "9fb476f10f6b6a7b8f4982c166e90137",
+    "semantic_hash": "9fb476f10f6b6a7b8f4982c166e90137"
+  },
+  "backend/app/institutional/diagnostics.py": {
+    "mtime": 1796231469.241326,
+    "ast_hash": "9ae3e16e2fa777c061b3265f60e8f487",
+    "semantic_hash": "9ae3e16e2fa777c061b3265f60e8f487"
+  },
+  "backend/tests/test_siie_onboarding.py": {
+    "mtime": 1796231800.093981,
+    "ast_hash": "65a25ad10c39aa9884232cbc529c8a3f",
+    "semantic_hash": "65a25ad10c39aa9884232cbc529c8a3f"
+  },
+  "backend/tests/test_siie_agent.py": {
+    "mtime": 1796231519.7803826,
+    "ast_hash": "47befb4b6199d7ebb842ef69e769e65a",
+    "semantic_hash": "47befb4b6199d7ebb842ef69e769e65a"
+  },
+  "frontend/src/institution/SiieAutomation.tsx": {
+    "mtime": 1796231598.180787,
+    "ast_hash": "2b9f47d5c94729cdac6339766b33c465",
+    "semantic_hash": "2b9f47d5c94729cdac6339766b33c465"
+  },
+  "frontend/src/institution/SiieIdentification.tsx": {
+    "mtime": 1796231598.2097852,
+    "ast_hash": "8ab399c7b679303bf27f7779d5459155",
+    "semantic_hash": "8ab399c7b679303bf27f7779d5459155"
+  },
+  "artifacts/live/preicfes-automatic-preparation-20261202.json": {
+    "mtime": 1796231846.5038848,
+    "ast_hash": "09192872ab48f083ed149d884108fa37",
+    "semantic_hash": "09192872ab48f083ed149d884108fa37"
+  },
+  "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
+    "mtime": 1796231750.827196,
+    "ast_hash": "c126aef475b82e09074a2f7068b50315",
+    "semantic_hash": "c126aef475b82e09074a2f7068b50315"
+  },
+  "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
+    "mtime": 1796231750.3511963,
+    "ast_hash": "2054341aec8e8996619edcbcbb1560fe",
+    "semantic_hash": "2054341aec8e8996619edcbcbb1560fe"
+  }
+}

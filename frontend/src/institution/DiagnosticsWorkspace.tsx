@@ -28,6 +28,7 @@ type Entry = {
   handoff_task_created?: boolean;
   campaign_entry_context?: boolean;
   masterclass_context?: boolean;
+  siie_tool_error_code?: string | null;
   attempt_count?: number;
   provider_error?: { http_status?: number; provider_code?: number; provider_subcode?: number };
   social_intent?: string;
@@ -218,6 +219,7 @@ export function DiagnosticsWorkspace() {
                   {item.own_projection_context_refreshed && <p>La ficha se actualizó y la autorización quedó ligada a esa misma versión, dentro de la transacción.</p>}
                   {item.own_projection_binding_refreshed && <p>Se actualizó el interés declarado conservando el mismo agente, modelo y permisos de respuesta.</p>}
                   {item.handoff_task_created && <p>Se creó una tarea prioritaria en CRM para atender esta derivación. Esto no acredita un mensaje enviado.</p>}
+                  {item.siie_tool_error_code && <p>Trámite PRE-ICFES detenido: {item.siie_tool_error_code}. Consulta su operación guardada antes de repetir una emisión.</p>}
                   {item.attempts?.map((a, i) => (
                     <p key={i}>
                       {a.provider} · {a.model} · {a.state} {a.code}

@@ -1,0 +1,161 @@
+import { useState } from "react";
+import { Button } from "../shared/ui";
+import type { SiieEnvironment } from "../shared/siieEnvironment";
+import { useInstitution, useTask } from "./api";
+
+type Policy = {
+  environment: SiieEnvironment;
+  revision: number;
+  enabled: boolean;
+};
+type Job = { id: string; state: string; event_id?: string; code?: string };
+const prefix = "siie-registration/preicfes/automation";
+const labels: Record<string, string> = {
+  pending: "Pendiente de preparar",
+  running: "Verificando en SIIE",
+  identity_requested: "Esperando documento en WhatsApp",
+  identity_mismatch: "Documento por verificar",
+  retry: "Reintentando consulta segura",
+  ready: "Opciones de pago en cola",
+  completed: "Opciones de pago entregadas",
+  review_required: "Requiere revisión de Admisiones",
+};
+
+export function SiieAutomation({
+  environment,
+  event,
+}: {
+  environment?: SiieEnvironment | null;
+  event: string;
+}) {
+  const { call, session } = useInstitution();
+  const task = useTask();
+  const [policy, setPolicy] = useState<Policy | null>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [reviewed, setReviewed] = useState(false);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const permitted = session.actions.includes("settings.webhooks.write");
+  const current =
+    !!environment &&
+    policy?.environment.fingerprint === environment.fingerprint;
+  const refresh = async () => {
+    const [value, list] = await Promise.all([
+      call<Policy>(`${prefix}/policy`),
+      call<{ items: Job[] }>(`${prefix}/events`),
+    ]);
+    setPolicy(value);
+    setEnabled(value.enabled);
+    setReviewed(false);
+    setJobs(list.items);
+  };
+  return (
+    <fieldset aria-label="Preparación automática de PRE-ICFES">
+      <legend>Preparación automática de PRE-ICFES</legend>
+      <p>
+        La política se guarda sólo para el entorno mostrado. Test y Producción
+        tienen autorizaciones independientes.
+      </p>
+      <p>
+        Desde un evento nuevo, verifica la inscripción, solicita el documento al
+        remitente de WhatsApp y prepara el vínculo. La elección financiada
+        entrega el volante del abono; contado entrega la cuota única. La
+        pasarela permanece apagada.
+      </p>
+      {task.notices}
+      <Button
+        variant="secondary"
+        disabled={task.busy || !environment}
+        onClick={() => void task.run(refresh)}
+      >
+        Consultar automatización y pendientes
+      </Button>
+      {policy && (
+        <>
+          <p>
+            Origen: {policy.environment.base_url} · Política guardada:{" "}
+            {policy.enabled ? "Habilitada" : "Desactivada"}
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              checked={enabled}
+              disabled={!permitted || !current || task.busy}
+              onChange={(e) => setEnabled(e.target.checked)}
+            />{" "}
+            Preparar automáticamente las inscripciones nuevas de PRE-ICFES
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={reviewed}
+              disabled={!permitted || !current || task.busy}
+              onChange={(e) => setReviewed(e.target.checked)}
+            />{" "}
+            He revisado el entorno y autorizo este alcance. Identidad, Humano,
+            No contactar y el interruptor de escrituras siguen siendo
+            obligatorios.
+          </label>
+          <Button
+            disabled={
+              !permitted ||
+              !current ||
+              !reviewed ||
+              task.busy ||
+              enabled === policy.enabled
+            }
+            onClick={() =>
+              void task.run(async () => {
+                await call(`${prefix}/policy`, "POST", {
+                  revision: policy.revision,
+                  environment,
+                  enabled,
+                  reviewed: true,
+                });
+                await refresh();
+              })
+            }
+          >
+            Guardar política de automatización
+          </Button>
+          <p>
+            Para continuar un recibo anterior, coloca su referencia en «Evento
+            recibido de SIIE». Esta acción incorpora sólo ese recibo; conserva
+            los trabajos y las operaciones que ya existan.
+          </p>
+          <Button
+            variant="secondary"
+            disabled={
+              !permitted ||
+              !current ||
+              !policy.enabled ||
+              !reviewed ||
+              !event ||
+              task.busy
+            }
+            onClick={() =>
+              void task.run(async () => {
+                await call(`${prefix}/events`, "POST", {
+                  event_id: event,
+                  environment,
+                  reviewed: true,
+                });
+                await refresh();
+              })
+            }
+          >
+            Continuar automáticamente el recibo seleccionado
+          </Button>
+          <ul aria-label="Trámites de preparación automática">
+            {jobs.map((job) => (
+              <li key={job.id}>
+                {labels[job.state] ?? "Estado por revisar"} ·{" "}
+                {job.event_id ?? job.id}
+                {job.code && " · Revisar el diagnóstico del trámite"}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </fieldset>
+  );
+}

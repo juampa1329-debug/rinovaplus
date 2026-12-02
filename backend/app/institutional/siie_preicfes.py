@@ -463,6 +463,9 @@ class Finance:
 
 
 def install(app, settings):
+    # Fixed automation routes must precede the historic /{identity}/{kind} route.
+    from app.institutional.siie_onboarding import install as install_onboarding
+    install_onboarding(app, settings)
     service=Finance(settings)
     @app.get(PREFIX)
     def recent(offset:int=0):

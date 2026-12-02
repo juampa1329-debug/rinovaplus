@@ -25,6 +25,7 @@ class Workers:
         self.thread = None
         self.gemini_thread = None
         self.email_thread = None
+        self.siie_thread = None
         from app.institutional.operations import Pulse
 
         if getattr(settings, "postgres_profile", False) and not getattr(settings, "postgres_deployment", False):
@@ -66,6 +67,10 @@ class Workers:
         if email_enabled(self.settings):
             self.email_thread = threading.Thread(target=self.run_email, name="rinova-email-notifications", daemon=True)
             self.email_thread.start()
+        from app.institutional.siie_environment import configured
+        if configured() and self.settings.ticket.get("version") == "cbn-institutional-operations-p11-v1":
+            self.siie_thread = threading.Thread(target=self.run_siie, name="rinova-siie-preparation", daemon=True)
+            self.siie_thread.start()
 
     def stop(self):
         self.stop_event.set()
@@ -79,6 +84,22 @@ class Workers:
             thread.join(timeout=45)
         if self.email_thread:
             self.email_thread.join(timeout=45)
+        if self.siie_thread:
+            self.siie_thread.join(timeout=45)
+
+    def run_siie(self):
+        from app.institutional.siie_onboarding import Worker
+        worker = Worker(self.settings)
+        while not self.stop_event.is_set():
+            try:
+                worked = worker.once()
+                if worked:
+                    self.dispatch_wake.set()
+                delay = 3 if worked else 10
+            except Exception:
+                logger.warning("siie_preparation_worker_retry_required")
+                delay = 15
+            self.stop_event.wait(delay)
 
     def run_queue(self, wake, consume):
         while not self.stop_event.is_set():

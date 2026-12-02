@@ -145,6 +145,32 @@ def test_existing_plan_cannot_be_changed_by_model_or_new_request(tool):
     assert tool.calls.count(("POST", "Plan.aspx")) == 1
 
 
+@pytest.mark.parametrize("mode,label", [("CONTADO", "cuota única de contado"), ("FINANCIADO", "abono inicial")])
+def test_assignment_confirmation_names_the_selected_payment(mode, label):
+    assert label in agent.assignment_question(mode)
+    assert "primera cuota" not in agent.assignment_question(mode)
+
+
+@pytest.mark.parametrize("body", ["Sí me gustaría pagar de contado", "Me gustaría pagar de contado", "Quiero pagar de contado"])
+def test_natural_cash_choices_are_unambiguous(body):
+    assert agent.explicit_mode(body, "CONTADO")
+    assert not agent.explicit_mode(body + " si hay descuento", "CONTADO")
+
+
+@pytest.mark.parametrize("code", ["siie_finance_expired", "ai_processing_deadline", "siie_registration_writes_disabled"])
+def test_local_preflight_error_is_retained_without_claiming_siie_rejected(caplog, code):
+    from app.institutional.diagnostics import projection
+    safe, text = agent.tool_failure(HTTPException(409, code), "enviar_volante")
+    assert safe == code
+    assert "confirmación válida de SIIE" not in text
+    assert projection(json.dumps({"siie_tool_error_code": code}))["siie_tool_error_code"] == code
+    assert code in caplog.text
+    safe, _ = agent.tool_failure(HTTPException(502, "PRIVATE_RECEIVED_VALUE"), "enviar_volante")
+    assert safe == "siie_finance_unavailable"
+    assert "PRIVATE_RECEIVED_VALUE" not in caplog.text
+    assert projection(json.dumps({"siie_tool_error_code": {"unexpected": "value"}}))["siie_tool_error_code"] is None
+
+
 def test_expired_binding_requires_review_without_automatic_renewal(tool):
     tool.store["sf", tool.id]["private"]["binding"]["expiresAtUtc"] = (
         "2000-01-01T00:00:00Z"

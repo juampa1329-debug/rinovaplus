@@ -1,4 +1,5 @@
 import { ContactPreference } from "./ContactPreference";
+import { SiieIdentification } from "./SiieIdentification";
 import { NoContactList } from "./NoContactList";
 import { contactConflicts, rebaseReviewedContact } from "./contactEditing";
 import {
@@ -1275,6 +1276,7 @@ function ContactEditor({
     >
       <h2>{create ? "Nuevo contacto" : "Ficha del contacto"}</h2>
       {!create && <ContactPreference key={client.id} id={client.id} />}
+      {!create && <SiieIdentification key={`siie-identification-${client.id}`} id={client.id} />}
       {!create && (
         <CommercialFollowupCard key={`progress-${client.id}`} id={client.id} />
       )}

@@ -1,0 +1,74 @@
+"""Offline provenance of PRE-ICFES preparation, not CRM memory or acceptance."""
+
+import argparse
+import json
+
+import conversation_continuity_graph as graph
+
+DOCUMENTS = (
+    "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
+    "docs/adaptation/P26_PREICFES_PRODUCTION.md",
+    "artifacts/live/preicfes-automatic-preparation-20261202.json",
+)
+CODE = (
+    "backend/app/institutional/siie_onboarding.py",
+    "backend/app/institutional/siie_agent.py",
+    "backend/app/institutional/siie_preicfes.py",
+    "backend/app/institutional/siie_webhook.py",
+    "backend/app/institutional/siie_classification.py",
+    "backend/app/institutional/whatsapp_gemini.py",
+    "backend/app/institutional/channel_workers.py",
+    "backend/app/institutional/diagnostics.py",
+    "backend/tests/test_siie_onboarding.py",
+    "backend/tests/test_siie_agent.py",
+    "frontend/src/institution/SiieAutomation.tsx",
+    "frontend/src/institution/SiieIdentification.tsx",
+)
+
+
+def query():
+    value = graph.load(graph.OUT / "graph.json")
+    nodes = sorted(v["id"] for v in value["nodes"] if v.get("source_file") in DOCUMENTS)
+    graph.write(graph.OUT / "query-followup.json", {
+        "graph_sha256": graph.sha(graph.OUT / "graph.json"), "scope_sources": list(DOCUMENTS),
+        "nodes": nodes, "complete": len(nodes) == len(DOCUMENTS),
+        "note": "Provenance only; no production acceptance or training of CRM memory.",
+    })
+    return {"ok": len(nodes) == len(DOCUMENTS), "nodes_found": len(nodes)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("build", "check"))
+    args = parser.parse_args()
+    graph.OUT = graph.ROOT / "graphify-out/siie-preparation-20261202"
+    graph.FRAGMENT_GLOBS = ("continuity-20261202-siie-preparation.json",)
+    graph.CODE_SOURCES = CODE
+    graph.SNAPSHOT_NOTE = "PRE-ICFES preparation provenance; production policy remains off."
+    graph.discover_document_scope = lambda: list(DOCUMENTS)
+    graph.save_followup_query = query
+    graph.spanish_report = lambda *_: (
+        "# Preparación automática de PRE-ICFES\n\nFuentes completas con SHA-256 y estructura AST. "
+        "Separa implementación, piloto nativo, identidad alternativa pendiente y aceptación de Producción. "
+        "No entrena memoria CRM ni activa políticas o escrituras.\n"
+    )
+    if args.command == "build":
+        fragment = {"nodes": [], "edges": [], "hyperedges": [], "coverage": {}, "source_sha256": {}}
+        for index, source in enumerate(DOCUMENTS):
+            path = graph.ROOT / source
+            body = path.read_text(encoding="utf-8-sig")
+            fragment["nodes"].append({
+                "id": f"siie_preparation_{index}", "label": path.name, "source_file": source,
+                "source_location": "Documento completo", "file_type": "document",
+                "rationale": body, "_origin": "semantic",
+            })
+            fragment["coverage"][source] = len(body.splitlines())
+            fragment["source_sha256"][source] = graph.sha(path)
+        graph.write(graph.FRAGMENTS / "continuity-20261202-siie-preparation.json", fragment)
+    result = graph.build() if args.command == "build" else graph.check()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["ok"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

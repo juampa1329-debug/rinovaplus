@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "snapshot_note": "PRE-ICFES preparation provenance; production policy remains off.",
+  "sources": {
+    "artifacts/live/preicfes-automatic-preparation-20261202.json": {
+      "sha256": "61a0f0880a174ec2aa0b32fb72a94b07a77c91156c011d844bfc256ccae3ad0c",
+      "lines": 65,
+      "kind": "semantic"
+    },
+    "backend/app/institutional/channel_workers.py": {
+      "sha256": "f982eeeecc0f70cdc4801b970080ebaa16173a7c65ff4fd5b5b1c1ddcbb65f3d",
+      "lines": 269,
+      "kind": "code"
+    },
+    "backend/app/institutional/diagnostics.py": {
+      "sha256": "098d49339dee650b0ffaf533035a9cf5559721087154c168eade9278b1294928",
+      "lines": 96,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_agent.py": {
+      "sha256": "c48735a437b2705c6b579723839575a61ae2e1faeffed380f16965866af1d659",
+      "lines": 626,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_classification.py": {
+      "sha256": "0f814bca9422dc2cd21c528167563e13444716d7d492947ae2d929e786b1c718",
+      "lines": 81,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_onboarding.py": {
+      "sha256": "2a0a10582ca8bc18920e1a0bc15b36d891b243e926db52a138ea9c31a467c3d3",
+      "lines": 728,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_preicfes.py": {
+      "sha256": "4ba66fe335aadf93872b412bf34fb2d11dbea3a53d24c334b8da9ee26e3c013f",
+      "lines": 520,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_webhook.py": {
+      "sha256": "58071cca941294e8f856f3b28d9bf97f4cf1f22a9c91c4ff4f396b1254767dcb",
+      "lines": 550,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_gemini.py": {
+      "sha256": "9f1e1bacebcddfed9a13b123495b24c0980940c38034b8c064e780097672860f",
+      "lines": 1104,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_agent.py": {
+      "sha256": "a94b709cd4ee140aa5d8f68ac3d3a51931d27d36f363ca16da97539010de8e77",
+      "lines": 781,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_onboarding.py": {
+      "sha256": "4670e46728225bd1564abc816f8b4da42b754ce1ff86df91f1e585f8492f462f",
+      "lines": 363,
+      "kind": "code"
+    },
+    "backend/tools/conversation_continuity_graph.py": {
+      "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
+      "lines": 740,
+      "kind": "build_input"
+    },
+    "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
+      "sha256": "13dc35b0b5a1c9a7e71c94994011eb2f497faf7427f29f441de4626f4dfc83de",
+      "lines": 36,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
+      "sha256": "a70c5acaae066a329bd0f4df7611550763677da8e9aa6e88003f47555bad8b00",
+      "lines": 45,
+      "kind": "semantic"
+    },
+    "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
+      "sha256": "31e1a212145b1aa88c67b84577aec9aa754979df1ad66b9888fe483c3c731abb",
+      "lines": 43,
+      "kind": "build_input"
+    },
+    "frontend/src/institution/SiieAutomation.tsx": {
+      "sha256": "9561f7a3057264edd1e2901a7eff7cd215c8468e91e48cc67808bee76a1efb43",
+      "lines": 161,
+      "kind": "code"
+    },
+    "frontend/src/institution/SiieIdentification.tsx": {
+      "sha256": "c3c22bc38851b5a05ad9e171491c5e9b6cc35b31be9b9610d23964f14b795a09",
+      "lines": 48,
+      "kind": "code"
+    }
+  },
+  "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
+  "discovered_document_scope": [
+    "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
+    "docs/adaptation/P26_PREICFES_PRODUCTION.md",
+    "artifacts/live/preicfes-automatic-preparation-20261202.json"
+  ],
+  "uncovered_dated_documents": [],
+  "semantic_fragments": [
+    "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
+  ],
+  "counts": {
+    "semantic_sources": 3,
+    "code_sources": 12,
+    "semantic_nodes": 3,
+    "semantic_edges": 0,
+    "ast_nodes": 246,
+    "ast_edges": 722,
+    "literal_code_references": 0,
+    "raw_edges": 722,
+    "nodes": 249,
+    "edges": 581,
+    "communities": 12
+  },
+  "integrity_counts": {
+    "excluded_dangling_edges": 141,
+    "excluded_self_loop_edges": 0,
+    "dangling_by_relation": {
+      "imports": 29,
+      "imports_from": 112
+    },
+    "duplicate_pair_groups": 0,
+    "compacted_parallel_edges": 0,
+    "raw_missing_endpoints": 0,
+    "raw_self_loops": 0
+  },
+  "input_fingerprint": "5f14eb0cdc58b2ff36d22eb3edc235cae8d00b5fcc1427b228ca5fb98f15ce2d",
+  "parallel_pair_summary": [],
+  "graph_sha256": "87d45f38472a3fb2d89534288d097fd69fa53c09f2cabe46a5897dd6248e0438",
+  "graphify_version": "0.9.36",
+  "cost": {
+    "external_model_calls": 0,
+    "host_tokens": null,
+    "note": "Session/subagent token consumption was not measured"
+  },
+  "query_sha256": "ab9c0777310b9b1939c985d6f4e588604cdb764e06a95ff04c1808ffb78bec1a"
+}

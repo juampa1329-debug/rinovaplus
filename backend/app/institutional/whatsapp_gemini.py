@@ -86,6 +86,10 @@ def available(settings, integration, channel="whatsapp"):
 def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None):
     if not available(settings, item["IntegrationId"], item["Channel"]):
         return
+    if input_kind is None:
+        from app.institutional.siie_onboarding import capture
+        if capture(c, settings, item, linked, message):
+            return
     state = configuration(c, settings)
     if not state["OutboundEnabled"] or not state["ModuleEnabled"]:
         return
@@ -320,6 +324,10 @@ def projection_model_binding(c, settings, data, config, binding):
 
 
 def dispatch_authorized(c, settings, job, payload):
+    if "siiePreparation" in payload:
+        from app.institutional.siie_onboarding import authorize_dispatch
+        authorize_dispatch(c, settings, job, payload)
+        return
     operation = one(
         c,
         "SELECT * FROM crm_channels2.ProviderOperation "
@@ -478,7 +486,8 @@ def reply_context(c, settings, data, source_value):
                 [result["fingerprint"], result["system"], profile.model_dump()]
             )
     from app.institutional import siie_agent
-    return siie_agent.enrich(result, siie_agent.snapshot(c, settings, data))
+    from app.institutional.siie_onboarding import hint
+    return siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
 
 
 def finish(c, settings, operation, state, code, data, lease=None):
@@ -807,6 +816,11 @@ class Worker:
             observations = raw.get("crm_observations", [])
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
+            if grounded.get("siie_tool_context", {}).get("public", {}).get("auto_issue_on_choice") is True:
+                for mode, choice_action in (("FINANCIADO", "elegir_financiado"), ("CONTADO", "elegir_contado")):
+                    if siie_agent.explicit_mode(context["Body"], mode):
+                        raw = {**raw, "siie_action": choice_action, "decision": "responder"}
+                        no_reply = False
             orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
             requested_action = raw.get("siie_action", "ninguna")
             if orientation and requested_action in siie_agent.ACTIONS:
@@ -848,7 +862,7 @@ class Worker:
                             "gemini_reply_context_changed", "contact_opted_out", "siie_agent_permission_required"}:
                         raise
                     data["siie_needs_review"] = True
-                    generated = "Tu inscripción sigue registrada. No pude completar el volante con una confirmación válida de SIIE; dejé el trámite para revisión, sin repetir la inscripción ni realizar pagos."
+                    data["siie_tool_error_code"], generated = siie_agent.tool_failure(error, action)
                     no_reply = False
                 before_attempt()
                 with transaction(settings, anonymous=True) as c:

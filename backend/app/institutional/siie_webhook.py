@@ -487,14 +487,22 @@ class Ingress:
                     "projection": previous["metadata"]["projection"],
                 }
             result = project(c, self.settings, event, cfg)
+            from app.institutional import siie_environment
+            try:
+                received_environment = siie_environment.current().document() if siie_environment.configured() else None
+            except HTTPException:
+                received_environment = None
             records.put(
                 c,
                 self.settings,
                 "se",
                 event.event_id,
                 {"event_type": event.event_type, "projection": result["projection"]},
-                {"digest": digest, "event": event.model_dump(), **result},
+                {"digest": digest, "event": event.model_dump(), "received_environment": received_environment, **result},
             )
+            from app.institutional.siie_onboarding import enqueue as prepare_automatically
+            if received_environment is not None:
+                prepare_automatically(c, self.settings, event.event_id)
             audit(
                 c,
                 self.settings,

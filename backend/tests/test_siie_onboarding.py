@@ -1,0 +1,363 @@
+"""PRE-ICFES preparation invariants; synthetic stores and mock HTTP only."""
+
+from copy import deepcopy
+from contextlib import nullcontext
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from fastapi import HTTPException
+
+from app.institutional import siie_onboarding as intake, siie_agent as agent
+from app.institutional import siie_classification
+from test_siie_environment_finance import env, pilot  # noqa: F401
+
+
+@pytest.mark.parametrize("body,expected", [
+    ("999999999", "999999999"), ("Mi cédula es 999999999", "999999999"),
+    ("documento: FIXTURE123", "FIXTURE123"), ("  fixture123. ", "FIXTURE123"),
+    ("La imagen dice 999999999", None), ("¿Es mi cédula 999999999?", None),
+    ("[imagen]", None), ("Hola", None), ("123", None),
+    ("999999999 y quiero descuento", None), ("\"999999999\"", None),
+])
+def test_document_proof_requires_unambiguous_plain_text(body, expected):
+    assert intake.document_input(body) == expected
+
+
+@pytest.mark.parametrize("body,expected", [
+    ("CC 999999999", {"type": "CC", "number": "999999999"}),
+    ("Tarjeta de identidad 123456789", {"type": "TI", "number": "123456789"}),
+    ("Pasaporte FIXTURE123", {"type": "PASAPORTE", "number": "FIXTURE123"}),
+    ("999999999", None), ("¿Es CC 999999999?", None), ('"CC 999999999"', None),
+    ("CC 999999999 o TI 123456789", None),
+])
+def test_identity_requires_both_type_and_number(body, expected):
+    assert intake.identity_input(body) == expected
+
+
+def test_identification_is_saved_encrypted_and_conflicts_require_review(memory):
+    p = memory
+    contact = str(uuid4())
+    p.values[("sg", contact)] = {"revision": 1, "metadata": {"classification": "registered"}, "private": {"event_id": p.event}}
+    private = {"proof": {"document_type": "TI"}}
+    event = {"documento": "FIXTURE123"}
+    intake.save_identification(None, p.settings, contact, private, event)
+    value = p.values[("sg", contact)]
+    assert value["private"]["identification"] == {"type": "TI", "number": "FIXTURE123", "type_status": "declared", "number_status": "matched_siie"}
+    assert "FIXTURE123" not in str(value["metadata"])
+    with pytest.raises(HTTPException, match="contact_link_changed"):
+        intake.save_identification(None, p.settings, contact, private, {"documento": "OTHER123"})
+
+
+def test_new_academic_classification_preserves_verified_identification(memory, monkeypatch):
+    p = memory
+    contact = str(uuid4())
+    original = {"type": "TI", "number": "FIXTURE123", "type_status": "declared", "number_status": "matched_siie"}
+    p.values[("sg", contact)] = {"revision": 1, "metadata": {"classification": "registered"}, "private": {"identification": original}}
+    monkeypatch.setattr(siie_classification, "one", lambda *args: None)
+    siie_classification.mark(None, p.settings, contact, True, p.event)
+    assert p.values[("sg", contact)]["private"]["identification"] == original
+
+
+@pytest.mark.parametrize("code", ["siie_automation_human_or_closed", "contact_opted_out", "siie_finance_sender_changed"])
+def test_identity_capture_never_rejects_real_ingress_when_preparation_is_paused(memory, monkeypatch, code):
+    p = memory
+    identity = str(uuid4())
+    p.values[("so", identity)] = {"revision": 1, "metadata": {"state": "identity_requested"}, "private": {
+        "environment": p.environment, "policy_revision": 1, "sender": {}, "outputs": {}, "event_id": p.event}}
+    monkeypatch.setattr(intake.db, "rows", lambda *args: [{"Section": "so:" + identity.replace("-", "")}])
+    def paused(*args):
+        raise HTTPException(409, code)
+    monkeypatch.setattr(intake, "chat", paused)
+    assert intake.capture(None, p.settings, {"Channel": "whatsapp"}, {"ConversationId": str(uuid4())}, str(uuid4())) is False
+    assert p.values[("so", identity)]["revision"] == 1
+
+
+@pytest.mark.parametrize("change", ["epoch", "account", "identity", "body", "queue", "history", "policy", "proof"])
+def test_preparation_dispatch_rechecks_control_identity_history_and_policy(memory, monkeypatch, change):
+    p = memory
+    identity, queue, message = [str(uuid4()) for _ in range(3)]
+    sender = {"channelAccountId": str(uuid4()), "identity_id": str(uuid4()), "conversationId": str(uuid4())}
+    output = {"message": message, "queue": queue, "epoch": 4, "body": "Synthetic challenge", "anchor": 10, "requires_proof": True}
+    p.values[("so", identity)] = {"revision": 1, "metadata": {}, "private": {
+        "environment": p.environment, "policy_revision": 1, "sender": sender, "outputs": {"challenge": output}}}
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 5 if change == "epoch" else 4}, None))
+    monkeypatch.setattr(intake, "proof_valid", lambda *args: change != "proof")
+    job = {"MessageId": message, "QueueId": queue, "IdentityId": sender["identity_id"], "IntegrationId": sender["channelAccountId"]}
+    payload = {"siiePreparation": identity, "automationId": message, "body": output["body"]}
+    if change == "account": job["IntegrationId"] = str(uuid4())
+    if change == "identity": job["IdentityId"] = str(uuid4())
+    if change == "body": payload["body"] = "Changed text"
+    if change == "queue": job["QueueId"] = str(uuid4())
+    if change == "policy": p.values[("sp", intake.policy_id(p.environment))]["private"]["enabled"] = False
+    cursor = SimpleNamespace(execute=lambda *args: SimpleNamespace(fetchone=lambda: (1,) if change == "history" else None))
+    with pytest.raises(HTTPException):
+        intake.authorize_dispatch(cursor, p.settings, job, payload)
+
+
+@pytest.mark.parametrize("mode,body", [
+    ("CONTADO", "contado"), ("CONTADO", "contando"), ("CONTADO", "todo de una"),
+    ("CONTADO", "todo de una vez"), ("CONTADO", "Pago de contado"),
+    ("FINANCIADO", "financiado"), ("FINANCIADO", "Elijo financiado"),
+])
+def test_financial_choice_aliases_are_explicit(mode, body):
+    assert agent.explicit_mode(body, mode)
+    assert not agent.explicit_mode(body, "CONTADO" if mode == "FINANCIADO" else "FINANCIADO")
+
+
+@pytest.mark.parametrize("body", ["¿Puedo pagar todo de una?", "Si pago todo de una, ¿hay descuento?",
+                                  "Financiado o contado", "No quiero financiado", "Me dijo: financiado"])
+def test_questions_quotes_and_ambiguity_do_not_assign(body):
+    assert not any(agent.explicit_mode(body, mode) for mode in ("CONTADO", "FINANCIADO"))
+
+
+@pytest.fixture
+def memory(monkeypatch, env):  # noqa: F811
+    values = {}
+    monkeypatch.setattr(intake.db, "institution", lambda _: "11111111-1111-4111-8111-111111111111")
+    monkeypatch.setattr(intake.records, "get", lambda c, s, k, i: deepcopy(values.get((k, i))))
+    def put(c, s, k, i, metadata, private, previous=None):
+        if previous:
+            assert values[(k, i)]["revision"] == previous["revision"]
+        else:
+            assert (k, i) not in values
+        values[(k, i)] = {"revision": (previous or {}).get("revision", 0) + 1,
+                          "metadata": deepcopy(metadata), "private": deepcopy(private)}
+    monkeypatch.setattr(intake.records, "put", put)
+    event = str(uuid4())
+    values[("se", event)] = {"revision": 1, "metadata": {}, "private": {
+        "received_environment": env, "event": {"event_type": "registration.created", "programa": "PRE ICFES SABADO G2"}}}
+    values[("sp", intake.policy_id(env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": env}}
+    return SimpleNamespace(values=values, settings=SimpleNamespace(), event=event, environment=env)
+
+
+def test_authenticated_event_creates_only_one_environment_pinned_local_intent(memory):
+    p = memory
+    first = intake.enqueue(None, p.settings, p.event)
+    assert first == intake.enqueue(None, p.settings, p.event)
+    jobs = [v for (k, _), v in p.values.items() if k == "so"]
+    assert len(jobs) == 1
+    assert jobs[0]["private"]["environment"] == p.environment
+    assert jobs[0]["metadata"]["state"] == "pending"
+    assert "documento" not in jobs[0]["metadata"]
+    assert not any(k in {"sf", "sx"} for k, _ in p.values)
+
+
+def test_disabled_policy_never_creates_a_grant_or_job(memory):
+    p = memory
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["enabled"] = False
+    assert intake.enqueue(None, p.settings, p.event) is None
+    assert not any(k == "so" for k, _ in p.values)
+
+
+def test_previous_event_requires_explicit_adoption_and_never_crosses_known_environments(memory):
+    p = memory
+    p.values[("se", p.event)]["private"].pop("received_environment")
+    with pytest.raises(HTTPException, match="event_environment_mismatch"):
+        intake.enqueue(None, p.settings, p.event)
+    assert intake.enqueue(None, p.settings, p.event, adopt=True)
+    p.values[("se", p.event)]["private"]["received_environment"] = {"base_url": "https://siie.example.test/SIIEWEBPLUS/", "fingerprint": "other"}
+    with pytest.raises(HTTPException, match="event_environment_mismatch"):
+        intake.enqueue(None, p.settings, p.event, adopt=True)
+
+
+def test_test_policy_does_not_enable_production(memory, monkeypatch):
+    p = memory
+    test_id = intake.policy_id(p.environment)
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.example.test/SIIEWEBPLUS/")
+    production = intake.environments.current().document()
+    assert test_id != intake.policy_id(production)
+    assert intake.policy(None, p.settings, production) is None
+    with pytest.raises(HTTPException, match="environment_changed"):
+        intake.require_policy(None, p.settings, p.environment)
+
+
+def test_policy_revision_revokes_outstanding_work(memory):
+    p = memory
+    intake.require_policy(None, p.settings, p.environment, 1)
+    p.values[("sp", intake.policy_id(p.environment))]["revision"] = 2
+    with pytest.raises(HTTPException, match="policy_disabled"):
+        intake.require_policy(None, p.settings, p.environment, 1)
+
+
+@pytest.mark.parametrize("kind", ["pre_registration.created", "registration.updated", "documents.updated"])
+def test_only_new_preicfes_registrations_start_preparation(memory, kind):
+    p = memory
+    p.values[("se", p.event)]["private"]["event"]["event_type"] = kind
+    assert intake.enqueue(None, p.settings, p.event) is None
+
+
+def test_other_programs_do_not_start_preicfes_finance(memory):
+    p = memory
+    p.values[("se", p.event)]["private"]["event"]["programa"] = "COCINA NACIONAL E INTERNACIONAL"
+    assert intake.enqueue(None, p.settings, p.event) is None
+
+
+@pytest.mark.parametrize("mode,body", [("CONTADO", "Todo de una"), ("CONTADO", "Contando"), ("FINANCIADO", "Elijo financiado")])
+def test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation(pilot, mode, body):  # noqa: F811
+    p = pilot
+    p.service.scope = {"flow_id": p.id, "public": {"auto_issue_on_choice": True}}
+    p.service.data = {"incoming": p.choice}
+    p.service.automatic_voucher_choice = lambda: True
+    if mode == "FINANCIADO":
+        p.quote.update(mode=mode, amountCop=880000, installments=[
+            {"concept": "ABONO INICIAL", "amountCop": 220000, "dueDate": "2026-12-16"},
+            *[{"concept": f"CUOTA {n}", "amountCop": 220000, "dueDate": f"2027-0{n+1}-10"} for n in range(1, 4)],
+        ])
+        p.assignment["plan"].update(mode=mode, installments=[{"installmentId": 401+i, **v} for i, v in enumerate(p.quote["installments"])])
+        p.order["amountCop"] = 220000
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    action = "elegir_financiado" if mode == "FINANCIADO" else "elegir_contado"
+    result = agent.invoke(p.service, action, body)
+    assert result["pdf"] == p.pdf
+    assert result["order"]["amountCop"] == (220000 if mode == "FINANCIADO" else 800000)
+    assert ("abono inicial" if mode == "FINANCIADO" else "pago completo") in result["text"]
+    assert p.calls.count(("POST", "Plan.aspx")) == 1
+    assert p.calls.count(("POST", "Volante.aspx")) == 1
+    agent.invoke(p.service, action, body)
+    assert p.calls.count(("POST", "Plan.aspx")) == 1
+    assert p.calls.count(("POST", "Volante.aspx")) == 1
+    assert not any(verb == "POST" and name in {"Pago.aspx", "Inscripcion.aspx"} for verb, name in p.calls)
+
+
+def test_no_assignment_before_the_payment_options_are_accepted_by_the_channel(pilot):  # noqa: F811
+    p = pilot
+    p.service.scope = {"flow_id": p.id, "public": {"auto_issue_on_choice": True}}
+    p.service.data = {"incoming": p.choice}
+    p.service.automatic_voucher_choice = lambda: False
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    result = agent.invoke(p.service, "elegir_contado", "Todo de una")
+    assert "recibiste las opciones" in result["text"]
+    assert ("POST", "Plan.aspx") not in p.calls
+    assert ("POST", "Volante.aspx") not in p.calls
+
+
+def test_leased_work_cannot_advance_after_policy_revocation(memory):
+    p = memory
+    identity = intake.enqueue(None, p.settings, p.event)
+    job = p.values[("so", identity)]
+    job["metadata"].update(state="running", lease="owned")
+    worker = intake.Worker(p.settings)
+    worker.identity, worker.lease = identity, "owned"
+    assert worker.active(None)
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["enabled"] = False
+    with pytest.raises(HTTPException, match="policy_disabled"):
+        worker.active(None)
+    worker.lease = "another-worker"
+    with pytest.raises(HTTPException, match="claim_changed"):
+        worker.active(None)
+
+
+@pytest.mark.parametrize("body,valid", [("CC FIXTURE123", True), ("CC otro123", False),
+                                       ("Mi cédula es FIXTURE123", True), ("TI FIXTURE123", False),
+                                       ("FIXTURE123", False), ("[imagen]", False)])
+def test_identity_proof_is_bound_to_document_event_and_actual_sender(memory, monkeypatch, body, valid):
+    p = memory
+    sender = {"conversationId": str(uuid4()), "identity_id": str(uuid4()), "channelAccountId": str(uuid4())}
+    p.values[("se", p.event)]["private"]["event"]["documento"] = "FIXTURE123"
+    monkeypatch.setattr(intake.db, "institution", lambda _: str(uuid4()))
+    monkeypatch.setattr(intake.db, "bound_hash", lambda s, data, purpose: __import__("hashlib").sha256(str(data).encode()).digest())
+    private = {"event_id": p.event, "sender": sender,
+               "proof": {"message": str(uuid4()), "document_type": "CC", "digest": intake.db.bound_hash(p.settings,
+                   {"document": {"type": "CC", "number": "FIXTURE123"}, "event": p.event, "sender": sender}, intake.VERSION).hex()}}
+    monkeypatch.setattr(intake.db, "one", lambda *args: {"Body": body})
+    assert intake.proof_valid(None, p.settings, private) is valid
+    private["sender"] = {**sender, "identity_id": str(uuid4())}
+    assert intake.proof_valid(None, p.settings, private) is False
+
+
+def test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering(pilot, monkeypatch):  # noqa: F811
+    p = pilot
+    event_id = next(i for k, i in p.store if k == "se")
+    event = p.store[("se", event_id)]["private"]["event"]
+    event.update(persona={"celular": "3000000000"}, programa="PRE ICFES SABADO G1")
+    job_id, lease = str(uuid4()), str(uuid4())
+    p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
+    p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
+        "event_id": event_id, "environment": p.env, "policy_revision": 1,
+        "sender": p.proof, "proof": {"message": p.choice}, "outputs": {}, "attempts": 1}}
+    worker = intake.Worker(p.service.settings)
+    worker.identity, worker.lease = job_id, lease
+    monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
+    monkeypatch.setattr(intake.PreparationFinance, "tx", intake.finance.Finance.tx)
+    monkeypatch.setattr(intake, "proof_valid", lambda *args: True)
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 2}, None))
+    monkeypatch.setattr(intake, "receiver", lambda *args: (event, p.proof))
+    monkeypatch.setattr(worker, "link", lambda: None)
+    monkeypatch.setattr(agent, "granted_flows", lambda *args: [])
+    notices = []
+    monkeypatch.setattr(worker, "notify", lambda phase, body, state, **kw: notices.append((phase, body, state)))
+    before = len(p.calls)
+    worker.advance()
+    assert p.calls[before:].count(("POST", "Conversacion.aspx")) == 1
+    assert ("GET", "Plan.aspx") in p.calls[before:]
+    assert not any(verb == "POST" and name != "Conversacion.aspx" for verb, name in p.calls[before:])
+    grant = p.store[("sf", p.id)]["private"]["agent_permission"]
+    assert grant["sender"] == p.proof and grant["environment"] == p.env
+    assert grant["auto_issue_on_choice"] is True
+    assert notices[0][2] == "ready" and "800.000" in notices[0][1]
+    assert "no debes realizar pagos" in notices[0][1]
+
+
+def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monkeypatch):  # noqa: F811
+    p = pilot
+    event_id = next(i for k, i in p.store if k == "se")
+    event = p.store[("se", event_id)]["private"]["event"]
+    event.update(persona={"celular": "3000000000"}, programa="PRE ICFES SABADO G1")
+    job_id, lease = str(uuid4()), str(uuid4())
+    p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
+    p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
+        "event_id": event_id, "environment": p.env, "policy_revision": 1, "outputs": {}, "attempts": 1}}
+    worker = intake.Worker(p.service.settings)
+    worker.identity, worker.lease = job_id, lease
+    monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 2}, None))
+    monkeypatch.setattr(intake, "receiver", lambda *args: (event, p.proof))
+    notices = []
+    monkeypatch.setattr(worker, "notify", lambda phase, body, state, **kw: notices.append((phase, body, state)))
+    before = len(p.calls)
+    worker.advance()
+    assert p.calls[before:] == [("GET", "Inscripcion.aspx")]
+    assert notices[0][2] == "identity_requested"
+    assert "FIXTURE123" not in notices[0][1] and "Synthetic Person" not in notices[0][1]
+    assert not p.store[("sf", p.id)]["private"].get("agent_permission")
+
+
+def test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit(memory, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    p = memory
+    monkeypatch.setattr(intake, "transaction", lambda *args, **kwargs: nullcontext(None))
+    seen = []
+    def auth(c, settings, actor, permission, **kwargs):
+        seen.append((permission, kwargs.get("recent", False)))
+        return {"UserId": str(uuid4())}
+    monkeypatch.setattr(intake, "authorize", auth)
+    monkeypatch.setattr(intake.db, "audit", lambda *args, **kwargs: None)
+    app = FastAPI()
+    intake.finance.install(app, p.settings)
+    client = TestClient(app)
+    prefix = intake.finance.PREFIX + "/automation"
+    response = client.post(prefix + "/policy", json={"revision": 1, "environment": p.environment, "enabled": False, "reviewed": False})
+    assert response.status_code == 422
+    response = client.post(prefix + "/policy", json={"revision": 1, "environment": p.environment, "enabled": False, "reviewed": True})
+    assert response.status_code == 200 and response.json()["enabled"] is False
+    assert ("settings.webhooks.write", True) in seen
+    assert not any(k == "so" for k, _ in p.values)
+    assert client.post(prefix + "/events", json={"event_id": p.event, "environment": p.environment, "reviewed": True}).status_code == 409
+
+
+def test_all_literal_sql_added_by_preparation_parses_in_postgres():
+    import ast
+    from pathlib import Path
+    from pglast import parse_sql
+    from app.institutional.postgres_dialect import postgres_sql
+    from app.institutional.operations_policy import layout
+    parsed = ast.parse(Path(intake.__file__).read_text(encoding="utf-8"))
+    queries = [n.value for n in ast.walk(parsed) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+               and n.value.startswith(("SELECT ", "INSERT ", "UPDATE "))]
+    assert len(queries) >= 12
+    for query in queries:
+        parse_sql(postgres_sql(query, layout()["tables"]).replace("%s", "NULL"))

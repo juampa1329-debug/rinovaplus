@@ -1,0 +1,728 @@
+"""Durable, policy-authorized PRE-ICFES preparation. Never chooses a payment plan.
+
+The signed event is a source assertion, not proof that a matching phone owns the
+registration. A fresh document response to our accepted challenge is required.
+Jobs, identity proofs and grants are encrypted in the existing SIIE record store.
+"""
+
+import hmac
+import re
+import unicodedata
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
+
+from fastapi import HTTPException
+from pydantic import Field
+
+from app.institutional import db, siie_environment as environments, siie_records as records
+from app.institutional import siie_preicfes as finance
+from app.institutional.auth import authorize
+from app.institutional.financial_guidance import environment_name
+from app.institutional.models import Strict
+from app.institutional.policy import request_authority
+from app.institutional.settings import setting
+from app.institutional.store import transaction
+
+VERSION = "siie-preicfes-onboarding-v1"
+CHALLENGE = (
+    "Para continuar con tu inscripción de PRE-ICFES, escribe el tipo y número de documento "
+    "que registraste en el formulario, por ejemplo «TI 123456789» o «CC 123456789». Lo usaremos para verificar que este chat corresponde "
+    "a la inscripción antes de consultar su plan y su volante."
+)
+ACCEPTED = {"accepted", "sent", "delivered", "read"}
+REVIEW_CODES = frozenset({
+    "siie_automation_identity_required", "siie_automation_recipient_ambiguous",
+    "siie_automation_delivery_review", "siie_automation_policy_disabled",
+    "siie_automation_human_or_closed", "siie_automation_channel_window_closed",
+    "siie_automation_plan_ambiguous", "siie_automation_history_changed",
+    "siie_finance_sender_changed", "siie_finance_registration_mismatch",
+    "siie_contact_link_changed", "siie_agent_registration_ambiguous",
+    "siie_registration_writes_disabled", "siie_finance_expired",
+    "siie_finance_pending_reconciliation", "siie_finance_operation_not_found",
+    "siie_finance_configuration_required", "siie_environment_changed",
+    "contact_opted_out", "account_paused_or_unverified", "siie_automation_paused",
+})
+
+
+def stable(*parts):
+    return str(uuid5(NAMESPACE_URL, VERSION + ":" + ":".join(parts)))
+
+
+def normalized(value):
+    return "".join(v for v in unicodedata.normalize("NFKD", str(value).upper())
+                   if not unicodedata.combining(v))
+
+
+def document_input(body):
+    # No extraction from quotes, images, arbitrary prose or a model response.
+    value = normalized(body).strip()
+    match = re.fullmatch(r"(?:(?:MI\s+)?(?:DOCUMENTO|CEDULA|IDENTIFICACION)(?:\s+ES)?\s*[:#]?\s*)?([A-Z0-9]{4,16})[.!]?", value)
+    return match[1] if match and any(c.isdigit() for c in match[1]) else None
+
+
+def identity_input(body):
+    value = normalized(body).strip()
+    aliases = {
+        "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC",
+        "TI": "TI", "TARJETA DE IDENTIDAD": "TI", "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
+        "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT", "RC": "RC", "REGISTRO CIVIL": "RC",
+    }
+    match = re.fullmatch(r"(?:MI\s+)?(" + "|".join(sorted(aliases, key=len, reverse=True))
+                         + r")(?:\s+ES)?\s*[:#]?\s+([A-Z0-9]{4,16})[.!]?", value)
+    if not match or not any(c.isdigit() for c in match[2]):
+        return None
+    # Labels are declarations, never guessed numeric SIIE catalog IDs.
+    return {"type": aliases[match[1]], "number": match[2]}
+
+
+def preicfes(value):
+    return bool(re.search(r"\bPRE[\s-]*ICFES\b", normalized(value)))
+
+
+def policy_id(environment):
+    if environment_name(environment) not in {"test", "produccion"}:
+        raise HTTPException(409, "siie_automation_environment_unknown")
+    return stable("policy", environment["fingerprint"])
+
+
+def policy(c, settings, environment):
+    return records.get(c, settings, "sp", policy_id(environment))
+
+
+def require_policy(c, settings, environment, revision=None):
+    environments.require(environment)
+    value = policy(c, settings, environment)
+    if (not value or value["private"].get("enabled") is not True
+            or value["private"].get("environment") != environment
+            or revision is not None and value["revision"] != revision):
+        raise HTTPException(409, "siie_automation_policy_disabled")
+    return value
+
+
+def enqueue(c, settings, event_id, *, adopt=False):
+    """Local transaction only. No HTTP, message, grant or financial operation."""
+    if not environments.configured():
+        return None
+    environment = environments.current().document()
+    if environment_name(environment) == "desconocido":
+        return None
+    saved = policy(c, settings, environment)
+    if not saved or not saved["private"].get("enabled"):
+        return None
+    receipt = records.get(c, settings, "se", event_id)
+    if not receipt:
+        raise HTTPException(404, "siie_draft_not_found")
+    event = receipt["private"]["event"]
+    if event["event_type"] != "registration.created" or not preicfes(event.get("programa", "")):
+        return None
+    origin = receipt["private"].get("received_environment")
+    if origin != environment and not (adopt and origin is None):
+        raise HTTPException(409, "siie_automation_event_environment_mismatch")
+    identity = stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
+    old = records.get(c, settings, "so", identity)
+    if not old:
+        records.put(c, settings, "so", identity,
+                    {"state": "pending", "environment_fingerprint": environment["fingerprint"], "event_id": db.uid(event_id)},
+                    {"event_id": db.uid(event_id), "environment": environment,
+                     "policy_revision": saved["revision"], "outputs": {}, "attempts": 0})
+    elif adopt and old["metadata"]["state"] == "review_required":
+        records.put(c, settings, "so", identity,
+                    {**{k: v for k, v in old["metadata"].items() if k not in {"lease", "code"}}, "state": "pending"},
+                    {**old["private"], "policy_revision": saved["revision"], "attempts": 0}, old)
+    return identity
+
+
+def hint(c, settings, result, data):
+    if data.get("channel", "whatsapp") != "whatsapp" or not environments.configured():
+        return result
+    environment = environments.current().document()
+    if environment_name(environment) == "desconocido":
+        return result
+    saved = policy(c, settings, environment)
+    if not saved or not saved["private"].get("enabled"):
+        return result
+    found = db.rows(c, "SELECT TOP(2) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'so:%' "
+                    "AND JSON_VALUE(Document,'$.metadata.conversation')=? "
+                    "AND JSON_VALUE(Document,'$.metadata.state') NOT IN('completed','review_required')",
+                    db.institution(settings), data["conversation"])
+    if len(found) != 1:
+        return result
+    value = records.get(c, settings, "so", str(UUID(found[0]["Section"][3:])))
+    if value["private"].get("ready_key"):
+        return result  # The normal SIIE tools own the conversation after preparation.
+    try:
+        require_policy(c, settings, value["private"]["environment"], value["private"]["policy_revision"])
+    except HTTPException:
+        return result
+    text = ("\nPREPARACIÓN PRE-ICFES EN CURSO: ya llegó un evento y el backend verifica el vínculo. "
+            "No vuelvas a enviar el formulario de inscripción ni afirmes que el vínculo está confirmado. "
+            "Si espera identidad, explica que debe responder a la pregunta de verificación enviada por el sistema; "
+            "no extraigas ni repitas su documento. El backend continuará con las opciones de pago.")
+    result["system"] += text
+    from app.modules.agents.domain import digest
+    result["components"]["preparacion_preicfes"] = digest(text)
+    result["components"]["system"] = digest(result["system"])
+    result["fingerprint"] = digest([result["fingerprint"], text])
+    return result
+
+
+def chat(c, settings, sender):
+    """Rechecked before remote requests and immediately before every send."""
+    from app.institutional.channel_operations import account, configuration
+    from app.institutional.contact_preference import blocked
+    from app.institutional.contact_intent import opted_out
+    from app.institutional.workspace import primary
+    from app.institutional.whatsapp_gemini import available
+
+    if finance.sender(c, settings, sender["conversationId"]) != sender:
+        raise HTTPException(409, "siie_finance_sender_changed")
+    row = db.one(c, "SELECT v.ControlMode,v.State,ctrl.Epoch FROM crm.Conversation v "
+                 "JOIN crm_channels.ConversationControl ctrl ON ctrl.ConversationId=v.ConversationId "
+                 "WHERE v.ConversationId=?", sender["conversationId"])
+    if not row or row["ControlMode"] != "ai" or row["State"] == "closed":
+        raise HTTPException(409, "siie_automation_human_or_closed")
+    modules = setting(c, settings, "modules")["document"]["enabled"]
+    cfg = configuration(c, settings)
+    if (not cfg["OutboundEnabled"] or not cfg["ModuleEnabled"]
+            or not all(modules.get(v) for v in ("inbox", "agents", "channels"))
+            or not setting(c, settings, "ai")["document"]["enabled"]
+            or not setting(c, settings, "budgets")["document"]["daily_messages"]):
+        raise HTTPException(409, "siie_automation_paused")
+    item = account(c, settings, sender["channelAccountId"])
+    if (item["Channel"] != "whatsapp" or not available(settings, item["IntegrationId"])
+            or item["RequestedStatus"] != "connected" or item["VerifiedStatus"] != "verified"
+            or item["ApplicationState"] == "retired"):
+        raise HTTPException(409, "account_paused_or_unverified")
+    incoming = db.one(c, "SELECT TOP(1) m.MessageId,m.Body,m.Sequence FROM crm.Message m "
+                      "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                      "AND r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+                      "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+                      "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
+                      "WHERE m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+                      "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+                      "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+                      "ORDER BY m.Sequence DESC", db.institution(settings), sender["channelAccountId"],
+                      sender["identity_id"], sender["conversationId"])
+    if not incoming:
+        raise HTTPException(409, "siie_automation_channel_window_closed")
+    if opted_out(incoming["Body"]) or blocked(c, settings, primary(c, sender["contact_id"])):
+        raise HTTPException(409, "contact_opted_out")
+    return item, row, incoming
+
+
+def receiver(c, settings, event_id):
+    from app.institutional.siie_webhook import person_ref, phone
+    receipt = records.get(c, settings, "se", event_id)
+    event = receipt["private"]["event"]
+    link = records.get(c, settings, "sl", person_ref(settings, event))
+    possible = ([link["private"]["contact_id"]] if link and link["private"].get("contact_id")
+                else link["private"].get("candidates", []) if link else [])
+    if len(possible) != 1:
+        raise HTTPException(409, "siie_automation_recipient_ambiguous")
+    routes = db.rows(c, "SELECT TOP(2) i.ConversationId FROM crm_channels2.ExternalIdentity i "
+                     "JOIN crm_channels2.Integration a ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
+                     "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId "
+                     "WHERE i.InstitutionId=? AND i.ContactId=? AND a.Channel='whatsapp' AND v.State<>'closed'",
+                     db.institution(settings), possible[0])
+    if len(routes) != 1:
+        raise HTTPException(409, "siie_automation_recipient_ambiguous")
+    sender = finance.sender(c, settings, str(routes[0]["ConversationId"]))
+    if phone(sender["waId"]) != phone(event["persona"]["celular"]):
+        raise HTTPException(409, "siie_finance_sender_changed")
+    chat(c, settings, sender)
+    return event, sender
+
+
+def proof_valid(c, settings, private):
+    proof = private.get("proof")
+    if not proof:
+        return False
+    event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
+    sender = private["sender"]
+    row = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                 "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
+                 "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
+                 db.institution(settings), sender["channelAccountId"], sender["identity_id"],
+                 proof["message"], sender["conversationId"])
+    parsed = identity_input(row["Body"]) if row else None
+    return bool(parsed and parsed["type"] == proof.get("document_type")
+                and hmac.compare_digest(parsed["number"], str(event["documento"]).upper())
+                and hmac.compare_digest(proof["digest"], db.bound_hash(settings,
+                    {"document": parsed, "event": private["event_id"], "sender": sender}, VERSION).hex()))
+
+
+def capture(c, settings, item, linked, message):
+    """Consume only a document replying to this job's accepted challenge."""
+    if item["Channel"] != "whatsapp" or not environments.configured():
+        return False
+    environment = environments.current().document()
+    if environment_name(environment) == "desconocido":
+        return False
+    saved = policy(c, settings, environment)
+    if not saved or not saved["private"].get("enabled"):
+        return False
+    found = db.rows(c, "SELECT TOP(2) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'so:%' "
+                    "AND JSON_VALUE(Document,'$.metadata.conversation')=? "
+                    "AND JSON_VALUE(Document,'$.metadata.state') IN('identity_requested','running')",
+                    db.institution(settings), str(linked["ConversationId"]).lower())
+    if len(found) != 1:
+        return False
+    identity = str(UUID(found[0]["Section"][3:]))
+    value = records.get(c, settings, "so", identity)
+    private = value["private"]
+    if (private.get("proof") or value["metadata"]["state"] == "running"
+            and private.get("resuming_state") != "identity_requested"):
+        return False
+    try:
+        require_policy(c, settings, private["environment"], private["policy_revision"])
+    except HTTPException:
+        return False
+    try:
+        _, control, incoming = chat(c, settings, private["sender"])
+    except HTTPException as error:
+        if error.status_code == 409:
+            return False  # A paused preparation must not reject a real ingress.
+        raise
+    if str(incoming["MessageId"]).lower() != db.uid(message):
+        return False
+    document = identity_input(incoming["Body"])
+    if not document:
+        return False
+    prompt = private["outputs"].get(private.get("challenge_key", "challenge"))
+    accepted = db.one(c, "SELECT j.State FROM crm_channels2.SendJob j JOIN crm.Message m ON m.MessageId=j.MessageId "
+                     "JOIN crm.Message input ON input.MessageId=? WHERE j.InstitutionId=? AND j.QueueId=? "
+                     "AND j.IntegrationId=? AND j.IdentityId=? AND m.Sequence<input.Sequence "
+                     "AND input.CreatedAt<=DATEADD(hour,24,m.CreatedAt)", message, db.institution(settings),
+                     prompt["queue"] if prompt else None, item["IntegrationId"], linked["IdentityId"])
+    if not accepted or accepted["State"] not in ACCEPTED or control["Epoch"] != prompt["epoch"]:
+        return False
+    event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
+    matched = hmac.compare_digest(document["number"], str(event["documento"]).upper())
+    attempts = private.get("identity_attempts", 0) + 1
+    updated = {**private, "identity_attempts": attempts, "attempts": 0}
+    if matched:
+        updated["proof"] = {"message": db.uid(message), "document_type": document["type"], "digest": db.bound_hash(settings,
+                            {"document": document, "event": private["event_id"], "sender": private["sender"]}, VERSION).hex()}
+    records.put(c, settings, "so", identity,
+                {**{k: v for k, v in value["metadata"].items() if k != "lease"},
+                 "state": "pending" if matched else "identity_mismatch"}, updated, value)
+    return True
+
+
+def check_grant(c, settings, private):
+    grant = private.get("agent_permission", {})
+    if "preparation_policy" in grant:
+        require_policy(c, settings, private["environment"], grant["preparation_policy"])
+        job = records.get(c, settings, "so", grant["preparation_job"])
+        if (not job or job["private"].get("sender") != private["sender"]
+                or job["private"].get("flow_id") != grant.get("flow_id")
+                or not proof_valid(c, settings, job["private"])):
+            raise HTTPException(409, "siie_automation_identity_required")
+
+
+def save_identification(c, settings, contact, private, event):
+    value = records.get(c, settings, "sg", contact)
+    if not value:
+        raise HTTPException(409, "siie_automation_identity_required")
+    identification = {
+        "type": private["proof"]["document_type"], "number": event["documento"].upper(),
+        "type_status": "declared", "number_status": "matched_siie",
+    }
+    old = value["private"].get("identification")
+    if old and any(old.get(k) != identification[k] for k in ("type", "number")):
+        raise HTTPException(409, "siie_contact_link_changed")
+    records.put(c, settings, "sg", contact, value["metadata"],
+                {**value["private"], "identification": identification}, value)
+
+
+def authorize_dispatch(c, settings, job, payload):
+    identity = db.uid(payload.get("siiePreparation", ""))
+    value = records.get(c, settings, "so", identity)
+    if not value:
+        raise HTTPException(409, "siie_automation_intent_required")
+    private = value["private"]
+    require_policy(c, settings, private["environment"], private["policy_revision"])
+    _, control, _ = chat(c, settings, private["sender"])
+    selected = next((v for v in private["outputs"].values() if v["message"] == str(job["MessageId"]).lower()), None)
+    if (not selected or str(job["QueueId"]).lower() != selected["queue"]
+            or str(job["IdentityId"]).lower() != private["sender"]["identity_id"]
+            or str(job["IntegrationId"]).lower() != private["sender"]["channelAccountId"]
+            or payload.get("body") != selected["body"] or control["Epoch"] != selected["epoch"]
+            or payload.get("automationId") != selected["message"]):
+        raise HTTPException(409, "siie_automation_intent_mismatch")
+    changed = c.execute("SELECT 1 FROM crm.Message WHERE ConversationId=? AND Sequence>? AND MessageId<>?",
+                        private["sender"]["conversationId"], selected["anchor"], job["MessageId"]).fetchone()
+    if changed:
+        raise HTTPException(409, "siie_automation_history_changed")
+    if selected.get("requires_proof") and not proof_valid(c, settings, private):
+        raise HTTPException(409, "siie_automation_identity_required")
+
+
+class PreparationFinance(finance.Finance):
+    def __init__(self, worker):
+        super().__init__(worker.settings)
+        self.worker = worker
+
+    def tx(self, write=False, *, anonymous=False):
+        return transaction(self.settings, write, anonymous=True)
+
+    def actor(self, c):
+        value = self.worker.active(c)
+        if not proof_valid(c, self.settings, value["private"]):
+            raise HTTPException(409, "siie_automation_identity_required")
+        chat(c, self.settings, value["private"]["sender"])
+        return {"UserId": None}
+
+    def request(self, kind, values, environment, **kwargs):
+        with self.tx() as c:
+            self.actor(c)
+        return super().request(kind, values, environment, **kwargs)
+
+
+class Worker:
+    def __init__(self, settings):
+        self.settings = settings
+        self.identity = self.lease = None
+
+    def tx(self, write=False):
+        return transaction(self.settings, write, anonymous=True)
+
+    def active(self, c):
+        value = records.get(c, self.settings, "so", self.identity)
+        if not value or value["metadata"].get("lease") != self.lease or value["metadata"]["state"] != "running":
+            raise HTTPException(409, "siie_automation_claim_changed")
+        require_policy(c, self.settings, value["private"]["environment"], value["private"]["policy_revision"])
+        return value
+
+    def save(self, c, state, changes=None):
+        value = self.active(c)
+        metadata = {k: v for k, v in value["metadata"].items() if k != "lease"}
+        private = {**value["private"], **(changes or {})}
+        if private.get("sender"):
+            metadata["conversation"] = private["sender"]["conversationId"]
+        records.put(c, self.settings, "so", self.identity, {**metadata, "state": state}, private, value)
+
+    def update(self, changes):
+        with self.tx(True) as c:
+            value = self.active(c)
+            records.put(c, self.settings, "so", self.identity, value["metadata"], {**value["private"], **changes}, value)
+
+    def notify(self, phase, body, state, *, proof=False):
+        """Persist one outbox intent atomically with its workflow checkpoint."""
+        from app.institutional.channel_outbox import enqueue as queue
+        from app.institutional.whatsapp_gemini import ORIGIN
+        with self.tx(True) as c:
+            value = self.active(c)
+            private = value["private"]
+            item, control, _ = chat(c, self.settings, private["sender"])
+            outputs = dict(private["outputs"])
+            if phase in outputs:
+                self.save(c, state)
+                return
+            busy = c.execute("SELECT 1 FROM crm_channels2.ProviderOperation WHERE InstitutionId=? "
+                             "AND Action='whatsapp_gemini_intro' AND Status IN('pending','running') "
+                             "AND JSON_VALUE(ResultMetadata,'$.conversation')=?",
+                             db.institution(self.settings), private["sender"]["conversationId"]).fetchone()
+            queued = c.execute("SELECT 1 FROM crm_channels2.SendJob j JOIN crm.Message m ON m.MessageId=j.MessageId "
+                               "WHERE j.InstitutionId=? AND j.IntegrationId=? AND j.IdentityId=? "
+                               "AND m.ConversationId=? AND j.State IN('queued','sending')", db.institution(self.settings),
+                               private["sender"]["channelAccountId"], private["sender"]["identity_id"],
+                               private["sender"]["conversationId"]).fetchone()
+            if busy or queued:
+                raise HTTPException(409, "siie_automation_waiting_reply")
+            anchor = c.execute("SELECT MAX(Sequence) FROM crm.Message WHERE ConversationId=?",
+                               private["sender"]["conversationId"]).fetchval()
+            message = stable(self.identity, phase)
+            c.execute("INSERT crm.Message(MessageId,ConversationId,Body,Direction) VALUES(?,?,?,'outgoing')",
+                      message, private["sender"]["conversationId"], body)
+            queued = queue(c, self.settings, item, None, message,
+                           {"origin": ORIGIN, "automationId": message, "siiePreparation": self.identity, "body": body},
+                           identity=private["sender"]["identity_id"], message=message)
+            c.execute("INSERT crm_channels2.MessageRoute(InstitutionId,MessageId,IntegrationId,IdentityId,QueueId,ActorKind,ControlEpoch) "
+                      "VALUES(?,?,?,?,?,'bot',?)", db.institution(self.settings), message, item["IntegrationId"],
+                      private["sender"]["identity_id"], queued, control["Epoch"])
+            c.execute("UPDATE crm.Conversation SET UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?", private["sender"]["conversationId"])
+            c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
+            outputs[phase] = {"message": message, "queue": str(queued).lower(), "body": body,
+                              "epoch": control["Epoch"], "anchor": anchor, "requires_proof": proof}
+            self.save(c, state, {"outputs": outputs,
+                                **({"challenge_key": phase} if state == "identity_requested" else {}),
+                                **({"ready_key": phase} if state == "ready" else {})})
+
+    def review(self, code):
+        with self.tx(True) as c:
+            value = records.get(c, self.settings, "so", self.identity)
+            if not value or value["metadata"].get("lease") != self.lease:
+                return
+            sender = value["private"].get("sender")
+            if sender:
+                task = stable(self.identity, "review")
+                c.execute("INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
+                          "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
+                          "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
+                          task, db.institution(self.settings), sender["conversationId"],
+                          "Revisar preparación automática de PRE-ICFES", db.institution(self.settings), task)
+            records.put(c, self.settings, "so", self.identity, {**value["metadata"], "code": code}, value["private"], value)
+            db.audit(c, self.settings, None, "siie.automation.review", self.identity)
+        try:
+            if sender:
+                self.notify("review", "Tu trámite de PRE-ICFES está en revisión. Admisiones debe confirmar el estado antes de continuar con el volante.", "review_required")
+                return
+        except HTTPException:
+            pass  # Human, opt-out, revoked policy, unavailable account or busy queue: no send.
+        with self.tx(True) as c:
+            value = records.get(c, self.settings, "so", self.identity)
+            if value and value["metadata"].get("lease") == self.lease:
+                metadata = {k: v for k, v in value["metadata"].items() if k != "lease"}
+                records.put(c, self.settings, "so", self.identity, {**metadata, "state": "review_required"}, value["private"], value)
+
+    def link(self):
+        from app.institutional.siie_webhook import person_ref
+        from app.institutional.siie_classification import mark
+        with self.tx(True) as c:
+            private = self.active(c)["private"]
+            if not proof_valid(c, self.settings, private):
+                raise HTTPException(409, "siie_automation_identity_required")
+            chat(c, self.settings, private["sender"])
+            receipt = records.get(c, self.settings, "se", private["event_id"])
+            link_id = person_ref(self.settings, receipt["private"]["event"])
+            value = records.get(c, self.settings, "sl", link_id)
+            contact = private["sender"]["contact_id"]
+            if not value or (value["private"].get("contact_id") not in {None, contact}) or (
+                    not value["private"].get("contact_id") and contact not in value["private"].get("candidates", [])):
+                raise HTTPException(409, "siie_contact_link_changed")
+            records.put(c, self.settings, "sl", link_id, {"state": "linked"},
+                        {**value["private"], "contact_id": contact}, value)
+            records.put(c, self.settings, "se", private["event_id"], {**receipt["metadata"], "projection": "linked"},
+                        {**receipt["private"], "projection": "linked", "contact_id": contact}, receipt)
+            mark(c, self.settings, contact, True, private["event_id"])
+            save_identification(c, self.settings, contact, private, receipt["private"]["event"])
+            c.execute("UPDATE crm.Contact SET Type='Inscrito' WHERE ContactId=?", contact)
+            c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
+            db.audit(c, self.settings, None, "siie.automation.identity_verified", self.identity)
+
+    def advance(self):
+        with self.tx() as c:
+            private = self.active(c)["private"]
+            phase = (private.get("challenge_key") if private.get("resuming_state") == "identity_requested"
+                     else private.get("ready_key") if private.get("resuming_state") == "ready" else None)
+            delivery = db.one(c, "SELECT State,Attempts FROM crm_channels2.SendJob WHERE InstitutionId=? AND QueueId=?",
+                              db.institution(self.settings), private["outputs"][phase]["queue"]) if phase else None
+        if phase:
+            with self.tx() as c:
+                _, control, _ = chat(c, self.settings, private["sender"])
+            if control["Epoch"] != private["outputs"][phase]["epoch"]:
+                raise HTTPException(409, "siie_automation_history_changed")
+            if not delivery:
+                raise HTTPException(409, "siie_automation_delivery_review")
+            if delivery["State"] in ACCEPTED | {"queued", "sending"}:
+                state = ("completed" if delivery["State"] in ACCEPTED and private["resuming_state"] == "ready"
+                         else private["resuming_state"])
+                with self.tx(True) as c:
+                    self.save(c, state)
+                return
+            if delivery["State"] != "cancelled" or delivery["Attempts"] != 0 or private.get("replans", 0) >= 3:
+                raise HTTPException(409, "siie_automation_delivery_review")
+            # Only a never-attempted cancelled output may be replanned. Old
+            # messages/receipts stay untouched; the new intent has its own ID.
+            self.update({"replans": private.get("replans", 0) + 1})
+        with self.tx() as c:
+            private = self.active(c)["private"]
+            event, sender = receiver(c, self.settings, private["event_id"])
+            if private.get("sender") and private["sender"] != sender:
+                raise HTTPException(409, "siie_finance_sender_changed")
+        if not private.get("sender"):
+            self.update({"sender": sender})
+        # Verify the source before disclosing even the existence of a matching
+        # person's registration. The HTTP client validates all four native IDs.
+        if not private.get("registration") or private.get("proof"):
+            from app.institutional.siie_webhook import phone
+            with self.tx() as c:
+                self.active(c)
+                chat(c, self.settings, sender)
+            registered = finance.source.request("registration", {k: event[k] for k in finance.source.IDS}, private["environment"])["data"]
+            if (any(registered.get(k) != event[k] for k in finance.source.IDS)
+                    or registered["documento"].upper() != event["documento"].upper()
+                    or phone(registered["celular"]) != phone(sender["waId"])):
+                raise HTTPException(409, "siie_finance_registration_mismatch")
+            self.update({"registration": registered})
+        with self.tx() as c:
+            private = self.active(c)["private"]
+        test = environment_name(private["environment"]) == "test"
+        if not private.get("proof"):
+            if private.get("identity_attempts", 0) >= 3:
+                raise HTTPException(409, "siie_automation_identity_required")
+            phase = "challenge" if not private.get("identity_attempts") else "challenge-" + str(private["identity_attempts"])
+            phase += "-r" + str(private.get("replans", 0))
+            if phase in private["outputs"]:
+                with self.tx() as c:
+                    delivery = db.one(c, "SELECT State,Attempts FROM crm_channels2.SendJob WHERE InstitutionId=? AND QueueId=?",
+                                      db.institution(self.settings), private["outputs"][phase]["queue"])
+                if not delivery or delivery["State"] not in ACCEPTED | {"queued", "sending"}:
+                    raise HTTPException(409, "siie_automation_delivery_review")
+            prefix = "No pudimos confirmar ese dato. Revisa el documento que usaste en el formulario. " if private.get("identity_attempts") else ""
+            self.notify(phase, prefix + ("Estamos continuando una prueba de SIIE Test; no debes realizar pagos. " if test else "") + CHALLENGE,
+                        "identity_requested")
+            return
+        self.link()
+        service = PreparationFinance(self)
+        work = service.prepare(finance.Prepare(event_id=private["event_id"], conversation_id=sender["conversationId"],
+                                              environment=private["environment"], reviewed=True))
+        self.update({"flow_id": work["id"]})
+        if work.get("pending"):
+            result = service.reconcile(work["id"])
+            if result["state"] != "confirmed":
+                raise HTTPException(409, "siie_finance_pending_reconciliation")
+            work = service.read(work["id"])
+        if not work.get("binding"):
+            result = service.command(work["id"], "binding", finance.Command(
+                operation_id=stable(self.identity, "binding"), revision=work["revision"], reviewed=True))
+            if result["state"] != "confirmed":
+                raise HTTPException(409, "siie_finance_pending_reconciliation")
+            work = service.read(work["id"])
+        if work.get("binding_expired"):
+            raise HTTPException(409, "siie_finance_expired")
+        if not work.get("assignment"):
+            work = service.query(work["id"], "plans")
+        from app.institutional.siie_agent import granted_flows
+        with self.tx(True) as c:
+            current = self.active(c)
+            others = granted_flows(c, self.settings, sender["conversationId"])
+            if any(v != work["id"] for v in others):
+                raise HTTPException(409, "siie_agent_registration_ambiguous")
+            value = finance.flow(c, self.settings, work["id"])
+            grant = {"enabled": True, "sender": sender, "environment": private["environment"],
+                     "preparation_policy": current["private"]["policy_revision"],
+                     "preparation_job": self.identity, "flow_id": work["id"], "auto_issue_on_choice": True}
+            records.put(c, self.settings, "sf", work["id"],
+                        {**value["metadata"], "automation_enabled": True, "automation_conversation": sender["conversationId"]},
+                        {**value["private"], "agent_permission": grant}, value)
+            db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
+        body = "Tu inscripción de PRE-ICFES está verificada. "
+        if work.get("assignment"):
+            body += "Tu plan ya está asignado. Para obtener su volante, escribe «Envíame mi volante»."
+        else:
+            options = work["plans"]["options"]
+            if len({v["mode"] for v in options}) != len(options):
+                raise HTTPException(409, "siie_automation_plan_ambiguous")
+            body += "Estas son las opciones vigentes:\n"
+            for option in options:
+                label = "Contado" if option["mode"] == "CONTADO" else "Financiado"
+                def money(value):
+                    return format(value, ",").replace(",", ".") + " pesos"
+                installments = "; ".join(money(v["amountCop"]) + " · " + v["dueDate"] for v in option["installments"])
+                body += label + ": " + money(option["amountCop"]) + ". " + installments + ".\n"
+            body += "Responde «Elijo financiado» o «Pago de contado» y te enviaré el volante correspondiente."
+        if test:
+            body = "SIIE Test: este es un ensayo y no debes realizar pagos.\n" + body
+        self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True)
+
+    def once(self):
+        if not environments.configured():
+            return False
+        with self.tx(True) as c:
+            row = db.one(c, "SELECT TOP(1) Section FROM crm_access.Setting WITH(UPDLOCK,HOLDLOCK) "
+                         "WHERE InstitutionId=? AND Section LIKE 'so:%' AND ("
+                         "JSON_VALUE(Document,'$.metadata.state') IN('pending','identity_mismatch') OR "
+                         "JSON_VALUE(Document,'$.metadata.state') IN('identity_requested','ready') AND UpdatedAt<=DATEADD(second,-15,SYSUTCDATETIME()) OR "
+                         "JSON_VALUE(Document,'$.metadata.state')='retry' AND UpdatedAt<=DATEADD(second,-30,SYSUTCDATETIME()) OR "
+                         "JSON_VALUE(Document,'$.metadata.state')='running' AND UpdatedAt<=DATEADD(second,-180,SYSUTCDATETIME())) "
+                         "ORDER BY UpdatedAt,Section", db.institution(self.settings))
+            if not row:
+                return False
+            self.identity, self.lease = str(UUID(row["Section"][3:])), str(uuid4())
+            value = records.get(c, self.settings, "so", self.identity)
+            records.put(c, self.settings, "so", self.identity, {**value["metadata"], "state": "running", "lease": self.lease},
+                        {**value["private"], "attempts": value["private"].get("attempts", 0) + 1,
+                         "resuming_state": value["metadata"]["state"]}, value)
+        try:
+            self.advance()
+        except HTTPException as error:
+            waiting = error.detail == "siie_automation_waiting_reply"
+            retry = error.status_code in {429, 502, 503, 504} or error.detail == "siie_finance_pending_reconciliation" or waiting
+            with self.tx() as c:
+                value = records.get(c, self.settings, "so", self.identity)
+            if retry and value and (waiting or value["private"].get("attempts", 0) < 5):
+                with self.tx(True) as c:
+                    self.save(c, "retry")
+            else:
+                # Fixed category only. Remote bodies and exception values never
+                # enter metadata, tasks, diagnostics or the graph.
+                self.review(error.detail if isinstance(error.detail, str) and error.detail in REVIEW_CODES else "siie_preparation_review_required")
+        except Exception:
+            self.review("siie_preparation_internal_error")
+        return True
+
+
+class Configuration(Strict):
+    revision: int = Field(ge=0)
+    environment: dict
+    enabled: bool
+    reviewed: bool
+
+
+class Adopt(Strict):
+    event_id: str
+    environment: dict
+    reviewed: bool
+
+
+def install(app, settings):
+    prefix = finance.PREFIX + "/automation"
+
+    @app.get(prefix + "/identification/{contact_id}")
+    def identification(contact_id: str):
+        from app.institutional.workspace import primary
+        with transaction(settings, permission="crm.read") as c:
+            authorize(c, settings, request_authority.get(), "crm.read")
+            contact = primary(c, db.uid(contact_id))
+            value = records.get(c, settings, "sg", contact)
+            return {"identification": value["private"].get("identification") if value else None}
+
+    @app.get(prefix + "/policy")
+    def read_policy():
+        environment = environments.current().document()
+        with transaction(settings, permission="crm.read") as c:
+            authorize(c, settings, request_authority.get(), "crm.read")
+            value = policy(c, settings, environment)
+            return {"environment": environment, "revision": value["revision"] if value else 0,
+                    "enabled": bool(value and value["private"].get("enabled")), "version": VERSION}
+
+    @app.post(prefix + "/policy")
+    def save_policy(body: Configuration):
+        if not body.reviewed:
+            raise HTTPException(422, "siie_review_required")
+        environments.require(body.environment)
+        identity = policy_id(body.environment)
+        with transaction(settings, True, permission="settings.webhooks.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            value = policy(c, settings, body.environment)
+            if body.revision != (value["revision"] if value else 0):
+                raise HTTPException(409, "revision_conflict")
+            records.put(c, settings, "sp", identity, {"enabled": body.enabled},
+                        {"environment": body.environment, "enabled": body.enabled,
+                         "authorized_by": str(actor["UserId"])}, value)
+            db.audit(c, settings, actor["UserId"], "siie.automation.policy", identity, enabled=body.enabled)
+        return read_policy()
+
+    @app.post(prefix + "/events")
+    def adopt_event(body: Adopt):
+        if not body.reviewed:
+            raise HTTPException(422, "siie_review_required")
+        environments.require(body.environment)
+        with transaction(settings, True, permission="settings.webhooks.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            require_policy(c, settings, body.environment)
+            identity = enqueue(c, settings, db.uid(body.event_id), adopt=True)
+            if not identity:
+                raise HTTPException(409, "siie_automation_registration_required")
+            db.audit(c, settings, actor["UserId"], "siie.automation.adopt", identity)
+            return {"id": identity, "state": records.get(c, settings, "so", identity)["metadata"]["state"]}
+
+    @app.get(prefix + "/events")
+    def events():
+        with transaction(settings, permission="crm.read") as c:
+            authorize(c, settings, request_authority.get(), "crm.read")
+            result = records.recent(c, settings, "so")
+            public = {"id", "state", "event_id", "code", "conversation", "updated_at", "revision"}
+            return {**result, "items": [{k: v for k, v in row.items() if k in public} for row in result["items"]]}
+

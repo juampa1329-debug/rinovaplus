@@ -4,7 +4,7 @@ import { SiiePreicfes } from "./SiiePreicfes";
 const mock = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("./api", async (original) => ({
   ...(await original<typeof import("./api")>()),
-  useInstitution: () => ({ call: mock.call }),
+  useInstitution: () => ({ call: mock.call, session: { actions: [] } }),
 }));
 const environment = {
   base_url: "https://siie.example.test/Test/",

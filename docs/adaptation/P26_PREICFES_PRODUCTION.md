@@ -1,6 +1,6 @@
 # P26 · Automatización institucional de PRE-ICFES y paso a Producción
 
-Estado: **planificada, sin implementar ni activar**. **0/8 criterios aceptados.** El titular reserva expresamente el despliegue general para esta fase. P25 se ejecuta primero en Test; un piloto aislado satisfactorio no habilita el uso general.
+Estado: **implementación de preparación automática en revisión; Producción sin activar**. **0/8 criterios aceptados.** Por petición posterior del titular se implementa una política por entorno y una cola de preparación; su publicación no habilita el uso general. Véase [informe del 2 de diciembre](PREICFES_AUTOMATIC_PREPARATION_20261202.md). P25 y sus bloqueos conservan aceptación independiente.
 
 ## Resultado esperado
 
@@ -10,7 +10,7 @@ Al guardarse una inscripción real de PRE-ICFES en SIIE, Rinova recibe su evento
 
 Ya existen receptor y clasificación CRM, cliente financiero con entorno ligado al trabajo, diario duradero de intenciones, consulta de operaciones, verificación del PDF y herramientas del worker. El piloto propio acreditó asignación/emisión/entrega financiadas por IA en Test. Los permisos siguen acotados por trámite y su preparación fue revisada desde el panel.
 
-Falta convertir esa preparación en una política institucional explícita y comprobable. No basta con cambiar SIIE_BASE_URL o quitar el límite del teléfono de prueba.
+La política institucional ya tiene implementación, pruebas aisladas y controles de identidad, pero falta acreditar su recorrido nativo completo y la preparación productiva. No basta con cambiar SIIE_BASE_URL o quitar el límite del teléfono de prueba. La verificación desde otro WhatsApp requiere un contrato adicional de destinatario; no se habilita con una cédula declarada.
 
 La [orientación financiera común del 2 de diciembre](FINANCIAL_ORIENTATION_20261202.md) distingue preguntas sobre banco/volante de confirmar pagos y conserva los controles del trámite. Incorpora Davivienda y el uso de los datos del volante oficial, sin ampliar permisos. No completa por sí sola ningún criterio de activación de P26 ni acredita continuidad real para todos los inscritos.
 

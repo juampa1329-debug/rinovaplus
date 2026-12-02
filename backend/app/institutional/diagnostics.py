@@ -13,8 +13,10 @@ def projection(value):
     data = json.loads(value or "{}")
     trace = data.get("language_execution") or {}
     from app.modules.channels.providers import safe_error_details
+    from app.institutional.siie_preicfes_log import CODES
     social = data.get("social_decision") or {}
     return {"provider": str(trace.get("provider") or "")[:40], "model": str(trace.get("model") or "")[:180],
+            "siie_tool_error_code": data.get("siie_tool_error_code") if isinstance(data.get("siie_tool_error_code"), str) and data["siie_tool_error_code"] in CODES else None,
             "provider_error": safe_error_details(data.get("provider_error")),
             "social_intent": social.get("intent") if social.get("intent") in {"information", "support", "question", "complaint", "other"} else "",
             "social_delivery": social.get("delivery") if social.get("delivery") in {"private", "public", "review"} else "",

@@ -29,6 +29,8 @@ GUIDANCE = (
     "no del historial. Es una inscripción ya corroborada; no decide admisión ni confirma pago. "
     "Si solicita planes de este trámite usa siie_action=consultar_planes. Si elige expresamente "
     "una modalidad cotizada usa elegir_financiado o elegir_contado. Si solicita su volante "
+    "(contando, todo de una o todo de una vez significan contado), y si auto_issue_on_choice "
+    "está habilitado, la elección envía el PDF: financiado=abono inicial; contado=cuota única. "
     "usa enviar_volante. 'Mi volante' también es una solicitud de su PDF. "
     "Preguntar dónde pagar, en qué banco o qué hacer después es orientación: usa ninguna "
     "y responde con medios revisados; mencionar volante no pide reemitirlo ni reenviarlo. "
@@ -79,6 +81,13 @@ def snapshot(c, settings, data):
     value = finance.flow(c, settings, ids[0])
     private = value["private"]
     check_grant(private)
+    from app.institutional.siie_onboarding import check_grant as check_preparation_policy
+    try:
+        check_preparation_policy(c, settings, private)
+    except HTTPException as error:
+        if error.detail in {"siie_automation_policy_disabled", "siie_automation_identity_required"}:
+            return None
+        raise
     if any(
         private["sender"][k] != data[v]
         for k, v in (
@@ -97,6 +106,7 @@ def snapshot(c, settings, data):
         "plan_asignado": private.get("assignment", {}).get("plan", {}).get("mode"),
         "volante_emitido": bool(private.get("order")),
         "resultado_pendiente": bool(private.get("pending")),
+        "auto_issue_on_choice": private.get("agent_permission", {}).get("auto_issue_on_choice") is True,
         "cotizaciones": [
             {
                 "modalidad": v["mode"],
@@ -151,12 +161,12 @@ def explicit_mode(body, mode):
     target = (
         r"financiad[oa]|a cuotas"
         if mode == "FINANCIADO"
-        else r"de contado|al contado|contado"
+        else r"de contado|al contado|contado|contando|todo de una(?: vez)?"
     )
-    opposite = r"contado" if mode == "FINANCIADO" else r"financiad[oa]|a cuotas"
+    opposite = r"contado|contando|todo de una" if mode == "FINANCIADO" else r"financiad[oa]|a cuotas"
     return bool(
         re.fullmatch(
-            r"\s*(?:yo\s+)?(?:(?:elijo|prefiero|quiero|escojo)\s+(?:el\s+plan\s+)?)?(?:"
+            r"\s*(?:s[ií][,!]?\s+)?(?:yo\s+)?(?:(?:elijo|prefiero|quiero|escojo|pago|me gustar[ií]a pagar|quiero pagar)\s+(?:el\s+plan\s+)?)?(?:"
             + target
             + r")[.!\s]*",
             text,
@@ -164,16 +174,19 @@ def explicit_mode(body, mode):
     ) and not re.search(opposite, text)
 
 
-PDF_QUESTION = (
+LEGACY_PDF_QUESTION = (
     "¿Confirmas que quieres el PDF del volante de la primera cuota de tu plan?"
 )
+PDF_QUESTION = "¿Confirmas que quieres recibir el PDF de tu volante?"
 
 
 def assignment_question(mode):
     return (
         "SIIE confirmó tu plan "
         + ("financiado" if mode == "FINANCIADO" else "de contado")
-        + ". ¿Quieres que te envíe el volante de la primera cuota? Todavía no se ha realizado ningún pago."
+        + ". ¿Quieres que te envíe el volante "
+        + ("del abono inicial" if mode == "FINANCIADO" else "de la cuota única de contado")
+        + "? Todavía no se ha realizado ningún pago."
     )
 
 
@@ -205,7 +218,11 @@ def confirmation_matches(row, scope, data, body):
             and row["Direction"] == "outgoing"
             and row["ActorKind"] == "bot"
             and row["State"] in {"accepted", "sent", "delivered", "read"}
-            and row["Body"] in {PDF_QUESTION, assignment_question(mode)}
+            and row["Body"] in {
+                PDF_QUESTION, LEGACY_PDF_QUESTION, assignment_question(mode),
+                "SIIE confirmó tu plan " + ("financiado" if mode == "FINANCIADO" else "de contado")
+                + ". ¿Quieres que te envíe el volante de la primera cuota? Todavía no se ha realizado ningún pago.",
+            }
             and metadata["generated_text"] == row["Body"]
             and metadata["reply"] == str(row["MessageId"]).lower()
             and metadata["siie_tool_action"] in allowed
@@ -250,6 +267,8 @@ class AgentFinance(finance.Finance):
         value = finance.flow(c, self.settings, self.scope["flow_id"])
         private = finance.live(c, self.settings, value)
         check_grant(private)
+        from app.institutional.siie_onboarding import check_grant as check_preparation_policy
+        check_preparation_policy(c, self.settings, private)
         if private["sender"]["identity_id"] != self.data["identity"]:
             raise HTTPException(409, "siie_finance_sender_changed")
         if granted_flows(c, self.settings, self.data["conversation"]) != [
@@ -263,6 +282,27 @@ class AgentFinance(finance.Finance):
         with self.tx() as c:
             self.actor(c)
         return super().request(kind, request, environment, **kwargs)
+
+    def automatic_voucher_choice(self):
+        if self.scope.get("public", {}).get("auto_issue_on_choice") is not True:
+            return False
+        with self.tx() as c:
+            self.actor(c)
+            private = finance.flow(c, self.settings, self.scope["flow_id"])["private"]
+            from app.institutional import siie_records
+            job = siie_records.get(c, self.settings, "so", private["agent_permission"]["preparation_job"])
+            output = job["private"]["outputs"].get(job["private"].get("ready_key", "ready"))
+            if not output:
+                return False
+            row = db.one(c, "SELECT j.State FROM crm_channels2.SendJob j JOIN crm.Message quoted ON quoted.MessageId=j.MessageId "
+                         "JOIN crm.Message incoming ON incoming.MessageId=? WHERE j.InstitutionId=? AND j.QueueId=? "
+                         "AND j.IntegrationId=? AND j.IdentityId=? AND quoted.Sequence<incoming.Sequence "
+                         "AND incoming.CreatedAt<=DATEADD(minute,30,quoted.CreatedAt) "
+                         "AND NOT EXISTS(SELECT 1 FROM crm.Message other WHERE other.ConversationId=incoming.ConversationId "
+                         "AND other.Sequence>quoted.Sequence AND other.Sequence<incoming.Sequence)",
+                         self.data["incoming"], db.institution(self.settings), output["queue"],
+                         self.data["integration"], self.data["identity"])
+            return bool(row and row["State"] in {"accepted", "sent", "delivered", "read"})
 
     def pdf_confirmation(self, incoming):
         if not affirmative(incoming):
@@ -336,6 +376,9 @@ def invoke(service, action, incoming):
             return {
                 "text": "Para asignar el plan necesito tu elección expresa: ¿prefieres contado o financiado?"
             }
+        automatic_pdf = service.scope.get("public", {}).get("auto_issue_on_choice") is True
+        if automatic_pdf and not getattr(service, "automatic_voucher_choice", lambda: False)():
+            return {"text": "Primero debemos confirmar que recibiste las opciones vigentes de esta inscripción. ¿Quieres que las consultemos?"}
         assigned = work.get("assignment")
         if assigned:
             if assigned["plan"]["mode"] != mode:
@@ -370,6 +413,8 @@ def invoke(service, action, incoming):
                 ),
             )
             require_confirmed(outcome)
+        if automatic_pdf:
+            return deliver_voucher(service, identity, service.read(identity))
         return {"text": assignment_question(mode)}
     if action != "enviar_volante":
         raise ValueError("invalid_siie_action")
@@ -377,13 +422,27 @@ def invoke(service, action, incoming):
         r"\b(?:volante|comprobante|recibo|pdf)\b", incoming, re.I
     ) and not (getattr(service, "pdf_confirmation", lambda _incoming: False)(incoming)):
         return {"text": PDF_QUESTION}
+    return deliver_voucher(service, identity, work)
+
+
+def deliver_voucher(service, identity, work):
     if not work.get("assignment"):
         return {
             "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."
         }
     if not work.get("order"):
         installments = work["assignment"]["plan"]["installments"]
-        first = installments[0] if installments else None
+        mode = work["assignment"]["plan"]["mode"]
+        if mode == "CONTADO":
+            first = installments[0] if len(installments) == 1 else None
+        else:
+            initial = [v for v in installments if "ABONO" in str(v.get("concept", "")).upper()]
+            if not initial:
+                # SIIE also names the initial financed installment MATRICULA.
+                # Its concept and earliest due date must identify one item.
+                initial = [v for v in installments if str(v.get("concept", "")).upper() in {"MATRICULA", "MATRÍCULA"}
+                           and v["dueDate"] == min(i["dueDate"] for i in installments)]
+            first = initial[0] if len(initial) == 1 else None
         if not first:
             raise HTTPException(409, "siie_finance_assignment_required")
         operation = str(
@@ -410,7 +469,8 @@ def invoke(service, action, incoming):
     pdf = service.pdf(identity).body
     order = work["order"]
     return {
-        "text": f"Te comparto el volante {order['idVolante']} de la primera cuota, por "
+        "text": f"Te comparto el volante {order['idVolante']} "
+        + ("del abono inicial, por " if work["assignment"]["plan"]["mode"] == "FINANCIADO" else "del pago completo de contado, por ")
         + f"{order['amountCop']:,}".replace(",", ".")
         + " pesos. "
         + (
@@ -432,6 +492,22 @@ def require_confirmed(outcome):
             if outcome.get("state") == "uncertain"
             else "siie_finance_rejected",
         )
+
+
+def tool_failure(error, action):
+    """Retain only a fixed code; never blame the source for a local preflight."""
+    from app.institutional.siie_preicfes_log import CODES, finance_event
+
+    code = error.detail if isinstance(error.detail, str) and error.detail in CODES else "siie_finance_unavailable"
+    finance_event("agent", "service_failed", http_status=error.status_code, code=code)
+    messages = {
+        "siie_finance_expired": "El vínculo de seguridad con tu inscripción venció. Admisiones debe renovarlo para continuar con tu volante; tu plan sigue registrado.",
+        "siie_registration_writes_disabled": "Tu plan sigue registrado. La emisión del volante está temporalmente desactivada en RinovaPlus; dejé el trámite para revisión.",
+        "siie_finance_pending_reconciliation": "Tu plan sigue registrado. Estamos verificando el resultado de la emisión anterior antes de continuar; no generaré otro volante mientras siga pendiente.",
+        "siie_finance_operation_not_found": "Tu plan sigue registrado. La emisión anterior aún no aparece confirmada; dejé el trámite para revisión sin repetirla.",
+        "ai_processing_deadline": "Tu plan sigue registrado. La verificación del volante superó el tiempo disponible; dejé el trámite para revisar su estado antes de continuar.",
+    }
+    return code, messages.get(code, "Tu inscripción sigue registrada. El trámite del volante requiere revisión antes de continuar; no repetí la inscripción ni realicé pagos.")
 
 
 def store_pdf(service, result):
