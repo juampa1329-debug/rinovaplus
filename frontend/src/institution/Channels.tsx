@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Field, Notice, SelectField } from "../shared/ui";
 import { useInstitution, useIntent, useTask } from "./api";
 import type { Document } from "./api";
@@ -361,14 +361,32 @@ function ChannelEditor({
   const { call, session } = useInstitution(),
     task = useTask(),
     intent = useIntent();
-  const [draft, setDraft] = useState({ base: account, values: account.fields, name: account.display_name });
+  const [draft, setDraft] = useState({ base: account, values: account.fields });
+  const [nameDraft, setNameDraft] = useState<{
+    base: Channel;
+    name: string;
+  } | null>(null);
+  const nameButton = useRef<HTMLButtonElement>(null);
+  const restoreNameFocus = useRef(false);
   const dirty =
-    JSON.stringify(draft.values) !== JSON.stringify(draft.base.fields) || draft.name !== draft.base.display_name;
+    JSON.stringify(draft.values) !== JSON.stringify(draft.base.fields);
   const values = dirty ? draft.values : account.fields;
   const base = dirty ? draft.base : account;
-  const name = dirty ? draft.name : account.display_name;
-  const setValues = (values: Document) => setDraft({ base, values, name });
-  useDraftGuard(dirty);
+  const setValues = (values: Document) => setDraft({ base, values });
+  const closeNameEditor = () => {
+    setNameDraft(null);
+    restoreNameFocus.current = true;
+  };
+  useEffect(() => {
+    if (restoreNameFocus.current && !nameDraft && !task.busy) {
+      restoreNameFocus.current = false;
+      nameButton.current?.focus();
+    }
+  }, [nameDraft, task.busy]);
+  useDraftGuard(
+    dirty ||
+      (nameDraft !== null && nameDraft.name !== nameDraft.base.display_name),
+  );
   const groups = catalog.groups.filter((g) =>
     g.applies_to_channels.includes(account.channel),
   );
@@ -384,7 +402,108 @@ function ChannelEditor({
   );
   return (
     <>
-      <h2>{account.display_name}</h2>
+      <div className="institution-actions">
+        <h2>{account.display_name}</h2>
+        {writable && (
+          <button
+            ref={nameButton}
+            type="button"
+            className="button secondary"
+            disabled={dirty || task.busy}
+            aria-expanded={nameDraft !== null}
+            aria-controls={`channel-name-editor-${account.id}`}
+            onClick={() => {
+              if (nameDraft) closeNameEditor();
+              else {
+                intent.clear();
+                setNameDraft({ base: account, name: account.display_name });
+              }
+            }}
+          >
+            Editar nombre
+          </button>
+        )}
+      </div>
+      {nameDraft && (
+        <form
+          id={`channel-name-editor-${account.id}`}
+          className="panel"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const displayName = nameDraft.name.trim();
+            if (
+              !writable ||
+              !displayName ||
+              displayName === nameDraft.base.display_name
+            )
+              return;
+            void task.run(async () => {
+              const body = {
+                revision: nameDraft.base.revision,
+                row_version: nameDraft.base.row_version,
+                application_version: nameDraft.base.application_version,
+                display_name: displayName,
+                values: {},
+              };
+              const result = await call<Channel>(
+                `channels/${account.id}`,
+                "PUT",
+                {
+                  ...body,
+                  operation_id: intent.get(body),
+                },
+              );
+              setDraft({ base: result, values: result.fields });
+              await done();
+              closeNameEditor();
+            }, "Nombre del canal guardado.");
+          }}
+        >
+          <fieldset disabled={task.busy || !writable}>
+            <Field
+              id={`channel-label-${account.id}`}
+              label="Nombre del canal"
+              hint="Este nombre aparece en Canales y en las conversaciones de Rinova."
+              value={nameDraft.name}
+              maxLength={160}
+              required
+              autoFocus
+              onChange={(event) =>
+                setNameDraft({ ...nameDraft, name: event.target.value })
+              }
+            />
+            {nameDraft.base.row_version !== account.row_version && (
+              <Notice>
+                Hay una versión más reciente de esta cuenta. Tu nombre escrito
+                se conserva.
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    intent.clear();
+                    setNameDraft({ ...nameDraft, base: account });
+                  }}
+                >
+                  Usar la versión actual
+                </Button>
+              </Notice>
+            )}
+            <div className="institution-actions">
+              <Button
+                type="submit"
+                disabled={
+                  !nameDraft.name.trim() ||
+                  nameDraft.name.trim() === nameDraft.base.display_name
+                }
+              >
+                Guardar nombre
+              </Button>
+              <Button variant="secondary" onClick={closeNameEditor}>
+                Cancelar
+              </Button>
+            </div>
+          </fieldset>
+        </form>
+      )}
       {account.synthetic_demo && (
         <Notice>
           Cuenta ficticia para explorar la interfaz. Agrega otra cuenta con los
@@ -413,7 +532,7 @@ function ChannelEditor({
                   "¿Reemplazar este borrador por la configuración guardada?",
                 )
               )
-                setDraft({ base: account, values: account.fields, name: account.display_name });
+                setDraft({ base: account, values: account.fields });
             }}
           >
             Cargar configuración guardada
@@ -428,7 +547,6 @@ function ChannelEditor({
               revision: base.revision,
               row_version: base.row_version,
               application_version: base.application_version,
-              ...(name !== base.display_name ? { display_name: name } : {}),
               values: Object.fromEntries(
                 editable
                   .filter(
@@ -449,14 +567,11 @@ function ChannelEditor({
               },
             );
             await done();
-            setDraft({ base: result, values: result.fields, name: result.display_name });
+            setDraft({ base: result, values: result.fields });
           });
         }}
       >
-        <fieldset disabled={task.busy || !writable}>
-          <Field id={`channel-label-${account.id}`} label="Etiqueta de la cuenta en Inbox" value={name} maxLength={160} required
-            onChange={(event) => setDraft({ base, values, name: event.target.value })} />
-          <p>Identifica esta cuenta en las conversaciones. Por ejemplo: CBN Admisiones o CBN Atención. El número receptor de WhatsApp aparece al abrir el chat.</p>
+        <fieldset disabled={task.busy || !writable || nameDraft !== null}>
           {groups
             .filter(
               (g) => g.id !== "webhooks" && g.id !== "meta_secret_rotation",
@@ -575,15 +690,19 @@ function ChannelEditor({
       <Credentials
         scope="channel"
         owner={`application:${account.application_id}`}
-        application={account.provider === "meta" && account.issuer_profile
-          ? {
-              clientId: String(account.fields[
-                `meta:${account.channel === "messenger" ? "facebook" : account.channel}_app_id`
-              ] ?? ""),
-              issuerProfile: account.issuer_profile,
-              provider: "meta",
-            }
-          : undefined}
+        application={
+          account.provider === "meta" && account.issuer_profile
+            ? {
+                clientId: String(
+                  account.fields[
+                    `meta:${account.channel === "messenger" ? "facebook" : account.channel}_app_id`
+                  ] ?? "",
+                ),
+                issuerProfile: account.issuer_profile,
+                provider: "meta",
+              }
+            : undefined
+        }
         onChanged={done}
         kinds={[
           {
@@ -629,7 +748,7 @@ function ChannelEditor({
               ? "Guarda la configuración antes de ejecutar acciones de conexión."
               : "Las acciones utilizan la configuración guardada de esta cuenta."}
           </Notice>
-          <fieldset disabled={dirty || task.busy}>
+          <fieldset disabled={dirty || task.busy || nameDraft !== null}>
             <ChannelOperations
               account={account}
               done={done}

@@ -1,0 +1,66 @@
+{
+  "scope": "Channel names; documentary provenance only, not live acceptance",
+  "hash_encoding": "UTF-8 with LF line endings",
+  "nodes": [
+    {
+      "id": "frontend/src/institution/Channels.tsx",
+      "sha256_utf8_lf": "65dc3486bade4e1d2cb78e10370ae6c3e74d699f0f74694a0aac0b073e1a65fd"
+    },
+    {
+      "id": "backend/app/institutional/channels.py",
+      "sha256_utf8_lf": "4c6304b1938c35820c37e1375f052899cc4719055df69e331c873ed7f71ba69e"
+    },
+    {
+      "id": "frontend/src/test/channelNames.test.tsx",
+      "sha256_utf8_lf": "09e4662947719e20970f2445b5f84001b3dbe5b36f77a634d46247ec7059b489"
+    },
+    {
+      "id": "backend/tests/test_channel_inbox_labels.py",
+      "sha256_utf8_lf": "b9f02819c956c543d8e585d40464ad6ae411d0a4a6f40131f604b611ce759c2a"
+    },
+    {
+      "id": "docs/reports/CHANNEL_NAMES_20261201.md",
+      "sha256_utf8_lf": "42b177f9e8b61adb728b839955a1ff0c226b8dbffafef5450489abc24dc051fd"
+    },
+    {
+      "id": "artifacts/live/channel-names-20261201.json",
+      "sha256_utf8_lf": "68e4a92c8bb7c0c22c1176e4a7ff2f4a87a3c22f519f96f0fde94c75ab806303"
+    },
+    {
+      "id": "backend/tools/channel_names_graph.py",
+      "sha256_utf8_lf": "ef51221834e3a22fcc9015bdf7d2b8042701b5ebd0a54efb9937fd7566b60679"
+    }
+  ],
+  "edges": [
+    {
+      "source": "frontend/src/institution/Channels.tsx",
+      "target": "backend/app/institutional/channels.py",
+      "relation": "uses_cosmetic_save"
+    },
+    {
+      "source": "frontend/src/test/channelNames.test.tsx",
+      "target": "frontend/src/institution/Channels.tsx",
+      "relation": "tests"
+    },
+    {
+      "source": "backend/tests/test_channel_inbox_labels.py",
+      "target": "backend/app/institutional/channels.py",
+      "relation": "tests_connection_preservation"
+    },
+    {
+      "source": "docs/reports/CHANNEL_NAMES_20261201.md",
+      "target": "frontend/src/institution/Channels.tsx",
+      "relation": "documents"
+    },
+    {
+      "source": "docs/reports/CHANNEL_NAMES_20261201.md",
+      "target": "artifacts/live/channel-names-20261201.json",
+      "relation": "records_validation"
+    },
+    {
+      "source": "backend/tools/channel_names_graph.py",
+      "target": "docs/reports/CHANNEL_NAMES_20261201.md",
+      "relation": "checks_documentary_provenance"
+    }
+  ]
+}

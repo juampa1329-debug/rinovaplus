@@ -1,3 +1,7 @@
+## Nombres de canales editables — 2026-12-01
+
+Editor independiente junto al título en Canales: Editar nombre → Guardar nombre. PUT cosmético existente, values vacío y CAS/idempotencia; conserva conexión y token. 13 pruebas UI focalizadas y 3 backend aprobadas, tipos/lint/build aprobados; 19/20 del archivo P4 pasan y su fallo de comentarios se reproduce en la base. Sin renombres reales ni envíos. Publicación solicitada para redeploy; ver [informe](../docs/reports/CHANNEL_NAMES_20261201.md), evidencia artifacts/live/channel-names-20261201.json y grafo aislado graphify-out/channel-names-20261201. Roadmap general 93,62% y fases sin cambios. Verificación visual tras redeploy pendiente; no equivale a aceptación institucional.
+
 ## P25: multipart corregido y reensayado; cierre de corrida parcial — 2026-12-01
 
 20e0bdd publicado trabajo/despliegue, main intacta. Parser ausente python-multipart provocó dos fallos antes de Registration.submit/intención/transporte; no POST SIIE de esos intentos. Dependencia0.0.34 directa/lock y11regresionesHTTP reales: rojas porAssertionError→verdes;408backend focalizadas/RuffE9F/pipcheck pasan, no suiteglobalverde. Venv3.13Windows; Dockerlocal sin daemon. Build realCoolify Python3.12.14 healthy02Dic00:57:31UTC/rollout00:57:38. Mismo borrador aspirante confirmado porSIIE trasfix; consulta documento1fila/cierre/detallecoherente. UI noexponeHTTP delPOST: confirmed exige201 porcontrato, distinto deHTTPfinancieroleídoenlog.

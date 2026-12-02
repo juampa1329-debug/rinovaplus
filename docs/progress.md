@@ -1,5 +1,10 @@
 # Informe de avance — 2026-10-19
 
+## Nombres de canales editables — 2026-12-01
+
+Editor independiente junto al título en Canales: Editar nombre → Guardar nombre. PUT cosmético existente, values vacío y CAS/idempotencia; conserva conexión y token. 13 pruebas UI focalizadas y 3 backend aprobadas, tipos/lint/build aprobados; 19/20 del archivo P4 pasan y su fallo de comentarios se reproduce en la base. Sin renombres reales ni envíos. Publicación solicitada para redeploy; ver [informe](reports/CHANNEL_NAMES_20261201.md), evidencia artifacts/live/channel-names-20261201.json y grafo aislado graphify-out/channel-names-20261201. Roadmap general 93,62% y fases sin cambios. Verificación visual tras redeploy pendiente; no equivale a aceptación institucional.
+
+
 ## Inbox · directorio de responsables en PostgreSQL — 2026-11-15
 
 El primer mensaje real de la WABA llegó con firma válida, se procesó y se pudo abrir en el Inbox. El aviso HTTP 503 lo causó el selector de responsable humano. El adaptador de PostgreSQL ahora traduce la lectura de permisos del rol y conserva el filtro de usuarios activos con `inbox.write`, la búsqueda y la paginación. La regresión cubre ambos puntos de entrada al directorio.
