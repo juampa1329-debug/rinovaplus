@@ -125,9 +125,20 @@ def enqueue(c, settings, event_id, *, adopt=False):
                     {"event_id": db.uid(event_id), "environment": environment,
                      "policy_revision": saved["revision"], "outputs": {}, "attempts": 0})
     elif adopt and old["metadata"]["state"] == "review_required":
+        private = {**old["private"], "policy_revision": saved["revision"], "attempts": 0}
+        if (old["metadata"].get("code") in {
+                "siie_automation_human_or_closed", "siie_automation_history_changed"}
+                and private.get("challenge_key") and not private.get("proof")
+                and not private.get("flow_id")):
+            # Explicit reviewed resume after Humano: preserve the old intent,
+            # but ask again under the current epoch. Never accept an old proof
+            # or replay an already accepted/uncertain challenge.
+            if private.get("replans", 0) >= 3:
+                raise HTTPException(409, "siie_automation_delivery_review")
+            private["replans"] = private.get("replans", 0) + 1
         records.put(c, settings, "so", identity,
                     {**{k: v for k, v in old["metadata"].items() if k not in {"lease", "code"}}, "state": "pending"},
-                    {**old["private"], "policy_revision": saved["revision"], "attempts": 0}, old)
+                    private, old)
     return identity
 
 

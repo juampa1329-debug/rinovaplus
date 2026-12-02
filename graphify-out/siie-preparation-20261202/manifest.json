@@ -1,8 +1,8 @@
 {
   "backend/app/institutional/siie_onboarding.py": {
-    "mtime": 1796231942.074805,
-    "ast_hash": "7ea73cd5703b40e76e2310be8c7336ab",
-    "semantic_hash": "7ea73cd5703b40e76e2310be8c7336ab"
+    "mtime": 1796241479.4757001,
+    "ast_hash": "42f965f47fb91f20667f101601437118",
+    "semantic_hash": "42f965f47fb91f20667f101601437118"
   },
   "backend/app/institutional/siie_agent.py": {
     "mtime": 1796232858.7085934,
@@ -40,9 +40,9 @@
     "semantic_hash": "9ae3e16e2fa777c061b3265f60e8f487"
   },
   "backend/tests/test_siie_onboarding.py": {
-    "mtime": 1796231800.093981,
-    "ast_hash": "65a25ad10c39aa9884232cbc529c8a3f",
-    "semantic_hash": "65a25ad10c39aa9884232cbc529c8a3f"
+    "mtime": 1796241518.6139593,
+    "ast_hash": "bff4bc7b1b421361612890f255f5bf54",
+    "semantic_hash": "bff4bc7b1b421361612890f255f5bf54"
   },
   "backend/tests/test_siie_agent.py": {
     "mtime": 1796232891.5609674,
@@ -60,9 +60,9 @@
     "semantic_hash": "8ab399c7b679303bf27f7779d5459155"
   },
   "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-    "mtime": 1796234109.0050006,
-    "ast_hash": "b438e4f71f37baf9bebb4f1bec6616b2",
-    "semantic_hash": "b438e4f71f37baf9bebb4f1bec6616b2"
+    "mtime": 1796241630.10024,
+    "ast_hash": "a858df2f242588d26a4131dd054f1213",
+    "semantic_hash": "a858df2f242588d26a4131dd054f1213"
   },
   "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
     "mtime": 1796231750.827196,
@@ -73,5 +73,20 @@
     "mtime": 1796234102.4875588,
     "ast_hash": "d1ea99f6605486913466537949351e35",
     "semantic_hash": "d1ea99f6605486913466537949351e35"
+  },
+  "backend/app/institutional/whatsapp_coexistence.py": {
+    "mtime": 1796240414.3236196,
+    "ast_hash": "508bcf44c09f5fc3c8841c36efa8d327",
+    "semantic_hash": "508bcf44c09f5fc3c8841c36efa8d327"
+  },
+  "backend/tests/test_whatsapp_coexistence.py": {
+    "mtime": 1796240399.2292857,
+    "ast_hash": "e682df51dc2c03c87a68ed3fa2ddff2e",
+    "semantic_hash": "e682df51dc2c03c87a68ed3fa2ddff2e"
+  },
+  "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md": {
+    "mtime": 1796241539.649765,
+    "ast_hash": "e1524a0279667ad633fa668bca0009bb",
+    "semantic_hash": "e1524a0279667ad633fa668bca0009bb"
   }
 }

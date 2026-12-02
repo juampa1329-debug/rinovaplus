@@ -7,11 +7,13 @@ import conversation_continuity_graph as graph
 
 DOCUMENTS = (
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
+    "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/P26_PREICFES_PRODUCTION.md",
     "artifacts/live/preicfes-automatic-preparation-20261202.json",
 )
 CODE = (
     "backend/app/institutional/siie_onboarding.py",
+    "backend/app/institutional/whatsapp_coexistence.py",
     "backend/app/institutional/siie_agent.py",
     "backend/app/institutional/siie_preicfes.py",
     "backend/app/institutional/siie_webhook.py",
@@ -20,6 +22,7 @@ CODE = (
     "backend/app/institutional/channel_workers.py",
     "backend/app/institutional/diagnostics.py",
     "backend/tests/test_siie_onboarding.py",
+    "backend/tests/test_whatsapp_coexistence.py",
     "backend/tests/test_siie_agent.py",
     "frontend/src/institution/SiieAutomation.tsx",
     "frontend/src/institution/SiieIdentification.tsx",

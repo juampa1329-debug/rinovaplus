@@ -180,6 +180,54 @@ def test_policy_revision_revokes_outstanding_work(memory):
         intake.require_policy(None, p.settings, p.environment, 1)
 
 
+@pytest.mark.parametrize("code", ["siie_automation_human_or_closed", "siie_automation_history_changed"])
+def test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge(memory, monkeypatch, code):
+    p = memory
+    identity = intake.enqueue(None, p.settings, p.event)
+    old = p.values[("so", identity)]
+    old["metadata"].update(state="review_required", code=code)
+    output = {"queue": str(uuid4()), "message": str(uuid4()), "epoch": 1}
+    old["private"].update(challenge_key="challenge-r0", outputs={"challenge-r0": output}, replans=0)
+    before = deepcopy(old)
+    assert intake.enqueue(None, p.settings, p.event) == identity
+    assert p.values[("so", identity)] == before  # Webhook duplicates cannot resume a human pause.
+    assert intake.enqueue(None, p.settings, p.event, adopt=True) == identity
+    saved = p.values[("so", identity)]
+    assert saved["metadata"]["state"] == "pending"
+    assert saved["private"]["replans"] == 1
+    assert saved["private"]["outputs"] == before["private"]["outputs"]
+    assert not saved["private"].get("proof") and not saved["private"].get("flow_id")
+    saved["metadata"].update(lease="resume-lease", state="running")
+    saved["private"].update(registration={"corroborated": True}, sender={"conversationId": str(uuid4())})
+    worker = intake.Worker(p.settings)
+    worker.identity, worker.lease = identity, "resume-lease"
+    worker.tx = lambda write=False: nullcontext(None)
+    monkeypatch.setattr(intake, "receiver", lambda *a: ({}, saved["private"]["sender"]))
+    calls = []
+    worker.notify = lambda phase, body, state, **kw: calls.append((phase, state))
+    worker.advance()
+    assert len(calls) == 1 and calls[0][1] == "identity_requested"
+    assert calls[0][0] not in before["private"]["outputs"]
+
+
+def test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow(memory):
+    p = memory
+    identity = intake.enqueue(None, p.settings, p.event)
+    old = p.values[("so", identity)]
+    old["metadata"].update(state="review_required", code="siie_automation_human_or_closed")
+    old["private"].update(challenge_key="challenge-r3", outputs={}, replans=3)
+    before = deepcopy(old)
+    with pytest.raises(HTTPException, match="siie_automation_delivery_review"):
+        intake.enqueue(None, p.settings, p.event, adopt=True)
+    assert p.values[("so", identity)] == before
+    old["private"].update(flow_id=str(uuid4()), proof={"message": str(uuid4())})
+    intake.enqueue(None, p.settings, p.event, adopt=True)
+    saved = p.values[("so", identity)]["private"]
+    assert saved["replans"] == 3
+    assert saved["proof"] == old["private"]["proof"]
+    assert saved["flow_id"] == old["private"]["flow_id"]
+
+
 @pytest.mark.parametrize("kind", ["pre_registration.created", "registration.updated", "documents.updated"])
 def test_only_new_preicfes_registrations_start_preparation(memory, kind):
     p = memory

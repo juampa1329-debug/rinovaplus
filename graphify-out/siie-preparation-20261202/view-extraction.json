@@ -94,7 +94,7 @@
       "label": "hint()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L134",
+      "source_location": "L145",
       "_callable": true,
       "_origin": "ast"
     },
@@ -103,7 +103,7 @@
       "label": "chat()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L168",
+      "source_location": "L179",
       "_callable": true,
       "_origin": "ast"
     },
@@ -112,7 +112,7 @@
       "label": "receiver()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L212",
+      "source_location": "L223",
       "_callable": true,
       "_origin": "ast"
     },
@@ -121,7 +121,7 @@
       "label": "proof_valid()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L235",
+      "source_location": "L246",
       "_callable": true,
       "_origin": "ast"
     },
@@ -130,7 +130,7 @@
       "label": "capture()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L253",
+      "source_location": "L264",
       "_callable": true,
       "_origin": "ast"
     },
@@ -139,7 +139,7 @@
       "label": "check_grant()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L311",
+      "source_location": "L322",
       "_callable": true,
       "_origin": "ast"
     },
@@ -148,7 +148,7 @@
       "label": "save_identification()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L322",
+      "source_location": "L333",
       "_callable": true,
       "_origin": "ast"
     },
@@ -157,7 +157,7 @@
       "label": "authorize_dispatch()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L337",
+      "source_location": "L348",
       "_callable": true,
       "_origin": "ast"
     },
@@ -166,7 +166,7 @@
       "label": "PreparationFinance",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L360",
+      "source_location": "L371",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -176,7 +176,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L361",
+      "source_location": "L372",
       "_callable": true,
       "_origin": "ast"
     },
@@ -185,7 +185,7 @@
       "label": ".tx()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L365",
+      "source_location": "L376",
       "_callable": true,
       "_origin": "ast"
     },
@@ -194,7 +194,7 @@
       "label": ".actor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L368",
+      "source_location": "L379",
       "_callable": true,
       "_origin": "ast"
     },
@@ -203,7 +203,7 @@
       "label": ".request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L375",
+      "source_location": "L386",
       "_callable": true,
       "_origin": "ast"
     },
@@ -212,7 +212,7 @@
       "label": "Worker",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L381",
+      "source_location": "L392",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -222,7 +222,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L382",
+      "source_location": "L393",
       "_callable": true,
       "_origin": "ast"
     },
@@ -231,7 +231,7 @@
       "label": ".tx()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L386",
+      "source_location": "L397",
       "_callable": true,
       "_origin": "ast"
     },
@@ -240,7 +240,7 @@
       "label": ".active()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L389",
+      "source_location": "L400",
       "_callable": true,
       "_origin": "ast"
     },
@@ -249,7 +249,7 @@
       "label": ".save()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L396",
+      "source_location": "L407",
       "_callable": true,
       "_origin": "ast"
     },
@@ -258,7 +258,7 @@
       "label": ".update()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L404",
+      "source_location": "L415",
       "_callable": true,
       "_origin": "ast"
     },
@@ -267,7 +267,7 @@
       "label": ".notify()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L409",
+      "source_location": "L420",
       "_callable": true,
       "_origin": "ast"
     },
@@ -276,7 +276,7 @@
       "label": ".review()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L451",
+      "source_location": "L462",
       "_callable": true,
       "_origin": "ast"
     },
@@ -285,7 +285,7 @@
       "label": ".link()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L478",
+      "source_location": "L489",
       "_callable": true,
       "_origin": "ast"
     },
@@ -294,7 +294,7 @@
       "label": ".advance()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L503",
+      "source_location": "L514",
       "_callable": true,
       "_origin": "ast"
     },
@@ -303,7 +303,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L619",
+      "source_location": "L630",
       "_callable": true,
       "_origin": "ast"
     },
@@ -312,7 +312,7 @@
       "label": "Configuration",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L656",
+      "source_location": "L667",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -322,7 +322,7 @@
       "label": "Adopt",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L663",
+      "source_location": "L674",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -332,7 +332,7 @@
       "label": "install()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L669",
+      "source_location": "L680",
       "_callable": true,
       "_origin": "ast"
     },
@@ -353,27 +353,132 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_onboarding_rationale_169",
+      "id": "backend_app_institutional_siie_onboarding_rationale_180",
       "label": "Rechecked before remote requests and immediately before every send.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L169",
+      "source_location": "L180",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_onboarding_rationale_254",
+      "id": "backend_app_institutional_siie_onboarding_rationale_265",
       "label": "Consume only a document replying to this job's accepted challenge.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L254",
+      "source_location": "L265",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_onboarding_rationale_410",
+      "id": "backend_app_institutional_siie_onboarding_rationale_421",
       "label": "Persist one outbox intent atomically with its workflow checkpoint.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L410",
+      "source_location": "L421",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence",
+      "label": "whatsapp_coexistence.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_inspect",
+      "label": "inspect()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_synchronize",
+      "label": "synchronize()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_peer",
+      "label": "peer()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L56",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "label": "normalize()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L64",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_project",
+      "label": "project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L163",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_attach_media",
+      "label": "attach_media()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L215",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_recent_onboarding",
+      "label": "recent_onboarding()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L252",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_history_status",
+      "label": "history_status()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L271",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_install",
+      "label": "install()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L333",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_rationale_1",
+      "label": "WhatsApp Business app onboarding and passive, account-scoped synchronization.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_coexistence_rationale_65",
+      "label": "Never interpret app echoes or historical messages as live inbound turns.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L65",
       "_origin": "ast"
     },
     {
@@ -1750,11 +1855,29 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
+      "label": "test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L184",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
+      "label": "test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L213",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
       "label": "test_only_new_preicfes_registrations_start_preparation()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L184",
+      "source_location": "L232",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1763,7 +1886,7 @@
       "label": "test_other_programs_do_not_start_preicfes_finance()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L190",
+      "source_location": "L238",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1772,7 +1895,7 @@
       "label": "test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L197",
+      "source_location": "L245",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1781,7 +1904,7 @@
       "label": "test_no_assignment_before_the_payment_options_are_accepted_by_the_channel()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L224",
+      "source_location": "L272",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1790,7 +1913,7 @@
       "label": "test_leased_work_cannot_advance_after_policy_revocation()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L237",
+      "source_location": "L285",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1799,7 +1922,7 @@
       "label": "test_identity_proof_is_bound_to_document_event_and_actual_sender()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L256",
+      "source_location": "L304",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1808,7 +1931,7 @@
       "label": "test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L271",
+      "source_location": "L319",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1817,7 +1940,7 @@
       "label": "test_challenge_is_sent_only_after_read_only_source_corroboration()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L304",
+      "source_location": "L352",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1826,7 +1949,16 @@
       "label": "test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L328",
+      "source_location": "L376",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_onboarding_test_policy_save_uses_real_audit_contract",
+      "label": "test_policy_save_uses_real_audit_contract()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L401",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1835,7 +1967,7 @@
       "label": "test_all_literal_sql_added_by_preparation_parses_in_postgres()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L352",
+      "source_location": "L429",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1845,6 +1977,193 @@
       "file_type": "rationale",
       "source_file": "backend/tests/test_siie_onboarding.py",
       "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence",
+      "label": "test_whatsapp_coexistence.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_item",
+      "label": "item()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_payload",
+      "label": "payload()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L32",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "label": "raw_message()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L56",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity",
+      "label": "test_diagnostic_distinguishes_registration_from_token_validity()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L76",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_never_posts_for_app_numbers_or_unknown_status",
+      "label": "test_conventional_registration_never_posts_for_app_numbers_or_unknown_status()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L102",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_remains_available_off_business_app",
+      "label": "test_conventional_registration_remains_available_off_business_app()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L118",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_embedded_exchange_checks_actual_saved_phone_and_app_binding",
+      "label": "test_embedded_exchange_checks_actual_saved_phone_and_app_binding()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L137",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "label": "test_app_echo_is_outgoing_and_isolated_by_phone_and_waba()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L178",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "label": "test_history_preserves_both_directions_and_explicit_decline()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L197",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present",
+      "label": "test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L235",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window",
+      "label": "test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L251",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
+      "label": "test_sync_acceptance_keeps_request_id_and_never_implies_history_consent()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L323",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success",
+      "label": "test_unconfirmed_history_request_is_uncertain_not_retryable_success()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L347",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_imported_timeline_pagination_orders_by_date_including_late_old_messages",
+      "label": "test_imported_timeline_pagination_orders_by_date_including_late_old_messages()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L354",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_history_authorization_is_bound_to_original_number_and_waba",
+      "label": "test_history_authorization_is_bound_to_original_number_and_waba()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L395",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "label": "test_history_media_callback_uses_existing_owned_message_route()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L416",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "label": "test_history_media_lookup_executes_against_actual_route_columns()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L457",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
+      "label": "test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L505",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_whatsapp_coexistence_test_embedded_token_expiry_uses_meta_observation_including_no_scheduled_expiry",
+      "label": "test_embedded_token_expiry_uses_meta_observation_including_no_scheduled_expiry()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L653",
+      "_callable": true,
       "_origin": "ast"
     },
     {
@@ -2259,6 +2578,15 @@
     },
     {
       "id": "siie_preparation_1",
+      "label": "PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
+      "source_file": "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Recuperación del piloto nuevo y auditoría — 2 de diciembre de 2026\n\nEl nuevo mensaje de Soporte creó un hilo distinto al archivado. La vista de memoria está vacía y no tiene identificación SIIE corroborada. La nota de voz posterior se interpretó como «Bright Faces»; la IA pidió aclaración. No acredita aceptación del flujo de PRE-ICFES.\n\nAntes de enviar el formulario ficticio se intentó habilitar la preparación automática de Test. El guardado produjo un error de almacenamiento y la relectura confirmó la política desactivada. No se envió el formulario ni se crearon inscripciones, asignaciones, órdenes o pagos nuevos.\n\nSe reprodujeron dos defectos con pruebas inicialmente rojas:\n\n- Guardar la política invocaba la auditoría con `enabled`, campo no permitido por su contrato. Se usa el motivo fijo `enabled`/`disabled`, sin ampliar la lista de metadatos ni las autorizaciones. Dos casos HTTP ejecutan la auditoría real.\n- La sincronización histórica de archivos de WhatsApp consultaba `MessageRoute.ConversationId`, columna inexistente. Se obtiene la conversación del mensaje unido. Tres casos ejecutan el SQL en un esquema mínimo e incluyen aislamiento por institución y cuenta.\n\nValidación local: 320 pruebas focalizadas pasan; Ruff E9/F pasa. No es una suite global ni una confirmación de recuperación en producción. Los logs nativos mostraron reintentos repetidos de `attach_media` con SQLSTATE 42703 y un ValueError de almacenamiento; no demuestra por sí solo que ambos expliquen todas las respuestas detenidas.\n\nEstado al preparar este cambio: pendiente publicar/desplegar y verificar cola real. Formulario Test preparado sin política aceptada ni envío; escrituras y política general OFF en la última lectura. La aprobación puntual del titular para este piloto se conserva. Producción SIIE, Moodle y pagos no activados. P25 y P26 conservan sus aceptaciones anteriores.\n\n## Reensayo nativo y recuperación observados\n\nEl commit `2e28fc468b7e781d5fe7d22931f765480c906fc9` quedó publicado en trabajo y despliegue. El backend terminó en Coolify: healthy **19:42:53 UTC**, rollout completo **19:43:13 UTC**. La puesta en marcha permitió volver a proyectar entradas pendientes y se observaron varias generaciones confirmadas con OpenRouter Flash, seguidas de salidas automáticas. Una nota de voz real de las 14:29 Bogotá recibió audio de 16 segundos a las 14:42 y figuró **Entregado**. No hubo reenvío manual de esa respuesta. Esto acredita recuperación de casos observados, no una auditoría universal de toda la bandeja.\n\nEl guardado nativo corregido confirmó la política de preparación de **Test habilitada**, tras autenticación reciente. Se habilitaron temporalmente las escrituras según autorización puntual del titular; recepción ON, pasarela OFF. No se modificó la base productiva de SIIE.\n\nSe preparó un registro ficticio G1 con un documento adjunto que dice «NO ES DOCUMENTO DE IDENTIDAD / NO MATRICULAR / NO PAGAR». La fecha escrita por automatización no se conservaba entre pasos: dos confirmaciones terminaron en validación local, sin estado Registrando ni recibo. Se corrigió con interacción nativa de fecha y se comprobó su persistencia al volver al primer paso. El siguiente envío mostró Registrando y un solo recibo nuevo de inscripción. No se volvió a enviar después del recibo.\n\nEl evento propio llegó a Rinova a las **14:47:52 Bogotá**. Sin usar Corroborar, Vincular ni Incorporar recibo del panel, el worker envió al chat nuevo el desafío que exige **tipo y número de documento**, con advertencia de Test/no pagar. El desafío figura **Leído**. El nuevo chat no tiene la identificación ni el trámite del archivado.\n\n**Corte activo:** la verificación está esperando una respuesta auténtica de documento desde el WhatsApp del participante. Todavía no se acreditan elección, asignación, emisión ni PDF de este nuevo registro. Las referencias nominales se conservan en el protocolo privado. Escrituras y política de Test temporales ON mientras continúa el ensayo; es obligatorio apagarlas al terminar, cancelar o bloquearse. No inferir cierre final de este corte. P25/P26 conservan sus aceptaciones anteriores; pagos y Moodle permanecen en cero.\n\n## Interrupción de control humano y reanudación revisada\n\nDespués del desafío entregado, el chat pasó a Humano y se observaron salidas nativas importadas de Meta. El worker pasó a revisión: no aceptó las entradas de documento en ese modo. El titular pidió devolverlo a IA y continuar. La UI confirmó IA; se solicitó apagar las escrituras mientras se revisa la continuación. Los números escritos por el participante no coinciden con el documento ficticio registrado: no se los debe asociar por inferencia.\n\nSe reproduce un defecto de la reanudación administrativa explícita anterior a cualquier vínculo financiero: conservaba la clave del desafío emitido bajo el control anterior. Se corrige sólo cuando el motivo es Humano/cambio de historial, ya hay un desafío y no existe prueba aceptada ni flujo financiero. La revisión explícita avanza a un desafío distinto, máximo tres reanudaciones, y conserva las salidas previas. Repetir el webhook no reanuda nada. La identidad sigue exigiendo entrada auténtica posterior al desafío vigente; Humano, cuenta, destinatario, política y leases siguen comprobándose. No se cambian pruebas ni operaciones de un flujo financiero existente.\n\nTres regresiones de reanudación inicialmente rojas pasan; dos recorren el worker hasta su nueva solicitud de identidad. El conjunto focalizado previo al último ajuste del arnés dio 323 pruebas verdes; Ruff E9/F pasó. No equivale a continuidad nativa ni PDF de este nuevo registro. Falta publicar esta segunda corrección y reanudar el evento existente; no se repite la inscripción.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_2",
       "label": "P26_PREICFES_PRODUCTION.md",
       "source_file": "docs/adaptation/P26_PREICFES_PRODUCTION.md",
       "source_location": "Documento completo",
@@ -2267,12 +2595,12 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_2",
+      "id": "siie_preparation_3",
       "label": "preicfes-automatic-preparation-20261202.json",
       "source_file": "artifacts/live/preicfes-automatic-preparation-20261202.json",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "{\n  \"schema_version\": \"rinova-preicfes-preparation-evidence-v1\",\n  \"date\": \"2026-12-02\",\n  \"scope\": \"Policy-gated onboarding implementation and cash-plan pilot review\",\n  \"implementation\": {\n    \"default_enabled\": false,\n    \"policy_per_environment\": true,\n    \"source_corroboration_before_identity_challenge\": true,\n    \"fresh_identity_type_and_number_required\": true,\n    \"number_matched_siie_type_declared\": true,\n    \"identification_encrypted_and_crm_read_on_demand\": true,\n    \"different_whatsapp_recipient_automated\": false,\n    \"auto_issue_after_explicit_accepted_quote_choice\": true,\n    \"cash_full_single_installment\": true,\n    \"financed_initial_installment\": true,\n    \"old_event_adoption_explicit\": true,\n    \"uncertain_posts_replayed\": false,\n    \"errors_allowlisted_in_diagnostics\": true,\n    \"clear_request_forces_tool_when_model_omits_it\": true,\n    \"voice_pdf_request_requires_attributable_transcript\": true,\n    \"voice_does_not_choose_plan\": true\n  },\n  \"native_pilot\": {\n    \"references_private\": true,\n    \"webhook_received_bogota\": \"2026-12-02T10:57:45-05:00\",\n    \"registration_get_http\": 200,\n    \"binding_post_http\": 200,\n    \"plans_get_http\": 200,\n    \"genuine_choice\": \"De contado\",\n    \"assignment_post_http\": 200,\n    \"assigned_mode\": \"CONTADO\",\n    \"assigned_installments\": 1,\n    \"assigned_amount_pesos\": 800000,\n    \"order_observed_in_native_journal\": false,\n    \"pdf_delivery_confirmed\": false,\n    \"historic_exact_error_known\": false,\n    \"prior_generic_error_misattribution_removed\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"registration_repeated\": false,\n    \"manual_assignment_or_order\": false,\n    \"observation_stage\": \"initial attempt before voice-tool routing correction\"\n  },\n  \"checks\": {\n    \"backend_targeted_passed\": 588,\n    \"backend_seconds\": 2.84,\n    \"frontend_passed\": 22,\n    \"frontend_files\": 4,\n    \"types\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9_f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"historic_large_chunk_warning\": true,\n    \"global_suite_green\": false,\n    \"external_test_calls\": 0,\n    \"fixture_import_isolation_corrected\": true\n  },\n  \"deployment\": {\n    \"state\": \"Finished / Success\",\n    \"commit\": \"9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78\",\n    \"main_changed\": false,\n    \"backend_deployment\": \"wayhousftbqyd3nzi8pxw7qu\",\n    \"backend_healthy_utc\": \"2026-12-02T17:40:12Z\",\n    \"backend_rollout_utc\": \"2026-12-02T17:40:25Z\",\n    \"frontend_deployment\": \"uus6lhjusrotu1v7m0uhrlka\",\n    \"frontend_state\": \"Success\",\n    \"frontend_duration_seconds\": 82,\n    \"prior_verified_deployment\": {\n      \"state\": \"first deployment healthy; voice-tool correction pending\",\n      \"commit\": \"42722cf6675480a928af1e35d77b1a9e130e5ab3\",\n      \"main_changed\": false,\n      \"backend_deployment\": \"euhghm4fgbjvnp8a3f9ekkjb\",\n      \"backend_healthy_utc\": \"2026-12-02T17:21:15Z\",\n      \"backend_rollout_utc\": \"2026-12-02T17:21:50Z\",\n      \"frontend_deployment\": \"6tv5pdeoyyqzvwksdohkbbde\",\n      \"frontend_state\": \"Finished / Success\",\n      \"frontend_duration_seconds\": 60\n    }\n  },\n  \"acceptance\": {\n    \"p25_operations_observed\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_production_acceptance\": \"0/8\",\n    \"production_activated\": false,\n    \"policy_live_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"voice_retest\": {\n    \"received_bogota\": \"2026-12-02T12:26:31-05:00\",\n    \"generated_by\": \"openrouter/google/gemini-3.8-flash\",\n    \"result\": \"manual-emission text, no financial order or PDF confirmed\",\n    \"writes_temporarily_reopened_and_closed\": true,\n    \"exact_transcript_not_exported\": true,\n    \"local_consumer_fault_reproduced_in_tests\": true\n  },\n  \"closing_state\": {\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off_verified_native\": true,\n    \"events_adopted\": 0,\n    \"individual_grant_preserved\": true,\n    \"conversation_mode\": \"ai\",\n    \"new_text_request_observed_after_voice\": true,\n    \"pdf_delivered\": true,\n    \"pending\": \"general onboarding acceptance and Production remain separate\"\n  },\n  \"cash_pdf_retest\": {\n    \"received_bogota\": \"2026-12-02T12:47:16-05:00\",\n    \"genuine_incoming_text\": \"Envíame el PDF\",\n    \"generation_provider\": \"openrouter\",\n    \"generation_model\": \"google/gemini-3.8-flash\",\n    \"generation_state\": \"completed\",\n    \"order_post_http\": 200,\n    \"order_operations_in_flow\": 1,\n    \"assignment_operations_in_flow\": 1,\n    \"assignment_repeated\": false,\n    \"registration_repeated\": false,\n    \"manual_emission_or_attachment\": false,\n    \"output_created_bogota\": \"2026-12-02T12:48:52-05:00\",\n    \"elapsed_to_output_seconds\": 96,\n    \"universal_sla_claimed\": false,\n    \"mode\": \"CONTADO\",\n    \"amount_pesos\": 800000,\n    \"attachment_kind\": \"document\",\n    \"pdf_attachments_visible\": 1,\n    \"outbox_attempts\": 1,\n    \"observed_delivery_state\": \"read\",\n    \"exact_read_timestamp_not_recorded\": true,\n    \"references_private\": true,\n    \"test_warning_in_output\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off\": true,\n    \"payments\": 0,\n    \"moodle\": 0\n  }\n}\n",
+      "rationale": "{\n  \"schema_version\": \"rinova-preicfes-preparation-evidence-v1\",\n  \"date\": \"2026-12-02\",\n  \"scope\": \"Policy-gated onboarding implementation and cash-plan pilot review\",\n  \"implementation\": {\n    \"default_enabled\": false,\n    \"policy_per_environment\": true,\n    \"source_corroboration_before_identity_challenge\": true,\n    \"fresh_identity_type_and_number_required\": true,\n    \"number_matched_siie_type_declared\": true,\n    \"identification_encrypted_and_crm_read_on_demand\": true,\n    \"different_whatsapp_recipient_automated\": false,\n    \"auto_issue_after_explicit_accepted_quote_choice\": true,\n    \"cash_full_single_installment\": true,\n    \"financed_initial_installment\": true,\n    \"old_event_adoption_explicit\": true,\n    \"uncertain_posts_replayed\": false,\n    \"errors_allowlisted_in_diagnostics\": true,\n    \"clear_request_forces_tool_when_model_omits_it\": true,\n    \"voice_pdf_request_requires_attributable_transcript\": true,\n    \"voice_does_not_choose_plan\": true\n  },\n  \"native_pilot\": {\n    \"references_private\": true,\n    \"webhook_received_bogota\": \"2026-12-02T10:57:45-05:00\",\n    \"registration_get_http\": 200,\n    \"binding_post_http\": 200,\n    \"plans_get_http\": 200,\n    \"genuine_choice\": \"De contado\",\n    \"assignment_post_http\": 200,\n    \"assigned_mode\": \"CONTADO\",\n    \"assigned_installments\": 1,\n    \"assigned_amount_pesos\": 800000,\n    \"order_observed_in_native_journal\": false,\n    \"pdf_delivery_confirmed\": false,\n    \"historic_exact_error_known\": false,\n    \"prior_generic_error_misattribution_removed\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"registration_repeated\": false,\n    \"manual_assignment_or_order\": false,\n    \"observation_stage\": \"initial attempt before voice-tool routing correction\"\n  },\n  \"checks\": {\n    \"backend_targeted_passed\": 588,\n    \"backend_seconds\": 2.84,\n    \"frontend_passed\": 22,\n    \"frontend_files\": 4,\n    \"types\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9_f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"historic_large_chunk_warning\": true,\n    \"global_suite_green\": false,\n    \"external_test_calls\": 0,\n    \"fixture_import_isolation_corrected\": true\n  },\n  \"deployment\": {\n    \"state\": \"Finished / Success\",\n    \"commit\": \"9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78\",\n    \"main_changed\": false,\n    \"backend_deployment\": \"wayhousftbqyd3nzi8pxw7qu\",\n    \"backend_healthy_utc\": \"2026-12-02T17:40:12Z\",\n    \"backend_rollout_utc\": \"2026-12-02T17:40:25Z\",\n    \"frontend_deployment\": \"uus6lhjusrotu1v7m0uhrlka\",\n    \"frontend_state\": \"Success\",\n    \"frontend_duration_seconds\": 82,\n    \"prior_verified_deployment\": {\n      \"state\": \"first deployment healthy; voice-tool correction pending\",\n      \"commit\": \"42722cf6675480a928af1e35d77b1a9e130e5ab3\",\n      \"main_changed\": false,\n      \"backend_deployment\": \"euhghm4fgbjvnp8a3f9ekkjb\",\n      \"backend_healthy_utc\": \"2026-12-02T17:21:15Z\",\n      \"backend_rollout_utc\": \"2026-12-02T17:21:50Z\",\n      \"frontend_deployment\": \"6tv5pdeoyyqzvwksdohkbbde\",\n      \"frontend_state\": \"Finished / Success\",\n      \"frontend_duration_seconds\": 60\n    }\n  },\n  \"acceptance\": {\n    \"p25_operations_observed\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_production_acceptance\": \"0/8\",\n    \"production_activated\": false,\n    \"policy_live_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"voice_retest\": {\n    \"received_bogota\": \"2026-12-02T12:26:31-05:00\",\n    \"generated_by\": \"openrouter/google/gemini-3.8-flash\",\n    \"result\": \"manual-emission text, no financial order or PDF confirmed\",\n    \"writes_temporarily_reopened_and_closed\": true,\n    \"exact_transcript_not_exported\": true,\n    \"local_consumer_fault_reproduced_in_tests\": true\n  },\n  \"closing_state\": {\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off_verified_native\": true,\n    \"events_adopted\": 0,\n    \"individual_grant_preserved\": true,\n    \"conversation_mode\": \"ai\",\n    \"new_text_request_observed_after_voice\": true,\n    \"pdf_delivered\": true,\n    \"pending\": \"general onboarding acceptance and Production remain separate\"\n  },\n  \"cash_pdf_retest\": {\n    \"received_bogota\": \"2026-12-02T12:47:16-05:00\",\n    \"genuine_incoming_text\": \"Envíame el PDF\",\n    \"generation_provider\": \"openrouter\",\n    \"generation_model\": \"google/gemini-3.8-flash\",\n    \"generation_state\": \"completed\",\n    \"order_post_http\": 200,\n    \"order_operations_in_flow\": 1,\n    \"assignment_operations_in_flow\": 1,\n    \"assignment_repeated\": false,\n    \"registration_repeated\": false,\n    \"manual_emission_or_attachment\": false,\n    \"output_created_bogota\": \"2026-12-02T12:48:52-05:00\",\n    \"elapsed_to_output_seconds\": 96,\n    \"universal_sla_claimed\": false,\n    \"mode\": \"CONTADO\",\n    \"amount_pesos\": 800000,\n    \"attachment_kind\": \"document\",\n    \"pdf_attachments_visible\": 1,\n    \"outbox_attempts\": 1,\n    \"observed_delivery_state\": \"read\",\n    \"exact_read_timestamp_not_recorded\": true,\n    \"references_private\": true,\n    \"test_warning_in_output\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off\": true,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"new_chat_native_pilot\": {\n    \"references_private\": true,\n    \"new_conversation_distinct_from_archived\": true,\n    \"initial_memory_empty\": true,\n    \"initial_siie_identification_absent\": true,\n    \"policy_save_failure_reproduced\": true,\n    \"policy_audit_contract_fixed\": true,\n    \"history_media_column_fixed\": true,\n    \"new_regressions_red_then_green\": 5,\n    \"targeted_backend_checks\": 320,\n    \"ruff_e9_f\": \"passed\",\n    \"global_suite_green\": false,\n    \"commit\": \"2e28fc468b7e781d5fe7d22931f765480c906fc9\",\n    \"backend_deployment\": \"qmud6jelnxwnr8gehkhknu5a\",\n    \"backend_healthy_utc\": \"2026-12-02T19:42:53Z\",\n    \"backend_rollout_utc\": \"2026-12-02T19:43:13Z\",\n    \"form_local_date_validation_failures\": 2,\n    \"new_native_registration_receipts\": 1,\n    \"webhook_received_bogota\": \"2026-12-02T14:47:52-05:00\",\n    \"manual_adoption_or_binding\": false,\n    \"identity_challenge_sent_automatically\": true,\n    \"identity_challenge_receipt\": \"read\",\n    \"identity_reply_observed\": false,\n    \"assignment_or_order_or_pdf_confirmed\": false,\n    \"policy_test_enabled_temporarily\": true,\n    \"writes_test_enabled_temporarily\": true,\n    \"reception_enabled\": true,\n    \"gateway_enabled\": false,\n    \"production_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0,\n    \"observation_stage\": \"awaiting authentic document reply; not a final cleanup state\",\n    \"voice_backlog_case_output_bogota\": \"2026-12-02T14:42:00-05:00\",\n    \"voice_backlog_exact_seconds_not_recorded\": true,\n    \"voice_backlog_output_duration_seconds\": 16,\n    \"voice_backlog_receipt\": \"delivered\",\n    \"universal_delivery_claimed\": false,\n    \"interruption\": {\n      \"human_mode_observed\": true,\n      \"identity_still_unverified\": true,\n      \"owner_requested_ai_restoration\": true,\n      \"ai_restored_native\": true,\n      \"test_writes_off_saved_reread\": true,\n      \"policy_test_still_temporarily_on\": true,\n      \"received_numbers_do_not_match_fixture\": true,\n      \"registration_repeated\": false,\n      \"reviewed_resume_challenge_fix_local_passed\": true,\n      \"resume_regressions\": 3,\n      \"native_resume_pending_deployment\": true\n    }\n  }\n}\n",
       "_origin": "semantic"
     }
   ],
@@ -2373,7 +2701,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L134",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2383,7 +2711,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L168",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2393,7 +2721,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L212",
+      "source_location": "L223",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2403,7 +2731,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L235",
+      "source_location": "L246",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2413,7 +2741,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L253",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2423,7 +2751,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L311",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2433,7 +2761,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L322",
+      "source_location": "L333",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2443,7 +2771,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L337",
+      "source_location": "L348",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2453,7 +2781,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L360",
+      "source_location": "L371",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2463,7 +2791,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L361",
+      "source_location": "L372",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2473,7 +2801,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L365",
+      "source_location": "L376",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2483,7 +2811,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L368",
+      "source_location": "L379",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2493,7 +2821,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L375",
+      "source_location": "L386",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2503,7 +2831,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L381",
+      "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2513,7 +2841,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L382",
+      "source_location": "L393",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2523,7 +2851,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L386",
+      "source_location": "L397",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2533,7 +2861,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L389",
+      "source_location": "L400",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2543,7 +2871,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L396",
+      "source_location": "L407",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2553,7 +2881,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L404",
+      "source_location": "L415",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2563,7 +2891,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L409",
+      "source_location": "L420",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2573,7 +2901,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L451",
+      "source_location": "L462",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2583,7 +2911,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L478",
+      "source_location": "L489",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2593,7 +2921,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L503",
+      "source_location": "L514",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2603,7 +2931,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L619",
+      "source_location": "L630",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2613,7 +2941,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L656",
+      "source_location": "L667",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2623,7 +2951,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L656",
+      "source_location": "L667",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2633,7 +2961,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L663",
+      "source_location": "L674",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2643,7 +2971,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L663",
+      "source_location": "L674",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2653,7 +2981,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L669",
+      "source_location": "L680",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2763,7 +3091,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L140",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2774,7 +3102,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L153",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2785,7 +3113,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L231",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2796,7 +3124,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L246",
+      "source_location": "L257",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2807,7 +3135,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L260",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2818,7 +3146,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L276",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2829,7 +3157,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L280",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2840,7 +3168,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L287",
+      "source_location": "L298",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2851,7 +3179,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L314",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2862,7 +3190,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L318",
+      "source_location": "L329",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2873,7 +3201,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L343",
+      "source_location": "L354",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2884,7 +3212,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L344",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2895,7 +3223,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L356",
+      "source_location": "L367",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2906,7 +3234,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L362",
+      "source_location": "L373",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2917,7 +3245,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L369",
+      "source_location": "L380",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2928,7 +3256,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L370",
+      "source_location": "L381",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2939,7 +3267,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L372",
+      "source_location": "L383",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2950,7 +3278,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L376",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2961,7 +3289,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L377",
+      "source_location": "L388",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2972,7 +3300,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L393",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2983,7 +3311,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L397",
+      "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2994,7 +3322,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L405",
+      "source_location": "L416",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3005,7 +3333,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L406",
+      "source_location": "L417",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3016,7 +3344,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L413",
+      "source_location": "L424",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3027,7 +3355,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L414",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3038,7 +3366,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L416",
+      "source_location": "L427",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3049,7 +3377,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L419",
+      "source_location": "L430",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3060,7 +3388,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L434",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3071,7 +3399,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L452",
+      "source_location": "L463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3082,7 +3410,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L458",
+      "source_location": "L469",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3093,7 +3421,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L468",
+      "source_location": "L479",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3104,7 +3432,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L481",
+      "source_location": "L492",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3115,7 +3443,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L482",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3126,7 +3454,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L483",
+      "source_location": "L494",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3137,7 +3465,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L485",
+      "source_location": "L496",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3148,7 +3476,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L498",
+      "source_location": "L509",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3159,7 +3487,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L504",
+      "source_location": "L515",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3170,7 +3498,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L505",
+      "source_location": "L516",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3181,7 +3509,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L512",
+      "source_location": "L523",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3192,7 +3520,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L521",
+      "source_location": "L532",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3203,7 +3531,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L527",
+      "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3214,7 +3542,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L530",
+      "source_location": "L541",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3225,7 +3553,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L542",
+      "source_location": "L553",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3236,7 +3564,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L563",
+      "source_location": "L574",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3247,7 +3575,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L566",
+      "source_location": "L577",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3258,7 +3586,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L567",
+      "source_location": "L578",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3269,7 +3597,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L578",
+      "source_location": "L589",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3280,7 +3608,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L622",
+      "source_location": "L633",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3291,7 +3619,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L638",
+      "source_location": "L649",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3302,7 +3630,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L646",
+      "source_location": "L657",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3313,7 +3641,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L650",
+      "source_location": "L661",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3338,32 +3666,186 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_onboarding_rationale_169",
+      "source": "backend_app_institutional_siie_onboarding_rationale_180",
       "target": "backend_app_institutional_siie_onboarding_chat",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L169",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_onboarding_rationale_254",
+      "source": "backend_app_institutional_siie_onboarding_rationale_265",
       "target": "backend_app_institutional_siie_onboarding_capture",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L254",
+      "source_location": "L265",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_onboarding_rationale_410",
+      "source": "backend_app_institutional_siie_onboarding_rationale_421",
       "target": "backend_app_institutional_siie_onboarding_worker_notify",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L410",
+      "source_location": "L421",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_inspect",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_synchronize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_peer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_attach_media",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L215",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_recent_onboarding",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_history_status",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence_install",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "target": "backend_app_institutional_whatsapp_coexistence_peer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_project",
+      "target": "backend_app_institutional_whatsapp_coexistence_attach_media",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_project",
+      "target": "backend_app_institutional_whatsapp_coexistence_peer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_history_status",
+      "target": "backend_app_institutional_whatsapp_coexistence_recent_onboarding",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_rationale_1",
+      "target": "backend_app_institutional_whatsapp_coexistence",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_coexistence_rationale_65",
+      "target": "backend_app_institutional_whatsapp_coexistence_normalize",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_coexistence.py",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6366,7 +6848,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
+      "source": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
       "target": "backend_tests_test_siie_onboarding_py_parametrize",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -6378,7 +6860,7 @@
     },
     {
       "source": "backend_tests_test_siie_onboarding",
-      "target": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
+      "target": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
@@ -6388,11 +6870,42 @@
     },
     {
       "source": "backend_tests_test_siie_onboarding",
+      "target": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
+      "target": "backend_tests_test_siie_onboarding_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L231",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding",
+      "target": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding",
       "target": "backend_tests_test_siie_onboarding_test_other_programs_do_not_start_preicfes_finance",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L190",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6402,7 +6915,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L196",
+      "source_location": "L244",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -6413,7 +6926,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L197",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6423,7 +6936,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L224",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6433,7 +6946,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L237",
+      "source_location": "L285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6443,7 +6956,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L253",
+      "source_location": "L301",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -6454,7 +6967,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L256",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6464,7 +6977,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L271",
+      "source_location": "L319",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6474,7 +6987,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L304",
+      "source_location": "L352",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6484,7 +6997,28 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L328",
+      "source_location": "L376",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding_test_policy_save_uses_real_audit_contract",
+      "target": "backend_tests_test_siie_onboarding_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L400",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding",
+      "target": "backend_tests_test_siie_onboarding_test_policy_save_uses_real_audit_contract",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L401",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6494,7 +7028,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L352",
+      "source_location": "L429",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6505,6 +7039,548 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
       "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_never_posts_for_app_numbers_or_unknown_status",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_never_posts_for_app_numbers_or_unknown_status",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_remains_available_off_business_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_embedded_exchange_checks_actual_saved_phone_and_app_binding",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L133",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_embedded_exchange_checks_actual_saved_phone_and_app_binding",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L197",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L235",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L250",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L251",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L322",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L323",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L347",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_imported_timeline_pagination_orders_by_date_including_late_old_messages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L354",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_history_authorization_is_bound_to_original_number_and_waba",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L395",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L416",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L456",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L457",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L504",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L505",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_embedded_token_expiry_uses_meta_observation_including_no_scheduled_expiry",
+      "target": "backend_tests_test_whatsapp_coexistence_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L652",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_tests_test_whatsapp_coexistence_test_embedded_token_expiry_uses_meta_observation_including_no_scheduled_expiry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L653",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_diagnostic_distinguishes_registration_from_token_validity",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_never_posts_for_app_numbers_or_unknown_status",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_conventional_registration_remains_available_off_business_app",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_embedded_exchange_checks_actual_saved_phone_and_app_binding",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L180",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L180",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_legacy_replay_keeps_original_subevent_index_when_coexistence_is_present",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_passive_history_is_idempotent_and_cannot_schedule_ai_or_open_reply_window",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L257",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_authorization_is_bound_to_original_number_and_waba",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L397",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L421",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L423",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L446",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L461",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "target": "backend_tests_test_whatsapp_coexistence_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L477",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "target": "backend_tests_test_whatsapp_coexistence_raw_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L478",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L519",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_embedded_token_expiry_uses_meta_observation_including_no_scheduled_expiry",
+      "target": "backend_tests_test_whatsapp_coexistence_item",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L675",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7146,7 +8222,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L174",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7157,7 +8233,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L213",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7168,7 +8244,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L213",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7179,7 +8255,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L480",
+      "source_location": "L491",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7190,7 +8266,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L586",
+      "source_location": "L597",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7426,6 +8502,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_whatsapp_coexistence",
+      "target": "backend_app_institutional_whatsapp_coexistence",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_agent",
       "target": "backend_app_institutional_siie_agent",
       "relation": "imports_from",
@@ -7465,7 +8552,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L191",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7476,7 +8563,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L216",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7487,7 +8574,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L229",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7585,7 +8672,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L207",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7597,7 +8684,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L487",
+      "source_location": "L498",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7609,7 +8696,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L497",
+      "source_location": "L508",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7621,7 +8708,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L545",
+      "source_location": "L556",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7633,7 +8720,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L589",
+      "source_location": "L600",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7813,7 +8900,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L176",
+      "source_location": "L187",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7825,7 +8912,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L228",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8130,6 +9217,42 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
+      "target": "backend_app_institutional_siie_onboarding_enqueue",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
+      "target": "backend_app_institutional_siie_onboarding_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
+      "target": "backend_app_institutional_siie_onboarding_enqueue",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_onboarding.py",
+      "source_location": "L215",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
       "target": "backend_app_institutional_siie_onboarding_enqueue",
       "relation": "calls",
@@ -8137,7 +9260,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L187",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8149,7 +9272,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L193",
+      "source_location": "L241",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8161,7 +9284,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L212",
+      "source_location": "L260",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8173,7 +9296,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L231",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8185,7 +9308,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L239",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8197,7 +9320,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L242",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8209,7 +9332,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L245",
+      "source_location": "L293",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8221,7 +9344,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L266",
+      "source_location": "L314",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8233,7 +9356,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L277",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8245,7 +9368,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L281",
+      "source_location": "L329",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8257,7 +9380,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L310",
+      "source_location": "L358",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8269,7 +9392,91 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L313",
+      "source_location": "L361",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_app_echo_is_outgoing_and_isolated_by_phone_and_waba",
+      "target": "backend_app_institutional_whatsapp_coexistence_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_preserves_both_directions_and_explicit_decline",
+      "target": "backend_app_institutional_whatsapp_coexistence_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
+      "target": "backend_app_institutional_whatsapp_coexistence_synchronize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success",
+      "target": "backend_app_institutional_whatsapp_coexistence_synchronize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_authorization_is_bound_to_original_number_and_waba",
+      "target": "backend_app_institutional_whatsapp_coexistence_recent_onboarding",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L412",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_callback_uses_existing_owned_message_route",
+      "target": "backend_app_institutional_whatsapp_coexistence_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L446",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_coexistence_test_history_media_lookup_executes_against_actual_route_columns",
+      "target": "backend_app_institutional_whatsapp_coexistence_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_whatsapp_coexistence.py",
+      "source_location": "L494",
       "weight": 1.0,
       "_origin": "ast"
     },

@@ -1,14 +1,16 @@
 {
-  "graph_sha256": "2c04658a937bd433baecb820ffed6e7792d8322093625c321c4312bd7ca72683",
+  "graph_sha256": "5e2cc7ad9ad8cb95c6c3da813cfbea5acaa6e6feb61a5680c09a2b20184b24e0",
   "scope_sources": [
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
+    "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/P26_PREICFES_PRODUCTION.md",
     "artifacts/live/preicfes-automatic-preparation-20261202.json"
   ],
   "nodes": [
     "siie_preparation_0",
     "siie_preparation_1",
-    "siie_preparation_2"
+    "siie_preparation_2",
+    "siie_preparation_3"
   ],
   "complete": true,
   "note": "Provenance only; no production acceptance or training of CRM memory."
