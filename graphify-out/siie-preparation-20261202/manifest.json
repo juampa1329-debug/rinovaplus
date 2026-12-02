@@ -165,14 +165,14 @@
     "semantic_hash": "52dab8c68bd012413f64b711e21bb8f3"
   },
   "artifacts/live/preicfes-next-installment-20261202.json": {
-    "mtime": 1796248839.0944576,
-    "ast_hash": "66da89966b0dc9f5816e280929d3af04",
-    "semantic_hash": "66da89966b0dc9f5816e280929d3af04"
+    "mtime": 1796249537.1449122,
+    "ast_hash": "2b7fafc14411d455ea24f5c3ef28ce52",
+    "semantic_hash": "2b7fafc14411d455ea24f5c3ef28ce52"
   },
   "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-    "mtime": 1796248839.0944576,
-    "ast_hash": "c322b56ccd6977e8ed3f64644cac5bc1",
-    "semantic_hash": "c322b56ccd6977e8ed3f64644cac5bc1"
+    "mtime": 1796249537.1449122,
+    "ast_hash": "a211383914ec99be3cad52da67ce0e8d",
+    "semantic_hash": "a211383914ec99be3cad52da67ce0e8d"
   },
   "docs/adaptation/contracts/siie/20261202/Rinova-P25.md": {
     "mtime": 1796247341.124748,
@@ -195,8 +195,8 @@
     "semantic_hash": "8de14ed01167035529af65fc11b95662"
   },
   "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-    "mtime": 1796248130.791732,
-    "ast_hash": "c8e852dc46c2885d2c7e30127bf0aeaf",
-    "semantic_hash": "c8e852dc46c2885d2c7e30127bf0aeaf"
+    "mtime": 1796249537.1459136,
+    "ast_hash": "f27e76fd373aedcdb8edf4d9afb7120e",
+    "semantic_hash": "f27e76fd373aedcdb8edf4d9afb7120e"
   }
 }

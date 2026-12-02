@@ -2,6 +2,14 @@
 
 > Actualización 2 de diciembre de 2026: el punto **P25-J01 / PagoEstado** ya tiene diagnóstico y positivo nativo. El rechazo se localizó en `data.verificationBasis / literal_mismatch`. La actualización del proveedor `Rinova-P25.md` documenta dos bases nuevas además de la histórica; Rinova incorporó esa lista cerrada en `371331dd`, desplegado saludable a las 21:39:06 UTC. La consulta del mismo piloto ahora muestra **paid**, sin efectuar pagos. El detalle y los pendientes de aceptación constan en [PREICFES_NEXT_INSTALLMENT_20261202.md](PREICFES_NEXT_INSTALLMENT_20261202.md). El punto 5 de abajo conserva el corte histórico del 1 de diciembre y no debe remitirse como un error de SIIE aún sin diagnosticar. Los demás puntos no se dan por reensayados por esta corrección. Producción sigue reservada a P26.
 
+## Continuación posterior al pago — corte 2 de diciembre
+
+PagoEstado ya confirmó `paid` con el contrato actualizado. Una petición explícita de la siguiente cuota ejecutada por IA recibió **HTTP409 / `assignment_changed`** de SIIE a las **21:46:24.829 UTC**. GET de conciliación de esa misma referencia devolvió **HTTP404 / `operation_not_found` a las 22:06:53.432 UTC**. No hubo nueva orden/PDF confirmado, reinscripción ni reasignación. Se conservaron volante inicial y prueba de pago; accesos temporales cerrados. Las referencias exactas están en el anexo privado local entregable al equipo.
+
+Cotejar asignación y cuota de la intención original con las vigentes. Si cambian tras registrar el pago, precisar la consulta y revisión necesarias para actualizar el consumidor sin reasignar. Conciliar posibles efectos del POST original: recuperar una orden existente por GET o confirmar ausencia de efectos y procedimiento seguro. **No reintentar el POST ni repetir formulario/asignación sólo porque GET devolvió 404.** No se atribuye todavía la causa de `assignment_changed` a uno de los equipos.
+
+La corrección de lectura de Rinova `8e8bfac8` está desplegada y permitió esa conciliación manteniendo escrituras OFF y permiso de IA OFF. El flujo hasta el PDF de la siguiente cuota continúa pendiente; Producción permanece en P26.
+
 ## Texto listo para enviar al equipo SIIE
 
 Equipo SIIE, realizamos una corrida parcial de P25 desde RinovaPlus contra **SIIE Test**. Necesitamos resolver los puntos siguientes para completar la validación. **Esto no autoriza pasar a Producción, inscribir en Moodle ni efectuar pagos.**

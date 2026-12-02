@@ -34,19 +34,42 @@
     "next_order_http_status": 409,
     "next_order_provider_code": "assignment_changed",
     "agent_review_message": "read",
-    "agent_review_message_send_attempts": 1
+    "agent_review_message_send_attempts": 1,
+    "reception_enabled": true,
+    "gateway_enabled": false
   },
   "deployment": {
+    "state": "Finished",
+    "commit": "8e8bfac86463cee4401ce1e73a3ee6c06efa046e",
+    "backend_deployment_id": "mmojbvgkmgnzstahrpv4gscx",
+    "healthy_utc": "2026-12-02T22:03:19Z",
+    "rollout_completed_utc": "2026-12-02T22:03:27Z",
+    "frontend_deployment_id": "yt8ssqsrqevkf3cubjkpepfa",
+    "frontend_state": "Finished",
+    "frontend_healthy_and_rollout_observed": true
+  },
+  "no_repeated_registration_or_assignment": true,
+  "production_enabled": false,
+  "private_identifiers_included": false,
+  "documented_payment_bases": 3,
+  "rejected_successor_read_review": {
+    "native": "completed",
+    "method": "GET",
+    "http_status": 404,
+    "provider_code": "operation_not_found",
+    "response_utc": "2026-12-02T22:06:53.432Z",
+    "writes_enabled": false,
+    "agent_permission_enabled": false,
+    "prior_order_and_payment_preserved": true,
+    "post_repeated": false,
+    "reissue_authorized_by_not_found": false
+  },
+  "basis_deployment": {
     "state": "Finished",
     "commit": "371331dd447182428db27fad525210ec0377c1dc",
     "deployment_id": "6swrvslzutjveer0bkas6ym7",
     "healthy_utc": "2026-12-02T21:39:06Z",
     "rollout_completed_utc": "2026-12-02T21:39:14Z",
     "basis_compatibility_patch": "deployed"
-  },
-  "no_repeated_registration_or_assignment": true,
-  "production_enabled": false,
-  "private_identifiers_included": false,
-  "documented_payment_bases": 3,
-  "rejected_successor_read_review": "prepared_without_repeating_post"
+  }
 }
