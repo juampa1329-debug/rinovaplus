@@ -3,8 +3,8 @@
   "snapshot_note": "Financial orientation source provenance; no live CRM or SIIE operations.",
   "sources": {
     "artifacts/live/financial-orientation-20261202.json": {
-      "sha256": "782cb1d8d9ebcdd3d4a04c82a2b98c1aa4a4c012982b4a326e5ce95068f47e50",
-      "lines": 79,
+      "sha256": "9e6c441690ec30f21b41e61a2ce75377980499ebc6517765305231cf5f8d3c0a",
+      "lines": 97,
       "kind": "semantic"
     },
     "backend/app/institutional/cbn_profile.py": {
@@ -58,12 +58,12 @@
       "kind": "build_input"
     },
     "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md": {
-      "sha256": "dfd975e90e94f45b4fde516e8b321a3ab8992bb07784fbeaeafea29451bf4a1b",
-      "lines": 45,
+      "sha256": "f706c7b5a789521f3099dd561cdb9d8c015751f755051983c04e3abac4200271",
+      "lines": 51,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-financial-orientation.json": {
-      "sha256": "afe08b5e1219f4db2ae62461f1000e5cbe1daa65ed0c60203cb72cc09da19c09",
+      "sha256": "9f6cceeb8b421f557225bfdb17a4fe5a1b287b1db609b64d6787623a3c49e47d",
       "lines": 43,
       "kind": "build_input"
     }
@@ -103,7 +103,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "4b269d3ac01c4d049ee39c2e69e73960c52c238e3cedb69766da722b633571a2",
+  "input_fingerprint": "8b7c22f9d50bd81e6bdd57d31d96c118e57d0517294b8925e51db4fdde9c633d",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_financial_guidance_test_real_worker_recovers_only_orientation_and_still_fences_human_history_changes",
@@ -138,12 +138,12 @@
       ]
     }
   ],
-  "graph_sha256": "ea4470328d48e427f74ffc6b71644fdeae7956a5ea45f57fce37cbb76f835961",
+  "graph_sha256": "2ef4a43b364e94722f87b8fa41cb2271b2f48c484bfab680171221f5411d2e1d",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "3ea4d26bc209b95f7251f895b7f091d6f5375325622c378fbe963fd950d0aa6a"
+  "query_sha256": "80ee07d4edd3d3d94c24b73bf5bebc9d6126c9fd96432a1402692f7dabb31e20"
 }

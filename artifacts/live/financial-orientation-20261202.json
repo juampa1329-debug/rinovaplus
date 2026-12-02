@@ -39,7 +39,7 @@
   },
   "checks": {
     "backend_passed": 549,
-    "backend_seconds": 2.39,
+    "backend_seconds": 2.47,
     "new_financial_tests": 50,
     "provider_calls": 0,
     "siie_calls": 0,
@@ -55,12 +55,30 @@
       "baseline_system_chars": 27506,
       "baseline_evidence_chars": 23649,
       "production_limit_raised": false
-    }
+    },
+    "post_merge_rerun": "549 passed, 1 deselected; Ruff E9/F passed"
   },
   "concurrent_commit_preserved": "15c6a2a242d623a989708a9a00c10630f134a2c3",
   "deployment": {
-    "state": "pending publication",
-    "main_changed": false
+    "state": "Finished / Success",
+    "commit": "c2cb9926c2bd8c64aa13c23d3f094f0dff17bab2",
+    "branches": [
+      "codex/siie-preicfes-agent",
+      "deploy/coolify-rinovaplus"
+    ],
+    "resource": "nwbyrdvtsfclmm6zyffjqjqp",
+    "deployment_id": "xd4vj5bttzezsudpbmzpor7v",
+    "native_started_utc": "2026-12-02T14:51:41Z",
+    "healthy_utc": "2026-12-02T14:55:59Z",
+    "healthcheck": {
+      "status": "ready",
+      "scope": "postgres_deployment",
+      "exit_code": 0
+    },
+    "rollout_completed_utc": "2026-12-02T14:56:05Z",
+    "main_changed": false,
+    "live_customer_turn_replayed": false,
+    "frontend_changed_by_this_patch": false
   },
   "safety": {
     "new_siie_writes": 0,

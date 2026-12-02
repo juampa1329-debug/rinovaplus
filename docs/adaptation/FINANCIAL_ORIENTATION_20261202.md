@@ -1,6 +1,6 @@
 # Orientación financiera compartida · 2 de diciembre de 2026
 
-Estado: implementación y regresión focalizada completadas; publicación y verificación del despliegue se registran en la evidencia adjunta. No activa SIIE Producción ni amplía los permisos de los pilotos.
+Estado: implementación, regresión focalizada y despliegue del backend completados y comprobados en Coolify. No activa SIIE Producción ni amplía los permisos de los pilotos.
 
 ## Problema y resultado
 
@@ -37,6 +37,12 @@ La ampliación inicial de `pricing` excedió el máximo en tres simulaciones; se
 `test_program_context_budget.py::test_large_comparisons_keep_selected_financing_whole_and_mark_omissions` falla por `admissions_context_limit` / 413 tanto antes como después de este cambio. Se ejecutó aisladamente contra el backend original de `64ae397` exportado con `git archive`: `system_chars=27506`, `evidence_chars=23649`; el límite es de 40.000 para ese caso. No se declara la suite global verde ni se aumenta ese límite para ocultarlo. Queda un pendiente separado de comparación extensa; las pruebas restantes de ese archivo pasan.
 
 Se integró por avance directo **15c6a2a2**, editor de nombres de canales publicado por otro colaborador. Sus archivos de interfaz, pruebas e informe se conservan sin reescribir. La referencia interna de Codex que dificulta `git fetch` no se borró; se verificaron el commit remoto objetivo, su ancestro y la ausencia de objetos faltantes antes de integrarlo.
+
+## Publicación verificada
+
+Commit `c2cb9926c2bd8c64aa13c23d3f094f0dff17bab2` publicado en `codex/siie-preicfes-agent` y `deploy/coolify-rinovaplus`, conservando `15c6a2a2`; `main` intacta. Tras integrar, se repitió la regresión: 549 aprobadas, 1 excluida, 2,47 s; Ruff E9/F aprobado.
+
+Despliegue nativo Coolify `xd4vj5bttzezsudpbmzpor7v`: Finished / Success, inicio 2 de diciembre a las 14:51:41 UTC. Contenedor del commit correcto `healthy` a las 14:55:59 UTC, `/health/ready` devolvió `ready`, scope `postgres_deployment`, código de salida 0; sustitución del contenedor anterior completada a las 14:56:05 UTC. Sólo se redesplegó el backend de este cambio. No se envió un mensaje real nuevo ni se reprodujo un turno histórico como prueba del despliegue.
 
 ## Alcance conservado
 
