@@ -165,14 +165,14 @@
     "semantic_hash": "52dab8c68bd012413f64b711e21bb8f3"
   },
   "artifacts/live/preicfes-next-installment-20261202.json": {
-    "mtime": 1796249537.1449122,
-    "ast_hash": "2b7fafc14411d455ea24f5c3ef28ce52",
-    "semantic_hash": "2b7fafc14411d455ea24f5c3ef28ce52"
+    "mtime": 1796254965.4825141,
+    "ast_hash": "17428700731f97989f88e247809fb454",
+    "semantic_hash": "17428700731f97989f88e247809fb454"
   },
   "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-    "mtime": 1796249537.1449122,
-    "ast_hash": "a211383914ec99be3cad52da67ce0e8d",
-    "semantic_hash": "a211383914ec99be3cad52da67ce0e8d"
+    "mtime": 1796254965.4815135,
+    "ast_hash": "ec779d3161a862e253975aec243081fc",
+    "semantic_hash": "ec779d3161a862e253975aec243081fc"
   },
   "docs/adaptation/contracts/siie/20261202/Rinova-P25.md": {
     "mtime": 1796247341.124748,
@@ -190,13 +190,13 @@
     "semantic_hash": "4bdea9821537f1dc069eeb22d4ba6f33"
   },
   "artifacts/live/siie-api-validation-plan-20261201.json": {
-    "mtime": 1796248130.791732,
-    "ast_hash": "8de14ed01167035529af65fc11b95662",
-    "semantic_hash": "8de14ed01167035529af65fc11b95662"
+    "mtime": 1796255004.8983338,
+    "ast_hash": "e65f6c05c928631f22dd2bc70757e54e",
+    "semantic_hash": "e65f6c05c928631f22dd2bc70757e54e"
   },
   "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-    "mtime": 1796249537.1459136,
-    "ast_hash": "f27e76fd373aedcdb8edf4d9afb7120e",
-    "semantic_hash": "f27e76fd373aedcdb8edf4d9afb7120e"
+    "mtime": 1796255004.8973346,
+    "ast_hash": "c6e1396ff31fe82a4f40d1eeca92a181",
+    "semantic_hash": "c6e1396ff31fe82a4f40d1eeca92a181"
   }
 }

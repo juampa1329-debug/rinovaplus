@@ -2,7 +2,13 @@
 
 > Actualización 2 de diciembre de 2026: el punto **P25-J01 / PagoEstado** ya tiene diagnóstico y positivo nativo. El rechazo se localizó en `data.verificationBasis / literal_mismatch`. La actualización del proveedor `Rinova-P25.md` documenta dos bases nuevas además de la histórica; Rinova incorporó esa lista cerrada en `371331dd`, desplegado saludable a las 21:39:06 UTC. La consulta del mismo piloto ahora muestra **paid**, sin efectuar pagos. El detalle y los pendientes de aceptación constan en [PREICFES_NEXT_INSTALLMENT_20261202.md](PREICFES_NEXT_INSTALLMENT_20261202.md). El punto 5 de abajo conserva el corte histórico del 1 de diciembre y no debe remitirse como un error de SIIE aún sin diagnosticar. Los demás puntos no se dan por reensayados por esta corrección. Producción sigue reservada a P26.
 
-## Continuación posterior al pago — corte 2 de diciembre
+## Reensayo posterior a la corrección SIIE — 2 de diciembre, 18:36 Bogotá
+
+Con la clave y el vínculo vigentes de Rinova contra HTTPS Test, PagoEstado confirmó el abono pagado, ConsultaOperacion validó la orden existente de la siguiente cuota por220.000 COP y VolantePdf devolvió un PDF válido. Respuestas directas HTTP200 a23:35:38.355/23:36:04.388UTC; la descarga reconsultó la orden200 a23:36:12.675 y recibió PDF200 a23:36:12.988, verificado23:36:13.357. Archivo554386bytes/1página, SHA-256/versión y contenido comprobados. Se hicieron cuatroGET (pago, orden, revalidación de orden y PDF), ceroPOST, sin nuevos registros/asignaciones/emisiones/pagos.
+
+La recuperación del PDF existente ya pasó con Rinova. El incidente anterior y su requestId se conservan históricos: esta lectura pororderId no constituye conciliación ni adopción del POST rechazado. Tampoco acredita una nueva emisión automática ni entrega WhatsApp de la siguiente cuota. Escrituras y permisoIA permanecenOFF, pasarelaOFF; no hay cambio de código o redeploy necesario en Rinova para este positivo. Los otros puntos P25 y Producción P26 conservan sus pendientes. [Detalle y evidencia](PREICFES_NEXT_INSTALLMENT_20261202.md).
+
+## Continuación posterior al pago — corte anterior del 2 de diciembre
 
 PagoEstado ya confirmó `paid` con el contrato actualizado. Una petición explícita de la siguiente cuota ejecutada por IA recibió **HTTP409 / `assignment_changed`** de SIIE a las **21:46:24.829 UTC**. GET de conciliación de esa misma referencia devolvió **HTTP404 / `operation_not_found` a las 22:06:53.432 UTC**. No hubo nueva orden/PDF confirmado, reinscripción ni reasignación. Se conservaron volante inicial y prueba de pago; accesos temporales cerrados. Las referencias exactas están en el anexo privado local entregable al equipo.
 

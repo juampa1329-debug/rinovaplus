@@ -1,6 +1,23 @@
 # PRE-ICFES: siguiente cuota tras pago confirmado — 2 de diciembre de 2026
 
-## Resultado vigente
+## Resultado vigente: reensayo HTTPS de sólo lectura
+
+Tras la actualización comunicada por SIIE, RinovaPlus consultó el mismo piloto con su clave configurada y su vínculo WhatsApp vigente, sin renovarlo. El entorno siguió siendo `https://siieplus.online/SIIEWebPlusTest/`. No se repitieron inscripción, asignación ni emisión; no se habilitaron escrituras, gestión por IA, pasarela ni pagos.
+
+| Consulta del 2 de diciembre de 2026 (UTC) | Resultado nativo |
+|---|---|
+| PagoEstado, respuesta 23:35:38.355 | HTTP200; respuesta confirmada y estado `paid` del abono inicial |
+| ConsultaOperacion por orderId, 23:36:04.388 | HTTP200; orden existente `issued`, validada para la misma asignación y siguiente cuota, 220.000 COP |
+| ConsultaOperacion previa a descargar, 23:36:12.675 | HTTP200; descriptor revalidado, sin cambiar versión ni contexto |
+| VolantePdf, 23:36:12.988 | HTTP200; `pdf_verified` a23:36:13.357 |
+
+Son cuatro GET externos: una consulta de pago, dos de orden (la segunda es la revalidación de descarga) y una de PDF. El diario conserva la emisión anterior rechazada y la asignación/orden iniciales; esta consulta no adopta la orden externa ni concilia por sí sola el requestId rechazado. Referencias de inscripción, orden y trazas se conservan únicamente en el anexo privado.
+
+El archivo descargado tiene **554.386 bytes y una página**. SHA-256 y versión de PDF validados por contrato: `d8dc955d15aad48dfa53e9e29fe114912fd0a3a5a530f7cb738e60cab4929e49`. El contenido extraído confirma el volante esperado, la primera de tres cuotas, el importe de220.000 pesos y vencimiento de pronto pago10/02/2027. El contrato exige que `pdf.version` sea igual al SHA-256; el consumidor utilizó esa versión devuelta por la consulta, reconsultó antes de descargar y verificó tipo, tamaño y hash. No se introdujo una versión a mano ni se bajaron guardas.
+
+**Este reensayo confirma recuperación y descarga del PDF existente. No hubo envío nuevo por WhatsApp ni emisión automática nueva.** No prueba cómo se generó la orden externa, ni valida un POST posterior a la corrección, ni borra el incidente anterior `assignment_changed`. No hay defecto nuevo del consumidor observado en estas lecturas, por lo que no hubo cambio de código, nueva suite o redeploy de Rinova. Se conservaron los permisos apagados; la casilla local de revisión se desmarcó al terminar. Producción sigue reservada a P26.
+
+## Resultado anterior a la corrección de SIIE
 
 La prueba autorizada de Test sobre la inscripción existente de Soporte **confirmó el pago inicial y ejecutó una petición de la siguiente cuota por la IA**, sin repetir inscripción ni asignación. SIIE rechazó esa emisión con **HTTP409 / `assignment_changed`**. La conciliación posterior por GET respondió **HTTP404 / `operation_not_found`**. No se confirmó una nueva orden ni se descargó o envió un segundo PDF.
 
@@ -46,7 +63,7 @@ La continuación recuperó desde Diagnósticos una sola entrada auténtica llega
 
 Node local 22.16.0 frente al rango declarado 24; Coolify usa Node24 para el build real. Permanece el aviso histórico de tamaño de bundle. No se afirma suite global verde ni entrega nativa del PDF siguiente.
 
-## Pendiente conjunto con SIIE
+## Solicitud anterior al equipo SIIE (histórico)
 
 SIIE debe cotejar `assignmentId` e `installmentId` de la petición original con la asignación vigente de esa misma inscripción. `assignment_changed` identifica la guarda que rechazó la petición, pero no demuestra qué referencia cambió ni quién debe actualizarla. Si registrar el pago cambia referencias o revisión, hace falta el contrato para recuperar el estado vigente por identidad/inscripción y vínculo, sin otro POST de asignación.
 

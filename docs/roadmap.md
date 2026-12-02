@@ -1,3 +1,9 @@
+## SIIE: siguiente cuota existente recuperada por HTTPS — 2026-12-02
+
+Actualización de SIIE reensayada desde Rinova con clave configurada y vínculo vigente en Test: PagoEstadoHTTP200/paid23:35:38.355UTC, ConsultaOperacionHTTP200/issued22000023:36:04.388, reconsulta20023:36:12.675 y VolantePdf20023:36:12.988/pdf_verified23:36:13.357. PDF554386bytes/1página, tamaño/SHA256/versión y contenido de primera cuota cotejados; identificadores sólo anexo privado. CuatroGET/0POST, sin renovar vínculo ni repetir inscripción/asignación/emisión/pagos. Diario conserva rechazo409 previo y abono/plan; lectura pororderId no concilia ni adopta automáticamente el POST rechazado. No nuevo envíoWhatsApp ni aceptación de emisión automática por esta corrida.
+
+EscriturasTestOFF/permisoIAOFF/pasarelaOFF/recepciónON, casilla de revisión local desmarcada; SoporteHumano conservado del cierre previo, no se cambió a IA. Sin código ni redeploy nuevos, no nueva suite innecesaria; evidencia local565backend/10UI previa conservada. Informe/artefacto/grafo de procedencia actualizados separados de memoriaCRM. P25 22/32,2/8 yP26 0/8 conservados; no producción/Moodle/correos/apagados históricos.
+
 ## Cierre: atención activa y continuación automática comprobadas — 2026-12-02
 
 Diana recibió una sola corrección de precios, Leído, y quedó en IA; la pregunta corta recuperó la ficha PRE-ICFES y su especialista en una vista previa sin segundo envío. Jean Pierre quedó Abierta/IA con exclusión de campañas y seguimientos conservada. Tras preguntar por Cocina, la IA continuó sola: tres partes Entregadas a las 18:24:50 Bogotá, un intento cada una, con duración y jornadas correctas y sin introducir otro programa. Las tres partes iniciales y la aclaración humana distinta permanecen separadas de este nuevo turno; no hubo replay de salidas antiguas ni renovación de consentimiento promocional.

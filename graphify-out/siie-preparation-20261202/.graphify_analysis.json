@@ -449,26 +449,6 @@
       "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration"
     ],
     "8": [
-      "backend_app_institutional_reply_delivery",
-      "backend_app_institutional_reply_delivery_chunks",
-      "backend_app_institutional_reply_delivery_confirmed_meta_echo",
-      "backend_app_institutional_reply_delivery_next_typing",
-      "backend_app_institutional_reply_delivery_part_for",
-      "backend_app_institutional_reply_delivery_pending_bot_history",
-      "backend_app_institutional_reply_delivery_plan",
-      "backend_app_institutional_reply_delivery_quote_reference",
-      "backend_app_institutional_reply_delivery_rationale_1",
-      "backend_app_institutional_reply_delivery_rationale_115",
-      "backend_app_institutional_reply_delivery_rationale_159",
-      "backend_app_institutional_reply_delivery_rationale_18",
-      "backend_app_institutional_reply_delivery_rationale_189",
-      "backend_app_institutional_reply_delivery_rationale_268",
-      "backend_app_institutional_reply_delivery_require_previous",
-      "backend_app_institutional_reply_delivery_typing",
-      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
-      "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context"
-    ],
-    "9": [
       "backend_tests_test_grounded_social_replies",
       "backend_tests_test_grounded_social_replies_py_parametrize",
       "backend_tests_test_grounded_social_replies_result",
@@ -487,7 +467,7 @@
       "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
       "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis"
     ],
-    "10": [
+    "9": [
       "frontend_src_institution_siieautomation",
       "frontend_src_institution_siieautomation_job",
       "frontend_src_institution_siieautomation_labels",
@@ -506,7 +486,7 @@
       "frontend_src_institution_siiepreicfes_test_environment",
       "frontend_src_institution_siiepreicfes_test_mock"
     ],
-    "11": [
+    "10": [
       "backend_app_institutional_reply_delivery_plan_voice",
       "backend_app_institutional_reply_delivery_rationale_105",
       "backend_app_institutional_voice_links",
@@ -523,6 +503,23 @@
       "backend_tests_test_voice_links_test_markdown_labels_parentheses_and_repeated_links",
       "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
       "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human"
+    ],
+    "11": [
+      "backend_app_institutional_reply_delivery",
+      "backend_app_institutional_reply_delivery_chunks",
+      "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "backend_app_institutional_reply_delivery_next_typing",
+      "backend_app_institutional_reply_delivery_part_for",
+      "backend_app_institutional_reply_delivery_pending_bot_history",
+      "backend_app_institutional_reply_delivery_plan",
+      "backend_app_institutional_reply_delivery_rationale_1",
+      "backend_app_institutional_reply_delivery_rationale_159",
+      "backend_app_institutional_reply_delivery_rationale_18",
+      "backend_app_institutional_reply_delivery_rationale_189",
+      "backend_app_institutional_reply_delivery_rationale_232",
+      "backend_app_institutional_reply_delivery_rationale_268",
+      "backend_app_institutional_reply_delivery_typing"
     ],
     "12": [
       "backend_app_institutional_channel_workers_workers",
@@ -542,52 +539,57 @@
       "backend_app_institutional_diagnostics_projection",
       "backend_app_institutional_diagnostics_rationale_1",
       "backend_app_institutional_diagnostics_rationale_12",
-      "backend_app_institutional_diagnostics_read",
-      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
-      "backend_app_institutional_reply_delivery_rationale_232"
+      "backend_app_institutional_diagnostics_read"
     ],
     "14": [
+      "backend_app_institutional_reply_delivery_quote_reference",
+      "backend_app_institutional_reply_delivery_rationale_115",
+      "backend_app_institutional_reply_delivery_require_previous",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context"
+    ],
+    "15": [
       "frontend_src_institution_siieidentification",
       "frontend_src_institution_siieidentification_identification",
       "frontend_src_institution_siieidentification_siieidentification"
     ],
-    "15": [
+    "16": [
       "siie_preparation_0"
     ],
-    "16": [
+    "17": [
       "siie_preparation_1"
     ],
-    "17": [
+    "18": [
       "siie_preparation_10"
     ],
-    "18": [
+    "19": [
       "siie_preparation_11"
     ],
-    "19": [
+    "20": [
       "siie_preparation_12"
     ],
-    "20": [
+    "21": [
       "siie_preparation_2"
     ],
-    "21": [
+    "22": [
       "siie_preparation_3"
     ],
-    "22": [
+    "23": [
       "siie_preparation_4"
     ],
-    "23": [
+    "24": [
       "siie_preparation_5"
     ],
-    "24": [
+    "25": [
       "siie_preparation_6"
     ],
-    "25": [
+    "26": [
       "siie_preparation_7"
     ],
-    "26": [
+    "27": [
       "siie_preparation_8"
     ],
-    "27": [
+    "28": [
       "siie_preparation_9"
     ]
   },
@@ -600,14 +602,14 @@
     "5": 0.09615384615384616,
     "6": 0.14015151515151514,
     "7": 0.17647058823529413,
-    "8": 0.1503267973856209,
-    "9": 0.19117647058823528,
-    "10": 0.13970588235294118,
-    "11": 0.2,
+    "8": 0.19117647058823528,
+    "9": 0.13970588235294118,
+    "10": 0.2,
+    "11": 0.18095238095238095,
     "12": 0.24444444444444444,
-    "13": 0.32142857142857145,
-    "14": 0.6666666666666666,
-    "15": 1.0,
+    "13": 0.4,
+    "14": 0.4,
+    "15": 0.6666666666666666,
     "16": 1.0,
     "17": 1.0,
     "18": 1.0,
@@ -619,7 +621,8 @@
     "24": 1.0,
     "25": 1.0,
     "26": 1.0,
-    "27": 1.0
+    "27": 1.0,
+    "28": 1.0
   },
   "labels": {
     "0": "test siie agent.py",
@@ -630,26 +633,27 @@
     "5": "test siie environment finance.py",
     "6": "test whatsapp coexistence.py",
     "7": "whatsapp gemini.py",
-    "8": "reply delivery.py",
-    "9": "test grounded social replies.py",
-    "10": "SiiePreicfes.tsx",
-    "11": "test voice links.py",
+    "8": "test grounded social replies.py",
+    "9": "SiiePreicfes.tsx",
+    "10": "test voice links.py",
+    "11": "reply delivery.py",
     "12": "Workers",
-    "13": "diagnose meta echoes()",
-    "14": "SiieIdentification.tsx",
-    "15": "PREICFES AUTOMATIC PREPARATION 20261202.md",
-    "16": "PREICFES NEW SUPPORT RECOVERY 20261202.md",
-    "17": "Rinova-P25.md",
-    "18": "P25 SIIE TEAM HANDOFF.md",
-    "19": "siie-api-validation-plan-20261201.json",
-    "20": "PREICFES FINANCED RESTART 20261202.md",
-    "21": "preicfes-financed-restart-20261202.json",
-    "22": "P26 PREICFES PRODUCTION.md",
-    "23": "preicfes-automatic-preparation-20261202.json",
-    "24": "VOICE LINKS TEXT 20261202.md",
-    "25": "voice-links-text-20261202.json",
-    "26": "PREICFES NEXT INSTALLMENT 20261202.md",
-    "27": "preicfes-next-installment-20261202.json"
+    "13": "projection()",
+    "14": "dispatch authorized()",
+    "15": "SiieIdentification.tsx",
+    "16": "PREICFES AUTOMATIC PREPARATION 20261202.md",
+    "17": "PREICFES NEW SUPPORT RECOVERY 20261202.md",
+    "18": "Rinova-P25.md",
+    "19": "P25 SIIE TEAM HANDOFF.md",
+    "20": "siie-api-validation-plan-20261201.json",
+    "21": "PREICFES FINANCED RESTART 20261202.md",
+    "22": "preicfes-financed-restart-20261202.json",
+    "23": "P26 PREICFES PRODUCTION.md",
+    "24": "preicfes-automatic-preparation-20261202.json",
+    "25": "VOICE LINKS TEXT 20261202.md",
+    "26": "voice-links-text-20261202.json",
+    "27": "PREICFES NEXT INSTALLMENT 20261202.md",
+    "28": "preicfes-next-installment-20261202.json"
   },
   "gods": [
     {
@@ -768,7 +772,7 @@
     },
     {
       "type": "bridge_node",
-      "question": "Why does `source()` connect `whatsapp gemini.py` to `reply delivery.py`, `test siie onboarding.py`, `HTTPException`?",
+      "question": "Why does `source()` connect `whatsapp gemini.py` to `test siie onboarding.py`, `reply delivery.py`, `HTTPException`?",
       "why": "High betweenness centrality (0.001) - this node is a cross-community bridge."
     },
     {

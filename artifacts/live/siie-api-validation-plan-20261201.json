@@ -855,5 +855,29 @@
     "healthy_at_utc": "2026-12-02T00:57:31Z",
     "rollout_completed_at_utc": "2026-12-02T00:57:38Z",
     "native_http_observation": "La UI no expone el status del POST aceptado; confirmed exige HTTP201 por el consumidor vigente. Se distingue de los HTTP200 financieros leídos directamente en log."
-  }
+  },
+  "read_only_retests": [
+    {
+      "cut_utc": "2026-12-02T23:36:13.357Z",
+      "scope": "existing_successor_voucher_https",
+      "consumer": "Rinova configured key and live WhatsApp binding",
+      "environment": "Test",
+      "external_gets": 4,
+      "external_posts": 0,
+      "payment_http": 200,
+      "payment_state": "paid",
+      "existing_order_http": 200,
+      "existing_order_state": "issued",
+      "pdf_http": 200,
+      "pdf_verified": true,
+      "pdf_bytes": 554386,
+      "pdf_pages": 1,
+      "pdf_version_matches_descriptor": true,
+      "new_emission_tested": false,
+      "whatsapp_delivery_tested": false,
+      "original_rejected_post_settled": false,
+      "phase_acceptance_counts_unchanged": true,
+      "evidence": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md"
+    }
+  ]
 }
