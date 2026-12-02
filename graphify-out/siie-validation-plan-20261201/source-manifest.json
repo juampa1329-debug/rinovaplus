@@ -18,8 +18,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "d242b2598289d686e3bcf9b71569f36d0a1d579a1c1614820b40d13f85c93167",
-      "lines": 163,
+      "sha256": "c4e0fcecf757c975ffbc634fe44c0e4880d366ac9c7c41dfc42e997c69e2f6aa",
+      "lines": 259,
       "kind": "semantic"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
@@ -28,7 +28,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261201-03.json": {
-      "sha256": "74624ae6d7fcdb2a50058db8e3002ed264706bdbcd22313016712d7b4b488013",
+      "sha256": "08659b5814bf42e3190cafec83a1fda7205446783a5ef6bf513a3ec01db38d96",
       "lines": 88,
       "kind": "build_input"
     }
@@ -66,14 +66,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "4f22c9934be77923f07f3597e5af1aa0cc220ab81e02d079aac69fb68bcc1ab5",
+  "input_fingerprint": "96683409472aa5e3efd2ac77934b6a33e9406d4f95f0391c535ea5aa7270c389",
   "parallel_pair_summary": [],
-  "graph_sha256": "bad7cf837feec631a396ae56bfe6aeceee913cc4762e7135beed0057c1301faf",
+  "graph_sha256": "30a6472d75dc4faf2be5498baf520dff342c3133d12b66690d974971fe9ff40e",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "7fbd3ca74ec307d1b94fc988d6dc8067d3441ae4b84939078495d79463dc9e81"
+  "query_sha256": "3f0d80e15396d9d95bf1c37dd01b264432be8f78d62920f6fac3e449d646bbe5"
 }

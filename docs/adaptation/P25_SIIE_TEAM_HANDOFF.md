@@ -1,5 +1,101 @@
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
+## Texto listo para enviar al equipo SIIE
+
+Equipo SIIE, realizamos una corrida parcial de P25 desde RinovaPlus contra **SIIE Test**. Necesitamos resolver los puntos siguientes para completar la validación. **Esto no autoriza pasar a Producción, inscribir en Moodle ni efectuar pagos.**
+
+**Entorno de reensayo:** `https://siieplus.online/SIIEWebPlusTest/`, con barra final, usando la clave API actual de Rinova y, para finanzas, el vínculo WhatsApp vigente de cada inscripción. Mantener los IDs, revisiones, cotizaciones y trabajos ligados a su entorno. Una prueba con acceso por aplicación no sustituye la comprobación del recorrido con el vínculo de Rinova.
+
+### 1. Completar la oferta comercial de PRE-ICFES — P25-S01
+
+- **Ruta:** GET `Api/CRM/v1/Commercial/Offer.aspx`, oferta G1 seleccionada del período ofrecido de Test.
+- **Observado:** la oferta llega parcial y Rinova la bloquea para cotizar. La calidad de origen identifica `commercial.financial_plans[783].conditions` y `commercial.requirements` ausentes.
+- **Qué revisar:** completar las condiciones y requisitos oficiales en la respuesta. La guía aportada por SIIE advierte que los indicadores `conditions_missing` y `admission_requirements_missing` se agregan por código: revisar también la composición de la respuesta, además de los datos. No basta con cambiar importes o quitar indicadores sin incorporar la información que falta.
+- **Cómo confirmar:** repetir sólo el GET con la clave de Rinova; la oferta completa debe conservar IDs y revisiones coherentes y permitir su lectura como cotizable. Conservar además un caso parcial para verificar que continúe bloqueado correctamente.
+
+### 2. Corregir la codificación de catálogos — P25-S02
+
+- **Rutas afectadas observadas:** GET `Api/CRM/v1/CatalogosInscripcion.aspx` y textos de calidad de `Api/CRM/v1/Commercial/Offer.aspx`.
+- **Ejemplos recibidos:** grados `10Â°` / `11Â°`, `UNIÃ“N LIBRE`, `admisiÃ³n` y `enseÃ±anza`.
+- **Bloqueo concreto:** `estudiosSecundarios.ultimoGrado = 11Â°` tiene 4 caracteres y el campo admite un máximo de 3. El validador de Rinova reproduce HTTP422 / `siie_form_invalid_fields` antes del envío CRM.
+- **Qué corregir:** revisar origen, serialización y transporte UTF-8 para devolver el valor oficial legible, por ejemplo `11°`, sin doble conversión. Conservar los IDs oficiales y la correspondencia entre el valor elegido y el aceptado por la inscripción.
+- **Cómo confirmar:** consultar de nuevo el catálogo, seleccionar el grado oficial 10/11 y guardar/revisar el borrador ficticio existente. Después se ejecutará una única inscripción CRM revisada y se corroborará su recibo. No elegir otro grado ni ampliar límites para encubrir el texto defectuoso.
+
+### 3. Corregir el horario público de G2 — P25-S03
+
+- **Ruta y pantalla:** GET `PreIcfes/Api/Inscripcion.ashx` y `PreIcfes/Inscripcion.html` de Test.
+- **Observado:** G1 y G2 aparecen ambos el sábado de 7:00 a. m. a 12:00 m.
+- **Información final aprobada por CBN:**
+  - G1: sábados de **7:00 a. m. a 12:00 m.**
+  - G2: sábados de **1:00 p. m. a 6:00 p. m.**
+  - G3: domingos de **7:00 a. m. a 12:00 m.**
+- **Cómo confirmar:** corregir el dato de G2 y comprobar que catálogo, etiqueta de pantalla y grupo guardado correspondan. El reensayo de esta corrección es de lectura; no repetir una inscripción para revisar la etiqueta.
+
+### 4. Cotejar las marcas UTC — P25-S04
+
+- En la oferta comercial se recibió `generated_at = 2026-12-02T02:10:35.5862072Z`; el reloj de control posterior era `2026-12-01T23:14:16Z`. La marca estaba casi tres horas por delante.
+- En el nuevo evento del formulario público, Rinova mostró `occurred_at` aproximadamente tres horas por delante de la recepción: recepción **1 de diciembre, 19:08:25 Bogotá / 2 de diciembre, 00:08:25 UTC**, frente a cambio de origen mostrado a las **22:08:17 Bogotá**.
+- Revisar cómo se obtiene y serializa cada marca y distinguir el UTC del instante real de una fecha local de base de datos. Cotejar una respuesta nueva contra el reloj UTC de la misma consulta y conservar su semántica de vigencia.
+- **Este hallazgo no demuestra un fallo del timestamp de autenticación.** El nuevo evento fue recibido correctamente en modo `shared_token`; no se pide cambiar secretos, modo de autenticación ni tolerancias para resolver estas fechas de negocio.
+
+### 5. Conciliar PagoEstado con el contrato — P25-J01, revisión conjunta
+
+**Ruta:** GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx` sobre la orden existente del piloto, sin generar otro volante ni realizar pago.
+
+- **Intento:** 1 de diciembre de 2026, **23:29:36 UTC / 18:29:36 Bogotá**.
+- **Respuesta directa observada:** HTTP200, 412 ms; versión de origen `20261127-catalogo-dinamico-v2`.
+- **Resultado en Rinova:** HTTP502 / `siie_finance_invalid_response`, etapa de validación `data`. Todavía no se identificó el campo exacto rechazado.
+- **Referencia de correlación de Rinova:** `e25ee2c9-ac03-4de9-ac83-5644e16d156a`. Las referencias de inscripción, orden y vínculo se cotejarán por el canal privado del piloto; no deben publicarse ni sustituirse por las de otro registro.
+
+Por favor, revisar la forma y los tipos reales de la respuesta frente al contrato publicado. El consumidor vigente de Rinova comprueba:
+
+| Campo dentro de `data` | Regla que se debe cotejar |
+|---|---|
+| `state` | Uno de `pending`, `partial`, `paid`, `requires_review` |
+| `orderId` | Corresponde exactamente a la orden consultada |
+| `currency` | `COP` |
+| `paymentConfirmed` | Booleano JSON; `true` sólo cuando `state` es `paid` y `false` en los demás estados admitidos |
+| `verificationBasis` | `verified_non_void_receipts_with_exact_voucher_and_deposit_reference` |
+
+No rellenar esos campos para que pase el validador: deben describir el resultado contable real. Una emisión o descarga de PDF no confirma pago. Si hay discrepancia de contrato, acordarla entre ambos equipos antes de modificar productor o consumidor.
+
+**Pendiente de Rinova:** registrar la ruta exacta y el código seguro del campo rechazado. Hasta obtenerlos, no atribuimos este fallo a un campo concreto de SIIE. Para conciliar, compartir únicamente claves presentes/ausentes, tipos, códigos y referencias técnicas; omitir valores personales, payload completo, claves, firmas, cookies y PDFs.
+
+### 6. Aclarar la lectura de planes ya asignados
+
+El 1 de diciembre, **23:28:59 UTC / 18:28:59 Bogotá**, GET `Api/CRM/v1/PreIcfes/Plan.aspx` del piloto ya asignado devolvió HTTP200 con `canAssign=false` y `requiresConfiguration=false`. Rinova mostró genéricamente `siie_finance_configuration_required`. Referencia de Rinova: `30b55dc4-4266-4bf7-92ea-e7d501a87630`.
+
+Confirmen la semántica prevista de esa combinación para un plan ya asignado. El nuevo vínculo P25 sin asignación sí devolvió opciones de contado y financiado válidas. **No pedimos cambiar `canAssign` a true ni reasignar un plan existente para conseguir un positivo.** Rinova debe mejorar el aviso para distinguir un trámite no reasignable de una configuración incompleta.
+
+### 7. Preparar referencias de Test para las pruebas restantes
+
+Estos son casos aún sin cobertura completa, no errores de SIIE demostrados:
+
+- Aspirante ficticio con historial suficiente para verificar orden y segunda página. Una fila de seguimiento creada por la integración, con su revisión y procedencia, para el futuro POST/PUT de Seguimientos desde Rinova; mantener protegidas las filas nativas ajenas.
+- Oferta con datos comerciales completos y otro caso parcial; referencias de paginación comercial si existe más de una página. No crear datos comerciales ficticios que pudieran confundirse con oferta vigente.
+- Inscripción CRM completa y documento posterior: requisitos oficiales por oferta/estudiante, incluyendo caso de menor y separación entre marca de entrega y archivo realmente existente. Aclarar que la inscripción CRM normal no emite el webhook PRE-ICFES actual, como indica la guía.
+- Adjunto de prueba para GET `PreIcfes/Api/Documento.ashx`: indicar el acceso institucional de Test y el permiso de sesión requerido. Ese endpoint no se da por comprobado mediante la API key; no envíen cookies ni credenciales dentro del informe.
+- Recorrido contado sobre un fixture propio todavía sin asignación y recorrido financiado con sus referencias propias. Cada caso debe conservar su evento, vínculo, revisión, intención y orden; el nuevo trámite requiere su propia elección auténtica del participante controlado.
+- Otra identidad y otro chat controlados para negativos de contexto, vínculo vencido/revocado, revisión obsoleta y documento/orden ajenos. No cruzar referencias para forzar una respuesta válida.
+- Para estados contables distintos, usar fixtures autorizados ya disponibles o transporte simulado: no efectuar pagos para producir cobertura. Los POST de pasarela sólo se probarán en un arnés de circuito cerrado acordado, con pasarela apagada y cero llamadas al proveedor.
+- Para 429, 503, concurrencia y timeouts, acordar casos aislados. Una escritura con resultado incierto se concilia primero; un 404 no acredita por sí solo que no hubo efectos parciales.
+
+Entregar cada referencia de fixture por canal privado, indicando su entorno, propósito y estado actual. No crear otra inscripción para resolver un error de lectura de un piloto ya registrado, ni repetir POST de asignación/emisión inciertos.
+
+### 8. Qué ya funcionó y qué corresponde a Rinova
+
+Ya observamos en esta corrida el formulario público con su webhook recibido, corroboración y vínculo nuevos HTTP200, lectura válida de planes y alta de aspirante confirmada, además de la descarga validada del PDF anterior. No hay motivo demostrado para cambiar las credenciales o el vínculo correcto de esos casos. La recepción actual debe conservarse.
+
+El error de envío del formulario por ausencia de `python-multipart` era de Rinova: quedó corregido, desplegado y reensayado sobre el mismo borrador. También corresponden a Rinova los consumidores POST/PUT de Seguimientos aún no publicados, los diagnósticos de campos y el aviso de plan no asignable. El aviso histórico del Inbox «El servidor tardó demasiado» sigue sin petición/causa exacta correlacionadas; no se está trasladando como un defecto comprobado de SIIE.
+
+### 9. Qué necesitamos como respuesta del equipo SIIE
+
+Por cada referencia **P25-S01 a S04** y **P25-J01**, indiquen: estado —corregido, requiere aclaración o pendiente—, versión/fecha UTC del cambio, ruta afectada, cambio realizado y resultado HTTP/código seguro del reensayo. Si un punto exige cambiar el contrato, detallen la diferencia de campo/tipo y su compatibilidad antes de aplicarla. Para el punto 6 basta confirmar la semántica; para el 7, compartir las referencias y accesos de prueba por el canal privado.
+
+Con esa información retomaremos los mismos casos que corresponda, usando la clave y el vínculo de Rinova, sin duplicar altas, asignaciones u órdenes. Se mantendrán **SIIE Test, Moodle excluido, pagos cero y escrituras apagadas fuera de cada prueba revisada**. P25 sigue abierta; el paso a Producción pertenece a P26 y no queda autorizado por este mensaje.
+
+**Fin del texto para enviar.** Los apartados siguientes conservan la evidencia y los cortes históricos; no deben interpretarse como instrucciones nuevas de ejecución.
+
 ## Corte vigente · 1 de diciembre de 2026, 20:04 Bogotá
 
 **P25 sigue en curso: 22/32 operaciones con algún caso nativo observado, ninguna fila completamente aceptada y 2/8 criterios de cierre.** Se completó esta corrida parcial y se cerraron sus escrituras; no equivale a aprobar toda la guía. **SIIE permanece en Test y P26 sigue 0/8, sin activar.** Se desplegó una corrección puntual del backend de Rinova para poder continuar la prueba.
