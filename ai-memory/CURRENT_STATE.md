@@ -1,3 +1,7 @@
+## Voz: enlaces siempre en texto — 2026-12-02
+
+Worker institucional separa información hablada y enlaces antes de ElevenLabs; grupo persistido con una nota seguida de texto pulsable, un solo adjunto, autorización por parte y espera de aceptación. Sólo enlace evita TTS; síntesis fallida conserva respuesta completa con URL en texto. Guarda previa a reserva rechaza URLs residuales. Dos regresiones rojas→verdes; 467 backend focalizadas pasan/1 omitida, RuffE9F; no suite global verde ni envío nativo nuevo acreditado. Despliegue pendiente en este corte. Informe VOICE_LINKS_TEXT_20261202/artefacto/grafooffline separados de memoriaCRM. No cambios de precios/modelos/credenciales/SIIE; piloto financiado cerrado con writesTestOFF/políticaTestOFF/recepciónON/pasarelaOFF/SoporteHumano, P25 22/32 y2/8/P26 0/8 conservados. Sin correos/apagados históricos.
+
 ## PRE-ICFES: nueva corrida financiada completa en Test — 2026-12-02
 
 Nueva eliminación recuperable de Soporte con contraseña y revisión1hilo/1identidad, búsqueda0→entradaauténtica15:37 abrióotrochat/memoriavacía/IA. FormularioficticioG1 propio/únicoConfirmar/recibo único/webhook15:39:26Bogotá→desafíoautomático→documentoauténticocoincidente15:40→opcionesLeídas→financiadoauténtico15:40→vínculo/asignación/emisión1vezHTTP200cadauno→PDFABONOINICIAL22000015:41:49/1intento/Leído. Plan8800004x220000. Sin pausaHumano duranteflujo/resumeadmin/adopt/corroborar/botonesfinancierosmanuales/reinscripción/reenvío/pagos/Moodle/Producción. FichaUI confirma número cotejadoSIIE/tipoCCdeclarado.

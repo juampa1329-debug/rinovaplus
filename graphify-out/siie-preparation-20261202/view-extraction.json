@@ -2568,6 +2568,1035 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_voice_links",
+      "label": "voice_links.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_links_separate",
+      "label": "separate()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_links_rationale_1",
+      "label": "Separate actionable links from speech without another model or network call.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_links_rationale_17",
+      "label": "Return spoken information and an ordered, deduplicated text companion. Keep URL…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio",
+      "label": "voice_audio.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_preview",
+      "label": "Preview",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_voicecheck",
+      "label": "VoiceCheck",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_policy",
+      "label": "policy()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L56",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_stored_key",
+      "label": "stored_key()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L60",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_usage",
+      "label": "usage()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_reserve",
+      "label": "reserve()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L85",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_complete",
+      "label": "complete()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L109",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_catalog_for",
+      "label": "catalog_for()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L113",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_synthesize",
+      "label": "synthesize()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L121",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_input_audio",
+      "label": "input_audio()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L148",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_audio_fingerprint",
+      "label": "audio_fingerprint()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L164",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_request_with_audio",
+      "label": "request_with_audio()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L168",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_generate",
+      "label": "generate()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L175",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_attach",
+      "label": "attach()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L241",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "label": "authorize_dispatch()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L255",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_preview_response",
+      "label": "preview_response()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L269",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_history_audio_url",
+      "label": "history_audio_url()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L278",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_assignment_options",
+      "label": "assignment_options()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L345",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_metered_usage",
+      "label": "metered_usage()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L352",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_public_balance",
+      "label": "public_balance()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L364",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_check_decision",
+      "label": "check_decision()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L375",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_install",
+      "label": "install()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L425",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_rationale_1",
+      "label": "Institutional ElevenLabs notes: durable reservations, private files, text…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_rationale_149",
+      "label": "Only the bound provider asset; no caller URLs or user supplied audio flags.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L149",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_rationale_176",
+      "label": "Called outside the Gemini transaction. Failure returns text, never a retry.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L176",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_audio_rationale_376",
+      "label": "Read-only operator rehearsal of the same policy; no provider or writes.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L376",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_delivery",
+      "label": "voice_delivery.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_delivery_expressive_model",
+      "label": "expressive_model()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_delivery_speech_text",
+      "label": "speech_text()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_delivery_voice_settings",
+      "label": "voice_settings()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_voice_delivery_rationale_1",
+      "label": "Model-compatible vocal direction without changing a grounded answer's facts.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery",
+      "label": "reply_delivery.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_chunks",
+      "label": "chunks()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_plan",
+      "label": "plan()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L69",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_part_for",
+      "label": "part_for()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L97",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_plan_voice",
+      "label": "plan_voice()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L104",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_quote_reference",
+      "label": "quote_reference()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_require_previous",
+      "label": "require_previous()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L140",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_typing",
+      "label": "typing()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L158",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "label": "confirmed_meta_echo()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L188",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_pending_bot_history",
+      "label": "pending_bot_history()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L221",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "label": "diagnose_meta_echoes()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L231",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_next_typing",
+      "label": "next_typing()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L267",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_1",
+      "label": "Complete, ordered reply groups over the existing outbox, with no startup DDL.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_18",
+      "label": "Prefer paragraphs/sentences. Never drop a tail or cut a word, URL or emoji.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_105",
+      "label": "One note followed by clickable text, sharing the existing ordered outbox.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L105",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_115",
+      "label": "Quote the oldest pending input once; the newest input still fences dispatch.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L115",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_159",
+      "label": "Best effort provider action, never a message receipt fabricated by the CRM.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L159",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_189",
+      "label": "Recognize a redundant projection only by the provider's accepted ID. An echo…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L189",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_232",
+      "label": "Bounded flags for a scoped admin read, never source text or identifiers. This…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L232",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_268",
+      "label": "Show processing during the actual persisted gap, after prior acceptance.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L268",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links",
+      "label": "test_voice_links.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_actionable_addresses_are_kept_exact_in_text_and_never_spoken",
+      "label": "test_actionable_addresses_are_kept_exact_in_text_and_never_spoken()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_markdown_labels_parentheses_and_repeated_links",
+      "label": "test_markdown_labels_parentheses_and_repeated_links()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_all_different_links_are_preserved_in_order",
+      "label": "test_all_different_links_are_preserved_in_order()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_link_only_replies_need_no_voice",
+      "label": "test_link_only_replies_need_no_voice()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_information_without_links_is_unchanged",
+      "label": "test_information_without_links_is_unchanged()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L58",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
+      "label": "test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L62",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy",
+      "label": "test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L80",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_unseparated_link_cannot_reserve_or_call_paid_synthesis",
+      "label": "test_unseparated_link_cannot_reserve_or_call_paid_synthesis()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L101",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human",
+      "label": "test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L106",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies",
+      "label": "test_grounded_social_replies.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_result",
+      "label": "result()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_generated_replies_are_not_limited_to_greetings",
+      "label": "test_generated_replies_are_not_limited_to_greetings()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "label": "test_provider_enum_capitalization_preserves_the_closed_reply_decision()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "label": "test_unknown_decisions_are_still_rejected()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L55",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_generated_array_is_a_contract_failure_not_an_unknown_result",
+      "label": "test_generated_array_is_a_contract_failure_not_an_unknown_result()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L60",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_human_control_only_allows_explicit_reviewed_drafts",
+      "label": "test_human_control_only_allows_explicit_reviewed_drafts()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L67",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_program_lookup_is_informational_and_price_requires_current_evidence",
+      "label": "test_program_lookup_is_informational_and_price_requires_current_evidence()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L98",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory",
+      "label": "test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L116",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_publication_topic_precedes_generic_welcome_even_outside_catalog",
+      "label": "test_publication_topic_precedes_generic_welcome_even_outside_catalog()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L219",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "label": "test_message_worker_sends_generated_text_or_hands_off()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L247",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
+      "label": "test_voice_worker_keeps_registration_link_clickable_and_fallback_complete()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L466",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis",
+      "label": "test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L474",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_meta_native_reply_does_not_silence_gemini_but_crm_send_does",
+      "label": "test_meta_native_reply_does_not_silence_gemini_but_crm_send_does()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L481",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "label": "test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L537",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context",
+      "label": "test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L551",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_generated_public_reply_must_match_the_confirmed_operation",
+      "label": "test_generated_public_reply_must_match_the_confirmed_operation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L590",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_grounded_social_replies_test_composed_global_prompt_is_not_duplicated_in_private_reply",
+      "label": "test_composed_global_prompt_is_not_duplicated_in_private_reply()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L623",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice",
+      "label": "test_institutional_voice.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_random_voice_is_stable_for_conversation_and_never_uses_disabled_profile",
+      "label": "test_random_voice_is_stable_for_conversation_and_never_uses_disabled_profile()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_voice_events_reach_gemini_without_enabling_global_paid_voice",
+      "label": "test_voice_events_reach_gemini_without_enabling_global_paid_voice()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_incoming_media_registers_then_schedules_once_on_webhook_replay",
+      "label": "test_incoming_media_registers_then_schedules_once_on_webhook_replay()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_profile",
+      "label": "profile()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L80",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_policy",
+      "label": "policy()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_history_audio_only_links_confirmed_fresh_previews_of_the_owner",
+      "label": "test_history_audio_only_links_confirmed_fresh_previews_of_the_owner()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L88",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_voice_mode_truth_table",
+      "label": "test_voice_mode_truth_table()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L104",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_cap_zero_and_existing_usage_are_never_reset_by_a_new_policy",
+      "label": "test_cap_zero_and_existing_usage_are_never_reset_by_a_new_policy()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L108",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_duration_estimated_before_generation_zero_unlimited_and_text_never_truncated",
+      "label": "test_duration_estimated_before_generation_zero_unlimited_and_text_never_truncated()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_profile_agent_precedence_authoritative_school_and_pinned_voice",
+      "label": "test_profile_agent_precedence_authoritative_school_and_pinned_voice()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L122",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_runtime",
+      "label": "runtime()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L139",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_estimate_rejects_without_a_reservation_or_paid_io",
+      "label": "test_estimate_rejects_without_a_reservation_or_paid_io()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L160",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_unknown_provider_result_consumes_slot_and_falls_back_to_complete_text",
+      "label": "test_unknown_provider_result_consumes_slot_and_falls_back_to_complete_text()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L169",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_actual_duration_overshoot_discards_without_cutting",
+      "label": "test_actual_duration_overshoot_discards_without_cutting()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L183",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_human_takeover_after_synthesis_prevents_audio_publication",
+      "label": "test_human_takeover_after_synthesis_prevents_audio_publication()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L196",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only",
+      "label": "test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L212",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_invalid_voice_never_calls_paid_endpoint",
+      "label": "test_invalid_voice_never_calls_paid_endpoint()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L220",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_provider_receipt_is_bounded_without_returning_credentials",
+      "label": "test_provider_receipt_is_bounded_without_returning_credentials()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L229",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "label": "test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L241",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "label": "test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L253",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_manual_voice_controls_are_bounded_and_v3_is_quantized",
+      "label": "test_manual_voice_controls_are_bounded_and_v3_is_quantized()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L263",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_pilot_requires_an_explicit_conversation_and_excludes_every_other_thread",
+      "label": "test_pilot_requires_an_explicit_conversation_and_excludes_every_other_thread()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L272",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_invalid_pilot_is_an_explanatory_422_before_any_storage",
+      "label": "test_invalid_pilot_is_an_explanatory_422_before_any_storage()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L282",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_pilot_excluded_thread_never_reserves_or_calls_provider",
+      "label": "test_pilot_excluded_thread_never_reserves_or_calls_provider()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L292",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_language_must_come_from_selected_model_before_paid_io",
+      "label": "test_language_must_come_from_selected_model_before_paid_io()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L301",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis",
+      "label": "test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L310",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "label": "test_greeting_direction_changes_only_delivery_and_preserves_every_word()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L322",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_institutional_voice_test_catalog_rechecks_authority_after_network_and_never_returns_key",
+      "label": "test_catalog_rechecks_authority_after_network_and_never_returns_key()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L332",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "siie_preparation_0",
       "label": "PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_file": "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
@@ -2619,6 +3648,24 @@
       "source_location": "Documento completo",
       "file_type": "document",
       "rationale": "{\n  \"schema_version\": \"rinova-preicfes-preparation-evidence-v1\",\n  \"date\": \"2026-12-02\",\n  \"scope\": \"Policy-gated onboarding, prior cash pilot and new-chat recovered native pilot; Production separate\",\n  \"implementation\": {\n    \"default_enabled\": false,\n    \"policy_per_environment\": true,\n    \"source_corroboration_before_identity_challenge\": true,\n    \"fresh_identity_type_and_number_required\": true,\n    \"number_matched_siie_type_declared\": true,\n    \"identification_encrypted_and_crm_read_on_demand\": true,\n    \"different_whatsapp_recipient_automated\": false,\n    \"auto_issue_after_explicit_accepted_quote_choice\": true,\n    \"cash_full_single_installment\": true,\n    \"financed_initial_installment\": true,\n    \"old_event_adoption_explicit\": true,\n    \"uncertain_posts_replayed\": false,\n    \"errors_allowlisted_in_diagnostics\": true,\n    \"clear_request_forces_tool_when_model_omits_it\": true,\n    \"voice_pdf_request_requires_attributable_transcript\": true,\n    \"voice_does_not_choose_plan\": true\n  },\n  \"native_pilot\": {\n    \"references_private\": true,\n    \"webhook_received_bogota\": \"2026-12-02T10:57:45-05:00\",\n    \"registration_get_http\": 200,\n    \"binding_post_http\": 200,\n    \"plans_get_http\": 200,\n    \"genuine_choice\": \"De contado\",\n    \"assignment_post_http\": 200,\n    \"assigned_mode\": \"CONTADO\",\n    \"assigned_installments\": 1,\n    \"assigned_amount_pesos\": 800000,\n    \"order_observed_in_native_journal\": false,\n    \"pdf_delivery_confirmed\": false,\n    \"historic_exact_error_known\": false,\n    \"prior_generic_error_misattribution_removed\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"registration_repeated\": false,\n    \"manual_assignment_or_order\": false,\n    \"observation_stage\": \"initial attempt before voice-tool routing correction\"\n  },\n  \"checks\": {\n    \"backend_targeted_passed\": 588,\n    \"backend_seconds\": 2.84,\n    \"frontend_passed\": 22,\n    \"frontend_files\": 4,\n    \"types\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9_f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"historic_large_chunk_warning\": true,\n    \"global_suite_green\": false,\n    \"external_test_calls\": 0,\n    \"fixture_import_isolation_corrected\": true\n  },\n  \"deployment\": {\n    \"state\": \"Finished / Success\",\n    \"commit\": \"9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78\",\n    \"main_changed\": false,\n    \"backend_deployment\": \"wayhousftbqyd3nzi8pxw7qu\",\n    \"backend_healthy_utc\": \"2026-12-02T17:40:12Z\",\n    \"backend_rollout_utc\": \"2026-12-02T17:40:25Z\",\n    \"frontend_deployment\": \"uus6lhjusrotu1v7m0uhrlka\",\n    \"frontend_state\": \"Success\",\n    \"frontend_duration_seconds\": 82,\n    \"prior_verified_deployment\": {\n      \"state\": \"first deployment healthy; voice-tool correction pending\",\n      \"commit\": \"42722cf6675480a928af1e35d77b1a9e130e5ab3\",\n      \"main_changed\": false,\n      \"backend_deployment\": \"euhghm4fgbjvnp8a3f9ekkjb\",\n      \"backend_healthy_utc\": \"2026-12-02T17:21:15Z\",\n      \"backend_rollout_utc\": \"2026-12-02T17:21:50Z\",\n      \"frontend_deployment\": \"6tv5pdeoyyqzvwksdohkbbde\",\n      \"frontend_state\": \"Finished / Success\",\n      \"frontend_duration_seconds\": 60\n    }\n  },\n  \"acceptance\": {\n    \"p25_operations_observed\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_production_acceptance\": \"0/8\",\n    \"production_activated\": false,\n    \"policy_live_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"voice_retest\": {\n    \"received_bogota\": \"2026-12-02T12:26:31-05:00\",\n    \"generated_by\": \"openrouter/google/gemini-3.8-flash\",\n    \"result\": \"manual-emission text, no financial order or PDF confirmed\",\n    \"writes_temporarily_reopened_and_closed\": true,\n    \"exact_transcript_not_exported\": true,\n    \"local_consumer_fault_reproduced_in_tests\": true\n  },\n  \"closing_state\": {\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off_verified_native\": true,\n    \"events_adopted\": 0,\n    \"individual_grant_preserved\": true,\n    \"conversation_mode\": \"ai\",\n    \"new_text_request_observed_after_voice\": true,\n    \"pdf_delivered\": true,\n    \"pending\": \"general onboarding acceptance and Production remain separate\"\n  },\n  \"cash_pdf_retest\": {\n    \"received_bogota\": \"2026-12-02T12:47:16-05:00\",\n    \"genuine_incoming_text\": \"Envíame el PDF\",\n    \"generation_provider\": \"openrouter\",\n    \"generation_model\": \"google/gemini-3.8-flash\",\n    \"generation_state\": \"completed\",\n    \"order_post_http\": 200,\n    \"order_operations_in_flow\": 1,\n    \"assignment_operations_in_flow\": 1,\n    \"assignment_repeated\": false,\n    \"registration_repeated\": false,\n    \"manual_emission_or_attachment\": false,\n    \"output_created_bogota\": \"2026-12-02T12:48:52-05:00\",\n    \"elapsed_to_output_seconds\": 96,\n    \"universal_sla_claimed\": false,\n    \"mode\": \"CONTADO\",\n    \"amount_pesos\": 800000,\n    \"attachment_kind\": \"document\",\n    \"pdf_attachments_visible\": 1,\n    \"outbox_attempts\": 1,\n    \"observed_delivery_state\": \"read\",\n    \"exact_read_timestamp_not_recorded\": true,\n    \"references_private\": true,\n    \"test_warning_in_output\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off\": true,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"new_chat_native_pilot\": {\n    \"references_private\": true,\n    \"new_conversation_distinct_from_archived\": true,\n    \"initial_memory_empty\": true,\n    \"initial_siie_identification_absent\": true,\n    \"policy_save_failure_reproduced\": true,\n    \"policy_audit_contract_fixed\": true,\n    \"history_media_column_fixed\": true,\n    \"new_regressions_red_then_green\": 5,\n    \"targeted_backend_checks\": 320,\n    \"ruff_e9_f\": \"passed\",\n    \"global_suite_green\": false,\n    \"commit\": \"2e28fc468b7e781d5fe7d22931f765480c906fc9\",\n    \"backend_deployment\": \"qmud6jelnxwnr8gehkhknu5a\",\n    \"backend_healthy_utc\": \"2026-12-02T19:42:53Z\",\n    \"backend_rollout_utc\": \"2026-12-02T19:43:13Z\",\n    \"form_local_date_validation_failures\": 2,\n    \"new_native_registration_receipts\": 1,\n    \"webhook_received_bogota\": \"2026-12-02T14:47:52-05:00\",\n    \"manual_adoption_or_binding\": false,\n    \"identity_challenge_sent_automatically\": true,\n    \"identity_challenge_receipt\": \"read\",\n    \"identity_reply_observed\": false,\n    \"assignment_or_order_or_pdf_confirmed\": false,\n    \"policy_test_enabled_temporarily\": true,\n    \"writes_test_enabled_temporarily\": true,\n    \"reception_enabled\": true,\n    \"gateway_enabled\": false,\n    \"production_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0,\n    \"observation_stage\": \"awaiting authentic document reply; not a final cleanup state\",\n    \"voice_backlog_case_output_bogota\": \"2026-12-02T14:42:00-05:00\",\n    \"voice_backlog_exact_seconds_not_recorded\": true,\n    \"voice_backlog_output_duration_seconds\": 16,\n    \"voice_backlog_receipt\": \"delivered\",\n    \"universal_delivery_claimed\": false,\n    \"interruption\": {\n      \"human_mode_observed\": true,\n      \"identity_still_unverified\": true,\n      \"owner_requested_ai_restoration\": true,\n      \"ai_restored_native\": true,\n      \"test_writes_off_saved_reread\": true,\n      \"policy_test_still_temporarily_on\": true,\n      \"received_numbers_do_not_match_fixture\": true,\n      \"registration_repeated\": false,\n      \"reviewed_resume_challenge_fix_local_passed\": true,\n      \"resume_regressions\": 3,\n      \"native_resume_pending_deployment\": true\n    },\n    \"final_result\": {\n      \"runtime_commit\": \"c31cfbca2f886d1dad82f78ef3f1ff47c83c2e2d\",\n      \"backend_deployment\": \"juwxaternmjd0ecyvfr4qftx\",\n      \"healthy_utc\": \"2026-12-02T20:02:20Z\",\n      \"rollout_utc\": \"2026-12-02T20:02:39Z\",\n      \"explicit_admin_resume_after_human_pause\": true,\n      \"uninterrupted_operator_free_run_claimed\": false,\n      \"new_challenge_delivered_bogota\": \"2026-12-02T15:03:35-05:00\",\n      \"mismatched_document_rejected\": true,\n      \"authentic_matching_document_received_bogota\": \"2026-12-02T15:05:00-05:00\",\n      \"document_input_exact_seconds_not_recorded\": true,\n      \"identity_verified_by_worker\": true,\n      \"document_type_status\": \"declared\",\n      \"plans_delivery_record_bogota\": \"2026-12-02T15:06:08-05:00\",\n      \"plans_observed_read\": true,\n      \"genuine_choice\": \"Quiero de contado\",\n      \"genuine_choice_minute_bogota\": \"2026-12-02T15:06:00-05:00\",\n      \"mode\": \"CONTADO\",\n      \"installment_type\": \"MATRICULA\",\n      \"amount_cop\": 800000,\n      \"confirmed_operations\": {\n        \"binding\": {\n          \"count\": 1,\n          \"http\": 200\n        },\n        \"assignment\": {\n          \"count\": 1,\n          \"http\": 200\n        },\n        \"order\": {\n          \"count\": 1,\n          \"http\": 200\n        }\n      },\n      \"manual_binding_assignment_emission_or_attachment\": false,\n      \"registration_repeated\": false,\n      \"pdf_output_record_bogota\": \"2026-12-02T15:08:43-05:00\",\n      \"pdf_outbox_attempts\": 1,\n      \"pdf_attachments_observed\": 1,\n      \"delivery_state\": \"read\",\n      \"exact_read_timestamp_recorded\": false,\n      \"owner_confirmed_receipt\": true,\n      \"test_warning_in_output\": true,\n      \"writes_off_saved_reread\": true,\n      \"policy_off_saved_reread\": true,\n      \"reception_on\": true,\n      \"gateway_off\": true,\n      \"chat_final_mode\": \"human\",\n      \"payments\": 0,\n      \"moodle\": 0,\n      \"production_activated\": false,\n      \"siie_test_initial_due_date\": \"2026-12-15\",\n      \"institutional_campaign_deadline\": \"2026-12-16\",\n      \"siie_catalog_deadline_review_required\": true,\n      \"quoted_reaction_instead_of_choice_open_issue\": true,\n      \"asr_program_name_interpretation_retest_pending\": true,\n      \"references_private\": true,\n      \"final_checks\": {\n        \"targeted_backend_passed\": 323,\n        \"seconds\": 1.58,\n        \"resume_cases_included_not_added\": 3,\n        \"ruff_e9_f\": \"passed\",\n        \"global_suite_green\": false,\n        \"frontend_runtime_change_in_these_fixes\": false\n      }\n    }\n  }\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_6",
+      "label": "VOICE_LINKS_TEXT_20261202.md",
+      "source_file": "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Notas de voz con enlaces separados en texto — 2 de diciembre de 2026\n\n## Cambio solicitado y causa\n\nEl titular exige que todos los enlaces se puedan abrir: una nota de voz explica la información y los enlaces se envían por texto. El worker institucional convertía la respuesta completa en una nota, incluida su URL, y elegía un único mensaje de audio. Dos regresiones del worker reprodujeron el envío de la URL al generador de voz antes de la corrección.\n\nSe separan las direcciones determinísticamente antes de ElevenLabs, sin otra inferencia ni consulta externa. La información conserva cifras y condiciones; cada dirección única conserva ruta, parámetros y fragmento en un texto acompañante. Se reconocen enlaces HTTP/HTTPS, dominios, www, direcciones con esquema y enlaces Markdown. Las etiquetas Markdown siguen siendo información hablable; los enlaces no se deletrean.\n\nLa misma operación persistida prepara una nota y después el texto de enlaces. El adjunto se vincula una sola vez a la parte de audio. El texto no reutiliza el archivo; su autorización comprueba la parte guardada y la configuración de voz del grupo. Se conserva la espera hasta la aceptación de la parte anterior, la separación temporal, el control Humano, la baja y las fronteras de historial/contexto. No se reintentan envíos inciertos ni se reenvían mensajes anteriores.\n\nUna respuesta que sólo contenga un enlace se envía en texto sin reservar síntesis. Si la síntesis falla, el worker conserva la respuesta completa original en texto, con sus enlaces. Una guarda adicional impide reservar o llamar a ElevenLabs con una dirección que no haya sido separada. La respuesta original completa queda en `generated_text`; la ficha conversacional muestra el contenido de cada parte real. La orientación del prompt acompaña la regla; el envío no depende de que el modelo obedezca el estilo.\n\nEl cambio cubre las notas automáticas del worker institucional, compartido por los especialistas. Actualmente ese generador entrega voz por WhatsApp; Instagram y Messenger siguen enviando texto. Las muestras administrativas de voz y el simulador independiente no envían mensajes al cliente y conservan su comportamiento. El PDF financiero conserva su camino de documento y no se convierte en audio.\n\n## Comprobación\n\n- Dos pruebas del worker rojas por URL enviada a TTS pasaron después del cambio. Se probaron audio + enlace, fallo de síntesis + texto completo y respuesta sólo enlace.\n- Se verificaron múltiples direcciones, etiquetas Markdown, paréntesis de URL, parámetros/fracciones de consulta, dominios, contactos y ubicaciones con esquema; no se confunden importes, niveles o archivos sueltos con enlaces.\n- La autorización real del worker probó audio y texto, la espera de aceptación y el bloqueo de ambas partes en Humano. Se rechazó adjuntar audio al texto u omitirlo en la nota, y se comprobó compatibilidad de operaciones antiguas.\n- **467 pruebas backend focalizadas pasan; 1 omitida.** Dos fixtures antiguos de recepción de medios se actualizaron para representar explícitamente una identidad viva, sin papelera; el fallo era `Cursor.description` en la dependencia añadida anteriormente, no un rechazo del proveedor. No se presenta una suite global verde.\n- Ruff E9/F pasa en los archivos modificados. Sin cambios frontend, precios, modelos activos, credenciales ni operaciones SIIE nuevas.\n\n## Publicación y límites\n\nImplementación y pruebas locales completas; despliegue y prueba de audio real todavía pendientes en este corte. No se consumió ElevenLabs ni se envió WhatsApp para estas pruebas locales. La observación nativa posterior debe confirmar recepción de la nota y texto pulsable; los dobles de proveedor no acreditan entrega real.\n\nEl piloto financiado previo permanece cerrado: escrituras y preparación Test OFF, recepción ON, pasarela OFF y Soporte en Humano tras su PDF leído. P25 mantiene 22/32 operaciones observadas y 2/8 cierres; P26 Producción mantiene 0/8. Ninguna aceptación histórica se amplía por esta corrección. No se ejecutan correos ni apagados históricos.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_7",
+      "label": "voice-links-text-20261202.json",
+      "source_file": "artifacts/live/voice-links-text-20261202.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"scope\": \"institutional_automatic_voice_links\",\n  \"date\": \"2026-12-02\",\n  \"original_failure_reproduced\": {\"worker_tests\": 2, \"reason\": \"url_passed_to_tts\"},\n  \"implementation\": \"informative_audio_then_ordered_text_links\",\n  \"paid_synthesis_calls_in_tests\": 0,\n  \"external_messages_in_tests\": 0,\n  \"validation\": {\"backend_passed\": 467, \"backend_skipped\": 1, \"ruff_e9_f\": true, \"global_suite_green_claimed\": false},\n  \"deployment\": {\"state\": \"pending\"},\n  \"native_voice_plus_link_delivery_verified\": false,\n  \"siie\": {\"test_writes\": false, \"test_preparation\": false, \"reception\": true, \"gateway\": false, \"new_operations\": 0, \"production_enabled\": false},\n  \"preserved_acceptance\": {\"P25_observed_operations\": \"22/32\", \"P25_closures\": \"2/8\", \"P26_production\": \"0/8\"},\n  \"private_identifiers_included\": false\n}\n",
       "_origin": "semantic"
     }
   ],
@@ -6411,7 +7458,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1094",
+      "source_location": "L1096",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8234,6 +9281,1881 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_voice_links",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_links_rationale_1",
+      "target": "backend_app_institutional_voice_links",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_links_rationale_17",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_links.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_delivery",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_links",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_preview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/voice_audio.py",
+          "source_location": "L41",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/voice_audio.py",
+          "source_location": "L284",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 2
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_siie_webhook_strict",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_voicecheck",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_voicecheck",
+      "target": "backend_app_institutional_siie_webhook_strict",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_stored_key",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_usage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_reserve",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_complete",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_catalog_for",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_input_audio",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L148",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_audio_fingerprint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_request_with_audio",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L175",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_attach",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_preview_response",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L269",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_history_audio_url",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L278",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_assignment_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L345",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_metered_usage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L352",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_public_balance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L364",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_check_decision",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_audio_install",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L425",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_reserve",
+      "target": "backend_app_institutional_voice_audio_usage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_reserve",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_synthesize",
+      "target": "backend_app_institutional_voice_audio_catalog_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_usage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_stored_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_reserve",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_audio_complete",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_attach",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_attach",
+      "target": "backend_app_institutional_voice_audio_stored_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "target": "backend_app_institutional_voice_audio_stored_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L265",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L297",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_stored_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L309",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_reserve",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L315",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_preview_response",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L316",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L324",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_audio_complete",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L334",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_assignment_options",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L346",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_check_decision",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L378",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_check_decision",
+      "target": "backend_app_institutional_voice_audio_usage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L379",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_rationale_1",
+      "target": "backend_app_institutional_voice_audio",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_rationale_149",
+      "target": "backend_app_institutional_voice_audio_input_audio",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_rationale_176",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_rationale_376",
+      "target": "backend_app_institutional_voice_audio_check_decision",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L376",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_delivery",
+      "target": "backend_app_institutional_voice_delivery_expressive_model",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_delivery",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_delivery",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_delivery_speech_text",
+      "target": "backend_app_institutional_voice_delivery_expressive_model",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_delivery_rationale_1",
+      "target": "backend_app_institutional_voice_delivery",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_delivery.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_chunks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_plan",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_part_for",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_plan_voice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_require_previous",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_typing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_pending_bot_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_next_typing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L267",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_plan",
+      "target": "backend_app_institutional_reply_delivery_chunks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_plan_voice",
+      "target": "backend_app_institutional_reply_delivery_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_pending_bot_history",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_next_typing",
+      "target": "backend_app_institutional_reply_delivery_part_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_next_typing",
+      "target": "backend_app_institutional_reply_delivery_typing",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L295",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_1",
+      "target": "backend_app_institutional_reply_delivery",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_18",
+      "target": "backend_app_institutional_reply_delivery_chunks",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_105",
+      "target": "backend_app_institutional_reply_delivery_plan_voice",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_115",
+      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_159",
+      "target": "backend_app_institutional_reply_delivery_typing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_189",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_232",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_268",
+      "target": "backend_app_institutional_reply_delivery_next_typing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L268",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_actionable_addresses_are_kept_exact_in_text_and_never_spoken",
+      "target": "backend_tests_test_voice_links_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_actionable_addresses_are_kept_exact_in_text_and_never_spoken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_markdown_labels_parentheses_and_repeated_links",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_all_different_links_are_preserved_in_order",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_link_only_replies_need_no_voice",
+      "target": "backend_tests_test_voice_links_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_link_only_replies_need_no_voice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_information_without_links_is_unchanged",
+      "target": "backend_tests_test_voice_links_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_information_without_links_is_unchanged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy",
+      "target": "backend_tests_test_voice_links_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_unseparated_link_cannot_reserve_or_call_paid_synthesis",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_result",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_generated_replies_are_not_limited_to_greetings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_generated_array_is_a_contract_failure_not_an_unknown_result",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_human_control_only_allows_explicit_reviewed_drafts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_program_lookup_is_informational_and_price_requires_current_evidence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_publication_topic_precedes_generic_welcome_even_outside_catalog",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L214",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_publication_topic_precedes_generic_welcome_even_outside_catalog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L219",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L241",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L244",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L245",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_grounded_social_replies.py",
+          "source_location": "L246",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 4
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L465",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L466",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L474",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_meta_native_reply_does_not_silence_gemini_but_crm_send_does",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L481",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "target": "backend_tests_test_grounded_social_replies_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L536",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L537",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L551",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_generated_public_reply_must_match_the_confirmed_operation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L590",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_tests_test_grounded_social_replies_test_composed_global_prompt_is_not_duplicated_in_private_reply",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L623",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_generated_replies_are_not_limited_to_greetings",
+      "target": "backend_tests_test_grounded_social_replies_result",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "target": "backend_tests_test_grounded_social_replies_result",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "target": "backend_tests_test_grounded_social_replies_result",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_generated_array_is_a_contract_failure_not_an_unknown_result",
+      "target": "backend_tests_test_grounded_social_replies_result",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
+      "target": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L467",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis",
+      "target": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L475",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_random_voice_is_stable_for_conversation_and_never_uses_disabled_profile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_app_institutional_voice_delivery",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_voice_events_reach_gemini_without_enabling_global_paid_voice",
+      "target": "backend_tests_test_institutional_voice_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_voice_events_reach_gemini_without_enabling_global_paid_voice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_incoming_media_registers_then_schedules_once_on_webhook_replay",
+      "target": "backend_tests_test_institutional_voice_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_incoming_media_registers_then_schedules_once_on_webhook_replay",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_history_audio_only_links_confirmed_fresh_previews_of_the_owner",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_voice_mode_truth_table",
+      "target": "backend_tests_test_institutional_voice_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_voice_mode_truth_table",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_cap_zero_and_existing_usage_are_never_reset_by_a_new_policy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_duration_estimated_before_generation_zero_unlimited_and_text_never_truncated",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_profile_agent_precedence_authoritative_school_and_pinned_voice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_runtime",
+      "target": "backend_tests_test_institutional_voice_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_runtime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_estimate_rejects_without_a_reservation_or_paid_io",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_unknown_provider_result_consumes_slot_and_falls_back_to_complete_text",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_actual_duration_overshoot_discards_without_cutting",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_human_takeover_after_synthesis_prevents_audio_publication",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L196",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L212",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_invalid_voice_never_calls_paid_endpoint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L220",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_provider_receipt_is_bounded_without_returning_credentials",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_manual_voice_controls_are_bounded_and_v3_is_quantized",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L263",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_pilot_requires_an_explicit_conversation_and_excludes_every_other_thread",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L272",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_invalid_pilot_is_an_explanatory_422_before_any_storage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L282",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_pilot_excluded_thread_never_reserves_or_calls_provider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L292",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_language_must_come_from_selected_model_before_paid_io",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L301",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L310",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "target": "backend_tests_test_institutional_voice_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L321",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L322",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_tests_test_institutional_voice_test_catalog_rechecks_authority_after_network_and_never_returns_key",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L332",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_policy",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_voice_mode_truth_table",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_cap_zero_and_existing_usage_are_never_reset_by_a_new_policy",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_duration_estimated_before_generation_zero_unlimited_and_text_never_truncated",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_profile_agent_precedence_authoritative_school_and_pinned_voice",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_runtime",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_invalid_voice_never_calls_paid_endpoint",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_manual_voice_controls_are_bounded_and_v3_is_quantized",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L265",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_pilot_requires_an_explicit_conversation_and_excludes_every_other_thread",
+      "target": "backend_tests_test_institutional_voice_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L274",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_language_must_come_from_selected_model_before_paid_io",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L307",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L317",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "target": "backend_tests_test_institutional_voice_profile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L325",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_onboarding",
       "target": "backend_app_institutional_whatsapp_gemini_available",
       "relation": "imports",
@@ -8410,6 +11332,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L908",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_workers",
       "target": "backend_app_institutional_whatsapp_gemini_configured_account",
       "relation": "imports",
@@ -8443,6 +11376,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_diagnostics",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/diagnostics.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_agent",
       "target": "backend_app_institutional_diagnostics_projection",
       "relation": "imports",
@@ -8450,6 +11394,83 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
       "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_delivery_expressive_model",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L272",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8472,6 +11493,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
       "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_voice_audio",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_reply_delivery",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8560,6 +11603,83 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
       "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_app_institutional_reply_delivery",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_app_institutional_voice_audio",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_app_institutional_voice_links",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links",
+      "target": "backend_app_institutional_whatsapp_gemini",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_app_institutional_whatsapp_gemini",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_app_institutional_voice_audio",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice",
+      "target": "backend_app_institutional_whatsapp_gemini",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8659,6 +11779,160 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L491",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_diagnostics_read",
+      "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/diagnostics.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_synthesize",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_synthesize",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_generate",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_delivery_expressive_model",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L302",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_preview",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L313",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_audio_check_decision",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_audio.py",
+      "source_location": "L415",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_next_typing",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L293",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L256",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L260",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_manual_voice_controls_are_bounded_and_v3_is_quantized",
+      "target": "backend_app_institutional_voice_delivery_voice_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8816,11 +12090,11 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini_model_config",
-      "target": "backend_app_institutional_siie_onboarding_policy",
+      "target": "backend_app_institutional_voice_audio_policy",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L257",
       "weight": 1.0,
@@ -8834,7 +12108,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1026",
+      "source_location": "L1028",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8911,6 +12185,54 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L326",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "target": "backend_app_institutional_voice_delivery_speech_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L325",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_siie_onboarding_chat",
       "target": "backend_app_institutional_siie_preicfes_sender",
       "relation": "calls",
@@ -8979,6 +12301,114 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
       "source_location": "L654",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_source",
+      "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L219",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "target": "backend_app_institutional_reply_delivery_part_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L345",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L364",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "target": "backend_app_institutional_reply_delivery_require_previous",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L372",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "target": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L393",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_voice_audio_input_audio",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L448",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_voice_audio_audio_fingerprint",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L452",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_voice_audio_policy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L459",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_voice_audio_usage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L470",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9915,6 +13345,306 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
       "source_location": "L808",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_actionable_addresses_are_kept_exact_in_text_and_never_spoken",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_markdown_labels_parentheses_and_repeated_links",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_all_different_links_are_preserved_in_order",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_link_only_replies_need_no_voice",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_information_without_links_is_unchanged",
+      "target": "backend_app_institutional_voice_links_separate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
+      "target": "backend_app_institutional_reply_delivery_plan_voice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy",
+      "target": "backend_app_institutional_voice_audio_authorize_dispatch",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_unseparated_link_cannot_reserve_or_call_paid_synthesis",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human",
+      "target": "backend_app_institutional_reply_delivery_plan_voice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_voice_links.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_app_institutional_whatsapp_gemini_model_config",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L343",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_app_institutional_whatsapp_gemini_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L398",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "target": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L445",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "target": "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L548",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context",
+      "target": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L574",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_history_audio_only_links_confirmed_fresh_previews_of_the_owner",
+      "target": "backend_app_institutional_voice_audio_history_audio_url",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_estimate_rejects_without_a_reservation_or_paid_io",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_unknown_provider_result_consumes_slot_and_falls_back_to_complete_text",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_actual_duration_overshoot_discards_without_cutting",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_human_takeover_after_synthesis_prevents_audio_publication",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L207",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only",
+      "target": "backend_app_institutional_voice_audio_request_with_audio",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_invalid_voice_never_calls_paid_endpoint",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_pilot_excluded_thread_never_reserves_or_calls_provider",
+      "target": "backend_app_institutional_voice_audio_generate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L297",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_language_must_come_from_selected_model_before_paid_io",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L307",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis",
+      "target": "backend_app_institutional_voice_audio_synthesize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L317",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_institutional_voice_test_catalog_rechecks_authority_after_network_and_never_returns_key",
+      "target": "backend_app_institutional_voice_audio_install",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_institutional_voice.py",
+      "source_location": "L344",
       "weight": 1.0,
       "_origin": "ast"
     }

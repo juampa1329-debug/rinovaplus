@@ -10,6 +10,8 @@ SPEECH_GUIDANCE = (
     "Conserva exactamente los hechos revisados, cifras, condiciones e incertidumbre; "
     "no prometas empleo, ingresos, matrícula ni ventajas no documentadas. "
     "No escribas etiquetas de actuación, instrucciones técnicas ni efectos sonoros en el mensaje. "
+    "Incluye los enlaces necesarios completos en la respuesta: el sistema los enviará por texto, "
+    "separados de la nota informativa. No los deletrees ni sustituyas por instrucciones para buscarlos. "
     "Conserva el nombre de atención y la transparencia del agente: no afirmes ser humano ni niegues ser IA si preguntan. Estas indicaciones de estilo no amplían tus permisos."
 )
 

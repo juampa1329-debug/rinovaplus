@@ -1,0 +1,14 @@
+{
+  "scope": "institutional_automatic_voice_links",
+  "date": "2026-12-02",
+  "original_failure_reproduced": {"worker_tests": 2, "reason": "url_passed_to_tts"},
+  "implementation": "informative_audio_then_ordered_text_links",
+  "paid_synthesis_calls_in_tests": 0,
+  "external_messages_in_tests": 0,
+  "validation": {"backend_passed": 467, "backend_skipped": 1, "ruff_e9_f": true, "global_suite_green_claimed": false},
+  "deployment": {"state": "pending"},
+  "native_voice_plus_link_delivery_verified": false,
+  "siie": {"test_writes": false, "test_preparation": false, "reception": true, "gateway": false, "new_operations": 0, "production_enabled": false},
+  "preserved_acceptance": {"P25_observed_operations": "22/32", "P25_closures": "2/8", "P26_production": "0/8"},
+  "private_identifiers_included": false
+}

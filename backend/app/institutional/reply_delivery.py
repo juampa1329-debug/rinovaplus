@@ -101,6 +101,16 @@ def part_for(data, message):
     )
 
 
+def plan_voice(spoken, links, document, channel):
+    """One note followed by clickable text, sharing the existing ordered outbox."""
+    parts = [{**v, "kind": "audio"} for v in plan(spoken, document, channel, audio=True)]
+    parts.extend({**v, "kind": "text"} for v in plan(links, document, channel))
+    for index, part in enumerate(parts):
+        part.update(index=index, total=len(parts),
+                    delay_ms=document.get("typing_ms", 1500) + index * part["gap_ms"])
+    return parts
+
+
 def quote_reference(data, part):
     """Quote the oldest pending input once; the newest input still fences dispatch."""
     channel = data.get("channel", "whatsapp")

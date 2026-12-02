@@ -25,9 +25,9 @@
     "semantic_hash": "e831d90c75b642ae4cfac446b9aabb15"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796232859.2125926,
-    "ast_hash": "b3c046bbe33021b332b5cf92644a5b64",
-    "semantic_hash": "b3c046bbe33021b332b5cf92644a5b64"
+    "mtime": 1796245266.976478,
+    "ast_hash": "3388485334eb9f05ac040fea944d9fd7",
+    "semantic_hash": "3388485334eb9f05ac040fea944d9fd7"
   },
   "backend/app/institutional/channel_workers.py": {
     "mtime": 1796228695.6790013,
@@ -98,5 +98,50 @@
     "mtime": 1796244525.8056605,
     "ast_hash": "1048e52446508b8e8a30a763d9388a39",
     "semantic_hash": "1048e52446508b8e8a30a763d9388a39"
+  },
+  "backend/app/institutional/voice_links.py": {
+    "mtime": 1796245265.078343,
+    "ast_hash": "ae4bb26d6f59851ca14d1a9c20129a8f",
+    "semantic_hash": "ae4bb26d6f59851ca14d1a9c20129a8f"
+  },
+  "backend/app/institutional/voice_audio.py": {
+    "mtime": 1796245266.4984765,
+    "ast_hash": "2a91e7f590fcdb6702fbd0692332d599",
+    "semantic_hash": "2a91e7f590fcdb6702fbd0692332d599"
+  },
+  "backend/app/institutional/voice_delivery.py": {
+    "mtime": 1796245266.0211494,
+    "ast_hash": "ea669914dbafb17d1fbf588bbbde6315",
+    "semantic_hash": "ea669914dbafb17d1fbf588bbbde6315"
+  },
+  "backend/app/institutional/reply_delivery.py": {
+    "mtime": 1796245265.5531502,
+    "ast_hash": "d63087a927bc2806c5ee42ea20a3795c",
+    "semantic_hash": "d63087a927bc2806c5ee42ea20a3795c"
+  },
+  "backend/tests/test_voice_links.py": {
+    "mtime": 1796245478.3817582,
+    "ast_hash": "f4cf6f937b983542e46758eb84dadc8b",
+    "semantic_hash": "f4cf6f937b983542e46758eb84dadc8b"
+  },
+  "backend/tests/test_grounded_social_replies.py": {
+    "mtime": 1796245390.591684,
+    "ast_hash": "60ded6c756ccf475c51e29f357acf9dd",
+    "semantic_hash": "60ded6c756ccf475c51e29f357acf9dd"
+  },
+  "backend/tests/test_institutional_voice.py": {
+    "mtime": 1796245390.1266253,
+    "ast_hash": "648e1d59fbbcc1995b3b99ae43a11fa5",
+    "semantic_hash": "648e1d59fbbcc1995b3b99ae43a11fa5"
+  },
+  "artifacts/live/voice-links-text-20261202.json": {
+    "mtime": 1796245556.8741653,
+    "ast_hash": "385e6c6d050bd7cdb510893322afca80",
+    "semantic_hash": "385e6c6d050bd7cdb510893322afca80"
+  },
+  "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
+    "mtime": 1796245556.3986228,
+    "ast_hash": "5a986da6ac2355715bc950ab27174a16",
+    "semantic_hash": "5a986da6ac2355715bc950ab27174a16"
   }
 }

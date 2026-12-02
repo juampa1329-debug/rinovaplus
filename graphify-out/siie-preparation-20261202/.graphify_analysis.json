@@ -12,13 +12,12 @@
       "backend_app_institutional_siie_agent_agentfinance_tx",
       "backend_app_institutional_siie_agent_assignment_question",
       "backend_app_institutional_siie_agent_attach",
+      "backend_app_institutional_siie_agent_authorize_dispatch",
       "backend_app_institutional_siie_agent_check_grant",
       "backend_app_institutional_siie_agent_confirmation_matches",
       "backend_app_institutional_siie_agent_deliver_voucher",
-      "backend_app_institutional_siie_agent_enrich",
       "backend_app_institutional_siie_agent_explicit_mode",
       "backend_app_institutional_siie_agent_forced_action",
-      "backend_app_institutional_siie_agent_granted_flows",
       "backend_app_institutional_siie_agent_invoke",
       "backend_app_institutional_siie_agent_pdf_request",
       "backend_app_institutional_siie_agent_rationale_1",
@@ -57,6 +56,7 @@
       "backend_tests_test_siie_agent_test_non_requests_do_not_force_a_financial_tool",
       "backend_tests_test_siie_agent_test_pdf_integrity_error_never_returns_a_document",
       "backend_tests_test_siie_agent_test_real_finance_emits_once_after_bound_yes_and_rejects_unrelated_yes",
+      "backend_tests_test_siie_agent_test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch",
       "backend_tests_test_siie_agent_test_rejected_order_does_not_automatically_repeat_post",
       "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
       "backend_tests_test_siie_agent_test_scoped_tools_are_absent_from_normal_or_public_generation_schema",
@@ -71,11 +71,73 @@
       "backend_tests_test_siie_agent_tool"
     ],
     "1": [
+      "backend_app_institutional_voice_audio",
+      "backend_app_institutional_voice_audio_assignment_options",
+      "backend_app_institutional_voice_audio_attach",
+      "backend_app_institutional_voice_audio_authorize_dispatch",
+      "backend_app_institutional_voice_audio_catalog_for",
+      "backend_app_institutional_voice_audio_check_decision",
+      "backend_app_institutional_voice_audio_complete",
+      "backend_app_institutional_voice_audio_generate",
+      "backend_app_institutional_voice_audio_history_audio_url",
+      "backend_app_institutional_voice_audio_install",
+      "backend_app_institutional_voice_audio_metered_usage",
+      "backend_app_institutional_voice_audio_policy",
+      "backend_app_institutional_voice_audio_preview",
+      "backend_app_institutional_voice_audio_preview_response",
+      "backend_app_institutional_voice_audio_public_balance",
+      "backend_app_institutional_voice_audio_rationale_1",
+      "backend_app_institutional_voice_audio_rationale_176",
+      "backend_app_institutional_voice_audio_rationale_376",
+      "backend_app_institutional_voice_audio_request_with_audio",
+      "backend_app_institutional_voice_audio_reserve",
+      "backend_app_institutional_voice_audio_stored_key",
+      "backend_app_institutional_voice_audio_synthesize",
+      "backend_app_institutional_voice_audio_usage",
+      "backend_app_institutional_voice_delivery",
+      "backend_app_institutional_voice_delivery_expressive_model",
+      "backend_app_institutional_voice_delivery_rationale_1",
+      "backend_app_institutional_voice_delivery_speech_text",
+      "backend_app_institutional_voice_delivery_voice_settings",
+      "backend_tests_test_institutional_voice",
+      "backend_tests_test_institutional_voice_policy",
+      "backend_tests_test_institutional_voice_profile",
+      "backend_tests_test_institutional_voice_py_fixture",
+      "backend_tests_test_institutional_voice_py_parametrize",
+      "backend_tests_test_institutional_voice_runtime",
+      "backend_tests_test_institutional_voice_test_actual_duration_overshoot_discards_without_cutting",
+      "backend_tests_test_institutional_voice_test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only",
+      "backend_tests_test_institutional_voice_test_cap_zero_and_existing_usage_are_never_reset_by_a_new_policy",
+      "backend_tests_test_institutional_voice_test_catalog_rechecks_authority_after_network_and_never_returns_key",
+      "backend_tests_test_institutional_voice_test_control_is_rechecked_after_catalog_immediately_before_paid_synthesis",
+      "backend_tests_test_institutional_voice_test_duration_estimated_before_generation_zero_unlimited_and_text_never_truncated",
+      "backend_tests_test_institutional_voice_test_estimate_rejects_without_a_reservation_or_paid_io",
+      "backend_tests_test_institutional_voice_test_greeting_direction_changes_only_delivery_and_preserves_every_word",
+      "backend_tests_test_institutional_voice_test_history_audio_only_links_confirmed_fresh_previews_of_the_owner",
+      "backend_tests_test_institutional_voice_test_human_takeover_after_synthesis_prevents_audio_publication",
+      "backend_tests_test_institutional_voice_test_incoming_media_registers_then_schedules_once_on_webhook_replay",
+      "backend_tests_test_institutional_voice_test_invalid_pilot_is_an_explanatory_422_before_any_storage",
+      "backend_tests_test_institutional_voice_test_invalid_voice_never_calls_paid_endpoint",
+      "backend_tests_test_institutional_voice_test_language_must_come_from_selected_model_before_paid_io",
+      "backend_tests_test_institutional_voice_test_manual_voice_controls_are_bounded_and_v3_is_quantized",
+      "backend_tests_test_institutional_voice_test_pilot_excluded_thread_never_reserves_or_calls_provider",
+      "backend_tests_test_institutional_voice_test_pilot_requires_an_explicit_conversation_and_excludes_every_other_thread",
+      "backend_tests_test_institutional_voice_test_profile_agent_precedence_authoritative_school_and_pinned_voice",
+      "backend_tests_test_institutional_voice_test_provider_receipt_is_bounded_without_returning_credentials",
+      "backend_tests_test_institutional_voice_test_random_voice_is_stable_for_conversation_and_never_uses_disabled_profile",
+      "backend_tests_test_institutional_voice_test_reactions_are_opt_in_contextual_and_never_sent_to_unsupported_models",
+      "backend_tests_test_institutional_voice_test_unknown_provider_result_consumes_slot_and_falls_back_to_complete_text",
+      "backend_tests_test_institutional_voice_test_v4_natural_direction_keeps_every_word_and_omits_incompatible_parameters",
+      "backend_tests_test_institutional_voice_test_voice_events_reach_gemini_without_enabling_global_paid_voice",
+      "backend_tests_test_institutional_voice_test_voice_mode_truth_table",
+      "backend_tests_test_voice_links_test_unseparated_link_cannot_reserve_or_call_paid_synthesis"
+    ],
+    "2": [
       "backend_app_institutional_siie_onboarding",
+      "backend_app_institutional_siie_onboarding_adopt",
       "backend_app_institutional_siie_onboarding_authorize_dispatch",
-      "backend_app_institutional_siie_onboarding_capture",
-      "backend_app_institutional_siie_onboarding_chat",
       "backend_app_institutional_siie_onboarding_check_grant",
+      "backend_app_institutional_siie_onboarding_configuration",
       "backend_app_institutional_siie_onboarding_document_input",
       "backend_app_institutional_siie_onboarding_enqueue",
       "backend_app_institutional_siie_onboarding_hint",
@@ -87,9 +149,13 @@
       "backend_app_institutional_siie_onboarding_proof_valid",
       "backend_app_institutional_siie_onboarding_rationale_1",
       "backend_app_institutional_siie_onboarding_rationale_102",
-      "backend_app_institutional_siie_onboarding_rationale_180",
-      "backend_app_institutional_siie_onboarding_rationale_265",
       "backend_app_institutional_siie_onboarding_require_policy",
+      "backend_app_institutional_siie_onboarding_save_identification",
+      "backend_app_institutional_siie_preicfes_agentpermission",
+      "backend_app_institutional_siie_preicfes_prepare",
+      "backend_app_institutional_siie_webhook_strict",
+      "backend_app_institutional_voice_audio_voicecheck",
+      "backend_tests_test_siie_agent_test_grant_requires_recent_operator_and_is_bound_to_one_existing_workflow",
       "backend_tests_test_siie_onboarding",
       "backend_tests_test_siie_onboarding_memory",
       "backend_tests_test_siie_onboarding_py_fixture",
@@ -102,10 +168,12 @@
       "backend_tests_test_siie_onboarding_test_disabled_policy_never_creates_a_grant_or_job",
       "backend_tests_test_siie_onboarding_test_document_proof_requires_unambiguous_plain_text",
       "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
+      "backend_tests_test_siie_onboarding_test_identification_is_saved_encrypted_and_conflicts_require_review",
       "backend_tests_test_siie_onboarding_test_identity_capture_never_rejects_real_ingress_when_preparation_is_paused",
       "backend_tests_test_siie_onboarding_test_identity_proof_is_bound_to_document_event_and_actual_sender",
       "backend_tests_test_siie_onboarding_test_identity_requires_both_type_and_number",
       "backend_tests_test_siie_onboarding_test_leased_work_cannot_advance_after_policy_revocation",
+      "backend_tests_test_siie_onboarding_test_new_academic_classification_preserves_verified_identification",
       "backend_tests_test_siie_onboarding_test_no_assignment_before_the_payment_options_are_accepted_by_the_channel",
       "backend_tests_test_siie_onboarding_test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation",
       "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
@@ -118,9 +186,109 @@
       "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign",
       "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
       "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge",
-      "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production"
+      "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production",
+      "basemodel"
     ],
-    "2": [
+    "3": [
+      "backend_app_institutional_channel_workers",
+      "backend_app_institutional_channel_workers_lifespan",
+      "backend_app_institutional_channel_workers_rationale_1",
+      "backend_app_institutional_channel_workers_workers",
+      "backend_app_institutional_channel_workers_workers_init",
+      "backend_app_institutional_channel_workers_workers_run",
+      "backend_app_institutional_channel_workers_workers_run_dispatch",
+      "backend_app_institutional_channel_workers_workers_run_email",
+      "backend_app_institutional_channel_workers_workers_run_gemini",
+      "backend_app_institutional_channel_workers_workers_run_ingress",
+      "backend_app_institutional_channel_workers_workers_run_queue",
+      "backend_app_institutional_channel_workers_workers_run_siie",
+      "backend_app_institutional_channel_workers_workers_start",
+      "backend_app_institutional_channel_workers_workers_stop",
+      "backend_app_institutional_reply_delivery_require_previous",
+      "backend_app_institutional_siie_agent_enrich",
+      "backend_app_institutional_siie_onboarding_capture",
+      "backend_app_institutional_siie_onboarding_rationale_265",
+      "backend_app_institutional_voice_audio_audio_fingerprint",
+      "backend_app_institutional_voice_audio_input_audio",
+      "backend_app_institutional_voice_audio_rationale_149",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_311",
+      "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_schedule",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once",
+      "backend_tests_test_grounded_social_replies",
+      "backend_tests_test_grounded_social_replies_py_parametrize",
+      "backend_tests_test_grounded_social_replies_result",
+      "backend_tests_test_grounded_social_replies_test_composed_global_prompt_is_not_duplicated_in_private_reply",
+      "backend_tests_test_grounded_social_replies_test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory",
+      "backend_tests_test_grounded_social_replies_test_generated_array_is_a_contract_failure_not_an_unknown_result",
+      "backend_tests_test_grounded_social_replies_test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context",
+      "backend_tests_test_grounded_social_replies_test_generated_public_reply_must_match_the_confirmed_operation",
+      "backend_tests_test_grounded_social_replies_test_generated_replies_are_not_limited_to_greetings",
+      "backend_tests_test_grounded_social_replies_test_human_control_only_allows_explicit_reviewed_drafts",
+      "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "backend_tests_test_grounded_social_replies_test_meta_native_reply_does_not_silence_gemini_but_crm_send_does",
+      "backend_tests_test_grounded_social_replies_test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration",
+      "backend_tests_test_grounded_social_replies_test_program_lookup_is_informational_and_price_requires_current_evidence",
+      "backend_tests_test_grounded_social_replies_test_provider_enum_capitalization_preserves_the_closed_reply_decision",
+      "backend_tests_test_grounded_social_replies_test_publication_topic_precedes_generic_welcome_even_outside_catalog",
+      "backend_tests_test_grounded_social_replies_test_unknown_decisions_are_still_rejected",
+      "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
+      "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis"
+    ],
+    "4": [
+      "backend_app_institutional_diagnostics",
+      "backend_app_institutional_diagnostics_install",
+      "backend_app_institutional_diagnostics_projection",
+      "backend_app_institutional_diagnostics_rationale_1",
+      "backend_app_institutional_diagnostics_rationale_12",
+      "backend_app_institutional_diagnostics_read",
+      "backend_app_institutional_reply_delivery",
+      "backend_app_institutional_reply_delivery_chunks",
+      "backend_app_institutional_reply_delivery_confirmed_meta_echo",
+      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "backend_app_institutional_reply_delivery_next_typing",
+      "backend_app_institutional_reply_delivery_part_for",
+      "backend_app_institutional_reply_delivery_pending_bot_history",
+      "backend_app_institutional_reply_delivery_plan",
+      "backend_app_institutional_reply_delivery_plan_voice",
+      "backend_app_institutional_reply_delivery_quote_reference",
+      "backend_app_institutional_reply_delivery_rationale_1",
+      "backend_app_institutional_reply_delivery_rationale_105",
+      "backend_app_institutional_reply_delivery_rationale_115",
+      "backend_app_institutional_reply_delivery_rationale_159",
+      "backend_app_institutional_reply_delivery_rationale_18",
+      "backend_app_institutional_reply_delivery_rationale_189",
+      "backend_app_institutional_reply_delivery_rationale_232",
+      "backend_app_institutional_reply_delivery_rationale_268",
+      "backend_app_institutional_reply_delivery_typing",
+      "backend_app_institutional_voice_links",
+      "backend_app_institutional_voice_links_rationale_1",
+      "backend_app_institutional_voice_links_rationale_17",
+      "backend_app_institutional_voice_links_separate",
+      "backend_app_institutional_whatsapp_gemini_source",
+      "backend_tests_test_voice_links",
+      "backend_tests_test_voice_links_py_parametrize",
+      "backend_tests_test_voice_links_test_actionable_addresses_are_kept_exact_in_text_and_never_spoken",
+      "backend_tests_test_voice_links_test_all_different_links_are_preserved_in_order",
+      "backend_tests_test_voice_links_test_dispatch_binds_media_to_the_trusted_part_and_preserves_legacy",
+      "backend_tests_test_voice_links_test_information_without_links_is_unchanged",
+      "backend_tests_test_voice_links_test_link_only_replies_need_no_voice",
+      "backend_tests_test_voice_links_test_markdown_labels_parentheses_and_repeated_links",
+      "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
+      "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human"
+    ],
+    "5": [
+      "backend_app_institutional_siie_agent_granted_flows",
       "backend_app_institutional_siie_onboarding_install",
       "backend_app_institutional_siie_preicfes",
       "backend_app_institutional_siie_preicfes_actor",
@@ -155,7 +323,7 @@
       "backend_app_institutional_siie_preicfes_validate_recovery",
       "backend_app_institutional_siie_webhook_config"
     ],
-    "3": [
+    "6": [
       "backend_app_institutional_whatsapp_coexistence",
       "backend_app_institutional_whatsapp_coexistence_attach_media",
       "backend_app_institutional_whatsapp_coexistence_history_status",
@@ -190,40 +358,7 @@
       "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
       "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success"
     ],
-    "4": [
-      "backend_app_institutional_channel_workers",
-      "backend_app_institutional_channel_workers_lifespan",
-      "backend_app_institutional_channel_workers_rationale_1",
-      "backend_app_institutional_channel_workers_workers",
-      "backend_app_institutional_channel_workers_workers_init",
-      "backend_app_institutional_channel_workers_workers_run",
-      "backend_app_institutional_channel_workers_workers_run_dispatch",
-      "backend_app_institutional_channel_workers_workers_run_email",
-      "backend_app_institutional_channel_workers_workers_run_gemini",
-      "backend_app_institutional_channel_workers_workers_run_ingress",
-      "backend_app_institutional_channel_workers_workers_run_queue",
-      "backend_app_institutional_channel_workers_workers_run_siie",
-      "backend_app_institutional_channel_workers_workers_start",
-      "backend_app_institutional_channel_workers_workers_stop",
-      "backend_app_institutional_siie_agent_authorize_dispatch",
-      "backend_app_institutional_whatsapp_gemini",
-      "backend_app_institutional_whatsapp_gemini_available",
-      "backend_app_institutional_whatsapp_gemini_configured_account",
-      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
-      "backend_app_institutional_whatsapp_gemini_finish",
-      "backend_app_institutional_whatsapp_gemini_model_config",
-      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
-      "backend_app_institutional_whatsapp_gemini_rationale_1",
-      "backend_app_institutional_whatsapp_gemini_rationale_311",
-      "backend_app_institutional_whatsapp_gemini_reply_context",
-      "backend_app_institutional_whatsapp_gemini_schedule",
-      "backend_app_institutional_whatsapp_gemini_source",
-      "backend_app_institutional_whatsapp_gemini_worker",
-      "backend_app_institutional_whatsapp_gemini_worker_init",
-      "backend_app_institutional_whatsapp_gemini_worker_once",
-      "backend_tests_test_siie_agent_test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch"
-    ],
-    "5": [
+    "7": [
       "backend_app_institutional_siie_classification",
       "backend_app_institutional_siie_classification_blocked",
       "backend_app_institutional_siie_classification_mark",
@@ -231,36 +366,15 @@
       "backend_app_institutional_siie_classification_promotion_exclusions",
       "backend_app_institutional_siie_classification_rationale_1",
       "backend_app_institutional_siie_classification_registered_contacts",
-      "backend_app_institutional_siie_onboarding_receiver",
-      "backend_app_institutional_siie_webhook",
-      "backend_app_institutional_siie_webhook_auth_mode",
-      "backend_app_institutional_siie_webhook_credentials_configured",
-      "backend_app_institutional_siie_webhook_ingress",
-      "backend_app_institutional_siie_webhook_ingress_init",
-      "backend_app_institutional_siie_webhook_ingress_receive",
-      "backend_app_institutional_siie_webhook_ingress_receive_verified",
-      "backend_app_institutional_siie_webhook_install",
-      "backend_app_institutional_siie_webhook_invalid_fields",
-      "backend_app_institutional_siie_webhook_person_ref",
-      "backend_app_institutional_siie_webhook_phone",
-      "backend_app_institutional_siie_webhook_project",
-      "backend_app_institutional_siie_webhook_rationale_1",
-      "backend_app_institutional_siie_webhook_rationale_244",
-      "backend_app_institutional_siie_webhook_rationale_95",
-      "backend_app_institutional_siie_webhook_secret",
-      "backend_app_institutional_siie_webhook_token",
-      "backend_app_institutional_siie_webhook_verify",
-      "backend_app_institutional_siie_webhook_verify_token",
-      "backend_tests_test_siie_onboarding_test_new_academic_classification_preserves_verified_identification"
-    ],
-    "6": [
+      "backend_app_institutional_siie_onboarding_chat",
       "backend_app_institutional_siie_onboarding_preparationfinance",
       "backend_app_institutional_siie_onboarding_preparationfinance_actor",
       "backend_app_institutional_siie_onboarding_preparationfinance_init",
       "backend_app_institutional_siie_onboarding_preparationfinance_request",
       "backend_app_institutional_siie_onboarding_preparationfinance_tx",
+      "backend_app_institutional_siie_onboarding_rationale_180",
       "backend_app_institutional_siie_onboarding_rationale_421",
-      "backend_app_institutional_siie_onboarding_save_identification",
+      "backend_app_institutional_siie_onboarding_receiver",
       "backend_app_institutional_siie_onboarding_stable",
       "backend_app_institutional_siie_onboarding_worker",
       "backend_app_institutional_siie_onboarding_worker_active",
@@ -273,31 +387,34 @@
       "backend_app_institutional_siie_onboarding_worker_save",
       "backend_app_institutional_siie_onboarding_worker_tx",
       "backend_app_institutional_siie_onboarding_worker_update",
-      "backend_tests_test_siie_onboarding_test_identification_is_saved_encrypted_and_conflicts_require_review"
+      "backend_app_institutional_siie_webhook_person_ref",
+      "backend_app_institutional_siie_webhook_phone",
+      "backend_app_institutional_siie_webhook_project",
+      "backend_app_institutional_siie_webhook_rationale_244"
     ],
-    "7": [
-      "backend_app_institutional_siie_onboarding_adopt",
-      "backend_app_institutional_siie_onboarding_configuration",
-      "backend_app_institutional_siie_preicfes_agentpermission",
-      "backend_app_institutional_siie_preicfes_prepare",
+    "8": [
+      "backend_app_institutional_siie_webhook",
+      "backend_app_institutional_siie_webhook_auth_mode",
+      "backend_app_institutional_siie_webhook_credentials_configured",
       "backend_app_institutional_siie_webhook_event",
       "backend_app_institutional_siie_webhook_event_event_time",
       "backend_app_institutional_siie_webhook_event_event_uuid",
+      "backend_app_institutional_siie_webhook_ingress",
+      "backend_app_institutional_siie_webhook_ingress_init",
+      "backend_app_institutional_siie_webhook_ingress_receive",
+      "backend_app_institutional_siie_webhook_ingress_receive_verified",
+      "backend_app_institutional_siie_webhook_install",
+      "backend_app_institutional_siie_webhook_invalid_fields",
       "backend_app_institutional_siie_webhook_person",
       "backend_app_institutional_siie_webhook_person_email",
-      "backend_app_institutional_siie_webhook_strict",
-      "backend_tests_test_siie_agent_test_grant_requires_recent_operator_and_is_bound_to_one_existing_workflow",
-      "basemodel",
+      "backend_app_institutional_siie_webhook_rationale_1",
+      "backend_app_institutional_siie_webhook_rationale_95",
+      "backend_app_institutional_siie_webhook_secret",
+      "backend_app_institutional_siie_webhook_token",
+      "backend_app_institutional_siie_webhook_verify",
+      "backend_app_institutional_siie_webhook_verify_token",
       "field_validator",
       "validationinfo"
-    ],
-    "8": [
-      "backend_app_institutional_diagnostics",
-      "backend_app_institutional_diagnostics_install",
-      "backend_app_institutional_diagnostics_projection",
-      "backend_app_institutional_diagnostics_rationale_1",
-      "backend_app_institutional_diagnostics_rationale_12",
-      "backend_app_institutional_diagnostics_read"
     ],
     "9": [
       "frontend_src_institution_siieautomation",
@@ -328,18 +445,24 @@
     ],
     "16": [
       "siie_preparation_5"
+    ],
+    "17": [
+      "siie_preparation_6"
+    ],
+    "18": [
+      "siie_preparation_7"
     ]
   },
   "cohesion": {
     "0": 0.06277436347673397,
-    "1": 0.08865248226950355,
-    "2": 0.19318181818181818,
-    "3": 0.14015151515151514,
-    "4": 0.11182795698924732,
-    "5": 0.12433862433862433,
-    "6": 0.24210526315789474,
-    "7": 0.16483516483516483,
-    "8": 0.4,
+    "1": 0.07231638418079096,
+    "2": 0.06936026936026936,
+    "3": 0.0593990216631726,
+    "4": 0.07692307692307693,
+    "5": 0.18538324420677363,
+    "6": 0.14015151515151514,
+    "7": 0.1431451612903226,
+    "8": 0.1471861471861472,
     "9": 0.4,
     "10": 0.6666666666666666,
     "11": 1.0,
@@ -347,18 +470,20 @@
     "13": 1.0,
     "14": 1.0,
     "15": 1.0,
-    "16": 1.0
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0
   },
   "labels": {
     "0": "test siie agent.py",
-    "1": "test siie onboarding.py",
-    "2": "siie preicfes.py",
-    "3": "test whatsapp coexistence.py",
-    "4": "whatsapp gemini.py",
-    "5": "siie webhook.py",
-    "6": "Worker",
-    "7": "Strict",
-    "8": "projection()",
+    "1": "test institutional voice.py",
+    "2": "test siie onboarding.py",
+    "3": "whatsapp gemini.py",
+    "4": "reply delivery.py",
+    "5": "siie preicfes.py",
+    "6": "test whatsapp coexistence.py",
+    "7": "Worker",
+    "8": "siie webhook.py",
     "9": "SiieAutomation.tsx",
     "10": "SiieIdentification.tsx",
     "11": "PREICFES AUTOMATIC PREPARATION 20261202.md",
@@ -366,7 +491,9 @@
     "13": "PREICFES FINANCED RESTART 20261202.md",
     "14": "preicfes-financed-restart-20261202.json",
     "15": "P26 PREICFES PRODUCTION.md",
-    "16": "preicfes-automatic-preparation-20261202.json"
+    "16": "preicfes-automatic-preparation-20261202.json",
+    "17": "VOICE LINKS TEXT 20261202.md",
+    "18": "voice-links-text-20261202.json"
   },
   "gods": [
     {
@@ -385,6 +512,11 @@
       "degree": 17
     },
     {
+      "id": "backend_app_institutional_voice_audio_generate",
+      "label": "generate()",
+      "degree": 17
+    },
+    {
       "id": "backend_app_institutional_siie_onboarding_enqueue",
       "label": "enqueue()",
       "degree": 15
@@ -400,6 +532,11 @@
       "degree": 13
     },
     {
+      "id": "backend_app_institutional_whatsapp_gemini_source",
+      "label": "source()",
+      "degree": 13
+    },
+    {
       "id": "backend_app_institutional_channel_workers_workers",
       "label": "Workers",
       "degree": 13
@@ -408,30 +545,9 @@
       "id": "backend_app_institutional_siie_onboarding_chat",
       "label": "chat()",
       "degree": 12
-    },
-    {
-      "id": "backend_app_institutional_siie_onboarding_policy_id",
-      "label": "policy_id()",
-      "degree": 11
-    },
-    {
-      "id": "backend_app_institutional_siie_agent_confirmation_matches",
-      "label": "confirmation_matches()",
-      "degree": 10
     }
   ],
   "surprises": [
-    {
-      "source": "chat()",
-      "target": "blocked()",
-      "source_files": [
-        "backend/app/institutional/siie_onboarding.py",
-        "backend/app/institutional/siie_classification.py"
-      ],
-      "confidence": "INFERRED",
-      "relation": "calls",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
-    },
     {
       "source": "source()",
       "target": "blocked()",
@@ -444,28 +560,6 @@
       "why": "inferred connection - not explicitly stated in source; bridges separate communities"
     },
     {
-      "source": "model_config()",
-      "target": "policy()",
-      "source_files": [
-        "backend/app/institutional/whatsapp_gemini.py",
-        "backend/app/institutional/siie_onboarding.py"
-      ],
-      "confidence": "INFERRED",
-      "relation": "calls",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
-    },
-    {
-      "source": "reply_context()",
-      "target": "enrich()",
-      "source_files": [
-        "backend/app/institutional/whatsapp_gemini.py",
-        "backend/app/institutional/siie_agent.py"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "bridges separate communities; peripheral node `enrich()` unexpectedly reaches hub `reply_context()`"
-    },
-    {
       "source": "Workers",
       "target": "Worker",
       "source_files": [
@@ -475,9 +569,47 @@
       "confidence": "INFERRED",
       "relation": "uses",
       "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "test_new_academic_classification_preserves_verified_identification()",
+      "target": "mark()",
+      "source_files": [
+        "backend/tests/test_siie_onboarding.py",
+        "backend/app/institutional/siie_classification.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `test_new_academic_classification_preserves_verified_identification()` unexpectedly reaches hub `mark()`"
+    },
+    {
+      "source": "test_no_assignment_before_the_payment_options_are_accepted_by_the_channel()",
+      "target": "invoke()",
+      "source_files": [
+        "backend/tests/test_siie_onboarding.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `test_no_assignment_before_the_payment_options_are_accepted_by_the_channel()` unexpectedly reaches hub `invoke()`"
+    },
+    {
+      "source": "test_grant_lookup_is_bounded_and_portable()",
+      "target": "granted_flows()",
+      "source_files": [
+        "backend/tests/test_siie_agent.py",
+        "backend/app/institutional/siie_agent.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `test_grant_lookup_is_bounded_and_portable()` unexpectedly reaches hub `granted_flows()`"
     }
   ],
   "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `source()` connect `reply delivery.py` to `whatsapp gemini.py`, `Worker`?",
+      "why": "High betweenness centrality (0.002) - this node is a cross-community bridge."
+    },
     {
       "type": "verify_inferred",
       "question": "Are the 2 inferred relationships involving `invoke()` (e.g. with `.automatic_voucher_choice()` and `.pdf_confirmation()`) actually correct?",
@@ -495,23 +627,18 @@
     },
     {
       "type": "low_cohesion",
-      "question": "Should `test siie onboarding.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08865248226950355 - nodes in this community are weakly interconnected."
+      "question": "Should `test institutional voice.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07231638418079096 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `test whatsapp coexistence.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.14015151515151514 - nodes in this community are weakly interconnected."
+      "question": "Should `test siie onboarding.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06936026936026936 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `whatsapp gemini.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.11182795698924732 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
-      "question": "Should `siie webhook.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.0593990216631726 - nodes in this community are weakly interconnected."
     }
   ]
 }

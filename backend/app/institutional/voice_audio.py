@@ -28,6 +28,7 @@ from app.institutional.settings import setting
 from app.institutional.store import transaction
 from app.institutional.voice_policy import GreetingTone, VoiceAmbience, VoicePolicy, choose_profile, estimate_seconds, reason
 from app.institutional.voice_delivery import expressive_model, speech_text, voice_settings
+from app.institutional.voice_links import separate as separate_links
 from app.modules.ai.infrastructure.media import MediaGateway
 from app.modules.ai.infrastructure.providers import AiError
 from app.modules.inbox.infrastructure import media_files as files
@@ -175,6 +176,8 @@ def generate(settings, item, data, text, agent, schools, guard, *, incoming_voic
     """Called outside the Gemini transaction. Failure returns text, never a retry."""
     if data.get("channel", "whatsapp") != "whatsapp":
         return None, "voice_channel_text_only"
+    if separate_links(text)[1]:
+        return None, "voice_links_require_text"
     operation = str(uuid5(NAMESPACE_URL, "rinova:voice:" + uid(data["incoming"])))
     media_id = str(uuid5(NAMESPACE_URL, "rinova:voice-media:" + operation))
     record, reserved = None, False
@@ -249,15 +252,17 @@ def attach(c, settings, item, data, message, audio):
     return identity
 
 
-def authorize_dispatch(c, settings, data, payload):
-    if payload.get("mediaId") != data.get("voiceMedia"):
+def authorize_dispatch(c, settings, data, payload, part=None):
+    # Only the trusted persisted text companion omits the group's audio asset.
+    expected = None if part and part.get("kind") == "text" else data.get("voiceMedia")
+    if payload.get("mediaId") != expected:
         raise HTTPException(409, "voice_media_mismatch")
     if data.get("voiceMedia"):
         row = one(c, "SELECT ResultMetadata FROM crm_channels2.ProviderOperation WHERE InstitutionId=? AND OperationId=? AND Action=? AND Status='confirmed'", institution(settings), data.get("voiceOperation"), ACTION)
         value = json.loads(row["ResultMetadata"]) if row else {}
         profile = value.get("profile", {})
         options = policy(c, settings)
-        if not options.enabled or not options.allows(data["conversation"]) or value.get("media") != payload["mediaId"] or value.get("conversation") != data["conversation"] or not choose_profile(options, None, pinned=profile) or stored_key(c, settings)[1] != value.get("credential"):
+        if not options.enabled or not options.allows(data["conversation"]) or value.get("media") != data["voiceMedia"] or value.get("conversation") != data["conversation"] or not choose_profile(options, None, pinned=profile) or stored_key(c, settings)[1] != value.get("credential"):
             raise HTTPException(409, "voice_configuration_changed")
 
 

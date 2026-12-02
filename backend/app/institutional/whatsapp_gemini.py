@@ -390,7 +390,7 @@ def dispatch_authorized(c, settings, job, payload):
         from app.institutional.siie_agent import authorize_dispatch
         authorize_dispatch(c, settings, data, payload)
     else:
-        voice_audio.authorize_dispatch(c, settings, data, payload)
+        voice_audio.authorize_dispatch(c, settings, data, payload, part)
 
 
 def reply_context(c, settings, data, source_value):
@@ -905,20 +905,22 @@ class Worker:
                 state, code = "failed", error.detail
         if state == "confirmed" and generated:
             # The grounded text is the sole speech source; no second model invents facts.
+            from app.institutional.voice_links import separate as separate_links
+            spoken, links = separate_links(generated)
             schools = grounded.get("voice_schools", [])
             audio, voice_reason = voice_audio.generate(
                 settings,
                 item,
                 data,
-                generated,
+                spoken,
                 binding.get("agent"),
                 schools,
                 before_attempt,
                 incoming_voice=bool(grounded.get("input_audio", {}).get("voice")),
                 selected_profile=grounded.get("voice_profile_id", ""),
-            ) if not data.get("siie_document") else (None, "siie_document_delivery")
+            ) if spoken and not data.get("siie_document") else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
-                parts = reply_delivery.plan(
+                parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp")) if audio else reply_delivery.plan(
                     generated,
                     delivery_options,
                     data.get("channel", "whatsapp"),
@@ -1020,7 +1022,7 @@ class Worker:
                         siie_agent.attach(c, settings, item, data, reply_id, data["siie_document"])
                         if data.get("siie_document") else
                         voice_audio.attach(c, settings, item, data, reply_id, audio)
-                        if audio
+                        if audio and part.get("kind") == "audio"
                         else None
                     )
                     queue = enqueue(

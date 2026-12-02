@@ -244,7 +244,7 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None):
     from app.institutional import channel_outbox
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
@@ -261,6 +261,15 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     monkeypatch.setattr(messaging.language_resilience, "reservation", lambda *_: backup_reservations.append(1))
     monkeypatch.setattr(messaging, "setting", lambda *_: {"document": {"wait_seconds": 0, "quote_first_reply": True}})
     monkeypatch.setattr(messaging.voice_audio, "generate", lambda *_a, **_k: (None, "voice_paused"))
+    spoken_inputs, audio_attachments = [], []
+    if voice_case:
+        media = str(uuid4())
+        def generate(_settings, _item, _data, text, *_a, **_kw):
+            spoken_inputs.append(text)
+            assert "https://" not in text, "An actionable link must never be sent to TTS"
+            return ({"media_id": media, "operation": str(uuid4())}, None) if voice_case == "audio" else (None, "voice_result_unknown")
+        monkeypatch.setattr(messaging.voice_audio, "generate", generate)
+        monkeypatch.setattr(messaging.voice_audio, "attach", lambda _c, _s, _i, _d, message, _audio: audio_attachments.append(message) or media)
     monkeypatch.setattr(messaging.reply_turns, "require_settled", lambda *_: None)
     monkeypatch.setattr(messaging.reply_turns, "supersede_queued", lambda *_: False)
 
@@ -399,7 +408,16 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         expected = recovered
         assert recorded[-1]["financial_guidance_fallback"] is True
         assert "no debes pagarlo" in expected if payment_case[1] == "test" else "Davivienda" in expected
-    assert "".join("".join(sent).split()) == "".join(expected.split())
+    if voice_case == "audio":
+        assert len(sent) == 2 and len(audio_attachments) == 1
+        assert "120 horas" in spoken_inputs[0] and "120 horas" in sent[0]
+        assert "https://siie.example.test/inscripcion?grupo=1&modo=test#datos" in sent[1]
+        assert intents[0]["mediaId"] == media and "mediaId" not in intents[1]
+        assert recorded[-1]["response_parts"][0]["id"] == audio_attachments[0]
+    else:
+        assert "".join("".join(sent).split()) == "".join(expected.split())
+        if voice_case:
+            assert not audio_attachments and all("mediaId" not in v for v in intents)
     assert bool(handoffs) == (answer is None and not recovered)
     tasks = [v for v in statements if v[0].startswith("INSERT crm_workspace.Task")]
     assert bool(tasks) == bool(handoffs)
@@ -442,6 +460,22 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert intents[0]["replyToMessageId"] == "wamid.incoming"
         assert intents[0]["replyToInternalId"] == operation
         assert all("replyToMessageId" not in value for value in intents[1:])
+
+
+@pytest.mark.parametrize("voice_case", ["audio", "synthesis_failed"])
+def test_voice_worker_keeps_registration_link_clickable_and_fallback_complete(monkeypatch, voice_case):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch,
+        "El curso dura 120 horas. Inscríbete aquí: https://siie.example.test/inscripcion?grupo=1&modo=test#datos",
+        False, False, False, voice_case=voice_case,
+    )
+
+
+def test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis(monkeypatch):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, "https://siie.example.test/inscripcion?grupo=1&modo=test#datos",
+        False, False, False, voice_case="links_only",
+    )
 
 
 def test_meta_native_reply_does_not_silence_gemini_but_crm_send_does(monkeypatch):

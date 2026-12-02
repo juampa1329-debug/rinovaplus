@@ -48,7 +48,7 @@ def test_voice_events_reach_gemini_without_enabling_global_paid_voice(channel, p
 
 @pytest.mark.parametrize("kind", ["audio", "sticker"])
 def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypatch, kind):
-    from app.institutional import channel_events, channel_media, whatsapp_gemini
+    from app.institutional import channel_events, channel_media, contact_lifecycle, whatsapp_gemini
     linked = {"IdentityId": str(uuid4()), "ConversationId": str(uuid4()), "ContactId": str(uuid4())}
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "version": "fixture"})
     steps = []
@@ -66,6 +66,8 @@ def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypa
                 return (1,)
             return None
     monkeypatch.setattr(channel_events, "one", lambda *args: linked)
+    # This fixture models a live identity, not the separately tested recycle bin.
+    monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *_: None)
     monkeypatch.setattr(channel_media, "register_incoming", lambda *args: steps.append("media"))
     monkeypatch.setattr(whatsapp_gemini, "schedule", lambda *args: steps.append("gemini"))
     event = {"author": "fixture-user", "external": "fixture-message", "text": "[Adjunto]", "provider": {"type": kind, kind: {"id": "media-fixture", "voice": kind == "audio"}, "timestamp": "1795118400"}}
