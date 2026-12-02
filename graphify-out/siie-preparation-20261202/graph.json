@@ -197,7 +197,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_onboarding_check_grant",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "check_grant()"
     },
@@ -519,7 +519,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "siie_agent.py"
     },
@@ -531,7 +531,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_granted_flows",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "granted_flows()"
     },
@@ -543,7 +543,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_check_grant",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "check_grant()"
     },
@@ -555,7 +555,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_snapshot",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "snapshot()"
     },
@@ -579,7 +579,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_requested",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "requested()"
     },
@@ -591,7 +591,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_explicit_mode",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "explicit_mode()"
     },
@@ -603,7 +603,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_pdf_request",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "pdf_request()"
     },
@@ -615,8 +615,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_tool_input",
-      "community": 12,
-      "community_name": "test voice pdf request uses",
+      "community": 6,
+      "community_name": "parametrize",
       "norm_label": "tool_input()"
     },
     {
@@ -627,7 +627,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_forced_action",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "forced_action()"
     },
@@ -712,7 +712,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_actor",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": ".actor()"
     },
@@ -808,7 +808,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_store_pdf",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "store_pdf()"
     },
@@ -820,7 +820,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_attach",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "attach()"
     },
@@ -832,7 +832,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_authorize_dispatch",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "authorize_dispatch()"
     },
@@ -843,7 +843,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_rationale_1",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "bounded pre-icfes tools used by the real reply worker, never by the model..."
     },
@@ -854,7 +854,7 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_rationale_160",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "a model label alone cannot authorize a financial choice or quoted input."
     },
@@ -865,8 +865,8 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_rationale_187",
-      "community": 12,
-      "community_name": "test voice pdf request uses",
+      "community": 6,
+      "community_name": "parametrize",
       "norm_label": "only a verified-media transcript may supply a voice request for a pdf...."
     },
     {
@@ -2251,7 +2251,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_financial_choice_aliases_are_explicit()"
     },
@@ -2263,7 +2263,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_questions_quotes_and_ambiguity_do_not_assign()"
     },
@@ -2522,7 +2522,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_py_parametrize",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "parametrize"
     },
@@ -2630,7 +2630,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_natural_cash_choices_are_unambiguous",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_natural_cash_choices_are_unambiguous()"
     },
@@ -2642,7 +2642,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work()"
     },
@@ -2654,7 +2654,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_non_requests_do_not_force_a_financial_tool",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_non_requests_do_not_force_a_financial_tool()"
     },
@@ -2666,8 +2666,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan",
-      "community": 12,
-      "community_name": "test voice pdf request uses",
+      "community": 6,
+      "community_name": "parametrize",
       "norm_label": "test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan()"
     },
     {
@@ -2714,7 +2714,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_explicit_financing_vocabulary()"
     },
@@ -2810,7 +2810,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_model_has_no_arbitrary_or_ungranted_action",
-      "community": 7,
+      "community": 6,
       "community_name": "parametrize",
       "norm_label": "test_model_has_no_arbitrary_or_ungranted_action()"
     },
@@ -2834,7 +2834,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_grant_lookup_is_bounded_and_portable",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "test_grant_lookup_is_bounded_and_portable()"
     },
@@ -2882,7 +2882,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids()"
     },
@@ -2894,7 +2894,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
-      "community": 6,
+      "community": 7,
       "community_name": "siie agent.py",
       "norm_label": "test_repeated_document_is_not_queued_again_or_overwritten()"
     },
@@ -2988,7 +2988,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification",
-      "community": 13,
+      "community": 12,
       "community_name": "SiieIdentification.tsx",
       "norm_label": "siieidentification.tsx"
     },
@@ -3001,7 +3001,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_identification",
-      "community": 13,
+      "community": 12,
       "community_name": "SiieIdentification.tsx",
       "norm_label": "identification"
     },
@@ -3013,7 +3013,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_siieidentification",
-      "community": 13,
+      "community": 12,
       "community_name": "SiieIdentification.tsx",
       "norm_label": "siieidentification()"
     },
@@ -3022,10 +3022,10 @@
       "source_file": "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# Preparaci\u00f3n autom\u00e1tica de PRE-ICFES y revisi\u00f3n de contado\n\n## Alcance y estado\n\nImplementaci\u00f3n de Rinova para preparar inscripciones nuevas desde el webhook, con una pol\u00edtica independiente por entorno. Inicialmente desactivada. No se activa SIIE Producci\u00f3n ni se ampl\u00eda un permiso anterior al publicar el c\u00f3digo. P26 conserva **0/8 aceptaciones**: ahora hay implementaci\u00f3n en revisi\u00f3n, todav\u00eda sin recorrido autom\u00e1tico completo de esta preparaci\u00f3n ni aceptaci\u00f3n institucional. P25 conserva su matriz 22/32 operaciones observadas y 2/8 cierres; no se convierte en 100 % por este cambio.\n\n## Recorrido implementado\n\n1. Recibir y guardar un evento aut\u00e9ntico `registration.created` de PRE-ICFES. El webhook s\u00f3lo crea una intenci\u00f3n local; no espera HTTP financiero ni env\u00eda mensajes dentro de su transacci\u00f3n.\n2. El worker independiente consulta SIIE y coteja inscripci\u00f3n, estudiante, oferta, per\u00edodo, documento y tel\u00e9fono. El trabajo queda ligado al entorno de origen.\n3. S\u00f3lo con un contacto y remitente WhatsApp inequ\u00edvocos, chat en IA, cuenta verificada, sin baja y ventana abierta, pregunta tipo y n\u00famero de documento. Exige una respuesta aut\u00e9ntica posterior al desaf\u00edo aceptado por el canal; no extrae identidad de im\u00e1genes, citas o decisiones del modelo.\n4. Verifica el n\u00famero contra SIIE y guarda la identificaci\u00f3n cifrada junto a la clasificaci\u00f3n CRM. El tipo queda expresamente **declarado**, porque el contrato financiero actual no lo corrobora. La ficha permite consultarlo bajo `crm.read`; no se a\u00f1ade a prompts, metadatos de diagn\u00f3stico o grafos.\n5. Prepara v\u00ednculo, consulta planes y concede herramientas a ese tr\u00e1mite/remitente, ligadas a la versi\u00f3n de la pol\u00edtica. Env\u00eda las opciones por la cola normal.\n6. La elecci\u00f3n expresa tras opciones aceptadas permite asignar y emitir: financiado \u2192 abono inicial; contado/contando/todo de una \u2192 cuota \u00fanica completa. El PDF se valida y entrega por el outbox existente. Los permisos individuales anteriores conservan su confirmaci\u00f3n de PDF; la pol\u00edtica nueva usa emisi\u00f3n tras elecci\u00f3n.\n\nNo se confirman pagos ni se realiza matr\u00edcula acad\u00e9mica. Se conservan Humano, No contactar, cuenta/remitente, lease, revisi\u00f3n, idempotencia, resultados inciertos, integridad del PDF e interruptor independiente de escrituras. El worker no usa un modelo para decidir identidad, precios, IDs o permisos. Los mensajes antiguos no se reactivan.\n\n## Panel\n\nAdmisiones \u2192 Inscripci\u00f3n y webhook \u2192 Preparaci\u00f3n autom\u00e1tica de PRE-ICFES. Se consulta el estado antes de habilitar. Guardar requiere permiso administrativo, revisi\u00f3n del entorno y autenticaci\u00f3n reciente. Incorporar un recibo anterior es una acci\u00f3n aparte y expl\u00edcita sobre un evento; no incorpora el hist\u00f3rico en bloque. Cambiar o revocar la pol\u00edtica invalida sus trabajos y herramientas anteriores. Test no habilita Producci\u00f3n.\n\nLa identificaci\u00f3n se consulta desde la ficha CRM, bajo demanda, con procedencia y distinci\u00f3n entre n\u00famero cotejado y tipo declarado. Se conserva cifrada; otro documento en una ficha ya vinculada exige revisi\u00f3n.\n\n## Piloto existente observado el 2 de diciembre\n\nLas referencias nominales se conservan exclusivamente en el protocolo privado local. El webhook del nuevo piloto lleg\u00f3 y su v\u00ednculo fue autorizado expresamente por el titular. GET de corroboraci\u00f3n, POST de v\u00ednculo y GET de planes devolvieron HTTP 200. La entrada aut\u00e9ntica **\u00abDe contado\u00bb** termin\u00f3 en **una asignaci\u00f3n confirmada HTTP 200**; la cuota asignada visible es **MATRICULA, 800.000 pesos**. No se repiti\u00f3 el formulario ni se asign\u00f3 manualmente.\n\nLa pregunta del backend dec\u00eda err\u00f3neamente \u00abprimera cuota\u00bb para contado. Tras un \u00absi\u00bb, el backend produjo un aviso gen\u00e9rico de revisi\u00f3n. Al consultar el diario nativo se observaron v\u00ednculo y asignaci\u00f3n, sin orden de emisi\u00f3n; los logs consultados tampoco acreditan un POST de Volante. **No se acredita PDF ni rechazo externo de SIIE para ese intento.** El c\u00f3digo anterior absorb\u00eda el error sin registrar su categor\u00eda, por lo que su causa exacta hist\u00f3rica no puede reconstruirse con esa evidencia. No atribuirlo a vencimiento, saldo o rechazo SIIE sin un c\u00f3digo corroborado.\n\nSe corrigi\u00f3 el texto a \u00abcuota \u00fanica de contado\u00bb / \u00ababono inicial\u00bb, conservando reconocimiento seguro de preguntas antiguas ya aceptadas. Los fallos nuevos conservan s\u00f3lo un c\u00f3digo permitido en diagn\u00f3stico y log; se distinguen v\u00ednculo vencido, escrituras desactivadas, tiempo agotado y conciliaci\u00f3n pendiente. Los errores desconocidos no filtran cuerpos ni se atribuyen al productor. El diario existente se consulta antes de cualquier continuaci\u00f3n; nunca se repite un POST incierto.\n\nLas escrituras temporales del piloto se apagaron y se verific\u00f3 \u00abConfiguraci\u00f3n guardada / Env\u00edos finales desactivados\u00bb. Recepci\u00f3n contin\u00faa habilitada; pasarela apagada. El permiso individual del piloto se conserva sin activar la pol\u00edtica general.\n\n## Reensayo por voz y selecci\u00f3n de herramienta\n\n`42722cf6` se public\u00f3 en ambas ramas: backend Finished/Success, healthy 17:21:15 UTC y rollout 17:21:50; frontend Finished/Success en su corrida de 60 segundos. Se conserv\u00f3 la pesta\u00f1a original del Inbox cuando la revisi\u00f3n autom\u00e1tica rechaz\u00f3 recargar por su aviso gen\u00e9rico de borradores. Una pesta\u00f1a nueva verific\u00f3 la interfaz sin descartar estado.\n\nSe retom\u00f3 exclusivamente el mismo piloto autorizado, con escrituras Test temporales. Lleg\u00f3 una nota de voz real a las 12:26:31 Bogot\u00e1; la generaci\u00f3n termin\u00f3 con OpenRouter Flash y la salida de las 12:28 volvi\u00f3 a describir emisi\u00f3n manual. No se acredit\u00f3 una orden financiera ni PDF. Ese texto no es una respuesta de SIIE ni demuestra rechazo del productor. Las escrituras se volvieron a apagar, guardar y releer.\n\nLa inspecci\u00f3n del consumidor identific\u00f3 dos problemas reproducibles: depend\u00eda de que el modelo seleccionara la herramienta incluso ante una petici\u00f3n inequ\u00edvoca, y el invocador usaba el cuerpo original del audio en lugar de su transcripci\u00f3n atribuible. La correcci\u00f3n prioriza una solicitud clara de PDF s\u00f3lo con tr\u00e1mite autorizado y fuera de preguntas de orientaci\u00f3n. La transcripci\u00f3n debe proceder del mensaje aut\u00e9ntico actual y del audio cuyo ID/hash ya valida el consumidor. No acepta OCR, citas, otro estudiante, negaciones ni instrucciones embebidas. Las elecciones de plan contin\u00faan requiriendo texto original expl\u00edcito; una transcripci\u00f3n no asigna un plan por s\u00ed sola. El worker real se prueba con omisi\u00f3n del modelo en texto y audio, entrega de documento y freno posterior Humano.\n\n588 pruebas backend focalizadas pasan tras este ajuste; se conservan 22 UI, tipos, ESLint y build institucional anteriores porque esta segunda correcci\u00f3n no cambia frontend. Su publicaci\u00f3n y reensayo nativo se registran por separado: no dar el PDF por entregado a partir de pytest.\n\n## Pendientes de integraci\u00f3n que SIIE debe acordar\n\n- **WhatsApp distinto al del formulario:** el contrato actual exige `trusted_crm_sender_attestation_and_siie_phone_match`. Tipo y n\u00famero permiten localizar un registro, pero no autorizan a entregar su PDF a otro n\u00famero. Hace falta una operaci\u00f3n de verificaci\u00f3n del nuevo destinatario \u2014por ejemplo c\u00f3digo al contacto de origen o revisi\u00f3n acreditada\u2014 y un v\u00ednculo SIIE que confirme ese m\u00e9todo. Rinova no eliminar\u00e1 la igualdad del tel\u00e9fono ni fusionar\u00e1 fichas por un n\u00famero de documento declarado. Este recorrido alternativo permanece pendiente; no est\u00e1 automatizado por el cambio actual.\n- Corroborar el tipo de documento en la lectura de inscripci\u00f3n, si debe considerarse verificado; hoy s\u00f3lo el n\u00famero se coteja.\n- Identificar inequ\u00edvocamente Test/Producci\u00f3n en los eventos. Se conserva el entorno de recepci\u00f3n y se revalida remotamente, pero eso no reemplaza el acuerdo de procedencia del emisor requerido para P26.\n- Mantener recuperaci\u00f3n GET por `requestId`/`orderId`, sin repetir inscripci\u00f3n/asignaci\u00f3n/emisi\u00f3n. Si aparece un fallo externo nuevo, compartir UTC, referencia de operaci\u00f3n, HTTP y c\u00f3digo seguro, sin datos personales, claves o firmas.\n\n## Validaci\u00f3n\n\nPruebas sint\u00e9ticas sobre journal real y transporte HTTP simulado cubren las dos modalidades, PDF, idempotencia, pol\u00edtica por entorno, revocaci\u00f3n, desaf\u00edos de identidad, cambios de cuenta/historial, Humano/baja y rutas administrativas. Sin servicios externos ni pagos desde pytest. Validaci\u00f3n final y despliegue se registran en `artifacts/live/preicfes-automatic-preparation-20261202.json`.\n\nEl build institucional conserva el aviso hist\u00f3rico de chunks grandes; no implica una suite global verde ni una garant\u00eda universal de entrega. La prueba real nueva de emisi\u00f3n/entrega y la activaci\u00f3n general requieren su propia evidencia. No Moodle, DDL, seeds, cambio de modelos, precios, fechas ni apagados/correos hist\u00f3ricos.\n",
+      "rationale": "# Preparaci\u00f3n autom\u00e1tica de PRE-ICFES y revisi\u00f3n de contado\n\n## Alcance y estado\n\nImplementaci\u00f3n de Rinova para preparar inscripciones nuevas desde el webhook, con una pol\u00edtica independiente por entorno. Inicialmente desactivada. No se activa SIIE Producci\u00f3n ni se ampl\u00eda un permiso anterior al publicar el c\u00f3digo. P26 conserva **0/8 aceptaciones**: ahora hay implementaci\u00f3n en revisi\u00f3n, todav\u00eda sin recorrido autom\u00e1tico completo de esta preparaci\u00f3n ni aceptaci\u00f3n institucional. P25 conserva su matriz 22/32 operaciones observadas y 2/8 cierres; no se convierte en 100 % por este cambio.\n\n## Recorrido implementado\n\n1. Recibir y guardar un evento aut\u00e9ntico `registration.created` de PRE-ICFES. El webhook s\u00f3lo crea una intenci\u00f3n local; no espera HTTP financiero ni env\u00eda mensajes dentro de su transacci\u00f3n.\n2. El worker independiente consulta SIIE y coteja inscripci\u00f3n, estudiante, oferta, per\u00edodo, documento y tel\u00e9fono. El trabajo queda ligado al entorno de origen.\n3. S\u00f3lo con un contacto y remitente WhatsApp inequ\u00edvocos, chat en IA, cuenta verificada, sin baja y ventana abierta, pregunta tipo y n\u00famero de documento. Exige una respuesta aut\u00e9ntica posterior al desaf\u00edo aceptado por el canal; no extrae identidad de im\u00e1genes, citas o decisiones del modelo.\n4. Verifica el n\u00famero contra SIIE y guarda la identificaci\u00f3n cifrada junto a la clasificaci\u00f3n CRM. El tipo queda expresamente **declarado**, porque el contrato financiero actual no lo corrobora. La ficha permite consultarlo bajo `crm.read`; no se a\u00f1ade a prompts, metadatos de diagn\u00f3stico o grafos.\n5. Prepara v\u00ednculo, consulta planes y concede herramientas a ese tr\u00e1mite/remitente, ligadas a la versi\u00f3n de la pol\u00edtica. Env\u00eda las opciones por la cola normal.\n6. La elecci\u00f3n expresa tras opciones aceptadas permite asignar y emitir: financiado \u2192 abono inicial; contado/contando/todo de una \u2192 cuota \u00fanica completa. El PDF se valida y entrega por el outbox existente. Los permisos individuales anteriores conservan su confirmaci\u00f3n de PDF; la pol\u00edtica nueva usa emisi\u00f3n tras elecci\u00f3n.\n\nNo se confirman pagos ni se realiza matr\u00edcula acad\u00e9mica. Se conservan Humano, No contactar, cuenta/remitente, lease, revisi\u00f3n, idempotencia, resultados inciertos, integridad del PDF e interruptor independiente de escrituras. El worker no usa un modelo para decidir identidad, precios, IDs o permisos. Los mensajes antiguos no se reactivan.\n\n## Panel\n\nAdmisiones \u2192 Inscripci\u00f3n y webhook \u2192 Preparaci\u00f3n autom\u00e1tica de PRE-ICFES. Se consulta el estado antes de habilitar. Guardar requiere permiso administrativo, revisi\u00f3n del entorno y autenticaci\u00f3n reciente. Incorporar un recibo anterior es una acci\u00f3n aparte y expl\u00edcita sobre un evento; no incorpora el hist\u00f3rico en bloque. Cambiar o revocar la pol\u00edtica invalida sus trabajos y herramientas anteriores. Test no habilita Producci\u00f3n.\n\nLa identificaci\u00f3n se consulta desde la ficha CRM, bajo demanda, con procedencia y distinci\u00f3n entre n\u00famero cotejado y tipo declarado. Se conserva cifrada; otro documento en una ficha ya vinculada exige revisi\u00f3n.\n\n## Piloto existente observado el 2 de diciembre\n\nLas referencias nominales se conservan exclusivamente en el protocolo privado local. El webhook del nuevo piloto lleg\u00f3 y su v\u00ednculo fue autorizado expresamente por el titular. GET de corroboraci\u00f3n, POST de v\u00ednculo y GET de planes devolvieron HTTP 200. La entrada aut\u00e9ntica **\u00abDe contado\u00bb** termin\u00f3 en **una asignaci\u00f3n confirmada HTTP 200**; la cuota asignada visible es **MATRICULA, 800.000 pesos**. No se repiti\u00f3 el formulario ni se asign\u00f3 manualmente.\n\nLa pregunta del backend dec\u00eda err\u00f3neamente \u00abprimera cuota\u00bb para contado. Tras un \u00absi\u00bb, el backend produjo un aviso gen\u00e9rico de revisi\u00f3n. Al consultar el diario nativo se observaron v\u00ednculo y asignaci\u00f3n, sin orden de emisi\u00f3n; los logs consultados tampoco acreditan un POST de Volante. **No se acredita PDF ni rechazo externo de SIIE para ese intento.** El c\u00f3digo anterior absorb\u00eda el error sin registrar su categor\u00eda, por lo que su causa exacta hist\u00f3rica no puede reconstruirse con esa evidencia. No atribuirlo a vencimiento, saldo o rechazo SIIE sin un c\u00f3digo corroborado.\n\nSe corrigi\u00f3 el texto a \u00abcuota \u00fanica de contado\u00bb / \u00ababono inicial\u00bb, conservando reconocimiento seguro de preguntas antiguas ya aceptadas. Los fallos nuevos conservan s\u00f3lo un c\u00f3digo permitido en diagn\u00f3stico y log; se distinguen v\u00ednculo vencido, escrituras desactivadas, tiempo agotado y conciliaci\u00f3n pendiente. Los errores desconocidos no filtran cuerpos ni se atribuyen al productor. El diario existente se consulta antes de cualquier continuaci\u00f3n; nunca se repite un POST incierto.\n\nLas escrituras temporales del piloto se apagaron y se verific\u00f3 \u00abConfiguraci\u00f3n guardada / Env\u00edos finales desactivados\u00bb. Recepci\u00f3n contin\u00faa habilitada; pasarela apagada. El permiso individual del piloto se conserva sin activar la pol\u00edtica general.\n\n## Reensayo por voz y selecci\u00f3n de herramienta\n\n`42722cf6` se public\u00f3 en ambas ramas: backend Finished/Success, healthy 17:21:15 UTC y rollout 17:21:50; frontend Finished/Success en su corrida de 60 segundos. Se conserv\u00f3 la pesta\u00f1a original del Inbox cuando la revisi\u00f3n autom\u00e1tica rechaz\u00f3 recargar por su aviso gen\u00e9rico de borradores. Una pesta\u00f1a nueva verific\u00f3 la interfaz sin descartar estado.\n\nSe retom\u00f3 exclusivamente el mismo piloto autorizado, con escrituras Test temporales. Lleg\u00f3 una nota de voz real a las 12:26:31 Bogot\u00e1; la generaci\u00f3n termin\u00f3 con OpenRouter Flash y la salida de las 12:28 volvi\u00f3 a describir emisi\u00f3n manual. No se acredit\u00f3 una orden financiera ni PDF. Ese texto no es una respuesta de SIIE ni demuestra rechazo del productor. Las escrituras se volvieron a apagar, guardar y releer.\n\nLa inspecci\u00f3n del consumidor identific\u00f3 dos problemas reproducibles: depend\u00eda de que el modelo seleccionara la herramienta incluso ante una petici\u00f3n inequ\u00edvoca, y el invocador usaba el cuerpo original del audio en lugar de su transcripci\u00f3n atribuible. La correcci\u00f3n prioriza una solicitud clara de PDF s\u00f3lo con tr\u00e1mite autorizado y fuera de preguntas de orientaci\u00f3n. La transcripci\u00f3n debe proceder del mensaje aut\u00e9ntico actual y del audio cuyo ID/hash ya valida el consumidor. No acepta OCR, citas, otro estudiante, negaciones ni instrucciones embebidas. Las elecciones de plan contin\u00faan requiriendo texto original expl\u00edcito; una transcripci\u00f3n no asigna un plan por s\u00ed sola. El worker real se prueba con omisi\u00f3n del modelo en texto y audio, entrega de documento y freno posterior Humano.\n\n588 pruebas backend focalizadas pasan tras este ajuste; se conservan 22 UI, tipos, ESLint y build institucional anteriores porque esta segunda correcci\u00f3n no cambia frontend. Su publicaci\u00f3n y reensayo nativo se registran por separado: no dar el PDF por entregado a partir de pytest.\n\n### Corte de publicaci\u00f3n y cierre temporal\n\n`9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78` publicado en trabajo/despliegue, main intacta. Backend `wayhousftbqyd3nzi8pxw7qu` Finished/Success, healthy **17:40:12 UTC** y rollout **17:40:25 UTC**. Frontend `uus6lhjusrotu1v7m0uhrlka` Success en 82 segundos. La pol\u00edtica general se consult\u00f3 desde la interfaz nueva: **Desactivada**, sin trabajos adoptados ni nuevos permisos generales.\n\nEl titular reiter\u00f3 la autorizaci\u00f3n del mismo piloto. Se habilitaron temporalmente las escrituras para su continuaci\u00f3n, pero al corte no hab\u00eda entrada nueva por texto posterior a la nota de voz de las 12:26. Se solicit\u00f3 una sola petici\u00f3n aut\u00e9ntica para el reensayo; no se reprodujo la anterior ni se emiti\u00f3 manualmente. Se cerraron otra vez las escrituras y se acredit\u00f3 **Configuraci\u00f3n guardada / Env\u00edos finales desactivados**. Recepci\u00f3n ON, pasarela OFF, permiso individual conservado, conversaci\u00f3n en IA. **PDF pendiente de comprobaci\u00f3n real; no se declara entrega ni aceptaci\u00f3n institucional.**\n\n## Pendientes de integraci\u00f3n que SIIE debe acordar\n\n- **WhatsApp distinto al del formulario:** el contrato actual exige `trusted_crm_sender_attestation_and_siie_phone_match`. Tipo y n\u00famero permiten localizar un registro, pero no autorizan a entregar su PDF a otro n\u00famero. Hace falta una operaci\u00f3n de verificaci\u00f3n del nuevo destinatario \u2014por ejemplo c\u00f3digo al contacto de origen o revisi\u00f3n acreditada\u2014 y un v\u00ednculo SIIE que confirme ese m\u00e9todo. Rinova no eliminar\u00e1 la igualdad del tel\u00e9fono ni fusionar\u00e1 fichas por un n\u00famero de documento declarado. Este recorrido alternativo permanece pendiente; no est\u00e1 automatizado por el cambio actual.\n- Corroborar el tipo de documento en la lectura de inscripci\u00f3n, si debe considerarse verificado; hoy s\u00f3lo el n\u00famero se coteja.\n- Identificar inequ\u00edvocamente Test/Producci\u00f3n en los eventos. Se conserva el entorno de recepci\u00f3n y se revalida remotamente, pero eso no reemplaza el acuerdo de procedencia del emisor requerido para P26.\n- Mantener recuperaci\u00f3n GET por `requestId`/`orderId`, sin repetir inscripci\u00f3n/asignaci\u00f3n/emisi\u00f3n. Si aparece un fallo externo nuevo, compartir UTC, referencia de operaci\u00f3n, HTTP y c\u00f3digo seguro, sin datos personales, claves o firmas.\n\n## Validaci\u00f3n\n\nPruebas sint\u00e9ticas sobre journal real y transporte HTTP simulado cubren las dos modalidades, PDF, idempotencia, pol\u00edtica por entorno, revocaci\u00f3n, desaf\u00edos de identidad, cambios de cuenta/historial, Humano/baja y rutas administrativas. Sin servicios externos ni pagos desde pytest. Validaci\u00f3n final y despliegue se registran en `artifacts/live/preicfes-automatic-preparation-20261202.json`.\n\nEl build institucional conserva el aviso hist\u00f3rico de chunks grandes; no implica una suite global verde ni una garant\u00eda universal de entrega. La prueba real nueva de emisi\u00f3n/entrega y la activaci\u00f3n general requieren su propia evidencia. No Moodle, DDL, seeds, cambio de modelos, precios, fechas ni apagados/correos hist\u00f3ricos.\n",
       "_origin": "semantic",
       "id": "siie_preparation_0",
-      "community": 14,
+      "community": 13,
       "community_name": "PREICFES AUTOMATIC PREPARATION 20261202.md",
       "norm_label": "preicfes_automatic_preparation_20261202.md"
     },
@@ -3037,7 +3037,7 @@
       "rationale": "# P26 \u00b7 Automatizaci\u00f3n institucional de PRE-ICFES y paso a Producci\u00f3n\n\nEstado: **implementaci\u00f3n de preparaci\u00f3n autom\u00e1tica en revisi\u00f3n; Producci\u00f3n sin activar**. **0/8 criterios aceptados.** Por petici\u00f3n posterior del titular se implementa una pol\u00edtica por entorno y una cola de preparaci\u00f3n; su publicaci\u00f3n no habilita el uso general. V\u00e9ase [informe del 2 de diciembre](PREICFES_AUTOMATIC_PREPARATION_20261202.md). P25 y sus bloqueos conservan aceptaci\u00f3n independiente.\n\n## Resultado esperado\n\nAl guardarse una inscripci\u00f3n real de PRE-ICFES en SIIE, Rinova recibe su evento, corrobora el registro, verifica a qu\u00e9 persona y conversaci\u00f3n pertenece y prepara el tr\u00e1mite financiero. La IA consulta las opciones vigentes, recoge la elecci\u00f3n expresa, asigna el plan, genera el volante de la cuota solicitada y entrega su PDF una sola vez al chat verificado. La emisi\u00f3n no acredita pago ni matr\u00edcula acad\u00e9mica. La pasarela permanece fuera del alcance.\n\n## Qu\u00e9 ya existe y qu\u00e9 requiere implementaci\u00f3n\n\nYa existen receptor y clasificaci\u00f3n CRM, cliente financiero con entorno ligado al trabajo, diario duradero de intenciones, consulta de operaciones, verificaci\u00f3n del PDF y herramientas del worker. El piloto propio acredit\u00f3 asignaci\u00f3n/emisi\u00f3n/entrega financiadas por IA en Test. Los permisos siguen acotados por tr\u00e1mite y su preparaci\u00f3n fue revisada desde el panel.\n\nLa pol\u00edtica institucional ya tiene implementaci\u00f3n, pruebas aisladas y controles de identidad, pero falta acreditar su recorrido nativo completo y la preparaci\u00f3n productiva. No basta con cambiar SIIE_BASE_URL o quitar el l\u00edmite del tel\u00e9fono de prueba. La verificaci\u00f3n desde otro WhatsApp requiere un contrato adicional de destinatario; no se habilita con una c\u00e9dula declarada.\n\nLa [orientaci\u00f3n financiera com\u00fan del 2 de diciembre](FINANCIAL_ORIENTATION_20261202.md) distingue preguntas sobre banco/volante de confirmar pagos y conserva los controles del tr\u00e1mite. Incorpora Davivienda y el uso de los datos del volante oficial, sin ampliar permisos. No completa por s\u00ed sola ning\u00fan criterio de activaci\u00f3n de P26 ni acredita continuidad real para todos los inscritos.\n\n## Ocho entregables y criterios de aceptaci\u00f3n\n\n- [ ] **P26.1 \u00b7 Preparaci\u00f3n del productor y entorno.** SIIE confirma endpoints, permisos de la clave y configuraci\u00f3n financiera de Producci\u00f3n. Configurar una sola base `https://siieplus.online/SIIEWEBPLUS/`, con barra final; recargar per\u00edodos, ofertas, planes y revisiones. Mantener trabajos Test en su origen y no copiar IDs/cotizaciones/v\u00ednculos.\n- [ ] **P26.2 \u00b7 Eventos de origen inequ\u00edvoco.** Acordar con SIIE c\u00f3mo distinguir y verificar Test/Producci\u00f3n antes de preparar finanzas. Comprobar emisor, URL, credencial, evento despu\u00e9s de commit, ACK duradero y dedupe. El receptor admite m\u00e1s tipos de los que el emisor actual declara producir; no prometer preinscritos/otras altas sin una fuente real.\n- [ ] **P26.3 \u00b7 Preparaci\u00f3n autom\u00e1tica del tr\u00e1mite.** Crear una cola duradera desde el evento a la corroboraci\u00f3n, al v\u00ednculo y a las herramientas autorizadas, con relectura de estado, idempotencia y diagn\u00f3stico. S\u00f3lo PRE-ICFES y referencias corroboradas; sin usar al LLM para decidir identidad, IDs, precios o permisos.\n- [ ] **P26.4 \u00b7 Identidad y m\u00faltiples inscritos.** Dise\u00f1ar la confirmaci\u00f3n segura del inscrito con el participante; tel\u00e9fono o nombre coincidentes no bastan. Resolver acudiente con varios estudiantes, varios tr\u00e1mites del mismo chat y ausencia de conversaci\u00f3n verificable. Las ambig\u00fcedades pasan a revisi\u00f3n, sin enviar un PDF a otro destinatario.\n- [ ] **P26.5 \u00b7 Pol\u00edtica de habilitaci\u00f3n y control.** Reemplazar la preparaci\u00f3n individual del piloto por una regla administrativa revisada, auditada y reversible para el \u00e1mbito autorizado. Conservar Humano, No contactar, vigencia del v\u00ednculo, cuenta/remitente y l\u00edmites de escritura. No ampliar el permiso del piloto ni quitar guardas por defecto.\n- [ ] **P26.6 \u00b7 Aviso inicial y continuidad.** Conectar la inscripci\u00f3n recibida al aviso y elecci\u00f3n contado/financiado. Elegir el mecanismo de WhatsApp seg\u00fan la ventana del canal y las plantillas aprobadas cuando correspondan. Los inscritos anteriores requieren conciliaci\u00f3n y una pol\u00edtica separada de incorporaci\u00f3n; no lanzar mensajes o reemitir PDFs en bloque por activar la fase.\n- [ ] **P26.7 \u00b7 Operaci\u00f3n y excepciones.** Definir revalidaci\u00f3n de v\u00ednculos vencidos, alertas/revisi\u00f3n, recuperaci\u00f3n tras reinicios y conciliaci\u00f3n de resultados inciertos. No renovaci\u00f3n autom\u00e1tica ni replay de POST mientras no exista dise\u00f1o autorizado y probado. Mostrar estados para que un tr\u00e1mite bloqueado no quede silencioso ni parezca entregado.\n- [ ] **P26.8 \u00b7 Piloto productivo y ampliaci\u00f3n.** Tras P25 y cierre de bloqueos, ejecutar un recorrido productivo acotado y autorizado con la clave/v\u00ednculo de Rinova, comprobar ambas modalidades, PDF al destinatario correcto y cero pagos. Registrar monitorizaci\u00f3n, reversi\u00f3n y aceptaci\u00f3n del titular antes de ampliar a los dem\u00e1s inscritos.\n\n## Dependencias y l\u00edmites\n\nP25 aporta la matriz reproducible, sus resultados y los ajustes de SIIE/Rinova pendientes. El equipo SIIE prepara su entorno/configuraci\u00f3n y corrige fallos propios corroborados; Rinova implementa orquestaci\u00f3n, identidad, pol\u00edtica, interfaz y operaci\u00f3n. Los cambios de contrato requieren acuerdo de ambos.\n\nEl paso general tendr\u00e1 criterios propios: no cambia retrospectivamente las aceptaciones de P23/P16 ni resuelve por s\u00ed solo sus documentos, retenci\u00f3n, otras familias o casos pendientes. Moodle y pagos reales est\u00e1n excluidos. Una lectura de estado contable no permite cobrar.\n\n## Estado actual que debe conservarse hasta esta fase\n\n\u00daltimo cierre comprobado del piloto: SIIE Test, recepci\u00f3n habilitada, escrituras finales desactivadas, pasarela apagada y chat del participante en Humano. El permiso restante sigue limitado a su tr\u00e1mite; no se aplica a todos los inscritos. Ninguna acci\u00f3n de planificaci\u00f3n activa Producci\u00f3n.\n",
       "_origin": "semantic",
       "id": "siie_preparation_1",
-      "community": 15,
+      "community": 14,
       "community_name": "P26 PREICFES PRODUCTION.md",
       "norm_label": "p26_preicfes_production.md"
     },
@@ -3046,10 +3046,10 @@
       "source_file": "artifacts/live/preicfes-automatic-preparation-20261202.json",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "{\n  \"schema_version\": \"rinova-preicfes-preparation-evidence-v1\",\n  \"date\": \"2026-12-02\",\n  \"scope\": \"Policy-gated onboarding implementation and cash-plan pilot review\",\n  \"implementation\": {\n    \"default_enabled\": false,\n    \"policy_per_environment\": true,\n    \"source_corroboration_before_identity_challenge\": true,\n    \"fresh_identity_type_and_number_required\": true,\n    \"number_matched_siie_type_declared\": true,\n    \"identification_encrypted_and_crm_read_on_demand\": true,\n    \"different_whatsapp_recipient_automated\": false,\n    \"auto_issue_after_explicit_accepted_quote_choice\": true,\n    \"cash_full_single_installment\": true,\n    \"financed_initial_installment\": true,\n    \"old_event_adoption_explicit\": true,\n    \"uncertain_posts_replayed\": false,\n    \"errors_allowlisted_in_diagnostics\": true,\n    \"clear_request_forces_tool_when_model_omits_it\": true,\n    \"voice_pdf_request_requires_attributable_transcript\": true,\n    \"voice_does_not_choose_plan\": true\n  },\n  \"native_pilot\": {\n    \"references_private\": true,\n    \"webhook_received_bogota\": \"2026-12-02T10:57:45-05:00\",\n    \"registration_get_http\": 200,\n    \"binding_post_http\": 200,\n    \"plans_get_http\": 200,\n    \"genuine_choice\": \"De contado\",\n    \"assignment_post_http\": 200,\n    \"assigned_mode\": \"CONTADO\",\n    \"assigned_installments\": 1,\n    \"assigned_amount_pesos\": 800000,\n    \"order_observed_in_native_journal\": false,\n    \"pdf_delivery_confirmed\": false,\n    \"historic_exact_error_known\": false,\n    \"prior_generic_error_misattribution_removed\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"registration_repeated\": false,\n    \"manual_assignment_or_order\": false\n  },\n  \"checks\": {\n    \"backend_targeted_passed\": 588,\n    \"backend_seconds\": 2.84,\n    \"frontend_passed\": 22,\n    \"frontend_files\": 4,\n    \"types\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9_f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"historic_large_chunk_warning\": true,\n    \"global_suite_green\": false,\n    \"external_test_calls\": 0,\n    \"fixture_import_isolation_corrected\": true\n  },\n  \"deployment\": {\n    \"state\": \"first deployment healthy; voice-tool correction pending\",\n    \"commit\": \"42722cf6675480a928af1e35d77b1a9e130e5ab3\",\n    \"main_changed\": false,\n    \"backend_deployment\": \"euhghm4fgbjvnp8a3f9ekkjb\",\n    \"backend_healthy_utc\": \"2026-12-02T17:21:15Z\",\n    \"backend_rollout_utc\": \"2026-12-02T17:21:50Z\",\n    \"frontend_deployment\": \"6tv5pdeoyyqzvwksdohkbbde\",\n    \"frontend_state\": \"Finished / Success\",\n    \"frontend_duration_seconds\": 60\n  },\n  \"acceptance\": {\n    \"p25_operations_observed\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_production_acceptance\": \"0/8\",\n    \"production_activated\": false,\n    \"policy_live_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"voice_retest\": {\n    \"received_bogota\": \"2026-12-02T12:26:31-05:00\",\n    \"generated_by\": \"openrouter/google/gemini-3.8-flash\",\n    \"result\": \"manual-emission text, no financial order or PDF confirmed\",\n    \"writes_temporarily_reopened_and_closed\": true,\n    \"exact_transcript_not_exported\": true,\n    \"local_consumer_fault_reproduced_in_tests\": true\n  }\n}\n",
+      "rationale": "{\n  \"schema_version\": \"rinova-preicfes-preparation-evidence-v1\",\n  \"date\": \"2026-12-02\",\n  \"scope\": \"Policy-gated onboarding implementation and cash-plan pilot review\",\n  \"implementation\": {\n    \"default_enabled\": false,\n    \"policy_per_environment\": true,\n    \"source_corroboration_before_identity_challenge\": true,\n    \"fresh_identity_type_and_number_required\": true,\n    \"number_matched_siie_type_declared\": true,\n    \"identification_encrypted_and_crm_read_on_demand\": true,\n    \"different_whatsapp_recipient_automated\": false,\n    \"auto_issue_after_explicit_accepted_quote_choice\": true,\n    \"cash_full_single_installment\": true,\n    \"financed_initial_installment\": true,\n    \"old_event_adoption_explicit\": true,\n    \"uncertain_posts_replayed\": false,\n    \"errors_allowlisted_in_diagnostics\": true,\n    \"clear_request_forces_tool_when_model_omits_it\": true,\n    \"voice_pdf_request_requires_attributable_transcript\": true,\n    \"voice_does_not_choose_plan\": true\n  },\n  \"native_pilot\": {\n    \"references_private\": true,\n    \"webhook_received_bogota\": \"2026-12-02T10:57:45-05:00\",\n    \"registration_get_http\": 200,\n    \"binding_post_http\": 200,\n    \"plans_get_http\": 200,\n    \"genuine_choice\": \"De contado\",\n    \"assignment_post_http\": 200,\n    \"assigned_mode\": \"CONTADO\",\n    \"assigned_installments\": 1,\n    \"assigned_amount_pesos\": 800000,\n    \"order_observed_in_native_journal\": false,\n    \"pdf_delivery_confirmed\": false,\n    \"historic_exact_error_known\": false,\n    \"prior_generic_error_misattribution_removed\": true,\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"registration_repeated\": false,\n    \"manual_assignment_or_order\": false\n  },\n  \"checks\": {\n    \"backend_targeted_passed\": 588,\n    \"backend_seconds\": 2.84,\n    \"frontend_passed\": 22,\n    \"frontend_files\": 4,\n    \"types\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9_f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"historic_large_chunk_warning\": true,\n    \"global_suite_green\": false,\n    \"external_test_calls\": 0,\n    \"fixture_import_isolation_corrected\": true\n  },\n  \"deployment\": {\n    \"state\": \"Finished / Success\",\n    \"commit\": \"9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78\",\n    \"main_changed\": false,\n    \"backend_deployment\": \"wayhousftbqyd3nzi8pxw7qu\",\n    \"backend_healthy_utc\": \"2026-12-02T17:40:12Z\",\n    \"backend_rollout_utc\": \"2026-12-02T17:40:25Z\",\n    \"frontend_deployment\": \"uus6lhjusrotu1v7m0uhrlka\",\n    \"frontend_state\": \"Success\",\n    \"frontend_duration_seconds\": 82,\n    \"prior_verified_deployment\": {\n      \"state\": \"first deployment healthy; voice-tool correction pending\",\n      \"commit\": \"42722cf6675480a928af1e35d77b1a9e130e5ab3\",\n      \"main_changed\": false,\n      \"backend_deployment\": \"euhghm4fgbjvnp8a3f9ekkjb\",\n      \"backend_healthy_utc\": \"2026-12-02T17:21:15Z\",\n      \"backend_rollout_utc\": \"2026-12-02T17:21:50Z\",\n      \"frontend_deployment\": \"6tv5pdeoyyqzvwksdohkbbde\",\n      \"frontend_state\": \"Finished / Success\",\n      \"frontend_duration_seconds\": 60\n    }\n  },\n  \"acceptance\": {\n    \"p25_operations_observed\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_production_acceptance\": \"0/8\",\n    \"production_activated\": false,\n    \"policy_live_activated\": false,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"voice_retest\": {\n    \"received_bogota\": \"2026-12-02T12:26:31-05:00\",\n    \"generated_by\": \"openrouter/google/gemini-3.8-flash\",\n    \"result\": \"manual-emission text, no financial order or PDF confirmed\",\n    \"writes_temporarily_reopened_and_closed\": true,\n    \"exact_transcript_not_exported\": true,\n    \"local_consumer_fault_reproduced_in_tests\": true\n  },\n  \"closing_state\": {\n    \"writes_off_saved_and_reread\": true,\n    \"reception_on\": true,\n    \"gateway_off\": true,\n    \"general_policy_off_verified_native\": true,\n    \"events_adopted\": 0,\n    \"individual_grant_preserved\": true,\n    \"conversation_mode\": \"ai\",\n    \"new_text_request_observed_after_voice\": false,\n    \"pdf_delivered\": false,\n    \"pending\": \"genuine text request and native emission/delivery verification\"\n  }\n}\n",
       "_origin": "semantic",
       "id": "siie_preparation_2",
-      "community": 16,
+      "community": 15,
       "community_name": "preicfes-automatic-preparation-20261202.json",
       "norm_label": "preicfes-automatic-preparation-20261202.json"
     }

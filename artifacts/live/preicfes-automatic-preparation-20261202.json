@@ -56,15 +56,26 @@
     "fixture_import_isolation_corrected": true
   },
   "deployment": {
-    "state": "first deployment healthy; voice-tool correction pending",
-    "commit": "42722cf6675480a928af1e35d77b1a9e130e5ab3",
+    "state": "Finished / Success",
+    "commit": "9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78",
     "main_changed": false,
-    "backend_deployment": "euhghm4fgbjvnp8a3f9ekkjb",
-    "backend_healthy_utc": "2026-12-02T17:21:15Z",
-    "backend_rollout_utc": "2026-12-02T17:21:50Z",
-    "frontend_deployment": "6tv5pdeoyyqzvwksdohkbbde",
-    "frontend_state": "Finished / Success",
-    "frontend_duration_seconds": 60
+    "backend_deployment": "wayhousftbqyd3nzi8pxw7qu",
+    "backend_healthy_utc": "2026-12-02T17:40:12Z",
+    "backend_rollout_utc": "2026-12-02T17:40:25Z",
+    "frontend_deployment": "uus6lhjusrotu1v7m0uhrlka",
+    "frontend_state": "Success",
+    "frontend_duration_seconds": 82,
+    "prior_verified_deployment": {
+      "state": "first deployment healthy; voice-tool correction pending",
+      "commit": "42722cf6675480a928af1e35d77b1a9e130e5ab3",
+      "main_changed": false,
+      "backend_deployment": "euhghm4fgbjvnp8a3f9ekkjb",
+      "backend_healthy_utc": "2026-12-02T17:21:15Z",
+      "backend_rollout_utc": "2026-12-02T17:21:50Z",
+      "frontend_deployment": "6tv5pdeoyyqzvwksdohkbbde",
+      "frontend_state": "Finished / Success",
+      "frontend_duration_seconds": 60
+    }
   },
   "acceptance": {
     "p25_operations_observed": "22/32",
@@ -82,5 +93,17 @@
     "writes_temporarily_reopened_and_closed": true,
     "exact_transcript_not_exported": true,
     "local_consumer_fault_reproduced_in_tests": true
+  },
+  "closing_state": {
+    "writes_off_saved_and_reread": true,
+    "reception_on": true,
+    "gateway_off": true,
+    "general_policy_off_verified_native": true,
+    "events_adopted": 0,
+    "individual_grant_preserved": true,
+    "conversation_mode": "ai",
+    "new_text_request_observed_after_voice": false,
+    "pdf_delivered": false,
+    "pending": "genuine text request and native emission/delivery verification"
   }
 }

@@ -41,6 +41,12 @@ La inspección del consumidor identificó dos problemas reproducibles: dependía
 
 588 pruebas backend focalizadas pasan tras este ajuste; se conservan 22 UI, tipos, ESLint y build institucional anteriores porque esta segunda corrección no cambia frontend. Su publicación y reensayo nativo se registran por separado: no dar el PDF por entregado a partir de pytest.
 
+### Corte de publicación y cierre temporal
+
+`9ce1bd1c159a55284ad68e9cc08b2ee6e7230b78` publicado en trabajo/despliegue, main intacta. Backend `wayhousftbqyd3nzi8pxw7qu` Finished/Success, healthy **17:40:12 UTC** y rollout **17:40:25 UTC**. Frontend `uus6lhjusrotu1v7m0uhrlka` Success en 82 segundos. La política general se consultó desde la interfaz nueva: **Desactivada**, sin trabajos adoptados ni nuevos permisos generales.
+
+El titular reiteró la autorización del mismo piloto. Se habilitaron temporalmente las escrituras para su continuación, pero al corte no había entrada nueva por texto posterior a la nota de voz de las 12:26. Se solicitó una sola petición auténtica para el reensayo; no se reprodujo la anterior ni se emitió manualmente. Se cerraron otra vez las escrituras y se acreditó **Configuración guardada / Envíos finales desactivados**. Recepción ON, pasarela OFF, permiso individual conservado, conversación en IA. **PDF pendiente de comprobación real; no se declara entrega ni aceptación institucional.**
+
 ## Pendientes de integración que SIIE debe acordar
 
 - **WhatsApp distinto al del formulario:** el contrato actual exige `trusted_crm_sender_attestation_and_siie_phone_match`. Tipo y número permiten localizar un registro, pero no autorizan a entregar su PDF a otro número. Hace falta una operación de verificación del nuevo destinatario —por ejemplo código al contacto de origen o revisión acreditada— y un vínculo SIIE que confirme ese método. Rinova no eliminará la igualdad del teléfono ni fusionará fichas por un número de documento declarado. Este recorrido alternativo permanece pendiente; no está automatizado por el cambio actual.

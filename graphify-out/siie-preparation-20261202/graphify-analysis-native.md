@@ -3,11 +3,11 @@
 # Graph Report - .  (2026-12-02)
 
 ## Corpus Check
-- 15 files · ~2,305 words
+- 15 files · ~2,492 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 256 nodes · 597 edges · 17 communities (16 shown, 1 thin omitted)
+- 256 nodes · 597 edges · 16 communities (15 shown, 1 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
@@ -18,13 +18,12 @@
 - whatsapp gemini.py
 - Worker
 - test siie agent.py
-- siie agent.py
 - parametrize
+- siie agent.py
 - confirmation matches()
 - projection()
 - AgentFinance
 - SiieAutomation.tsx
-- test voice pdf request uses
 - SiieIdentification.tsx
 
 ## God Nodes (most connected - your core abstractions)
@@ -54,7 +53,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 1 thin omitted)
+## Communities (16 total, 1 thin omitted)
 
 ### Community 0 - "siie webhook.py"
 Cohesion: 0.08
@@ -80,13 +79,13 @@ Nodes (8): chat(), PreparationFinance, Rechecked before remote requests and imme
 Cohesion: 0.15
 Nodes (18): deliver_voucher(), invoke(), State-based tools: never reassign an existing plan or re-POST an uncertain…, require_confirmed(), Command, fixture, Agent tools on the real finance journal/HTTP adapter; synthetic data only., test_agent_chooses_assigns_emits_and_downloads_without_registration_or_payment() (+10 more)
 
-### Community 6 - "siie agent.py"
+### Community 6 - "parametrize"
+Cohesion: 0.15
+Nodes (16): explicit_mode(), forced_action(), pdf_request(), A model label alone cannot authorize a financial choice or quoted input., Only a verified-media transcript may supply a voice request for a PDF.…, requested(), tool_input(), parametrize (+8 more)
+
+### Community 7 - "siie agent.py"
 Cohesion: 0.23
 Nodes (10): authorize_dispatch(), check_grant(), granted_flows(), Bounded PRE-ICFES tools used by the real reply worker, never by the model…, snapshot(), store_pdf(), check_grant(), test_grant_lookup_is_bounded_and_portable() (+2 more)
-
-### Community 7 - "parametrize"
-Cohesion: 0.19
-Nodes (13): explicit_mode(), forced_action(), pdf_request(), A model label alone cannot authorize a financial choice or quoted input., requested(), parametrize, test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(), test_explicit_financing_vocabulary() (+5 more)
 
 ### Community 8 - "confirmation matches()"
 Cohesion: 0.29
@@ -103,10 +102,6 @@ Nodes (4): affirmative(), AgentFinance, test_lease_loss_stops_tools_before_sourc
 ### Community 11 - "SiieAutomation.tsx"
 Cohesion: 0.40
 Nodes (3): Job, labels, Policy
-
-### Community 12 - "test voice pdf request uses"
-Cohesion: 0.67
-Nodes (3): Only a verified-media transcript may supply a voice request for a PDF.…, tool_input(), test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `Policy`, `Job`, `labels`, `Identification`

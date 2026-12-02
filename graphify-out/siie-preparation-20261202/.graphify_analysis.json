@@ -200,6 +200,24 @@
       "backend_tests_test_siie_onboarding_test_no_assignment_before_the_payment_options_are_accepted_by_the_channel"
     ],
     "6": [
+      "backend_app_institutional_siie_agent_explicit_mode",
+      "backend_app_institutional_siie_agent_forced_action",
+      "backend_app_institutional_siie_agent_pdf_request",
+      "backend_app_institutional_siie_agent_rationale_160",
+      "backend_app_institutional_siie_agent_rationale_187",
+      "backend_app_institutional_siie_agent_requested",
+      "backend_app_institutional_siie_agent_tool_input",
+      "backend_tests_test_siie_agent_py_parametrize",
+      "backend_tests_test_siie_agent_test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work",
+      "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
+      "backend_tests_test_siie_agent_test_model_has_no_arbitrary_or_ungranted_action",
+      "backend_tests_test_siie_agent_test_natural_cash_choices_are_unambiguous",
+      "backend_tests_test_siie_agent_test_non_requests_do_not_force_a_financial_tool",
+      "backend_tests_test_siie_agent_test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan",
+      "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
+      "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign"
+    ],
+    "7": [
       "backend_app_institutional_siie_agent",
       "backend_app_institutional_siie_agent_agentfinance_actor",
       "backend_app_institutional_siie_agent_attach",
@@ -213,21 +231,6 @@
       "backend_tests_test_siie_agent_test_grant_lookup_is_bounded_and_portable",
       "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
       "backend_tests_test_siie_agent_test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids"
-    ],
-    "7": [
-      "backend_app_institutional_siie_agent_explicit_mode",
-      "backend_app_institutional_siie_agent_forced_action",
-      "backend_app_institutional_siie_agent_pdf_request",
-      "backend_app_institutional_siie_agent_rationale_160",
-      "backend_app_institutional_siie_agent_requested",
-      "backend_tests_test_siie_agent_py_parametrize",
-      "backend_tests_test_siie_agent_test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work",
-      "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
-      "backend_tests_test_siie_agent_test_model_has_no_arbitrary_or_ungranted_action",
-      "backend_tests_test_siie_agent_test_natural_cash_choices_are_unambiguous",
-      "backend_tests_test_siie_agent_test_non_requests_do_not_force_a_financial_tool",
-      "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
-      "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign"
     ],
     "8": [
       "backend_app_institutional_siie_agent_assignment_question",
@@ -272,22 +275,17 @@
       "frontend_src_institution_siieautomation_siieautomation"
     ],
     "12": [
-      "backend_app_institutional_siie_agent_rationale_187",
-      "backend_app_institutional_siie_agent_tool_input",
-      "backend_tests_test_siie_agent_test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan"
-    ],
-    "13": [
       "frontend_src_institution_siieidentification",
       "frontend_src_institution_siieidentification_identification",
       "frontend_src_institution_siieidentification_siieidentification"
     ],
-    "14": [
+    "13": [
       "siie_preparation_0"
     ],
-    "15": [
+    "14": [
       "siie_preparation_1"
     ],
-    "16": [
+    "15": [
       "siie_preparation_2"
     ]
   },
@@ -298,17 +296,16 @@
     "3": 0.10967741935483871,
     "4": 0.22943722943722944,
     "5": 0.15263157894736842,
-    "6": 0.23076923076923078,
-    "7": 0.19230769230769232,
+    "6": 0.15,
+    "7": 0.23076923076923078,
     "8": 0.2909090909090909,
     "9": 0.25,
     "10": 0.3055555555555556,
     "11": 0.4,
     "12": 0.6666666666666666,
-    "13": 0.6666666666666666,
+    "13": 1.0,
     "14": 1.0,
-    "15": 1.0,
-    "16": 1.0
+    "15": 1.0
   },
   "labels": {
     "0": "siie webhook.py",
@@ -317,17 +314,16 @@
     "3": "whatsapp gemini.py",
     "4": "Worker",
     "5": "test siie agent.py",
-    "6": "siie agent.py",
-    "7": "parametrize",
+    "6": "parametrize",
+    "7": "siie agent.py",
     "8": "confirmation matches()",
     "9": "projection()",
     "10": "AgentFinance",
     "11": "SiieAutomation.tsx",
-    "12": "test voice pdf request uses",
-    "13": "SiieIdentification.tsx",
-    "14": "PREICFES AUTOMATIC PREPARATION 20261202.md",
-    "15": "P26 PREICFES PRODUCTION.md",
-    "16": "preicfes-automatic-preparation-20261202.json"
+    "12": "SiieIdentification.tsx",
+    "13": "PREICFES AUTOMATIC PREPARATION 20261202.md",
+    "14": "P26 PREICFES PRODUCTION.md",
+    "15": "preicfes-automatic-preparation-20261202.json"
   },
   "gods": [
     {

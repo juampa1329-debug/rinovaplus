@@ -3,8 +3,8 @@
   "snapshot_note": "PRE-ICFES preparation provenance; production policy remains off.",
   "sources": {
     "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-      "sha256": "ed9d4596507e2edcfd6ddd2e7eee35fbe679eeec68116bbd06b81a9080bfe55f",
-      "lines": 86,
+      "sha256": "0c202fa582dff19a4d1adf61316aba2acb95729b2964c5b59bbdb796fccfb620",
+      "lines": 109,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -68,12 +68,12 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
-      "sha256": "7eeeb105c36fb368444501fb5c0dbf15e830d7a8f671ce6b272a423986117de9",
-      "lines": 55,
+      "sha256": "0feb603d4502ebc71b4e5713ba8d72439e500a989e4da758567e168091bbec27",
+      "lines": 61,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "c6c35030911e6f69c6bdf4a5a0d8d96a34e2fd1e706eb68e8d5adffbd38a5887",
+      "sha256": "8302d4aa1abfcba897da3a6316a8aac7a20339acfe7990a5a309366c5d4d00ab",
       "lines": 43,
       "kind": "build_input"
     },
@@ -109,7 +109,7 @@
     "raw_edges": 739,
     "nodes": 256,
     "edges": 597,
-    "communities": 17
+    "communities": 16
   },
   "integrity_counts": {
     "excluded_dangling_edges": 142,
@@ -123,14 +123,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "ee534ffdc53b89f905237e381fd0bc522bc26a1264fa26867e8555c1b1cd1c46",
+  "input_fingerprint": "7e0d29b1b13364f1fca9181f3945b0e701f65c71e03391eccf12837680f57423",
   "parallel_pair_summary": [],
-  "graph_sha256": "84b0db5d13d97c2787ac48016b61efa1937c22c3e81f6bdcfc5cfcff99848c63",
+  "graph_sha256": "33f71912395f5097466fa9729e948e6dab2c93a69c4f6161733e4a6dc2db13d3",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "acd48cf81f6e0522052df62085ef124408769c1cad2382e43df7dfa6dea8bdf4"
+  "query_sha256": "afab8b0906de535a54dea76724f504575bbe325b949742b6bb026d4a0bd7d2e8"
 }
