@@ -3,7 +3,7 @@
   "multigraph": false,
   "graph": {
     "snapshot_note": "Recoverable CRM deletion; no SIIE mutation or production acceptance.",
-    "semantic_source_count": 1,
+    "semantic_source_count": 2,
     "code_source_count": 10,
     "excluded_dangling_edge_count": 120,
     "excluded_self_loop_edge_count": 0,
@@ -17,7 +17,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "contact_lifecycle.py"
     },
@@ -30,8 +30,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_deletecontact",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "deletecontact"
     },
     {
@@ -41,8 +41,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_py_strict",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "strict"
     },
     {
@@ -52,8 +52,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_py_field_validator",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "field_validator"
     },
     {
@@ -64,8 +64,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": ".explicit()"
     },
     {
@@ -77,8 +77,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_restorecontact",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "restorecontact"
     },
     {
@@ -89,7 +89,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_administrator",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "administrator()"
     },
@@ -101,7 +101,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_now",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "now()"
     },
@@ -137,7 +137,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_snapshot",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "snapshot()"
     },
@@ -149,7 +149,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_fingerprint",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "fingerprint()"
     },
@@ -161,7 +161,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_preview",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "preview()"
     },
@@ -173,7 +173,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_validate_review",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "validate_review()"
     },
@@ -186,7 +186,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_stop_work",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "stop_work()"
     },
     {
@@ -197,7 +197,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_remove",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "remove()"
     },
@@ -209,7 +209,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_restore",
-      "community": 5,
+      "community": 7,
       "community_name": "restore()",
       "norm_label": "restore()"
     },
@@ -221,7 +221,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_install",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "install()"
     },
@@ -232,7 +232,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_lifecycle_rationale_1",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "recoverable crm deletion, with a new channel identity on number reuse...."
     },
@@ -503,7 +503,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "channel_outbox.py"
     },
@@ -515,7 +515,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_enqueue",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "enqueue()"
     },
@@ -527,7 +527,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_actor_allowed",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "actor_allowed()"
     },
@@ -539,7 +539,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_ready",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "ready()"
     },
@@ -551,7 +551,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_reserve",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "reserve()"
     },
@@ -563,7 +563,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_increment_reservation",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "increment_reservation()"
     },
@@ -576,7 +576,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "dispatcher"
     },
@@ -588,7 +588,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_init",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": ".__init__()"
     },
@@ -600,7 +600,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_frontier",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": ".frontier()"
     },
@@ -612,7 +612,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_once",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": ".once()"
     },
@@ -624,7 +624,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_mark_sending",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "mark_sending()"
     },
@@ -635,7 +635,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_rationale_1",
-      "community": 3,
+      "community": 4,
       "community_name": "channel outbox.py",
       "norm_label": "single operational outbox, exact account ownership and uncertain-effect fencing."
     },
@@ -1153,8 +1153,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_active_user",
-      "community": 2,
-      "community_name": "workspace.py",
+      "community": 1,
+      "community_name": "Workspace",
       "norm_label": "active_user()"
     },
     {
@@ -1478,8 +1478,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_install",
-      "community": 2,
-      "community_name": "workspace.py",
+      "community": 1,
+      "community_name": "Workspace",
       "norm_label": "install()"
     },
     {
@@ -1512,7 +1512,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "siie_records.py"
     },
     {
@@ -1524,7 +1524,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records_section",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "section()"
     },
     {
@@ -1536,7 +1536,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records_get",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "get()"
     },
     {
@@ -1548,7 +1548,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records_put",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "put()"
     },
     {
@@ -1559,8 +1559,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records_recent",
-      "community": 7,
-      "community_name": "put()",
+      "community": 1,
+      "community_name": "Workspace",
       "norm_label": "recent()"
     },
     {
@@ -1571,7 +1571,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_siie_records_rationale_1",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "private siie drafts/receipts on the existing institutional settings store. only..."
     },
     {
@@ -1581,7 +1581,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_contact_lifecycle.py"
     },
@@ -1593,7 +1593,7 @@
       "_origin": "ast",
       "id": "fixture",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "fixture"
     },
     {
@@ -1605,7 +1605,7 @@
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_store",
       "community": 7,
-      "community_name": "put()",
+      "community_name": "restore()",
       "norm_label": "store()"
     },
     {
@@ -1615,7 +1615,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "parametrize",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "parametrize"
     },
@@ -1627,8 +1627,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "test_explicit_confirmation_cannot_be_coerced()"
     },
     {
@@ -1639,7 +1639,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_api_rejects_non_admin_even_with_crm_write()"
     },
@@ -1651,8 +1651,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "test_preexisting_recent_login_does_not_replace_password_after_this_review()"
     },
     {
@@ -1663,7 +1663,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_stale_or_swapped_review_fails_before_mutation()"
     },
@@ -1675,7 +1675,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_removal_releases_route_and_phone_but_preserves_finance_and_receipts()"
     },
@@ -1687,7 +1687,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_active_transport_or_unreconciled_finance_blocks_deletion()"
     },
@@ -1699,7 +1699,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_no_contact_is_hidden_without_releasing_number_or_erasing_optout()"
     },
@@ -1711,7 +1711,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_same_command_does_not_delete_twice_even_after_old_review_expires()"
     },
@@ -1723,8 +1723,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "test_restore_returns_original_identity_without_reactivating_ai_or_finance()"
     },
     {
@@ -1735,8 +1735,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
-      "community": 5,
-      "community_name": "restore()",
+      "community": 6,
+      "community_name": "RestoreContact",
       "norm_label": "test_restoration_never_merges_a_new_contact_using_same_number()"
     },
     {
@@ -1759,7 +1759,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_deployed_routes_are_registered_and_require_admin",
-      "community": 6,
+      "community": 5,
       "community_name": "contact lifecycle.py",
       "norm_label": "test_deployed_routes_are_registered_and_require_admin()"
     },
@@ -1771,7 +1771,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input()"
     },
@@ -1788,13 +1788,25 @@
       "norm_label": "test_repeated_number_reuse_keeps_each_older_generation_in_its_original_thread()"
     },
     {
+      "label": "test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_contact_lifecycle.py",
+      "source_location": "L319",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
+      "community": 3,
+      "community_name": "test contact lifecycle.py",
+      "norm_label": "test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout()"
+    },
+    {
       "label": "Lifecycle scenarios on an isolated store; no channel or SIIE requests.",
       "file_type": "rationale",
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_rationale_1",
-      "community": 4,
+      "community": 3,
       "community_name": "test contact lifecycle.py",
       "norm_label": "lifecycle scenarios on an isolated store; no channel or siie requests."
     },
@@ -1896,12 +1908,24 @@
       "source_file": "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# Eliminaci\u00f3n recuperable de contactos y reutilizaci\u00f3n de n\u00fameros\n\nSolicitud del titular: eliminar contactos del CRM, como el participante de pruebas, con contrase\u00f1a de administrador para reutilizar su n\u00famero. Afecta contactos y conversaciones; no elimina cuentas de acceso de Rinova ni registros acad\u00e9micos de SIIE.\n\n## Comportamiento\n\n- Ficha CRM \u2192 **Eliminar contacto** \u2192 revisi\u00f3n de la persona, conversaciones e identidades \u2192 confirmaci\u00f3n expl\u00edcita \u2192 contrase\u00f1a de la cuenta administradora. La contrase\u00f1a se valida en el flujo de autenticaci\u00f3n existente; no se a\u00f1ade al comando ni al historial. La sesi\u00f3n debe haberse confirmado despu\u00e9s de emitir esa revisi\u00f3n concreta, aunque ya tuviera autenticaci\u00f3n reciente.\n- S\u00f3lo propietario y administrador. Comprobaci\u00f3n en servidor adem\u00e1s de ocultar el control. Revisi\u00f3n firmada, ligada a actor, instituci\u00f3n, contacto y huella de datos, mensajes y control; caduca en cinco minutos. Una actividad concurrente obliga a revisar otra vez.\n- Eliminaci\u00f3n l\u00f3gica recuperable: se oculta la ficha del CRM y del Inbox, cierra sus conversaciones en Humano, incrementa sus fronteras de autorizaci\u00f3n y cancela \u00fanicamente env\u00edos no iniciados. Un env\u00edo en curso o una operaci\u00f3n financiera conocida pendiente bloquean la eliminaci\u00f3n hasta aclarar su resultado.\n- Se retiran las rutas activas del contacto y se libera su tel\u00e9fono. La siguiente entrada aut\u00e9ntica obtiene otro contacto, conversaci\u00f3n e identidad de canal. No hereda memoria, elecci\u00f3n de plan, autorizaci\u00f3n financiera ni consentimiento comercial. Los eventos atrasados y las importaciones anteriores a la eliminaci\u00f3n se conservan en su generaci\u00f3n original, incluidos alias autenticados de WhatsApp y reutilizaciones sucesivas.\n- Mensajes, archivos, recibos del proveedor, asignaciones, \u00f3rdenes y referencias financieras mantienen sus identificadores originales. La copia de recuperaci\u00f3n y las referencias de rutas se cifran en el almac\u00e9n institucional existente. No hay DDL, purga f\u00edsica, borrado SIIE, pago ni reasignaci\u00f3n acad\u00e9mica.\n- **No contactar prevalece**: se oculta la ficha, pero se conservan tel\u00e9fono/rutas y la baja; ese n\u00famero no se libera para evadir la solicitud. Unificar fichas requiere resolver primero la unificaci\u00f3n activa. Las identidades de la integraci\u00f3n antigua requieren revisi\u00f3n/migraci\u00f3n antes de liberar rutas.\n- CRM \u2192 **Papelera de contactos** permite restaurar. Si otra ficha ya ocupa el n\u00famero o la identidad, se conserva la papelera y no se mezclan historiales. La restauraci\u00f3n conserva Humano/cierre y no reactiva campa\u00f1as ni herramientas financieras.\n\n## Evidencia local\n\n549 comprobaciones backend focalizadas y 9 de interfaz pasan. Incluyen 26 casos del nuevo ciclo: permisos negativos, confirmaci\u00f3n no coercible, contrase\u00f1a posterior a revisi\u00f3n, revisi\u00f3n alterada/vencida/de otro actor, cambio de mensaje o tel\u00e9fono, aislamiento institucional, env\u00edo en curso, conciliaci\u00f3n financiera, baja, repetici\u00f3n idempotente, recuperaci\u00f3n y conflicto de n\u00famero. El consumidor de ingreso real se ejecut\u00f3 con transporte/almac\u00e9n aislados: entrada nueva crea otro hilo; entrada tard\u00eda mantiene el anterior y no agenda IA. Los SQL nuevos se convierten con el dialecto productivo y se analizan mediante PostgreSQL AST. No son llamadas externas ni una aceptaci\u00f3n universal de canales.\n\nTipos, ESLint modificado, Ruff E9/F y build `vite.workspace.config.ts` pasan; se conserva la advertencia hist\u00f3rica de chunks grandes. El primer intento de build us\u00f3 un nombre de configuraci\u00f3n inexistente; se corrigi\u00f3 el comando, no el c\u00f3digo del producto. Los fixtures anteriores de recepci\u00f3n se ampliaron con la ausencia expl\u00edcita de rutas retiradas, manteniendo sus aserciones de bajas, edici\u00f3n e importaci\u00f3n.\n\nPublicaci\u00f3n y eliminaci\u00f3n nativa del contacto de prueba se registrar\u00e1n despu\u00e9s de observarlas. No dar el n\u00famero por liberado a partir de pytest. La nueva inscripci\u00f3n completa desde formulario/webhook a\u00fan no se ha ejecutado. P25 conserva 22/32 operaciones observadas y 2/8 cierres; P26 conserva 0/8 aceptaciones y Producci\u00f3n desactivada.\n\n## Estado del ensayo previo\n\nAntes de esta implementaci\u00f3n se reinici\u00f3 de forma reversible el contexto del \u00fanico chat de prueba, se guard\u00f3 su etapa Nuevo y se limpiaron los campos comerciales de tipo/inter\u00e9s. Se retir\u00f3 su permiso financiero anterior y se dej\u00f3 Humano; recepci\u00f3n SIIE habilitada, escrituras y pasarela desactivadas. Esto fue preparaci\u00f3n, no eliminaci\u00f3n de la ficha. El formulario Test abierto para revisar requisitos se cerr\u00f3 sin rellenar ni confirmar.\n\nEl ensayo posterior usar\u00e1 el mismo n\u00famero con otra inscripci\u00f3n ficticia y documento distintos; los registros financieros anteriores permanecen separados. Identificadores y datos nominales s\u00f3lo en el anexo privado local. No repetir formularios o emisiones existentes.\n",
+      "rationale": "# Eliminaci\u00f3n recuperable de contactos y reutilizaci\u00f3n de n\u00fameros\n\nSolicitud del titular: eliminar contactos del CRM, como el participante de pruebas, con contrase\u00f1a de administrador para reutilizar su n\u00famero. Afecta contactos y conversaciones; no elimina cuentas de acceso de Rinova ni registros acad\u00e9micos de SIIE.\n\n## Comportamiento\n\n- Ficha CRM \u2192 **Eliminar contacto** \u2192 revisi\u00f3n de la persona, conversaciones e identidades \u2192 confirmaci\u00f3n expl\u00edcita \u2192 contrase\u00f1a de la cuenta administradora. La contrase\u00f1a se valida en el flujo de autenticaci\u00f3n existente; no se a\u00f1ade al comando ni al historial. La sesi\u00f3n debe haberse confirmado despu\u00e9s de emitir esa revisi\u00f3n concreta, aunque ya tuviera autenticaci\u00f3n reciente.\n- S\u00f3lo propietario y administrador. Comprobaci\u00f3n en servidor adem\u00e1s de ocultar el control. Revisi\u00f3n firmada, ligada a actor, instituci\u00f3n, contacto y huella de datos, mensajes y control; caduca en cinco minutos. Una actividad concurrente obliga a revisar otra vez.\n- Eliminaci\u00f3n l\u00f3gica recuperable: se oculta la ficha del CRM y del Inbox, cierra sus conversaciones en Humano, incrementa sus fronteras de autorizaci\u00f3n y cancela \u00fanicamente env\u00edos no iniciados. Un env\u00edo en curso o una operaci\u00f3n financiera conocida pendiente bloquean la eliminaci\u00f3n hasta aclarar su resultado.\n- Se retiran las rutas activas del contacto y se libera su tel\u00e9fono. La siguiente entrada aut\u00e9ntica obtiene otro contacto, conversaci\u00f3n e identidad de canal. No hereda memoria, elecci\u00f3n de plan, autorizaci\u00f3n financiera ni consentimiento comercial. Los eventos atrasados y las importaciones anteriores a la eliminaci\u00f3n se conservan en su generaci\u00f3n original, incluidos alias autenticados de WhatsApp y reutilizaciones sucesivas.\n- Mensajes, archivos, recibos del proveedor, asignaciones, \u00f3rdenes y referencias financieras mantienen sus identificadores originales. La copia de recuperaci\u00f3n y las referencias de rutas se cifran en el almac\u00e9n institucional existente. No hay DDL, purga f\u00edsica, borrado SIIE, pago ni reasignaci\u00f3n acad\u00e9mica.\n- **No contactar prevalece**: se oculta la ficha, pero se conservan tel\u00e9fono/rutas y la baja; ese n\u00famero no se libera para evadir la solicitud. Unificar fichas requiere resolver primero la unificaci\u00f3n activa. Las identidades de la integraci\u00f3n antigua requieren revisi\u00f3n/migraci\u00f3n antes de liberar rutas.\n- CRM \u2192 **Papelera de contactos** permite restaurar. Si otra ficha ya ocupa el n\u00famero o la identidad, se conserva la papelera y no se mezclan historiales. La restauraci\u00f3n conserva Humano/cierre y no reactiva campa\u00f1as ni herramientas financieras.\n\n## Evidencia local\n\n551 comprobaciones backend focalizadas y 9 de interfaz pasan. Incluyen 28 casos del nuevo ciclo: permisos negativos, confirmaci\u00f3n no coercible, contrase\u00f1a posterior a revisi\u00f3n, revisi\u00f3n alterada/vencida/de otro actor, cambio de mensaje o tel\u00e9fono, aislamiento institucional, env\u00edo en curso, conciliaci\u00f3n financiera, baja, repetici\u00f3n idempotente, recuperaci\u00f3n y conflicto de n\u00famero. El consumidor de ingreso real se ejecut\u00f3 con transporte/almac\u00e9n aislados: entrada nueva crea otro hilo; entrada tard\u00eda mantiene el anterior y no agenda IA. Los SQL nuevos se convierten con el dialecto productivo y se analizan mediante PostgreSQL AST. Dos casos adicionales ejecutan el SQL de alias sobre SQLite aislado: una ruta retirada queda excluida y una baja con ruta conservada sigue ligada al hilo Humano anterior. No son llamadas externas ni una aceptaci\u00f3n universal de canales.\n\nTipos, ESLint modificado, Ruff E9/F y build `vite.workspace.config.ts` pasan; se conserva la advertencia hist\u00f3rica de chunks grandes. El primer intento de build us\u00f3 un nombre de configuraci\u00f3n inexistente; se corrigi\u00f3 el comando, no el c\u00f3digo del producto. Los fixtures anteriores de recepci\u00f3n se ampliaron con la ausencia expl\u00edcita de rutas retiradas, manteniendo sus aserciones de bajas, edici\u00f3n e importaci\u00f3n.\n\nLa publicaci\u00f3n y el ensayo nativo se registran por separado a continuaci\u00f3n; pytest por s\u00ed solo no acredita la liberaci\u00f3n del n\u00famero. La nueva inscripci\u00f3n completa desde formulario/webhook a\u00fan no se ha ejecutado. P25 conserva 22/32 operaciones observadas y 2/8 cierres; P26 conserva 0/8 aceptaciones y Producci\u00f3n desactivada.\n\n## Estado del ensayo previo\n\nAntes de esta implementaci\u00f3n se reinici\u00f3 de forma reversible el contexto del \u00fanico chat de prueba, se guard\u00f3 su etapa Nuevo y se limpiaron los campos comerciales de tipo/inter\u00e9s. Se retir\u00f3 su permiso financiero anterior y se dej\u00f3 Humano; recepci\u00f3n SIIE habilitada, escrituras y pasarela desactivadas. Esto fue preparaci\u00f3n, no eliminaci\u00f3n de la ficha. El formulario Test abierto para revisar requisitos se cerr\u00f3 sin rellenar ni confirmar.\n\nEl ensayo posterior usar\u00e1 el mismo n\u00famero con otra inscripci\u00f3n ficticia y documento distintos; los registros financieros anteriores permanecen separados. Identificadores y datos nominales s\u00f3lo en el anexo privado local. No repetir formularios o emisiones existentes.\n\n## Publicaci\u00f3n y ensayo nativo\n\nC\u00f3digo `a0cbbb5dae971a709426083e9f3e8c2a27b8f970` publicado en trabajo y despliegue; main conservada. Coolify: backend `ddbtfulfsxsdss5yr583ynt1` Finished/Success, duraci\u00f3n 4 min 34 s; frontend `4cjoqpykxoros87vbbzuyyjz` Finished/Success, duraci\u00f3n 1 min 4 s. Ambas corridas identifican ese commit. No se necesita otro redeploy del backend por este cierre documental.\n\nDesde la interfaz reci\u00e9n publicada se revis\u00f3 exclusivamente el contacto de prueba: una conversaci\u00f3n y una identidad. Primera eliminaci\u00f3n solicit\u00f3 contrase\u00f1a; tras autenticar se retir\u00f3 del Inbox, cuya b\u00fasqueda qued\u00f3 en cero, y apareci\u00f3 en la papelera. Se prob\u00f3 una restauraci\u00f3n nativa, con confirmaci\u00f3n de Humano, cierre conservado y clasificaci\u00f3n SIIE sin promociones. Se ejecut\u00f3 otra revisi\u00f3n y una segunda eliminaci\u00f3n; volvi\u00f3 a pedir contrase\u00f1a pese a la autenticaci\u00f3n reciente anterior. La papelera actualizada contiene nuevamente ese \u00fanico contacto y ofrece restaurarlo. Estado final: contacto de prueba eliminado de manera recuperable y n\u00famero liberado. Dos eliminaciones y una restauraci\u00f3n locales; ninguna inscripci\u00f3n, asignaci\u00f3n, emisi\u00f3n, mensaje externo, pago o llamada SIIE nuevos.\n\nSe solicit\u00f3 una entrada genuina desde el mismo n\u00famero para verificar en vivo el nuevo ContactId/ConversationId/IdentityId. **Pendiente** al corte: no se acredita creaci\u00f3n del nuevo chat ni el recorrido autom\u00e1tico desde otro formulario. La conservaci\u00f3n de generaciones y el ingreso nuevo/tard\u00edo est\u00e1n cubiertos localmente; no se convierten en una prueba externa sin esa entrada.\n",
       "_origin": "semantic",
       "id": "contact_lifecycle_0",
       "community": 10,
       "community_name": "CONTACT LIFECYCLE 20261202.md",
       "norm_label": "contact_lifecycle_20261202.md"
+    },
+    {
+      "label": "contact-lifecycle-20261202.json",
+      "source_file": "artifacts/live/contact-lifecycle-20261202.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"scope\": \"recoverable_crm_contact_deletion\",\n  \"date\": \"2026-12-02\",\n  \"commit\": \"a0cbbb5dae971a709426083e9f3e8c2a27b8f970\",\n  \"validation\": {\n    \"backend_targeted_passed\": 551,\n    \"new_backend_cases\": 28,\n    \"frontend_passed\": 9,\n    \"new_frontend_cases\": 5,\n    \"typecheck\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"global_suite\": \"not_claimed\"\n  },\n  \"deployments\": {\n    \"backend\": {\n      \"id\": \"ddbtfulfsxsdss5yr583ynt1\",\n      \"status\": \"Finished/Success\",\n      \"duration_seconds\": 274\n    },\n    \"frontend\": {\n      \"id\": \"4cjoqpykxoros87vbbzuyyjz\",\n      \"status\": \"Finished/Success\",\n      \"duration_seconds\": 64\n    }\n  },\n  \"native\": {\n    \"reviewed_contacts\": 1,\n    \"conversations\": 1,\n    \"channel_identities\": 1,\n    \"recoverable_deletions\": 2,\n    \"restorations\": 1,\n    \"password_requested_after_each_review\": true,\n    \"inbox_search_after_first_deletion\": 0,\n    \"final_contact_state\": \"recycle_bin\",\n    \"number_reusable\": true,\n    \"fresh_incoming_received\": \"pending\",\n    \"new_form_submissions\": 0,\n    \"siie_calls\": 0,\n    \"new_assignments\": 0,\n    \"new_orders\": 0,\n    \"new_external_messages\": 0,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"siie\": {\n    \"environment\": \"Test\",\n    \"reception\": \"on\",\n    \"writes\": \"off\",\n    \"gateway\": \"off\",\n    \"general_preparation_policy\": \"off\",\n    \"previous_pilot_grant\": \"off\",\n    \"new_full_flow\": \"not_started\"\n  },\n  \"roadmap\": {\n    \"p25_observed_operations\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_accepted\": \"0/8\",\n    \"production_enabled\": false\n  }\n}\n",
+      "_origin": "semantic",
+      "id": "contact_lifecycle_1",
+      "community": 11,
+      "community_name": "contact-lifecycle-20261202.json",
+      "norm_label": "contact-lifecycle-20261202.json"
     }
   ],
   "links": [
@@ -5266,6 +5290,18 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_contact_lifecycle.py",
+      "source_location": "L321",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_contact_lifecycle",
+      "target": "backend_app_institutional_whatsapp_aliases_matches",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
@@ -5308,6 +5344,17 @@
       "_origin": "ast",
       "source": "backend_tests_test_contact_lifecycle",
       "target": "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_contact_lifecycle.py",
+      "source_location": "L319",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_contact_lifecycle",
+      "target": "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
       "confidence_score": 1.0
     },
     {
@@ -5837,6 +5884,30 @@
       "_origin": "ast",
       "source": "backend_tests_test_contact_lifecycle_test_repeated_number_reuse_keeps_each_older_generation_in_its_original_thread",
       "target": "backend_app_institutional_contact_lifecycle_route_key"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_contact_lifecycle.py",
+      "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
+      "target": "backend_app_institutional_whatsapp_aliases_matches"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_contact_lifecycle.py",
+      "source_location": "L318",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "source": "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
+      "target": "parametrize",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",

@@ -1,10 +1,12 @@
 {
-  "graph_sha256": "9e02fc7e210e29315c75ae3abae9175378dc07c0258dd1dfee93759ffa6901c3",
+  "graph_sha256": "dd0a78233ab6f140f6295a81b293e8fb8c69f907d919a16e6f364e8af2f0c693",
   "scope_sources": [
-    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md"
+    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
+    "artifacts/live/contact-lifecycle-20261202.json"
   ],
   "nodes": [
-    "contact_lifecycle_0"
+    "contact_lifecycle_0",
+    "contact_lifecycle_1"
   ],
   "complete": true,
   "note": "Provenance only; not CRM memory or proof of live deletion."

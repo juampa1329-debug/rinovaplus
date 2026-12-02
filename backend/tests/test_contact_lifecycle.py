@@ -313,3 +313,41 @@ def test_repeated_number_reuse_keeps_each_older_generation_in_its_original_threa
     second = life.retired_identity(store.cursor, store.settings, store.integration, "573000001234", store.at + timedelta(hours=1))
     assert first["ConversationId"] == store.conversation
     assert second["ConversationId"] == second_conversation
+
+
+@pytest.mark.parametrize("released", [True, False])
+def test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout(released):
+    import sqlite3
+    from app.institutional.whatsapp_aliases import matches
+    with sqlite3.connect(":memory:") as connection:
+        for schema in ("crm", "crm_channels2", "crm_workspace"):
+            connection.execute(f"ATTACH DATABASE ':memory:' AS {schema}")
+        def json_value(raw, path):
+            value = json.loads(raw).get(path[2:])
+            return "true" if value is True else "false" if value is False else value
+        connection.create_function("JSON_VALUE", 2, json_value)
+        connection.executescript("""
+            CREATE TABLE crm.Contact(ContactId TEXT, CustomValues TEXT);
+            CREATE TABLE crm.Conversation(ConversationId TEXT, ContactId TEXT, State TEXT, ControlMode TEXT);
+            CREATE TABLE crm_workspace.Merge(SourceContactId TEXT, TargetContactId TEXT, Active INT);
+            CREATE TABLE crm_channels2.ExternalIdentity(InstitutionId TEXT, IntegrationId TEXT, IdentityId TEXT, ExternalId TEXT, ContactId TEXT, ConversationId TEXT);
+            CREATE TABLE crm_channels2.MessageRoute(InstitutionId TEXT, IntegrationId TEXT, IdentityId TEXT, MessageId TEXT);
+            CREATE TABLE crm_channels2.ExternalMessage(InstitutionId TEXT, IntegrationId TEXT, MessageId TEXT, Payload TEXT);
+            INSERT INTO crm.Contact VALUES('old-contact','{"_rinovaDeleted":true}');
+            INSERT INTO crm.Conversation VALUES('old-chat','old-contact','closed','human');
+            INSERT INTO crm_channels2.MessageRoute VALUES('inst','account','old-identity','old-message');
+            INSERT INTO crm_channels2.ExternalMessage VALUES('inst','account','old-message','{"whatsappUserId":"scoped-user","whatsappPhone":"573000001234"}');
+        """)
+        connection.execute("INSERT INTO crm_channels2.ExternalIdentity VALUES('inst','account','old-identity',?,'old-contact','old-chat')",
+                           ("deleted:old-identity" if released else "573000001234",))
+        class Cursor:
+            def execute(self, sql, *params):
+                self.result = connection.execute(sql.replace("SELECT TOP(101)", "SELECT"), params)
+                self.description = self.result.description
+                return self
+            def fetchall(self):
+                return self.result.fetchall()
+        found = matches(Cursor(), "inst", "account", {"author": "scoped-user", "whatsapp_user_id": "scoped-user"})
+        assert bool(found) is not released
+        if found:
+            assert found[0]["ContactId"] == "old-contact" and found[0]["ControlMode"] == "human"

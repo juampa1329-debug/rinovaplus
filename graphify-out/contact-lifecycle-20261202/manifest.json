@@ -35,9 +35,9 @@
     "semantic_hash": "c585a87b5badd5980996d241dd5d36dd"
   },
   "backend/tests/test_contact_lifecycle.py": {
-    "mtime": 1796235777.1570563,
-    "ast_hash": "f987f2cae38e3377a068d7b13eb97486",
-    "semantic_hash": "f987f2cae38e3377a068d7b13eb97486"
+    "mtime": 1796237071.854219,
+    "ast_hash": "483efc1736931411366788cd8045b1a3",
+    "semantic_hash": "483efc1736931411366788cd8045b1a3"
   },
   "frontend/src/institution/ContactDeletion.tsx": {
     "mtime": 1796235996.0432386,
@@ -50,8 +50,13 @@
     "semantic_hash": "d576736ae58abe5f174cfe60ef440fb8"
   },
   "docs/adaptation/CONTACT_LIFECYCLE_20261202.md": {
-    "mtime": 1796236183.7829244,
-    "ast_hash": "45583cc115a875e6fa11ed7ca8398192",
-    "semantic_hash": "45583cc115a875e6fa11ed7ca8398192"
+    "mtime": 1796237206.4899087,
+    "ast_hash": "f5edadba40854af7017bf2af37c91feb",
+    "semantic_hash": "f5edadba40854af7017bf2af37c91feb"
+  },
+  "artifacts/live/contact-lifecycle-20261202.json": {
+    "mtime": 1796237206.4909086,
+    "ast_hash": "f304a03fad6adcf3cf72e217c542738c",
+    "semantic_hash": "f304a03fad6adcf3cf72e217c542738c"
   }
 }

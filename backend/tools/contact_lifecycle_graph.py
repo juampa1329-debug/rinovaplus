@@ -4,7 +4,10 @@ import json
 
 import conversation_continuity_graph as graph
 
-DOCUMENTS = ("docs/adaptation/CONTACT_LIFECYCLE_20261202.md",)
+DOCUMENTS = (
+    "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
+    "artifacts/live/contact-lifecycle-20261202.json",
+)
 CODE = (
     "backend/app/institutional/contact_lifecycle.py",
     "backend/app/institutional/channel_events.py",

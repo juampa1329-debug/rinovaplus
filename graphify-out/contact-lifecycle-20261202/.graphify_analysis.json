@@ -39,6 +39,9 @@
       "backend_app_institutional_whatsapp_aliases_select"
     ],
     "1": [
+      "backend_app_institutional_siie_records_recent",
+      "backend_app_institutional_workspace_active_user",
+      "backend_app_institutional_workspace_install",
       "backend_app_institutional_workspace_members",
       "backend_app_institutional_workspace_page_changed",
       "backend_app_institutional_workspace_primary",
@@ -73,7 +76,6 @@
     ],
     "2": [
       "backend_app_institutional_workspace",
-      "backend_app_institutional_workspace_active_user",
       "backend_app_institutional_workspace_command",
       "backend_app_institutional_workspace_contactwrite",
       "backend_app_institutional_workspace_contactwrite_sql_lengths",
@@ -81,7 +83,6 @@
       "backend_app_institutional_workspace_conversationread",
       "backend_app_institutional_workspace_conversationwrite",
       "backend_app_institutional_workspace_conversationwrite_observed_read",
-      "backend_app_institutional_workspace_install",
       "backend_app_institutional_workspace_manualwrite",
       "backend_app_institutional_workspace_mergewrite",
       "backend_app_institutional_workspace_mergewrite_explicit",
@@ -100,6 +101,21 @@
       "model_validator"
     ],
     "3": [
+      "backend_app_institutional_contact_lifecycle_administrator",
+      "backend_app_institutional_contact_lifecycle_remove",
+      "backend_tests_test_contact_lifecycle",
+      "backend_tests_test_contact_lifecycle_rationale_1",
+      "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
+      "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
+      "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
+      "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
+      "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
+      "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
+      "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
+      "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation",
+      "parametrize"
+    ],
+    "4": [
       "backend_app_institutional_channel_outbox",
       "backend_app_institutional_channel_outbox_actor_allowed",
       "backend_app_institutional_channel_outbox_dispatcher",
@@ -113,33 +129,7 @@
       "backend_app_institutional_channel_outbox_ready",
       "backend_app_institutional_channel_outbox_reserve"
     ],
-    "4": [
-      "backend_app_institutional_contact_lifecycle_administrator",
-      "backend_app_institutional_contact_lifecycle_remove",
-      "backend_tests_test_contact_lifecycle",
-      "backend_tests_test_contact_lifecycle_rationale_1",
-      "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
-      "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
-      "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
-      "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
-      "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
-      "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
-      "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation",
-      "parametrize"
-    ],
     "5": [
-      "backend_app_institutional_contact_lifecycle_deletecontact",
-      "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
-      "backend_app_institutional_contact_lifecycle_py_field_validator",
-      "backend_app_institutional_contact_lifecycle_py_strict",
-      "backend_app_institutional_contact_lifecycle_restore",
-      "backend_app_institutional_contact_lifecycle_restorecontact",
-      "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
-      "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
-      "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
-      "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance"
-    ],
-    "6": [
       "backend_app_institutional_contact_lifecycle",
       "backend_app_institutional_contact_lifecycle_fingerprint",
       "backend_app_institutional_contact_lifecycle_install",
@@ -150,13 +140,24 @@
       "backend_app_institutional_contact_lifecycle_validate_review",
       "backend_tests_test_contact_lifecycle_test_deployed_routes_are_registered_and_require_admin"
     ],
+    "6": [
+      "backend_app_institutional_contact_lifecycle_deletecontact",
+      "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
+      "backend_app_institutional_contact_lifecycle_py_field_validator",
+      "backend_app_institutional_contact_lifecycle_py_strict",
+      "backend_app_institutional_contact_lifecycle_restorecontact",
+      "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
+      "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
+      "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
+      "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance"
+    ],
     "7": [
+      "backend_app_institutional_contact_lifecycle_restore",
       "backend_app_institutional_contact_lifecycle_stop_work",
       "backend_app_institutional_siie_records",
       "backend_app_institutional_siie_records_get",
       "backend_app_institutional_siie_records_put",
       "backend_app_institutional_siie_records_rationale_1",
-      "backend_app_institutional_siie_records_recent",
       "backend_app_institutional_siie_records_section",
       "backend_tests_test_contact_lifecycle_store",
       "fixture"
@@ -180,33 +181,38 @@
     ],
     "10": [
       "contact_lifecycle_0"
+    ],
+    "11": [
+      "contact_lifecycle_1"
     ]
   },
   "cohesion": {
     "0": 0.11746031746031746,
-    "1": 0.17204301075268819,
-    "2": 0.12,
-    "3": 0.2727272727272727,
-    "4": 0.2878787878787879,
-    "5": 0.24444444444444444,
-    "6": 0.3611111111111111,
-    "7": 0.3055555555555556,
+    "1": 0.14795008912655971,
+    "2": 0.13405797101449277,
+    "3": 0.2692307692307692,
+    "4": 0.2727272727272727,
+    "5": 0.3611111111111111,
+    "6": 0.25,
+    "7": 0.3333333333333333,
     "8": 0.32142857142857145,
     "9": 0.5,
-    "10": 1.0
+    "10": 1.0,
+    "11": 1.0
   },
   "labels": {
     "0": "Eventos y recibos entrantes",
     "1": "Workspace",
     "2": "workspace.py",
-    "3": "channel outbox.py",
-    "4": "test contact lifecycle.py",
-    "5": "restore()",
-    "6": "contact lifecycle.py",
-    "7": "put()",
+    "3": "test contact lifecycle.py",
+    "4": "channel outbox.py",
+    "5": "contact lifecycle.py",
+    "6": "RestoreContact",
+    "7": "restore()",
     "8": "ContactDeletion.test.tsx",
     "9": "retired identity()",
-    "10": "CONTACT LIFECYCLE 20261202.md"
+    "10": "CONTACT LIFECYCLE 20261202.md",
+    "11": "contact-lifecycle-20261202.json"
   },
   "gods": [
     {
@@ -250,28 +256,17 @@
       "degree": 9
     },
     {
-      "id": "backend_app_institutional_workspace_revision",
-      "label": "revision()",
+      "id": "backend_app_institutional_whatsapp_aliases_matches",
+      "label": "matches()",
       "degree": 8
     },
     {
-      "id": "backend_app_institutional_workspace_risk",
-      "label": "risk()",
+      "id": "backend_app_institutional_workspace_revision",
+      "label": "revision()",
       "degree": 8
     }
   ],
   "surprises": [
-    {
-      "source": "recent()",
-      "target": "rows()",
-      "source_files": [
-        "backend/app/institutional/siie_records.py",
-        "backend/app/institutional/workspace.py"
-      ],
-      "confidence": "INFERRED",
-      "relation": "calls",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities; peripheral node `recent()` unexpectedly reaches hub `rows()`"
-    },
     {
       "source": "project()",
       "target": "rows()",
@@ -306,6 +301,17 @@
       "why": "inferred connection - not explicitly stated in source; bridges separate communities"
     },
     {
+      "source": "recent()",
+      "target": "rows()",
+      "source_files": [
+        "backend/app/institutional/siie_records.py",
+        "backend/app/institutional/workspace.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `recent()` unexpectedly reaches hub `rows()`"
+    },
+    {
       "source": "store()",
       "target": "rows()",
       "source_files": [
@@ -320,7 +326,7 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `remove()` connect `test contact lifecycle.py` to `retired identity()`, `contact lifecycle.py`, `put()`?",
+      "question": "Why does `remove()` connect `test contact lifecycle.py` to `retired identity()`, `contact lifecycle.py`, `restore()`?",
       "why": "High betweenness centrality (0.004) - this node is a cross-community bridge."
     },
     {
@@ -340,8 +346,13 @@
     },
     {
       "type": "low_cohesion",
+      "question": "Should `Workspace` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14795008912655971 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
       "question": "Should `workspace.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.13405797101449277 - nodes in this community are weakly interconnected."
     }
   ]
 }

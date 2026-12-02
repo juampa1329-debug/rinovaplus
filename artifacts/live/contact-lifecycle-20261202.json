@@ -1,0 +1,62 @@
+{
+  "scope": "recoverable_crm_contact_deletion",
+  "date": "2026-12-02",
+  "commit": "a0cbbb5dae971a709426083e9f3e8c2a27b8f970",
+  "validation": {
+    "backend_targeted_passed": 551,
+    "new_backend_cases": 28,
+    "frontend_passed": 9,
+    "new_frontend_cases": 5,
+    "typecheck": "passed",
+    "modified_eslint": "passed",
+    "ruff_e9f": "passed",
+    "workspace_build": "passed",
+    "global_suite": "not_claimed"
+  },
+  "deployments": {
+    "backend": {
+      "id": "ddbtfulfsxsdss5yr583ynt1",
+      "status": "Finished/Success",
+      "duration_seconds": 274
+    },
+    "frontend": {
+      "id": "4cjoqpykxoros87vbbzuyyjz",
+      "status": "Finished/Success",
+      "duration_seconds": 64
+    }
+  },
+  "native": {
+    "reviewed_contacts": 1,
+    "conversations": 1,
+    "channel_identities": 1,
+    "recoverable_deletions": 2,
+    "restorations": 1,
+    "password_requested_after_each_review": true,
+    "inbox_search_after_first_deletion": 0,
+    "final_contact_state": "recycle_bin",
+    "number_reusable": true,
+    "fresh_incoming_received": "pending",
+    "new_form_submissions": 0,
+    "siie_calls": 0,
+    "new_assignments": 0,
+    "new_orders": 0,
+    "new_external_messages": 0,
+    "payments": 0,
+    "moodle": 0
+  },
+  "siie": {
+    "environment": "Test",
+    "reception": "on",
+    "writes": "off",
+    "gateway": "off",
+    "general_preparation_policy": "off",
+    "previous_pilot_grant": "off",
+    "new_full_flow": "not_started"
+  },
+  "roadmap": {
+    "p25_observed_operations": "22/32",
+    "p25_closures": "2/8",
+    "p26_accepted": "0/8",
+    "production_enabled": false
+  }
+}
