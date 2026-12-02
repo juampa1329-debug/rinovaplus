@@ -3,8 +3,8 @@
   "snapshot_note": "PRE-ICFES preparation provenance; production policy remains off.",
   "sources": {
     "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-      "sha256": "0c202fa582dff19a4d1adf61316aba2acb95729b2964c5b59bbdb796fccfb620",
-      "lines": 109,
+      "sha256": "c3cdee376d816c597b9efe8716e1a07b761aed3209d22b11416d887f00f39327",
+      "lines": 141,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -68,12 +68,12 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
-      "sha256": "0feb603d4502ebc71b4e5713ba8d72439e500a989e4da758567e168091bbec27",
-      "lines": 61,
+      "sha256": "1ddb57e90e2ba7bd0fc638248c59c42832027264aab844239ce1a892922c4fa1",
+      "lines": 69,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "8302d4aa1abfcba897da3a6316a8aac7a20339acfe7990a5a309366c5d4d00ab",
+      "sha256": "9acf6dec1c603fb9a0ebc0de54f26468cce0ba5d7082a4c3ff4919cefbc08541",
       "lines": 43,
       "kind": "build_input"
     },
@@ -123,14 +123,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "7e0d29b1b13364f1fca9181f3945b0e701f65c71e03391eccf12837680f57423",
+  "input_fingerprint": "ecdb467a273d3e8ef3b0ab3dc45dc107ac02602393c8e9bf8adda088f09483f9",
   "parallel_pair_summary": [],
-  "graph_sha256": "33f71912395f5097466fa9729e948e6dab2c93a69c4f6161733e4a6dc2db13d3",
+  "graph_sha256": "2c04658a937bd433baecb820ffed6e7792d8322093625c321c4312bd7ca72683",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "afab8b0906de535a54dea76724f504575bbe325b949742b6bb026d4a0bd7d2e8"
+  "query_sha256": "492b4df2dd879a0939b331345aeeca551dd62063e500f2d6c989f8e090124d65"
 }

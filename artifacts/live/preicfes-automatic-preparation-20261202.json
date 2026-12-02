@@ -39,7 +39,8 @@
     "reception_on": true,
     "gateway_off": true,
     "registration_repeated": false,
-    "manual_assignment_or_order": false
+    "manual_assignment_or_order": false,
+    "observation_stage": "initial attempt before voice-tool routing correction"
   },
   "checks": {
     "backend_targeted_passed": 588,
@@ -102,8 +103,39 @@
     "events_adopted": 0,
     "individual_grant_preserved": true,
     "conversation_mode": "ai",
-    "new_text_request_observed_after_voice": false,
-    "pdf_delivered": false,
-    "pending": "genuine text request and native emission/delivery verification"
+    "new_text_request_observed_after_voice": true,
+    "pdf_delivered": true,
+    "pending": "general onboarding acceptance and Production remain separate"
+  },
+  "cash_pdf_retest": {
+    "received_bogota": "2026-12-02T12:47:16-05:00",
+    "genuine_incoming_text": "Envíame el PDF",
+    "generation_provider": "openrouter",
+    "generation_model": "google/gemini-3.8-flash",
+    "generation_state": "completed",
+    "order_post_http": 200,
+    "order_operations_in_flow": 1,
+    "assignment_operations_in_flow": 1,
+    "assignment_repeated": false,
+    "registration_repeated": false,
+    "manual_emission_or_attachment": false,
+    "output_created_bogota": "2026-12-02T12:48:52-05:00",
+    "elapsed_to_output_seconds": 96,
+    "universal_sla_claimed": false,
+    "mode": "CONTADO",
+    "amount_pesos": 800000,
+    "attachment_kind": "document",
+    "pdf_attachments_visible": 1,
+    "outbox_attempts": 1,
+    "observed_delivery_state": "read",
+    "exact_read_timestamp_not_recorded": true,
+    "references_private": true,
+    "test_warning_in_output": true,
+    "writes_off_saved_and_reread": true,
+    "reception_on": true,
+    "gateway_off": true,
+    "general_policy_off": true,
+    "payments": 0,
+    "moodle": 0
   }
 }

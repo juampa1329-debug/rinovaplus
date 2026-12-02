@@ -47,6 +47,14 @@ La inspección del consumidor identificó dos problemas reproducibles: dependía
 
 El titular reiteró la autorización del mismo piloto. Se habilitaron temporalmente las escrituras para su continuación, pero al corte no había entrada nueva por texto posterior a la nota de voz de las 12:26. Se solicitó una sola petición auténtica para el reensayo; no se reprodujo la anterior ni se emitió manualmente. Se cerraron otra vez las escrituras y se acreditó **Configuración guardada / Envíos finales desactivados**. Recepción ON, pasarela OFF, permiso individual conservado, conversación en IA. **PDF pendiente de comprobación real; no se declara entrega ni aceptación institucional.**
 
+### Reensayo de contado confirmado — 2 de diciembre, 12:48 Bogotá
+
+Este corte posterior sustituye únicamente la espera de entrada y entrega anterior. El cliente envió auténticamente **«Envíame el PDF» a las 12:47:16** en el mismo chat autorizado. Se reabrieron sólo las escrituras temporales del piloto. La operación de IA quedó **completed / OpenRouter Flash** y el diario nativo incorporó **una emisión confirmada HTTP 200**, conservando la única asignación de contado anterior y su vínculo. No hubo otro formulario, asignación ni emisión manual.
+
+La salida IA de **12:48:52** adjunta el PDF del **pago completo de contado, 800.000 pesos**, con advertencia de Test. Inbox y Diagnósticos muestran **Leído / 1 intento de envío**; se observó un único adjunto de volante en el hilo. Aproximadamente 96 segundos desde esa entrada hasta crear la salida; no es una garantía universal ni la hora exacta del recibo de lectura. La entrega pasó por la cola normal del agente; no se usó el botón manual de emitir o de enviar archivo. Referencias de inscripción, operación, volante y chat sólo en el protocolo privado local.
+
+Al terminar se apagaron las escrituras y se releyó **Configuración guardada / Envíos finales desactivados**. Recepción ON, pasarela OFF, chat en IA y permiso individual original conservado. Política general OFF; ninguna adopción en bloque ni activación productiva. Pagos y Moodle: cero. El recorrido acredita emisión y entrega de contado sobre el piloto preparado individualmente; **no acredita todavía la preparación automática general desde un webhook ni completa P26**. Los criterios previos de P25/P26 y otras fases se mantienen.
+
 ## Pendientes de integración que SIIE debe acordar
 
 - **WhatsApp distinto al del formulario:** el contrato actual exige `trusted_crm_sender_attestation_and_siie_phone_match`. Tipo y número permiten localizar un registro, pero no autorizan a entregar su PDF a otro número. Hace falta una operación de verificación del nuevo destinatario —por ejemplo código al contacto de origen o revisión acreditada— y un vínculo SIIE que confirme ese método. Rinova no eliminará la igualdad del teléfono ni fusionará fichas por un número de documento declarado. Este recorrido alternativo permanece pendiente; no está automatizado por el cambio actual.

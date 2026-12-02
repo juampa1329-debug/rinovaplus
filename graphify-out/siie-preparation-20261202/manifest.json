@@ -60,9 +60,9 @@
     "semantic_hash": "8ab399c7b679303bf27f7779d5459155"
   },
   "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-    "mtime": 1796233758.2732475,
-    "ast_hash": "c989d64fac4d73c1456a69bc55ff3c17",
-    "semantic_hash": "c989d64fac4d73c1456a69bc55ff3c17"
+    "mtime": 1796234109.0050006,
+    "ast_hash": "b438e4f71f37baf9bebb4f1bec6616b2",
+    "semantic_hash": "b438e4f71f37baf9bebb4f1bec6616b2"
   },
   "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
     "mtime": 1796231750.827196,
@@ -70,8 +70,8 @@
     "semantic_hash": "c126aef475b82e09074a2f7068b50315"
   },
   "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
-    "mtime": 1796233753.964216,
-    "ast_hash": "624716896e50c41529e7b1a6828923f3",
-    "semantic_hash": "624716896e50c41529e7b1a6828923f3"
+    "mtime": 1796234102.4875588,
+    "ast_hash": "d1ea99f6605486913466537949351e35",
+    "semantic_hash": "d1ea99f6605486913466537949351e35"
   }
 }
