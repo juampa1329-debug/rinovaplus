@@ -34,3 +34,9 @@ El paso general tendrá criterios propios: no cambia retrospectivamente las acep
 ## Estado actual que debe conservarse hasta esta fase
 
 Último cierre comprobado del piloto: SIIE Test, recepción habilitada, escrituras finales desactivadas, pasarela apagada y chat del participante en Humano. El permiso restante sigue limitado a su trámite; no se aplica a todos los inscritos. Ninguna acción de planificación activa Producción.
+
+## Ensayo recuperado del 2 de diciembre de 2026
+
+Se acreditó un chat nuevo tras papelera, recepción de su webhook y desafío de identidad automático. La interrupción posterior por Humano requirió revisión administrativa explícita del mismo evento. Tras el nuevo desafío, el documento auténtico coincidente produjo vínculo y opciones; la elección de contado produjo asignación/emisión/PDF por IA con un intento y Leído, confirmado por el titular. No se repitió la inscripción ni se usaron los botones financieros manuales. Escrituras y política Test OFF, recepción ON, pasarela OFF y piloto Humano al cierre. Véase [informe de recuperación y límites](PREICFES_NEW_SUPPORT_RECOVERY_20261202.md).
+
+Este positivo no es una aceptación productiva ni una corrida completa sin operador: P26 permanece 0/8. Antes del paso productivo sigue pendiente conciliar las fechas del catálogo Test (15 de diciembre) con la campaña institucional (16), además de corregir la selección de cita de la respuesta y completar los demás criterios anteriores. El nuevo dato no modifica precios o fechas de fichas locales.

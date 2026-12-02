@@ -3,8 +3,8 @@
   "snapshot_note": "PRE-ICFES preparation provenance; production policy remains off.",
   "sources": {
     "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-      "sha256": "d4aea9f039c9163542e75ec7acee8159b0dbe0ddd9fb8a04774f2627c05153da",
-      "lines": 192,
+      "sha256": "c3342a3a1b12e74b965a8c76e6d9c40ce32717e8db8ba935f6ea63bd0fd45cf0",
+      "lines": 258,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -73,8 +73,8 @@
       "kind": "build_input"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
-      "sha256": "13dc35b0b5a1c9a7e71c94994011eb2f497faf7427f29f441de4626f4dfc83de",
-      "lines": 36,
+      "sha256": "9b687df5810df105fd0838c22cc73460f2ae22882f658f61e793412e75c9fdd4",
+      "lines": 42,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
@@ -83,12 +83,12 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md": {
-      "sha256": "60d2b2f5e3ffd607d31fcfdf7120c228244087a4cc6c5c815ec2579bad133b14",
-      "lines": 34,
+      "sha256": "0dd6be0df8f3fc894fc02b80e1f7baaf10db0867751bdfd93c349d3f33866843",
+      "lines": 53,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "da70088f4414163b12acc2142ae7ec7e25af094711c25d63e22517b347927441",
+      "sha256": "a511f5b1e2560abea178621dde01d3555d5b05b30eb1160ec0676fc18bdd3d72",
       "lines": 54,
       "kind": "build_input"
     },
@@ -139,14 +139,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "7dffa760f819726f155a64e1713ae558d3b0d4005b25fcfde021da224adf96bf",
+  "input_fingerprint": "28b4a7950898e70acf2f6c80eb1ce5e1b176c40a3411c620fac0e5b63961208d",
   "parallel_pair_summary": [],
-  "graph_sha256": "5e2cc7ad9ad8cb95c6c3da813cfbea5acaa6e6feb61a5680c09a2b20184b24e0",
+  "graph_sha256": "cd27c7613b73672334df0eb2309517127f33c6e6f02298741a08872b06be6c0a",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "a862c8d2fc7d8466f5da54a5da3e8747fdb470ff728bfac7521afec09f4d8d35"
+  "query_sha256": "620ec3baed8950d9f2ae88f4f6e93d52a9c67ae629a9dbd77b9096bda132e7e0"
 }

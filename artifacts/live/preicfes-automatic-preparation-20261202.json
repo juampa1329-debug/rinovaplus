@@ -1,7 +1,7 @@
 {
   "schema_version": "rinova-preicfes-preparation-evidence-v1",
   "date": "2026-12-02",
-  "scope": "Policy-gated onboarding implementation and cash-plan pilot review",
+  "scope": "Policy-gated onboarding, prior cash pilot and new-chat recovered native pilot; Production separate",
   "implementation": {
     "default_enabled": false,
     "policy_per_environment": true,
@@ -187,6 +187,72 @@
       "reviewed_resume_challenge_fix_local_passed": true,
       "resume_regressions": 3,
       "native_resume_pending_deployment": true
+    },
+    "final_result": {
+      "runtime_commit": "c31cfbca2f886d1dad82f78ef3f1ff47c83c2e2d",
+      "backend_deployment": "juwxaternmjd0ecyvfr4qftx",
+      "healthy_utc": "2026-12-02T20:02:20Z",
+      "rollout_utc": "2026-12-02T20:02:39Z",
+      "explicit_admin_resume_after_human_pause": true,
+      "uninterrupted_operator_free_run_claimed": false,
+      "new_challenge_delivered_bogota": "2026-12-02T15:03:35-05:00",
+      "mismatched_document_rejected": true,
+      "authentic_matching_document_received_bogota": "2026-12-02T15:05:00-05:00",
+      "document_input_exact_seconds_not_recorded": true,
+      "identity_verified_by_worker": true,
+      "document_type_status": "declared",
+      "plans_delivery_record_bogota": "2026-12-02T15:06:08-05:00",
+      "plans_observed_read": true,
+      "genuine_choice": "Quiero de contado",
+      "genuine_choice_minute_bogota": "2026-12-02T15:06:00-05:00",
+      "mode": "CONTADO",
+      "installment_type": "MATRICULA",
+      "amount_cop": 800000,
+      "confirmed_operations": {
+        "binding": {
+          "count": 1,
+          "http": 200
+        },
+        "assignment": {
+          "count": 1,
+          "http": 200
+        },
+        "order": {
+          "count": 1,
+          "http": 200
+        }
+      },
+      "manual_binding_assignment_emission_or_attachment": false,
+      "registration_repeated": false,
+      "pdf_output_record_bogota": "2026-12-02T15:08:43-05:00",
+      "pdf_outbox_attempts": 1,
+      "pdf_attachments_observed": 1,
+      "delivery_state": "read",
+      "exact_read_timestamp_recorded": false,
+      "owner_confirmed_receipt": true,
+      "test_warning_in_output": true,
+      "writes_off_saved_reread": true,
+      "policy_off_saved_reread": true,
+      "reception_on": true,
+      "gateway_off": true,
+      "chat_final_mode": "human",
+      "payments": 0,
+      "moodle": 0,
+      "production_activated": false,
+      "siie_test_initial_due_date": "2026-12-15",
+      "institutional_campaign_deadline": "2026-12-16",
+      "siie_catalog_deadline_review_required": true,
+      "quoted_reaction_instead_of_choice_open_issue": true,
+      "asr_program_name_interpretation_retest_pending": true,
+      "references_private": true,
+      "final_checks": {
+        "targeted_backend_passed": 323,
+        "seconds": 1.58,
+        "resume_cases_included_not_added": 3,
+        "ruff_e9_f": "passed",
+        "global_suite_green": false,
+        "frontend_runtime_change_in_these_fixes": false
+      }
     }
   }
 }

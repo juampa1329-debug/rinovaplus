@@ -58,5 +58,17 @@
     "p25_closures": "2/8",
     "p26_accepted": "0/8",
     "production_enabled": false
+  },
+  "fresh_ingress_after_recycle_native": {
+    "received_minute_bogota": "2026-12-02T14:18:00-05:00",
+    "exact_seconds_recorded": false,
+    "conversation_uuid_distinct_from_archived": true,
+    "initial_memory_empty": true,
+    "initial_verified_identification_absent": true,
+    "new_registration_and_pdf_in_new_thread": true,
+    "old_flow_or_pdf_reused": false,
+    "old_contact_stays_recoverable": true,
+    "references_private": true,
+    "physical_new_contact_and_identity_row_ids_not_observed_in_ui": true
   }
 }

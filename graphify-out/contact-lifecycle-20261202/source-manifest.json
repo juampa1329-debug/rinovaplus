@@ -3,8 +3,8 @@
   "snapshot_note": "Recoverable CRM deletion; no SIIE mutation or production acceptance.",
   "sources": {
     "artifacts/live/contact-lifecycle-20261202.json": {
-      "sha256": "b15c64686f7df80c003d11be393b3df28caa8d7b51779db216d8182c2a98617c",
-      "lines": 62,
+      "sha256": "286ceb276f5f006a407d6cc17e42b4b9bacef7b53c3b31a6ba6ec83f91227c33",
+      "lines": 74,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_events.py": {
@@ -53,12 +53,12 @@
       "kind": "build_input"
     },
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md": {
-      "sha256": "fb0db33ba45300dff04b59e252ec22734bd6106369e7015f8e7eb15c73e276dd",
-      "lines": 35,
+      "sha256": "d4d87c383763f15aa5451bd61b23c3d48b2afa71528b9d7cb2531295ef031717",
+      "lines": 41,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "8987c281f0ede726681b8d15d70b012f1d2c5c210546c387c10e1c2ff49a4894",
+      "sha256": "057146e8301f9d04a2562893e20b8d89f192d44b1134330ff15fdaf0623943a3",
       "lines": 32,
       "kind": "build_input"
     },
@@ -107,14 +107,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "9b5c9153a103524556791cada9b605a83ea0f33d2318b73fab49f8a9d78f7d3b",
+  "input_fingerprint": "81e6632e58f9bef2955ff67f1e45b67e33bd65f76a1213b42fe25529bc0e4d17",
   "parallel_pair_summary": [],
-  "graph_sha256": "dd0a78233ab6f140f6295a81b293e8fb8c69f907d919a16e6f364e8af2f0c693",
+  "graph_sha256": "1c80587e526637a7afcfe1a2c9dbc6e69d4db4963a8185d064729b4b1211b1ad",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "526b3129d4a6d9673bddc2c1029150ad5b218aa4131101453051f1378268fd87"
+  "query_sha256": "698b023ab6d8c5f175e9edcbb50b5b5017ef20c13d6f9d7398ae3dc363b2d986"
 }

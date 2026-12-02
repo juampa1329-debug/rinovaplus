@@ -32,3 +32,22 @@ Después del desafío entregado, el chat pasó a Humano y se observaron salidas 
 Se reproduce un defecto de la reanudación administrativa explícita anterior a cualquier vínculo financiero: conservaba la clave del desafío emitido bajo el control anterior. Se corrige sólo cuando el motivo es Humano/cambio de historial, ya hay un desafío y no existe prueba aceptada ni flujo financiero. La revisión explícita avanza a un desafío distinto, máximo tres reanudaciones, y conserva las salidas previas. Repetir el webhook no reanuda nada. La identidad sigue exigiendo entrada auténtica posterior al desafío vigente; Humano, cuenta, destinatario, política y leases siguen comprobándose. No se cambian pruebas ni operaciones de un flujo financiero existente.
 
 Tres regresiones de reanudación inicialmente rojas pasan; dos recorren el worker hasta su nueva solicitud de identidad. El conjunto focalizado previo al último ajuste del arnés dio 323 pruebas verdes; Ruff E9/F pasó. No equivale a continuidad nativa ni PDF de este nuevo registro. Falta publicar esta segunda corrección y reanudar el evento existente; no se repite la inscripción.
+
+## Cierre nativo: identidad, contado y PDF por IA
+
+La nueva versión `c31cfbca2f886d1dad82f78ef3f1ff47c83c2e2d` terminó saludable a las **20:02:20 UTC** y completó rollout a las **20:02:39 UTC**. La reanudación administrativa explícita del mismo evento fue necesaria después de Humano; no se repitió el formulario ni se modificaron las salidas anteriores. Por ello este ensayo **no se presenta como una corrida completa sin intervención del operador**. Sí acredita la preparación inicial desde webhook y la continuación automática posterior a la revisión.
+
+El desafío nuevo se entregó a las 15:03 Bogotá. La entrada de ejemplo «CC 123456789» se rechazó por no coincidir con la inscripción, sin revelar el documento esperado. La entrada auténtica correcta de las **15:05** permitió corroborar identidad y guardar la identificación; las opciones quedaron entregadas a las **15:06:08** según el diario. El tipo documental continúa declarado; no se afirma que SIIE lo haya devuelto o verificado.
+
+Aunque se propuso ensayar financiado, llegó la elección auténtica **«Quiero de contado»** a las 15:06. Se respetó esa elección. El diario nativo del trámite nuevo conserva **un vínculo WhatsApp, una asignación y una emisión, cada uno Confirmado / HTTP 200**. La cuota asignada es **MATRICULA por 800.000 pesos**. No se usaron los botones manuales de vínculo, asignación ni emisión.
+
+La IA adjuntó automáticamente un PDF al chat nuevo a las **15:08:43 Bogotá**, con texto de contado y advertencia de Test/no pagar. Se observó un adjunto, **un intento** y estado **Leído** en diagnóstico e Inbox; el titular confirmó recepción. La fecha del registro no se presenta como hora exacta de lectura. Las referencias del evento, trabajo, operaciones y volante se conservan sólo en el protocolo privado. No se volvió a enviar, emitir, asignar ni inscribir después de la confirmación.
+
+Cierre guardado y releído: **escrituras Test OFF, política automática Test OFF, recepción ON, pasarela OFF y chat de prueba Humano**. El permiso específico del trabajo queda conservado pero condicionado por la política revocada. SIIE Producción, pagos y Moodle no se activaron.
+
+## Pendientes separados del resultado
+
+- El catálogo financiero de Test devolvió vencimiento inicial **15 de diciembre de 2026**, mientras la información institucional entregada por el titular fija el 16. SIIE debe revisar su parametrización antes de Producción. Rinova conserva la cotización de su fuente y no cambia localmente sus fechas ni sus importes.
+- El PDF correcto citó una reacción anterior en vez de la elección de contado. Se conserva como incidencia de selección visual de cita; no afecta la elección original verificada, la orden o el importe. Falta su corrección y reensayo específico.
+- La transcripción inicial «Bright Faces» no fue corregida por estos commits. Requiere revisión de interpretación/nombres de programas; no confundirla con el fallo SQL que frenaba la proyección.
+- P25 conserva su campaña **22/32 operaciones observadas y 2/8 cierres**; P26 conserva **0/8 aceptaciones productivas**. Esta prueba recuperada no sustituye las validaciones pendientes ni acredita todos los casos de la bandeja.
