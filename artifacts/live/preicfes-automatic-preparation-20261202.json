@@ -15,7 +15,10 @@
     "financed_initial_installment": true,
     "old_event_adoption_explicit": true,
     "uncertain_posts_replayed": false,
-    "errors_allowlisted_in_diagnostics": true
+    "errors_allowlisted_in_diagnostics": true,
+    "clear_request_forces_tool_when_model_omits_it": true,
+    "voice_pdf_request_requires_attributable_transcript": true,
+    "voice_does_not_choose_plan": true
   },
   "native_pilot": {
     "references_private": true,
@@ -39,8 +42,8 @@
     "manual_assignment_or_order": false
   },
   "checks": {
-    "backend_targeted_passed": 574,
-    "backend_seconds": 2.8,
+    "backend_targeted_passed": 588,
+    "backend_seconds": 2.84,
     "frontend_passed": 22,
     "frontend_files": 4,
     "types": "passed",
@@ -52,7 +55,17 @@
     "external_test_calls": 0,
     "fixture_import_isolation_corrected": true
   },
-  "deployment": { "state": "pending", "main_changed": false },
+  "deployment": {
+    "state": "first deployment healthy; voice-tool correction pending",
+    "commit": "42722cf6675480a928af1e35d77b1a9e130e5ab3",
+    "main_changed": false,
+    "backend_deployment": "euhghm4fgbjvnp8a3f9ekkjb",
+    "backend_healthy_utc": "2026-12-02T17:21:15Z",
+    "backend_rollout_utc": "2026-12-02T17:21:50Z",
+    "frontend_deployment": "6tv5pdeoyyqzvwksdohkbbde",
+    "frontend_state": "Finished / Success",
+    "frontend_duration_seconds": 60
+  },
   "acceptance": {
     "p25_operations_observed": "22/32",
     "p25_closures": "2/8",
@@ -61,5 +74,13 @@
     "policy_live_activated": false,
     "payments": 0,
     "moodle": 0
+  },
+  "voice_retest": {
+    "received_bogota": "2026-12-02T12:26:31-05:00",
+    "generated_by": "openrouter/google/gemini-3.8-flash",
+    "result": "manual-emission text, no financial order or PDF confirmed",
+    "writes_temporarily_reopened_and_closed": true,
+    "exact_transcript_not_exported": true,
+    "local_consumer_fault_reproduced_in_tests": true
   }
 }

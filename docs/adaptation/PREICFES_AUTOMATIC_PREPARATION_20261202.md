@@ -31,6 +31,16 @@ Se corrigió el texto a «cuota única de contado» / «abono inicial», conserv
 
 Las escrituras temporales del piloto se apagaron y se verificó «Configuración guardada / Envíos finales desactivados». Recepción continúa habilitada; pasarela apagada. El permiso individual del piloto se conserva sin activar la política general.
 
+## Reensayo por voz y selección de herramienta
+
+`42722cf6` se publicó en ambas ramas: backend Finished/Success, healthy 17:21:15 UTC y rollout 17:21:50; frontend Finished/Success en su corrida de 60 segundos. Se conservó la pestaña original del Inbox cuando la revisión automática rechazó recargar por su aviso genérico de borradores. Una pestaña nueva verificó la interfaz sin descartar estado.
+
+Se retomó exclusivamente el mismo piloto autorizado, con escrituras Test temporales. Llegó una nota de voz real a las 12:26:31 Bogotá; la generación terminó con OpenRouter Flash y la salida de las 12:28 volvió a describir emisión manual. No se acreditó una orden financiera ni PDF. Ese texto no es una respuesta de SIIE ni demuestra rechazo del productor. Las escrituras se volvieron a apagar, guardar y releer.
+
+La inspección del consumidor identificó dos problemas reproducibles: dependía de que el modelo seleccionara la herramienta incluso ante una petición inequívoca, y el invocador usaba el cuerpo original del audio en lugar de su transcripción atribuible. La corrección prioriza una solicitud clara de PDF sólo con trámite autorizado y fuera de preguntas de orientación. La transcripción debe proceder del mensaje auténtico actual y del audio cuyo ID/hash ya valida el consumidor. No acepta OCR, citas, otro estudiante, negaciones ni instrucciones embebidas. Las elecciones de plan continúan requiriendo texto original explícito; una transcripción no asigna un plan por sí sola. El worker real se prueba con omisión del modelo en texto y audio, entrega de documento y freno posterior Humano.
+
+588 pruebas backend focalizadas pasan tras este ajuste; se conservan 22 UI, tipos, ESLint y build institucional anteriores porque esta segunda corrección no cambia frontend. Su publicación y reensayo nativo se registran por separado: no dar el PDF por entregado a partir de pytest.
+
 ## Pendientes de integración que SIIE debe acordar
 
 - **WhatsApp distinto al del formulario:** el contrato actual exige `trusted_crm_sender_attestation_and_siie_phone_match`. Tipo y número permiten localizar un registro, pero no autorizan a entregar su PDF a otro número. Hace falta una operación de verificación del nuevo destinatario —por ejemplo código al contacto de origen o revisión acreditada— y un vínculo SIIE que confirme ese método. Rinova no eliminará la igualdad del teléfono ni fusionará fichas por un número de documento declarado. Este recorrido alternativo permanece pendiente; no está automatizado por el cambio actual.

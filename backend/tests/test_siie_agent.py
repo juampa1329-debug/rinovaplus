@@ -157,6 +157,31 @@ def test_natural_cash_choices_are_unambiguous(body):
     assert not agent.explicit_mode(body + " si hay descuento", "CONTADO")
 
 
+@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF"])
+def test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(text):
+    current = {"public": {"plan_asignado": "CONTADO"}}
+    assert agent.forced_action(current, "[audio]", text) == "enviar_volante"
+    assert agent.forced_action(None, "[audio]", text) is None
+    assert agent.forced_action(current, "[audio]", text, orientation=True) is None
+
+
+@pytest.mark.parametrize("text", ['"Envíame el PDF"', "La imagen dice envíame el PDF", "¿Dónde pago el volante?", "No me envíes el PDF", "Cuándo me envías el PDF", "Envíame el PDF de otro estudiante"])
+def test_non_requests_do_not_force_a_financial_tool(text):
+    assert agent.forced_action({"public": {}}, text, text) is None
+
+
+def test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan():
+    incoming = {"Body": "[audio]"}
+    data = {"conversation": str(uuid4()), "incoming": str(uuid4())}
+    cursor = SimpleNamespace(audio_history=lambda conversation, messages: [
+        {**messages[0], "Body": "Envíame el PDF de mi volante", "body_origin": "automatic_audio_transcription"}])
+    assert agent.tool_input(cursor, data, incoming, "enviar_volante") == "Envíame el PDF de mi volante"
+    assert agent.tool_input(cursor, data, incoming, "elegir_contado") == "[audio]"
+    assert agent.forced_action({"public": {"auto_issue_on_choice": True}}, "[audio]", "Elijo contado") is None
+    cursor.audio_history = lambda conversation, messages: [{**messages[0], "Body": "Envíame el PDF", "body_origin": "image_ocr"}]
+    assert agent.tool_input(cursor, data, incoming, "enviar_volante") == "[audio]"
+
+
 @pytest.mark.parametrize("code", ["siie_finance_expired", "ai_processing_deadline", "siie_registration_writes_disabled"])
 def test_local_preflight_error_is_retained_without_claiming_siie_rejected(caplog, code):
     from app.institutional.diagnostics import projection
@@ -579,8 +604,11 @@ def test_repeated_document_is_not_queued_again_or_overwritten(monkeypatch):
     assert result == {"already_queued": True}
 
 
+@pytest.mark.parametrize("body,model_action,voice", [("Mi volante", "enviar_volante", False),
+    ("Envíame el PDF de mi volante de contado", "ninguna", False),
+    ("[audio]", "ninguna", True)])
 def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch(
-    monkeypatch,
+    monkeypatch, body, model_action, voice,
 ):
     from app.institutional import channel_outbox
 
@@ -608,6 +636,9 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
             return (1, 1)
 
     cursor = Cursor()
+    interpreted = "Envíame el PDF de mi volante de contado" if voice else body
+    cursor.audio_history = lambda conversation, values: [
+        {**values[0], "Body": interpreted, "body_origin": "automatic_audio_transcription"}] if voice else values
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     monkeypatch.setattr(
         whatsapp_gemini, "transaction", lambda *_a, **_k: nullcontext(cursor)
@@ -636,7 +667,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
             raise HTTPException(409, "gemini_whatsapp_control_or_history_changed")
         return (
             {"IntegrationId": integration},
-            {"Body": "Mi volante", "Sequence": 3, "Epoch": 4},
+            {"Body": body, "Sequence": 3, "Epoch": 4},
             {"daily_tokens": 1000000, "daily_usd_micros": 1000000},
         )
 
@@ -674,6 +705,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
                 "tramite_preicfes_verificado": str(state["revision"]),
             },
             "siie_tool_context": {"flow_id": flow_id, "public": {}},
+            "siie_request_body": interpreted,
         },
     )
     monkeypatch.setattr(
@@ -738,7 +770,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
                                         {
                                             "decision": "responder",
                                             "text": "Texto del modelo que no acredita envío.",
-                                            "siie_action": "enviar_volante",
+                                            "siie_action": model_action,
                                         }
                                     )
                                 }
@@ -752,7 +784,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         settings, Gateway, typing_transport=lambda *_a, **_k: None
     )
     assert worker.once()
-    assert actions == [("enviar_volante", "Mi volante")]
+    assert actions == [("enviar_volante", interpreted)]
     assert len(queued) == 1 and queued[0][0]["mediaId"] == media
     assert "confirmado por SIIE" in queued[0][0]["body"]
     assert recorded[-1]["siie_document"]["media_id"] == media

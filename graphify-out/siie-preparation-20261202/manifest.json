@@ -5,9 +5,9 @@
     "semantic_hash": "7ea73cd5703b40e76e2310be8c7336ab"
   },
   "backend/app/institutional/siie_agent.py": {
-    "mtime": 1796231359.1940305,
-    "ast_hash": "6d57dfa8e3b9631cc7faa595854d7ac1",
-    "semantic_hash": "6d57dfa8e3b9631cc7faa595854d7ac1"
+    "mtime": 1796232858.7085934,
+    "ast_hash": "d877233f7fd602ed4db403d160e9e458",
+    "semantic_hash": "d877233f7fd602ed4db403d160e9e458"
   },
   "backend/app/institutional/siie_preicfes.py": {
     "mtime": 1796229857.7300477,
@@ -25,9 +25,9 @@
     "semantic_hash": "e831d90c75b642ae4cfac446b9aabb15"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796231360.1470308,
-    "ast_hash": "f98b2c08269149788e2599213e407780",
-    "semantic_hash": "f98b2c08269149788e2599213e407780"
+    "mtime": 1796232859.2125926,
+    "ast_hash": "b3c046bbe33021b332b5cf92644a5b64",
+    "semantic_hash": "b3c046bbe33021b332b5cf92644a5b64"
   },
   "backend/app/institutional/channel_workers.py": {
     "mtime": 1796228695.6790013,
@@ -45,9 +45,9 @@
     "semantic_hash": "65a25ad10c39aa9884232cbc529c8a3f"
   },
   "backend/tests/test_siie_agent.py": {
-    "mtime": 1796231519.7803826,
-    "ast_hash": "47befb4b6199d7ebb842ef69e769e65a",
-    "semantic_hash": "47befb4b6199d7ebb842ef69e769e65a"
+    "mtime": 1796232891.5609674,
+    "ast_hash": "788aaa8ee905bd9f910f951720e633be",
+    "semantic_hash": "788aaa8ee905bd9f910f951720e633be"
   },
   "frontend/src/institution/SiieAutomation.tsx": {
     "mtime": 1796231598.180787,
@@ -60,9 +60,9 @@
     "semantic_hash": "8ab399c7b679303bf27f7779d5459155"
   },
   "artifacts/live/preicfes-automatic-preparation-20261202.json": {
-    "mtime": 1796231846.5038848,
-    "ast_hash": "09192872ab48f083ed149d884108fa37",
-    "semantic_hash": "09192872ab48f083ed149d884108fa37"
+    "mtime": 1796232947.7952244,
+    "ast_hash": "69f05ced7f2e48c3b7cb07beb6bdb76f",
+    "semantic_hash": "69f05ced7f2e48c3b7cb07beb6bdb76f"
   },
   "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
     "mtime": 1796231750.827196,
@@ -70,8 +70,8 @@
     "semantic_hash": "c126aef475b82e09074a2f7068b50315"
   },
   "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
-    "mtime": 1796231750.3511963,
-    "ast_hash": "2054341aec8e8996619edcbcbb1560fe",
-    "semantic_hash": "2054341aec8e8996619edcbcbb1560fe"
+    "mtime": 1796232942.865,
+    "ast_hash": "cc4bd87546f070dd17500424b18d77b8",
+    "semantic_hash": "cc4bd87546f070dd17500424b18d77b8"
   }
 }

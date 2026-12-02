@@ -487,6 +487,7 @@ def reply_context(c, settings, data, source_value):
             )
     from app.institutional import siie_agent
     from app.institutional.siie_onboarding import hint
+    result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
     return siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
 
 
@@ -816,12 +817,12 @@ class Worker:
             observations = raw.get("crm_observations", [])
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
-            if grounded.get("siie_tool_context", {}).get("public", {}).get("auto_issue_on_choice") is True:
-                for mode, choice_action in (("FINANCIADO", "elegir_financiado"), ("CONTADO", "elegir_contado")):
-                    if siie_agent.explicit_mode(context["Body"], mode):
-                        raw = {**raw, "siie_action": choice_action, "decision": "responder"}
-                        no_reply = False
             orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
+            forced = siie_agent.forced_action(grounded.get("siie_tool_context"), context["Body"],
+                                               grounded.get("siie_request_body", context["Body"]), orientation)
+            if forced:
+                raw = {**raw, "siie_action": forced, "decision": "responder"}
+                no_reply = False
             requested_action = raw.get("siie_action", "ninguna")
             if orientation and requested_action in siie_agent.ACTIONS:
                 # A bank/procedure question never authorizes a financial action.
@@ -842,7 +843,8 @@ class Worker:
                 try:
                     with transaction(settings, anonymous=True) as c:
                         _, tool_incoming, _ = source(c, settings, integration, data)
-                    outcome = siie_agent.invoke(service, action, tool_incoming["Body"])
+                        tool_body = siie_agent.tool_input(c, data, tool_incoming, action)
+                    outcome = siie_agent.invoke(service, action, tool_body)
                     if outcome.get("pdf"):
                         document = siie_agent.store_pdf(service, outcome)
                         if document.get("already_queued"):

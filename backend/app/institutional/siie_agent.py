@@ -8,6 +8,7 @@ The normal outbox remains the only transport. No registration or payment tool.
 import hashlib
 import json
 import re
+import unicodedata
 from uuid import UUID, uuid5
 
 from fastapi import HTTPException
@@ -172,6 +173,40 @@ def explicit_mode(body, mode):
             text,
         )
     ) and not re.search(opposite, text)
+
+
+def pdf_request(body):
+    text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
+    return bool(re.fullmatch(
+        r"\s*(?:por favor[,!]?\s+)?(?:enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito)\s+"
+        r"(?:(?:el|mi|un)\s+)?(?:pdf(?:\s+de\s+(?:mi|el)|\s+del)?\s+volante(?:\s+de pago)?|volante(?:\s+de pago)?|pdf)"
+        r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[.!\s]*", text))
+
+
+def tool_input(c, data, incoming, action):
+    """Only a verified-media transcript may supply a voice request for a PDF.
+
+    Financial plan choices still require unambiguous original text. Neither
+    image OCR, quoted content nor another message is a tool authorization.
+    """
+    original = incoming["Body"]
+    if action != "enviar_volante":
+        return original
+    interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], [
+        {**incoming, "MessageId": data["incoming"], "Direction": "incoming"}])[0]
+    return interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else original
+
+
+def forced_action(current, original, interpreted, orientation=False):
+    if not current or orientation:
+        return None
+    if pdf_request(interpreted):
+        return "enviar_volante"
+    if current.get("public", {}).get("auto_issue_on_choice") is True:
+        for mode, action in (("CONTADO", "elegir_contado"), ("FINANCIADO", "elegir_financiado")):
+            if explicit_mode(original, mode):
+                return action
+    return None
 
 
 LEGACY_PDF_QUESTION = (
