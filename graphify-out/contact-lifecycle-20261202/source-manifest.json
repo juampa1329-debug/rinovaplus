@@ -8,8 +8,8 @@
       "kind": "semantic"
     },
     "artifacts/live/service-reentry-prices-20261202.json": {
-      "sha256": "a9ba102a69957a0d09bf873cb9b51f6f8d0a7844c6cb7a77f711ed63c460e9d8",
-      "lines": 22,
+      "sha256": "2316341cdd9d58c619147727983ed4edb061de7fbe92908430e1b2f3c66d6af2",
+      "lines": 72,
       "kind": "semantic"
     },
     "backend/app/institutional/automatic_optout.py": {
@@ -103,12 +103,12 @@
       "kind": "semantic"
     },
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
-      "sha256": "d79951586e1b8465103ff1278902b1606f7098733f43e7c2650d33e1230fe3a0",
-      "lines": 32,
+      "sha256": "017a5beeb6d037010afc29be59dd147e6e4ab3fc05f6cd1abc0b57a8e1c785ed",
+      "lines": 49,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "25a291940e2ed947c309b6fe322025917003006748559e7f32e7ba812a1c316b",
+      "sha256": "bb480e5aac11db835c8ff1092cd2503e6cbc7940453cd7e7ec03813a8edb7155",
       "lines": 54,
       "kind": "build_input"
     },
@@ -169,7 +169,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "85901b1fda4caa65b2334f5280da49ef32df7c6c3bff306d14a28884bd242954",
+  "input_fingerprint": "67887b6325196b757eeefb2318813e6869af6bb035b9c84bdf346e38716e5fcf",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
@@ -186,12 +186,12 @@
       ]
     }
   ],
-  "graph_sha256": "5cfe7fa3674396ff6e95b3cff4dab714fcfc2fac684ad27073261ab45e7fcdaf",
+  "graph_sha256": "3f257d1dd2c24e80c5313929bc77a09335a2c0f19d423c089d4cd7a84d87a8b9",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "cfc08cc5209578712f5bd75295c9b3d1310715c22ccd9968d4dd028406951d70"
+  "query_sha256": "b43ab6b59bf9c5f347e067a6f115a2650cba05bcd819b42ab38481a6d705a581"
 }

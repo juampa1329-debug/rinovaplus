@@ -110,13 +110,13 @@
     "semantic_hash": "bdde32a32eae530c539c0975edf39957"
   },
   "artifacts/live/service-reentry-prices-20261202.json": {
-    "mtime": 1796252327.7041554,
-    "ast_hash": "51253f80433c153c94df1d0d2ed56303",
-    "semantic_hash": "51253f80433c153c94df1d0d2ed56303"
+    "mtime": 1796254241.2291262,
+    "ast_hash": "3c8819de7f6eabd08017b14c08886c76",
+    "semantic_hash": "3c8819de7f6eabd08017b14c08886c76"
   },
   "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
-    "mtime": 1796253546.5344272,
-    "ast_hash": "093be42d203648e437e7c97f366a48ab",
-    "semantic_hash": "093be42d203648e437e7c97f366a48ab"
+    "mtime": 1796254241.2281275,
+    "ast_hash": "c4c5fa07f254ee700f8b707450b068e7",
+    "semantic_hash": "c4c5fa07f254ee700f8b707450b068e7"
   }
 }
