@@ -1,6 +1,6 @@
 # P25 · Validación de las APIs SIIE en Test, sin Moodle
 
-Estado: **P25 en curso, corte 1 de diciembre de 2026 a las 18:35 Bogotá. 18/32 operaciones con al menos un caso nativo observado; ninguna fila completamente aceptada; 1/8 criterios de cierre.** Pasaron 397 pruebas aisladas de backend y 33 de interfaz. No se realizaron nuevas escrituras SIIE, pagos ni llamadas Moodle. El [informe de ejecución y pendientes](P25_SIIE_TEAM_HANDOFF.md) distingue fallos, bloqueos y confirmaciones puntuales pendientes. P26 sigue planificada sin activar.
+**Estado vigente: P25 en curso, corte 1 de diciembre de 2026 a las 20:04 Bogotá. 22/32 operaciones con algún caso nativo; ninguna fila completamente aceptada; 2/8 criterios de cierre.** Formulario público/webhook, nueva corroboración/vínculo/planes y alta de aspirante observados. Corrección multipart 20e0bdd desplegada y reensayada; 408 pruebas backend focalizadas pasan. Corrida parcial cerrada con escrituras OFF, pasarela OFF y 44 Humano. [Informe vigente y pendientes](P25_SIIE_TEAM_HANDOFF.md). P26 0/8, sin activar.
 
 ## Fuente y decisiones del titular
 
@@ -17,7 +17,7 @@ El paso a Producción y la automatización para todos los inscritos se reservan 
 | Piloto propio de PRE-ICFES financiado | Formulario, webhook, vínculo revisado, consulta de planes, elección expresa, asignación y emisión por IA, PDF privado enviado una vez y leído; cero pagos | Caso dirigido en Test. Preparación del vínculo y permiso aún revisadas. No habilita a todos los inscritos |
 | Confirmación natural | La afirmación reciente ante la pregunta financiera aceptada continuó hasta el PDF | Una pregunta mayor de quince minutos se renueva; no autoriza usar indefinidamente un sí antiguo |
 | Pruebas focalizadas del agente/adaptador | Servicio, worker, idempotencia, guardas y PDF con transporte simulado comprobados previamente | No se convierten en evidencia nativa de todos los endpoints |
-| Resto de la guía | Contrato y casos preparados en la matriz siguiente | Sin nueva corrida ni porcentaje de éxito atribuible a P25 |
+| Resto de la guía | Lecturas y casos nativos registrados en la matriz estructurada y el informe vigente | La cobertura parcial no acredita todos los positivos y negativos de las 32 operaciones |
 
 El piloto propio vigente está documentado en [el informe del agente](SIIE_AGENT_AUTOMATION_20261201.md) y su [evidencia agregada](../../artifacts/live/siie-agent-automation-20261201.json). Las referencias nominales permanecen privadas. Los antecedentes externos de la guía no se atribuyen a Rinova sin corroboración propia.
 
@@ -64,7 +64,7 @@ Cada fila exige positivo y negativos pertinentes, además de releer el resultado
 | 12 | GET `Api/CRM/v1/Estudiantes.aspx` | 200 | Estado 0 y otros estados; dos páginas verificadas | Filtro inválido; confundir listado con corroboración financiera | Pendiente |
 | 13 | GET `Api/CRM/v1/Estudiante.aspx` | 200 | Matrículas, períodos, ofertas y nulos fieles | Estudiante ajeno o inexistente | Pendiente |
 | 14 | GET `Api/CRM/v1/FiltrosEstudiantes.aspx` | 200 | Filtros por período; preservar estado 0 | Período inválido y cambio de contexto | Pendiente |
-| 22 | POST `Api/CRM/v1/AspiranteRegistro.aspx` | 201 | Alta ficticia única; sin matrícula inferida | Duplicado; contexto cruzado; timeout sin repetir a ciegas | Pendiente |
+| 22 | POST `Api/CRM/v1/AspiranteRegistro.aspx` | 201 | Alta ficticia única; sin matrícula inferida | Duplicado; contexto cruzado; timeout sin repetir a ciegas | Pendiente · positivo nativo tras corrección Rinova; negativos abiertos |
 | 23 | GET `Api/CRM/v1/DocumentosRequeridos.aspx` | 200 | Iniciales/posteriores y reglas de menor verificadas | Estudiante ajeno; marca SQL no equivale a archivo | Pendiente |
 | 24 | POST `Api/CRM/v1/Inscripcion.aspx` | 201 | Once secciones y adjuntos; una inscripción corroborada | Campos/archivo inválidos; contexto cruzado; timeout | Bloqueado por configuración |
 | 25 | POST `Api/CRM/v1/Documentos.aspx` | 201 | Documento posterior asignado y releído | MIME/tamaño/requisito ajeno; archivo distinto en conflicto | Bloqueado por configuración |
@@ -113,6 +113,6 @@ Cada fallo se asigna con evidencia a **SIIE**, **Rinova**, **configuración/ento
 - [ ] 5. Formulario público, adjunto administrativo y webhook verificados dentro del alcance real del emisor.
 - [ ] 6. Planes, asignación, orden, consulta y PDF comprobados; contado/financiado y estado sin pagos.
 - [ ] 7. Negativos, aislamiento, control humano/baja, concurrencia y recuperación sin duplicados acreditados.
-- [ ] 8. Informe final y handoff por responsable entregados; cierre de permisos y pendientes verificado.
+- [x] 8. Informe final y handoff por responsable entregados; cierre de permisos y pendientes verificado.
 
 La cobertura se informa por caso y familia, sin sumar el piloto histórico como una nueva corrida ni ocultar bloqueos dentro de un porcentaje. Concluir P25 no activa P26.

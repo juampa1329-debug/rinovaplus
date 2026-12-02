@@ -1,3 +1,17 @@
+## P25: multipart corregido y reensayado; cierre de corrida parcial — 2026-12-01
+
+20e0bdd publicado trabajo/despliegue, main intacta. Parser ausente python-multipart provocó dos fallos antes de Registration.submit/intención/transporte; no POST SIIE de esos intentos. Dependencia0.0.34 directa/lock y11regresionesHTTP reales: rojas porAssertionError→verdes;408backend focalizadas/RuffE9F/pipcheck pasan, no suiteglobalverde. Venv3.13Windows; Dockerlocal sin daemon. Build realCoolify Python3.12.14 healthy02Dic00:57:31UTC/rollout00:57:38. Mismo borrador aspirante confirmado porSIIE trasfix; consulta documento1fila/cierre/detallecoherente. UI noexponeHTTP delPOST: confirmed exige201 porcontrato, distinto deHTTPfinancieroleídoenlog.
+
+P25:22/32operaciones conalgúncaso nativo,0filas aceptadascompletas,2/8cierres(inventario/informe+limpieza);nofase100%. Formulario públiconuevo1/webhookpropio1/tokenverified200,corroboraciónGET200/vínculoPOST200/planesGET200 nuevos;altaaspirante1. Total3POST SIIE deesta corrida,0asignaciones/órdenes/envíosWhatsApp/pagos/Moodle nuevos. EscriturasOFF guardadas/releídas,recepciónON/pasarelaOFF/44switchHumano checked;grant nuevoP25OFF, grant previo revisado conservadosóloámbitooriginal. Identidadconfirmadaautocompletado/campoopcionallimpiado,sinleercontraseña. No repetir formulariopúbliconioperacionesantiguas.
+
+Pendientes SIIE:ofertaparcialcondiciones/requisitos,gradosmojibake,G2debetarde,cotejoUTCmarcas+3h(nopruebaerrorfirma). PagoEstado200externo→contratodatarechazado sincampo:atribuciónconjuntapendiente. Rinova:consumidoresSeguimientos/diagnósticoseguroyavisoplan yaasignado;fixtures/negativos/contado/documentos/adjuntoadmin/doschats abiertos. AvisoInbox502/503/504sindetail no correlacionado históricamente;lecturaposterior cargósinalerta, no soluciónuniversal ni causaDBinferida. Informe/matriz/roadmap/grafooffline actualizados separadosdememoriaCRM. P26Producción0/8sinactivar;P23/P16/aceptacionesconservadas. SinDDL/seeds/fichas/modelos/correos/apagadoshistóricos.
+
+## P25: formulario Test y webhook recibidos; autenticación pendiente — 2026-12-01
+
+TitularapruebapolíticaficticiaywritestemporalesTest,apagadoobligatorioalfinal,sinMoodle/pagos/P26. Políticaaceptada/unConfirmar→recibonativoSIIEG1/uneventopropioRinova19:08Bogotá,fixture/documento/4IDscoinciden;InscritoenSIIE/Sinpromociones,vínculoporrevisar.19/32operacionesconalgúncasonativo,nofilaaceptadacompleta;sinrepetirinscripción/0asignaciones/0órdenes/0envíosWhatsApp/pagos0/Moodle0. IDs sóloanexoprivado. occurred_at visible3hadelantadofrentearecepción,distintodefirma.
+
+Guardarwritessolicitaautenticaciónreciente;controlmanualentregadoaltitular,faltadevolución/relecturadeswitch. ÚltimoconfirmadoOFF/pasarelaOFF/44Humano;nocontarcierrefinalantesdecomprobartrasautenticación. AvisoInboxserver_temporarily_unavailable correspondeacódigoHTTP502/503/504sindetailenconsumidor;HTTPexacto/causabackendpendientes,notokens/IAinferidos.25pruebasaisladasrecuperaciónlecturaspasanademásde397backend/33UISIIEprevias,sinllamadasexternas. P25encurso/P26sinactivar;informe/matrizactualizados,noservicios/DDL/seeds/fichas/modelos/correos/apagadoshistóricos.
+
 ## P25 iniciada: lecturas, PDF y bloqueos corroborados — 2026-12-01
 
 Corte18:35Bogotá/23:35UTC:18/32operaciones con algún caso nativo observado, ninguna fila completa;1/8cierres(inventario/exclusiones).397backend aisladas/33interfaz pasan, sinsuiteglobalverde/nuevoappbuild;Node22localfrente24declarado. SIIETestbaseconservada/recepciónON/escriturasOFF/pasarelaOFF/44Humano comprobados.2borradores ficticioslocales,0POSTSIIEnuevos/0inscripciones nuevas/0asignaciones/0órdenes/0envíosWhatsApp/pagos0/Moodle0. Formulario públicoG1/PDFNOESDOCUMENTODEIDENTIDAD preparado, política noaceptada/Confirmarnopulsado; confirmacionespuntuales de política y switch temporal solicitadas pendientes, sin tomarlas por concedidas.
@@ -12,8 +26,8 @@ El titular separa la validación de la guía y la futura activación institucion
 
 | Fase | Alcance | Estado y avance real | Documento |
 |---|---|---|---|
-| P25 | Validar 29 rutas / 32 operaciones SIIE en Test, webhook, PDF y negativos; excluir toda inscripción Moodle | En curso; 18/32 con algún caso nativo, 0 filas completas; 1/8 criterios de cierre | [Plan y matriz](adaptation/P25_SIIE_API_VALIDATION.md) |
-| P25 · informe | Registrar lo que funcionó, falló o bloqueó; asignar responsable y entregar ajustes corroborados a SIIE | Corrida documentada: 397 backend/33 UI aisladas; 2 fallos y 8 bloqueos, responsables diferenciados | [Informe para SIIE](adaptation/P25_SIIE_TEAM_HANDOFF.md) |
+| P25 | Validar 29 rutas / 32 operaciones SIIE en Test, webhook, PDF y negativos; excluir toda inscripción Moodle | En curso; 22/32 con algún caso nativo, 0 filas completas; 2/8 criterios de cierre | [Plan y matriz](adaptation/P25_SIIE_API_VALIDATION.md) |
+| P25 · informe | Registrar lo que funcionó, falló o bloqueó; asignar responsable y entregar ajustes corroborados a SIIE | 408 backend/33 UI aisladas; multipart corregido y reensayado; 2 fallos y 8 bloqueos, escrituras OFF | [Informe para SIIE](adaptation/P25_SIIE_TEAM_HANDOFF.md) |
 | P26 | Automatizar preparación de todos los trámites autorizados de PRE-ICFES y pasar a Producción | Planificada, sin implementar/activar; 0/8 criterios | [Plan de Producción](adaptation/P26_PREICFES_PRODUCTION.md) |
 
 La guía no enumera Inscripción Moodle dentro de sus 32 operaciones; la exclusión queda explícita, sin eliminar la inscripción normal CRM/PRE-ICFES. Los POST de pago sólo se contemplan para verificar el circuito cerrado, tras confirmar pasarela apagada: nunca se realizan cobros. La matriz estructurada está en artifacts/live/siie-api-validation-plan-20261201.json.

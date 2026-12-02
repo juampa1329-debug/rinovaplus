@@ -22,7 +22,7 @@
     }
   ],
   "planned_operations": 32,
-  "executed_in_this_phase": 18,
+  "executed_in_this_phase": 22,
   "approved_in_this_phase": 0,
   "failed_in_this_phase": 2,
   "allowed_states": [
@@ -311,11 +311,16 @@
       "positive": "Alta ficticia única; sin matrícula inferida",
       "negative": "Duplicado; contexto cruzado; timeout sin repetir a ciegas",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Tras desplegar 20e0bdd, el mismo borrador se envió una vez desde el panel; quedó Aspirante · Confirmado por SIIE. El cliente sólo confirma POST con HTTP201/status ok/IDs y documento válidos. Relectura del listado por documento devuelve una ficha, paginación cerrada, y detalle coherente en 2027-A/G1/diurna. Los dos fallos anteriores ocurrieron antes del servicio y no llamaron a SIIE. Negativos remotos de duplicado/timeout siguen pendientes.",
+      "evidence_kind": "sitio publicado · envío revisado, recibo persistido y listado/ficha SIIE consultados",
       "executed_at_utc": null,
       "owner": null,
-      "issue": "Borrador de aspirante guardado localmente; escritura espera confirmación puntual del interruptor temporal. Sin POST nuevo a SIIE."
+      "issue": null,
+      "observation_cut_utc": "2026-12-02T01:04:06Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 23,
@@ -401,11 +406,16 @@
       "positive": "Cuatro IDs y documento corresponden al evento",
       "negative": "Uno de los IDs cruzado",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Nueva inscripción pública P25 corroborada: documento y cuatro IDs coinciden con su evento. GET HTTP200, 242 ms; no crea otra inscripción.",
+      "evidence_kind": "sitio publicado · panel nativo Rinova y logs saneados SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
+      "issue": null,
+      "observation_cut_utc": "2026-12-02T00:58:55Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 28,
@@ -416,11 +426,16 @@
       "positive": "Vínculo con evento, remitente y chat auténticos",
       "negative": "Evento/remitente ajenos; revocación; celular compartido",
       "status": "Pendiente",
-      "observed": null,
-      "evidence_kind": null,
+      "observed": "Un vínculo revisado de la nueva inscripción P25 con el chat controlado; POST HTTP200, 280 ms, intención y resultado guardados. No habilita el agente para este nuevo trámite.",
+      "evidence_kind": "sitio publicado · panel nativo Rinova y logs saneados SIIE Test",
       "executed_at_utc": null,
       "owner": null,
-      "issue": "Nueva cobertura P25 pendiente; el antecedente financiado anterior no se recuenta como otra asignación/emisión. No se repiten registros antiguos."
+      "issue": null,
+      "observation_cut_utc": "2026-12-02T00:58:55Z",
+      "case_coverage": {
+        "native_case_observed": true,
+        "all_positive_and_negative_cases_completed": false
+      }
     },
     {
       "number": 29,
@@ -431,12 +446,12 @@
       "positive": "Opciones y revisiones vigentes por modalidad",
       "negative": "Vínculo vencido; canAssign=false; requiresConfiguration=true",
       "status": "Pendiente",
-      "observed": "GET del piloto ya asignado: HTTP200 externo, canAssign=false/requiresConfiguration=false, una opción financiada y una de contado; consumidor rechaza con 409 siie_finance_configuration_required. No se reasignó. Conciliar motivo de no asignable antes de atribuir configuración incorrecta.",
-      "evidence_kind": "sitio publicado · UI y logs saneados",
+      "observed": "Nuevo vínculo sin asignación: HTTP200 válido, opciones de contado y financiado, 281 ms. La lectura anterior del piloto ya asignado permanece como negativo no reasignable; canAssign=false no demuestra falta de configuración.",
+      "evidence_kind": "sitio publicado · panel nativo Rinova y logs saneados SIIE Test",
       "executed_at_utc": null,
       "owner": null,
       "issue": null,
-      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "observation_cut_utc": "2026-12-02T00:58:55Z",
       "case_coverage": {
         "native_case_observed": true,
         "all_positive_and_negative_cases_completed": false
@@ -586,14 +601,14 @@
       "positive": "Una inscripción ficticia y su evento correlacionados",
       "negative": "CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto",
       "status": "Pendiente",
-      "observed": "Fixture público ficticio de G1 preparado; política sin aceptar y Confirmar inscripción sin pulsar. Confirmación puntual solicitada; no nueva inscripción ni nuevo webhook de P25.",
-      "evidence_kind": "preparación / validación local · sin POST SIIE",
+      "observed": "Política aceptada por autorización puntual del titular; Confirmar inscripción accionado una sola vez. SIIE Test mostró recibo de registro G1. Evento propio correlacionado en Rinova con nombre/documento/4 IDs; Inscrito en SIIE/Sin promociones y vínculo por revisar. No repetir inscripción. Negativos remotos aún pendientes.",
+      "evidence_kind": "sitio publicado · formulario y recibo nativos SIIE / recepción Rinova",
       "executed_at_utc": null,
       "owner": null,
       "issue": null,
-      "observation_cut_utc": "2026-12-01T23:35:02Z",
+      "observation_cut_utc": "2026-12-02T00:14:06Z",
       "case_coverage": {
-        "native_case_observed": false,
+        "native_case_observed": true,
         "all_positive_and_negative_cases_completed": false
       }
     },
@@ -618,7 +633,7 @@
       "id": "webhook",
       "status": "Pendiente",
       "scope": "Autenticación, esquema, ACK después de commit, duplicados, secuencia, aislamiento y recuperación",
-      "observed": "Pruebas aisladas y antecedente registrados por separado; nuevo recorrido nativo P25 aún pendiente."
+      "observed": "Un evento del nuevo formulario P25 recibido en modo shared_token verificado, receipt_saved y HTTP200; vínculo CRM revisado, luego corroboración y vínculo financiero nuevos HTTP200. Sin replay ni prueba nueva de duplicado remoto."
     },
     {
       "id": "agent_delivery",
@@ -636,7 +651,7 @@
       "id": "shutdown",
       "status": "Aprobado",
       "scope": "Escrituras y gateway OFF, IA del piloto devuelta a Humano, permiso temporal deshabilitado o excepción revisada documentada",
-      "observed": "No se abrieron escrituras ni nuevos grants. OFF/pasarela OFF/recepción ON; chat de prueba Humano comprobado. Grant anterior autorizado conservado, sin generalizar."
+      "observed": "Configuración guardada y releída: escrituras finales OFF, recepción ON y pasarela OFF. Chat correcto del 44 con switch Control humano checked. Nuevo trámite P25 sin grant del agente; permiso anterior revisado por trámite conservado, sin ampliarlo. Cero pagos y Moodle."
     }
   ],
   "historical_evidence": {
@@ -653,7 +668,7 @@
   "campaign": {
     "started": true,
     "completed": false,
-    "observation_cut_utc": "2026-12-01T23:35:02Z",
+    "observation_cut_utc": "2026-12-02T01:04:06Z",
     "native_operations_with_observations": [
       1,
       2,
@@ -667,37 +682,49 @@
       12,
       13,
       14,
+      22,
       23,
       26,
+      27,
+      28,
       29,
       33,
       34,
-      37
+      37,
+      38
     ],
-    "new_remote_writes": 0,
+    "new_remote_writes": 3,
     "payments": 0,
     "moodle_calls": 0,
     "production_changed": false,
-    "note": "Corte intermedio; política pública y escrituras temporales pendientes de confirmación puntual. No inferir códigos HTTP de lecturas cuyo panel no los expone. Logs directos sólo para plan, estado y PDF.",
+    "note": "Corrida parcial cerrada con escrituras OFF. Un registro público, su webhook, una corroboración y un vínculo financiero, planes válidos, y un alta de aspirante confirmada tras corregir multipart. La consulta de origen devuelve una ficha coincidente. Sin asignación, orden, entrega WhatsApp, pago ni Moodle nuevos. P25 sigue abierta por cobertura y bloqueos; P26 sin activar.",
     "local_fictitious_drafts_created": 2,
-    "new_public_registration_submissions": 0,
-    "new_webhook_events_correlated": 0,
+    "new_public_registration_submissions": 1,
+    "new_webhook_events_correlated": 1,
     "new_assignments": 0,
     "new_orders": 0,
-    "new_whatsapp_sends": 0
+    "new_whatsapp_sends": 0,
+    "confirmation_pending": false,
+    "recent_authentication_pending": false,
+    "new_conversation_bindings": 1,
+    "new_applicant_submissions": 1,
+    "execution_session_closed": true,
+    "rinova_runtime_patch_deployed": true,
+    "siie_production_activated": false
   },
   "counter_semantics": "executed cuenta operaciones con algún caso nativo observado; approved exige todos los positivos y negativos de la fila. Un caso parcial no es aceptación de toda la operación.",
   "closure_criteria": {
-    "accepted": 1,
+    "accepted": 2,
     "total": 8,
     "accepted_numbers": [
-      1
+      1,
+      8
     ],
     "phase_complete": false
   },
   "isolated_checks": {
     "backend": {
-      "passed": 397,
+      "passed": 408,
       "files": [
         "test_siie_api.py",
         "test_siie_catalog.py",
@@ -710,10 +737,12 @@
         "test_siie_proxy_observability.py",
         "test_siie_preicfes_log.py",
         "test_siie_local.py",
-        "test_siie_local_routes.py"
+        "test_siie_local_routes.py",
+        "test_siie_registration_multipart.py"
       ],
-      "seconds": 2.11,
-      "external_calls": 0
+      "seconds": 2.28,
+      "external_calls": 0,
+      "runtime": "CPython3.13.3/Windows en venv aislado; build Docker3.12.14 publicado y reensayo nativo aprobados"
     },
     "frontend": {
       "passed": 33,
@@ -736,15 +765,85 @@
       "code": "siie_form_invalid_fields"
     },
     "global_suite_claimed": false,
-    "new_application_build": false
+    "new_application_build": true,
+    "inbox_recovery": {
+      "passed": 25,
+      "files": [
+        "readCoordinator.test.tsx",
+        "outboundStorageWait.test.tsx"
+      ],
+      "seconds": 2.11,
+      "external_calls": 0,
+      "note": "Comprobaciones del código de cliente; no atribuyen la causa del aviso nativo a una petición/HTTP concretos."
+    },
+    "multipart_regression": {
+      "red": "11 fallos por el mismo AssertionError de parser ausente antes de instalar la dependencia",
+      "green": 11,
+      "version": "python-multipart==0.0.34",
+      "dependency_changes": 1,
+      "real_http_multipart": true,
+      "external_calls": 0,
+      "guards": [
+        "comando único válido",
+        "ruta submit/documents",
+        "tipo y cabecera PDF",
+        "tipos duplicados",
+        "tamaño máximo"
+      ],
+      "test_environment_setup": "El entorno aislado inicial carecía de pglast/tzdata para otras pruebas; añadidas las mismas versiones de utilidades existentes, sin modificar lock productivo por ellas."
+    }
   },
   "safety_at_cut": {
-    "siie_writes_enabled": false,
+    "last_confirmed_siie_writes_enabled": false,
     "gateway_enabled": false,
     "webhook_reception_enabled": true,
     "pilot_human_control": true,
     "new_grants": 0,
     "prior_reviewed_scope_preserved": true,
-    "public_policy_accepted": false
+    "public_policy_accepted": true,
+    "temporary_writes_authorized": true,
+    "recent_authentication_pending": false,
+    "current_toggle_after_user_takeover_not_reread": false,
+    "new_p25_agent_grant_enabled": false,
+    "observation_cut_utc": "2026-12-02T01:04:06Z",
+    "prior_grant_exception": "Se conserva sólo el permiso revisado del piloto anterior, con chat en Humano y escrituras OFF; no se extendió al registro P25."
+  },
+  "checkpoints": [
+    {
+      "cut_utc": "2026-12-01T23:35:02Z",
+      "native_operations_observed": 18,
+      "new_public_registration_submissions": 0,
+      "note": "Primer corte publicado en 8744124; sin escrituras SIIE nuevas."
+    },
+    {
+      "cut_utc": "2026-12-02T00:14:06Z",
+      "native_operations_observed": 19,
+      "new_public_registration_submissions": 1,
+      "note": "Segundo corte histórico: registro público/webhook confirmados; autenticación todavía pendiente en ese momento."
+    }
+  ],
+  "inbox_notice_check": {
+    "observed": true,
+    "message_code": "server_temporarily_unavailable",
+    "implementation_mapping": "HTTP 502/503/504 sin detail reconocible",
+    "exact_live_http": null,
+    "backend_root_cause": null,
+    "status": "Pendiente de correlación del registro del servidor",
+    "no_replay_of_mutations": true,
+    "fresh_read": "Consulta nativa posterior cargó lista/hilo sin el aviso; no reproduce ni atribuye la causa histórica. Se observaron lecturas lentas DB, sin correlación con el error anterior."
+  },
+  "application_fix": {
+    "commit": "20e0bddaeb6b8da32e077613a0cd85c492fd84cc",
+    "scope": "Una dependencia runtime explícita y 11 pruebas del parser HTTP real; sin relajar identidad, revisión, archivos o escrituras.",
+    "native_error_utc": "2026-12-02T00:41:38Z",
+    "route": "/api/institution/siie-registration/drafts/{identity}/submit",
+    "stage": "request.form, antes de Registration.submit",
+    "deploy_id": "2cfidz6flbzscqwntpuypaiy",
+    "deploy_state": "Finished/healthy/rolling update completed",
+    "local_docker_build": "No ejecutado: daemon Docker local no disponible.",
+    "native_retest": "Mismo borrador confirmado por SIIE; listado por documento con una ficha y detalle coherente. No repetición del formulario público ni de inscripción/asignación/orden anteriores.",
+    "healthy_at_utc": "2026-12-02T00:57:31Z",
+    "rollout_completed_at_utc": "2026-12-02T00:57:38Z",
+    "native_http_observation": "La UI no expone el status del POST aceptado; confirmed exige HTTP201 por el consumidor vigente. Se distingue de los HTTP200 financieros leídos directamente en log."
   }
 }

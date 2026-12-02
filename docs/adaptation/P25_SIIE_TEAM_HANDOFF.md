@@ -1,5 +1,73 @@
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
+## Corte vigente · 1 de diciembre de 2026, 20:04 Bogotá
+
+**P25 sigue en curso: 22/32 operaciones con algún caso nativo observado, ninguna fila completamente aceptada y 2/8 criterios de cierre.** Se completó esta corrida parcial y se cerraron sus escrituras; no equivale a aprobar toda la guía. **SIIE permanece en Test y P26 sigue 0/8, sin activar.** Se desplegó una corrección puntual del backend de Rinova para poder continuar la prueba.
+
+### Qué pasó en esta continuación
+
+| Caso | Resultado corroborado | Alcance |
+|---|---|---|
+| Formulario público G1 y webhook | Una inscripción ficticia, un evento propio correlacionado; `token_verified`, `receipt_saved` y HTTP200 a las 00:08:25 UTC, 53 ms de servicio | Un positivo en modo `shared_token`; no acredita HMAC, duplicado remoto ni todos los negativos |
+| Corroboración de la nueva inscripción | GET HTTP200 a las 00:37:42 UTC; documento y cuatro IDs coinciden con su evento | No crea otro registro |
+| Vínculo WhatsApp nuevo | Un POST HTTP200 a las 00:38:21 UTC; intención y resultado guardados, chat de prueba revisado | No concede gestión automática al nuevo trámite |
+| Planes del vínculo nuevo | GET HTTP200 a las 00:38:33 UTC; una opción de contado y una financiada utilizables | No hubo elección nueva atribuible, asignación ni emisión en esta corrida |
+| Alta de aspirante desde Rinova | Mismo borrador ficticio confirmado tras corregir el parser; búsqueda por su documento devuelve **una ficha**, sin más páginas, con detalle G1/diurna/2027-A coherente | Alta de aspirante; no se presenta como inscripción ni matrícula. El consumidor exige HTTP201 para confirmar; la UI no expone ese HTTP del POST |
+| Relectura del PDF del piloto anterior | Descarga y validación del archivo existente, HTTP200 | No otra orden ni otro envío al 44; el financiado automático anterior se conserva como antecedente |
+| Cierre | Configuración guardada y releída: escrituras OFF, recepción ON, pasarela OFF; 44 en Humano | Nuevo trámite P25 sin permiso del agente; grant revisado del piloto anterior conservado sólo para su ámbito |
+
+**Conteos de la corrida P25:** un POST del formulario público, un POST de vínculo financiero y un POST de alta de aspirante. Cero nuevas asignaciones, órdenes, envíos WhatsApp, pagos o llamadas Moodle. Los dos errores previos del alta no alcanzaron el servicio ni el transporte externo; no se reintentó ningún POST incierto. Referencias nominales/PDF permanecen en el protocolo privado.
+
+### P25-R01 · Fallo de formulario corregido en Rinova
+
+El backend fallaba en `siie_registration.py`, `request.form`, antes de `Registration.submit`: `AssertionError: The python-multipart library must be installed to use form parsing`. La imagen se construía desde `backend/requirements.lock`, que no incluía esa dependencia. **Este fallo era de Rinova, no de SIIE ni de la contraseña.** La autenticación reciente pudo completarse con el autocompletado del navegador, limpiando el campo opcional, sin leer ni copiar la clave.
+
+Se añadió únicamente `python-multipart==0.0.34` a las dependencias directas y al lock. Versión cotejada en [PyPI oficial](https://pypi.org/project/python-multipart/0.0.34/). No se modificaron los controles de identidad, revisión, tamaño, duplicados o tipos de archivo, ni el contrato de envío.
+
+Se incorporaron **11 regresiones HTTP multipart reales**: comando sin adjuntos, PDF en las dos rutas, comando/partes inválidos, PDF falso, tipo duplicado y límite de tamaño. Antes de instalar la dependencia, las 11 fallaron con el mismo AssertionError; después pasaron. La regresión focalizada completa dio **408 backend aprobadas**; Ruff E9/F y coherencia de paquetes también pasaron. Son pruebas aisladas, sin DB/proveedor real. El nuevo venv Windows inicialmente necesitó las utilidades de prueba `pglast` y `tzdata` ya usadas por el proyecto; no se agregaron por ello al lock productivo.
+
+Commit **20e0bdd**, publicado en trabajo y despliegue; main conservada. Coolify construyó la imagen real de Python3.12.14, `healthy` a las **00:57:31 UTC**, rollout completo **00:57:38 UTC**. No se pudo ejecutar Docker local porque su daemon no estaba disponible; no se atribuye el build remoto a una compilación local. El reensayo posterior de la misma alta y su relectura nativa confirmaron el arreglo.
+
+### Pendientes vigentes por responsable
+
+| Responsable | Pendiente concreto | Cómo reensayar |
+|---|---|---|
+| SIIE · P25-S01 | Completar `commercial.financial_plans[783].conditions` y `commercial.requirements` de la oferta comercial G1 | Sólo GET de la misma oferta; verificar completa y cotizable, conservando un fixture parcial |
+| SIIE · P25-S02 | Corregir doble codificación de grados `10Â°`/`11Â°` y otras etiquetas; esos grados exceden el máximo de 3 caracteres | Recuperar catálogo limpio y continuar el borrador CRM completo con su valor oficial |
+| SIIE · P25-S03 | G2 público aparece de mañana; la información aprobada es sábado **1–6 p. m.** | GET de grupos y revisión de pantalla; no repetir inscripción |
+| SIIE · P25-S04 | Cotejar UTC de `generated_at` comercial y `occurred_at` del nuevo evento, aproximadamente 3 h adelantados en esta prueba | Comparar marcas con reloj UTC de cada consulta; no inferir error de firma ni ampliar su tolerancia |
+| Conjunto · P25-J01 | PagoEstado devuelve HTTP200 externo pero Rinova rechaza el contrato en etapa `data`; todavía no hay campo exacto atribuible | Mismo GET y una ruta/código seguro del validador, sin valores personales. No realizar pagos |
+| Rinova | Implementar consumidores revisados de POST/PUT Seguimientos; diagnóstico de campos de formularios y PagoEstado; mensaje específico para plan ya no asignable | Pruebas aisladas y luego recorrido Test acotado; no relajar guardas para conseguir positivos |
+| Ejecución conjunta | Inscripción CRM completa y documento posterior, adjunto administrativo con sesión, historial con filas, negativos remotos, dos chats, contado y nuevos pasos financieros | Fixtures y accesos propios; elección auténtica nueva para el trámite nuevo. No reutilizar asignaciones, órdenes ni elecciones de otros pilotos |
+
+Los HTTP200 de planes del **nuevo vínculo sin asignación** fueron válidos. El rechazo de planes del **piloto ya asignado** debe conservarse como caso distinto: `canAssign=false` con `requiresConfiguration=false` no demuestra una configuración financiera incorrecta de SIIE. El texto genérico de Rinova requiere mejora.
+
+### Comprobación separada · aviso «El servidor tardó demasiado»
+
+El código de interfaz asigna ese aviso a HTTP502/503/504 sin un `detail` reconocible. **No se recuperó la petición exacta que produjo el aviso histórico ni su causa raíz.** Una lectura posterior del Inbox sí cargó listado y chat sin alerta. Se vieron lecturas DB lentas, pero no se correlacionaron con aquel fallo. No confundirlo con el AssertionError del formulario, ni afirmar que todos los tiempos de espera estén corregidos. Las 25 pruebas aisladas de recuperación de lecturas y las 33 de interfaz SIIE anteriores siguen registradas; no se declara la suite global verde.
+
+### Cierre y siguiente paso
+
+Quedan aceptados sólo el inventario/exclusiones y el informe con cierre de permisos de esta corrida (**criterios 1 y 8**). Los demás siguen abiertos por la cobertura indicada. No se cambió SIIE_BASE_URL a Producción, no se copiaron IDs o cotizaciones de Test a Producción y no se alteraron precios, fechas, fichas académicas, modelos o consentimiento de contactos para obtener resultados. Este corte supersede los estados pendientes de autenticación, ausencia de webhook, vínculo y alta de los cortes históricos siguientes; conserva sus observaciones y errores originales.
+
+## Cortes anteriores conservados como histórico
+
+## Segundo corte · formulario y webhook confirmados
+
+**1 de diciembre de 2026, 19:14 Bogotá / 2 de diciembre, 00:14 UTC.** El titular autorizó aceptar la política del formulario ficticio y habilitar escrituras sólo durante P25 Test, con cierre obligatorio al terminar. Se aceptó la política y se envió el formulario público **una sola vez**. SIIE mostró «Tu inscripción fue registrada» para G1; Rinova recibió su evento propio y se cotejaron el fixture, documento y cuatro IDs. La proyección quedó **Inscrito en SIIE · Sin promociones / Vínculo por revisar**. Las referencias exactas quedan en el protocolo privado. No repetir esa inscripción.
+
+La cobertura pasa a **19/32 operaciones con al menos un caso nativo**, sin aceptación completa de una fila. No hubo nueva asignación, emisión, envío WhatsApp, pago ni Moodle. El nuevo `occurred_at` se muestra unas tres horas por delante de la hora de recepción; añadirlo al cotejo UTC P25-S04, sin atribuirlo al timestamp o autenticación del encabezado.
+
+Al guardar la habilitación temporal, Rinova pidió **autenticación reciente**. Se entregó el control al titular para completarla; falta devolverlo y releer la configuración. La última configuración observada era escrituras OFF/pasarela OFF y chat del 44 Humano. No dar por guardado el switch ni por cumplido el cierre final hasta comprobarlo tras esa autenticación.
+
+### Consulta adicional · aviso de servidor
+
+En el Inbox se observó «El servidor tardó demasiado o no pudo completar la consulta». El consumidor asigna ese texto a `server_temporarily_unavailable`: respuesta HTTP502/503/504 sin un `detail` reconocible. **La captura no identifica el HTTP exacto ni su causa raíz.** Falta correlación con el registro backend/proxy; no se atribuye a Gemini, saldo o SIIE. La autenticación pendiente y el aviso de lectura son condiciones distintas.
+
+Pasaron además **25 pruebas aisladas de recuperación de lecturas** (`readCoordinator` y `outboundStorageWait`): límites de reintento, coalescencia y protección de mutaciones. No hubo llamadas externas. No usar este resultado para afirmar que la disponibilidad o latencia productiva quedó resuelta.
+
+## Primer corte conservado · 18:35 Bogotá
+
 Corte de ejecución: **1 de diciembre de 2026, 18:35 Bogotá / 23:35 UTC**. P25 está en curso: **18 de las 32 operaciones tienen al menos un caso observado contra Test**, sin que esto apruebe todos sus positivos y negativos. Pasaron **397 pruebas aisladas de backend y 33 de interfaz**. Quedan pruebas de escritura, negativos remotos y fixtures pendientes; no declarar la fase completa.
 
 SIIE Test se mantuvo en `https://siieplus.online/SIIEWebPlusTest/`. No se hicieron pagos, llamadas Moodle, nuevas asignaciones, emisiones ni envíos WhatsApp. Se guardaron dos borradores locales ficticios; el formulario público nuevo quedó preparado, con la política sin aceptar y **sin pulsar Confirmar inscripción**. Las confirmaciones puntuales para aceptar esa política y habilitar temporalmente escrituras siguen pendientes. Escrituras finales OFF, recepción ON, pasarela OFF y chat de prueba en Humano comprobados.

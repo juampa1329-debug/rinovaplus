@@ -3,8 +3,8 @@
   "snapshot_note": "Test-report and plan provenance; not an independent execution, CRM memory or production activation.",
   "sources": {
     "artifacts/live/siie-api-validation-plan-20261201.json": {
-      "sha256": "9064e20634df79ca7666c28a26d3ba9f0ae1111f846a68afe3dd8cfb2927f91e",
-      "lines": 750,
+      "sha256": "a97b62b5791199fea03e605539ad5fea7911d078daa0a213e61724d55ddc7f81",
+      "lines": 849,
       "kind": "semantic"
     },
     "backend/tools/conversation_continuity_graph.py": {
@@ -13,13 +13,13 @@
       "kind": "build_input"
     },
     "docs/adaptation/P25_SIIE_API_VALIDATION.md": {
-      "sha256": "699366a7808b665bb766bc9b68a5a4498a53bf7cea841fe11d941ddeb38e5eac",
+      "sha256": "e84dbae40f9f8fbbc624bcee8e420eceb34ed2ba386b9678db2a98a610adbd8f",
       "lines": 118,
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "8d641d27e1a13658b18dce1a2e80002019c96523468fcb674ddb2ef8ef72690f",
-      "lines": 95,
+      "sha256": "d242b2598289d686e3bcf9b71569f36d0a1d579a1c1614820b40d13f85c93167",
+      "lines": 163,
       "kind": "semantic"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
@@ -28,7 +28,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261201-03.json": {
-      "sha256": "a42cb35f27a6e5a3dc423db089c5bb23ac134374429c6e116a3b3b44e1c4e812",
+      "sha256": "74624ae6d7fcdb2a50058db8e3002ed264706bdbcd22313016712d7b4b488013",
       "lines": 88,
       "kind": "build_input"
     }
@@ -66,14 +66,14 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "11ac20b171023aedcd5a013939aaf5e45f3aeba587f35f967574c018c0e827be",
+  "input_fingerprint": "4f22c9934be77923f07f3597e5af1aa0cc220ab81e02d079aac69fb68bcc1ab5",
   "parallel_pair_summary": [],
-  "graph_sha256": "3ff1cd693a13f6792f51c93a1f20f2a306a9334a71ca4643977d6196dce421c6",
+  "graph_sha256": "bad7cf837feec631a396ae56bfe6aeceee913cc4762e7135beed0057c1301faf",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "efe15869d50983dd33420e96062a1a62fb37aff32596ab8b0ce1a26c7ff8bc74"
+  "query_sha256": "7fbd3ca74ec307d1b94fc988d6dc8067d3441ae4b84939078495d79463dc9e81"
 }
