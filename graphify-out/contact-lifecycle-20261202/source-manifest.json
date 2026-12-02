@@ -48,7 +48,7 @@
       "kind": "code"
     },
     "backend/app/institutional/sales_context.py": {
-      "sha256": "5fd0982b0719de90fa8281217657938e5048bbebce58376278b2e4124b6a92de",
+      "sha256": "abde1f8306e5c8e4d517a5123abf61cd71772785bc2da3644da923d8ddf7cf0c",
       "lines": 164,
       "kind": "code"
     },
@@ -83,8 +83,8 @@
       "kind": "code"
     },
     "backend/tests/test_current_interest_prices.py": {
-      "sha256": "29cc466efc920f869ddd9bc738d448244e562b2e55ca22eb1af81065c503a3e0",
-      "lines": 185,
+      "sha256": "584177ccb3e03c1edd53a4a250adf783b9f64c66476c6ced6ecacfef16a0b7ff",
+      "lines": 195,
       "kind": "code"
     },
     "backend/tests/test_service_resumption.py": {
@@ -103,12 +103,12 @@
       "kind": "semantic"
     },
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
-      "sha256": "5ff299e9fcae86e8f97edf48b8d50ff3017fd35c019fdbab6921f171d30ece38",
-      "lines": 28,
+      "sha256": "d79951586e1b8465103ff1278902b1606f7098733f43e7c2650d33e1230fe3a0",
+      "lines": 32,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "ee27a6413f9555b4bfd45bba5f4cf79935a538ff4dbcf1a9115d6f259ebb8b3a",
+      "sha256": "25a291940e2ed947c309b6fe322025917003006748559e7f32e7ba812a1c316b",
       "lines": 54,
       "kind": "build_input"
     },
@@ -149,13 +149,13 @@
     "code_sources": 20,
     "semantic_nodes": 4,
     "semantic_edges": 0,
-    "ast_nodes": 253,
-    "ast_edges": 813,
+    "ast_nodes": 254,
+    "ast_edges": 816,
     "literal_code_references": 0,
-    "raw_edges": 813,
-    "nodes": 257,
-    "edges": 594,
-    "communities": 16
+    "raw_edges": 816,
+    "nodes": 258,
+    "edges": 597,
+    "communities": 15
   },
   "integrity_counts": {
     "excluded_dangling_edges": 218,
@@ -169,7 +169,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "7dba9d3600cd2564b0beb7834684b8526073ca751ef8fc96000a84dbf5d81b04",
+  "input_fingerprint": "85901b1fda4caa65b2334f5280da49ef32df7c6c3bff306d14a28884bd242954",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
@@ -186,12 +186,12 @@
       ]
     }
   ],
-  "graph_sha256": "34cb064260ef618b1bcdc595c77507001bbe27a5f4a730615ed465a4c49fc38b",
+  "graph_sha256": "5cfe7fa3674396ff6e95b3cff4dab714fcfc2fac684ad27073261ab45e7fcdaf",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "a90c8b3160108795954a53e6f72dd5b6f3cb1f544a4d19146b5818683d5973b3"
+  "query_sha256": "cfc08cc5209578712f5bd75295c9b3d1310715c22ccd9968d4dd028406951d70"
 }

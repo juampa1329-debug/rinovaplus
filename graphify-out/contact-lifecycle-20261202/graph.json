@@ -17,7 +17,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "service_resumption.py"
     },
@@ -29,7 +29,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_canonical",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "canonical()"
     },
@@ -41,7 +41,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_after_suppression",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "after_suppression()"
     },
@@ -53,7 +53,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_active_sql",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "active_sql()"
     },
@@ -65,7 +65,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_allowed",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "allowed()"
     },
@@ -77,7 +77,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_contact_active",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "contact_active()"
     },
@@ -89,7 +89,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_close_unrequested",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "close_unrequested()"
     },
@@ -101,7 +101,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_receive",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "receive()"
     },
@@ -113,7 +113,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_resume_pending",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "resume_pending()"
     },
@@ -124,7 +124,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_rationale_1",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "customer-initiated service after suppression; never renews marketing consent."
     },
@@ -135,7 +135,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_rationale_13",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "fixed sql fragments only; a newer stop in any linked channel wins."
     },
@@ -146,7 +146,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_rationale_30",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "a persisted, routed incoming request, on this conversation and identity."
     },
@@ -157,7 +157,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_rationale_67",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "complete old closures without creating a new stop over resumed service."
     },
@@ -168,7 +168,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "backend_app_institutional_service_resumption_rationale_137",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "inspect at most eight recent closed chats, recover at most one request. bound..."
     },
@@ -179,8 +179,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "sales_context.py"
     },
     {
@@ -191,8 +191,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_matches",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "matches()"
     },
     {
@@ -203,8 +203,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_interest",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "interest()"
     },
     {
@@ -215,8 +215,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_history",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "history()"
     },
     {
@@ -227,8 +227,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_catalog_data",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "catalog_data()"
     },
     {
@@ -239,7 +239,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_configure",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "configure()"
     },
@@ -250,8 +250,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_sales_context_rationale_1",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "commercial interest routing, separate from a confirmed academic context."
     },
     {
@@ -261,8 +261,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "grounded_replies.py"
     },
     {
@@ -273,8 +273,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies_redact",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "redact()"
     },
     {
@@ -285,8 +285,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies_context",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "context()"
     },
     {
@@ -297,8 +297,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies_request_body",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "request_body()"
     },
     {
@@ -309,8 +309,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies_parse",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "parse()"
     },
     {
@@ -320,8 +320,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_grounded_replies_rationale_1",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "bounded, versioned context shared by automatic and suggested social replies."
     },
     {
@@ -331,7 +331,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "automatic_optout.py"
     },
@@ -343,7 +343,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_supported",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "supported()"
     },
@@ -355,7 +355,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_receive",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "receive()"
     },
@@ -368,7 +368,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_reconciler",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "reconciler"
     },
@@ -380,7 +380,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_reconciler_init",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": ".__init__()"
     },
@@ -392,7 +392,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_reconciler_once",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": ".once()"
     },
@@ -403,7 +403,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_rationale_1",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "immediate canonical suppression from attributable customer input, without llm..."
     },
@@ -414,7 +414,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "backend_app_institutional_automatic_optout_rationale_64",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "drain old authenticated opt-outs one at a time; one idle scan per minute."
     },
@@ -425,7 +425,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "contact_preference.py"
     },
@@ -438,7 +438,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_nocontactwrite",
-      "community": 10,
+      "community": 9,
       "community_name": "Preferencias y exclusiones",
       "norm_label": "nocontactwrite"
     },
@@ -449,7 +449,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_py_strict",
-      "community": 10,
+      "community": 9,
       "community_name": "Preferencias y exclusiones",
       "norm_label": "strict"
     },
@@ -460,7 +460,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_py_field_validator",
-      "community": 10,
+      "community": 9,
       "community_name": "Preferencias y exclusiones",
       "norm_label": "field_validator"
     },
@@ -472,7 +472,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_nocontactwrite_reason_text",
-      "community": 10,
+      "community": 9,
       "community_name": "Preferencias y exclusiones",
       "norm_label": ".reason_text()"
     },
@@ -484,7 +484,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_nocontactwrite_explicit_confirmation",
-      "community": 10,
+      "community": 9,
       "community_name": "Preferencias y exclusiones",
       "norm_label": ".explicit_confirmation()"
     },
@@ -496,7 +496,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_record_no_contact",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "record_no_contact()"
     },
@@ -508,7 +508,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_apply_no_contact",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "apply_no_contact()"
     },
@@ -520,7 +520,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_blocked",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "blocked()"
     },
@@ -532,7 +532,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_blocked_contacts",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "blocked_contacts()"
     },
@@ -544,7 +544,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_suppression_query",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "suppression_query()"
     },
@@ -556,7 +556,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_install",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "install()"
     },
@@ -568,7 +568,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_no_contact_list",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "no_contact_list()"
     },
@@ -579,7 +579,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_rationale_1",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "canonical no-contact status and explicit operator-confirmed opt-out."
     },
@@ -590,7 +590,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_rationale_54",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "apply one request to all verified canonical identities, never guessed matches...."
     },
@@ -601,7 +601,7 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_rationale_118",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "one canonical suppression set for broadcast preview and dispatch."
     },
@@ -612,7 +612,7 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_rationale_124",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "shared authority for audience exclusion and already-recorded closure."
     },
@@ -623,7 +623,7 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "backend_app_institutional_contact_preference_rationale_171",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "a live list over persisted requests; never writes a tag or grants consent."
     },
@@ -634,7 +634,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "whatsapp_gemini.py"
     },
@@ -646,7 +646,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_configured_account",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "configured_account()"
     },
@@ -658,7 +658,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_available",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "available()"
     },
@@ -670,7 +670,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_schedule",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "schedule()"
     },
@@ -682,8 +682,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_source",
-      "community": 6,
-      "community_name": "whatsapp gemini.py",
+      "community": 2,
+      "community_name": "primary()",
       "norm_label": "source()"
     },
     {
@@ -694,7 +694,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_model_config",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "model_config()"
     },
@@ -706,7 +706,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_projection_model_binding",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "projection_model_binding()"
     },
@@ -718,8 +718,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
-      "community": 6,
-      "community_name": "whatsapp gemini.py",
+      "community": 7,
+      "community_name": "channel outbox.py",
       "norm_label": "dispatch_authorized()"
     },
     {
@@ -730,7 +730,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_reply_context",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "reply_context()"
     },
@@ -742,7 +742,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_finish",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "finish()"
     },
@@ -755,7 +755,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_worker",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "worker"
     },
@@ -767,7 +767,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_worker_init",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": ".__init__()"
     },
@@ -779,7 +779,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_worker_once",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": ".once()"
     },
@@ -790,7 +790,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_rationale_1",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "messaging replies using the selected engines and institutional send queues...."
     },
@@ -801,7 +801,7 @@
       "source_location": "L313",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_rationale_313",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "refresh only our crm routing evidence under the same write transaction. saving..."
     },
@@ -812,7 +812,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_service_resumption.py"
     },
@@ -824,7 +824,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_fixture",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "fixture()"
     },
@@ -836,7 +836,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_new_customer_message_reopens_once_preserving_consent_and_control",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_new_customer_message_reopens_once_preserving_consent_and_control()"
     },
@@ -847,7 +847,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_py_parametrize",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "parametrize"
     },
@@ -859,7 +859,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_stop_open_ordinary_closure_and_unattributed_input_do_not_reopen",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_stop_open_ordinary_closure_and_unattributed_input_do_not_reopen()"
     },
@@ -871,7 +871,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_reopening_requires_live_routed_source_after_latest_canonical_stop",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_reopening_requires_live_routed_source_after_latest_canonical_stop()"
     },
@@ -883,7 +883,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request()"
     },
@@ -895,7 +895,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop()"
     },
@@ -907,7 +907,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_historical_closure_preserves_resumed_sibling_and_uncertain_jobs",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_historical_closure_preserves_resumed_sibling_and_uncertain_jobs()"
     },
@@ -919,7 +919,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_ingress_reopens_before_schedule_only_for_new_request",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_ingress_reopens_before_schedule_only_for_new_request()"
     },
@@ -931,7 +931,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_followup_stays_held_even_when_service_is_allowed",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_followup_stays_held_even_when_service_is_allowed()"
     },
@@ -943,7 +943,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_service_resumption_test_pending_recovery_uses_only_fresh_unworked_native_request",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "test_pending_recovery_uses_only_fresh_unworked_native_request()"
     },
@@ -954,9 +954,21 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_current_interest_prices.py"
+    },
+    {
+      "label": "test_generic_first_step_in_campaign_is_not_a_preschool_program_reference()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
+      "norm_label": "test_generic_first_step_in_campaign_is_not_a_preschool_program_reference()"
     },
     {
       "label": "parametrize",
@@ -965,104 +977,104 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_py_parametrize",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "parametrize"
     },
     {
       "label": "test_crm_interest_recovers_short_question_without_overriding_change_or_reset()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L18",
+      "source_location": "L28",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_crm_interest_recovers_short_question_without_overriding_change_or_reset()"
     },
     {
       "label": "test_campaign_button_retrieves_current_candidate_family_not_old_advertisement()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L60",
+      "source_location": "L70",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_campaign_button_retrieves_current_candidate_family_not_old_advertisement()"
     },
     {
       "label": "test_unresolved_campaign_fallback_and_public_isolation()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L99",
+      "source_location": "L109",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_unresolved_campaign_fallback_and_public_isolation()"
     },
     {
       "label": "test_accepting_assistant_payment_offer_keeps_prices()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L117",
+      "source_location": "L127",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_accepting_assistant_payment_offer_keeps_prices",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_accepting_assistant_payment_offer_keeps_prices()"
     },
     {
       "label": "test_payment_rules_reach_general_and_specialists_without_inventing_bank_details()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L128",
+      "source_location": "L138",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_payment_rules_reach_general_and_specialists_without_inventing_bank_details()"
     },
     {
       "label": "test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L137",
+      "source_location": "L147",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre()"
     },
     {
       "label": "test_agent_preview_deduplicates_only_exact_shared_policies()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L151",
+      "source_location": "L161",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_agent_preview_deduplicates_only_exact_shared_policies",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_agent_preview_deduplicates_only_exact_shared_policies()"
     },
     {
       "label": "test_conversation_preview_carries_server_candidates_without_fabricating_customer_history()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L161",
+      "source_location": "L171",
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "test_conversation_preview_carries_server_candidates_without_fabricating_customer_history()"
     },
     {
@@ -1072,8 +1084,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_current_interest_prices_rationale_1",
-      "community": 5,
-      "community_name": "test current interest prices.py",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "campaign buttons must resolve reviewed prices without assigning enrollment."
     },
     {
@@ -1083,7 +1095,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_contactpreference",
-      "community": 11,
+      "community": 10,
       "community_name": "ContactPreference.test.tsx",
       "norm_label": "contactpreference.tsx"
     },
@@ -1095,7 +1107,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_contactpreference_contactpreference",
-      "community": 11,
+      "community": 10,
       "community_name": "ContactPreference.test.tsx",
       "norm_label": "contactpreference()"
     },
@@ -1106,7 +1118,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_contactpreference_test",
-      "community": 11,
+      "community": 10,
       "community_name": "ContactPreference.test.tsx",
       "norm_label": "contactpreference.test.tsx"
     },
@@ -1117,7 +1129,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "frontend_src_institution_contactpreference_test_mock",
-      "community": 11,
+      "community": 10,
       "community_name": "ContactPreference.test.tsx",
       "norm_label": "mock"
     },
@@ -1365,7 +1377,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "channel_events.py"
     },
@@ -1377,7 +1389,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_valid_external",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "valid_external()"
     },
@@ -1389,7 +1401,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_replyable_message",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "replyable_message()"
     },
@@ -1401,7 +1413,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_whatsapp_reply_text",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "whatsapp_reply_text()"
     },
@@ -1413,7 +1425,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_bounded_provider",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "bounded_provider()"
     },
@@ -1425,7 +1437,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_event",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "event()"
     },
@@ -1437,7 +1449,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_whatsapp_profile_names",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "whatsapp_profile_names()"
     },
@@ -1449,7 +1461,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_normalize",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "normalize()"
     },
@@ -1461,8 +1473,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_stage",
-      "community": 2,
-      "community_name": "Eventos y recibos entrantes",
+      "community": 1,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "stage()"
     },
     {
@@ -1473,7 +1485,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_create_contact",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "create_contact()"
     },
@@ -1485,7 +1497,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_message_time",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "message_time()"
     },
@@ -1497,7 +1509,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_incoming",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "incoming()"
     },
@@ -1509,7 +1521,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_delivery",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "delivery()"
     },
@@ -1521,7 +1533,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_project",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "project()"
     },
@@ -1534,7 +1546,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_eventworker",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "eventworker"
     },
@@ -1546,7 +1558,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_eventworker_init",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": ".__init__()"
     },
@@ -1558,7 +1570,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_eventworker_once",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": ".once()"
     },
@@ -1570,7 +1582,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_eventworker_project_once",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": ".project_once()"
     },
@@ -1581,7 +1593,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_rationale_1",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "pure provider normalization and transactional c10-to-crm projections."
     },
@@ -1592,7 +1604,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_rationale_38",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "schedule inspected audio as well as text; the worker waits for download. this..."
     },
@@ -1603,7 +1615,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_events_rationale_76",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "provider button titles are customer text, never executable payloads."
     },
@@ -1614,7 +1626,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "channel_outbox.py"
     },
@@ -1626,7 +1638,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_enqueue",
-      "community": 6,
+      "community": 1,
       "community_name": "whatsapp gemini.py",
       "norm_label": "enqueue()"
     },
@@ -1638,7 +1650,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_actor_allowed",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "actor_allowed()"
     },
@@ -1650,7 +1662,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_ready",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "ready()"
     },
@@ -1662,7 +1674,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_reserve",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "reserve()"
     },
@@ -1674,7 +1686,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_increment_reservation",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "increment_reservation()"
     },
@@ -1687,7 +1699,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "dispatcher"
     },
@@ -1699,7 +1711,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_init",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": ".__init__()"
     },
@@ -1711,7 +1723,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_frontier",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": ".frontier()"
     },
@@ -1723,7 +1735,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_dispatcher_once",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": ".once()"
     },
@@ -1735,7 +1747,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_mark_sending",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "mark_sending()"
     },
@@ -1746,7 +1758,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_channel_outbox_rationale_1",
-      "community": 8,
+      "community": 7,
       "community_name": "channel outbox.py",
       "norm_label": "single operational outbox, exact account ownership and uncertain-effect fencing."
     },
@@ -1757,7 +1769,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "meta_history.py"
     },
@@ -1769,7 +1781,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_project",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "project()"
     },
@@ -1781,7 +1793,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_private_accepted",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "private_accepted()"
     },
@@ -1793,7 +1805,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_echo",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "echo()"
     },
@@ -1806,7 +1818,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_sync",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "sync"
     },
@@ -1817,7 +1829,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_py_strict",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "strict"
     },
@@ -1829,7 +1841,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_install",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "install()"
     },
@@ -1840,7 +1852,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_meta_history_rationale_1",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "project confirmed meta outgoing messages without sending or opening a reply..."
     },
@@ -1851,7 +1863,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "whatsapp_aliases.py"
     },
@@ -1875,7 +1887,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases_context_keys",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "context_keys()"
     },
@@ -1887,7 +1899,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases_reviewed_person",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "reviewed_person()"
     },
@@ -1899,7 +1911,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases_select",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "select()"
     },
@@ -1910,7 +1922,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases_rationale_1",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "resolve authenticated aliases within an identical or explicitly reviewed person."
     },
@@ -1921,7 +1933,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_aliases_rationale_36",
-      "community": 2,
+      "community": 3,
       "community_name": "Eventos y recibos entrantes",
       "norm_label": "an active operator merge is authority; phone/name similarity never is...."
     },
@@ -1932,7 +1944,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_workspace",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "workspace.py"
     },
@@ -1944,7 +1956,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_rows",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "rows()"
     },
@@ -1957,7 +1969,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_command",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "command"
     },
@@ -1968,7 +1980,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_py_strict",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "strict"
     },
@@ -1981,7 +1993,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_contactwrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "contactwrite"
     },
@@ -1992,7 +2004,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "model_validator",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "model_validator"
     },
@@ -2004,7 +2016,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_contactwrite_sql_lengths",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".sql_lengths()"
     },
@@ -2017,7 +2029,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_conversationwrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "conversationwrite"
     },
@@ -2029,7 +2041,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_conversationwrite_observed_read",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".observed_read()"
     },
@@ -2042,7 +2054,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_controlwrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "controlwrite"
     },
@@ -2055,7 +2067,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_conversationread",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "conversationread"
     },
@@ -2068,7 +2080,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_messagewrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "messagewrite"
     },
@@ -2079,7 +2091,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_py_field_validator",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "field_validator"
     },
@@ -2091,7 +2103,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_messagewrite_nonblank",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".nonblank()"
     },
@@ -2104,7 +2116,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_notewrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "notewrite"
     },
@@ -2116,7 +2128,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_notewrite_nonblank",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".nonblank()"
     },
@@ -2129,7 +2141,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_taskwrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "taskwrite"
     },
@@ -2141,7 +2153,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_taskwrite_validate_values",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".validate_values()"
     },
@@ -2154,7 +2166,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_mergewrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "mergewrite"
     },
@@ -2166,7 +2178,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_mergewrite_explicit",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": ".explicit()"
     },
@@ -2179,7 +2191,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_manualwrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "manualwrite"
     },
@@ -2192,7 +2204,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_policywrite",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "policywrite"
     },
@@ -2204,7 +2216,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_primary",
-      "community": 1,
+      "community": 2,
       "community_name": "primary()",
       "norm_label": "primary()"
     },
@@ -2216,7 +2228,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_members",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "members()"
     },
@@ -2228,7 +2240,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_read_contact",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "read_contact()"
     },
@@ -2240,7 +2252,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_page_changed",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "page_changed()"
     },
@@ -2252,7 +2264,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_revision",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "revision()"
     },
@@ -2264,7 +2276,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_active_user",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "active_user()"
     },
@@ -2276,7 +2288,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_risk_projection",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "risk_projection()"
     },
@@ -2288,7 +2300,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_risk",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "risk()"
     },
@@ -2300,7 +2312,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_sla_join",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "sla_join()"
     },
@@ -2313,7 +2325,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": "workspace"
     },
@@ -2325,7 +2337,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_conversation_risk",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".conversation_risk()"
     },
@@ -2337,7 +2349,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_populate_inbox_risk",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".populate_inbox_risk()"
     },
@@ -2349,7 +2361,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_populate_preview_senders",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".populate_preview_senders()"
     },
@@ -2361,7 +2373,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_inbox_channel_expression",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".inbox_channel_expression()"
     },
@@ -2373,7 +2385,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_inbox_comment_columns",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".inbox_comment_columns()"
     },
@@ -2385,7 +2397,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_inbox_outreach_columns",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".inbox_outreach_columns()"
     },
@@ -2397,7 +2409,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_inbox_account_columns",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".inbox_account_columns()"
     },
@@ -2409,7 +2421,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_init",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".__init__()"
     },
@@ -2421,7 +2433,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_transaction",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".transaction()"
     },
@@ -2433,7 +2445,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_read",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".read()"
     },
@@ -2445,7 +2457,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_directory",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".directory()"
     },
@@ -2457,7 +2469,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_policy",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".policy()"
     },
@@ -2469,7 +2481,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_listing",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".listing()"
     },
@@ -2481,7 +2493,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_detail",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".detail()"
     },
@@ -2493,7 +2505,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_messages",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".messages()"
     },
@@ -2505,7 +2517,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_exists",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".exists()"
     },
@@ -2517,7 +2529,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_tasks",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".tasks()"
     },
@@ -2529,7 +2541,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_groups",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".groups()"
     },
@@ -2541,7 +2553,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_activity",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".activity()"
     },
@@ -2553,7 +2565,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_notes",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".notes()"
     },
@@ -2565,7 +2577,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_write",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".write()"
     },
@@ -2577,7 +2589,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_workspace_apply",
-      "community": 3,
+      "community": 4,
       "community_name": "Workspace",
       "norm_label": ".apply()"
     },
@@ -2589,8 +2601,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_install",
-      "community": 3,
-      "community_name": "Workspace",
+      "community": 5,
+      "community_name": "workspace.py",
       "norm_label": "install()"
     },
     {
@@ -2600,7 +2612,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_rationale_1",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "p3 sql workspace: bounded reads, current authority, reversible identity groups."
     },
@@ -2611,7 +2623,7 @@
       "source_location": "L277",
       "_origin": "ast",
       "id": "backend_app_institutional_workspace_rationale_277",
-      "community": 4,
+      "community": 5,
       "community_name": "workspace.py",
       "norm_label": "a recorded rule result is usable only for the same current inputs and day."
     },
@@ -2704,7 +2716,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_contact_lifecycle_store",
-      "community": 7,
+      "community": 6,
       "community_name": "test service resumption.py",
       "norm_label": "store()"
     },
@@ -2917,7 +2929,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "contactdeletion.tsx"
     },
@@ -2930,7 +2942,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_review",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "review"
     },
@@ -2942,7 +2954,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_contactdeletion",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "contactdeletion()"
     },
@@ -2954,7 +2966,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_deletedcontacts",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "deletedcontacts()"
     },
@@ -2966,7 +2978,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_trash",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "trash()"
     },
@@ -2977,7 +2989,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_test",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "contactdeletion.test.tsx"
     },
@@ -2988,7 +3000,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_test_mock",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "mock"
     },
@@ -2999,7 +3011,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "frontend_src_institution_contactdeletion_test_review",
-      "community": 9,
+      "community": 8,
       "community_name": "ContactDeletion.test.tsx",
       "norm_label": "review"
     },
@@ -3008,10 +3020,10 @@
       "source_file": "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# Atenci\u00f3n reabierta y precios en consultas cortas \u2014 2 de diciembre de 2026\n\n## Problemas corroborados\n\nUna consulta \u00abcual es el valor\u00bb complet\u00f3 su generaci\u00f3n y entreg\u00f3 dos salidas sin el precio. La vista nativa de contexto devolv\u00eda 17 fuentes sin ficha de programa; a\u00f1adir PRE-ICFES devolv\u00eda 18 con su ficha. El inter\u00e9s ya exist\u00eda en CRM, pero los \u00faltimos mensajes entrantes no nombraban el programa y la derivaci\u00f3n no lo recuperaba. La indicaci\u00f3n provisional de enviar volante al d\u00eda siguiente termin\u00f3 sustituyendo la respuesta de precios.\n\nOtro contacto hab\u00eda pedido no recibir mensajes y ten\u00eda una baja can\u00f3nica y chat cerrado. Nuevas consultas aut\u00e9nticas llegaron despu\u00e9s, pero el cierre y la guarda de baja detuvieron la atenci\u00f3n. Los casos nominales y referencias permanecen s\u00f3lo en el protocolo privado local.\n\n## Cambios\n\n- Recuperar el inter\u00e9s actual del contacto can\u00f3nico de CRM s\u00f3lo si no hay inter\u00e9s reciente detectado, aclaraci\u00f3n pendiente, orientaci\u00f3n de masterclass o reinicio deliberado del contexto. Es una pista informativa contrastada con programas y alias del cat\u00e1logo revisado; no una asignaci\u00f3n acad\u00e9mica ni autorizaci\u00f3n financiera. Una correcci\u00f3n expl\u00edcita del cliente conserva prioridad. En preguntas de precio, la tarifa vigente debe responderse aunque ya haya llenado el formulario; el aviso sobre cu\u00e1ndo llega el volante no la sustituye.\n- Una nueva consulta externa atribuible, posterior a la \u00faltima baja can\u00f3nica y de menos de 24 horas, puede reabrir la conversaci\u00f3n. Se conserva ControlMode: Humano no cambia a IA por esta funci\u00f3n. El permiso de atenci\u00f3n queda ligado a instituci\u00f3n, cuenta, identidad, conversaci\u00f3n y mensaje, y no se escribe ning\u00fan consentimiento promocional.\n- Los mensajes de texto, botones, audio e imagen que entran por las rutas existentes pueden reanudar atenci\u00f3n. No los ecos, reacciones, ediciones, mensajes hist\u00f3ricos importados o contactos eliminados. Una baja nueva en cualquier identidad vinculada vuelve a invalidar el permiso y cerrar los chats por el mecanismo existente.\n- La recuperaci\u00f3n de pendientes preselecciona hasta ocho chats cerrados recientes y revisa la baja y la procedencia de cada candidato por separado; recupera como m\u00e1ximo una consulta sin operaci\u00f3n IA previa por barrido, dentro del ciclo existente de mantenimiento de bajas, con pausa de un minuto. No reintenta generaciones fallidas ni salidas inciertas y no toca mensajes antiguos. Respeta Humano y el interruptor de IA/canal.\n- Completar cierres viejos ya no crea otra baja global que invalide un chat hermano reabierto. S\u00f3lo cierra las conversaciones sin solicitud v\u00e1lida y cancela trabajos a\u00fan en cola de esas conversaciones. Los env\u00edos inciertos o iniciados quedan intactos.\n- La ficha distingue atenci\u00f3n reabierta de exclusi\u00f3n de campa\u00f1as y seguimientos. La baja can\u00f3nica, la audiencia promocional, la revocaci\u00f3n del consentimiento y los flujos detenidos se conservan.\n\n## Atenci\u00f3n urgente y pruebas\n\nSe envi\u00f3 una sola respuesta revisada de precios al caso PRE-ICFES: contado 800.000 pesos hasta el 16 de diciembre de 2026; financiado 880.000, abono 220.000 y tres cuotas de 220.000. La salida nativa qued\u00f3 Entregado a las 17:40 Bogot\u00e1 y el control original IA fue restaurado. No se repiti\u00f3 formulario ni se gener\u00f3 volante.\n\n494 pruebas backend focalizadas y 7 de interfaz pasan; tambi\u00e9n tipos, ESLint modificado y build institucional. Incluyen bajas, reapertura, recuperaci\u00f3n de una entrada sin operaci\u00f3n, exclusi\u00f3n de seguimiento, SQL traducido y validado con parser PostgreSQL, medios de entrada, reinicio de contexto, cambio expl\u00edcito de programa, Humano y eliminaci\u00f3n recuperable. La primera ejecuci\u00f3n detect\u00f3 una traducci\u00f3n inv\u00e1lida de NOT LIKE: se reemplaz\u00f3 por comparaci\u00f3n de prefijo, sin cambiar el traductor global. Se ajustaron dos fixtures de consultas existentes (estado de conversaci\u00f3n y mapa de tablas operativo); no reglas productivas ajenas. Node local22 frente24 declarado; build real Coolify pendiente en este corte. Aviso hist\u00f3rico de tama\u00f1o de bundle permanece. No es suite global verde ni una prueba de integraci\u00f3n sobre PostgreSQL aislado.\n\nPendiente publicar y verificar nativamente: contexto de consulta corta incluye ficha vigente; atenci\u00f3n del caso con baja queda Abierta/IA sin autorizaci\u00f3n promocional y recibe respuesta una sola vez. No afirmar esa aceptaci\u00f3n antes de observarla. No DDL, seeds, claves, modelos, tarifas, pagos o SIIE writes modificados. P25/P26 y dem\u00e1s aceptaciones conservadas. Grafo offline separado de memoria CRM. Sin correos ni apagados hist\u00f3ricos.\n\n## Ajuste de la recuperaci\u00f3n observado durante despliegue\n\nEl primer backend `e7732fb5` registr\u00f3 SQLSTATE57014 en `resume_pending:140`, agotando aproximadamente8segundos en una consulta global que combinaba selecci\u00f3n y supresi\u00f3n can\u00f3nica. No se cont\u00f3 como reapertura aceptada. Se acot\u00f3 la preselecci\u00f3n a8candidatos recientes, sin unir all\u00ed el historial de bajas ni los eventos nativos; cada origen se coteja por MessageId/identidad antes de escribir. Se preservan Humano, baja posterior real, eliminaci\u00f3n y ausencia de operaci\u00f3n previa. La marca hist\u00f3rica `recorded_no_contact_recovery` con autoridad `existing_persisted_no_contact` no se considera una baja nueva del cliente durante coexistencia de versiones; la solicitud original y las bajas nuevas siguen vigentes. No se modifica la exclusi\u00f3n promocional. 494regresiones vuelven a pasar; publicaci\u00f3n del ajuste y prueba nativa pendientes en este corte.\n",
+      "rationale": "# Atenci\u00f3n reabierta y precios en consultas cortas \u2014 2 de diciembre de 2026\n\n## Problemas corroborados\n\nUna consulta \u00abcual es el valor\u00bb complet\u00f3 su generaci\u00f3n y entreg\u00f3 dos salidas sin el precio. La vista nativa de contexto devolv\u00eda 17 fuentes sin ficha de programa; a\u00f1adir PRE-ICFES devolv\u00eda 18 con su ficha. El inter\u00e9s ya exist\u00eda en CRM, pero los \u00faltimos mensajes entrantes no nombraban el programa y la derivaci\u00f3n no lo recuperaba. La indicaci\u00f3n provisional de enviar volante al d\u00eda siguiente termin\u00f3 sustituyendo la respuesta de precios.\n\nOtro contacto hab\u00eda pedido no recibir mensajes y ten\u00eda una baja can\u00f3nica y chat cerrado. Nuevas consultas aut\u00e9nticas llegaron despu\u00e9s, pero el cierre y la guarda de baja detuvieron la atenci\u00f3n. Los casos nominales y referencias permanecen s\u00f3lo en el protocolo privado local.\n\n## Cambios\n\n- Recuperar el inter\u00e9s actual del contacto can\u00f3nico de CRM s\u00f3lo si no hay inter\u00e9s reciente detectado, aclaraci\u00f3n pendiente, orientaci\u00f3n de masterclass o reinicio deliberado del contexto. Es una pista informativa contrastada con programas y alias del cat\u00e1logo revisado; no una asignaci\u00f3n acad\u00e9mica ni autorizaci\u00f3n financiera. Una correcci\u00f3n expl\u00edcita del cliente conserva prioridad. En preguntas de precio, la tarifa vigente debe responderse aunque ya haya llenado el formulario; el aviso sobre cu\u00e1ndo llega el volante no la sustituye.\n- Una nueva consulta externa atribuible, posterior a la \u00faltima baja can\u00f3nica y de menos de 24 horas, puede reabrir la conversaci\u00f3n. Se conserva ControlMode: Humano no cambia a IA por esta funci\u00f3n. El permiso de atenci\u00f3n queda ligado a instituci\u00f3n, cuenta, identidad, conversaci\u00f3n y mensaje, y no se escribe ning\u00fan consentimiento promocional.\n- Los mensajes de texto, botones, audio e imagen que entran por las rutas existentes pueden reanudar atenci\u00f3n. No los ecos, reacciones, ediciones, mensajes hist\u00f3ricos importados o contactos eliminados. Una baja nueva en cualquier identidad vinculada vuelve a invalidar el permiso y cerrar los chats por el mecanismo existente.\n- La recuperaci\u00f3n de pendientes preselecciona hasta ocho chats cerrados recientes y revisa la baja y la procedencia de cada candidato por separado; recupera como m\u00e1ximo una consulta sin operaci\u00f3n IA previa por barrido, dentro del ciclo existente de mantenimiento de bajas, con pausa de un minuto. No reintenta generaciones fallidas ni salidas inciertas y no toca mensajes antiguos. Respeta Humano y el interruptor de IA/canal.\n- Completar cierres viejos ya no crea otra baja global que invalide un chat hermano reabierto. S\u00f3lo cierra las conversaciones sin solicitud v\u00e1lida y cancela trabajos a\u00fan en cola de esas conversaciones. Los env\u00edos inciertos o iniciados quedan intactos.\n- La ficha distingue atenci\u00f3n reabierta de exclusi\u00f3n de campa\u00f1as y seguimientos. La baja can\u00f3nica, la audiencia promocional, la revocaci\u00f3n del consentimiento y los flujos detenidos se conservan.\n\n## Atenci\u00f3n urgente y pruebas\n\nSe envi\u00f3 una sola respuesta revisada de precios al caso PRE-ICFES: contado 800.000 pesos hasta el 16 de diciembre de 2026; financiado 880.000, abono 220.000 y tres cuotas de 220.000. La salida nativa qued\u00f3 Entregado a las 17:40 Bogot\u00e1 y el control original IA fue restaurado. No se repiti\u00f3 formulario ni se gener\u00f3 volante.\n\n494 pruebas backend focalizadas y 7 de interfaz pasan; tambi\u00e9n tipos, ESLint modificado y build institucional. Incluyen bajas, reapertura, recuperaci\u00f3n de una entrada sin operaci\u00f3n, exclusi\u00f3n de seguimiento, SQL traducido y validado con parser PostgreSQL, medios de entrada, reinicio de contexto, cambio expl\u00edcito de programa, Humano y eliminaci\u00f3n recuperable. La primera ejecuci\u00f3n detect\u00f3 una traducci\u00f3n inv\u00e1lida de NOT LIKE: se reemplaz\u00f3 por comparaci\u00f3n de prefijo, sin cambiar el traductor global. Se ajustaron dos fixtures de consultas existentes (estado de conversaci\u00f3n y mapa de tablas operativo); no reglas productivas ajenas. Node local22 frente24 declarado; build real Coolify pendiente en este corte. Aviso hist\u00f3rico de tama\u00f1o de bundle permanece. No es suite global verde ni una prueba de integraci\u00f3n sobre PostgreSQL aislado.\n\nPendiente publicar y verificar nativamente: contexto de consulta corta incluye ficha vigente; atenci\u00f3n del caso con baja queda Abierta/IA sin autorizaci\u00f3n promocional y recibe respuesta una sola vez. No afirmar esa aceptaci\u00f3n antes de observarla. No DDL, seeds, claves, modelos, tarifas, pagos o SIIE writes modificados. P25/P26 y dem\u00e1s aceptaciones conservadas. Grafo offline separado de memoria CRM. Sin correos ni apagados hist\u00f3ricos.\n\n## Ajuste de la recuperaci\u00f3n observado durante despliegue\n\nEl primer backend `e7732fb5` registr\u00f3 SQLSTATE57014 en `resume_pending:140`, agotando aproximadamente8segundos en una consulta global que combinaba selecci\u00f3n y supresi\u00f3n can\u00f3nica. No se cont\u00f3 como reapertura aceptada. Se acot\u00f3 la preselecci\u00f3n a8candidatos recientes, sin unir all\u00ed el historial de bajas ni los eventos nativos; cada origen se coteja por MessageId/identidad antes de escribir. Se preservan Humano, baja posterior real, eliminaci\u00f3n y ausencia de operaci\u00f3n previa. La marca hist\u00f3rica `recorded_no_contact_recovery` con autoridad `existing_persisted_no_contact` no se considera una baja nueva del cliente durante coexistencia de versiones; la solicitud original y las bajas nuevas siguen vigentes. No se modifica la exclusi\u00f3n promocional. 494regresiones vuelven a pasar; publicaci\u00f3n del ajuste y prueba nativa pendientes en este corte.\n\n## Referente publicitario gen\u00e9rico\n\nEl primer turno nativo reabierto fue entregado en3partes, pero mezcl\u00f3 Primera Infancia con Gastronom\u00eda. Se reprodujo localmente que \u00abprimer paso\u00bb se parec\u00eda difusamente a \u00abprimera\u00bb y activaba ese programa; no era evidencia de un inter\u00e9s declarado. Se agreg\u00f3 \u00abprimer\u00bb a palabras gen\u00e9ricas de enrutamiento, manteniendo \u00abprimera infancia\u00bb y \u00abpreescolar\u00bb expl\u00edcitos. El contacto respondi\u00f3 que s\u00f3lo quer\u00eda Gastronom\u00eda y recibi\u00f3 una aclaraci\u00f3n manual distinta con las tres opciones de su ficha, Entregado; despu\u00e9s se restaur\u00f3 IA. 495pruebas backend focalizadas pasan con esta regresi\u00f3n. No se afirma otro turno autom\u00e1tico posterior al arreglo de la frase.\n",
       "_origin": "semantic",
       "id": "contact_lifecycle_0",
-      "community": 12,
+      "community": 11,
       "community_name": "SERVICE REENTRY PRICES 20261202.md",
       "norm_label": "service_reentry_prices_20261202.md"
     },
@@ -3023,7 +3035,7 @@
       "rationale": "{\n  \"date\": \"2026-12-02\",\n  \"scope\": \"service_reentry_and_price_context\",\n  \"backend_passed\": 494,\n  \"frontend_passed\": 7,\n  \"global_suite_green\": false,\n  \"native\": {\n    \"price_correction\": \"delivered\",\n    \"price_message_count\": 1,\n    \"price_sent_bogota\": \"2026-12-02T17:40:00-05:00\",\n    \"original_ai_restored\": true,\n    \"short_question_retrieval_after_deployment\": \"pending\",\n    \"reentry_active\": \"pending\",\n    \"reentry_reply\": \"pending\"\n  },\n  \"marketing_consent_changed\": false,\n  \"campaigns_reactivated\": false,\n  \"ddl\": false,\n  \"payments\": 0,\n  \"deployment\": \"pending\",\n  \"private_identifiers_included\": false\n}\n",
       "_origin": "semantic",
       "id": "contact_lifecycle_1",
-      "community": 13,
+      "community": 12,
       "community_name": "service-reentry-prices-20261202.json",
       "norm_label": "service-reentry-prices-20261202.json"
     },
@@ -3035,7 +3047,7 @@
       "rationale": "# Eliminaci\u00f3n recuperable de contactos y reutilizaci\u00f3n de n\u00fameros\n\nSolicitud del titular: eliminar contactos del CRM, como el participante de pruebas, con contrase\u00f1a de administrador para reutilizar su n\u00famero. Afecta contactos y conversaciones; no elimina cuentas de acceso de Rinova ni registros acad\u00e9micos de SIIE.\n\n## Comportamiento\n\n- Ficha CRM \u2192 **Eliminar contacto** \u2192 revisi\u00f3n de la persona, conversaciones e identidades \u2192 confirmaci\u00f3n expl\u00edcita \u2192 contrase\u00f1a de la cuenta administradora. La contrase\u00f1a se valida en el flujo de autenticaci\u00f3n existente; no se a\u00f1ade al comando ni al historial. La sesi\u00f3n debe haberse confirmado despu\u00e9s de emitir esa revisi\u00f3n concreta, aunque ya tuviera autenticaci\u00f3n reciente.\n- S\u00f3lo propietario y administrador. Comprobaci\u00f3n en servidor adem\u00e1s de ocultar el control. Revisi\u00f3n firmada, ligada a actor, instituci\u00f3n, contacto y huella de datos, mensajes y control; caduca en cinco minutos. Una actividad concurrente obliga a revisar otra vez.\n- Eliminaci\u00f3n l\u00f3gica recuperable: se oculta la ficha del CRM y del Inbox, cierra sus conversaciones en Humano, incrementa sus fronteras de autorizaci\u00f3n y cancela \u00fanicamente env\u00edos no iniciados. Un env\u00edo en curso o una operaci\u00f3n financiera conocida pendiente bloquean la eliminaci\u00f3n hasta aclarar su resultado.\n- Se retiran las rutas activas del contacto y se libera su tel\u00e9fono. La siguiente entrada aut\u00e9ntica obtiene otro contacto, conversaci\u00f3n e identidad de canal. No hereda memoria, elecci\u00f3n de plan, autorizaci\u00f3n financiera ni consentimiento comercial. Los eventos atrasados y las importaciones anteriores a la eliminaci\u00f3n se conservan en su generaci\u00f3n original, incluidos alias autenticados de WhatsApp y reutilizaciones sucesivas.\n- Mensajes, archivos, recibos del proveedor, asignaciones, \u00f3rdenes y referencias financieras mantienen sus identificadores originales. La copia de recuperaci\u00f3n y las referencias de rutas se cifran en el almac\u00e9n institucional existente. No hay DDL, purga f\u00edsica, borrado SIIE, pago ni reasignaci\u00f3n acad\u00e9mica.\n- **No contactar prevalece**: se oculta la ficha, pero se conservan tel\u00e9fono/rutas y la baja; ese n\u00famero no se libera para evadir la solicitud. Unificar fichas requiere resolver primero la unificaci\u00f3n activa. Las identidades de la integraci\u00f3n antigua requieren revisi\u00f3n/migraci\u00f3n antes de liberar rutas.\n- CRM \u2192 **Papelera de contactos** permite restaurar. Si otra ficha ya ocupa el n\u00famero o la identidad, se conserva la papelera y no se mezclan historiales. La restauraci\u00f3n conserva Humano/cierre y no reactiva campa\u00f1as ni herramientas financieras.\n\n## Evidencia local\n\n551 comprobaciones backend focalizadas y 9 de interfaz pasan. Incluyen 28 casos del nuevo ciclo: permisos negativos, confirmaci\u00f3n no coercible, contrase\u00f1a posterior a revisi\u00f3n, revisi\u00f3n alterada/vencida/de otro actor, cambio de mensaje o tel\u00e9fono, aislamiento institucional, env\u00edo en curso, conciliaci\u00f3n financiera, baja, repetici\u00f3n idempotente, recuperaci\u00f3n y conflicto de n\u00famero. El consumidor de ingreso real se ejecut\u00f3 con transporte/almac\u00e9n aislados: entrada nueva crea otro hilo; entrada tard\u00eda mantiene el anterior y no agenda IA. Los SQL nuevos se convierten con el dialecto productivo y se analizan mediante PostgreSQL AST. Dos casos adicionales ejecutan el SQL de alias sobre SQLite aislado: una ruta retirada queda excluida y una baja con ruta conservada sigue ligada al hilo Humano anterior. No son llamadas externas ni una aceptaci\u00f3n universal de canales.\n\nTipos, ESLint modificado, Ruff E9/F y build `vite.workspace.config.ts` pasan; se conserva la advertencia hist\u00f3rica de chunks grandes. El primer intento de build us\u00f3 un nombre de configuraci\u00f3n inexistente; se corrigi\u00f3 el comando, no el c\u00f3digo del producto. Los fixtures anteriores de recepci\u00f3n se ampliaron con la ausencia expl\u00edcita de rutas retiradas, manteniendo sus aserciones de bajas, edici\u00f3n e importaci\u00f3n.\n\nLa publicaci\u00f3n y el ensayo nativo se registran por separado a continuaci\u00f3n; pytest por s\u00ed solo no acredita la liberaci\u00f3n del n\u00famero. La nueva inscripci\u00f3n completa desde formulario/webhook a\u00fan no se ha ejecutado. P25 conserva 22/32 operaciones observadas y 2/8 cierres; P26 conserva 0/8 aceptaciones y Producci\u00f3n desactivada.\n\n## Estado del ensayo previo\n\nAntes de esta implementaci\u00f3n se reinici\u00f3 de forma reversible el contexto del \u00fanico chat de prueba, se guard\u00f3 su etapa Nuevo y se limpiaron los campos comerciales de tipo/inter\u00e9s. Se retir\u00f3 su permiso financiero anterior y se dej\u00f3 Humano; recepci\u00f3n SIIE habilitada, escrituras y pasarela desactivadas. Esto fue preparaci\u00f3n, no eliminaci\u00f3n de la ficha. El formulario Test abierto para revisar requisitos se cerr\u00f3 sin rellenar ni confirmar.\n\nEl ensayo posterior usar\u00e1 el mismo n\u00famero con otra inscripci\u00f3n ficticia y documento distintos; los registros financieros anteriores permanecen separados. Identificadores y datos nominales s\u00f3lo en el anexo privado local. No repetir formularios o emisiones existentes.\n\n## Publicaci\u00f3n y ensayo nativo\n\nC\u00f3digo `a0cbbb5dae971a709426083e9f3e8c2a27b8f970` publicado en trabajo y despliegue; main conservada. Coolify: backend `ddbtfulfsxsdss5yr583ynt1` Finished/Success, duraci\u00f3n 4 min 34 s; frontend `4cjoqpykxoros87vbbzuyyjz` Finished/Success, duraci\u00f3n 1 min 4 s. Ambas corridas identifican ese commit. No se necesita otro redeploy del backend por este cierre documental.\n\nDesde la interfaz reci\u00e9n publicada se revis\u00f3 exclusivamente el contacto de prueba: una conversaci\u00f3n y una identidad. Primera eliminaci\u00f3n solicit\u00f3 contrase\u00f1a; tras autenticar se retir\u00f3 del Inbox, cuya b\u00fasqueda qued\u00f3 en cero, y apareci\u00f3 en la papelera. Se prob\u00f3 una restauraci\u00f3n nativa, con confirmaci\u00f3n de Humano, cierre conservado y clasificaci\u00f3n SIIE sin promociones. Se ejecut\u00f3 otra revisi\u00f3n y una segunda eliminaci\u00f3n; volvi\u00f3 a pedir contrase\u00f1a pese a la autenticaci\u00f3n reciente anterior. La papelera actualizada contiene nuevamente ese \u00fanico contacto y ofrece restaurarlo. Estado final: contacto de prueba eliminado de manera recuperable y n\u00famero liberado. Dos eliminaciones y una restauraci\u00f3n locales; ninguna inscripci\u00f3n, asignaci\u00f3n, emisi\u00f3n, mensaje externo, pago o llamada SIIE nuevos.\n\nSe solicit\u00f3 una entrada genuina desde el mismo n\u00famero para verificar en vivo el nuevo ContactId/ConversationId/IdentityId. **Pendiente** al corte: no se acredita creaci\u00f3n del nuevo chat ni el recorrido autom\u00e1tico desde otro formulario. La conservaci\u00f3n de generaciones y el ingreso nuevo/tard\u00edo est\u00e1n cubiertos localmente; no se convierten en una prueba externa sin esa entrada.\n\n## Entrada nueva tras papelera y piloto propio\n\nEl 2 de diciembre lleg\u00f3 un mensaje aut\u00e9ntico a las **14:18 Bogot\u00e1** usando el mismo n\u00famero de prueba. Se observ\u00f3 un UUID de conversaci\u00f3n distinto del archivado, historial nuevo desde ese saludo, memoria inicialmente vac\u00eda y ausencia de identificaci\u00f3n SIIE corroborada. Las referencias nominales se conservan s\u00f3lo en el protocolo privado. Esto completa la comprobaci\u00f3n nativa de reutilizaci\u00f3n del n\u00famero tras la eliminaci\u00f3n recuperable; no es una prueba de que las tres tablas f\u00edsicas fueron recreadas ni de que todo evento atrasado posible est\u00e9 cubierto.\n\nDespu\u00e9s se registr\u00f3 una inscripci\u00f3n ficticia nueva en SIIE Test. Su webhook y verificaci\u00f3n de identidad pertenecen al chat nuevo; no se reutilizaron el permiso, las operaciones ni el PDF del archivado. Hubo interrupci\u00f3n por Humano y reanudaci\u00f3n administrativa expl\u00edcita; luego la IA asign\u00f3 contado, emiti\u00f3 el volante y adjunt\u00f3 el PDF con un intento y Le\u00eddo. V\u00e9ase PREICFES_NEW_SUPPORT_RECOVERY_20261202.md para l\u00edmites, incidencias y cierre. El contacto anterior permanece recuperable; no se restaur\u00f3 ni purg\u00f3 durante este ensayo.\n\n## Reutilizaci\u00f3n adicional para el ensayo financiado\n\nPor nueva solicitud del titular se revis\u00f3 y retir\u00f3 de forma recuperable la atenci\u00f3n usada en contado, otra vez con contrase\u00f1a posterior a la revisi\u00f3n. Una conversaci\u00f3n y una identidad; b\u00fasqueda actualizada cero. La entrada aut\u00e9ntica de las 15:37 Bogot\u00e1 cre\u00f3 otra conversaci\u00f3n distinta de ambas anteriores, en IA y con memoria vac\u00eda. Se complet\u00f3 un formulario ficticio Test propio y la IA llev\u00f3 el nuevo tr\u00e1mite hasta el PDF del abono financiado, con un intento y Le\u00eddo, sin pausa Humano ni reanudaci\u00f3n administrativa durante el flujo. No se restauraron, alteraron o reutilizaron las operaciones financieras anteriores. El [informe del ensayo financiado](PREICFES_FINANCED_RESTART_20261202.md) conserva la secuencia y sus l\u00edmites; referencias nominales s\u00f3lo en el protocolo privado.\n",
       "_origin": "semantic",
       "id": "contact_lifecycle_2",
-      "community": 14,
+      "community": 13,
       "community_name": "CONTACT LIFECYCLE 20261202.md",
       "norm_label": "contact_lifecycle_20261202.md"
     },
@@ -3047,7 +3059,7 @@
       "rationale": "{\n  \"scope\": \"recoverable_crm_contact_deletion\",\n  \"date\": \"2026-12-02\",\n  \"commit\": \"a0cbbb5dae971a709426083e9f3e8c2a27b8f970\",\n  \"validation\": {\n    \"backend_targeted_passed\": 551,\n    \"new_backend_cases\": 28,\n    \"frontend_passed\": 9,\n    \"new_frontend_cases\": 5,\n    \"typecheck\": \"passed\",\n    \"modified_eslint\": \"passed\",\n    \"ruff_e9f\": \"passed\",\n    \"workspace_build\": \"passed\",\n    \"global_suite\": \"not_claimed\"\n  },\n  \"deployments\": {\n    \"backend\": {\n      \"id\": \"ddbtfulfsxsdss5yr583ynt1\",\n      \"status\": \"Finished/Success\",\n      \"duration_seconds\": 274\n    },\n    \"frontend\": {\n      \"id\": \"4cjoqpykxoros87vbbzuyyjz\",\n      \"status\": \"Finished/Success\",\n      \"duration_seconds\": 64\n    }\n  },\n  \"native\": {\n    \"reviewed_contacts\": 1,\n    \"conversations\": 1,\n    \"channel_identities\": 1,\n    \"recoverable_deletions\": 2,\n    \"restorations\": 1,\n    \"password_requested_after_each_review\": true,\n    \"inbox_search_after_first_deletion\": 0,\n    \"final_contact_state\": \"recycle_bin\",\n    \"number_reusable\": true,\n    \"fresh_incoming_received\": \"pending\",\n    \"new_form_submissions\": 0,\n    \"siie_calls\": 0,\n    \"new_assignments\": 0,\n    \"new_orders\": 0,\n    \"new_external_messages\": 0,\n    \"payments\": 0,\n    \"moodle\": 0\n  },\n  \"siie\": {\n    \"environment\": \"Test\",\n    \"reception\": \"on\",\n    \"writes\": \"off\",\n    \"gateway\": \"off\",\n    \"general_preparation_policy\": \"off\",\n    \"previous_pilot_grant\": \"off\",\n    \"new_full_flow\": \"not_started\"\n  },\n  \"roadmap\": {\n    \"p25_observed_operations\": \"22/32\",\n    \"p25_closures\": \"2/8\",\n    \"p26_accepted\": \"0/8\",\n    \"production_enabled\": false\n  },\n  \"fresh_ingress_after_recycle_native\": {\n    \"received_minute_bogota\": \"2026-12-02T14:18:00-05:00\",\n    \"exact_seconds_recorded\": false,\n    \"conversation_uuid_distinct_from_archived\": true,\n    \"initial_memory_empty\": true,\n    \"initial_verified_identification_absent\": true,\n    \"new_registration_and_pdf_in_new_thread\": true,\n    \"old_flow_or_pdf_reused\": false,\n    \"old_contact_stays_recoverable\": true,\n    \"references_private\": true,\n    \"physical_new_contact_and_identity_row_ids_not_observed_in_ui\": true\n  },\n  \"financed_reuse_native\": {\n    \"reviewed_conversations\": 1,\n    \"reviewed_channel_identities\": 1,\n    \"admin_password_after_review\": true,\n    \"inbox_search_after_delete\": 0,\n    \"fresh_genuine_input_minute_bogota\": \"2026-12-02T15:37:00-05:00\",\n    \"exact_seconds_recorded\": false,\n    \"conversation_distinct_from_both_previous_pilots\": true,\n    \"initial_memory_empty\": true,\n    \"prior_financial_records_unchanged\": true,\n    \"new_financed_flow_pdf_read\": true,\n    \"administrative_resume_during_flow\": false,\n    \"references_private\": true\n  }\n}\n",
       "_origin": "semantic",
       "id": "contact_lifecycle_3",
-      "community": 15,
+      "community": 14,
       "community_name": "contact-lifecycle-20261202.json",
       "norm_label": "contact-lifecycle-20261202.json"
     }
@@ -5410,7 +5422,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L20",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5418,10 +5430,22 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_app_institutional_sales_context_matches",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L117",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5432,7 +5456,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L151",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5443,7 +5467,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L60",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5454,7 +5478,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L161",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5465,7 +5489,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L18",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5476,7 +5500,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L137",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5487,7 +5522,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L128",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5498,7 +5533,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L99",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices",
@@ -5509,9 +5544,21 @@
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
+      "target": "backend_app_institutional_sales_context_matches",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L51",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
@@ -5523,7 +5570,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L33",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
@@ -5533,7 +5580,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L11",
+      "source_location": "L21",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -5547,7 +5594,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L86",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
@@ -5557,7 +5604,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L55",
+      "source_location": "L65",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -5571,7 +5618,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L108",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast",
       "source": "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation",
@@ -5581,7 +5628,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L98",
+      "source_location": "L108",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -5593,7 +5640,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L115",
+      "source_location": "L125",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",

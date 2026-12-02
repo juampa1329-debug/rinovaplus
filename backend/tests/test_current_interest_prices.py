@@ -8,6 +8,16 @@ from app.institutional import agent_catalog, grounded_replies as replies
 from app.modules.agents.skill_policy import for_turn, project_facts
 
 
+def test_generic_first_step_in_campaign_is_not_a_preschool_program_reference():
+    from app.institutional.sales_context import matches
+    programs = [{"program_id": 1, "name": "ATENCION INTEGRAL A PRIMERA INFANCIA / PREESCOLAR", "schedule": "DIURNA"}]
+    body = "Aprender algo nuevo puede ser el primer paso para ese proyecto que tienes en mente. Tu formación de interés es MASTERCLASS GASTRONOMIA."
+    assert matches(programs, {}, body) == []
+    assert matches(programs, {}, "Quiero conocer el primer semestre") == []
+    assert matches(programs, {}, "Me interesa primera infancia") == programs
+    assert matches(programs, {}, "Quiero preescolar") == programs
+
+
 @pytest.mark.parametrize("customer,reset,expected", [
     ("cual es el valor", 0, 1),
     ("YA TERMINE", 0, 1),

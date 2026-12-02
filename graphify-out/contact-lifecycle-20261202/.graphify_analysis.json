@@ -48,6 +48,47 @@
       "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation"
     ],
     "1": [
+      "backend_app_institutional_channel_events_stage",
+      "backend_app_institutional_channel_outbox_enqueue",
+      "backend_app_institutional_grounded_replies",
+      "backend_app_institutional_grounded_replies_context",
+      "backend_app_institutional_grounded_replies_parse",
+      "backend_app_institutional_grounded_replies_rationale_1",
+      "backend_app_institutional_grounded_replies_redact",
+      "backend_app_institutional_grounded_replies_request_body",
+      "backend_app_institutional_sales_context",
+      "backend_app_institutional_sales_context_catalog_data",
+      "backend_app_institutional_sales_context_configure",
+      "backend_app_institutional_sales_context_history",
+      "backend_app_institutional_sales_context_interest",
+      "backend_app_institutional_sales_context_matches",
+      "backend_app_institutional_sales_context_rationale_1",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_313",
+      "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once",
+      "backend_tests_test_current_interest_prices",
+      "backend_tests_test_current_interest_prices_py_parametrize",
+      "backend_tests_test_current_interest_prices_rationale_1",
+      "backend_tests_test_current_interest_prices_test_accepting_assistant_payment_offer_keeps_prices",
+      "backend_tests_test_current_interest_prices_test_agent_preview_deduplicates_only_exact_shared_policies",
+      "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
+      "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
+      "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
+      "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
+      "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
+      "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
+      "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation"
+    ],
+    "2": [
       "backend_app_institutional_automatic_optout",
       "backend_app_institutional_automatic_optout_rationale_1",
       "backend_app_institutional_automatic_optout_rationale_64",
@@ -83,9 +124,10 @@
       "backend_app_institutional_service_resumption_rationale_67",
       "backend_app_institutional_service_resumption_receive",
       "backend_app_institutional_service_resumption_resume_pending",
+      "backend_app_institutional_whatsapp_gemini_source",
       "backend_app_institutional_workspace_primary"
     ],
-    "2": [
+    "3": [
       "backend_app_institutional_channel_events",
       "backend_app_institutional_channel_events_bounded_provider",
       "backend_app_institutional_channel_events_create_contact",
@@ -103,7 +145,6 @@
       "backend_app_institutional_channel_events_rationale_38",
       "backend_app_institutional_channel_events_rationale_76",
       "backend_app_institutional_channel_events_replyable_message",
-      "backend_app_institutional_channel_events_stage",
       "backend_app_institutional_channel_events_valid_external",
       "backend_app_institutional_channel_events_whatsapp_profile_names",
       "backend_app_institutional_channel_events_whatsapp_reply_text",
@@ -123,8 +164,7 @@
       "backend_app_institutional_whatsapp_aliases_select",
       "backend_app_institutional_whatsapp_gemini_schedule"
     ],
-    "3": [
-      "backend_app_institutional_workspace_install",
+    "4": [
       "backend_app_institutional_workspace_members",
       "backend_app_institutional_workspace_page_changed",
       "backend_app_institutional_workspace_read_contact",
@@ -156,7 +196,7 @@
       "backend_app_institutional_workspace_workspace_transaction",
       "backend_app_institutional_workspace_workspace_write"
     ],
-    "4": [
+    "5": [
       "backend_app_institutional_workspace",
       "backend_app_institutional_workspace_active_user",
       "backend_app_institutional_workspace_command",
@@ -166,6 +206,7 @@
       "backend_app_institutional_workspace_conversationread",
       "backend_app_institutional_workspace_conversationwrite",
       "backend_app_institutional_workspace_conversationwrite_observed_read",
+      "backend_app_institutional_workspace_install",
       "backend_app_institutional_workspace_manualwrite",
       "backend_app_institutional_workspace_mergewrite",
       "backend_app_institutional_workspace_mergewrite_explicit",
@@ -183,50 +224,7 @@
       "backend_app_institutional_workspace_taskwrite_validate_values",
       "model_validator"
     ],
-    "5": [
-      "backend_app_institutional_grounded_replies",
-      "backend_app_institutional_grounded_replies_context",
-      "backend_app_institutional_grounded_replies_parse",
-      "backend_app_institutional_grounded_replies_rationale_1",
-      "backend_app_institutional_grounded_replies_redact",
-      "backend_app_institutional_grounded_replies_request_body",
-      "backend_app_institutional_sales_context",
-      "backend_app_institutional_sales_context_catalog_data",
-      "backend_app_institutional_sales_context_history",
-      "backend_app_institutional_sales_context_interest",
-      "backend_app_institutional_sales_context_matches",
-      "backend_app_institutional_sales_context_rationale_1",
-      "backend_tests_test_current_interest_prices",
-      "backend_tests_test_current_interest_prices_py_parametrize",
-      "backend_tests_test_current_interest_prices_rationale_1",
-      "backend_tests_test_current_interest_prices_test_accepting_assistant_payment_offer_keeps_prices",
-      "backend_tests_test_current_interest_prices_test_agent_preview_deduplicates_only_exact_shared_policies",
-      "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
-      "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
-      "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
-      "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
-      "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
-      "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation"
-    ],
     "6": [
-      "backend_app_institutional_channel_outbox_enqueue",
-      "backend_app_institutional_sales_context_configure",
-      "backend_app_institutional_whatsapp_gemini",
-      "backend_app_institutional_whatsapp_gemini_available",
-      "backend_app_institutional_whatsapp_gemini_configured_account",
-      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
-      "backend_app_institutional_whatsapp_gemini_finish",
-      "backend_app_institutional_whatsapp_gemini_model_config",
-      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
-      "backend_app_institutional_whatsapp_gemini_rationale_1",
-      "backend_app_institutional_whatsapp_gemini_rationale_313",
-      "backend_app_institutional_whatsapp_gemini_reply_context",
-      "backend_app_institutional_whatsapp_gemini_source",
-      "backend_app_institutional_whatsapp_gemini_worker",
-      "backend_app_institutional_whatsapp_gemini_worker_init",
-      "backend_app_institutional_whatsapp_gemini_worker_once"
-    ],
-    "7": [
       "backend_tests_test_contact_lifecycle_store",
       "backend_tests_test_service_resumption",
       "backend_tests_test_service_resumption_fixture",
@@ -241,7 +239,7 @@
       "backend_tests_test_service_resumption_test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop",
       "backend_tests_test_service_resumption_test_stop_open_ordinary_closure_and_unattributed_input_do_not_reopen"
     ],
-    "8": [
+    "7": [
       "backend_app_institutional_channel_outbox",
       "backend_app_institutional_channel_outbox_actor_allowed",
       "backend_app_institutional_channel_outbox_dispatcher",
@@ -252,9 +250,10 @@
       "backend_app_institutional_channel_outbox_mark_sending",
       "backend_app_institutional_channel_outbox_rationale_1",
       "backend_app_institutional_channel_outbox_ready",
-      "backend_app_institutional_channel_outbox_reserve"
+      "backend_app_institutional_channel_outbox_reserve",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized"
     ],
-    "9": [
+    "8": [
       "frontend_src_institution_contactdeletion",
       "frontend_src_institution_contactdeletion_contactdeletion",
       "frontend_src_institution_contactdeletion_deletedcontacts",
@@ -264,67 +263,65 @@
       "frontend_src_institution_contactdeletion_test_review",
       "frontend_src_institution_contactdeletion_trash"
     ],
-    "10": [
+    "9": [
       "backend_app_institutional_contact_preference_nocontactwrite",
       "backend_app_institutional_contact_preference_nocontactwrite_explicit_confirmation",
       "backend_app_institutional_contact_preference_nocontactwrite_reason_text",
       "backend_app_institutional_contact_preference_py_field_validator",
       "backend_app_institutional_contact_preference_py_strict"
     ],
-    "11": [
+    "10": [
       "frontend_src_institution_contactpreference",
       "frontend_src_institution_contactpreference_contactpreference",
       "frontend_src_institution_contactpreference_test",
       "frontend_src_institution_contactpreference_test_mock"
     ],
-    "12": [
+    "11": [
       "contact_lifecycle_0"
     ],
-    "13": [
+    "12": [
       "contact_lifecycle_1"
     ],
-    "14": [
+    "13": [
       "contact_lifecycle_2"
     ],
-    "15": [
+    "14": [
       "contact_lifecycle_3"
     ]
   },
   "cohesion": {
     "0": 0.09696969696969697,
-    "1": 0.12380952380952381,
-    "2": 0.11428571428571428,
-    "3": 0.16559139784946236,
-    "4": 0.12666666666666668,
-    "5": 0.11857707509881422,
-    "6": 0.24166666666666667,
-    "7": 0.2948717948717949,
-    "8": 0.3090909090909091,
-    "9": 0.32142857142857145,
-    "10": 0.5,
-    "11": 0.6666666666666666,
+    "1": 0.08097165991902834,
+    "2": 0.12312312312312312,
+    "3": 0.11764705882352941,
+    "4": 0.17471264367816092,
+    "5": 0.12,
+    "6": 0.2948717948717949,
+    "7": 0.2878787878787879,
+    "8": 0.32142857142857145,
+    "9": 0.5,
+    "10": 0.6666666666666666,
+    "11": 1.0,
     "12": 1.0,
     "13": 1.0,
-    "14": 1.0,
-    "15": 1.0
+    "14": 1.0
   },
   "labels": {
     "0": "test contact lifecycle.py",
-    "1": "primary()",
-    "2": "Eventos y recibos entrantes",
-    "3": "Workspace",
-    "4": "workspace.py",
-    "5": "test current interest prices.py",
-    "6": "whatsapp gemini.py",
-    "7": "test service resumption.py",
-    "8": "channel outbox.py",
-    "9": "ContactDeletion.test.tsx",
-    "10": "Preferencias y exclusiones",
-    "11": "ContactPreference.test.tsx",
-    "12": "SERVICE REENTRY PRICES 20261202.md",
-    "13": "service-reentry-prices-20261202.json",
-    "14": "CONTACT LIFECYCLE 20261202.md",
-    "15": "contact-lifecycle-20261202.json"
+    "1": "whatsapp gemini.py",
+    "2": "primary()",
+    "3": "Eventos y recibos entrantes",
+    "4": "Workspace",
+    "5": "workspace.py",
+    "6": "test service resumption.py",
+    "7": "channel outbox.py",
+    "8": "ContactDeletion.test.tsx",
+    "9": "Preferencias y exclusiones",
+    "10": "ContactPreference.test.tsx",
+    "11": "SERVICE REENTRY PRICES 20261202.md",
+    "12": "service-reentry-prices-20261202.json",
+    "13": "CONTACT LIFECYCLE 20261202.md",
+    "14": "contact-lifecycle-20261202.json"
   },
   "gods": [
     {
@@ -458,18 +455,18 @@
     },
     {
       "type": "low_cohesion",
+      "question": "Should `whatsapp gemini.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08097165991902834 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
       "question": "Should `primary()` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.12312312312312312 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Eventos y recibos entrantes` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
-      "question": "Should `workspace.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12666666666666668 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected."
     }
   ]
 }
