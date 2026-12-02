@@ -24,6 +24,7 @@ ACTIONS = (
     "elegir_financiado",
     "elegir_contado",
     "enviar_volante",
+    "enviar_siguiente_cuota",
 )
 GUIDANCE = (
     "\nHERRAMIENTAS PRE-ICFES: tramite_preicfes_verificado procede del backend SIIE, "
@@ -33,6 +34,9 @@ GUIDANCE = (
     "(contando, todo de una o todo de una vez significan contado), y si auto_issue_on_choice "
     "está habilitado, la elección envía el PDF: financiado=abono inicial; contado=cuota única. "
     "usa enviar_volante. 'Mi volante' también es una solicitud de su PDF. "
+    "Si pide el volante de la siguiente cuota, usa enviar_siguiente_cuota: el backend "
+    "consulta PagoEstado de la inscripción identificada y sólo avanza si SIIE confirma paid. "
+    "Decir que pagó o enviar un comprobante no confirma el recaudo. No vuelvas a asignar el plan. "
     "Preguntar dónde pagar, en qué banco o qué hacer después es orientación: usa ninguna "
     "y responde con medios revisados; mencionar volante no pide reemitirlo ni reenviarlo. "
     "Un sí a tu última pregunta sobre enviar ese PDF puede usar enviar_volante; el backend "
@@ -183,6 +187,16 @@ def pdf_request(body):
         r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[.!\s]*", text))
 
 
+def next_voucher_request(body):
+    text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
+    return bool(re.fullmatch(
+        r"\s*[¿]?(?:ya pague[,!.]?\s+)?(?:por favor[,!]?\s+)?"
+        r"(?:(?:me\s+)?(?:pueden|podrian|puedes|podrias)\s+(?:regalar|enviar|mandar|generar|dar|compartir)|"
+        r"enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito)\s+"
+        r"(?:(?:el|mi|un)\s+)?(?:pdf\s+del\s+)?volante(?:\s+de pago)?\s+de\s+(?:la\s+)?"
+        r"(?:siguiente|proxima)\s+cuota(?:\s+por favor)?[?!.\s]*", text))
+
+
 def tool_input(c, data, incoming, action):
     """Only a verified-media transcript may supply a voice request for a PDF.
 
@@ -190,7 +204,7 @@ def tool_input(c, data, incoming, action):
     image OCR, quoted content nor another message is a tool authorization.
     """
     original = incoming["Body"]
-    if action != "enviar_volante":
+    if action not in {"enviar_volante", "enviar_siguiente_cuota"}:
         return original
     interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], [
         {**incoming, "MessageId": data["incoming"], "Direction": "incoming"}])[0]
@@ -200,6 +214,8 @@ def tool_input(c, data, incoming, action):
 def forced_action(current, original, interpreted, orientation=False):
     if not current or orientation:
         return None
+    if next_voucher_request(interpreted):
+        return "enviar_siguiente_cuota"
     if pdf_request(interpreted):
         return "enviar_volante"
     if current.get("public", {}).get("auto_issue_on_choice") is True:
@@ -386,8 +402,31 @@ def invoke(service, action, incoming):
     work = service.read(identity)
     if work.get("binding_expired"):
         raise HTTPException(409, "siie_finance_expired")
-    if work.get("pending"):
+    prior_order = work.get("order", {}).get("orderId")
+    reconciled = bool(work.get("pending"))
+    if reconciled:
         work = service.reconcile(identity)  # GET only; 404 retains the pending effect.
+    if action == "enviar_siguiente_cuota":
+        if not next_voucher_request(incoming):
+            return {"text": "¿Necesitas una copia del volante actual o el volante de la siguiente cuota?"}
+        if (work.get("order_source_message_id") == service.data["incoming"]
+                or reconciled and work.get("order", {}).get("orderId") != prior_order):
+            return deliver_voucher(service, identity, work)
+        if not work.get("assignment") or not work.get("order"):
+            return {"text": "Primero debemos identificar el plan asignado y su volante actual para consultar el pago en SIIE."}
+        work = service.query(identity, "payment")
+        payment, order = work["payment"], work["order"]
+        if not finance.settled_order(payment, order):
+            return {"text": "SIIE todavía no confirma el pago completo de la cuota actual. No emití otro volante; si ya pagaste, Admisiones debe revisar la conciliación. "
+                    + ("Este trámite es de SIIE Test: no realices pagos." if environment_name(work["environment"]) == "test" else "")}
+        following = finance.next_installment(work["assignment"], order)
+        if not following:
+            return {"text": "SIIE confirma el pago de la última cuota del plan asignado. No hay otra cuota para generar; esto no confirma una matrícula académica."}
+        outcome = service.command(identity, "order", finance.Command(
+            operation_id=str(uuid5(UUID(identity), "agent:order:" + str(work["assignment"]["assignmentId"]) + ":" + str(following["installmentId"]))),
+            revision=work["revision"], reviewed=True, installment_id=following["installmentId"], choice_message_id=service.data["incoming"]))
+        require_confirmed(outcome)
+        return deliver_voucher(service, identity, service.read(identity))
     if action == "consultar_planes":
         work = service.query(identity, "plans")
         offers = []
@@ -503,9 +542,13 @@ def deliver_voucher(service, identity, work):
         work = service.read(identity)
     pdf = service.pdf(identity).body
     order = work["order"]
+    installment = next(v for v in work["assignment"]["plan"]["installments"] if v["installmentId"] == order["installmentId"])
+    label = "del pago completo de contado" if work["assignment"]["plan"]["mode"] == "CONTADO" else (
+        "del abono inicial" if "ABONO" in installment["concept"].upper() or installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
+        else "de " + installment["concept"] + ", con vencimiento el " + installment["dueDate"])
     return {
         "text": f"Te comparto el volante {order['idVolante']} "
-        + ("del abono inicial, por " if work["assignment"]["plan"]["mode"] == "FINANCIADO" else "del pago completo de contado, por ")
+        + label + ", por "
         + f"{order['amountCop']:,}".replace(",", ".")
         + " pesos. "
         + (

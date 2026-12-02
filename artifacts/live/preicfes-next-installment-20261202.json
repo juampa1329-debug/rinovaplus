@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "scope": "preicfes_next_installment_test",
+  "implementation": "fresh_payment_status_then_next_native_installment",
+  "local_validation": {
+    "backend_passed": 559,
+    "global_suite_green_claimed": false,
+    "synthetic_accounting_responses": true,
+    "external_payments": 0,
+    "ruff_e9_f": true
+  },
+  "native": {
+    "initial_payment_query": "siie_finance_invalid_response",
+    "payment_confirmed": false,
+    "next_order_issued": false,
+    "next_pdf_delivered": false,
+    "writes_enabled": false,
+    "preparation_enabled": false,
+    "support_human": true
+  },
+  "deployment": {
+    "state": "pending"
+  },
+  "no_repeated_registration_or_assignment": true,
+  "production_enabled": false,
+  "private_identifiers_included": false
+}

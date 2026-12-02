@@ -22,6 +22,6 @@ El cambio cubre las notas automáticas del worker institucional, compartido por 
 
 ## Publicación y límites
 
-Implementación y pruebas locales completas; despliegue y prueba de audio real todavía pendientes en este corte. No se consumió ElevenLabs ni se envió WhatsApp para estas pruebas locales. La observación nativa posterior debe confirmar recepción de la nota y texto pulsable; los dobles de proveedor no acreditan entrega real.
+Publicado en las ramas de trabajo y despliegue, main intacta. Backend `ad5614e4` desplegado por Coolify: Finished, healthy a las 21:09:32 UTC y rollout completado a las 21:09:48 UTC. Sigue pendiente una prueba de audio real con enlace tras este cambio. No se consumió ElevenLabs ni se envió WhatsApp para estas pruebas locales. La observación nativa posterior debe confirmar recepción de la nota y texto pulsable; los dobles de proveedor no acreditan entrega real.
 
 El piloto financiado previo permanece cerrado: escrituras y preparación Test OFF, recepción ON, pasarela OFF y Soporte en Humano tras su PDF leído. P25 mantiene 22/32 operaciones observadas y 2/8 cierres; P26 Producción mantiene 0/8. Ninguna aceptación histórica se amplía por esta corrección. No se ejecutan correos ni apagados históricos.

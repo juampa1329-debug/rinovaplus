@@ -212,12 +212,16 @@ def validate(kind, data, payload):
             raise ValueError()
         descriptor(data["pdf"])
     elif kind == "payment":
-        if (data.get("state") not in {"pending", "partial", "paid", "requires_review"} or
-                data.get("orderId") != payload["orderId"] or data.get("currency") != "COP" or
-                type(data.get("paymentConfirmed")) is not bool or
-                data["paymentConfirmed"] != (data["state"] == "paid") or
-                data.get("verificationBasis") != "verified_non_void_receipts_with_exact_voucher_and_deposit_reference"):
-            raise ValueError()
+        for field, valid, code in (
+            ("state", type(data.get("state")) is str and data["state"] in {"pending", "partial", "paid", "requires_review"}, "literal_mismatch"),
+            ("orderId", data.get("orderId") == payload["orderId"], "context_mismatch"),
+            ("currency", data.get("currency") == "COP", "literal_mismatch"),
+            ("paymentConfirmed", type(data.get("paymentConfirmed")) is bool
+             and data["paymentConfirmed"] == (data.get("state") == "paid"), "literal_mismatch"),
+            ("verificationBasis", data.get("verificationBasis") == "verified_non_void_receipts_with_exact_voucher_and_deposit_reference", "literal_mismatch"),
+        ):
+            if not valid:
+                raise FinanceContractError("data." + field, code)
     return data
 
 
@@ -365,6 +369,15 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                     except (ValueError, DecimalException):
                         field = "data.result.amountCop" if kind == "operation" else "data.amountCop"
                         raise FinanceContractError(field, "positive_integer_required") from None
+                if kind == "payment":
+                    exact_data = json.loads(raw, parse_float=Decimal)["data"]
+                    for field in ("confirmedAmountForOrderCop", "confirmedAmountForPlanConceptCop"):
+                        if field in exact_data:
+                            amount = exact_data[field]
+                            if (type(amount) not in {int, Decimal} or not 0 <= amount <= 2147483647
+                                    or type(amount) is Decimal and amount != amount.to_integral_value()):
+                                raise FinanceContractError("data." + field, "invalid_amount")
+                            data[field] = int(amount)
                 if kind != "operation":
                     validate(kind, data, payload)
                 log("response_confirmed", state="confirmed")

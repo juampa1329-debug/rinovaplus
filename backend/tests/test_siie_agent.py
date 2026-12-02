@@ -605,6 +605,7 @@ def test_repeated_document_is_not_queued_again_or_overwritten(monkeypatch):
 
 
 @pytest.mark.parametrize("body,model_action,voice", [("Mi volante", "enviar_volante", False),
+    ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False),
     ("Envíame el PDF de mi volante de contado", "ninguna", False),
     ("[audio]", "ninguna", True)])
 def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch(
@@ -784,7 +785,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         settings, Gateway, typing_transport=lambda *_a, **_k: None
     )
     assert worker.once()
-    assert actions == [("enviar_volante", interpreted)]
+    assert actions == [("enviar_siguiente_cuota" if agent.next_voucher_request(interpreted) else "enviar_volante", interpreted)]
     assert len(queued) == 1 and queued[0][0]["mediaId"] == media
     assert "confirmado por SIIE" in queued[0][0]["body"]
     assert recorded[-1]["siie_document"]["media_id"] == media

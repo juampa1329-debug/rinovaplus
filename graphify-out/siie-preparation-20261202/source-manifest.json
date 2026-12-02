@@ -12,9 +12,14 @@
       "lines": 98,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-next-installment-20261202.json": {
+      "sha256": "d5e081738b71a88b17111aef67b0dbd541407466258fb7d147fac2ab92a0ab77",
+      "lines": 27,
+      "kind": "semantic"
+    },
     "artifacts/live/voice-links-text-20261202.json": {
-      "sha256": "bdb2f7793b307052e8d3d2e1a5439ea0c86da6bb68b2e96c12c006e82b0364b9",
-      "lines": 14,
+      "sha256": "bb32062927726371454d830580254df6659e7b46dcf8cf0e024f81a201404d5c",
+      "lines": 39,
       "kind": "semantic"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -33,8 +38,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_agent.py": {
-      "sha256": "962ac74af47481bfea0434a4558f95802b39ee87c77b37204055f63af92725ba",
-      "lines": 661,
+      "sha256": "0e0282675faf6c4e135f00afc41f1898c9be5205aad79f9193c9f9693da299a7",
+      "lines": 704,
       "kind": "code"
     },
     "backend/app/institutional/siie_classification.py": {
@@ -48,8 +53,18 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "4ba66fe335aadf93872b412bf34fb2d11dbea3a53d24c334b8da9ee26e3c013f",
-      "lines": 520,
+      "sha256": "e88bbf7994e19f8cc45dc55b4e6dc5b50d03373868f72a8c429435fbe58a98bd",
+      "lines": 573,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_preicfes_client.py": {
+      "sha256": "7623c468ceee9d6493b67d135e5a58375f4e90d4008bd1b1a958bcf14cdc964a",
+      "lines": 404,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_preicfes_log.py": {
+      "sha256": "de63fad41ddfbec986b09f9d4c27a74dcfcf9fe130dfd5a2f4bda5d97b4bbf3e",
+      "lines": 194,
       "kind": "code"
     },
     "backend/app/institutional/siie_webhook.py": {
@@ -93,8 +108,18 @@
       "kind": "code"
     },
     "backend/tests/test_siie_agent.py": {
-      "sha256": "af05506701cf5d342f03f587d769e699f92628d661cb641ee2d6c318c4be5790",
-      "lines": 813,
+      "sha256": "fa145b82a8d4199e8a635e7061361cdc3ed36dd84ce3b9e9f70ee690d17de3a0",
+      "lines": 814,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_environment_finance.py": {
+      "sha256": "43f7b2cb430e01d794af5b2e8da314bfd1329214b04a0763252c1e451d50e4e0",
+      "lines": 617,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_next_installment.py": {
+      "sha256": "a902f7d351a8f7309f4159aeab7b5143f4fb77b5d266f962bf208afc89c23ffa",
+      "lines": 223,
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
@@ -137,14 +162,19 @@
       "lines": 53,
       "kind": "semantic"
     },
+    "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
+      "sha256": "9a2ef9b973f7dc1af0f526593bf8a3630c6c872c4d5c1d8d62456955d9b3aacc",
+      "lines": 27,
+      "kind": "semantic"
+    },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
-      "sha256": "f664a9e2e5bb43a1ea511385e864693ef625dce89f77deb1b0a615e77b5df898",
+      "sha256": "b8c26c4584471646c8472daffbf1b580794d94333157e34cfc27ae142f977f1c",
       "lines": 27,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "d4907ca29e05eea528ee22115343949077bb4ae3868b534c199c7b0199724389",
-      "lines": 98,
+      "sha256": "4c226ad37e7ced279ae7b3e2038e710615362e585f67d51c6f4cce83d5fd180c",
+      "lines": 120,
       "kind": "build_input"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
@@ -167,38 +197,40 @@
     "docs/adaptation/P26_PREICFES_PRODUCTION.md",
     "artifacts/live/preicfes-automatic-preparation-20261202.json",
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
-    "artifacts/live/voice-links-text-20261202.json"
+    "artifacts/live/voice-links-text-20261202.json",
+    "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
+    "artifacts/live/preicfes-next-installment-20261202.json"
   ],
   "uncovered_dated_documents": [],
   "semantic_fragments": [
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 8,
-    "code_sources": 21,
-    "semantic_nodes": 8,
+    "semantic_sources": 10,
+    "code_sources": 25,
+    "semantic_nodes": 10,
     "semantic_edges": 0,
-    "ast_nodes": 406,
-    "ast_edges": 1169,
+    "ast_nodes": 503,
+    "ast_edges": 1538,
     "literal_code_references": 0,
-    "raw_edges": 1169,
-    "nodes": 414,
-    "edges": 924,
-    "communities": 19
+    "raw_edges": 1538,
+    "nodes": 513,
+    "edges": 1238,
+    "communities": 32
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 241,
+    "excluded_dangling_edges": 295,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports": 49,
-      "imports_from": 192
+      "imports": 66,
+      "imports_from": 229
     },
-    "duplicate_pair_groups": 2,
-    "compacted_parallel_edges": 4,
+    "duplicate_pair_groups": 3,
+    "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "192991687559c36de0bdabee5c04b012b400e65cf568be57746778f1439c9955",
+  "input_fingerprint": "f45aa715f57aac513d7d41e7bbf7bab54f4d53d9dd69cad70b69b57ac0a593da",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_voice_audio",
@@ -235,14 +267,28 @@
           "source_location": "L246"
         }
       ]
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L295"
+        },
+        {
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L296"
+        }
+      ]
     }
   ],
-  "graph_sha256": "0b18ecbd1d16a932902eb791e882a5543051b70de277998eb0b02e43b0a6f953",
+  "graph_sha256": "19f23ae16b9e69c093dba2731f3802d13533f5224092efc02a4f13a411640a3b",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "6f9c3ee44f35a42f1d2678d7a6964e0dbe4f9891414b18ad96d80baa43c1a969"
+  "query_sha256": "63227fbf6489bd7175051799158050b8f0151d013635cc1d3ee4500fb57c40e2"
 }

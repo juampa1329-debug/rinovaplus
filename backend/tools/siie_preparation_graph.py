@@ -14,6 +14,8 @@ DOCUMENTS = (
     "artifacts/live/preicfes-automatic-preparation-20261202.json",
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
     "artifacts/live/voice-links-text-20261202.json",
+    "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
+    "artifacts/live/preicfes-next-installment-20261202.json",
 )
 CODE = (
     "backend/app/institutional/siie_onboarding.py",
@@ -37,6 +39,10 @@ CODE = (
     "backend/tests/test_voice_links.py",
     "backend/tests/test_grounded_social_replies.py",
     "backend/tests/test_institutional_voice.py",
+    "backend/app/institutional/siie_preicfes_client.py",
+    "backend/app/institutional/siie_preicfes_log.py",
+    "backend/tests/test_siie_next_installment.py",
+    "backend/tests/test_siie_environment_finance.py",
 )
 
 

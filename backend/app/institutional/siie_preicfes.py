@@ -1,6 +1,7 @@
 """Operator-reviewed Pre-ICFES journey with encrypted environment-bound intents."""
 
 from typing import Literal
+from datetime import datetime, timezone, timedelta
 from uuid import NAMESPACE_URL, uuid5
 
 from fastapi import HTTPException, Response, Query
@@ -100,6 +101,27 @@ def order_amount_matches(assignment, request, data):
                for item in assignment.get("plan", {}).get("installments", []))
 
 
+def next_installment(assignment, order):
+    values = assignment.get("plan", {}).get("installments", [])
+    if len({v["installmentId"] for v in values}) != len(values):
+        raise HTTPException(409, "siie_finance_assignment_required")
+    ordered = [v for _, v in sorted(enumerate(values), key=lambda x: (x[1]["dueDate"], x[0]))]
+    current = next((i for i, v in enumerate(ordered) if v["installmentId"] == order.get("installmentId")), None)
+    if current is None:
+        raise HTTPException(409, "siie_finance_assignment_required")
+    return ordered[current + 1] if current + 1 < len(ordered) else None
+
+
+def settled_order(payment, order):
+    return bool(payment.get("state") == "paid" and payment.get("paymentConfirmed") is True
+                and payment.get("orderId") == order.get("orderId")
+                and payment.get("currency") == "COP"
+                and ("idVolante" not in payment or type(payment["idVolante"]) is int and payment["idVolante"] == order.get("idVolante"))
+                and ("confirmedAmountForOrderCop" not in payment or type(payment["confirmedAmountForOrderCop"]) is int
+                     and payment["confirmedAmountForOrderCop"] >= order.get("amountCop", 0))
+                and payment.get("verificationBasis") == "verified_non_void_receipts_with_exact_voucher_and_deposit_reference")
+
+
 def validate_recovery(kind, result, original, assignment):
     try:
         source.validate(kind, result["data"], original)
@@ -164,7 +186,7 @@ class Finance:
                         raise
                     binding_expired = True
             return {"id":identity,"revision":value["revision"],**value["metadata"],
-                    **{k:v for k,v in private.items() if k in {"environment","registration","binding","plans","plan_readiness","assignment","order","payment","pending"}},
+                    **{k:v for k,v in private.items() if k in {"environment","registration","binding","plans","plan_readiness","assignment","order","order_source_message_id","payment","pending"}},
                     "agent_enabled": private.get("agent_permission", {}).get("enabled") is True,
                     "environment_current": private["environment"] == environments.current().document(),
                     "binding_expired":binding_expired,
@@ -297,6 +319,8 @@ class Finance:
                 updated["plan_readiness"] = {"state":"configuration_required", **blocked.readiness}
             else:
                 updated[kind] = result
+                if kind == "payment":
+                    updated["payment_checked_at"] = datetime.now(timezone.utc).isoformat()
                 if kind == "plans":
                     updated["plan_readiness"] = {"state":"ready", **source.plan_readiness(result)}
             records.put(c,self.settings,"sf",identity,current["metadata"],updated,current)
@@ -349,6 +373,22 @@ class Finance:
                 assigned=private.get("assignment",{})
                 if not any(v["installmentId"]==body.installment_id for v in assigned.get("plan",{}).get("installments",[])):
                     raise HTTPException(409,"siie_finance_assignment_required")
+                if body.choice_message_id:
+                    # Agent advancement is a separate, authenticated request. The
+                    # model cannot choose an arbitrary installment or claim payment.
+                    order = private.get("order", {})
+                    checked = datetime.fromisoformat(private.get("payment_checked_at") or "1970-01-01T00:00:00+00:00")
+                    following = next_installment(assigned, order)
+                    if (not settled_order(private.get("payment", {}), order)
+                            or not datetime.now(timezone.utc) - timedelta(minutes=5) <= checked <= datetime.now(timezone.utc)
+                            or not following or following["installmentId"] != body.installment_id):
+                        raise HTTPException(409, "siie_finance_payment_confirmation_required")
+                    incoming = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                        "WHERE r.InstitutionId=? AND r.IdentityId=? AND m.ConversationId=? AND m.MessageId=? "
+                        "AND m.Direction='incoming' AND r.ActorKind='external'", db.institution(self.settings),
+                        private["sender"]["identity_id"], private["sender"]["conversationId"], db.uid(body.choice_message_id))
+                    if not incoming:
+                        raise HTTPException(409, "siie_finance_explicit_choice_required")
                 request.update(assignmentId=assigned["assignmentId"],installmentId=body.installment_id)
             else:
                 raise HTTPException(404,"siie_finance_route_not_found")
@@ -357,7 +397,8 @@ class Finance:
                 raise HTTPException(429,"siie_registration_rate_limited",headers={"Retry-After":"60"})
             result={"state":"uncertain","code":"siie_finance_pending_reconciliation"}
             records.put(c,self.settings,"sx",operation,{"state":"pending_review","kind":kind},
-                {"digest":digest,"flow_id":identity,"environment":private["environment"],"kind":kind,"payload":request,"result":result})
+                {"digest":digest,"flow_id":identity,"environment":private["environment"],"kind":kind,"payload":request,"result":result,
+                 **({"source_message_id": db.uid(body.choice_message_id)} if kind == "order" and body.choice_message_id else {})})
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":"pending_review"},
                 {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),"pending":operation},value)
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
@@ -383,6 +424,18 @@ class Finance:
                 if kind == "binding" and private.get("reconcile_pending"):
                     private["pending"] = private.pop("reconcile_pending")
             if result["state"]=="confirmed":
+                if kind == "order":
+                    old = private.get("order")
+                    if old and old["orderId"] == result["data"]["orderId"] and old["installmentId"] != result["data"]["installmentId"]:
+                        finance_event(kind, "recovery_invalid", request_id=operation, http_status=200,
+                                      code="context_mismatch", field="data.orderId")
+                        raise HTTPException(502, "siie_finance_invalid_response")
+                    if old and old["orderId"] != result["data"]["orderId"]:
+                        private["order_history"] = {**private.get("order_history", {}), old["orderId"]: {
+                            "order": old, "payment": private.get("payment"), "payment_checked_at": private.get("payment_checked_at")}}
+                    private.pop("payment", None)
+                    private.pop("payment_checked_at", None)
+                    private["order_source_message_id"] = op["private"].get("source_message_id")
                 private[{"binding":"binding","assign":"assignment","order":"order"}[kind]]=result["data"]
             records.put(c,self.settings,"sx",operation,{**op["metadata"],"state":result["state"]},{**op["private"],"result":result},op)
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":result["state"]},private,value)

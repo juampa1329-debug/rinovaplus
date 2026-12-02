@@ -50,6 +50,7 @@ CODES = frozenset({
     "siie_finance_registration_mismatch", "siie_finance_rejected",
     "siie_finance_route_not_found", "siie_finance_sender_changed",
     "siie_finance_unavailable", "siie_finance_verified_sender_required",
+    "siie_finance_payment_confirmation_required",
     "context_mismatch", "hash_mismatch", "hex64_required", "literal_mismatch",
     "object_required", "positive_integer_required", "size_out_of_range",
     "true_required", "invalid_amount", "invalid_pdf_descriptor", "invalid_envelope",
@@ -89,6 +90,8 @@ FIELDS = frozenset({
     "data.pdf.mime", "data.pdf.requiresBinding", "data.pdf.sha256", "data.pdf.sizeBytes",
     "data.pdf.version", "data.plan", "data.plan.installments[].amountCop", "data.requestId",
     "data.requiresConfiguration", "data.result", "data.result.amountCop", "data.state", "data.verificationBasis",
+    "data.paymentConfirmed", "data.confirmedAmountForOrderCop",
+    "data.confirmedAmountForPlanConceptCop",
     "pdf.content_type", "pdf.content_disposition", "pdf.content_length", "pdf.size_bytes",
     "pdf.signature", "pdf.sha256", "pdf.header_sha256", "pdf.version",
 })
