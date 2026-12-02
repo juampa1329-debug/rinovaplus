@@ -8,6 +8,8 @@ import conversation_continuity_graph as graph
 DOCUMENTS = (
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
+    "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
+    "artifacts/live/preicfes-financed-restart-20261202.json",
     "docs/adaptation/P26_PREICFES_PRODUCTION.md",
     "artifacts/live/preicfes-automatic-preparation-20261202.json",
 )

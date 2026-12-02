@@ -65,9 +65,9 @@
     "semantic_hash": "65a89ef25e2b8bd3a54aad95f0ec6c9d"
   },
   "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
-    "mtime": 1796242619.2079139,
-    "ast_hash": "8bb3790ff4ec7451cfec981fa1ed0c30",
-    "semantic_hash": "8bb3790ff4ec7451cfec981fa1ed0c30"
+    "mtime": 1796244570.1927328,
+    "ast_hash": "5beae2eff2259993c43fd830215e4530",
+    "semantic_hash": "5beae2eff2259993c43fd830215e4530"
   },
   "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
     "mtime": 1796234102.4875588,
@@ -88,5 +88,15 @@
     "mtime": 1796242506.9749625,
     "ast_hash": "a04713af5bc71f41c4db5aae64818927",
     "semantic_hash": "a04713af5bc71f41c4db5aae64818927"
+  },
+  "artifacts/live/preicfes-financed-restart-20261202.json": {
+    "mtime": 1796244525.8596601,
+    "ast_hash": "afb4eaa5437b68f785858bcf1e2257d5",
+    "semantic_hash": "afb4eaa5437b68f785858bcf1e2257d5"
+  },
+  "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md": {
+    "mtime": 1796244525.8056605,
+    "ast_hash": "1048e52446508b8e8a30a763d9388a39",
+    "semantic_hash": "1048e52446508b8e8a30a763d9388a39"
   }
 }

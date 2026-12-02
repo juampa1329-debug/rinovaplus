@@ -70,5 +70,19 @@
     "old_contact_stays_recoverable": true,
     "references_private": true,
     "physical_new_contact_and_identity_row_ids_not_observed_in_ui": true
+  },
+  "financed_reuse_native": {
+    "reviewed_conversations": 1,
+    "reviewed_channel_identities": 1,
+    "admin_password_after_review": true,
+    "inbox_search_after_delete": 0,
+    "fresh_genuine_input_minute_bogota": "2026-12-02T15:37:00-05:00",
+    "exact_seconds_recorded": false,
+    "conversation_distinct_from_both_previous_pilots": true,
+    "initial_memory_empty": true,
+    "prior_financial_records_unchanged": true,
+    "new_financed_flow_pdf_read": true,
+    "administrative_resume_during_flow": false,
+    "references_private": true
   }
 }

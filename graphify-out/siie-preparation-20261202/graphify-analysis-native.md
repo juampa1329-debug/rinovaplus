@@ -3,11 +3,11 @@
 # Graph Report - .  (2026-12-02)
 
 ## Corpus Check
-- 18 files · ~4,556 words
+- 20 files · ~5,538 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 293 nodes · 679 edges · 15 communities (14 shown, 1 thin omitted)
+- 295 nodes · 679 edges · 17 communities (16 shown, 1 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
@@ -51,7 +51,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 1 thin omitted)
+## Communities (17 total, 1 thin omitted)
 
 ### Community 0 - "test siie agent.py"
 Cohesion: 0.06

@@ -1,0 +1,98 @@
+{
+  "schema_version": "rinova-preicfes-native-financed-restart-v1",
+  "date": "2026-12-02",
+  "references_private": true,
+  "scope": "New-chat SIIE Test financed run, distinct from previous cash pilot",
+  "runtime_commit": "c31cfbca2f886d1dad82f78ef3f1ff47c83c2e2d",
+  "runtime_code_changed": false,
+  "new_deployment": false,
+  "contact_reset": {
+    "reviewed_conversations": 1,
+    "reviewed_identities": 1,
+    "admin_password_after_review": true,
+    "recoverable": true,
+    "inbox_search_after_delete": 0,
+    "new_genuine_input_minute_bogota": "2026-12-02T15:37:00-05:00",
+    "exact_input_seconds_recorded": false,
+    "new_conversation_distinct": true,
+    "initial_memory_empty": true,
+    "initial_mode": "ai"
+  },
+  "registration": {
+    "new_public_form_submissions": 1,
+    "native_success_receipts": 1,
+    "group": "G1",
+    "synthetic_data_labelled": true,
+    "synthetic_pdf_not_identity_document": true,
+    "date_persistence_checked_before_submit": true,
+    "policy_acceptance_owner_confirmed": true,
+    "previous_registrations_orders_or_pdfs_modified": false
+  },
+  "automation": {
+    "policy_and_writes_temporarily_authorized": true,
+    "own_webhook_received_bogota": "2026-12-02T15:39:26-05:00",
+    "identity_challenge_automatic": true,
+    "correct_authentic_document_minute_bogota": "2026-12-02T15:40:00-05:00",
+    "identification_number_status_native": "matched_siie",
+    "identification_type_status_native": "declared",
+    "options_read": true,
+    "genuine_choice": "financiado",
+    "genuine_choice_minute_bogota": "2026-12-02T15:40:00-05:00",
+    "exact_choice_seconds_recorded": false,
+    "human_pause_or_administrative_resume": false,
+    "manual_adoption_corroboration_binding_assignment_emission_attachment": false,
+    "confirmed_operations": {
+      "binding": {
+        "count": 1,
+        "http": 200
+      },
+      "assignment": {
+        "count": 1,
+        "http": 200
+      },
+      "order": {
+        "count": 1,
+        "http": 200
+      }
+    },
+    "mode": "FINANCIADO",
+    "total_plan_cop": 880000,
+    "initial_installment_kind": "ABONO INICIAL",
+    "initial_installment_cop": 220000,
+    "provider": "openrouter",
+    "model": "google/gemini-3.8-flash"
+  },
+  "delivery": {
+    "output_record_bogota": "2026-12-02T15:41:49-05:00",
+    "pdf_attachments_observed": 1,
+    "outbox_attempts": 1,
+    "observed_state": "read",
+    "exact_read_timestamp_recorded": false,
+    "resend": false,
+    "test_no_payment_warning_in_output": true
+  },
+  "closure": {
+    "writes_off_saved_reread": true,
+    "policy_off_saved_reread": true,
+    "reception_on": true,
+    "gateway_off": true,
+    "chat_mode": "human",
+    "payments": 0,
+    "moodle": 0,
+    "production_activated": false
+  },
+  "limitations": {
+    "test_initial_due_date": "2026-12-15",
+    "institutional_campaign_deadline": "2026-12-16",
+    "source_catalog_deadline_review_required": true,
+    "quote_selected_identity_message_instead_of_plan_choice": true,
+    "universal_latency_or_channel_acceptance_claimed": false,
+    "new_local_suite_run": false
+  },
+  "acceptance": {
+    "p25_operations_observed": "22/32",
+    "p25_closures": "2/8",
+    "p26_production_accepted": "0/8",
+    "previous_acceptances_preserved": true
+  }
+}

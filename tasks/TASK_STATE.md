@@ -1,3 +1,9 @@
+## PRE-ICFES: nueva corrida financiada completa en Test — 2026-12-02
+
+Nueva eliminación recuperable de Soporte con contraseña y revisión1hilo/1identidad, búsqueda0→entradaauténtica15:37 abrióotrochat/memoriavacía/IA. FormularioficticioG1 propio/únicoConfirmar/recibo único/webhook15:39:26Bogotá→desafíoautomático→documentoauténticocoincidente15:40→opcionesLeídas→financiadoauténtico15:40→vínculo/asignación/emisión1vezHTTP200cadauno→PDFABONOINICIAL22000015:41:49/1intento/Leído. Plan8800004x220000. Sin pausaHumano duranteflujo/resumeadmin/adopt/corroborar/botonesfinancierosmanuales/reinscripción/reenvío/pagos/Moodle/Producción. FichaUI confirma número cotejadoSIIE/tipoCCdeclarado.
+
+Cierre guardadoyreleído: escriturasTestOFF/políticaTestOFF/recepciónON/pasarelaOFF/chatHumano DESPUÉS entrega. Runtimec31cfbca sin código/deploy nuevos ni nueva suite local; evidencia323backend/Ruff anteriores conservada. CatálogoTest15Dicfrentecampaña16Dic y citaPDFdel mensaje de identidadenvezelección pendientes separados. Informe PREICFES_FINANCED_RESTART_20261202/artefacto/grafooffline; IDsnominales sólo.local. P25 22/32,2/8/P26producción0/8 conservados. Sin correos/apagados históricos.
+
 ## PRE-ICFES: piloto nuevo recuperado, contado y PDF automáticos — 2026-12-02
 
 Chat nuevo distinto al archivado/memoria inicial vacía/webhookpropio→desafío automático Leído. Humano interrumpió identidad: se respetó y hubo reanudación administrativa explícita del mismo evento; no corrida completa sin operador. c31cfbca publicado trabajo/deploy/mainintacta, healthy20:02:20UTC/rollout20:02:39UTC. Desafío nuevo15:03; ejemplo incorrecto rechazado; documento auténtico coincidente15:05→opcionesLeídas15:06:08→elecciónauténtica Quierodecontado→vínculo/asignación/emisiónunavezHTTP200cadauno→PDFIA15:08:43/1intento/Leído/titularconfirmarecepción. Sin botonesfinancierosmanuales/reinscripción/reenviar/PDFmanual/pagos/Moodle/Producción.
