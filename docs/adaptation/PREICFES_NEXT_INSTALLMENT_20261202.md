@@ -25,3 +25,12 @@ El PDF siguiente conserva la verificación de tipo, longitud, SHA-256, versión 
 Se preparó diagnóstico de `PagoEstado` por ruta fija de campo y código. No expone valores, datos personales, payload, claves o firmas. Las cantidades monetarias opcionales de esa respuesta se leen como pesos enteros exactos, incluidas serializaciones decimales matemáticamente enteras; no se redondean ni se admiten cadenas, booleanos o fracciones.
 
 Falta desplegar este avance, repetir sólo GET PagoEstado sobre el mismo piloto y resolver el campo incompatible. Si SIIE confirma el pago válido, la prueba siguiente requiere reabrir temporalmente el alcance autorizado de Test y recibir una petición auténtica bajo IA; al terminar se apagarán de nuevo los permisos. No se marcará un pago manualmente para forzar el positivo. Producción sigue reservada a P26, 0/8; P25 conserva 22/32 operaciones observadas y 2/8 cierres.
+
+
+## Corte nativo y actualización contractual
+
+La implementación base `090cbe2a` quedó Finished/healthy a las **21:24:58 UTC**, rollout a las **21:25:06 UTC**. Una consulta posterior del piloto devolvió **HTTP 200 externo**, versión `20261127-catalogo-dinamico-v2`, y Rinova rechazó **`data.verificationBasis / literal_mismatch`** a las **21:30:15.593 UTC**. No se guardaron valores recibidos, payloads o secretos. Los logs estaban virtualizados: se leyó el final con Follow Logs; no era ausencia del evento. El archivo opcional de ejemplo no estaba configurado en ese contenedor.
+
+En la carpeta de integración entregada por el titular se encontró **Rinova-P25.md**, que documenta dos bases nuevas y la histórica. Se conserva copia de esa fuente en `docs/adaptation/contracts/siie/20261202/Rinova-P25.md`. El consumidor ahora acepta exactamente las tres cadenas documentadas, manteniendo orderId, COP, estados admitidos, booleano de confirmación, vínculo y todas las demás guardas. No se aceptan bases arbitrarias. Las instrucciones de ese archivo sobre otros módulos no se ejecutaron por esta corrección puntual.
+
+**562 pruebas backend focalizadas pasan**, incluidas las tres bases con emisión de la siguiente cuota mediante transporte HTTP sintético. Ruff E9/F pasa. La compatibilidad nueva queda preparada para publicar/reensayar; todavía no hay pago nativo aceptado ni segundo volante/PDF acreditados. No se atribuye el rechazo a SIIE: Rinova conservaba sólo la cadena histórica frente a la actualización documentada.

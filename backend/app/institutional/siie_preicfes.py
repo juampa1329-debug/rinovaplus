@@ -119,7 +119,7 @@ def settled_order(payment, order):
                 and ("idVolante" not in payment or type(payment["idVolante"]) is int and payment["idVolante"] == order.get("idVolante"))
                 and ("confirmedAmountForOrderCop" not in payment or type(payment["confirmedAmountForOrderCop"]) is int
                      and payment["confirmedAmountForOrderCop"] >= order.get("amountCop", 0))
-                and payment.get("verificationBasis") == "verified_non_void_receipts_with_exact_voucher_and_deposit_reference")
+                and type(payment.get("verificationBasis")) is str and payment["verificationBasis"] in source.PAYMENT_VERIFICATION_BASES)
 
 
 def validate_recovery(kind, result, original, assignment):

@@ -41,7 +41,7 @@ def financed(pilot, monkeypatch):  # noqa: F811
             state = p.payments.get(body["orderId"], p.state["payment"])
             data = {"orderId": body["orderId"], "idVolante": current["idVolante"], "state": state,
                     "currency": "COP", "paymentConfirmed": state == "paid",
-                    "verificationBasis": "verified_non_void_receipts_with_exact_voucher_and_deposit_reference"}
+                    "verificationBasis": p.state.get("basis", "verified_non_void_receipts_with_exact_voucher_and_deposit_reference")}
         elif name == "Volante.aspx":
             assert body["assignmentId"] == p.assignment["assignmentId"]
             target = next(v for v in p.assignment["plan"]["installments"] if v["installmentId"] == body["installmentId"])
@@ -97,6 +97,18 @@ def test_paid_current_installment_advances_once_and_keeps_assignment_and_origina
     assert "payment" not in private  # Never carry the old payment onto the next quota.
     assert len([v for (kind, _), v in p.store.items() if kind == "sx" and v["private"]["kind"] == "order"]) == 2
     assert not any(method == "POST" and "Pago" in name for method, name in p.calls)
+
+
+@pytest.mark.parametrize("basis", [
+    "verified_non_void_receipt_details_with_unique_installment_and_voucher_link",
+    "verified_non_void_receipt_with_exact_payment_option_and_date",
+    "verified_non_void_receipts_with_exact_voucher_and_deposit_reference",
+])
+def test_each_documented_siie_payment_basis_can_advance_the_verified_order(financed, basis):
+    p = financed
+    p.state["basis"] = basis
+    assert agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)["order"]["installmentId"] == 402
+    assert p.calls.count(("GET", "PagoEstado.aspx")) == 1 and p.calls.count(("POST", "Volante.aspx")) == 2
 
 
 @pytest.mark.parametrize("state", ["pending", "partial", "requires_review"])

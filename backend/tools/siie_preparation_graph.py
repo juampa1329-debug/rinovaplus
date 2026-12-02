@@ -16,6 +16,7 @@ DOCUMENTS = (
     "artifacts/live/voice-links-text-20261202.json",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "artifacts/live/preicfes-next-installment-20261202.json",
+    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
 )
 CODE = (
     "backend/app/institutional/siie_onboarding.py",

@@ -3636,7 +3636,7 @@
       "label": "FinanceContractError",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L36",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -3654,7 +3654,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L33",
+      "source_location": "L38",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3663,7 +3663,7 @@
       "label": "whole_order_amount()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L38",
+      "source_location": "L43",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3672,7 +3672,7 @@
       "label": "existing_order_contract()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L47",
+      "source_location": "L52",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3681,7 +3681,7 @@
       "label": "plan_readiness()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L76",
+      "source_location": "L81",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3690,7 +3690,7 @@
       "label": "PlanConfigurationRequired",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L93",
+      "source_location": "L98",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -3708,7 +3708,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L94",
+      "source_location": "L99",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3717,7 +3717,7 @@
       "label": "positive()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L99",
+      "source_location": "L104",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3726,7 +3726,7 @@
       "label": "uuid()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L105",
+      "source_location": "L110",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3735,7 +3735,7 @@
       "label": "future()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L109",
+      "source_location": "L114",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3744,7 +3744,7 @@
       "label": "parameters()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L116",
+      "source_location": "L121",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3753,7 +3753,7 @@
       "label": "validate()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L161",
+      "source_location": "L166",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3762,7 +3762,7 @@
       "label": "installments()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L228",
+      "source_location": "L234",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3771,7 +3771,7 @@
       "label": "descriptor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L244",
+      "source_location": "L250",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3780,7 +3780,7 @@
       "label": "response_error_code()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L253",
+      "source_location": "L259",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3789,7 +3789,7 @@
       "label": "request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L271",
+      "source_location": "L277",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3802,27 +3802,27 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_32",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_37",
       "label": "Fixed schema path/code only; never preserve the received value.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L32",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_48",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_53",
       "label": "Diagnose this read without logging IDs, source bodies or unknown keys.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L48",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_preicfes_client_rationale_77",
+      "id": "backend_app_institutional_siie_preicfes_client_rationale_82",
       "label": "Bounded diagnostics, never source text, identifiers, prices or payloads.…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L77",
+      "source_location": "L82",
       "_origin": "ast"
     },
     {
@@ -3956,11 +3956,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_siie_next_installment_test_each_documented_siie_payment_basis_can_advance_the_verified_order",
+      "label": "test_each_documented_siie_payment_basis_can_advance_the_verified_order()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_next_installment.py",
+      "source_location": "L107",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_siie_next_installment_test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid",
       "label": "test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L103",
+      "source_location": "L115",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3969,7 +3978,7 @@
       "label": "test_uncertain_next_order_recovers_original_without_a_second_post()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L111",
+      "source_location": "L123",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3978,7 +3987,7 @@
       "label": "test_unknown_original_result_is_not_reposted()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L121",
+      "source_location": "L133",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3987,7 +3996,7 @@
       "label": "test_last_installment_does_not_create_an_extra_charge()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L131",
+      "source_location": "L143",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3996,7 +4005,7 @@
       "label": "test_clear_request_overrides_an_omitted_model_action()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L143",
+      "source_location": "L155",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4005,7 +4014,7 @@
       "label": "test_other_messages_do_not_authorize_next_order()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L149",
+      "source_location": "L161",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4014,7 +4023,7 @@
       "label": "test_command_rechecks_switch_fresh_payment_and_next_native_id()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L158",
+      "source_location": "L170",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4023,7 +4032,7 @@
       "label": "test_invalid_payment_contract_logs_only_field_and_prevents_next_order()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L173",
+      "source_location": "L185",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4032,7 +4041,7 @@
       "label": "test_repeated_next_request_cannot_skip_an_unpaid_new_installment()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L190",
+      "source_location": "L202",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4041,7 +4050,7 @@
       "label": "test_payment_from_another_voucher_or_partial_report_never_confirms_this_order()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L199",
+      "source_location": "L211",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4050,7 +4059,7 @@
       "label": "test_payment_amounts_keep_exact_whole_pesos_without_rounding()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L210",
+      "source_location": "L222",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4532,7 +4541,7 @@
       "source_file": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# PRE-ICFES: siguiente cuota tras pago confirmado — 2 de diciembre de 2026\n\n## Alcance\n\nEl titular solicita continuar el piloto de Soporte desde su petición auténtica del volante de la siguiente cuota. Indica que SIIE ya registra el pago. La consulta nativa inicial en Rinova devolvió `siie_finance_invalid_response`: todavía no se acredita pago confirmado ni un volante posterior. El chat permanece en Humano y las escrituras y la preparación Test siguen OFF; recepción ON y pasarela OFF. No se repitió formulario, asignación o emisión.\n\nLa identificación declarada y cotejada previamente vincula el chat a una inscripción corroborada. `PagoEstado.aspx` usa los cuatro IDs de esa inscripción, el vínculo vigente, la conversación, la cuenta y el orderId; su contrato no admite sustituirlos por un documento o un teléfono arbitrario. No se busca otro inscrito sólo por nombre o por una cédula escrita en un mensaje sin verificar.\n\n## Implementación\n\nLa acción `enviar_siguiente_cuota` reconoce una petición expresa, incluida la formulación observada en Soporte, aunque el modelo omita la herramienta. Un comprobante, la frase «ya pagué» sola, una pregunta hipotética, una negación o una consulta de importe no autorizan una nueva emisión.\n\nEl backend consulta **GET PagoEstado** para la orden actual. Sólo `state=paid`, `paymentConfirmed=true`, COP, orderId coincidente y la base de verificación de recaudos nativos permiten avanzar. Un idVolante o importe confirmado que SIIE incluya deben ser coherentes con la orden. Pendiente, parcial y revisión dan una respuesta explícita sin generar otro volante. La confirmación no se infiere de OCR, del PDF, de texto del contacto ni de importes atribuidos sólo al plan.\n\nSe elige únicamente la siguiente cuota nativa de la asignación existente, ordenada por fecha y posición contractual. Dentro de la transacción de intención se vuelven a comprobar el pago ligado a la orden, antigüedad máxima de cinco minutos, cuota inmediata, remitente, revisión, permiso y escrituras. No se reasigna el plan ni se repite la inscripción. Después de la última cuota no se crea otro cargo.\n\nLa emisión tiene UUID estable por asignación/cuota y se liga al mensaje auténtico de origen en el diario cifrado. Repetir esa entrada recupera su orden; una emisión incierta se concilia por GET y no se repite por POST. Se conserva el volante anterior y su evidencia de pago en el historial cifrado, además del diario de operaciones existente. El pago anterior se retira del estado de la nueva cuota para no mostrarla como pagada.\n\nEl PDF siguiente conserva la verificación de tipo, longitud, SHA-256, versión y contexto, y sale por la misma cola IA. Su texto identifica el concepto y vencimiento reales de la cuota, sin llamarla «abono inicial». Las guardas Humano, No contactar, identidad, entorno y deduplicación se conservan. No se registra ni ejecuta un pago y no se habilita la pasarela.\n\n## Validación y pendiente nativo\n\n**559 pruebas backend focalizadas pasan.** Incluyen transporte HTTP y diario real con estados contables sintéticos: pago confirmado, pendiente, parcial, revisión, última cuota, reenvío de la misma entrada, nuevo pedido con cuota aún impagada, timeout después de emisión, consulta de operación desconocida, interruptor OFF, pago desactualizado, salto de cuota y worker con modelo que omite la acción. No se usaron pagos ni escrituras externas para esas pruebas. No es una suite global ni acredita la entrega de un segundo PDF real.\n\nSe preparó diagnóstico de `PagoEstado` por ruta fija de campo y código. No expone valores, datos personales, payload, claves o firmas. Las cantidades monetarias opcionales de esa respuesta se leen como pesos enteros exactos, incluidas serializaciones decimales matemáticamente enteras; no se redondean ni se admiten cadenas, booleanos o fracciones.\n\nFalta desplegar este avance, repetir sólo GET PagoEstado sobre el mismo piloto y resolver el campo incompatible. Si SIIE confirma el pago válido, la prueba siguiente requiere reabrir temporalmente el alcance autorizado de Test y recibir una petición auténtica bajo IA; al terminar se apagarán de nuevo los permisos. No se marcará un pago manualmente para forzar el positivo. Producción sigue reservada a P26, 0/8; P25 conserva 22/32 operaciones observadas y 2/8 cierres.\n",
+      "rationale": "# PRE-ICFES: siguiente cuota tras pago confirmado — 2 de diciembre de 2026\n\n## Alcance\n\nEl titular solicita continuar el piloto de Soporte desde su petición auténtica del volante de la siguiente cuota. Indica que SIIE ya registra el pago. La consulta nativa inicial en Rinova devolvió `siie_finance_invalid_response`: todavía no se acredita pago confirmado ni un volante posterior. El chat permanece en Humano y las escrituras y la preparación Test siguen OFF; recepción ON y pasarela OFF. No se repitió formulario, asignación o emisión.\n\nLa identificación declarada y cotejada previamente vincula el chat a una inscripción corroborada. `PagoEstado.aspx` usa los cuatro IDs de esa inscripción, el vínculo vigente, la conversación, la cuenta y el orderId; su contrato no admite sustituirlos por un documento o un teléfono arbitrario. No se busca otro inscrito sólo por nombre o por una cédula escrita en un mensaje sin verificar.\n\n## Implementación\n\nLa acción `enviar_siguiente_cuota` reconoce una petición expresa, incluida la formulación observada en Soporte, aunque el modelo omita la herramienta. Un comprobante, la frase «ya pagué» sola, una pregunta hipotética, una negación o una consulta de importe no autorizan una nueva emisión.\n\nEl backend consulta **GET PagoEstado** para la orden actual. Sólo `state=paid`, `paymentConfirmed=true`, COP, orderId coincidente y la base de verificación de recaudos nativos permiten avanzar. Un idVolante o importe confirmado que SIIE incluya deben ser coherentes con la orden. Pendiente, parcial y revisión dan una respuesta explícita sin generar otro volante. La confirmación no se infiere de OCR, del PDF, de texto del contacto ni de importes atribuidos sólo al plan.\n\nSe elige únicamente la siguiente cuota nativa de la asignación existente, ordenada por fecha y posición contractual. Dentro de la transacción de intención se vuelven a comprobar el pago ligado a la orden, antigüedad máxima de cinco minutos, cuota inmediata, remitente, revisión, permiso y escrituras. No se reasigna el plan ni se repite la inscripción. Después de la última cuota no se crea otro cargo.\n\nLa emisión tiene UUID estable por asignación/cuota y se liga al mensaje auténtico de origen en el diario cifrado. Repetir esa entrada recupera su orden; una emisión incierta se concilia por GET y no se repite por POST. Se conserva el volante anterior y su evidencia de pago en el historial cifrado, además del diario de operaciones existente. El pago anterior se retira del estado de la nueva cuota para no mostrarla como pagada.\n\nEl PDF siguiente conserva la verificación de tipo, longitud, SHA-256, versión y contexto, y sale por la misma cola IA. Su texto identifica el concepto y vencimiento reales de la cuota, sin llamarla «abono inicial». Las guardas Humano, No contactar, identidad, entorno y deduplicación se conservan. No se registra ni ejecuta un pago y no se habilita la pasarela.\n\n## Validación y pendiente nativo\n\n**559 pruebas backend focalizadas pasan.** Incluyen transporte HTTP y diario real con estados contables sintéticos: pago confirmado, pendiente, parcial, revisión, última cuota, reenvío de la misma entrada, nuevo pedido con cuota aún impagada, timeout después de emisión, consulta de operación desconocida, interruptor OFF, pago desactualizado, salto de cuota y worker con modelo que omite la acción. No se usaron pagos ni escrituras externas para esas pruebas. No es una suite global ni acredita la entrega de un segundo PDF real.\n\nSe preparó diagnóstico de `PagoEstado` por ruta fija de campo y código. No expone valores, datos personales, payload, claves o firmas. Las cantidades monetarias opcionales de esa respuesta se leen como pesos enteros exactos, incluidas serializaciones decimales matemáticamente enteras; no se redondean ni se admiten cadenas, booleanos o fracciones.\n\nFalta desplegar este avance, repetir sólo GET PagoEstado sobre el mismo piloto y resolver el campo incompatible. Si SIIE confirma el pago válido, la prueba siguiente requiere reabrir temporalmente el alcance autorizado de Test y recibir una petición auténtica bajo IA; al terminar se apagarán de nuevo los permisos. No se marcará un pago manualmente para forzar el positivo. Producción sigue reservada a P26, 0/8; P25 conserva 22/32 operaciones observadas y 2/8 cierres.\n\n\n## Corte nativo y actualización contractual\n\nLa implementación base `090cbe2a` quedó Finished/healthy a las **21:24:58 UTC**, rollout a las **21:25:06 UTC**. Una consulta posterior del piloto devolvió **HTTP 200 externo**, versión `20261127-catalogo-dinamico-v2`, y Rinova rechazó **`data.verificationBasis / literal_mismatch`** a las **21:30:15.593 UTC**. No se guardaron valores recibidos, payloads o secretos. Los logs estaban virtualizados: se leyó el final con Follow Logs; no era ausencia del evento. El archivo opcional de ejemplo no estaba configurado en ese contenedor.\n\nEn la carpeta de integración entregada por el titular se encontró **Rinova-P25.md**, que documenta dos bases nuevas y la histórica. Se conserva copia de esa fuente en `docs/adaptation/contracts/siie/20261202/Rinova-P25.md`. El consumidor ahora acepta exactamente las tres cadenas documentadas, manteniendo orderId, COP, estados admitidos, booleano de confirmación, vínculo y todas las demás guardas. No se aceptan bases arbitrarias. Las instrucciones de ese archivo sobre otros módulos no se ejecutaron por esta corrección puntual.\n\n**562 pruebas backend focalizadas pasan**, incluidas las tres bases con emisión de la siguiente cuota mediante transporte HTTP sintético. Ruff E9/F pasa. La compatibilidad nueva queda preparada para publicar/reensayar; todavía no hay pago nativo aceptado ni segundo volante/PDF acreditados. No se atribuye el rechazo a SIIE: Rinova conservaba sólo la cadena histórica frente a la actualización documentada.\n",
       "_origin": "semantic"
     },
     {
@@ -4541,7 +4550,16 @@
       "source_file": "artifacts/live/preicfes-next-installment-20261202.json",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "{\n  \"date\": \"2026-12-02\",\n  \"scope\": \"preicfes_next_installment_test\",\n  \"implementation\": \"fresh_payment_status_then_next_native_installment\",\n  \"local_validation\": {\n    \"backend_passed\": 559,\n    \"global_suite_green_claimed\": false,\n    \"synthetic_accounting_responses\": true,\n    \"external_payments\": 0,\n    \"ruff_e9_f\": true\n  },\n  \"native\": {\n    \"initial_payment_query\": \"siie_finance_invalid_response\",\n    \"payment_confirmed\": false,\n    \"next_order_issued\": false,\n    \"next_pdf_delivered\": false,\n    \"writes_enabled\": false,\n    \"preparation_enabled\": false,\n    \"support_human\": true\n  },\n  \"deployment\": {\n    \"state\": \"pending\"\n  },\n  \"no_repeated_registration_or_assignment\": true,\n  \"production_enabled\": false,\n  \"private_identifiers_included\": false\n}\n",
+      "rationale": "{\n  \"date\": \"2026-12-02\",\n  \"scope\": \"preicfes_next_installment_test\",\n  \"implementation\": \"fresh_payment_status_then_next_native_installment\",\n  \"local_validation\": {\n    \"backend_passed\": 562,\n    \"global_suite_green_claimed\": false,\n    \"synthetic_accounting_responses\": true,\n    \"external_payments\": 0,\n    \"ruff_e9_f\": true\n  },\n  \"native\": {\n    \"initial_payment_query\": \"siie_finance_invalid_response\",\n    \"payment_confirmed\": false,\n    \"next_order_issued\": false,\n    \"next_pdf_delivered\": false,\n    \"writes_enabled\": false,\n    \"preparation_enabled\": false,\n    \"support_human\": true,\n    \"payment_query_http_status\": 200,\n    \"payment_invalid_field\": \"data.verificationBasis\",\n    \"payment_invalid_code\": \"literal_mismatch\",\n    \"observed_utc\": \"2026-12-02T21:30:15.593Z\"\n  },\n  \"deployment\": {\n    \"state\": \"Finished\",\n    \"commit\": \"090cbe2acadef01ac57fe54f2eda567e609dd8d8\",\n    \"deployment_id\": \"srjptbclinjqfwrxyubpwgvu\",\n    \"healthy_utc\": \"2026-12-02T21:24:58Z\",\n    \"rollout_completed_utc\": \"2026-12-02T21:25:06Z\",\n    \"basis_compatibility_patch\": \"prepared\"\n  },\n  \"no_repeated_registration_or_assignment\": true,\n  \"production_enabled\": false,\n  \"private_identifiers_included\": false,\n  \"documented_payment_bases\": 3\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_10",
+      "label": "Rinova-P25.md",
+      "source_file": "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Rinova · Reensayo PRE-ICFES en Test\n\nDesplegar el backend de Rinova con los cambios del webhook y de `PagoEstado`. Repetir las lecturas cuando SIIE Test exponga la versión comercial `20261202-r5`.\n\n## Configurar\n\n- `SIIE_BASE_URL=https://siieplus.online/SIIEWebPlusTest/`.\n- `SIIE_API_TOKEN` con la clave original vigente de Rinova. Enviar esa clave en `X-API-Key` al consultar el CRM.\n- Para el webhook, configurar `SIIE_WEBHOOK_AUTH_MODE=shared_token` y `SIIE_WEBHOOK_TOKEN` con el token acordado. El receptor valida `Authorization: Bearer`.\n- En finanzas, usar los cuatro IDs de la inscripción y su `bindingId`, `conversationId` y `channelAccountId` vigentes en Test. Para `PagoEstado`, agregar el `orderId` de esa misma orden.\n\n## Quitar\n\n- En modo `shared_token`, retirar la comparación de `occurred_at` con el reloj de Rinova y el requisito de `X-SIIE-Timestamp` y `X-SIIE-Signature`. Validar que `occurred_at` tenga zona horaria. Conservar la deduplicación por `event_id` y el orden por `sequence`.\n- Retirar el aviso de configuración incompleta cuando `canAssign=false`, `requiresConfiguration=false` y `reason=existing_assignment_requires_review`. Mostrar que el plan ya está asignado y requiere revisión.\n\n## Agregar\n\nEn `PagoEstado`, aceptar exactamente estos valores de `data.verificationBasis`.\n\n- `verified_non_void_receipt_details_with_unique_installment_and_voucher_link`\n- `verified_non_void_receipt_with_exact_payment_option_and_date`\n- `verified_non_void_receipts_with_exact_voucher_and_deposit_reference` (compatibilidad histórica)\n\nValidar el `orderId` consultado, `currency=COP` y `state` entre `pending`, `partial`, `paid` y `requires_review`. `paymentConfirmed` debe ser un booleano y vale `true` únicamente para `paid`.\n\n## Verificar por HTTPS\n\n| GET relativo a `SIIE_BASE_URL` | Resultado esperado |\n|---|---|\n| `Api/CRM/v1/Commercial/Offer.aspx?offer_id=1211-n1` | G1 cotizable, con requisitos oficiales y condiciones del plan `783`. Mantener bloqueadas las ofertas que sigan parciales. |\n| `Api/CRM/v1/CatalogosInscripcion.aspx` | Valores oficiales `10°`, `11°` y `UNIÓN LIBRE`. |\n| `PreIcfes/Api/Inscripcion.ashx` | G2, oferta `1212`, sábado de 1:00 a 6:00 p. m. |\n| `Api/CRM/v1/PreIcfes/Plan.aspx` | El aviso distingue un plan ya asignado de una configuración incompleta. |\n| `Api/CRM/v1/PreIcfes/PagoEstado.aspx` | HTTP 200 aceptado por Rinova al consultar la orden original del piloto. |\n\nUsar la misma inscripción y la misma orden del piloto. Este reensayo se hace con consultas GET, con la pasarela desactivada.\n",
       "_origin": "semantic"
     }
   ],
@@ -14417,7 +14435,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14427,7 +14445,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14437,7 +14455,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L33",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14447,7 +14465,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L38",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14457,7 +14475,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L47",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14467,7 +14485,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L76",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14477,7 +14495,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L93",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14487,7 +14505,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L93",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14497,7 +14515,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L94",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14507,7 +14525,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L99",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14517,7 +14535,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L105",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14527,7 +14545,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L109",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14537,7 +14555,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L116",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14547,7 +14565,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L161",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14557,7 +14575,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L228",
+      "source_location": "L234",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14567,7 +14585,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L244",
+      "source_location": "L250",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14577,7 +14595,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L253",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14587,7 +14605,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L271",
+      "source_location": "L277",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14598,7 +14616,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L35",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14609,7 +14627,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14620,7 +14638,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L96",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14631,7 +14649,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L101",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14642,7 +14660,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L112",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14653,7 +14671,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L118",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14664,7 +14682,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L139",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14675,7 +14693,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L141",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14686,7 +14704,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L144",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14697,7 +14715,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L163",
+      "source_location": "L168",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14708,7 +14726,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L165",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14719,7 +14737,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L167",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14730,7 +14748,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L175",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14741,7 +14759,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L175",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14752,7 +14770,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L181",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14763,7 +14781,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L191",
+      "source_location": "L196",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14774,24 +14792,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L213",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client_validate",
       "target": "backend_app_institutional_siie_preicfes_client_financecontracterror",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L224",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_preicfes_client_installments",
-      "target": "valueerror",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -14802,12 +14809,23 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client_installments",
+      "target": "valueerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client_installments",
       "target": "backend_app_institutional_siie_preicfes_client_positive",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L233",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14818,7 +14836,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L250",
+      "source_location": "L256",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14829,7 +14847,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L283",
+      "source_location": "L289",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14840,7 +14858,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L287",
+      "source_location": "L293",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14851,7 +14869,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L307",
+      "source_location": "L313",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14862,7 +14880,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L323",
+      "source_location": "L329",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14873,7 +14891,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L326",
+      "source_location": "L332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14884,7 +14902,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L340",
+      "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14895,7 +14913,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L368",
+      "source_location": "L374",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14906,7 +14924,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L382",
+      "source_location": "L388",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14921,32 +14939,32 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_32",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_37",
       "target": "backend_app_institutional_siie_preicfes_client_financecontracterror",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_48",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_53",
       "target": "backend_app_institutional_siie_preicfes_client_existing_order_contract",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L48",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_preicfes_client_rationale_77",
+      "source": "backend_app_institutional_siie_preicfes_client_rationale_82",
       "target": "backend_app_institutional_siie_preicfes_client_plan_readiness",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L77",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15347,7 +15365,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_tests_test_siie_next_installment_test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid",
+      "source": "backend_tests_test_siie_next_installment_test_each_documented_siie_payment_basis_can_advance_the_verified_order",
       "target": "backend_tests_test_siie_next_installment_py_parametrize",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -15359,11 +15377,32 @@
     },
     {
       "source": "backend_tests_test_siie_next_installment",
+      "target": "backend_tests_test_siie_next_installment_test_each_documented_siie_payment_basis_can_advance_the_verified_order",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_next_installment.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_next_installment_test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid",
+      "target": "backend_tests_test_siie_next_installment_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_next_installment.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_next_installment",
       "target": "backend_tests_test_siie_next_installment_test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L103",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15373,7 +15412,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L111",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15383,7 +15422,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L121",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15393,7 +15432,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L131",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15403,7 +15442,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L142",
+      "source_location": "L154",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -15414,7 +15453,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L143",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15424,7 +15463,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L147",
+      "source_location": "L159",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -15435,7 +15474,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L149",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15445,7 +15484,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L157",
+      "source_location": "L169",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -15456,7 +15495,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L158",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15466,7 +15505,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L171",
+      "source_location": "L183",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -15477,7 +15516,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L173",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15487,7 +15526,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L190",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15497,7 +15536,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L199",
+      "source_location": "L211",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15507,7 +15546,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L208",
+      "source_location": "L220",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -15518,7 +15557,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L210",
+      "source_location": "L222",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18182,7 +18221,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L267",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18193,7 +18232,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L278",
+      "source_location": "L284",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20930,6 +20969,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_next_installment_test_each_documented_siie_payment_basis_can_advance_the_verified_order",
+      "target": "backend_app_institutional_siie_agent_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_next_installment.py",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_next_installment_test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid",
       "target": "backend_app_institutional_siie_agent_invoke",
       "relation": "calls",
@@ -20937,7 +20988,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L106",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20949,7 +21000,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L115",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20961,7 +21012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L125",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20973,7 +21024,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L135",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20985,7 +21036,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L144",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20997,7 +21048,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L151",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21009,7 +21060,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L153",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21021,7 +21072,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L166",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21033,7 +21084,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L182",
+      "source_location": "L194",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21045,7 +21096,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L192",
+      "source_location": "L204",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21057,7 +21108,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L203",
+      "source_location": "L215",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21069,7 +21120,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_next_installment.py",
-      "source_location": "L212",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },

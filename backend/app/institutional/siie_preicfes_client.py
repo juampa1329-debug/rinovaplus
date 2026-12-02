@@ -25,6 +25,11 @@ CONTEXT = (*IDS, "bindingId", "conversationId", "channelAccountId")
 PDF_PATH = "Api/CRM/v1/PreIcfes/VolantePdf.aspx"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_PDF = 1048576
+PAYMENT_VERIFICATION_BASES = frozenset({
+    "verified_non_void_receipt_details_with_unique_installment_and_voucher_link",
+    "verified_non_void_receipt_with_exact_payment_option_and_date",
+    "verified_non_void_receipts_with_exact_voucher_and_deposit_reference",
+})
 logger = logging.getLogger(__name__)
 
 
@@ -218,7 +223,8 @@ def validate(kind, data, payload):
             ("currency", data.get("currency") == "COP", "literal_mismatch"),
             ("paymentConfirmed", type(data.get("paymentConfirmed")) is bool
              and data["paymentConfirmed"] == (data.get("state") == "paid"), "literal_mismatch"),
-            ("verificationBasis", data.get("verificationBasis") == "verified_non_void_receipts_with_exact_voucher_and_deposit_reference", "literal_mismatch"),
+            ("verificationBasis", type(data.get("verificationBasis")) is str
+             and data["verificationBasis"] in PAYMENT_VERIFICATION_BASES, "literal_mismatch"),
         ):
             if not valid:
                 raise FinanceContractError("data." + field, code)

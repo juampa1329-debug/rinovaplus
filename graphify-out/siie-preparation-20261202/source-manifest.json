@@ -13,8 +13,8 @@
       "kind": "semantic"
     },
     "artifacts/live/preicfes-next-installment-20261202.json": {
-      "sha256": "d5e081738b71a88b17111aef67b0dbd541407466258fb7d147fac2ab92a0ab77",
-      "lines": 27,
+      "sha256": "a388a2cb57f6f94607024e68d1d074a67ddf569dfd6ab6adb23cdf747a45bbae",
+      "lines": 37,
       "kind": "semantic"
     },
     "artifacts/live/voice-links-text-20261202.json": {
@@ -53,13 +53,13 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "e88bbf7994e19f8cc45dc55b4e6dc5b50d03373868f72a8c429435fbe58a98bd",
+      "sha256": "d54fba20c475bed84036b1a71d82af18c43645f464b253b5a64a055afbca8f1a",
       "lines": 573,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
-      "sha256": "7623c468ceee9d6493b67d135e5a58375f4e90d4008bd1b1a958bcf14cdc964a",
-      "lines": 404,
+      "sha256": "7792273cacdc55108db859a32d2ad248de64ae34b5ddb1105876d7f94c57c7fc",
+      "lines": 410,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_log.py": {
@@ -118,8 +118,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_next_installment.py": {
-      "sha256": "a902f7d351a8f7309f4159aeab7b5143f4fb77b5d266f962bf208afc89c23ffa",
-      "lines": 223,
+      "sha256": "0e8522c0b118e2333113f71385494d9bf22a69104d10c1c01d42d30fcfaa9f62",
+      "lines": 235,
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
@@ -163,8 +163,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-      "sha256": "9a2ef9b973f7dc1af0f526593bf8a3630c6c872c4d5c1d8d62456955d9b3aacc",
-      "lines": 27,
+      "sha256": "c1d5564ff6d61b25424d6155b94706d973d7588d47b744edad6ad28caa37a0e8",
+      "lines": 36,
       "kind": "semantic"
     },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
@@ -172,9 +172,14 @@
       "lines": 27,
       "kind": "semantic"
     },
+    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md": {
+      "sha256": "84aebeacb1e2236da1052ded199d1236bd5e70e734b3b15cfced17d8c1cd5dd6",
+      "lines": 37,
+      "kind": "semantic"
+    },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "4c226ad37e7ced279ae7b3e2038e710615362e585f67d51c6f4cce83d5fd180c",
-      "lines": 120,
+      "sha256": "393153bac825a261a72d2001b2fa12649bfa8edf5e0cb8dfe39b9ed29e973843",
+      "lines": 131,
       "kind": "build_input"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
@@ -199,24 +204,25 @@
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
     "artifacts/live/voice-links-text-20261202.json",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
-    "artifacts/live/preicfes-next-installment-20261202.json"
+    "artifacts/live/preicfes-next-installment-20261202.json",
+    "docs/adaptation/contracts/siie/20261202/Rinova-P25.md"
   ],
   "uncovered_dated_documents": [],
   "semantic_fragments": [
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 10,
+    "semantic_sources": 11,
     "code_sources": 25,
-    "semantic_nodes": 10,
+    "semantic_nodes": 11,
     "semantic_edges": 0,
-    "ast_nodes": 503,
-    "ast_edges": 1538,
+    "ast_nodes": 504,
+    "ast_edges": 1541,
     "literal_code_references": 0,
-    "raw_edges": 1538,
-    "nodes": 513,
-    "edges": 1238,
-    "communities": 32
+    "raw_edges": 1541,
+    "nodes": 515,
+    "edges": 1241,
+    "communities": 31
   },
   "integrity_counts": {
     "excluded_dangling_edges": 295,
@@ -230,7 +236,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "f45aa715f57aac513d7d41e7bbf7bab54f4d53d9dd69cad70b69b57ac0a593da",
+  "input_fingerprint": "0cd371c078b1d598dc1566d37cf28d9edc8c3055c6dd6cce631d8c48d427b035",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_voice_audio",
@@ -283,12 +289,12 @@
       ]
     }
   ],
-  "graph_sha256": "19f23ae16b9e69c093dba2731f3802d13533f5224092efc02a4f13a411640a3b",
+  "graph_sha256": "92af5c5d3aa087f164cf7b0bd3c62880dc513311e1578e14af0f6dcd33ae2f30",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "63227fbf6489bd7175051799158050b8f0151d013635cc1d3ee4500fb57c40e2"
+  "query_sha256": "88f0e7bc8080b1f9fffd2ea556b023ce23415dfee672d667e03b24fd42e2f4a9"
 }

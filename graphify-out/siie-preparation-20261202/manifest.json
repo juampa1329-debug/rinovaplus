@@ -10,9 +10,9 @@
     "semantic_hash": "6f7e81ab701e5394e89865b412cf7f8a"
   },
   "backend/app/institutional/siie_preicfes.py": {
-    "mtime": 1796246307.0067525,
-    "ast_hash": "5aae7ec99f292373320a4bb4ec3ed92b",
-    "semantic_hash": "5aae7ec99f292373320a4bb4ec3ed92b"
+    "mtime": 1796247276.2330408,
+    "ast_hash": "ab542a750ff9179a149bf55bcac38932",
+    "semantic_hash": "ab542a750ff9179a149bf55bcac38932"
   },
   "backend/app/institutional/siie_webhook.py": {
     "mtime": 1796228951.7928011,
@@ -145,9 +145,9 @@
     "semantic_hash": "e8aae240190ad09c166afd090b690766"
   },
   "backend/app/institutional/siie_preicfes_client.py": {
-    "mtime": 1796246433.6011717,
-    "ast_hash": "5a6d1c02a8aa0926b65858f198bd467a",
-    "semantic_hash": "5a6d1c02a8aa0926b65858f198bd467a"
+    "mtime": 1796247275.740503,
+    "ast_hash": "7b5ffd230f367e14c6093ed67d34a764",
+    "semantic_hash": "7b5ffd230f367e14c6093ed67d34a764"
   },
   "backend/app/institutional/siie_preicfes_log.py": {
     "mtime": 1796246307.9365604,
@@ -155,9 +155,9 @@
     "semantic_hash": "133c1cadc84ab9286cc9ee792e623a3f"
   },
   "backend/tests/test_siie_next_installment.py": {
-    "mtime": 1796246556.1500804,
-    "ast_hash": "be000cd8939eeefdc985ffd81af289f9",
-    "semantic_hash": "be000cd8939eeefdc985ffd81af289f9"
+    "mtime": 1796247276.7117295,
+    "ast_hash": "a805af08f2c3a6a6c4728163a3bcb602",
+    "semantic_hash": "a805af08f2c3a6a6c4728163a3bcb602"
   },
   "backend/tests/test_siie_environment_finance.py": {
     "mtime": 1796156541.7435522,
@@ -165,13 +165,18 @@
     "semantic_hash": "7e7c6b98cd36ca3ad485ebad8a8d2ee8"
   },
   "artifacts/live/preicfes-next-installment-20261202.json": {
-    "mtime": 1796246588.1739295,
-    "ast_hash": "92d13b41f71dc13ca42584229717be58",
-    "semantic_hash": "92d13b41f71dc13ca42584229717be58"
+    "mtime": 1796247341.1257496,
+    "ast_hash": "6dc21097638e0ffff29f87e7b41f1778",
+    "semantic_hash": "6dc21097638e0ffff29f87e7b41f1778"
   },
   "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-    "mtime": 1796246588.1739295,
-    "ast_hash": "d684324c29259d6972df6bd54f9091d3",
-    "semantic_hash": "d684324c29259d6972df6bd54f9091d3"
+    "mtime": 1796247400.4504538,
+    "ast_hash": "1f812a1a64e3f08ddf2bd75d69e61891",
+    "semantic_hash": "1f812a1a64e3f08ddf2bd75d69e61891"
+  },
+  "docs/adaptation/contracts/siie/20261202/Rinova-P25.md": {
+    "mtime": 1796247341.124748,
+    "ast_hash": "cba7e4b5d14eb3afbad75c052e50233a",
+    "semantic_hash": "cba7e4b5d14eb3afbad75c052e50233a"
   }
 }
