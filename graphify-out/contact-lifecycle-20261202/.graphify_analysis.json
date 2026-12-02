@@ -78,9 +78,9 @@
       "backend_app_institutional_service_resumption_contact_active",
       "backend_app_institutional_service_resumption_rationale_1",
       "backend_app_institutional_service_resumption_rationale_13",
-      "backend_app_institutional_service_resumption_rationale_135",
-      "backend_app_institutional_service_resumption_rationale_28",
-      "backend_app_institutional_service_resumption_rationale_65",
+      "backend_app_institutional_service_resumption_rationale_137",
+      "backend_app_institutional_service_resumption_rationale_30",
+      "backend_app_institutional_service_resumption_rationale_67",
       "backend_app_institutional_service_resumption_receive",
       "backend_app_institutional_service_resumption_resume_pending",
       "backend_app_institutional_workspace_primary"
@@ -292,7 +292,7 @@
   },
   "cohesion": {
     "0": 0.09696969696969697,
-    "1": 0.12857142857142856,
+    "1": 0.12380952380952381,
     "2": 0.11428571428571428,
     "3": 0.16559139784946236,
     "4": 0.12666666666666668,
@@ -340,12 +340,12 @@
     {
       "id": "backend_app_institutional_workspace_rows",
       "label": "rows()",
-      "degree": 18
+      "degree": 19
     },
     {
       "id": "backend_app_institutional_workspace_primary",
       "label": "primary()",
-      "degree": 17
+      "degree": 18
     },
     {
       "id": "backend_app_institutional_service_resumption_receive",
@@ -360,11 +360,6 @@
     {
       "id": "backend_app_institutional_service_resumption_resume_pending",
       "label": "resume_pending()",
-      "degree": 12
-    },
-    {
-      "id": "backend_app_institutional_service_resumption_canonical",
-      "label": "canonical()",
       "degree": 11
     },
     {
@@ -373,8 +368,13 @@
       "degree": 11
     },
     {
-      "id": "backend_app_institutional_service_resumption_active_sql",
-      "label": "active_sql()",
+      "id": "backend_app_institutional_service_resumption_canonical",
+      "label": "canonical()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_institutional_contact_preference_blocked",
+      "label": "blocked()",
       "degree": 10
     }
   ],
@@ -459,7 +459,7 @@
     {
       "type": "low_cohesion",
       "question": "Should `primary()` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12857142857142856 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",

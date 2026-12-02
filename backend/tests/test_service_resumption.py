@@ -73,6 +73,7 @@ def test_reopening_requires_live_routed_source_after_latest_canonical_stop(monke
     assert "DATEADD(hour,-24" in sql and "'wa_history_in','wa_history_out'" in sql
     assert "laterStop.CreatedAt>=m.CreatedAt" in sql and "stopPlan.CreatedAt>=m.CreatedAt" in sql
     assert "crm_workspace.Merge" in sql
+    assert "'recorded_no_contact_recovery'" in sql and "'existing_persisted_no_contact'" in sql
 
 
 def test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request(monkeypatch):
@@ -167,11 +168,15 @@ def test_pending_recovery_uses_only_fresh_unworked_native_request(monkeypatch, f
     from app.institutional import store, channel_operations, whatsapp_gemini
     c, settings, identity, message, conversation, source, statements, _ = fixture(monkeypatch)
     candidate = {"IdentityId": identity, "MessageId": message, "ConversationId": conversation,
-                 "ContactId": source["ContactId"], "IntegrationId": str(uuid4())}
+                 "ContactId": source["ContactId"], "IntegrationId": str(uuid4()), "Body": "Buenas", "ExternalId": "native-message"}
     def one(c, sql, *args):
         c.execute(sql, *args)
-        return candidate if found else None
+        return {"Payload": '{"provider":{"type":"text","text":{"body":"Buenas"}}}'}
+    def rows(c, sql, *args):
+        c.execute(sql, *args)
+        return [candidate] if found else []
     monkeypatch.setattr(target.db, "one", one)
+    monkeypatch.setattr(target.db, "rows", rows)
     monkeypatch.setattr(store, "transaction", lambda *a, **kw: nullcontext(c))
     resumed = Mock(return_value=True)
     scheduled = Mock()
@@ -181,8 +186,10 @@ def test_pending_recovery_uses_only_fresh_unworked_native_request(monkeypatch, f
     assert target.resume_pending(settings) is found
     assert resumed.called is found and scheduled.called is found
     sql = statements[0][0]
-    assert "native.Status='processed'" in sql and "v.ControlMode='ai'" in sql
-    assert "worked.Action='whatsapp_gemini_intro'" in sql and "AND NOT EXISTS" in sql
+    assert "TOP(8)" in sql and "v.ControlMode='ai'" in sql
+    assert "worked.OperationId=m.MessageId" in sql and "AND NOT EXISTS" in sql
     assert "newer.Sequence>m.Sequence" in sql and "DATEADD(hour,-24" in sql
+    assert "crm_campaign8.Event" not in sql and "crm_workspace.Merge" not in sql and "WebhookEvent" not in sql
     if found:
+        assert "Status='processed'" in statements[1][0]
         assert scheduled.call_args.args[-1] == message

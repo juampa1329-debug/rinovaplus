@@ -3,12 +3,12 @@
 # Graph Report - .  (2026-12-02)
 
 ## Corpus Check
-- 24 files · ~2,096 words
+- 24 files · ~2,233 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
 - 257 nodes · 594 edges · 16 communities (15 shown, 1 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.8)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 34 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -28,14 +28,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `Workspace` - 24 edges
 2. `remove()` - 19 edges
-3. `rows()` - 18 edges
-4. `primary()` - 17 edges
+3. `rows()` - 19 edges
+4. `primary()` - 18 edges
 5. `receive()` - 15 edges
 6. `incoming()` - 15 edges
-7. `resume_pending()` - 12 edges
-8. `canonical()` - 11 edges
-9. `valid_external()` - 11 edges
-10. `active_sql()` - 10 edges
+7. `resume_pending()` - 11 edges
+8. `valid_external()` - 11 edges
+9. `canonical()` - 10 edges
+10. `blocked()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `history()` --calls--> `rows()`  [INFERRED]
@@ -59,7 +59,7 @@ Cohesion: 0.10
 Nodes (41): administrator(), DeleteContact, fingerprint(), install(), now(), preview(), field_validator, Strict (+33 more)
 
 ### Community 1 - "primary()"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (31): Immediate canonical suppression from attributable customer input, without LLM…, Drain old authenticated opt-outs one at a time; one idle scan per minute., receive(), Reconciler, supported(), apply_no_contact(), blocked(), blocked_contacts() (+23 more)
 
 ### Community 2 - "Eventos y recibos entrantes"
@@ -115,7 +115,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `test contact lifecycle.py` be split into smaller, more focused modules?**
   _Cohesion score 0.09696969696969697 - nodes in this community are weakly interconnected._
 - **Should `primary()` be split into smaller, more focused modules?**
-  _Cohesion score 0.12857142857142856 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
 - **Should `Eventos y recibos entrantes` be split into smaller, more focused modules?**
   _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
 - **Should `workspace.py` be split into smaller, more focused modules?**

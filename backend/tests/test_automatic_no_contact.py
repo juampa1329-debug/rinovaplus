@@ -146,11 +146,12 @@ def test_provider_ingress_stops_before_any_reply_scheduling(monkeypatch,channel)
 def test_idle_history_reconciliation_is_bounded_and_throttled(monkeypatch):
  settings,_,_,_,_,_,_,_=fixture(monkeypatch)
  reads=Mock(return_value=None);monkeypatch.setattr(target.db,'one',reads)
+ monkeypatch.setattr(target.db,'rows',lambda *a:[])
  from app.institutional import store
  tx=Mock(side_effect=lambda *a,**kw:nullcontext(None));monkeypatch.setattr(store,'transaction',tx)
  worker=target.Reconciler(settings)
  assert worker.once() is False and worker.once() is False
- assert reads.call_count==3 and tx.call_args.kwargs=={'anonymous':True}
+ assert reads.call_count==2 and tx.call_args.kwargs=={'anonymous':True}
 
 
 def test_unavailable_history_is_throttled_without_disabling_immediate_optouts(monkeypatch):

@@ -1,5 +1,5 @@
 {
-  "graph_sha256": "5ee4fd5ec162bd206b1f941c87bde2035a34f27272e889fad7037f11c10958da",
+  "graph_sha256": "34cb064260ef618b1bcdc595c77507001bbe27a5f4a730615ed465a4c49fc38b",
   "scope_sources": [
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
     "artifacts/live/service-reentry-prices-20261202.json",

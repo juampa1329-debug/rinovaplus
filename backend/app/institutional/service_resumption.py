@@ -16,6 +16,8 @@ def after_suppression(timestamp, contact, institution):
         "JOIN crm_channels2.ExternalIdentity stopped ON stopped.InstitutionId=laterStop.InstitutionId "
         "AND LOWER(CONVERT(varchar(36),stopped.IdentityId))=JSON_VALUE(laterStop.Document,'$.identity_id') "
         f"WHERE laterStop.InstitutionId={institution} AND laterStop.Kind='opt_out' "
+        "AND NOT (COALESCE(JSON_VALUE(laterStop.Document,'$.source'),'')='recorded_no_contact_recovery' "
+        "AND COALESCE(JSON_VALUE(laterStop.Document,'$.authority'),'')='existing_persisted_no_contact') "
         f"AND {canonical('stopped.ContactId')}={contact} AND laterStop.CreatedAt>={timestamp}) "
         "AND NOT EXISTS(SELECT 1 FROM crm_strategy.EvaluationPlan stopPlan "
         "JOIN crm.Conversation stoppedConversation ON stoppedConversation.ConversationId=stopPlan.ConversationId "
@@ -132,45 +134,57 @@ def receive(c, settings, identity, message):
 
 
 def resume_pending(settings):
-    """Recover one recent request stranded under closure; never replay an AI job."""
-    from app.institutional.contact_preference import suppression_query
+    """Inspect at most eight recent closed chats, recover at most one request.
+
+    Bound candidate selection before canonical suppression/provenance joins.
+    Those are rechecked by receive against one indexed MessageId under writer.
+    """
+    import json
     from app.institutional.store import transaction
-    query, params = suppression_query(settings)
+    from app.institutional.contact_preference import blocked
+    from app.institutional.workspace import primary
+    from app.institutional.channel_operations import account
+    from app.institutional.channel_events import replyable_message
+    from app.institutional.whatsapp_gemini import schedule
     with transaction(settings, anonymous=True) as c:
-        candidate = db.one(c,
-            "SELECT TOP(1) i.IdentityId,i.IntegrationId,i.ContactId,i.ConversationId,m.MessageId "
+        candidates = db.rows(c,
+            "SELECT TOP(8) i.IdentityId,i.IntegrationId,i.ContactId,i.ConversationId,m.MessageId,m.Body,x.ExternalId "
             "FROM crm.Conversation v JOIN crm_channels2.ExternalIdentity i ON i.ConversationId=v.ConversationId "
             "AND i.ContactId=v.ContactId JOIN crm.Message m ON m.ConversationId=v.ConversationId "
             "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=i.InstitutionId AND r.IntegrationId=i.IntegrationId "
             "AND r.IdentityId=i.IdentityId AND r.MessageId=m.MessageId AND r.ActorKind='external' "
             "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=i.InstitutionId AND x.IntegrationId=i.IntegrationId "
-            "AND x.MessageId=m.MessageId JOIN crm_channels2.WebhookEvent native ON native.InstitutionId=x.InstitutionId "
-            "AND native.IntegrationId=x.IntegrationId AND native.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId "
-            "AND native.Kind='message' AND native.Status='processed' "
-            "WHERE i.InstitutionId=? AND v.State IN('closed','open') AND v.ControlMode='ai' AND m.Direction='incoming' "
+            "AND x.MessageId=m.MessageId "
+            "WHERE i.InstitutionId=? AND v.State='closed' AND v.ControlMode='ai' AND m.Direction='incoming' "
             "AND LEFT(i.ExternalId,8)<>'deleted:' "
-            "AND EXISTS(SELECT 1 FROM crm.Contact liveContact WHERE liveContact.ContactId=" + canonical("v.ContactId") + " "
-            "AND COALESCE(JSON_VALUE(liveContact.CustomValues,'$._rinovaDeleted'),'false')<>'true') "
             "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
             "AND m.CreatedAt<=DATEADD(minute,5,SYSUTCDATETIME()) "
-            "AND " + canonical("v.ContactId") + " IN(" + query + ") "
-            "AND NOT " + active_sql() + " "
-            "AND " + after_suppression("m.CreatedAt", canonical("v.ContactId"), "i.InstitutionId") + " "
-            "AND (JSON_VALUE(native.Payload,'$.provider.type') IN('text','button','interactive','audio','image') "
-            "OR NULLIF(JSON_VALUE(native.Payload,'$.provider.message.text'),'') IS NOT NULL) "
             "AND NOT EXISTS(SELECT 1 FROM crm.Message newer WHERE newer.ConversationId=v.ConversationId "
             "AND newer.Direction='incoming' AND newer.Sequence>m.Sequence) "
-            "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ProviderOperation worked WHERE worked.InstitutionId=i.InstitutionId "
-            "AND worked.Action='whatsapp_gemini_intro' "
-            "AND JSON_VALUE(worked.ResultMetadata,'$.incoming')=LOWER(CONVERT(varchar(36),m.MessageId))) "
-            "ORDER BY m.CreatedAt,m.MessageId", db.institution(settings), *params, db.institution(settings))
-    if not candidate:
-        return False
-    with transaction(settings, True, anonymous=True) as c:
-        if not receive(c, settings, candidate["IdentityId"], candidate["MessageId"]):
-            return False
-        from app.institutional.channel_operations import account
-        from app.institutional.whatsapp_gemini import schedule
-        item = account(c, settings, str(candidate["IntegrationId"]))
-        schedule(c, settings, item, candidate, str(candidate["MessageId"]))
-    return True
+            "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ProviderOperation worked "
+            "WHERE worked.InstitutionId=i.InstitutionId AND worked.OperationId=m.MessageId) "
+            "ORDER BY m.CreatedAt DESC,m.MessageId", db.institution(settings))
+        inspected = []
+        for candidate in candidates:
+            if opted_out(candidate["Body"]) or not blocked(c, settings, primary(c, str(candidate["ContactId"]))):
+                continue
+            native = db.one(c, "SELECT TOP(1) Payload FROM crm_channels2.WebhookEvent WHERE InstitutionId=? "
+                "AND IntegrationId=? AND ProviderEventId COLLATE Latin1_General_100_BIN2=? "
+                "AND Kind='message' AND Status='processed' ORDER BY CreatedAt DESC",
+                db.institution(settings), candidate["IntegrationId"], candidate["ExternalId"])
+            if not native:
+                continue
+            item = account(c, settings, str(candidate["IntegrationId"]))
+            provider = json.loads(native["Payload"]).get("provider", {})
+            if not replyable_message(item["Channel"], provider):
+                continue
+            if item["Channel"] == "whatsapp" and provider.get("type") not in {"text", "button", "interactive", "audio", "image"}:
+                continue
+            inspected.append((candidate, item))
+    for candidate, item in inspected:
+        with transaction(settings, True, anonymous=True) as c:
+            if not receive(c, settings, candidate["IdentityId"], candidate["MessageId"]):
+                continue
+            schedule(c, settings, item, candidate, str(candidate["MessageId"]))
+        return True
+    return False

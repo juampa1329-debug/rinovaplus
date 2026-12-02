@@ -31,7 +31,7 @@
       "label": "active_sql()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L27",
+      "source_location": "L29",
       "_callable": true,
       "_origin": "ast"
     },
@@ -40,7 +40,7 @@
       "label": "allowed()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L52",
+      "source_location": "L54",
       "_callable": true,
       "_origin": "ast"
     },
@@ -49,7 +49,7 @@
       "label": "contact_active()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L58",
+      "source_location": "L60",
       "_callable": true,
       "_origin": "ast"
     },
@@ -58,7 +58,7 @@
       "label": "close_unrequested()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L64",
+      "source_location": "L66",
       "_callable": true,
       "_origin": "ast"
     },
@@ -67,7 +67,7 @@
       "label": "receive()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L89",
+      "source_location": "L91",
       "_callable": true,
       "_origin": "ast"
     },
@@ -76,7 +76,7 @@
       "label": "resume_pending()",
       "file_type": "code",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L134",
+      "source_location": "L136",
       "_callable": true,
       "_origin": "ast"
     },
@@ -97,27 +97,27 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_service_resumption_rationale_28",
+      "id": "backend_app_institutional_service_resumption_rationale_30",
       "label": "A persisted, routed incoming request, on this conversation and identity.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L28",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_service_resumption_rationale_65",
+      "id": "backend_app_institutional_service_resumption_rationale_67",
       "label": "Complete old closures without creating a new stop over resumed service.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L65",
+      "source_location": "L67",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_service_resumption_rationale_135",
-      "label": "Recover one recent request stranded under closure; never replay an AI job.",
+      "id": "backend_app_institutional_service_resumption_rationale_137",
+      "label": "Inspect at most eight recent closed chats, recover at most one request. Bound…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L135",
+      "source_location": "L137",
       "_origin": "ast"
     },
     {
@@ -648,7 +648,7 @@
       "label": "test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L78",
+      "source_location": "L79",
       "_callable": true,
       "_origin": "ast"
     },
@@ -657,7 +657,7 @@
       "label": "test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L85",
+      "source_location": "L86",
       "_callable": true,
       "_origin": "ast"
     },
@@ -666,7 +666,7 @@
       "label": "test_historical_closure_preserves_resumed_sibling_and_uncertain_jobs()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L96",
+      "source_location": "L97",
       "_callable": true,
       "_origin": "ast"
     },
@@ -675,7 +675,7 @@
       "label": "test_ingress_reopens_before_schedule_only_for_new_request()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L111",
+      "source_location": "L112",
       "_callable": true,
       "_origin": "ast"
     },
@@ -684,7 +684,7 @@
       "label": "test_followup_stays_held_even_when_service_is_allowed()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L149",
+      "source_location": "L150",
       "_callable": true,
       "_origin": "ast"
     },
@@ -693,7 +693,7 @@
       "label": "test_pending_recovery_uses_only_fresh_unworked_native_request()",
       "file_type": "code",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L164",
+      "source_location": "L165",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2240,7 +2240,7 @@
       "source_file": "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# Atención reabierta y precios en consultas cortas — 2 de diciembre de 2026\n\n## Problemas corroborados\n\nUna consulta «cual es el valor» completó su generación y entregó dos salidas sin el precio. La vista nativa de contexto devolvía 17 fuentes sin ficha de programa; añadir PRE-ICFES devolvía 18 con su ficha. El interés ya existía en CRM, pero los últimos mensajes entrantes no nombraban el programa y la derivación no lo recuperaba. La indicación provisional de enviar volante al día siguiente terminó sustituyendo la respuesta de precios.\n\nOtro contacto había pedido no recibir mensajes y tenía una baja canónica y chat cerrado. Nuevas consultas auténticas llegaron después, pero el cierre y la guarda de baja detuvieron la atención. Los casos nominales y referencias permanecen sólo en el protocolo privado local.\n\n## Cambios\n\n- Recuperar el interés actual del contacto canónico de CRM sólo si no hay interés reciente detectado, aclaración pendiente, orientación de masterclass o reinicio deliberado del contexto. Es una pista informativa contrastada con programas y alias del catálogo revisado; no una asignación académica ni autorización financiera. Una corrección explícita del cliente conserva prioridad. En preguntas de precio, la tarifa vigente debe responderse aunque ya haya llenado el formulario; el aviso sobre cuándo llega el volante no la sustituye.\n- Una nueva consulta externa atribuible, posterior a la última baja canónica y de menos de 24 horas, puede reabrir la conversación. Se conserva ControlMode: Humano no cambia a IA por esta función. El permiso de atención queda ligado a institución, cuenta, identidad, conversación y mensaje, y no se escribe ningún consentimiento promocional.\n- Los mensajes de texto, botones, audio e imagen que entran por las rutas existentes pueden reanudar atención. No los ecos, reacciones, ediciones, mensajes históricos importados o contactos eliminados. Una baja nueva en cualquier identidad vinculada vuelve a invalidar el permiso y cerrar los chats por el mecanismo existente.\n- La recuperación de pendientes revisa como máximo una consulta reciente sin operación IA previa, dentro del ciclo existente de mantenimiento de bajas, con pausa de un minuto entre barridos. No reintenta generaciones fallidas ni salidas inciertas y no toca mensajes antiguos. Respeta Humano y el interruptor de IA/canal.\n- Completar cierres viejos ya no crea otra baja global que invalide un chat hermano reabierto. Sólo cierra las conversaciones sin solicitud válida y cancela trabajos aún en cola de esas conversaciones. Los envíos inciertos o iniciados quedan intactos.\n- La ficha distingue atención reabierta de exclusión de campañas y seguimientos. La baja canónica, la audiencia promocional, la revocación del consentimiento y los flujos detenidos se conservan.\n\n## Atención urgente y pruebas\n\nSe envió una sola respuesta revisada de precios al caso PRE-ICFES: contado 800.000 pesos hasta el 16 de diciembre de 2026; financiado 880.000, abono 220.000 y tres cuotas de 220.000. La salida nativa quedó Entregado a las 17:40 Bogotá y el control original IA fue restaurado. No se repitió formulario ni se generó volante.\n\n494 pruebas backend focalizadas y 7 de interfaz pasan; también tipos, ESLint modificado y build institucional. Incluyen bajas, reapertura, recuperación de una entrada sin operación, exclusión de seguimiento, SQL traducido y validado con parser PostgreSQL, medios de entrada, reinicio de contexto, cambio explícito de programa, Humano y eliminación recuperable. La primera ejecución detectó una traducción inválida de NOT LIKE: se reemplazó por comparación de prefijo, sin cambiar el traductor global. Se ajustaron dos fixtures de consultas existentes (estado de conversación y mapa de tablas operativo); no reglas productivas ajenas. Node local22 frente24 declarado; build real Coolify pendiente en este corte. Aviso histórico de tamaño de bundle permanece. No es suite global verde ni una prueba de integración sobre PostgreSQL aislado.\n\nPendiente publicar y verificar nativamente: contexto de consulta corta incluye ficha vigente; atención del caso con baja queda Abierta/IA sin autorización promocional y recibe respuesta una sola vez. No afirmar esa aceptación antes de observarla. No DDL, seeds, claves, modelos, tarifas, pagos o SIIE writes modificados. P25/P26 y demás aceptaciones conservadas. Grafo offline separado de memoria CRM. Sin correos ni apagados históricos.\n",
+      "rationale": "# Atención reabierta y precios en consultas cortas — 2 de diciembre de 2026\n\n## Problemas corroborados\n\nUna consulta «cual es el valor» completó su generación y entregó dos salidas sin el precio. La vista nativa de contexto devolvía 17 fuentes sin ficha de programa; añadir PRE-ICFES devolvía 18 con su ficha. El interés ya existía en CRM, pero los últimos mensajes entrantes no nombraban el programa y la derivación no lo recuperaba. La indicación provisional de enviar volante al día siguiente terminó sustituyendo la respuesta de precios.\n\nOtro contacto había pedido no recibir mensajes y tenía una baja canónica y chat cerrado. Nuevas consultas auténticas llegaron después, pero el cierre y la guarda de baja detuvieron la atención. Los casos nominales y referencias permanecen sólo en el protocolo privado local.\n\n## Cambios\n\n- Recuperar el interés actual del contacto canónico de CRM sólo si no hay interés reciente detectado, aclaración pendiente, orientación de masterclass o reinicio deliberado del contexto. Es una pista informativa contrastada con programas y alias del catálogo revisado; no una asignación académica ni autorización financiera. Una corrección explícita del cliente conserva prioridad. En preguntas de precio, la tarifa vigente debe responderse aunque ya haya llenado el formulario; el aviso sobre cuándo llega el volante no la sustituye.\n- Una nueva consulta externa atribuible, posterior a la última baja canónica y de menos de 24 horas, puede reabrir la conversación. Se conserva ControlMode: Humano no cambia a IA por esta función. El permiso de atención queda ligado a institución, cuenta, identidad, conversación y mensaje, y no se escribe ningún consentimiento promocional.\n- Los mensajes de texto, botones, audio e imagen que entran por las rutas existentes pueden reanudar atención. No los ecos, reacciones, ediciones, mensajes históricos importados o contactos eliminados. Una baja nueva en cualquier identidad vinculada vuelve a invalidar el permiso y cerrar los chats por el mecanismo existente.\n- La recuperación de pendientes preselecciona hasta ocho chats cerrados recientes y revisa la baja y la procedencia de cada candidato por separado; recupera como máximo una consulta sin operación IA previa por barrido, dentro del ciclo existente de mantenimiento de bajas, con pausa de un minuto. No reintenta generaciones fallidas ni salidas inciertas y no toca mensajes antiguos. Respeta Humano y el interruptor de IA/canal.\n- Completar cierres viejos ya no crea otra baja global que invalide un chat hermano reabierto. Sólo cierra las conversaciones sin solicitud válida y cancela trabajos aún en cola de esas conversaciones. Los envíos inciertos o iniciados quedan intactos.\n- La ficha distingue atención reabierta de exclusión de campañas y seguimientos. La baja canónica, la audiencia promocional, la revocación del consentimiento y los flujos detenidos se conservan.\n\n## Atención urgente y pruebas\n\nSe envió una sola respuesta revisada de precios al caso PRE-ICFES: contado 800.000 pesos hasta el 16 de diciembre de 2026; financiado 880.000, abono 220.000 y tres cuotas de 220.000. La salida nativa quedó Entregado a las 17:40 Bogotá y el control original IA fue restaurado. No se repitió formulario ni se generó volante.\n\n494 pruebas backend focalizadas y 7 de interfaz pasan; también tipos, ESLint modificado y build institucional. Incluyen bajas, reapertura, recuperación de una entrada sin operación, exclusión de seguimiento, SQL traducido y validado con parser PostgreSQL, medios de entrada, reinicio de contexto, cambio explícito de programa, Humano y eliminación recuperable. La primera ejecución detectó una traducción inválida de NOT LIKE: se reemplazó por comparación de prefijo, sin cambiar el traductor global. Se ajustaron dos fixtures de consultas existentes (estado de conversación y mapa de tablas operativo); no reglas productivas ajenas. Node local22 frente24 declarado; build real Coolify pendiente en este corte. Aviso histórico de tamaño de bundle permanece. No es suite global verde ni una prueba de integración sobre PostgreSQL aislado.\n\nPendiente publicar y verificar nativamente: contexto de consulta corta incluye ficha vigente; atención del caso con baja queda Abierta/IA sin autorización promocional y recibe respuesta una sola vez. No afirmar esa aceptación antes de observarla. No DDL, seeds, claves, modelos, tarifas, pagos o SIIE writes modificados. P25/P26 y demás aceptaciones conservadas. Grafo offline separado de memoria CRM. Sin correos ni apagados históricos.\n\n## Ajuste de la recuperación observado durante despliegue\n\nEl primer backend `e7732fb5` registró SQLSTATE57014 en `resume_pending:140`, agotando aproximadamente8segundos en una consulta global que combinaba selección y supresión canónica. No se contó como reapertura aceptada. Se acotó la preselección a8candidatos recientes, sin unir allí el historial de bajas ni los eventos nativos; cada origen se coteja por MessageId/identidad antes de escribir. Se preservan Humano, baja posterior real, eliminación y ausencia de operación previa. La marca histórica `recorded_no_contact_recovery` con autoridad `existing_persisted_no_contact` no se considera una baja nueva del cliente durante coexistencia de versiones; la solicitud original y las bajas nuevas siguen vigentes. No se modifica la exclusión promocional. 494regresiones vuelven a pasar; publicación del ajuste y prueba nativa pendientes en este corte.\n",
       "_origin": "semantic"
     },
     {
@@ -2298,7 +2298,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2308,7 +2308,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L52",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2318,7 +2318,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L58",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2328,7 +2328,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L64",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2338,7 +2338,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L89",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2348,7 +2348,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L134",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2359,7 +2359,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2370,7 +2370,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2381,7 +2381,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2392,7 +2392,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L54",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2403,7 +2403,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L60",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2414,7 +2414,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L60",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2425,7 +2425,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2436,7 +2436,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2447,7 +2447,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L103",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2458,7 +2458,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L110",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2469,40 +2469,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L119",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_service_resumption_resume_pending",
-      "target": "backend_app_institutional_service_resumption_canonical",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L152",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_service_resumption_resume_pending",
-      "target": "backend_app_institutional_service_resumption_active_sql",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L157",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_service_resumption_resume_pending",
-      "target": "backend_app_institutional_service_resumption_after_suppression",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L158",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2513,7 +2480,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L170",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2538,32 +2505,32 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_service_resumption_rationale_28",
+      "source": "backend_app_institutional_service_resumption_rationale_30",
       "target": "backend_app_institutional_service_resumption_active_sql",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L28",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_service_resumption_rationale_65",
+      "source": "backend_app_institutional_service_resumption_rationale_67",
       "target": "backend_app_institutional_service_resumption_close_unrequested",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L65",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_service_resumption_rationale_135",
+      "source": "backend_app_institutional_service_resumption_rationale_137",
       "target": "backend_app_institutional_service_resumption_resume_pending",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L135",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3335,7 +3302,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3345,7 +3312,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3355,7 +3322,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3365,7 +3332,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -3376,7 +3343,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L111",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3386,7 +3353,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L149",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3396,7 +3363,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -3407,7 +3374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L164",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3451,7 +3418,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3462,7 +3429,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L86",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3473,7 +3440,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3484,7 +3451,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3495,7 +3462,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L168",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6607,7 +6574,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L90",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6618,7 +6585,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L114",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6629,18 +6596,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L115",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_service_resumption",
-      "target": "backend_app_institutional_contact_preference_suppression_query",
+      "target": "backend_app_institutional_channel_events_replyable_message",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L136",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6651,7 +6618,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L173",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7091,7 +7058,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7102,7 +7069,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7113,7 +7080,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7124,7 +7091,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7234,7 +7201,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L91",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7245,7 +7212,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L116",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7256,18 +7223,40 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L116",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_service_resumption_resume_pending",
-      "target": "backend_app_institutional_contact_preference_suppression_query",
+      "target": "backend_app_institutional_contact_preference_blocked",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L138",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_service_resumption_resume_pending",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/service_resumption.py",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_service_resumption_resume_pending",
+      "target": "backend_app_institutional_channel_events_replyable_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/service_resumption.py",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7278,7 +7267,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L175",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7598,7 +7587,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L127",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7610,7 +7599,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L139",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7879,13 +7868,25 @@
     },
     {
       "source": "backend_tests_test_service_resumption_test_pending_recovery_uses_only_fresh_unworked_native_request",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_service_resumption.py",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_service_resumption_test_pending_recovery_uses_only_fresh_unworked_native_request",
       "target": "backend_tests_test_contact_lifecycle_store",
       "relation": "indirect_call",
       "context": "argument",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L175",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8197,7 +8198,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L80",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8209,7 +8210,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8221,7 +8222,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8233,7 +8234,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L142",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8245,7 +8246,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_service_resumption.py",
-      "source_location": "L181",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },

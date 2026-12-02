@@ -60,9 +60,9 @@
     "semantic_hash": "f6ed2c68fd7dcdcc607fb742453f8126"
   },
   "backend/app/institutional/service_resumption.py": {
-    "mtime": 1796252249.5487816,
-    "ast_hash": "72cfb2e7a83a845b89062ade09150187",
-    "semantic_hash": "72cfb2e7a83a845b89062ade09150187"
+    "mtime": 1796252701.2706766,
+    "ast_hash": "0d2b6b1db846396d354da574fb499c7e",
+    "semantic_hash": "0d2b6b1db846396d354da574fb499c7e"
   },
   "backend/app/institutional/sales_context.py": {
     "mtime": 1796251630.8913383,
@@ -90,9 +90,9 @@
     "semantic_hash": "81f62fa74b7ddbabcbaabc3fa6b11a2b"
   },
   "backend/tests/test_service_resumption.py": {
-    "mtime": 1796252116.8186388,
-    "ast_hash": "1b70b22a7470464d156519a9e70314eb",
-    "semantic_hash": "1b70b22a7470464d156519a9e70314eb"
+    "mtime": 1796252732.8436337,
+    "ast_hash": "6afe791fa5f8e894b989426156b7d2d6",
+    "semantic_hash": "6afe791fa5f8e894b989426156b7d2d6"
   },
   "backend/tests/test_current_interest_prices.py": {
     "mtime": 1796251906.3236036,
@@ -115,8 +115,8 @@
     "semantic_hash": "51253f80433c153c94df1d0d2ed56303"
   },
   "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
-    "mtime": 1796252327.7041554,
-    "ast_hash": "e977860a2c609ac365b40034ddaa45d8",
-    "semantic_hash": "e977860a2c609ac365b40034ddaa45d8"
+    "mtime": 1796252764.0651455,
+    "ast_hash": "692fbe37e570751dff2b776bd2947256",
+    "semantic_hash": "692fbe37e570751dff2b776bd2947256"
   }
 }
