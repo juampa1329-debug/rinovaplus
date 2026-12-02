@@ -453,6 +453,54 @@ def test_history_media_callback_uses_existing_owned_message_route(monkeypatch):
     assert len(stored) == 1
 
 
+@pytest.mark.parametrize("scope", ["owned", "other_account", "other_institution"])
+def test_history_media_lookup_executes_against_actual_route_columns(monkeypatch, scope):
+    import sqlite3
+    from app.institutional import channel_media
+
+    account = item()
+    institution, message, identity, conversation = [str(uuid4()) for _ in range(4)]
+    settings = SimpleNamespace(ticket={"context": [[1, institution]]})
+    database = sqlite3.connect(":memory:")
+    for schema in ("crm", "crm_channels2", "crm_channels4"):
+        database.execute(f"ATTACH DATABASE ':memory:' AS {schema}")
+    database.execute("CREATE TABLE crm.Message(MessageId TEXT,ConversationId TEXT)")
+    database.execute("CREATE TABLE crm.Conversation(ConversationId TEXT)")
+    database.execute("CREATE TABLE crm_channels2.MessageRoute(InstitutionId TEXT,IntegrationId TEXT,MessageId TEXT,IdentityId TEXT)")
+    database.execute("CREATE TABLE crm_channels2.ExternalMessage(InstitutionId TEXT,IntegrationId TEXT,MessageId TEXT,ExternalId TEXT)")
+    database.execute("CREATE TABLE crm_channels4.MediaAsset(InstitutionId TEXT,MessageId TEXT)")
+    database.execute("INSERT INTO crm.Message VALUES(?,?)", (message, conversation))
+    database.execute("INSERT INTO crm.Conversation VALUES(?)", (conversation,))
+    inst = str(uuid4()) if scope == "other_institution" else institution
+    integration = str(uuid4()) if scope == "other_account" else account["IntegrationId"]
+    database.execute("INSERT INTO crm_channels2.MessageRoute VALUES(?,?,?,?)", (inst, integration, message, identity))
+    effect = channel_events.normalize("meta", payload("history", {
+        "messages": [raw_message(type="image", image={"id": "synthetic-media"})],
+    }))[0]
+    database.execute("INSERT INTO crm_channels2.ExternalMessage VALUES(?,?,?,?)", (inst, integration, message, effect["external"]))
+
+    class Cursor:
+        def execute(self, sql, *params):
+            self.cursor = database.execute(sql, params)
+            self.description = self.cursor.description
+            return self
+
+        def fetchone(self):
+            return self.cursor.fetchone()
+
+    stored = []
+    monkeypatch.setattr(channel_media, "register_incoming", lambda *a: stored.append(a))
+    if scope == "owned":
+        coex.project(Cursor(), settings, account, effect)
+        assert len(stored) == 1
+        assert stored[0][-2] == {"MessageId": message, "IdentityId": identity, "ConversationId": conversation}
+    else:
+        with pytest.raises(HTTPException, match="whatsapp_history_media_waiting_for_message"):
+            coex.project(Cursor(), settings, account, effect)
+        assert stored == []
+    database.close()
+
+
 @pytest.mark.parametrize("outcome", ["confirmed", "uncertain", "failed"])
 def test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry(
     monkeypatch, outcome

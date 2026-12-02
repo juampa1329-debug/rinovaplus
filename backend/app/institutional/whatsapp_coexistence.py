@@ -228,7 +228,7 @@ def attach_media(c, settings, item, effect):
         return
     linked = db.one(
         c,
-        "SELECT x.MessageId,r.IdentityId,r.ConversationId FROM "
+        "SELECT x.MessageId,r.IdentityId,m.ConversationId FROM "
         "crm_channels2.ExternalMessage x "
         "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=x.InstitutionId "
         "AND r.IntegrationId=x.IntegrationId AND r.MessageId=x.MessageId "

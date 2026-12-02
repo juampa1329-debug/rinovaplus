@@ -701,7 +701,8 @@ def install(app, settings):
             records.put(c, settings, "sp", identity, {"enabled": body.enabled},
                         {"environment": body.environment, "enabled": body.enabled,
                          "authorized_by": str(actor["UserId"])}, value)
-            db.audit(c, settings, actor["UserId"], "siie.automation.policy", identity, enabled=body.enabled)
+            db.audit(c, settings, actor["UserId"], "siie.automation.policy", identity,
+                     reason="enabled" if body.enabled else "disabled")
         return read_policy()
 
     @app.post(prefix + "/events")

@@ -349,6 +349,35 @@ def test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit(m
     assert client.post(prefix + "/events", json={"event_id": p.event, "environment": p.environment, "reviewed": True}).status_code == 409
 
 
+@pytest.mark.parametrize("enabled", [True, False])
+def test_policy_save_uses_real_audit_contract(memory, monkeypatch, enabled):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    import json
+
+    p = memory
+    writes = []
+
+    class Cursor:
+        def execute(self, sql, *params):
+            writes.append((sql, params))
+            return self
+
+    monkeypatch.setattr(intake, "transaction", lambda *a, **kw: nullcontext(Cursor()))
+    monkeypatch.setattr(intake, "authorize", lambda *a, **kw: {"UserId": str(uuid4())})
+    app = FastAPI()
+    intake.finance.install(app, p.settings)
+    response = TestClient(app).post(intake.finance.PREFIX + "/automation/policy", json={
+        "revision": 1, "environment": p.environment, "enabled": enabled, "reviewed": True,
+    })
+    assert response.status_code == 200
+    assert response.json()["enabled"] is enabled
+    assert response.json()["revision"] == 2
+    audit = [params for sql, params in writes if "crm_access.Audit" in sql]
+    assert len(audit) == 1 and audit[0][2] == "siie.automation.policy"
+    assert json.loads(audit[0][-1]) == {"reason": "enabled" if enabled else "disabled"}
+
+
 def test_all_literal_sql_added_by_preparation_parses_in_postgres():
     import ast
     from pathlib import Path
