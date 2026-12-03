@@ -60,6 +60,8 @@ LABELS = {
     "split_responses": "Dividir respuestas",
     "show_typing": "Mostrar indicador de escritura",
     "quote_first_reply": "Citar la primera consulta pendiente al iniciar la respuesta (WhatsApp, Instagram y Messenger)",
+    "phone_handoff_enabled": "Pausar IA al responder desde el teléfono y volver automáticamente (sólo intervenciones nuevas)",
+    "phone_handoff_hours": "Horas desde la última respuesta del asesor para volver a IA (las pausas manuales no vencen)",
     "wait_seconds": "Espera desde el último mensaje para reunir y revisar el turno (segundos; recomendado 60)",
     "typing_ms": "Demora inicial (ms)",
     "fragment_delay_ms": "Demora entre fragmentos (ms)",
@@ -139,6 +141,7 @@ def field_specs(model):
             if path
             in {
                 "wait_seconds",
+                "phone_handoff_enabled", "phone_handoff_hours",
                 "typing_ms",
                 "fragment_delay_ms",
                 "reply_min_chunk_delay_ms",

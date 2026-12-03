@@ -235,6 +235,9 @@ class Workspace(Parent):
 
     def apply(self, c, action, resource, body, actor):
         previous = self.exists(c, resource) if action in {"conversation", "control"} else None
+        if action in {"conversation", "control", "message"}:
+            from app.institutional.phone_handoff import cancel
+            cancel(c, self.profile, resource)
         if action == "message":
             from app.institutional.channel_media import attach
 
@@ -613,6 +616,9 @@ class Workspace(Parent):
                 if message.get("direction") == "incoming":
                     from app.institutional.whatsapp_notices import display
                     message["body"] = display(message["body"])
+                if message.get("replyTo"):
+                    from app.institutional.whatsapp_notices import display
+                    message["replyTo"]["body"] = display(message["replyTo"]["body"])
             if any(m.get("direction") == "incoming" for m in result["items"]):
                 from app.institutional.channel_edits import project as edit_projection
                 try:

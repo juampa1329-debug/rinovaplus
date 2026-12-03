@@ -41,6 +41,13 @@ def test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy():
     assert notices.diagnostic_code({"type": "text"}) is None
 
 
+def test_new_routes_use_existing_inbox_and_administrative_permissions():
+    from app.institutional.api import core_permission
+    assert core_permission("/api/institution/service-recovery", "GET") == ("inbox.read", "inbox")
+    assert core_permission("/api/institution/service-recovery", "POST") == ("inbox.write", "inbox")
+    assert core_permission("/api/institution/diagnostics/whatsapp-notices", "GET") == ("users.manage", None)
+
+
 @pytest.mark.parametrize("question", ["Podrían confirmarme si ya aparece el pago de la primera cuota",
     "Por favor podrían enviarme el volante de la siguiente cuota", "Envíame mi volante"])
 def test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf(question):

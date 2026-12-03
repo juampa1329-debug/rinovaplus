@@ -601,6 +601,9 @@ def incoming(c, settings, item, effect):
     register_incoming(c, settings, item, effect, linked, message)
     from app.institutional.automatic_optout import receive
     declined = receive(c, settings, linked["IdentityId"], message, message_body)
+    from app.institutional.phone_handoff import human_requested, cancel as cancel_phone_pause
+    if human_requested(message_body):
+        cancel_phone_pause(c, settings, linked["ConversationId"])
     replyable = replyable_message(item["Channel"], effect["provider"])
     if item["Channel"] == "whatsapp" and effect["provider"].get("type") == "edit":
         replyable = replyable and edit_verified

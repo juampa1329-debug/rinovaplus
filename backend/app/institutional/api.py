@@ -45,7 +45,7 @@ def core_permission(path, method):
         return "crm." + ("read" if method == "GET" else "write"), "admissions"
     if path == "/api/institution/provider-balance/openrouter/alert":
         return "settings.budgets.read", "settings"
-    if path in {"/api/institution/reply-recovery", "/api/institution/advisor-recovery"}:
+    if path in {"/api/institution/reply-recovery", "/api/institution/advisor-recovery", "/api/institution/service-recovery"}:
         return "inbox." + ("read" if method == "GET" else "write"), "inbox"
     if path.startswith("/api/institution/continuity-pilot/"):
         return "users.manage", "inbox"
@@ -53,7 +53,7 @@ def core_permission(path, method):
         return "settings.ai." + ("read" if method == "GET" else "write"), "settings"
     if path.startswith("/api/institution/notifications"):
         return "self", None
-    if path in {"/api/institution/operations", "/api/institution/diagnostics"}:
+    if path in {"/api/institution/operations", "/api/institution/diagnostics", "/api/institution/diagnostics/whatsapp-notices"}:
         return "users.manage", None
     if path.startswith(("/api/institution/provider-catalog/", "/api/institution/provider-balance/")):
         return "settings.providers.read", "settings"

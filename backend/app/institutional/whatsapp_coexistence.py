@@ -198,7 +198,7 @@ def project(c, settings, item, effect):
         raise HTTPException(409, "whatsapp_coexistence_timestamp_invalid") from None
     from app.institutional.meta_history import project as passive_message
 
-    passive_message(
+    projected = passive_message(
         c,
         settings,
         item,
@@ -210,6 +210,9 @@ def project(c, settings, item, effect):
         direction="incoming" if kind == "wa_history_in" else "outgoing",
     )
     attach_media(c, settings, item, effect)
+    if projected and kind == "wa_app_echo":
+        from app.institutional.phone_handoff import observe
+        observe(c, settings, item, effect, stamp)
 
 
 def attach_media(c, settings, item, effect):
