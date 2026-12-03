@@ -68,14 +68,19 @@ def ad_catalogue_candidates(programs, profiles, referral, messages):
             or referral.get("source_type") not in {"ad", "post"}
             or not re.fullmatch(r"[0-9]{1,40}", str(referral.get("source_id", "")))):
         return []
-    copy = normalized(" ".join(str(referral.get(k) or "") for k in ("headline", "body")))
     found = []
-    for program in programs:
-        labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]
-        labels = [normalized(label.strip()) for label in labels]
-        if any(len(label) >= 4 and label not in STOP
-               and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", copy) for label in labels):
-            found.append(program)
+    # The headline names the advertised offer. Its body can mention related
+    # occupations or programmes; consult that body only if the title is generic.
+    for field in ("headline", "body"):
+        copy = normalized(str(referral.get(field) or ""))
+        for program in programs:
+            labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]
+            labels = [normalized(label.strip()) for label in labels]
+            if any(len(label) >= 4 and label not in STOP
+                   and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", copy) for label in labels):
+                found.append(program)
+        if found:
+            break
     # A customer's separate schedule answer can narrow one advertised family.
     # Outgoing messages cannot assign a customer's interest or preferred shift.
     if len({normalized(p["name"]) for p in found}) == 1 and len(found) > 1:

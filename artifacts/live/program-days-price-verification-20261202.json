@@ -32,13 +32,17 @@
     "identifiers": "private_local_protocol_only"
   },
   "validation": {
-    "backend_focalized_passed": 270,
+    "backend_focalized_passed": 276,
     "existing_context_budget_failure_reproduced_on_head": true,
     "full_suite_green": false,
     "external_calls_in_tests": 0,
     "new_frontend_changes": false,
-    "publication": "pending",
-    "native_postdeploy_preview": "pending"
+    "publication": "066cb4c2_deployed_headline_priority_adjustment_pending",
+    "first_backend_healthy_utc": "2026-12-03T03:48:19Z",
+    "first_backend_rollout_utc": "2026-12-03T03:48:26Z",
+    "first_native_preview_sources": 19,
+    "first_native_preview_programs": ["ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN", "LOGISTICA PORTUARIA Y MARITIMA"],
+    "native_postdeploy_preview": "headline_priority_adjustment_pending"
   },
   "phases_unchanged": {"P25_observed_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
   "siie_post_calls": 0,

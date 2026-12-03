@@ -17,9 +17,11 @@ def selection(monkeypatch, *, headline="Estudia Aduanas", body="", messages=None
         {"program_id": 1, "name": "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN", "schedule": "NOCTURNA", "school": "LOGÍSTICA"},
         {"program_id": 2, "name": "PROEFICIENCIA EN INGLES", "schedule": "DIURNA", "school": "IDIOMAS"},
         {"program_id": 3, "name": "PROEFICIENCIA EN INGLES", "schedule": "NOCTURNA", "school": "IDIOMAS"},
+        {"program_id": 4, "name": "LOGISTICA PORTUARIA Y MARITIMA", "schedule": "DIURNA", "school": "LOGÍSTICA"},
     ]
     profiles = {1: {"aliases": "Aduanas; Procesos Logísticos"},
-                2: {"aliases": "Inglés"}, 3: {"aliases": "Inglés"}}
+                2: {"aliases": "Inglés"}, 3: {"aliases": "Inglés"},
+                4: {"aliases": "Logística Portuaria; Logística"}}
     messages = messages or [{"Direction": "incoming", "Body": "¿Cuánto vale la matrícula y qué facilidades de pago hay?", "Sequence": 8, "MessageId": "latest"}]
     monkeypatch.setattr(sales_context, "catalog_data", lambda *_: (programs, profiles))
     monkeypatch.setattr(sales_context, "history", lambda *_: messages)
@@ -45,6 +47,17 @@ def test_generic_ad_price_question_keeps_customs_catalogue(monkeypatch):
     assert interest["status"] == "ad_catalogue_context"
     assert interest["academic_confirmation"] is False
     assert "99" not in str(interest)
+
+
+def test_specific_ad_headline_wins_over_related_program_in_body(monkeypatch):
+    result = selection(monkeypatch, body="Podrás trabajar en logística portuaria y marítima.")
+    assert result["context"]["program_id"] == 1
+    assert len(result["commercial_interest"]["candidates"]) == 1
+
+
+def test_body_is_checked_when_ad_headline_is_generic(monkeypatch):
+    result = selection(monkeypatch, headline="Construye tu futuro", body="Estudia Aduanas")
+    assert result["context"]["program_id"] == 1
 
 
 @pytest.mark.parametrize("text,expected", [("ahora quiero Inglés", None), ("quiero otro programa", None)])
