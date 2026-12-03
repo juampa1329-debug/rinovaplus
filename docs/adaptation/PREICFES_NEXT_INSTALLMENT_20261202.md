@@ -70,3 +70,7 @@ SIIE debe cotejar `assignmentId` e `installmentId` de la petición original con 
 Para la referencia rechazada, GET404 no confirma ausencia de efectos parciales por sí solo ni autoriza reintentar el POST. SIIE debe conciliar la operación: si existe orden, devolverla por ConsultaOperacion con descriptor PDF; si no, confirmar ausencia de efectos e indicar el procedimiento seguro de reintento sobre la misma asignación. El texto privado listo para el equipo incluye inscripción, requestId y logs seguros, sin claves, firmas ni payload personal.
 
 P25 conserva **22/32 operaciones observadas y 2/8 cierres**; no está completa. P26 continúa **0/8**, sin activar Producción. El grafo es procedencia offline y no modifica memoria CRM ni demuestra aceptación operativa.
+
+## Entrega posterior solicitada por el titular
+
+Tras el ensayo de sólo lectura, el titular pidió enviar el documento ya validado. Una salida humana con el PDF adjunto quedó Entregado a18:47Bogotá. El mensaje identifica la primera cuota posterior al abono y advierte que es Test y no debe pagarse. No hubo nueva emisión/asignación ni cambio del chat a IA. Esta entrega manual se distingue de la prueba automática pendiente. Véase [identificación flexible y campos compartidos](PREICFES_FLEXIBLE_IDENTITY_20261202.md).

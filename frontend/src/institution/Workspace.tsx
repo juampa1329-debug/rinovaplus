@@ -1297,6 +1297,7 @@ function ContactEditor({
         <SiieIdentification
           key={`siie-identification-${client.id}`}
           id={client.id}
+          canWrite={session.actions.includes("crm.write")}
         />
       )}
       {!create && (

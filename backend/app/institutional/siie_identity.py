@@ -1,0 +1,66 @@
+"""Deterministic document declarations, never extracted from media or model text."""
+
+import re
+import unicodedata
+
+
+TYPES = {
+    "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC",
+    "TI": "TI", "TARJETA": "TI", "TARJETA DE IDENTIDAD": "TI",
+    "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
+    "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT",
+    "RC": "RC", "REGISTRO CIVIL": "RC",
+}
+LABEL = "(?:" + "|".join(sorted(TYPES, key=len, reverse=True)) + ")"
+NUMBER = r"(?:[0-9]{1,3}(?:[. ][0-9]{3}){1,5}|[A-Z0-9]{4,16})"
+
+
+def text(body):
+    if not isinstance(body, str) or len(body) > 180:
+        return ""
+    value = "".join(c for c in unicodedata.normalize("NFKD", body.upper())
+                    if not unicodedata.combining(c)).strip()
+    if any(c in value for c in '?¿"<>\n\r'):
+        return ""
+    value = re.sub(r"\bC\s*\.\s*C\s*\.", "CC", value)
+    value = re.sub(r"\bT\s*\.\s*I\s*\.", "TI", value)
+    value = re.sub(r"\s+", " ", value).strip(" .!")
+    return re.sub(r"[,;]?\s+(?:MUCHAS )?GRACIAS$", "", value).strip()
+
+
+def number(value):
+    if not isinstance(value, str):
+        return None
+    value = value.upper().strip()
+    if re.fullmatch(r"[0-9]{1,3}(?:[. ][0-9]{3}){1,5}", value):
+        value = re.sub(r"[. ]", "", value)
+    return value if re.fullmatch(r"[A-Z0-9]{4,16}", value) and any(c.isdigit() for c in value) else None
+
+
+def document_input(body):
+    value = text(body)
+    full = identity_input(body)
+    if full:
+        return full["number"]
+    found = re.fullmatch(r"(?:(?:MI )?(?:NUMERO DE )?(?:DOCUMENTO|IDENTIFICACION)(?: ES)?\s*[:#]?\s*)?(" + NUMBER + r")", value)
+    return number(found[1]) if found else None
+
+
+def type_input(body):
+    value = text(body)
+    found = re.fullmatch(r"(?:(?:ES |TENGO |MI DOCUMENTO ES |MI IDENTIFICACION ES ))?(?:LA |MI |UNA )?(" + LABEL + ")", value)
+    return TYPES[found[1]] if found else None
+
+
+def identity_input(body):
+    value = text(body)
+    prefix = r"(?:(?:ES |TENGO ))?(?:(?:MI )?(?:NUMERO DE |DOCUMENTO ES |IDENTIFICACION ES ))?(?:LA |MI |UNA )?"
+    found = re.fullmatch(prefix + "(" + LABEL + r")(?:\s+(?:NUMERO|NRO|NO|ES))?\s*[:#]?\s*(" + NUMBER + ")", value)
+    if found:
+        parsed = number(found[2])
+        return {"type": TYPES[found[1]], "number": parsed} if parsed else None
+    found = re.fullmatch("(" + NUMBER + r")\s+(?:ES )?(?:MI |LA )?(" + LABEL + ")", value)
+    if found:
+        parsed = number(found[1])
+        return {"type": TYPES[found[2]], "number": parsed} if parsed else None
+    return None

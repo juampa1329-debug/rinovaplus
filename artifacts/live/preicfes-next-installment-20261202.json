@@ -111,5 +111,15 @@
     "consumer_code_changed": false,
     "new_suite_run": false,
     "new_deployment": false
+  },
+  "manual_pdf_delivery_after_read_retest": {
+    "state": "delivered",
+    "sent_bogota": "2026-12-02T18:47:00-05:00",
+    "actor": "human",
+    "previously_verified_pdf": true,
+    "new_financial_emission": false,
+    "test_only": true,
+    "payment_instruction": "do_not_pay",
+    "attempts": "awaiting_diagnostic_read"
   }
 }

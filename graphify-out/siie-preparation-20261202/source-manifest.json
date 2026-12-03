@@ -12,9 +12,14 @@
       "lines": 98,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-flexible-identity-20261202.json": {
+      "sha256": "4766ed8fd0d9465a27d1e22e6c3d93d0241dc57feafc1e9e1f53d3b6b3661da8",
+      "lines": 29,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-next-installment-20261202.json": {
-      "sha256": "4a1f41aa68f0abcc5c2edc04eb790eeb5c845fb1d1346eb0549246d856759394",
-      "lines": 115,
+      "sha256": "02ec9c7aa7cb170375b533dbae95a09940e8a3d9630a637feda7e1ab5ba907c6",
+      "lines": 125,
       "kind": "semantic"
     },
     "artifacts/live/siie-api-validation-plan-20261201.json": {
@@ -37,6 +42,11 @@
       "lines": 96,
       "kind": "code"
     },
+    "backend/app/institutional/financial_guidance.py": {
+      "sha256": "7b7a6a535001a1bb9b66cf7c2ec4bf7ddeaa08123f08ad4990839dd8c4865c8d",
+      "lines": 95,
+      "kind": "code"
+    },
     "backend/app/institutional/reply_delivery.py": {
       "sha256": "8efbde27f43bbe502ec7ef65d2991ac632cdd8394cdab79c35c2344da682141f",
       "lines": 299,
@@ -52,14 +62,19 @@
       "lines": 81,
       "kind": "code"
     },
+    "backend/app/institutional/siie_identity.py": {
+      "sha256": "64e6878b1e6569d9ee7d6076b10e1c3158a296b31188eee81eda892f46f67e70",
+      "lines": 66,
+      "kind": "code"
+    },
     "backend/app/institutional/siie_onboarding.py": {
-      "sha256": "299fcc827a6c10ea45efe7f87f13dec192600eb9a0d71ca867a78ed88b8d4363",
-      "lines": 739,
+      "sha256": "ff5661847436a3beeef91881c95351ce4824a215a7947e59b72821d046aff065",
+      "lines": 937,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "71f57c4658d96ff96d6dbc70d0479469b61b49b0d87f2ac2787450b6641188d5",
-      "lines": 597,
+      "sha256": "7817dc34231bb16e950fc0984d6fd4d1390310d983bde81eadd8e78fc1ef0761",
+      "lines": 600,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
@@ -128,8 +143,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
-      "sha256": "f459065aeaa99b6f14664e7d07212d6dbf05981ffef475dd6bb38c18f84286d2",
-      "lines": 440,
+      "sha256": "ab311891209491554d0e8c40090ecec92e020bccb13814075c0bfdaf91f63aac",
+      "lines": 662,
       "kind": "code"
     },
     "backend/tests/test_voice_links.py": {
@@ -167,14 +182,19 @@
       "lines": 29,
       "kind": "semantic"
     },
+    "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md": {
+      "sha256": "53a996ceb241c979844400af30e6ae5db3996b7de0e5b85e8a43cd849e35a80e",
+      "lines": 31,
+      "kind": "semantic"
+    },
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md": {
       "sha256": "0dd6be0df8f3fc894fc02b80e1f7baaf10db0867751bdfd93c349d3f33866843",
       "lines": 53,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-      "sha256": "d8cc821a63029994d53686d060109bb220c941e0604207208d5c6d8283d7c45a",
-      "lines": 72,
+      "sha256": "3157084b26aaeb1802606d947f27009a2c79e5cb08bbe7c637f51aa9a00aecc5",
+      "lines": 76,
       "kind": "semantic"
     },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
@@ -188,8 +208,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "0ac6d12d7347debd90ba798b69a2a4228ccbf1b9c6bb29aa73548f09ef428449",
-      "lines": 153,
+      "sha256": "b2787e794a5480a36972b64884df529112f808664e02797585557d2a9c08b7b4",
+      "lines": 175,
       "kind": "build_input"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
@@ -197,9 +217,14 @@
       "lines": 161,
       "kind": "code"
     },
+    "frontend/src/institution/SiieIdentification.test.tsx": {
+      "sha256": "ff657e9f4047f7e2e5aabba86e582b133149b93156e85a0e34698916b462e8a9",
+      "lines": 139,
+      "kind": "code"
+    },
     "frontend/src/institution/SiieIdentification.tsx": {
-      "sha256": "c3c22bc38851b5a05ad9e171491c5e9b6cc35b31be9b9610d23964f14b795a09",
-      "lines": 48,
+      "sha256": "ad531212d41856b5cc18b60e2200e42b9dd28076126bd6e061228f757ed2029a",
+      "lines": 133,
       "kind": "code"
     },
     "frontend/src/institution/SiiePreicfes.test.tsx": {
@@ -211,10 +236,27 @@
       "sha256": "44a75f32d2a560ea1b92f0b21a94671310c01b2cd841329fbec3a33b0d717bb3",
       "lines": 840,
       "kind": "code"
+    },
+    "frontend/src/institution/Workspace.tsx": {
+      "sha256": "6088af36b83fd0d935912fa1f34f4e0f86d25dd381cf9ee5943a4a943915c014",
+      "lines": 2829,
+      "kind": "code"
+    },
+    "frontend/src/institution/api.tsx": {
+      "sha256": "e312ca1a776e7f20599cf0afafbde4359bd6eeae241bea7768d77d39750dee0b",
+      "lines": 939,
+      "kind": "code"
+    },
+    "frontend/src/test/institutionWorkspace.test.tsx": {
+      "sha256": "6901e77ce3aab302ebcee2e400757a3ddf9750c727a3e94b8169d214c25d1edd",
+      "lines": 1287,
+      "kind": "code"
     }
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
+    "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -234,32 +276,60 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 13,
-    "code_sources": 27,
-    "semantic_nodes": 13,
+    "semantic_sources": 15,
+    "code_sources": 33,
+    "semantic_nodes": 15,
     "semantic_edges": 0,
-    "ast_nodes": 521,
-    "ast_edges": 1587,
+    "ast_nodes": 631,
+    "ast_edges": 1964,
     "literal_code_references": 0,
-    "raw_edges": 1587,
-    "nodes": 534,
-    "edges": 1272,
-    "communities": 29
+    "raw_edges": 1964,
+    "nodes": 646,
+    "edges": 1525,
+    "communities": 44
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 310,
-    "excluded_self_loop_edges": 0,
+    "excluded_dangling_edges": 431,
+    "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 74,
-      "imports_from": 236
+      "imports": 147,
+      "imports_from": 284
     },
-    "duplicate_pair_groups": 3,
-    "compacted_parallel_edges": 5,
+    "duplicate_pair_groups": 5,
+    "compacted_parallel_edges": 7,
     "raw_missing_endpoints": 0,
-    "raw_self_loops": 0
+    "raw_self_loops": 1
   },
-  "input_fingerprint": "80f5e87563152dbc201a406a6d72ada37ce726d5bfeff1d9cf7d3385e0374a1b",
+  "input_fingerprint": "cf4ffdaf01c8aab0d169b6376a205159f169a0a070aae8ffe1ff34388dce7f9c",
   "parallel_pair_summary": [
+    {
+      "source": "frontend_src_test_institutionworkspace_test",
+      "target": "frontend_src_institution_workspace",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/institutionWorkspace.test.tsx",
+          "source_location": "L10"
+        },
+        {
+          "source_file": "frontend/src/test/institutionWorkspace.test.tsx",
+          "source_location": "L16"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_test_institutionworkspace_test",
+      "target": "frontend_src_institution_api",
+      "locations": [
+        {
+          "source_file": "frontend/src/test/institutionWorkspace.test.tsx",
+          "source_location": "L18"
+        },
+        {
+          "source_file": "frontend/src/test/institutionWorkspace.test.tsx",
+          "source_location": "L19"
+        }
+      ]
+    },
     {
       "source": "backend_app_institutional_voice_audio",
       "target": "backend_app_institutional_voice_audio_preview",
@@ -311,12 +381,12 @@
       ]
     }
   ],
-  "graph_sha256": "329e14485bc128f733e293710c6de26f1e97261aa47ca7b41b160eae8d579bf1",
+  "graph_sha256": "75bdf6e2950e4d08536704ed08da3ffc3233c8120e7b99cfe3bc1920dc1ff567",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "14d9c9d80e6d1db8c5a570ee7dafb5335c343553de16ae8d92318ab4551067ba"
+  "query_sha256": "33c31720c3a07e48e978c21a9dde914491584f80beffb507a730f6c67c23c058"
 }

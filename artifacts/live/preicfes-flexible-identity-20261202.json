@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "scope": "flexible_identity_and_shared_crm_fields",
+  "backend_passed": 625,
+  "frontend_passed": 70,
+  "global_suite_green": false,
+  "postgres_isolated": false,
+  "typecheck": true,
+  "modified_lint": true,
+  "ruff_e9_f": true,
+  "institutional_build": true,
+  "two_message_identity": true,
+  "number_and_type_encrypted": true,
+  "ddl": false,
+  "manual_edit_grants_financial_access": false,
+  "cross_phone_merges_contacts": false,
+  "siie_binding_required": true,
+  "native": {
+    "existing_pdf_manual_delivery": "delivered",
+    "existing_pdf_manual_delivery_bogota": "2026-12-02T18:47:00-05:00",
+    "shared_fields_verified": "pending",
+    "cross_phone_live_retest": false,
+    "new_siie_emissions": 0,
+    "payments": 0,
+    "temporary_permissions_enabled": false
+  },
+  "deployment": "pending",
+  "private_identifiers_included": false
+}

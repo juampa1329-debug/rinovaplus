@@ -1,8 +1,8 @@
 {
   "backend/app/institutional/siie_onboarding.py": {
-    "mtime": 1796241479.4757001,
-    "ast_hash": "42f965f47fb91f20667f101601437118",
-    "semantic_hash": "42f965f47fb91f20667f101601437118"
+    "mtime": 1796257001.1245852,
+    "ast_hash": "fc2f8ff0ce0e9d60408465608c580885",
+    "semantic_hash": "fc2f8ff0ce0e9d60408465608c580885"
   },
   "backend/app/institutional/siie_agent.py": {
     "mtime": 1796246132.9328425,
@@ -10,9 +10,9 @@
     "semantic_hash": "6f7e81ab701e5394e89865b412cf7f8a"
   },
   "backend/app/institutional/siie_preicfes.py": {
-    "mtime": 1796248616.7326896,
-    "ast_hash": "ffc444c69ae0b92c89d37544a571636c",
-    "semantic_hash": "ffc444c69ae0b92c89d37544a571636c"
+    "mtime": 1796256273.9035,
+    "ast_hash": "f12c698d1fe8af10b55c152155da6146",
+    "semantic_hash": "f12c698d1fe8af10b55c152155da6146"
   },
   "backend/app/institutional/siie_webhook.py": {
     "mtime": 1796228951.7928011,
@@ -40,9 +40,9 @@
     "semantic_hash": "9ae3e16e2fa777c061b3265f60e8f487"
   },
   "backend/tests/test_siie_onboarding.py": {
-    "mtime": 1796241518.6139593,
-    "ast_hash": "bff4bc7b1b421361612890f255f5bf54",
-    "semantic_hash": "bff4bc7b1b421361612890f255f5bf54"
+    "mtime": 1796256780.9520233,
+    "ast_hash": "5faee5d2d60dba262d94ba026b7e1ece",
+    "semantic_hash": "5faee5d2d60dba262d94ba026b7e1ece"
   },
   "backend/tests/test_siie_agent.py": {
     "mtime": 1796246308.4158816,
@@ -55,9 +55,9 @@
     "semantic_hash": "2b9f47d5c94729cdac6339766b33c465"
   },
   "frontend/src/institution/SiieIdentification.tsx": {
-    "mtime": 1796231598.2097852,
-    "ast_hash": "8ab399c7b679303bf27f7779d5459155",
-    "semantic_hash": "8ab399c7b679303bf27f7779d5459155"
+    "mtime": 1796257041.8370843,
+    "ast_hash": "6b70593405bc949ddfcfb237b3672b24",
+    "semantic_hash": "6b70593405bc949ddfcfb237b3672b24"
   },
   "artifacts/live/preicfes-automatic-preparation-20261202.json": {
     "mtime": 1796242619.1863153,
@@ -165,14 +165,14 @@
     "semantic_hash": "52dab8c68bd012413f64b711e21bb8f3"
   },
   "artifacts/live/preicfes-next-installment-20261202.json": {
-    "mtime": 1796254965.4825141,
-    "ast_hash": "17428700731f97989f88e247809fb454",
-    "semantic_hash": "17428700731f97989f88e247809fb454"
+    "mtime": 1796256962.6152768,
+    "ast_hash": "576eb53f14e65f35d4d565fde74aced7",
+    "semantic_hash": "576eb53f14e65f35d4d565fde74aced7"
   },
   "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
-    "mtime": 1796254965.4815135,
-    "ast_hash": "ec779d3161a862e253975aec243081fc",
-    "semantic_hash": "ec779d3161a862e253975aec243081fc"
+    "mtime": 1796256962.6162753,
+    "ast_hash": "fa8c076bbeb9a9301138a5033cf2f52b",
+    "semantic_hash": "fa8c076bbeb9a9301138a5033cf2f52b"
   },
   "docs/adaptation/contracts/siie/20261202/Rinova-P25.md": {
     "mtime": 1796247341.124748,
@@ -198,5 +198,45 @@
     "mtime": 1796255004.8973346,
     "ast_hash": "c6e1396ff31fe82a4f40d1eeca92a181",
     "semantic_hash": "c6e1396ff31fe82a4f40d1eeca92a181"
+  },
+  "backend/app/institutional/siie_identity.py": {
+    "mtime": 1796256540.0569317,
+    "ast_hash": "bb872e45e3475cb97e4e1df9039e996e",
+    "semantic_hash": "bb872e45e3475cb97e4e1df9039e996e"
+  },
+  "backend/app/institutional/financial_guidance.py": {
+    "mtime": 1796256274.3860252,
+    "ast_hash": "e25286b8ddc32937d0fd9ca91d0a263a",
+    "semantic_hash": "e25286b8ddc32937d0fd9ca91d0a263a"
+  },
+  "frontend/src/institution/Workspace.tsx": {
+    "mtime": 1796255929.793263,
+    "ast_hash": "a07dc3eb1c53d90d69c57f390eff6723",
+    "semantic_hash": "a07dc3eb1c53d90d69c57f390eff6723"
+  },
+  "frontend/src/institution/api.tsx": {
+    "mtime": 1796255930.3069367,
+    "ast_hash": "02826a2a8b634bff484840e011cae332",
+    "semantic_hash": "02826a2a8b634bff484840e011cae332"
+  },
+  "frontend/src/test/institutionWorkspace.test.tsx": {
+    "mtime": 1796256787.816262,
+    "ast_hash": "b924f8735bdaaaa7ac1a701aa146cfa3",
+    "semantic_hash": "b924f8735bdaaaa7ac1a701aa146cfa3"
+  },
+  "frontend/src/institution/SiieIdentification.test.tsx": {
+    "mtime": 1796256544.227981,
+    "ast_hash": "8468a41ac20487acbf5ee94afa8aeea8",
+    "semantic_hash": "8468a41ac20487acbf5ee94afa8aeea8"
+  },
+  "artifacts/live/preicfes-flexible-identity-20261202.json": {
+    "mtime": 1796256962.6152768,
+    "ast_hash": "6bb30dc6f7634624e97e5326c226cc73",
+    "semantic_hash": "6bb30dc6f7634624e97e5326c226cc73"
+  },
+  "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md": {
+    "mtime": 1796256962.6152768,
+    "ast_hash": "4951071ce64821f62cce7166e330f39a",
+    "semantic_hash": "4951071ce64821f62cce7166e330f39a"
   }
 }

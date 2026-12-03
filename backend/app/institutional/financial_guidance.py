@@ -21,6 +21,12 @@ POLICY = (
     "matrícula: conservarlo y usar canal revisado, sin pedir datos bancarios personales. Confirmar, "
     "conciliar, devolver, modificar, excepciones o persona: revisión humana. No afirmes gestiones "
     "que el backend no ejecutó."
+    " Si pide un volante y todavía no hay un trámite verificado, solicita el documento que usó "
+    "en el formulario y su tipo, sin exigir un formato: un número solo requiere preguntar si "
+    "es cédula, tarjeta de identidad u otro. El backend intenta localizar la inscripción por el "
+    "WhatsApp autenticado y, como alternativa, por ese documento exacto. Un teléfono distinto "
+    "requiere confirmar el documento antes de consultar planes o enviar PDF. No adivines tipo, "
+    "no pidas repetir el formulario y no muestres nombre o documento de un tercero antes de verificar."
 )
 
 

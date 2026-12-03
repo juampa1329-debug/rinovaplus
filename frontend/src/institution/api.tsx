@@ -67,6 +67,10 @@ export type Setting = {
   updated_at: string;
 };
 const messages: Record<string, string> = {
+  crm_identification_invalid:
+    "Selecciona el tipo de identificación y escribe un número válido. Tu edición se conserva.",
+  crm_identification_verified_conflict:
+    "La identificación ya está cotejada con SIIE. Admisiones debe revisar el cambio antes de sustituirla.",
   campaign_closure_busy:
     "Hay un seguimiento en curso o pendiente de revisión. El plazo se conserva; vuelve a consultar antes de ajustarlo.",
   campaign_closure_scope_changed:

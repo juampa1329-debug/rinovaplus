@@ -381,6 +381,12 @@ beforeEach(() => {
             });
       if (path === "/api/local/crm/configuration")
         return response({ config, revision: "1" });
+      if (path.includes("/automation/identification/"))
+        return response({ identification: null, revision: 0 });
+      if (path.includes("/workspace/contact-preference/"))
+        return response({ no_contact: false, service_resumed: false });
+      if (path.includes("/workspace/commercial-followup/"))
+        return response({ progress: null });
       if (path.includes("/directory"))
         return response({
           items: [{ id: ids[0], name: "Cuenta QA" }],
@@ -1065,7 +1071,9 @@ it("retains message and control drafts and the same command after an uncertain r
   fireEvent.click(
     screen.getByRole("button", { name: "Guardar mensaje local" }),
   );
-  await screen.findByText(/No se pudo validar el acceso/);
+  expect(await screen.findByRole("alertdialog")).toHaveTextContent(
+    "El servidor no pudo completar la consulta a la base de datos",
+  );
   const first = calls.find(
     (call) => call.method === "POST" && call.path.endsWith("/messages"),
   )!;

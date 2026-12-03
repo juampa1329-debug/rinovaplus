@@ -21,11 +21,13 @@ from app.institutional.models import Strict
 from app.institutional.policy import request_authority
 from app.institutional.settings import setting
 from app.institutional.store import transaction
+from app.institutional.siie_identity import document_input, identity_input, type_input
 
 VERSION = "siie-preicfes-onboarding-v1"
 CHALLENGE = (
-    "Para continuar con tu inscripción de PRE-ICFES, escribe el tipo y número de documento "
-    "que registraste en el formulario, por ejemplo «TI 123456789» o «CC 123456789». Lo usaremos para verificar que este chat corresponde "
+    "Para continuar con tu inscripción de PRE-ICFES, dime el documento que registraste "
+    "en el formulario y si es cédula de ciudadanía, tarjeta de identidad u otro tipo. "
+    "Puedes escribirlo con tus palabras; si envías sólo el número, te preguntaré el tipo. Lo usaremos para verificar que este chat corresponde "
     "a la inscripción antes de consultar su plan y su volante."
 )
 ACCEPTED = {"accepted", "sent", "delivered", "read"}
@@ -50,28 +52,6 @@ def stable(*parts):
 def normalized(value):
     return "".join(v for v in unicodedata.normalize("NFKD", str(value).upper())
                    if not unicodedata.combining(v))
-
-
-def document_input(body):
-    # No extraction from quotes, images, arbitrary prose or a model response.
-    value = normalized(body).strip()
-    match = re.fullmatch(r"(?:(?:MI\s+)?(?:DOCUMENTO|CEDULA|IDENTIFICACION)(?:\s+ES)?\s*[:#]?\s*)?([A-Z0-9]{4,16})[.!]?", value)
-    return match[1] if match and any(c.isdigit() for c in match[1]) else None
-
-
-def identity_input(body):
-    value = normalized(body).strip()
-    aliases = {
-        "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC",
-        "TI": "TI", "TARJETA DE IDENTIDAD": "TI", "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
-        "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT", "RC": "RC", "REGISTRO CIVIL": "RC",
-    }
-    match = re.fullmatch(r"(?:MI\s+)?(" + "|".join(sorted(aliases, key=len, reverse=True))
-                         + r")(?:\s+ES)?\s*[:#]?\s+([A-Z0-9]{4,16})[.!]?", value)
-    if not match or not any(c.isdigit() for c in match[2]):
-        return None
-    # Labels are declarations, never guessed numeric SIIE catalog IDs.
-    return {"type": aliases[match[1]], "number": match[2]}
 
 
 def preicfes(value):
@@ -243,18 +223,131 @@ def receiver(c, settings, event_id):
     return event, sender
 
 
+def prior_number(c, settings, sender, earlier, later):
+    row = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                 "JOIN crm.Message input ON input.MessageId=? "
+                 "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
+                 "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+                 "AND m.Sequence<input.Sequence AND input.CreatedAt<=DATEADD(hour,24,m.CreatedAt)",
+                 later, db.institution(settings), sender["channelAccountId"], sender["identity_id"],
+                 earlier, sender["conversationId"])
+    return document_input(row["Body"]) if row else None
+
+
+def recovery_receiver(c, settings, private):
+    """A different WhatsApp can request verification, never acquire a grant by phone alone."""
+    event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
+    sender = private["sender"]
+    chat(c, settings, sender)
+    recovery = private["recovery"]
+    if recovery["basis"] == "document":
+        row = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                     "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
+                     "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
+                     db.institution(settings), sender["channelAccountId"], sender["identity_id"],
+                     recovery["source_message"], sender["conversationId"])
+        if not row or document_input(row["Body"]) != event["documento"].upper():
+            raise HTTPException(409, "siie_automation_identity_required")
+    else:
+        from app.institutional.siie_webhook import phone
+        if phone(sender["waId"]) != phone(event["persona"]["celular"]):
+            raise HTTPException(409, "siie_finance_sender_changed")
+    return event, sender
+
+
+def begin_recovery(c, settings, item, linked, message, environment, saved):
+    """Only local lookup and a new challenge. No merge, financial POST or inherited grant."""
+    from app.institutional.siie_webhook import person_ref
+    from app.institutional.siie_agent import granted_flows
+    declaration = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                         "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
+                         "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
+                         db.institution(settings), item["IntegrationId"], linked["IdentityId"], message, linked["ConversationId"])
+    body = declaration["Body"] if declaration else ""
+    declared = document_input(body)
+    requested = bool(re.search(r"\b(?:MI|EL|UN|OTRO|SIGUIENTE)\s+VOLANTE\b", normalized(body)))
+    if not declared and not requested:
+        return False
+    try:
+        sender = finance.sender(c, settings, str(linked["ConversationId"]))
+        _, _, incoming = chat(c, settings, sender)
+    except HTTPException as error:
+        if error.status_code in {404, 409}:
+            return False
+        raise
+    if (str(incoming["MessageId"]).lower() != db.uid(message)
+            or sender["channelAccountId"] != str(item["IntegrationId"]).lower()
+            or sender["identity_id"] != str(linked["IdentityId"]).lower()
+            or granted_flows(c, settings, sender["conversationId"])):
+        return False
+    if incoming["Body"] != body:
+        return False
+    # Prefer the current phone/contact's source registration. An exact document
+    # is the fallback only; no substring/name scan or unbounded event traversal.
+    current = records.get(c, settings, "sg", sender["contact_id"])
+    event_id = current["private"].get("event_id") if current else None
+    receipt = records.get(c, settings, "se", event_id) if event_id else None
+    basis = "phone"
+    from app.institutional.siie_webhook import phone
+    candidate = receipt["private"].get("event", {}) if receipt else {}
+    person = candidate.get("persona") or {}
+    if receipt and (candidate.get("event_type") != "registration.created"
+                    or not isinstance(person, dict) or not isinstance(person.get("celular"), str)
+                    or phone(person["celular"]) != phone(sender["waId"])):
+        receipt = None
+    if declared and (not receipt or str(receipt["private"]["event"].get("documento") or "").upper() != declared):
+        source_link = records.get(c, settings, "sl", person_ref(settings, {"documento": declared}))
+        snapshot = source_link["private"].get("snapshot", {}) if source_link else {}
+        event_id = snapshot.get("event_id")
+        receipt = records.get(c, settings, "se", event_id) if event_id else None
+        basis = "document"
+    if not receipt:
+        return False  # The ordinary agent asks for document/type without claiming a lookup succeeded.
+    event = receipt["private"]["event"]
+    if (event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
+            or receipt["private"].get("received_environment") != environment
+            or not isinstance(event.get("documento"), str) or not event["documento"]
+            or not isinstance(event.get("persona"), dict) or not isinstance(event["persona"].get("celular"), str)
+            or declared and event["documento"].upper() != declared):
+        return False
+    identity = stable("recovery", db.institution(settings), environment["fingerprint"], event_id, sender["conversationId"])
+    if records.get(c, settings, "so", identity):
+        return False  # No automatic renewal of a completed/revoked or ambiguous case.
+    standard = stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
+    previous = records.get(c, settings, "so", standard)
+    if previous and previous["metadata"].get("state") != "review_required":
+        old_sender = previous["private"].get("sender", {})
+        if (basis != "document" or previous["metadata"].get("state") != "completed"
+                or not old_sender.get("conversationId") or old_sender["conversationId"] == sender["conversationId"]):
+            return False
+    private = {"event_id": db.uid(event_id), "environment": environment, "policy_revision": saved["revision"],
+               "sender": sender, "outputs": {}, "attempts": 0,
+               "recovery": {"basis": basis, "source_message": db.uid(message)}}
+    if declared:
+        private["pending_number"] = {"number": declared, "message": db.uid(message)}
+    records.put(c, settings, "so", identity,
+                {"state": "pending", "environment_fingerprint": environment["fingerprint"],
+                 "event_id": db.uid(event_id), "conversation": sender["conversationId"]}, private)
+    return True
+
+
 def proof_valid(c, settings, private):
     proof = private.get("proof")
     if not proof:
         return False
     event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
     sender = private["sender"]
-    row = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+    row = db.one(c, "SELECT m.Body,m.Sequence FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
                  "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
                  "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
                  db.institution(settings), sender["channelAccountId"], sender["identity_id"],
                  proof["message"], sender["conversationId"])
     parsed = identity_input(row["Body"]) if row else None
+    if row and not parsed and proof.get("number_message"):
+        declared_type = type_input(row["Body"])
+        declared_number = prior_number(c, settings, sender, proof["number_message"], proof["message"])
+        if declared_type and declared_number:
+            parsed = {"type": declared_type, "number": declared_number}
     return bool(parsed and parsed["type"] == proof.get("document_type")
                 and hmac.compare_digest(parsed["number"], str(event["documento"]).upper())
                 and hmac.compare_digest(proof["digest"], db.bound_hash(settings,
@@ -273,15 +366,17 @@ def capture(c, settings, item, linked, message):
         return False
     found = db.rows(c, "SELECT TOP(2) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'so:%' "
                     "AND JSON_VALUE(Document,'$.metadata.conversation')=? "
-                    "AND JSON_VALUE(Document,'$.metadata.state') IN('identity_requested','running')",
+                    "AND JSON_VALUE(Document,'$.metadata.state') IN('identity_requested','pending','running')",
                     db.institution(settings), str(linked["ConversationId"]).lower())
     if len(found) != 1:
-        return False
+        if found:
+            return False
+        return begin_recovery(c, settings, item, linked, message, environment, saved)
     identity = str(UUID(found[0]["Section"][3:]))
     value = records.get(c, settings, "so", identity)
     private = value["private"]
-    if (private.get("proof") or value["metadata"]["state"] == "running"
-            and private.get("resuming_state") != "identity_requested"):
+    if (private.get("proof") or private.get("flow_id") or value["metadata"]["state"] == "running"
+            and private.get("resuming_state") != "identity_requested" and not private.get("pending_number")):
         return False
     try:
         require_policy(c, settings, private["environment"], private["policy_revision"])
@@ -296,9 +391,9 @@ def capture(c, settings, item, linked, message):
     if str(incoming["MessageId"]).lower() != db.uid(message):
         return False
     document = identity_input(incoming["Body"])
-    if not document:
-        return False
     prompt = private["outputs"].get(private.get("challenge_key", "challenge"))
+    if not prompt:
+        return False
     accepted = db.one(c, "SELECT j.State FROM crm_channels2.SendJob j JOIN crm.Message m ON m.MessageId=j.MessageId "
                      "JOIN crm.Message input ON input.MessageId=? WHERE j.InstitutionId=? AND j.QueueId=? "
                      "AND j.IntegrationId=? AND j.IdentityId=? AND m.Sequence<input.Sequence "
@@ -306,13 +401,31 @@ def capture(c, settings, item, linked, message):
                      prompt["queue"] if prompt else None, item["IntegrationId"], linked["IdentityId"])
     if not accepted or accepted["State"] not in ACCEPTED or control["Epoch"] != prompt["epoch"]:
         return False
+    pending = private.get("pending_number")
+    if not document and pending:
+        declared_type = type_input(incoming["Body"])
+        earlier_number = prior_number(c, settings, private["sender"], pending["message"], message)
+        if declared_type and earlier_number == pending["number"]:
+            document = {"type": declared_type, "number": pending["number"]}
+    if not document:
+        number = document_input(incoming["Body"])
+        if not number or private.get("identity_clarifications", 0) >= 5:
+            return False
+        updated = {**private, "pending_number": {"number": number, "message": db.uid(message)},
+                   "identity_clarifications": private.get("identity_clarifications", 0) + 1, "attempts": 0}
+        records.put(c, settings, "so", identity,
+                    {**{k: v for k, v in value["metadata"].items() if k != "lease"}, "state": "pending"}, updated, value)
+        return True
     event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
     matched = hmac.compare_digest(document["number"], str(event["documento"]).upper())
     attempts = private.get("identity_attempts", 0) + 1
     updated = {**private, "identity_attempts": attempts, "attempts": 0}
+    updated.pop("pending_number", None)
     if matched:
         updated["proof"] = {"message": db.uid(message), "document_type": document["type"], "digest": db.bound_hash(settings,
                             {"document": document, "event": private["event_id"], "sender": private["sender"]}, VERSION).hex()}
+        if pending and not identity_input(incoming["Body"]):
+            updated["proof"]["number_message"] = pending["message"]
     records.put(c, settings, "so", identity,
                 {**{k: v for k, v in value["metadata"].items() if k != "lease"},
                  "state": "pending" if matched else "identity_mismatch"}, updated, value)
@@ -387,6 +500,18 @@ class PreparationFinance(finance.Finance):
         with self.tx() as c:
             self.actor(c)
         return super().request(kind, values, environment, **kwargs)
+
+    def contact_linked(self, c, receipt, sender):
+        private = self.worker.active(c)["private"]
+        if super().contact_linked(c, receipt, sender):
+            return True
+        if private.get("recovery"):
+            from app.institutional.siie_webhook import person_ref
+            source_link = records.get(c, self.settings, "sl", person_ref(self.settings, receipt["private"]["event"]))
+            return bool(source_link and sender["contact_id"] in source_link["private"].get("verified_contacts", [])
+                        and private["event_id"] == receipt["private"]["event"]["event_id"]
+                        and sender == private["sender"] and proof_valid(c, self.settings, private))
+        return False
 
 
 class Worker:
@@ -498,13 +623,26 @@ class Worker:
             link_id = person_ref(self.settings, receipt["private"]["event"])
             value = records.get(c, self.settings, "sl", link_id)
             contact = private["sender"]["contact_id"]
-            if not value or (value["private"].get("contact_id") not in {None, contact}) or (
+            same_contact = bool(value and (value["private"].get("contact_id") == contact or
+                                value["private"].get("contact_id") is None and contact in value["private"].get("candidates", [])))
+            if private.get("recovery") and value and not same_contact:
+                # Preserve the original CRM owner; this is another verified
+                # contact association, never a merge or a transfer of identity.
+                verified = list(value["private"].get("verified_contacts", []))
+                if contact not in verified:
+                    if len(verified) >= 4:
+                        raise HTTPException(409, "siie_automation_recipient_ambiguous")
+                    verified.append(contact)
+                records.put(c, self.settings, "sl", link_id, value["metadata"],
+                            {**value["private"], "verified_contacts": verified}, value)
+            elif not value or (value["private"].get("contact_id") not in {None, contact}) or (
                     not value["private"].get("contact_id") and contact not in value["private"].get("candidates", [])):
                 raise HTTPException(409, "siie_contact_link_changed")
-            records.put(c, self.settings, "sl", link_id, {"state": "linked"},
-                        {**value["private"], "contact_id": contact}, value)
-            records.put(c, self.settings, "se", private["event_id"], {**receipt["metadata"], "projection": "linked"},
-                        {**receipt["private"], "projection": "linked", "contact_id": contact}, receipt)
+            else:
+                records.put(c, self.settings, "sl", link_id, {"state": "linked"},
+                            {**value["private"], "contact_id": contact}, value)
+                records.put(c, self.settings, "se", private["event_id"], {**receipt["metadata"], "projection": "linked"},
+                            {**receipt["private"], "projection": "linked", "contact_id": contact}, receipt)
             mark(c, self.settings, contact, True, private["event_id"])
             save_identification(c, self.settings, contact, private, receipt["private"]["event"])
             c.execute("UPDATE crm.Contact SET Type='Inscrito' WHERE ContactId=?", contact)
@@ -538,7 +676,8 @@ class Worker:
             self.update({"replans": private.get("replans", 0) + 1})
         with self.tx() as c:
             private = self.active(c)["private"]
-            event, sender = receiver(c, self.settings, private["event_id"])
+            event, sender = (recovery_receiver(c, self.settings, private) if private.get("recovery")
+                             else receiver(c, self.settings, private["event_id"]))
             if private.get("sender") and private["sender"] != sender:
                 raise HTTPException(409, "siie_finance_sender_changed")
         if not private.get("sender"):
@@ -553,7 +692,7 @@ class Worker:
             registered = finance.source.request("registration", {k: event[k] for k in finance.source.IDS}, private["environment"])["data"]
             if (any(registered.get(k) != event[k] for k in finance.source.IDS)
                     or registered["documento"].upper() != event["documento"].upper()
-                    or phone(registered["celular"]) != phone(sender["waId"])):
+                    or phone(registered["celular"]) != phone(event["persona"]["celular"] if private.get("recovery") else sender["waId"])):
                 raise HTTPException(409, "siie_finance_registration_mismatch")
             self.update({"registration": registered})
         with self.tx() as c:
@@ -562,7 +701,9 @@ class Worker:
         if not private.get("proof"):
             if private.get("identity_attempts", 0) >= 3:
                 raise HTTPException(409, "siie_automation_identity_required")
-            phase = "challenge" if not private.get("identity_attempts") else "challenge-" + str(private["identity_attempts"])
+            pending_number = private.get("pending_number")
+            phase = ("type-" + pending_number["message"] if pending_number else
+                     "challenge" if not private.get("identity_attempts") else "challenge-" + str(private["identity_attempts"]))
             phase += "-r" + str(private.get("replans", 0))
             if phase in private["outputs"]:
                 with self.tx() as c:
@@ -571,7 +712,9 @@ class Worker:
                 if not delivery or delivery["State"] not in ACCEPTED | {"queued", "sending"}:
                     raise HTTPException(409, "siie_automation_delivery_review")
             prefix = "No pudimos confirmar ese dato. Revisa el documento que usaste en el formulario. " if private.get("identity_attempts") else ""
-            self.notify(phase, prefix + ("Estamos continuando una prueba de SIIE Test; no debes realizar pagos. " if test else "") + CHALLENGE,
+            question = ("Gracias. Para el número que nos enviaste, ¿es cédula de ciudadanía, tarjeta de identidad u otro documento? "
+                        "Puedes responder sólo el tipo; no necesitas repetir el número." if pending_number else prefix + CHALLENGE)
+            self.notify(phase, ("Estamos continuando una prueba de SIIE Test; no debes realizar pagos. " if test else "") + question,
                         "identity_requested")
             return
         self.link()
@@ -609,6 +752,9 @@ class Worker:
                         {**value["private"], "agent_permission": grant}, value)
             db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
         body = "Tu inscripción de PRE-ICFES está verificada. "
+        if private.get("proof", {}).get("document_type"):
+            body += ("Registré el tipo " + private["proof"]["document_type"] + " y corroboré el documento terminado en "
+                     + event["documento"][-4:] + ". ")
         if work.get("assignment"):
             body += "Tu plan ya está asignado. Para obtener su volante, escribe «Envíame mi volante»."
         else:
@@ -677,17 +823,69 @@ class Adopt(Strict):
     reviewed: bool
 
 
+class IdentificationEdit(Strict):
+    revision: int = Field(ge=0)
+    type: str = Field(max_length=20)
+    number: str = Field(max_length=24)
+
+
+def identification_contact(c, contact_id):
+    from app.institutional.workspace import primary, read_contact
+    contact = primary(c, db.uid(contact_id))
+    read_contact(c, contact)  # Deleted/missing contacts never expose or save identity data.
+    return contact
+
+
+def identification_value(c, settings, contact):
+    value = records.get(c, settings, "sg", contact)
+    return {"identification": value["private"].get("identification") if value else None,
+            "revision": value["revision"] if value else 0}
+
+
+def edit_identification(c, settings, contact, body):
+    from app.institutional.siie_identity import number, TYPES
+    value = records.get(c, settings, "sg", contact)
+    if body.revision != (value["revision"] if value else 0):
+        raise HTTPException(409, "revision_conflict")
+    kind, raw = body.type.strip(), body.number.strip()
+    parsed = number(raw)
+    if kind or raw:
+        if kind not in set(TYPES.values()) or not parsed:
+            raise HTTPException(422, "crm_identification_invalid")
+        updated = {"type": kind, "number": parsed, "type_status": "declared", "number_status": "declared"}
+    else:
+        updated = None
+    private = dict(value["private"]) if value else {}
+    old = private.get("identification")
+    if old and old.get("number_status") == "matched_siie":
+        if not updated or any(old[k] != updated[k] for k in ("type", "number")):
+            raise HTTPException(409, "crm_identification_verified_conflict")
+        return identification_value(c, settings, contact)
+    if updated:
+        private["identification"] = updated
+    else:
+        private.pop("identification", None)
+    records.put(c, settings, "sg", contact, value["metadata"] if value else {"source": "crm"}, private, value)
+    return identification_value(c, settings, contact)
+
+
 def install(app, settings):
     prefix = finance.PREFIX + "/automation"
 
     @app.get(prefix + "/identification/{contact_id}")
     def identification(contact_id: str):
-        from app.institutional.workspace import primary
         with transaction(settings, permission="crm.read") as c:
             authorize(c, settings, request_authority.get(), "crm.read")
-            contact = primary(c, db.uid(contact_id))
-            value = records.get(c, settings, "sg", contact)
-            return {"identification": value["private"].get("identification") if value else None}
+            return identification_value(c, settings, identification_contact(c, contact_id))
+
+    @app.put(prefix + "/identification/{contact_id}")
+    def save_identification_fields(contact_id: str, body: IdentificationEdit):
+        with transaction(settings, True, permission="crm.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "crm.write")
+            contact = identification_contact(c, contact_id)
+            result = edit_identification(c, settings, contact, body)
+            db.audit(c, settings, actor["UserId"], "crm.identification.updated", contact)
+            return result
 
     @app.get(prefix + "/policy")
     def read_policy():

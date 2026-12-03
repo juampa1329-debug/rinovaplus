@@ -6,6 +6,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
+    "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -21,6 +23,12 @@ DOCUMENTS = (
     "artifacts/live/siie-api-validation-plan-20261201.json",
 )
 CODE = (
+    "backend/app/institutional/siie_identity.py",
+    "backend/app/institutional/financial_guidance.py",
+    "frontend/src/institution/Workspace.tsx",
+    "frontend/src/institution/api.tsx",
+    "frontend/src/test/institutionWorkspace.test.tsx",
+    "frontend/src/institution/SiieIdentification.test.tsx",
     "backend/app/institutional/siie_onboarding.py",
     "backend/app/institutional/whatsapp_coexistence.py",
     "backend/app/institutional/siie_agent.py",

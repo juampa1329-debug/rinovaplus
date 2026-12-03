@@ -1,3 +1,9 @@
+## Identificación flexible preparada y volante existente entregado — 2026-12-02
+
+Titular pidió envío del PDF existente: una salida humana18:47Bogotá Entregado, SoporteHumano conservado/0nuevaemisión/asignación/pago. Tipoynúmero visibles editables comparten registro cifrado enCRM/Inbox. Declaración manual no otorga verificación ni grant; IDcotejada distinta requiere revisión. Parsernatural/número separado detipo con dosrutas externas autenticadas/24h/desafío aceptado, teléfono actual como primera búsqueda y documento exacto como alternativa del mismo entorno. OtroWhatsApp sólo prepara desafío/asociación adicional, sintransferir ficha ni fusionar; SIIE debe aceptar vínculo real con su contrato vigente, falta ensayo nativo de otroteléfono.
+
+625backendfocalizadas/70UI/tipos/lint/Ruff/build pasan; no suiteglobalverde/PGaislado. Dos fallosWorkspace reproducidos antes del cambio eran fixtures/expectativa503, corregidos conservando borrador/idempotencia. Publicación/camposnativos pendientes al corte. SinDDL/seeds/modelos/precios/credenciales/escriturasSIIE/grants nuevos. P25 22/32,2/8; P26 0/8 conservados. Informe/evidencia/grafooffline separadosmemoriaCRM; sincorreos/apagadoshistóricos.
+
 ## SIIE: siguiente cuota existente recuperada por HTTPS — 2026-12-02
 
 Actualización de SIIE reensayada desde Rinova con clave configurada y vínculo vigente en Test: PagoEstadoHTTP200/paid23:35:38.355UTC, ConsultaOperacionHTTP200/issued22000023:36:04.388, reconsulta20023:36:12.675 y VolantePdf20023:36:12.988/pdf_verified23:36:13.357. PDF554386bytes/1página, tamaño/SHA256/versión y contenido de primera cuota cotejados; identificadores sólo anexo privado. CuatroGET/0POST, sin renovar vínculo ni repetir inscripción/asignación/emisión/pagos. Diario conserva rechazo409 previo y abono/plan; lectura pororderId no concilia ni adopta automáticamente el POST rechazado. No nuevo envíoWhatsApp ni aceptación de emisión automática por esta corrida.

@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "329e14485bc128f733e293710c6de26f1e97261aa47ca7b41b160eae8d579bf1",
+  "graph_sha256": "75bdf6e2950e4d08536704ed08da3ffc3233c8120e7b99cfe3bc1920dc1ff567",
   "scope_sources": [
+    "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
+    "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -21,6 +23,8 @@
     "siie_preparation_10",
     "siie_preparation_11",
     "siie_preparation_12",
+    "siie_preparation_13",
+    "siie_preparation_14",
     "siie_preparation_2",
     "siie_preparation_3",
     "siie_preparation_4",

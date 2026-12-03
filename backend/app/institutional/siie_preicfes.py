@@ -172,6 +172,11 @@ class Finance:
     def request(self, kind, request, environment, **kwargs):
         return source.request(kind, request, environment, **kwargs)
 
+    def contact_linked(self, c, receipt, proof):
+        from app.institutional.workspace import primary
+        linked = receipt["private"].get("contact_id")
+        return bool(linked and primary(c, str(linked)) == proof["contact_id"])
+
     def agent_permission(self, identity, body):
         """One reviewed registration/chat grant, never a provider-wide permission."""
         with self.tx(True) as c:
@@ -299,9 +304,7 @@ class Finance:
                 raise HTTPException(409,"siie_finance_registration_event_required")
             event = receipt["private"]["event"]
             proof = sender(c,self.settings,db.uid(body.conversation_id))
-            linked = receipt["private"].get("contact_id")
-            from app.institutional.workspace import primary
-            if not linked or primary(c,str(linked)) != proof["contact_id"]:
+            if not self.contact_linked(c, receipt, proof):
                 raise HTTPException(409,"siie_finance_contact_link_required")
             ids = {k:event[k] for k in source.IDS}
         registered = self.request("registration",ids,environment)["data"]

@@ -35,6 +35,182 @@ def test_identity_requires_both_type_and_number(body, expected):
     assert intake.identity_input(body) == expected
 
 
+@pytest.mark.parametrize("body", ["Mi cédula es 1.234.567.890", "C.C. 1234567890", "CC:1234567890",
+                                  "Mi número de cédula es 1234567890", "1234567890 es mi cédula",
+                                  "Mi documento es cédula de ciudadanía 1234567890"])
+def test_natural_identity_declaration_never_needs_a_prescribed_format(body):
+    assert intake.identity_input(body) == {"type": "CC", "number": "1234567890"}
+
+
+@pytest.mark.parametrize("body,expected", [("cédula", "CC"), ("es tarjeta de identidad", "TI"),
+                                          ("TI", "TI"), ("mi cédula", "CC"), ("pasaporte", "PASAPORTE"),
+                                          ("¿cédula?", None), ("CC o TI", None), ("[imagen]", None)])
+def test_document_type_can_arrive_in_its_own_answer(body, expected):
+    assert intake.type_input(body) == expected
+
+
+def test_number_then_type_captures_two_authenticated_messages_without_guessing_type(memory, monkeypatch):
+    p = memory
+    job, first, second = (str(uuid4()) for _ in range(3))
+    sender = {"conversationId": str(uuid4()), "identity_id": str(uuid4()), "channelAccountId": str(uuid4())}
+    p.values[("se", p.event)]["private"]["event"]["documento"] = "1234567890"
+    p.values[("so", job)] = {"revision": 1, "metadata": {"state": "identity_requested"}, "private": {
+        "event_id": p.event, "environment": p.environment, "policy_revision": 1, "sender": sender,
+        "outputs": {"challenge": {"queue": str(uuid4()), "epoch": 3}}}}
+    current = {"MessageId": first, "Body": "1.234.567.890", "Sequence": 2}
+    monkeypatch.setattr(intake.db, "rows", lambda *args: [{"Section": "so:" + job.replace("-", "")}])
+    monkeypatch.setattr(intake.db, "one", lambda *args: {"State": "delivered"})
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 3}, current))
+    monkeypatch.setattr(intake, "prior_number", lambda *args: "1234567890")
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: b"synthetic-proof")
+    item, linked = {"Channel": "whatsapp", "IntegrationId": sender["channelAccountId"]}, {
+        "ConversationId": sender["conversationId"], "IdentityId": sender["identity_id"]}
+    assert intake.capture(None, p.settings, item, linked, first)
+    private = p.values[("so", job)]["private"]
+    assert private["pending_number"] == {"number": "1234567890", "message": first}
+    assert not private.get("proof") and not private.get("identity_attempts")
+    current.update(MessageId=second, Body="es cédula", Sequence=3)
+    assert intake.capture(None, p.settings, item, linked, second)
+    private = p.values[("so", job)]["private"]
+    assert private["proof"]["number_message"] == first
+    assert private["proof"]["message"] == second and private["proof"]["document_type"] == "CC"
+    assert "pending_number" not in private
+    assert not any(kind == "sf" for kind, _ in p.values)
+
+
+def test_manual_identification_is_one_encrypted_declared_value_and_cannot_replace_verified(memory):
+    p = memory
+    contact = str(uuid4())
+    body = intake.IdentificationEdit(revision=0, type="TI", number="1.234.567.890")
+    result = intake.edit_identification(None, p.settings, contact, body)
+    assert result["revision"] == 1
+    assert result["identification"] == {"type": "TI", "number": "1234567890", "type_status": "declared", "number_status": "declared"}
+    assert p.values[("sg", contact)]["metadata"] == {"source": "crm"}
+    assert "1234567890" not in str(p.values[("sg", contact)]["metadata"])
+    with pytest.raises(HTTPException, match="revision_conflict"):
+        intake.edit_identification(None, p.settings, contact, body)
+    p.values[("sg", contact)]["private"]["identification"]["number_status"] = "matched_siie"
+    with pytest.raises(HTTPException, match="verified_conflict"):
+        intake.edit_identification(None, p.settings, contact, intake.IdentificationEdit(revision=1, type="CC", number="OTHER123"))
+    assert intake.edit_identification(None, p.settings, contact, intake.IdentificationEdit(revision=1, type="TI", number="1234567890"))["identification"]["number_status"] == "matched_siie"
+
+
+@pytest.mark.parametrize("kind,number", [("CC", ""), ("", "123456789"), ("OTRO", "123456789"), ("CC", "[imagen]")])
+def test_invalid_crm_identification_never_writes_a_record(memory, kind, number):
+    p = memory
+    contact = str(uuid4())
+    with pytest.raises(HTTPException, match="identification_invalid"):
+        intake.edit_identification(None, p.settings, contact, intake.IdentificationEdit(revision=0, type=kind, number=number))
+    assert ("sg", contact) not in p.values
+
+
+@pytest.fixture
+def recovery_case(memory, monkeypatch):
+    from app.institutional import siie_webhook
+    p = memory
+    sender = {"conversationId": str(uuid4()), "identity_id": str(uuid4()), "channelAccountId": str(uuid4()),
+              "contact_id": str(uuid4()), "waId": "573000000000"}
+    incoming = {"MessageId": str(uuid4()), "Body": "Envíame mi volante", "Sequence": 4}
+    event = p.values[("se", p.event)]["private"]["event"]
+    event.update(event_id=p.event, documento="FIXTURE123", persona={"celular": "3000000000"})
+    source_link = str(uuid4())
+    p.values[("sl", source_link)] = {"revision": 1, "metadata": {"state": "linked"}, "private": {
+        "snapshot": event.copy(), "contact_id": str(uuid4())}}
+    p.values[("sg", sender["contact_id"])] = {"revision": 1, "metadata": {}, "private": {"event_id": p.event}}
+    monkeypatch.setattr(intake.finance, "sender", lambda *args: sender)
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 3}, incoming))
+    monkeypatch.setattr(intake.db, "one", lambda *args: {"Body": incoming["Body"]})
+    monkeypatch.setattr(agent, "granted_flows", lambda *args: [])
+    monkeypatch.setattr(siie_webhook, "person_ref", lambda settings, event: source_link if event.get("documento") == "FIXTURE123" else str(uuid4()))
+    p.sender, p.incoming, p.source_link = sender, incoming, source_link
+    p.start = lambda: intake.begin_recovery(None, p.settings,
+        {"IntegrationId": sender["channelAccountId"]}, {"IdentityId": sender["identity_id"], "ConversationId": sender["conversationId"]},
+        incoming["MessageId"], p.environment, p.values[("sp", intake.policy_id(p.environment))])
+    return p
+
+
+def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepared(recovery_case):
+    p = recovery_case
+    assert p.start()
+    saved = [value for (kind, _), value in p.values.items() if kind == "so"]
+    assert len(saved) == 1 and saved[0]["private"]["recovery"]["basis"] == "phone"
+    assert not saved[0]["private"].get("proof") and not saved[0]["private"].get("flow_id")
+    assert not p.start()
+    assert not any(kind == "sf" for kind, _ in p.values)
+
+
+def test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner(recovery_case):
+    p = recovery_case
+    p.sender["waId"] = "573111111111"
+    p.incoming["Body"] = "Mi cédula es FIXTURE123"
+    original = deepcopy(p.values[("sl", p.source_link)])
+    assert p.start()
+    saved = next(value for (kind, _), value in p.values.items() if kind == "so")
+    assert saved["private"]["recovery"]["basis"] == "document"
+    assert saved["private"]["pending_number"]["number"] == "FIXTURE123"
+    assert saved["private"]["sender"] == p.sender
+    assert p.values[("sl", p.source_link)] == original
+    assert not saved["private"].get("proof")
+
+
+@pytest.mark.parametrize("change", ["phone", "document", "environment", "finished_same_chat", "already_authorized"])
+def test_recovery_never_guesses_matches_or_renews_an_existing_grant(recovery_case, monkeypatch, change):
+    p = recovery_case
+    if change == "phone": p.sender["waId"] = "573111111111"
+    if change == "document": p.incoming["Body"] = "CC WRONG123"
+    if change == "environment": p.values[("se", p.event)]["private"]["received_environment"] = {"fingerprint": "other"}
+    if change == "already_authorized": monkeypatch.setattr(agent, "granted_flows", lambda *args: [str(uuid4())])
+    if change == "finished_same_chat":
+        identity = intake.stable("event", intake.db.institution(p.settings), p.environment["fingerprint"], p.event)
+        p.values[("so", identity)] = {"revision": 1, "metadata": {"state": "completed"}, "private": {"sender": p.sender.copy()}}
+    before = deepcopy(p.values)
+    assert not p.start()
+    assert p.values == before
+
+
+def test_split_identity_proof_rechecks_both_message_routes_and_values(memory, monkeypatch):
+    p = memory
+    sender = {"conversationId": str(uuid4()), "identity_id": str(uuid4()), "channelAccountId": str(uuid4())}
+    first, second = str(uuid4()), str(uuid4())
+    p.values[("se", p.event)]["private"]["event"]["documento"] = "FIXTURE123"
+    monkeypatch.setattr(intake.db, "bound_hash", lambda s, data, purpose: __import__("hashlib").sha256(str(data).encode()).digest())
+    private = {"sender": sender, "event_id": p.event, "proof": {"message": second, "number_message": first, "document_type": "CC",
+        "digest": intake.db.bound_hash(p.settings, {"document": {"type": "CC", "number": "FIXTURE123"}, "event": p.event, "sender": sender}, intake.VERSION).hex()}}
+    seen = []
+    def one(c, query, *args):
+        seen.append((query, args))
+        return {"Body": "FIXTURE123"} if "JOIN crm.Message input" in query else {"Body": "es cédula"}
+    monkeypatch.setattr(intake.db, "one", one)
+    assert intake.proof_valid(None, p.settings, private)
+    number_query, parameters = seen[-1]
+    assert sender["channelAccountId"] in parameters and sender["identity_id"] in parameters
+    assert sender["conversationId"] in parameters and first in parameters and second in parameters
+    assert "m.Sequence<input.Sequence" in number_query and "input.CreatedAt<=DATEADD(hour,24,m.CreatedAt)" in number_query
+    monkeypatch.setattr(intake.db, "one", lambda *args: {"Body": "TI"} if "JOIN crm.Message input" not in args[1] else None)
+    assert not intake.proof_valid(None, p.settings, private)
+
+
+def test_identification_api_requires_crm_permissions_and_never_enables_a_financial_grant(memory, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    p = memory
+    contact = str(uuid4())
+    permissions = []
+    monkeypatch.setattr(intake, "transaction", lambda *args, **kwargs: nullcontext(None))
+    monkeypatch.setattr(intake, "identification_contact", lambda c, value: contact)
+    monkeypatch.setattr(intake, "authorize", lambda c, s, a, permission: permissions.append(permission) or {"UserId": str(uuid4())})
+    monkeypatch.setattr(intake.db, "audit", lambda *args: None)
+    app = FastAPI()
+    intake.install(app, p.settings)
+    client = TestClient(app)
+    path = intake.finance.PREFIX + "/automation/identification/" + contact
+    assert client.get(path).json() == {"identification": None, "revision": 0}
+    response = client.put(path, json={"revision": 0, "type": "CC", "number": "FIXTURE123"})
+    assert response.status_code == 200 and response.json()["identification"]["number_status"] == "declared"
+    assert permissions == ["crm.read", "crm.write"]
+    assert not any(kind in {"so", "sf", "sx"} for kind, _ in p.values)
+
+
 def test_identification_is_saved_encrypted_and_conflicts_require_review(memory):
     p = memory
     contact = str(uuid4())
@@ -349,7 +525,8 @@ def test_preparation_corroborates_and_binds_before_grant_without_assigning_or_or
     assert "no debes realizar pagos" in notices[0][1]
 
 
-def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monkeypatch):  # noqa: F811
+@pytest.mark.parametrize("separate_number", [False, True])
+def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monkeypatch, separate_number):  # noqa: F811
     p = pilot
     event_id = next(i for k, i in p.store if k == "se")
     event = p.store[("se", event_id)]["private"]["event"]
@@ -358,6 +535,8 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
     p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
         "event_id": event_id, "environment": p.env, "policy_revision": 1, "outputs": {}, "attempts": 1}}
+    if separate_number:
+        p.store[("so", job_id)]["private"]["pending_number"] = {"message": p.choice, "number": "FIXTURE123"}
     worker = intake.Worker(p.service.settings)
     worker.identity, worker.lease = job_id, lease
     monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
@@ -369,7 +548,50 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     worker.advance()
     assert p.calls[before:] == [("GET", "Inscripcion.aspx")]
     assert notices[0][2] == "identity_requested"
+    if separate_number:
+        assert "no necesitas repetir el número" in notices[0][1]
     assert "FIXTURE123" not in notices[0][1] and "Synthetic Person" not in notices[0][1]
+    assert not p.store[("sf", p.id)]["private"].get("agent_permission")
+
+
+def test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding(pilot, monkeypatch):  # noqa: F811
+    from app.institutional import siie_webhook
+    p = pilot
+    event_id = next(i for k, i in p.store if k == "se")
+    event = p.store[("se", event_id)]["private"]["event"]
+    event.update(event_id=event_id, persona={"celular": "3000000000"}, programa="PRE ICFES SABADO G1")
+    p.store[("se", event_id)]["private"]["contact_id"] = str(uuid4())
+    p.proof["waId"] = "573111111111"
+    del p.store[("sf", p.id)]
+    link_id, job_id, lease = str(uuid4()), str(uuid4()), "owned"
+    p.store[("sl", link_id)] = {"revision": 1, "metadata": {}, "private": {"verified_contacts": [p.proof["contact_id"]]}}
+    p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
+    p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
+        "event_id": event_id, "environment": p.env, "policy_revision": 1, "outputs": {}, "sender": p.proof,
+        "proof": {"message": p.choice}, "recovery": {"basis": "document", "source_message": p.choice}}}
+    worker = intake.Worker(p.service.settings)
+    worker.identity, worker.lease = job_id, lease
+    monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
+    monkeypatch.setattr(intake.PreparationFinance, "tx", intake.finance.Finance.tx)
+    monkeypatch.setattr(intake, "proof_valid", lambda *args: True)
+    monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 3}, None))
+    monkeypatch.setattr(intake, "recovery_receiver", lambda *args: (event, p.proof))
+    monkeypatch.setattr(siie_webhook, "person_ref", lambda *args: link_id)
+    monkeypatch.setattr(worker, "link", lambda: None)
+    request = intake.finance.source.request
+    def rejects(kind, values, environment, **kwargs):
+        if kind == "binding":
+            p.calls.append(("POST", "Conversacion.aspx"))
+            assert values["waId"] == "573111111111"
+            return {"state": "rejected", "http_status": 409, "code": "siie_finance_rejected"}
+        return request(kind, values, environment, **kwargs)
+    monkeypatch.setattr(intake.finance.source, "request", rejects)
+    before = len(p.calls)
+    with pytest.raises(HTTPException, match="pending_reconciliation"):
+        worker.advance()
+    assert p.calls[before:].count(("POST", "Conversacion.aspx")) == 1
+    assert ("GET", "Plan.aspx") not in p.calls[before:]
+    assert not any(name in {"Plan.aspx", "Volante.aspx"} for method, name in p.calls[before:] if method == "POST")
     assert not p.store[("sf", p.id)]["private"].get("agent_permission")
 
 
