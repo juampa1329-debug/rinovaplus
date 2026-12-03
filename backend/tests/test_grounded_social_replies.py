@@ -252,7 +252,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     question = payment_case[0] if payment_case else "Software"
     tool_answer = {"siie_action": payment_case[2]} if payment_case and len(payment_case) > 2 else {}
     payment_context = ({"payment_guidance": financial_guidance.for_turn(question),
-                        **({"siie_tool_context": {"public": {"entorno": payment_case[1]}}}
+                        **({"siie_service_context": {"entorno": "test"}} if payment_case[1] == "paused_test" else
+                           {"siie_tool_context": {"public": {"entorno": payment_case[1]}}}
                            if payment_case[1] else {})} if payment_case else {})
     route = {"provider": "openrouter", "model": "fixture:free", "input_usd_per_million": 0, "output_usd_per_million": 0}
     monkeypatch.setattr(messaging.language_resilience, "snapshot", lambda *_, **__: {"routes": [route] if with_backup else [], "keys": {"openrouter": "fixture"}, "fallback_on_timeout": with_backup == "timeout"})
@@ -408,6 +409,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         expected = recovered
         assert recorded[-1]["financial_guidance_fallback"] is True
         assert "no debes pagarlo" in expected if payment_case[1] == "test" else "Davivienda" in expected
+    unavailable = financial_guidance.unavailable_fallback(payment_context, question) if answer != "__wait__" else None
+    if unavailable:
+        recovered = expected = unavailable
+        assert recorded[-1]["siie_service_unavailable_notice"] is True
     if voice_case == "audio":
         assert len(sent) == 2 and len(audio_attachments) == 1
         assert "120 horas" in spoken_inputs[0] and "120 horas" in sent[0]

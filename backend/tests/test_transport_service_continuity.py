@@ -1,0 +1,88 @@
+import json
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+
+from app.institutional import channel_events, financial_guidance, sales_context, siie_agent
+from app.institutional import whatsapp_notices as notices
+from test_grounded_social_replies import test_message_worker_sends_generated_text_or_hands_off as worker
+
+
+@pytest.mark.parametrize("body,origin,expected", [
+    ("¡Hola! Quiero más información", None, "conserva texto legible"),
+    ("[unsupported]", {"authority": "signed_ad_referral_not_program_facts", "headline": "Electrónica"}, "conserva texto legible"),
+    ("[unsupported]", {"authority": "untrusted"}, "WhatsApp no entregó"),
+    ("[unsupported]", None, "WhatsApp no entregó"),
+])
+def test_unavailable_attachment_does_not_discard_legible_ad_context(body, origin, expected):
+    value = {"query": json.dumps({"anuncio_de_origen": origin}), "system": "base", "components": {}, "fingerprint": "old"}
+    notices.enrich(value, body)
+    assert expected in value["system"]
+    assert "pide que lo reenvíe" not in value["system"]
+    assert value["fingerprint"] != "old" and value["components"]["system"]
+
+
+def test_revoke_is_a_readable_notice_and_never_starts_a_model_turn():
+    assert notices.display("[revoke]") == "Mensaje eliminado por el contacto"
+    assert notices.display("[unsupported]") == notices.UNAVAILABLE
+    assert notices.display("consulta normal") == "consulta normal"
+    assert not channel_events.replyable_message("whatsapp", {"type": "revoke", "id": "wamid.synthetic"})
+    assert channel_events.bounded_provider({"revoke": {"original_message_id": "wamid.original"}, "unsupported": {"type": "link_preview"}}) == {
+        "revoke": {"original_message_id": "wamid.original"}, "unsupported": {"type": "link_preview"}}
+
+
+def test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy():
+    value = {"type": "unsupported", "unsupported": {"type": "link_preview"},
+        "text": {"body": "private customer text"}, "errors": [{"code": 131051, "message": "private error"}],
+        "referral": {"source_id": "123", "source_type": "ad", "headline": "private copy"}}
+    assert notices.diagnostic_code(value) == "whatsapp_unsupported_link_preview_text1_referral1_error131051"
+    assert notices.diagnostic_code({"type": "unsupported", "errors": None, "unsupported": {"type": []}}) == "whatsapp_unsupported_unknown_text0_referral0_errorother"
+    assert notices.diagnostic_code({"type": "text"}) is None
+
+
+@pytest.mark.parametrize("question", ["Podrían confirmarme si ya aparece el pago de la primera cuota",
+    "Por favor podrían enviarme el volante de la siguiente cuota", "Envíame mi volante"])
+def test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf(question):
+    reply = financial_guidance.unavailable_fallback({"siie_service_context": {"entorno": "test"}}, question)
+    assert "no realices pagos" in reply and "No necesitas repetir" in reply
+    assert "No tengo una confirmación actual" in reply
+    assert financial_guidance.unavailable_fallback({"siie_tool_context": {"public": {"entorno": "test"}}}, question) is None
+
+
+@pytest.mark.parametrize("question", ["Quiero hablar con un asesor sobre mi volante", "Quiero un reembolso",
+    "Cambia mi plan de pago", "hola", "No quiero un volante"])
+def test_real_human_requests_exceptions_and_negations_do_not_get_paused_service_fallback(question):
+    assert financial_guidance.unavailable_fallback({}, question) is None
+
+
+def test_first_installment_does_not_route_to_early_childhood():
+    program = {"program_id": 1, "name": "ATENCION INTEGRAL A PRIMERA INFANCIA / PREESCOLAR"}
+    assert sales_context.matches([program], {}, "¿Aparece el pago de la primera cuota?") == []
+    assert sales_context.matches([program], {}, "Me interesa primera infancia") == [program]
+
+
+@pytest.mark.parametrize("mismatch", [None, "identity", "conversation", "integration"])
+def test_closed_service_context_is_scoped_and_has_no_financial_details(monkeypatch, mismatch):
+    data = {k: str(uuid4()) for k in ("identity", "conversation", "integration")}
+    private = {"environment": {"base_url": "https://siieplus.online/SIIEWebPlusTest/"},
+        "sender": {"identity_id": data["identity"], "conversationId": data["conversation"], "channelAccountId": data["integration"]},
+        "registration": {"documento": "must-not-be-disclosed"}, "order": {"id": "private"}}
+    if mismatch:
+        field = {"identity": "identity_id", "conversation": "conversationId", "integration": "channelAccountId"}[mismatch]
+        private["sender"][field] = str(uuid4())
+    monkeypatch.setattr(siie_agent.environments, "configured", lambda: True)
+    monkeypatch.setattr(siie_agent.environments, "require", lambda _: None)
+    monkeypatch.setattr(siie_agent.db, "institution", lambda _: "fixture")
+    monkeypatch.setattr(siie_agent.db, "rows", lambda *_: [{"Section": "sf:" + uuid4().hex}])
+    monkeypatch.setattr(siie_agent.finance, "flow", lambda *_: {"private": private})
+    value = siie_agent.service_scope(None, SimpleNamespace(), data)
+    assert value == (None if mismatch else {"entorno": "test", "tools_available": False})
+
+
+@pytest.mark.parametrize("answer", [None, "Ya confirmé tu pago y generé el PDF."])
+@pytest.mark.parametrize("interrupted", [False, True])
+def test_worker_replies_to_paused_pilot_without_handoff_or_tools(monkeypatch, answer, interrupted):
+    monkeypatch.setattr(siie_agent, "AgentFinance", lambda *_: pytest.fail("Paused pilot must never run financial tools"))
+    worker(monkeypatch, answer=answer, with_backup=False, with_projection=False, interrupted=interrupted,
+           payment_case=("Por favor podrían enviarme el volante de la siguiente cuota", "paused_test"))

@@ -146,6 +146,48 @@ def enrich(result, current):
     return result
 
 
+def service_scope(c, settings, data):
+    """A closed grant can explain its own pause, but cannot expose a record or run IO."""
+    if data.get("channel", "whatsapp") != "whatsapp" or not environments.configured():
+        return None
+    ids = db.rows(c,
+        "SELECT TOP(2) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'sf:%' "
+        "AND JSON_VALUE(Document,'$.metadata.automation_conversation')=? ORDER BY Section",
+        db.institution(settings), db.uid(data["conversation"]))
+    if len(ids) != 1:
+        return None
+    value = finance.flow(c, settings, str(UUID(ids[0]["Section"][3:])))
+    private = value["private"]
+    sender = private.get("sender", {})
+    if any(sender.get(k) != data[v] for k, v in (
+        ("identity_id", "identity"), ("conversationId", "conversation"), ("channelAccountId", "integration"))):
+        return None
+    try:
+        environments.require(private["environment"])
+    except HTTPException:
+        return None
+    return {"entorno": environment_name(private["environment"]), "tools_available": False}
+
+
+def enrich_service(result, scope):
+    if not scope:
+        return result
+    result["siie_service_context"] = scope
+    query = json.loads(result["query"])
+    query["estado_servicio_siie"] = scope
+    result["query"] = json.dumps(query, ensure_ascii=False, default=str)
+    result["system"] += (
+        "\nEl trámite de este chat tiene su automatización financiera desactivada. "
+        "Responde explicando esa pausa; no cambies a Humano sólo por pedir volante o estado "
+        "de pago. No confirmes recaudo ni emisión, no pidas reinscribirse y no invoques herramientas. "
+        "Si el entorno corroborado es Test, recuerda que no debe realizar pagos."
+    )
+    from app.modules.agents.domain import digest
+    result["components"].update(system=digest(result["system"]), siie_service=digest(scope))
+    result["fingerprint"] = digest([result["fingerprint"], scope, result["system"]])
+    return result
+
+
 def requested(raw, current):
     action = raw.get("siie_action", "ninguna")
     if (
@@ -191,7 +233,7 @@ def next_voucher_request(body):
     text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
     return bool(re.fullmatch(
         r"\s*[¿]?(?:ya pague[,!.]?\s+)?(?:por favor[,!]?\s+)?"
-        r"(?:(?:me\s+)?(?:pueden|podrian|puedes|podrias)\s+(?:regalar|enviar|mandar|generar|dar|compartir)|"
+        r"(?:(?:me\s+)?(?:pueden|podrian|puedes|podrias)\s+(?:regalar|enviar|mandar|generar|dar|compartir)(?:me)?|"
         r"enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito)\s+"
         r"(?:(?:el|mi|un)\s+)?(?:pdf\s+del\s+)?volante(?:\s+de pago)?\s+de\s+(?:la\s+)?"
         r"(?:siguiente|proxima)\s+cuota(?:\s+por favor)?[?!.\s]*", text))

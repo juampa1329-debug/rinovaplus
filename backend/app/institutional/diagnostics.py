@@ -83,6 +83,12 @@ def read(c, settings, conversation=None, comment=None):
 
 
 def install(app, settings):
+    @app.get("/api/institution/diagnostics/whatsapp-notices")
+    def transport_notices(request: Request, conversation_id: str):
+        from app.institutional.whatsapp_notices import diagnostics as transport_diagnostics
+        with transaction(settings, anonymous=True) as c:
+            authorize(c, settings, request.state.authority, "users.manage")
+            return {"items": transport_diagnostics(c, settings, uid(conversation_id)), "read_only": True}
     from app.institutional.continuity_pilot import install as install_pilot
     install_pilot(app, settings)
     from app.institutional.reply_recovery import install as install_recovery

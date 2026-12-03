@@ -102,6 +102,10 @@ class Workspace(Parent):
     operational_channels = True
 
     def populate_preview_senders(self, c, items):
+        from app.institutional.whatsapp_notices import display
+        for item in items:
+            if item.get("preview"):
+                item["preview"] = display(item["preview"])
         if not items:
             return
         values = db.rows(c,
@@ -606,6 +610,9 @@ class Workspace(Parent):
             for message in result["items"]:
                 if message["id"] in reactions:
                     message.update(reactions[message["id"]])
+                if message.get("direction") == "incoming":
+                    from app.institutional.whatsapp_notices import display
+                    message["body"] = display(message["body"])
             if any(m.get("direction") == "incoming" for m in result["items"]):
                 from app.institutional.channel_edits import project as edit_projection
                 try:

@@ -14,6 +14,7 @@ STOP = set("a al de del el la los las y en un una para por programa programas te
 
 def matches(programs, profiles, text):
     text = normalized(text)
+    text = re.sub(r"\bprimera\s+(?=cuota\b)", "", text)
     # An explicit change takes precedence over a program being declined.
     text = re.split(r"\b(?:prefiero|mejor quiero|ahora quiero|sino)\b", text)[-1]
     if re.search(r"\b(?:no quiero|no me interesa)\b", text):

@@ -420,14 +420,8 @@ def reply_context(c, settings, data, source_value):
     )
     result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["reply_turn"]])
     if data.get("input_kind") == "unsupported":
-        result["system"] += (
-            "\nEl canal marcó el mensaje actual como no compatible y no entregó su contenido. "
-            "No finjas que lo leíste ni adivines si es una imagen, pago o pregunta. "
-            "Explica brevemente que no se pudo abrir ese mensaje y pide que lo reenvíe "
-            "como texto, imagen o audio normal; atiende también las dudas legibles pendientes."
-        )
-        result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["system"], "unsupported"])
-        result["components"]["system"] = grounded_replies.digest(result["system"])
+        from app.institutional.whatsapp_notices import enrich
+        enrich(result, interpreted["Body"])
     from app.institutional import image_inputs
 
     images, image_evidence = image_inputs.for_turn(c, settings, data, result["reply_turn"])
@@ -490,7 +484,14 @@ def reply_context(c, settings, data, source_value):
     from app.institutional import siie_agent
     from app.institutional.siie_onboarding import hint
     result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
-    return siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
+    result = siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
+    from app.institutional.financial_guidance import unavailable_fallback
+    if not result.get("siie_tool_context") and (
+        unavailable_fallback({}, result["siie_request_body"])
+        or result.get("payment_guidance", {}).get("informational_only")
+    ):
+        siie_agent.enrich_service(result, siie_agent.service_scope(c, settings, data))
+    return result
 
 
 def finish(c, settings, operation, state, code, data, lease=None):
@@ -826,6 +827,14 @@ class Worker:
                 raw = {**raw, "siie_action": forced, "decision": "responder"}
                 no_reply = False
             requested_action = raw.get("siie_action", "ninguna")
+            from app.institutional.financial_guidance import unavailable_fallback
+            unavailable = unavailable_fallback(grounded, grounded.get("siie_request_body", context["Body"]))
+            if unavailable and not no_reply:
+                # A closed pilot or missing grant must not silently turn every
+                # voucher/status question into a human takeover. No tools run.
+                generated = unavailable
+                raw = {**raw, "siie_action": "ninguna", "decision": "responder"}
+                data["siie_service_unavailable_notice"] = True
             if orientation and requested_action in siie_agent.ACTIONS:
                 # A bank/procedure question never authorizes a financial action.
                 raw = {**raw, "siie_action": "ninguna"}

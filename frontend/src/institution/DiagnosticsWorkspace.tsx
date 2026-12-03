@@ -5,6 +5,48 @@ import { explainInboxError } from "./InboxDelivery";
 import { MissingReplies } from "./MissingReplies";
 import { ContinuityPilot } from "./ContinuityPilot";
 
+function WhatsAppNotices({ conversation }: { conversation: string }) {
+  const [opened, setOpened] = useState(false);
+  return opened ? (
+    <WhatsAppNoticeResults conversation={conversation} />
+  ) : (
+    <Button variant="secondary" onClick={() => setOpened(true)}>
+      Revisar contenido recibido de WhatsApp
+    </Button>
+  );
+}
+
+function WhatsAppNoticeResults({ conversation }: { conversation: string }) {
+  const data = useResource<{
+    items: { id: string; code: string; at: string }[];
+  }>(
+    `diagnostics/whatsapp-notices?conversation_id=${encodeURIComponent(conversation)}`,
+  );
+  if (!data.value) return <ResourceState error={data.error} />;
+  return (
+    <section aria-label="Contenido recibido de WhatsApp">
+      <p>
+        Lectura del recibo verificado: sólo tipo de evento y presencia de texto
+        o referencia de anuncio. text0/referral0 indican que esos campos no
+        llegaron en ese evento. No muestra mensajes ni datos personales.
+      </p>
+      {!data.value.items.length && (
+        <p>
+          No hay eventos de contenido no disponible o eliminación en este
+          filtro.
+        </p>
+      )}
+      <ul>
+        {data.value.items.map((v) => (
+          <li key={v.id}>
+            {new Date(v.at).toLocaleString("es-CO")} · <code>{v.code}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 type Entry = {
   id: string;
   section: string;
@@ -17,7 +59,13 @@ type Entry = {
   provider?: string;
   model?: string;
   fallback_used?: boolean;
-  completion_recoveries?: { provider: string; model: string; reason: string; state: string; code?: string }[];
+  completion_recoveries?: {
+    provider: string;
+    model: string;
+    reason: string;
+    state: string;
+    code?: string;
+  }[];
   context_changes?: string[];
   context_replans?: number;
   context_recovery_scheduled?: boolean;
@@ -30,7 +78,11 @@ type Entry = {
   masterclass_context?: boolean;
   siie_tool_error_code?: string | null;
   attempt_count?: number;
-  provider_error?: { http_status?: number; provider_code?: number; provider_subcode?: number };
+  provider_error?: {
+    http_status?: number;
+    provider_code?: number;
+    provider_subcode?: number;
+  };
   social_intent?: string;
   social_delivery?: "private" | "public" | "review" | "";
   conversation_id?: string;
@@ -65,9 +117,13 @@ const stateLabels: Record<string, string> = {
   quarantined: "Revisión necesaria",
 };
 export function DiagnosticsWorkspace() {
-  const parameters = new URLSearchParams(window.location.hash.split("?")[1] ?? "");
+  const parameters = new URLSearchParams(
+    window.location.hash.split("?")[1] ?? "",
+  );
   const selectedConversation = parameters.get("conversation") ?? "";
-  const selectedComment = selectedConversation ? "" : parameters.get("comment") ?? "";
+  const selectedComment = selectedConversation
+    ? ""
+    : (parameters.get("comment") ?? "");
   const data = useResource<{ items: Entry[]; limit_per_section: number }>(
     `diagnostics${selectedConversation ? `?conversation_id=${encodeURIComponent(selectedConversation)}` : selectedComment ? `?comment_id=${encodeURIComponent(selectedComment)}` : ""}`,
   );
@@ -87,7 +143,10 @@ export function DiagnosticsWorkspace() {
               "failed",
               "uncertain",
               "quarantined",
-            ].includes(v.state) || ["gemini_handoff", "comment_auto_review_required"].includes(v.code ?? "")),
+            ].includes(v.state) ||
+            ["gemini_handoff", "comment_auto_review_required"].includes(
+              v.code ?? "",
+            )),
       ),
     [data.value, section, channel, onlyProblems],
   );
@@ -146,22 +205,51 @@ export function DiagnosticsWorkspace() {
           <a href="#/settings/diagnostics">Ver todos los registros</a>
         </p>
       )}
-      {selectedComment && <p>Filtrado por comentario. <a href={`#/comments/${encodeURIComponent(selectedComment)}`}>Volver al comentario</a> · <a href="#/settings/diagnostics">Ver todos los registros</a></p>}
+      {selectedComment && (
+        <p>
+          Filtrado por comentario.{" "}
+          <a href={`#/comments/${encodeURIComponent(selectedComment)}`}>
+            Volver al comentario
+          </a>{" "}
+          · <a href="#/settings/diagnostics">Ver todos los registros</a>
+        </p>
+      )}
       {data.error && <Notice error>{data.error}</Notice>}
-      {!selectedComment && <MissingReplies conversation={selectedConversation} />}
-      {!selectedComment && <MissingReplies conversation={selectedConversation} advisor />}
-      {selectedConversation && <ContinuityPilot conversation={selectedConversation} />}
+      {!selectedComment && (
+        <MissingReplies conversation={selectedConversation} />
+      )}
+      {!selectedComment && (
+        <MissingReplies conversation={selectedConversation} advisor />
+      )}
+      {!selectedComment && (
+        <MissingReplies conversation={selectedConversation} service />
+      )}
+      {selectedConversation && !selectedComment && (
+        <WhatsAppNotices
+          key={selectedConversation}
+          conversation={selectedConversation}
+        />
+      )}
+      {selectedConversation && (
+        <ContinuityPilot conversation={selectedConversation} />
+      )}
       {!items.length && <Notice>No hay registros para estos filtros.</Notice>}
       <ol className="diagnostic-timeline">
         {items.map((item) => {
-          const simulated = item.code?.startsWith("continuity_pilot_simulated_");
-          const issue = [
-            "cancelled",
-            "abandoned",
-            "failed",
-            "uncertain",
-            "quarantined",
-          ].includes(item.state) || ["gemini_handoff", "comment_auto_review_required"].includes(item.code ?? "");
+          const simulated = item.code?.startsWith(
+            "continuity_pilot_simulated_",
+          );
+          const issue =
+            [
+              "cancelled",
+              "abandoned",
+              "failed",
+              "uncertain",
+              "quarantined",
+            ].includes(item.state) ||
+            ["gemini_handoff", "comment_auto_review_required"].includes(
+              item.code ?? "",
+            );
           const explanation = explainInboxError({
             code: item.code,
             message:
@@ -172,7 +260,14 @@ export function DiagnosticsWorkspace() {
               <article>
                 <header>
                   <strong>{item.account}</strong>
-                  <span>{simulated ? "Simulación · " : ""}{item.code === "comment_auto_review_required" ? "Requiere revisión" : item.code === "gemini_handoff" ? "Derivado a Humano" : stateLabels[item.state] ?? item.state}</span>
+                  <span>
+                    {simulated ? "Simulación · " : ""}
+                    {item.code === "comment_auto_review_required"
+                      ? "Requiere revisión"
+                      : item.code === "gemini_handoff"
+                        ? "Derivado a Humano"
+                        : (stateLabels[item.state] ?? item.state)}
+                  </span>
                   <time dateTime={item.at}>
                     {new Date(item.at).toLocaleString("es-CO")}
                   </time>
@@ -180,11 +275,17 @@ export function DiagnosticsWorkspace() {
                 <p>
                   {sections.find((v) => v.value === item.section)?.label} ·{" "}
                   {item.channel}
-                  {item.attempt_count !== undefined && (simulated
-                    ? " · 1 intento sintético · 0 envíos a WhatsApp"
-                    : ` · ${item.attempt_count} intentos de envío`)}
+                  {item.attempt_count !== undefined &&
+                    (simulated
+                      ? " · 1 intento sintético · 0 envíos a WhatsApp"
+                      : ` · ${item.attempt_count} intentos de envío`)}
                 </p>
-                {simulated && <p>Registro de prueba aislado, sin llamada al canal. Las respuestas posteriores se verifican por separado.</p>}
+                {simulated && (
+                  <p>
+                    Registro de prueba aislado, sin llamada al canal. Las
+                    respuestas posteriores se verifican por separado.
+                  </p>
+                )}
                 {issue && !simulated && (
                   <>
                     <h3>{explanation.title}</h3>
@@ -206,28 +307,111 @@ export function DiagnosticsWorkspace() {
                     Acción: {item.action}. Código: {item.code || "sin error"}.
                     Referencia: {item.id}
                   </p>
-                  {item.provider_error && Object.keys(item.provider_error).length > 0 && <p>
-                    Respuesta del canal: HTTP {item.provider_error.http_status ?? "sin dato"}; código {item.provider_error.provider_code ?? "sin dato"}; subcódigo {item.provider_error.provider_subcode ?? "sin dato"}.
-                  </p>}
-                  {item.social_delivery && <p>Decisión del comentario: {item.social_intent || "sin clasificación"} · destino {({ private: "privado", public: "público", review: "revisión" } as const)[item.social_delivery]}.</p>}
-                  {item.section === "ai" && <p>Contexto del botón comercial: {item.campaign_entry_context ? "incluido" : "no acreditado"}. Opciones de masterclass: {item.masterclass_context ? "incluidas" : "no incluidas"}.</p>}
-                  {!!item.context_changes?.length && <p>Partes del contexto que cambiaron: {item.context_changes.join(", ")}</p>}
-                  {item.context_recovery_scheduled && <p>Se puso un nuevo turno en cola para reconstruir el contexto. Su envío se verifica por separado.</p>}
-                  {!!item.uncertain_continuation_count && <p>Se preparó la continuidad de una entrada nueva conservando {item.uncertain_continuation_count} envíos anteriores sin confirmar. Esos envíos no se repitieron ni se marcaron como entregados.</p>}
-                  {!!item.uncertain_echo_parts_skipped && <p>Se retiraron {item.uncertain_echo_parts_skipped} partes repetidas antes de preparar la respuesta.</p>}
-                  {!!item.context_replans && <p>Revisión automática del contexto: {item.context_replans}. Se releen los mensajes y las instrucciones vigentes antes de responder.</p>}
-                  {item.own_projection_context_refreshed && <p>La ficha se actualizó y la autorización quedó ligada a esa misma versión, dentro de la transacción.</p>}
-                  {item.own_projection_binding_refreshed && <p>Se actualizó el interés declarado conservando el mismo agente, modelo y permisos de respuesta.</p>}
-                  {item.handoff_task_created && <p>Se creó una tarea prioritaria en CRM para atender esta derivación. Esto no acredita un mensaje enviado.</p>}
-                  {item.siie_tool_error_code && <p>Trámite PRE-ICFES detenido: {item.siie_tool_error_code}. Consulta su operación guardada antes de repetir una emisión.</p>}
+                  {item.provider_error &&
+                    Object.keys(item.provider_error).length > 0 && (
+                      <p>
+                        Respuesta del canal: HTTP{" "}
+                        {item.provider_error.http_status ?? "sin dato"}; código{" "}
+                        {item.provider_error.provider_code ?? "sin dato"};
+                        subcódigo{" "}
+                        {item.provider_error.provider_subcode ?? "sin dato"}.
+                      </p>
+                    )}
+                  {item.social_delivery && (
+                    <p>
+                      Decisión del comentario:{" "}
+                      {item.social_intent || "sin clasificación"} · destino{" "}
+                      {
+                        (
+                          {
+                            private: "privado",
+                            public: "público",
+                            review: "revisión",
+                          } as const
+                        )[item.social_delivery]
+                      }
+                      .
+                    </p>
+                  )}
+                  {item.section === "ai" && (
+                    <p>
+                      Contexto del botón comercial:{" "}
+                      {item.campaign_entry_context
+                        ? "incluido"
+                        : "no acreditado"}
+                      . Opciones de masterclass:{" "}
+                      {item.masterclass_context ? "incluidas" : "no incluidas"}.
+                    </p>
+                  )}
+                  {!!item.context_changes?.length && (
+                    <p>
+                      Partes del contexto que cambiaron:{" "}
+                      {item.context_changes.join(", ")}
+                    </p>
+                  )}
+                  {item.context_recovery_scheduled && (
+                    <p>
+                      Se puso un nuevo turno en cola para reconstruir el
+                      contexto. Su envío se verifica por separado.
+                    </p>
+                  )}
+                  {!!item.uncertain_continuation_count && (
+                    <p>
+                      Se preparó la continuidad de una entrada nueva conservando{" "}
+                      {item.uncertain_continuation_count} envíos anteriores sin
+                      confirmar. Esos envíos no se repitieron ni se marcaron
+                      como entregados.
+                    </p>
+                  )}
+                  {!!item.uncertain_echo_parts_skipped && (
+                    <p>
+                      Se retiraron {item.uncertain_echo_parts_skipped} partes
+                      repetidas antes de preparar la respuesta.
+                    </p>
+                  )}
+                  {!!item.context_replans && (
+                    <p>
+                      Revisión automática del contexto: {item.context_replans}.
+                      Se releen los mensajes y las instrucciones vigentes antes
+                      de responder.
+                    </p>
+                  )}
+                  {item.own_projection_context_refreshed && (
+                    <p>
+                      La ficha se actualizó y la autorización quedó ligada a esa
+                      misma versión, dentro de la transacción.
+                    </p>
+                  )}
+                  {item.own_projection_binding_refreshed && (
+                    <p>
+                      Se actualizó el interés declarado conservando el mismo
+                      agente, modelo y permisos de respuesta.
+                    </p>
+                  )}
+                  {item.handoff_task_created && (
+                    <p>
+                      Se creó una tarea prioritaria en CRM para atender esta
+                      derivación. Esto no acredita un mensaje enviado.
+                    </p>
+                  )}
+                  {item.siie_tool_error_code && (
+                    <p>
+                      Trámite PRE-ICFES detenido: {item.siie_tool_error_code}.
+                      Consulta su operación guardada antes de repetir una
+                      emisión.
+                    </p>
+                  )}
                   {item.attempts?.map((a, i) => (
                     <p key={i}>
                       {a.provider} · {a.model} · {a.state} {a.code}
                     </p>
                   ))}
-                  {item.completion_recoveries?.map((a, i) => <p key={`recovery-${i}`}>
-                    Recuperación de salida truncada · {a.provider} · {a.model} · {a.state} {a.code}
-                  </p>)}
+                  {item.completion_recoveries?.map((a, i) => (
+                    <p key={`recovery-${i}`}>
+                      Recuperación de salida truncada · {a.provider} · {a.model}{" "}
+                      · {a.state} {a.code}
+                    </p>
+                  ))}
                 </details>
               </article>
             </li>

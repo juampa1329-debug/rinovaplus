@@ -93,3 +93,34 @@ def review_fallback(context):
         "Después del pago, conserva el comprobante. Tesorería debe verificar el pago antes "
         "de confirmarlo; tener el volante no significa que ya esté pagado."
     )
+
+
+def unavailable_fallback(context, question):
+    """A truthful reply when financial tools are unavailable, without a takeover."""
+    if context.get("siie_tool_context"):
+        return None
+    text = _normalized(str(question))
+    if len(text) > 1500 or re.search(
+        r"humano|asesor|persona|tesoreria|contabilidad|reembols|devolu|reajust|renegoci|"
+        r"(?:cambi|modific).{0,35}(?:cuota|plan|pago)", text):
+        return None
+    from app.institutional.siie_agent import pdf_request, next_voucher_request
+    voucher = pdf_request(text) or next_voucher_request(text)
+    status = bool(re.search(
+        r"(?:confirm|verific|revis|aparece|aplico|registr).{0,55}(?:pago|cuota)|"
+        r"(?:pago|cuota).{0,35}(?:aparece|aplicado|registrado)", text))
+    if not voucher and not status:
+        return None
+    if context.get("siie_service_context", {}).get("entorno") == "test":
+        return (
+            "Estamos continuando un piloto de SIIE Test: no realices pagos. La gestión automática "
+            "de este trámite está pausada y debe habilitarse para continuar la prueba. "
+            "No tengo una confirmación actual del pago ni he generado otro volante. "
+            "No necesitas repetir la inscripción ni elegir el plan otra vez."
+        )
+    return (
+        "No tengo habilitada una consulta verificada de tu trámite para confirmar el pago o "
+        "enviar otro volante en este momento. No he confirmado ningún recaudo ni generado un PDF. "
+        "Indícame el tipo y número de documento que usaste en el formulario para verificar "
+        "la inscripción, sin volver a diligenciarla."
+    )

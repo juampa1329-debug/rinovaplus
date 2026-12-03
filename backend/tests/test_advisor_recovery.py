@@ -54,7 +54,8 @@ def test_candidate_query_requires_latest_unsent_button_and_verified_campaign(mon
 
 
 @pytest.mark.parametrize("stale", [False, True])
-def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff(monkeypatch, stale):
+@pytest.mark.parametrize("service", [False, True])
+def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff(monkeypatch, stale, service):
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     row, calls, saved = source(), [], {}
     class Cursor:
@@ -67,7 +68,7 @@ def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff
             return (1,)
     monkeypatch.setattr(recovery, "transaction", lambda *_a, **_k: nullcontext(Cursor()))
     monkeypatch.setattr(recovery, "authorize", lambda *_a, **k: calls.append(k) or {"UserId": "operator"})
-    monkeypatch.setattr(recovery, "candidates", lambda *_: [row])
+    monkeypatch.setattr(recovery, "candidates", lambda *_, **__: [row])
     monkeypatch.setattr(recovery, "proof", lambda *_: "a" * 64)
     monkeypatch.setattr(recovery.db, "replay", lambda _c, _s, _a, op, *_: (b"digest", saved.get(op)))
     monkeypatch.setattr(recovery.db, "record_operation", lambda _c, _s, _a, op, _kind, _r, _d, value: saved.__setitem__(op, value))
@@ -84,12 +85,32 @@ def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff
     recovery.install(app, settings)
     body = {"operation_id": str(uuid4()), "confirmed": True, "inputs": [{"id": row["MessageId"], "proof": ("b" if stale else "a") * 64}]}
     with TestClient(app) as client:
-        response = client.post("/api/institution/advisor-recovery", json=body)
+        path = "/api/institution/service-recovery" if service else "/api/institution/advisor-recovery"
+        assert client.get(path).status_code == 200
+        response = client.post(path, json=body)
         assert response.status_code == (409 if stale else 200)
         if stale:
             assert not scheduled and "restore" not in calls
         else:
-            assert client.post("/api/institution/advisor-recovery", json=body).json() == response.json()
+            assert client.post(path, json=body).json() == response.json()
             assert len(scheduled) == 1 and scheduled[0][0] == row["MessageId"] and scheduled[0][1] != row["MessageId"]
-            assert response.json()["provider_calls"] == 0 and calls.count("restore") == 1
+            assert response.json()["provider_calls"] == 0 and calls.count("restore") == (0 if service else 1)
             assert {"recent": True} in calls
+
+
+@pytest.mark.parametrize("active", [False, True])
+def test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant(monkeypatch, active):
+    from app.institutional import siie_agent
+    settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    row = source()
+    row["Body"] = "Por favor podrían enviarme el volante de la siguiente cuota"
+    def rows(c, sql, *args):
+        assert sql.count("?") == len(args)
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        assert "v.ControlMode='ai'" in sql and "newer.Sequence>m.Sequence" in sql
+        return [row]
+    monkeypatch.setattr(recovery.db, "rows", rows)
+    monkeypatch.setattr(siie_agent, "granted_flows", lambda *_: ["active"] if active else [])
+    monkeypatch.setattr(siie_agent, "service_scope", lambda *_: {"entorno": "test"})
+    result = recovery.candidates(None, settings, service=True)
+    assert bool(result) is not active
