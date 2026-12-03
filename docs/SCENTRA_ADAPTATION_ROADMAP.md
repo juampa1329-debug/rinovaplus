@@ -1,3 +1,9 @@
+## Cierre: identificación flexible publicada y ambas fichas verificadas — 2026-12-02
+
+Códigoa6aeecf8 publicado trabajo/deploy/mainintacta. Backendbvwnrderzejv0dh95xve3xe8 Finished/Success/healthy03Dic00:21:34UTC(02Dic19:21:34Bogotá)/rollout00:21:42. Frontendnuevo observado: CRM eInbox muestran mismo contacto canónico/tipo/número cotejado; Actualizar identificación confirmó revisión del nuevoAPI ycamposactivos enambos. No se modificó la identificación real paraensayar. Declaración manual sigue sinverificación académica/grant automático. Formato natural ydosmensajes cubiertos por625backend/70UI/tipos/lint/Ruff/build; no suiteglobalverde/PGaislado.
+
+Volanteexistente entregadomanual18:47:55Bogotá,1intento, sin reciboLectura nuevo acreditado. Sin repetirSIIEemisión/asignación/pago; SoporteHumano. OtroWhatsApp prepara verificación adicional yconservafichaanterior, perorequiere vínculoaceptadoporSIIE concontratovigente; ensayo real pendiente/textoprivadoparaequipo preparado. P25 22/32,2/8/P26 0/8 conservados; políticas/escrituras/grants nuevosOFF, pasarelaOFF. Informe/evidencia/grafooffline actualizados separadosmemoriaCRM. SinDDL/seeds/modelos/precios/credenciales/correos/apagadoshistóricos.
+
 ## Identificación flexible preparada y volante existente entregado — 2026-12-02
 
 Titular pidió envío del PDF existente: una salida humana18:47Bogotá Entregado, SoporteHumano conservado/0nuevaemisión/asignación/pago. Tipoynúmero visibles editables comparten registro cifrado enCRM/Inbox. Declaración manual no otorga verificación ni grant; IDcotejada distinta requiere revisión. Parsernatural/número separado detipo con dosrutas externas autenticadas/24h/desafío aceptado, teléfono actual como primera búsqueda y documento exacto como alternativa del mismo entorno. OtroWhatsApp sólo prepara desafío/asociación adicional, sintransferir ficha ni fusionar; SIIE debe aceptar vínculo real con su contrato vigente, falta ensayo nativo de otroteléfono.

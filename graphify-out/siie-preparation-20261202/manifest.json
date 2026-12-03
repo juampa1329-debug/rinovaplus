@@ -165,9 +165,9 @@
     "semantic_hash": "52dab8c68bd012413f64b711e21bb8f3"
   },
   "artifacts/live/preicfes-next-installment-20261202.json": {
-    "mtime": 1796256962.6152768,
-    "ast_hash": "576eb53f14e65f35d4d565fde74aced7",
-    "semantic_hash": "576eb53f14e65f35d4d565fde74aced7"
+    "mtime": 1796257661.0260634,
+    "ast_hash": "0527e6cfaaf6532e2e8c66b34ad2d8ca",
+    "semantic_hash": "0527e6cfaaf6532e2e8c66b34ad2d8ca"
   },
   "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md": {
     "mtime": 1796256962.6162753,
@@ -230,13 +230,13 @@
     "semantic_hash": "8468a41ac20487acbf5ee94afa8aeea8"
   },
   "artifacts/live/preicfes-flexible-identity-20261202.json": {
-    "mtime": 1796256962.6152768,
-    "ast_hash": "6bb30dc6f7634624e97e5326c226cc73",
-    "semantic_hash": "6bb30dc6f7634624e97e5326c226cc73"
+    "mtime": 1796257622.722101,
+    "ast_hash": "d935d225beab5997ad7575d94728835b",
+    "semantic_hash": "d935d225beab5997ad7575d94728835b"
   },
   "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md": {
-    "mtime": 1796256962.6152768,
-    "ast_hash": "4951071ce64821f62cce7166e330f39a",
-    "semantic_hash": "4951071ce64821f62cce7166e330f39a"
+    "mtime": 1796257622.7171018,
+    "ast_hash": "90146a457d3b8dc55977b6710f2f4ea3",
+    "semantic_hash": "90146a457d3b8dc55977b6710f2f4ea3"
   }
 }

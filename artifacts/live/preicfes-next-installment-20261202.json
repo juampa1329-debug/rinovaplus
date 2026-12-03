@@ -19,7 +19,7 @@
     "initial_payment_query": "siie_finance_invalid_response",
     "payment_confirmed": true,
     "next_order_issued": false,
-    "next_pdf_delivered": false,
+    "next_pdf_delivered": true,
     "writes_enabled": false,
     "preparation_enabled": false,
     "support_human": true,
@@ -36,7 +36,9 @@
     "agent_review_message": "read",
     "agent_review_message_send_attempts": 1,
     "reception_enabled": true,
-    "gateway_enabled": false
+    "gateway_enabled": false,
+    "next_pdf_delivery_actor": "human",
+    "next_pdf_delivered_bogota": "2026-12-02T18:47:55-05:00"
   },
   "deployment": {
     "state": "Finished",
@@ -114,12 +116,12 @@
   },
   "manual_pdf_delivery_after_read_retest": {
     "state": "delivered",
-    "sent_bogota": "2026-12-02T18:47:00-05:00",
+    "sent_bogota": "2026-12-02T18:47:55-05:00",
     "actor": "human",
     "previously_verified_pdf": true,
     "new_financial_emission": false,
     "test_only": true,
     "payment_instruction": "do_not_pay",
-    "attempts": "awaiting_diagnostic_read"
+    "attempts": 1
   }
 }
