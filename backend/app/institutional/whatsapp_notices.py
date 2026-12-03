@@ -11,9 +11,8 @@ def display(body, direction="incoming"):
     return {"[revoke]": deleted, "[unsupported]": UNAVAILABLE}.get(body, body)
 
 
-def enrich(context, body):
-    query = json.loads(context["query"])
-    origin = query.get("anuncio_de_origen") or {}
+def guidance(body, origin=None):
+    origin = origin or {}
     readable = bool(body and body not in {"[unsupported]", UNAVAILABLE})
     ad = origin.get("authority") == "signed_ad_referral_not_program_facts"
     if readable or ad:
@@ -31,9 +30,14 @@ def enrich(context, body):
             "identificado. Sólo si no hay contexto, pregunta brevemente qué programa le interesa. "
             "No inventes un anuncio ni pidas reenviar imágenes o audios que no sabes si existieron."
         )
+    return guidance
+
+
+def enrich(context, body):
+    query = json.loads(context["query"])
     from app.modules.agents.domain import digest
 
-    context["system"] += "\n" + guidance
+    context["system"] += "\n" + guidance(body, query.get("anuncio_de_origen"))
     context["components"]["system"] = digest(context["system"])
     context["fingerprint"] = digest([context["fingerprint"], context["system"], "transport-notice-v1"])
     return context

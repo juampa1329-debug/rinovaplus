@@ -43,6 +43,13 @@ class AgentPermission(Strict):
     reviewed: Literal[True]
 
 
+class ExistingOrderReview(Strict):
+    revision: int = Field(ge=1)
+    reviewed: Literal[True]
+    installment_id: int = Field(ge=1, le=2147483647)
+    voucher_id: int = Field(ge=1, le=2147483647)
+
+
 def actor(c, settings):
     return authorize(c, settings, request_authority.get(), "crm.write")
 
@@ -541,6 +548,39 @@ class Finance:
         return Response(result,media_type="application/pdf",headers={"Cache-Control":"no-store",
             "Content-Disposition":'attachment; filename="volante-preicfes-test.pdf"',"X-Content-Type-Options":"nosniff"})
 
+    def adopt_existing_order(self, identity, order_id, body):
+        """Reviewed recovery by orderId; the failed request journal stays untouched."""
+        with self.tx() as c:
+            authorize(c, self.settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            value=flow(c,self.settings,identity); private=live(c,self.settings,value)
+            if value["revision"] != body.revision:
+                raise HTTPException(409,"revision_conflict")
+            if private.get("pending") or not private.get("order"):
+                raise HTTPException(409,"siie_finance_reconciliation_required")
+            current=private["order"]
+            request={**payload(private),"orderId":current["orderId"]}
+        found=self.existing_order(identity,order_id,body.revision,body.installment_id,body.voucher_id)["order"]
+        if found["orderId"] == current["orderId"]:
+            return self.read(identity)
+        following=next_installment(private.get("assignment",{}),current)
+        if not following or following["installmentId"] != found["installmentId"]:
+            raise HTTPException(409,"siie_finance_existing_order_mismatch")
+        payment=self.request("payment",request,private["environment"])["data"]
+        if not settled_order(payment,current):
+            raise HTTPException(409,"siie_finance_payment_confirmation_required")
+        with self.tx(True) as c:
+            who=authorize(c,self.settings,request_authority.get(),"settings.webhooks.write",recent=True)
+            latest=flow(c,self.settings,identity); latest_private=live(c,self.settings,latest)
+            if latest["revision"] != body.revision or payload(latest_private) != payload(private):
+                raise HTTPException(409,"revision_conflict")
+            confirmed={**latest_private,"payment":payment,"payment_checked_at":datetime.now(timezone.utc).isoformat()}
+            confirmed=accept_order(confirmed,found)
+            confirmed["external_order_review"]={"orderId":found["orderId"],"authorized_by":str(who["UserId"]),
+                "at":datetime.now(timezone.utc).isoformat(),"basis":"reviewed_exact_order_and_paid_immediate_predecessor"}
+            records.put(c,self.settings,"sf",identity,{**latest["metadata"],"state":"confirmed"},confirmed,latest)
+            db.audit(c,self.settings,who["UserId"],"siie.finance.existing_order_reviewed",identity)
+        return self.read(identity)
+
 
 def install(app, settings):
     # Fixed automation routes must precede the historic /{identity}/{kind} route.
@@ -598,3 +638,7 @@ def install(app, settings):
                        voucher_id:int=Query(ge=1,le=2147483647),pdf_version:str|None=Query(default=None,pattern=r"^[0-9a-f]{64}$")):
         with finance_scope("existing_order"):
             return service.existing_order(db.uid(identity),db.uid(order_id),revision,installment_id,voucher_id,pdf_version=pdf_version)
+    @app.post(PREFIX+"/{identity}/existing-orders/{order_id}/review")
+    def adopt_existing_order(identity:str,order_id:str,body:ExistingOrderReview):
+        with finance_scope("review_order"):
+            return service.adopt_existing_order(db.uid(identity),db.uid(order_id),body)

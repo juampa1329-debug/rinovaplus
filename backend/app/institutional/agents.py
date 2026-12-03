@@ -267,7 +267,8 @@ class Agents(AgentsService):
                     from app.institutional.language_stages import compose as compose_language
                     compose_language(c, selection, configured, c.agent_conversation)
                     selection["configuration"] = {**selection["configuration"], "instructions":
-                        configured["document"].get("system_prompt", "") + "\n" + selection["configuration"]["instructions"]}
+                        configured["document"].get("system_prompt", "") + "\n" + selection["configuration"]["instructions"]
+                        + "\n" + (self.conversation_binding or {}).get("transport_notice", "")}
                     selection["binding"] = digest([selection["binding"], configured["revision"]])
                 c.agent_composition = compose
                 c.agent_memory = lambda selection, conversation: effective(
@@ -336,6 +337,9 @@ class Agents(AgentsService):
                     if isinstance(p, dict) and p.get("name")
                 )),
             }
+            from app.institutional.whatsapp_notices import UNAVAILABLE, guidance
+            if body.question in {"[unsupported]", UNAVAILABLE}:
+                binding["transport_notice"] = guidance(body.question, selected.get("ad_referral"))
         result = await self.simulate(request, conversation_binding=binding)
         return {
             **result,

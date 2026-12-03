@@ -168,7 +168,8 @@ def test_agent_preview_deduplicates_only_exact_shared_policies():
     assert "Regla específica del especialista." in messages[0]["content"]
 
 
-def test_conversation_preview_carries_server_candidates_without_fabricating_customer_history(monkeypatch):
+@pytest.mark.parametrize("question", ["Ver plan de pagos", "[unsupported]"])
+def test_conversation_preview_carries_server_candidates_without_fabricating_customer_history(monkeypatch, question):
     import asyncio
     from contextlib import nullcontext
     from uuid import uuid4
@@ -178,6 +179,7 @@ def test_conversation_preview_carries_server_candidates_without_fabricating_cust
     monkeypatch.setattr(agents, "resolve_conversation", lambda *_a, **_kw: {
         "assignment": {"revision": 1}, "context": None,
         "commercial_interest": {"program_id": None, "candidates": names},
+        "ad_referral": {"authority": "signed_ad_referral_not_program_facts"},
         "agent_id": uuid4(), "version": 1})
     monkeypatch.setattr(agents, "rows", lambda *_: [{"Direction": "incoming", "Body": "Ver plan de pagos"}])
     captured = []
@@ -186,10 +188,14 @@ def test_conversation_preview_carries_server_candidates_without_fabricating_cust
         return {}
     target = SimpleNamespace(transaction=lambda: nullcontext(None),
                              conversation_state=lambda *_: {"Epoch": 1}, simulate=simulate)
-    body = SimpleNamespace(channel="whatsapp", revision=1, question="Ver plan de pagos", request_id=uuid4(),
+    body = SimpleNamespace(channel="whatsapp", revision=1, question=question, request_id=uuid4(),
                            call_provider=False, acknowledge_consumption=False)
     result = asyncio.run(agents.Agents.draft_conversation(target, str(uuid4()), body))
     request, kw = captured[0]
     assert request.program_id is None and request.history[0].content == "Ver plan de pagos"
     assert kw["conversation_binding"]["retrieval_names"] == [names[0]["name"]]
+    if question == "[unsupported]":
+        assert "No pidas reenviar toda la consulta" in kw["conversation_binding"]["transport_notice"]
+    else:
+        assert "transport_notice" not in kw["conversation_binding"]
     assert result["automatic_send"] is False

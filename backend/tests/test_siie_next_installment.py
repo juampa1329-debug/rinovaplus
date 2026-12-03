@@ -60,6 +60,10 @@ def financed(pilot, monkeypatch):  # noqa: F811
                 p.state["timeout"] = False
                 raise httpx.ReadTimeout("synthetic timeout after effect", request=request)
         elif name == "ConsultaOperacion.aspx":
+            if "orderId" in body:
+                data = {**p.orders[body["orderId"]], "conversationId": p.proof["conversationId"],
+                        "channelAccountId": p.proof["channelAccountId"]}
+                return httpx.Response(200, json={"status": "ok", "schemaVersion": 1, "data": data})
             if p.state["missing"]:
                 return httpx.Response(404, json={"status": "error", "schemaVersion": 1, "code": "operation_not_found"})
             data = {"requestId": body["requestId"], "operation": "Volante", "state": "confirmed", "result": p.requests[body["requestId"]]}
@@ -73,7 +77,7 @@ def financed(pilot, monkeypatch):  # noqa: F811
         return httpx.Response(200, json={"status": "ok", "schemaVersion": 1, "data": data})
 
     def request(kind, values, environment, **kwargs):
-        if kind in {"payment", "order", "pdf", "operation"}:
+        if kind in {"payment", "order", "pdf", "operation", "existing_order"}:
             return p.real_request(kind, values, environment, transport=httpx.MockTransport(remote), **kwargs)
         return original_request(kind, values, environment, **kwargs)
     monkeypatch.setattr(client, "request", request)
@@ -130,6 +134,57 @@ def test_pending_payment_resends_exact_current_voucher_without_any_financial_pos
     assert result["order"]["orderId"] == p.order["orderId"]
     assert result["pdf"] == p.pdf and "mismo volante" in result["text"] and "no realices pagos" in result["text"]
     assert p.calls[len(before):] == [("GET", "PagoEstado.aspx"), ("GET", "VolantePdf.aspx")]
+
+
+def external_installment(p, monkeypatch):
+    previous = deepcopy(p.store["sf", p.id])
+    order = agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)["order"]
+    p.store["sf", p.id] = previous
+    p.fail["writes"] = False
+    monkeypatch.setattr(finance, "authorize", lambda *_a, **_k: {"UserId": str(uuid4())})
+    return order
+
+
+def test_reviewed_external_order_is_adopted_with_get_only_and_original_journal_untouched(financed, monkeypatch):
+    p = financed
+    order = external_installment(p, monkeypatch)
+    journals = deepcopy({k: v for k, v in p.store.items() if k[0] == "sx"})
+    before = len(p.calls)
+    work = p.service.adopt_existing_order(p.id, order["orderId"], finance.ExistingOrderReview(
+        revision=p.service.read(p.id)["revision"], reviewed=True, installment_id=402, voucher_id=order["idVolante"]))
+    assert work["order"]["orderId"] == order["orderId"]
+    assert p.calls[before:] == [("GET", "ConsultaOperacion.aspx"), ("GET", "PagoEstado.aspx")]
+    assert journals == {k: v for k, v in p.store.items() if k[0] == "sx"}
+    p.payments[order["orderId"]] = "pending"
+    p.service.data["incoming"] = str(uuid4())
+    reply = agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
+    assert reply["order"]["orderId"] == order["orderId"] and reply["pdf"] == p.pdfs[order["orderId"]]
+    assert p.calls.count(("POST", "Volante.aspx")) == 2
+
+
+@pytest.mark.parametrize("case", ["pending_effect", "unpaid", "skipped", "revision", "permission", "changed_sender"])
+def test_external_order_review_preserves_flow_when_guards_fail(financed, monkeypatch, case):
+    p = financed
+    order = external_installment(p, monkeypatch)
+    if case == "pending_effect":
+        p.store["sf", p.id]["private"]["pending"] = str(uuid4())
+    elif case == "unpaid":
+        p.state["payment"] = "pending"
+    elif case == "skipped":
+        order["installmentId"] = 403
+        p.orders[order["orderId"]] = order
+    elif case == "permission":
+        def denied(*_a, **_k): raise HTTPException(403, "permission_denied")
+        monkeypatch.setattr(finance, "authorize", denied)
+    elif case == "changed_sender":
+        monkeypatch.setattr(finance, "sender", lambda *_: {**p.proof, "waId": "different"})
+    before = deepcopy(p.store)
+    count = p.calls.count(("POST", "Volante.aspx"))
+    with pytest.raises(HTTPException):
+        p.service.adopt_existing_order(p.id, order["orderId"], finance.ExistingOrderReview(
+            revision=p.service.read(p.id)["revision"]-(1 if case == "revision" else 0), reviewed=True,
+            installment_id=403 if case == "skipped" else 402, voucher_id=order["idVolante"]))
+    assert p.store == before and p.calls.count(("POST", "Volante.aspx")) == count
 
 
 def test_uncertain_next_order_recovers_original_without_a_second_post(financed):

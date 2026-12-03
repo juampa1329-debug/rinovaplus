@@ -760,6 +760,42 @@ export function SiiePreicfes({
                       </Notice>
                     )}
                     <Button
+                      variant="secondary"
+                      disabled={
+                        task.busy ||
+                        !editable ||
+                        !reviewed ||
+                        !work.environment_current ||
+                        work.binding_expired ||
+                        existingOrder.pending_unchanged
+                      }
+                      onClick={() =>
+                        void task.run(async () => {
+                          setWork(
+                            await call<Flow>(
+                              `${prefix}/${work.id}/existing-orders/${existingOrder.order.orderId}/review`,
+                              "POST",
+                              {
+                                revision: existingOrder.revision,
+                                reviewed: true,
+                                installment_id: Number(installment),
+                                voucher_id: existingOrder.order.idVolante,
+                              },
+                            ),
+                          );
+                          setExistingOrder(null);
+                          setReviewed(false);
+                        })
+                      }
+                    >
+                      Usar este volante existente como cuota actual
+                    </Button>
+                    <p>
+                      Requiere revisión administrativa y pago confirmado de la
+                      cuota anterior. No emite otro volante ni cambia la
+                      asignación; conserva el diario original.
+                    </p>
+                    <Button
                       disabled={
                         task.busy ||
                         !editable ||
