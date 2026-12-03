@@ -62,6 +62,34 @@ def interest(programs, profiles, history):
     return None
 
 
+def ad_catalogue_candidates(programs, profiles, referral, messages):
+    """Resolve only catalogue labels in an authenticated referral, never its prices."""
+    if (referral.get("authority") != "signed_ad_referral_not_program_facts"
+            or referral.get("source_type") not in {"ad", "post"}
+            or not re.fullmatch(r"[0-9]{1,40}", str(referral.get("source_id", "")))):
+        return []
+    copy = normalized(" ".join(str(referral.get(k) or "") for k in ("headline", "body")))
+    found = []
+    for program in programs:
+        labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]
+        labels = [normalized(label.strip()) for label in labels]
+        if any(len(label) >= 4 and label not in STOP
+               and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", copy) for label in labels):
+            found.append(program)
+    # A customer's separate schedule answer can narrow one advertised family.
+    # Outgoing messages cannot assign a customer's interest or preferred shift.
+    if len({normalized(p["name"]) for p in found}) == 1 and len(found) > 1:
+        for message in reversed(messages):
+            if message["Direction"] != "incoming" or message["Sequence"] < referral["sequence"]:
+                continue
+            value = normalized(message["Body"]).strip(" .!¡?¿")
+            match = re.fullmatch(r"(?:(?:jornada|en|la|por|prefiero|quiero)\s+)*(nocturna|nocturno|noche|diurna|diurno|dia)", value)
+            if match:
+                shift = "nocturn" if match[1] in {"nocturna", "nocturno", "noche"} else "diurn"
+                return [p for p in found if shift in normalized(p.get("schedule") or "")] or found
+    return found
+
+
 def history(c, conversation, sequence=None, limit=80):
     boundary = getattr(c, "context_cutoff", lambda _: 0)(conversation)
     messages = list(reversed(rows(c,
@@ -124,11 +152,15 @@ def configure(c, settings):
         referral = origin(c, settings, conversation, seq)
         if referral and referral.get("sequence", 0) <= c.context_cutoff(conversation):
             referral = None
-        if referral and referral.get("program_id") and (not detected or referral["sequence"] > detected.get("sequence", 0)):
-            matched = next((p for p in programs if p["program_id"] == referral["program_id"]), None)
-            if matched:
-                detected = {"program_id": matched["program_id"], "candidates": [matched],
-                            "status": "ad_program_mapping", "academic_confirmation": False,
+        if referral and (not detected or referral["sequence"] > detected.get("sequence", 0)):
+            mapped = referral.get("program_id")
+            found = ([p for p in programs if p["program_id"] == mapped] if mapped
+                     else ad_catalogue_candidates(programs, profiles, referral, messages))
+            if found:
+                detected = {"program_id": found[0]["program_id"] if len(found) == 1 else None,
+                            "candidates": found,
+                            "status": ("ad_program_mapping" if mapped else "ad_catalogue_context") if len(found) == 1 else "needs_clarification",
+                            "academic_confirmation": False,
                             "source_message_id": referral["source_message_id"], "sequence": referral["sequence"]}
         # An imported/reviewed interest is a retrieval hint, not an academic
         # assignment. Generic replies need it when no customer message names

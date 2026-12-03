@@ -1,3 +1,9 @@
+## Jornadas guardadas y comprobación de precios desde anuncios preparada — 2026-12-02
+
+27 fichas revisadas/24 jornadas guardadas/recarga completa:22 ofertas técnicas lunes a viernes,2Repostería sábados;2Inglés martes/jueves y1PRE-ICFES G1/G2/G3 conservadas.3pausadas no reactivadas;0cambios de precio/cuotas/fechas. Un contacto de Aduanas recibió aclaración humana Entregado22:26:10Bogotá/1intento,IArestaurada. Anuncio nativo sin vínculo manual identifica Aduanas; pregunta genérica17fuentes sinficha frente15conficha alnombrarlo. Recuperación por etiquetas exactas de referencia autenticada y comprobación price_verification antesdeLLM preparadas;importes sólocatálogo,noanuncio. Cambiosposteriores/ambigüedad/reinicio/guardasconservados.
+
+270backendfocalizadas/RuffE9F pasan; regresión previa comparación6fichas/contexto413 reproducida enHEAD, no suiteglobalverde. Fichas/envío acreditados; publicación yvista previanativa posteriores pendientes. Informe PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md/evidencia/grafooffline separados memoriaCRM. P25 22/32,2/8 yP26 0/8 conservados;sinSIIEPOST/pagos/modelos/DDL/credenciales/correos/apagadoshistóricos.
+
 ## Cierre: identificación flexible publicada y ambas fichas verificadas — 2026-12-02
 
 Códigoa6aeecf8 publicado trabajo/deploy/mainintacta. Backendbvwnrderzejv0dh95xve3xe8 Finished/Success/healthy03Dic00:21:34UTC(02Dic19:21:34Bogotá)/rollout00:21:42. Frontendnuevo observado: CRM eInbox muestran mismo contacto canónico/tipo/número cotejado; Actualizar identificación confirmó revisión del nuevoAPI ycamposactivos enambos. No se modificó la identificación real paraensayar. Declaración manual sigue sinverificación académica/grant automático. Formato natural ydosmensajes cubiertos por625backend/70UI/tipos/lint/Ruff/build; no suiteglobalverde/PGaislado.

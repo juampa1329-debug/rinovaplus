@@ -1,0 +1,47 @@
+{
+  "as_of_date_bogota": "2026-12-02",
+  "scope": "reviewed_program_weekdays_and_ad_catalogue_price_retrieval",
+  "academic_cards": {
+    "reviewed": 27,
+    "active": 24,
+    "paused": 3,
+    "schedule_only_updates": 24,
+    "mon_to_fri_offerings": 22,
+    "pastry_saturday_offerings": 2,
+    "english_tuesday_thursday_unchanged": 2,
+    "preicfes_groups_unchanged": 1,
+    "reload_readback_complete": true,
+    "paused_offerings_preserved": true,
+    "rendered_other_field_comparisons": 22,
+    "other_two_edits_schedule_only": true,
+    "price_or_financial_date_changes": 0
+  },
+  "native_case": {
+    "ad_headline": "Aduanas y Procesos Logísticos",
+    "manual_ad_mapping_at_diagnosis": false,
+    "generic_question_sources_before": 17,
+    "generic_question_program_profile_before": false,
+    "explicit_program_question_sources": 15,
+    "explicit_program_question_profile_found": true,
+    "manual_correction_delivered_bogota": "2026-12-02T22:26:10-05:00",
+    "attempts": 1,
+    "delivery_state": "delivered",
+    "new_read_receipt_observed": false,
+    "human_mode_restored_false": true,
+    "automatic_send_acceptance": false,
+    "identifiers": "private_local_protocol_only"
+  },
+  "validation": {
+    "backend_focalized_passed": 270,
+    "existing_context_budget_failure_reproduced_on_head": true,
+    "full_suite_green": false,
+    "external_calls_in_tests": 0,
+    "new_frontend_changes": false,
+    "publication": "pending",
+    "native_postdeploy_preview": "pending"
+  },
+  "phases_unchanged": {"P25_observed_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
+  "siie_post_calls": 0,
+  "payments": 0,
+  "graph_scope": "offline_provenance_not_crm_memory"
+}

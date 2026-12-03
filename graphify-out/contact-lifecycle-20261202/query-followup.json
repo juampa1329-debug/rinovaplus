@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "3f257d1dd2c24e80c5313929bc77a09335a2c0f19d423c089d4cd7a84d87a8b9",
+  "graph_sha256": "7ea9fc0c9fb40567abe1d63b97d15ea9a7ded7bb7432a517571e7a2108041379",
   "scope_sources": [
+    "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+    "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
     "artifacts/live/service-reentry-prices-20261202.json",
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
@@ -10,7 +12,9 @@
     "contact_lifecycle_0",
     "contact_lifecycle_1",
     "contact_lifecycle_2",
-    "contact_lifecycle_3"
+    "contact_lifecycle_3",
+    "contact_lifecycle_4",
+    "contact_lifecycle_5"
   ],
   "complete": true,
   "note": "Provenance only; not CRM memory or proof of live deletion."

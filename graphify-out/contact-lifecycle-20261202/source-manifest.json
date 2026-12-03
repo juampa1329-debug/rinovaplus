@@ -7,14 +7,29 @@
       "lines": 88,
       "kind": "semantic"
     },
+    "artifacts/live/program-days-price-verification-20261202.json": {
+      "sha256": "9c4db23cb1e4dd7fd87fb3ad3c7a84c2bdb7fdcd618af4fb64dcda4377327712",
+      "lines": 47,
+      "kind": "semantic"
+    },
     "artifacts/live/service-reentry-prices-20261202.json": {
       "sha256": "2316341cdd9d58c619147727983ed4edb061de7fbe92908430e1b2f3c66d6af2",
       "lines": 72,
       "kind": "semantic"
     },
+    "backend/app/institutional/agent_catalog.py": {
+      "sha256": "87b53715353b54270555d33ad61a28ada6d420201bf812443c42f600a608a7c4",
+      "lines": 302,
+      "kind": "code"
+    },
     "backend/app/institutional/automatic_optout.py": {
       "sha256": "8bd8df9f0afe9b3dfeb91fc2db88c0a4fe8355887e43ca2c8c688afefbe2744a",
       "lines": 132,
+      "kind": "code"
+    },
+    "backend/app/institutional/cbn_profile.py": {
+      "sha256": "0f0d97cf47c7df03efd0142047f53e3eee9ddb5d5ad81a1255f6385892b12022",
+      "lines": 259,
       "kind": "code"
     },
     "backend/app/institutional/channel_events.py": {
@@ -38,8 +53,8 @@
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
-      "sha256": "538f0009c658ae71694cc012e447069a8d215609b69eb7fa9cbf6f03363e2899",
-      "lines": 380,
+      "sha256": "1ca5cf8662364f347fcf641706bc46015b940ed860faf1658d0ac2f1f1eec8ce",
+      "lines": 395,
       "kind": "code"
     },
     "backend/app/institutional/meta_history.py": {
@@ -48,8 +63,8 @@
       "kind": "code"
     },
     "backend/app/institutional/sales_context.py": {
-      "sha256": "abde1f8306e5c8e4d517a5123abf61cd71772785bc2da3644da923d8ddf7cf0c",
-      "lines": 164,
+      "sha256": "30dd4f6f15d3b763e29a81869aba81764018c911181650e92dfa975b01d95fc5",
+      "lines": 196,
       "kind": "code"
     },
     "backend/app/institutional/service_resumption.py": {
@@ -77,6 +92,11 @@
       "lines": 1932,
       "kind": "code"
     },
+    "backend/tests/test_ad_program_continuity.py": {
+      "sha256": "503e18e95d9941afbadd92d90c14a18f4d8d5b3265d31bdf790746721cf996b8",
+      "lines": 176,
+      "kind": "code"
+    },
     "backend/tests/test_contact_lifecycle.py": {
       "sha256": "e6fcaad5d5c99b6c6587ca51fca7409060d0cce5535c033197e29b266e1039ad",
       "lines": 353,
@@ -102,14 +122,19 @@
       "lines": 45,
       "kind": "semantic"
     },
+    "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md": {
+      "sha256": "7fa5253f4b56c2218a71ff89667c397076ca0814ad671f4a3f273dc91f2cfbf8",
+      "lines": 33,
+      "kind": "semantic"
+    },
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
       "sha256": "017a5beeb6d037010afc29be59dd147e6e4ab3fc05f6cd1abc0b57a8e1c785ed",
       "lines": 49,
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "bb480e5aac11db835c8ff1092cd2503e6cbc7940453cd7e7ec03813a8edb7155",
-      "lines": 54,
+      "sha256": "17e7d203b0697352ece14ade51435348acb7c184e00b328e126dbe5039dd5b47",
+      "lines": 76,
       "kind": "build_input"
     },
     "frontend/src/institution/ContactDeletion.test.tsx": {
@@ -135,6 +160,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+    "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
     "artifacts/live/service-reentry-prices-20261202.json",
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
@@ -145,31 +172,31 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 4,
-    "code_sources": 20,
-    "semantic_nodes": 4,
+    "semantic_sources": 6,
+    "code_sources": 23,
+    "semantic_nodes": 6,
     "semantic_edges": 0,
-    "ast_nodes": 254,
-    "ast_edges": 816,
+    "ast_nodes": 298,
+    "ast_edges": 932,
     "literal_code_references": 0,
-    "raw_edges": 816,
-    "nodes": 258,
-    "edges": 597,
-    "communities": 15
+    "raw_edges": 932,
+    "nodes": 304,
+    "edges": 699,
+    "communities": 18
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 218,
+    "excluded_dangling_edges": 232,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports_from": 176,
-      "imports": 42
+      "imports_from": 186,
+      "imports": 46
     },
     "duplicate_pair_groups": 1,
     "compacted_parallel_edges": 1,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "67887b6325196b757eeefb2318813e6869af6bb035b9c84bdf346e38716e5fcf",
+  "input_fingerprint": "18b625be1d335bf875f3f3275b84804339e50c1a37b8e2e9e5d7a63f24be5b5b",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
@@ -186,12 +213,12 @@
       ]
     }
   ],
-  "graph_sha256": "3f257d1dd2c24e80c5313929bc77a09335a2c0f19d423c089d4cd7a84d87a8b9",
+  "graph_sha256": "7ea9fc0c9fb40567abe1d63b97d15ea9a7ded7bb7432a517571e7a2108041379",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "b43ab6b59bf9c5f347e067a6f115a2650cba05bcd819b42ab38481a6d705a581"
+  "query_sha256": "dcb4c9ee86ae1e5f8d54e7567b51183449bf324469059b00a72d1f9bf67eebf6"
 }

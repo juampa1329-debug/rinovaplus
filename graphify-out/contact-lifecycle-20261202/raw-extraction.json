@@ -1,6 +1,373 @@
 {
   "nodes": [
     {
+      "id": "backend_app_institutional_agent_catalog",
+      "label": "agent_catalog.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_normalized",
+      "label": "normalized()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_admission_question",
+      "label": "admission_question()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_preparatory_program",
+      "label": "preparatory_program()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_relevant_programs",
+      "label": "relevant_programs()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_compact_commercial_facts",
+      "label": "compact_commercial_facts()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "label": "bounded_commercial_context()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L81",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_verify_price_context",
+      "label": "verify_price_context()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L122",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_catalog",
+      "label": "Catalog",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L150",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_catalog_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L151",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_catalog_programs",
+      "label": ".programs()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L154",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "label": ".read_context()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L196",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_rationale_1",
+      "label": "Declared CRM program catalog; never impersonates an official SIIE record.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_rationale_19",
+      "label": "A Saber score/document question is not a request to buy PRE-ICFES.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_rationale_52",
+      "label": "Remove derived prompt repetition, never amounts or plan conditions.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_rationale_82",
+      "label": "Keep whole financial facts; never cut a quote or payment condition midway.…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L82",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agent_catalog_rationale_123",
+      "label": "Record what the fresh catalogue read actually checked, before the LLM.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L123",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile",
+      "label": "cbn_profile.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_facts_for",
+      "label": "facts_for()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L205",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_reviewed_sources",
+      "label": "reviewed_sources()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L210",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_general_instructions",
+      "label": "general_instructions()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L225",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_recommended_delivery",
+      "label": "recommended_delivery()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L248",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_rationale_1",
+      "label": "Small editorial review of public institutional sources; never a financial…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_cbn_profile_rationale_211",
+      "label": "Same approved facts in context, returned metadata and citation validation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L211",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity",
+      "label": "test_ad_program_continuity.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_selection",
+      "label": "selection()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_generic_ad_price_question_keeps_customs_catalogue",
+      "label": "test_generic_ad_price_question_keeps_customs_catalogue()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_customer_change_or_clarification_wins_over_old_ad",
+      "label": "test_customer_change_or_clarification_wins_over_old_ad()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_generic_ad_words_cannot_invent_a_programme",
+      "label": "test_generic_ad_words_cannot_invent_a_programme()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_two_programmes_in_ad_require_clarification",
+      "label": "test_two_programmes_in_ad_require_clarification()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L65",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_native_schedule_reply_refines_same_ad_family",
+      "label": "test_native_schedule_reply_refines_same_ad_family()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_non_native_schedule_is_not_a_customer_choice",
+      "label": "test_non_native_schedule_is_not_a_customer_choice()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_admin_ad_mapping_keeps_precedence_over_ad_copy",
+      "label": "test_admin_ad_mapping_keeps_precedence_over_ad_copy()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L87",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad",
+      "label": "test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L94",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_weekdays_and_exceptions_reach_general_and_specialist_prompts",
+      "label": "test_weekdays_and_exceptions_reach_general_and_specialist_prompts()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L98",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_prices_are_checked_before_missing_claim_even_with_pending_dates",
+      "label": "test_prices_are_checked_before_missing_claim_even_with_pending_dates()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L119",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_price_check_distinguishes_unknown_paused_and_context_limit",
+      "label": "test_price_check_distinguishes_unknown_paused_and_context_limit()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L128",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_selected_price_check_is_not_overwritten_by_deduplicated_summary",
+      "label": "test_selected_price_check_is_not_overwritten_by_deduplicated_summary()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L139",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_catalogue_price_check_reaches_generation_before_model",
+      "label": "test_catalogue_price_check_reaches_generation_before_model()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L147",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_test_fresh_catalogue_read_checks_available_amounts_even_without_start_date",
+      "label": "test_fresh_catalogue_read_checks_available_amounts_even_without_start_date()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L161",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_ad_program_continuity_rationale_1",
+      "label": "A signed ad identifies catalogue facts; its copy never supplies prices.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_service_resumption",
       "label": "service_resumption.py",
       "file_type": "code",
@@ -147,11 +514,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_sales_context_ad_catalogue_candidates",
+      "label": "ad_catalogue_candidates()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L65",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_sales_context_history",
       "label": "history()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L65",
+      "source_location": "L93",
       "_callable": true,
       "_origin": "ast"
     },
@@ -160,7 +536,7 @@
       "label": "catalog_data()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L75",
+      "source_location": "L103",
       "_callable": true,
       "_origin": "ast"
     },
@@ -169,7 +545,7 @@
       "label": "configure()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L83",
+      "source_location": "L111",
       "_callable": true,
       "_origin": "ast"
     },
@@ -179,6 +555,14 @@
       "file_type": "rationale",
       "source_file": "backend/app/institutional/sales_context.py",
       "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_context_rationale_66",
+      "label": "Resolve only catalogue labels in an authenticated referral, never its prices.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L66",
       "_origin": "ast"
     },
     {
@@ -194,7 +578,7 @@
       "label": "redact()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L70",
+      "source_location": "L83",
       "_callable": true,
       "_origin": "ast"
     },
@@ -203,7 +587,7 @@
       "label": "context()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L76",
+      "source_location": "L89",
       "_callable": true,
       "_origin": "ast"
     },
@@ -212,7 +596,7 @@
       "label": "request_body()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L323",
+      "source_location": "L338",
       "_callable": true,
       "_origin": "ast"
     },
@@ -221,7 +605,7 @@
       "label": "parse()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L350",
+      "source_location": "L365",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2245,6 +2629,24 @@
     },
     {
       "id": "contact_lifecycle_0",
+      "label": "PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+      "source_file": "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Días de clase y comprobación de precios desde anuncios — 2 de diciembre de 2026\n\n## Fichas guardadas y atención recuperada\n\nSe revisaron las 27 fichas locales en Académico, incluidas tres pausadas. Se guardó únicamente el campo Jornada en 24 y se releyó el listado completo después de recargar. Las 22 ofertas técnicas generales indican lunes a viernes; las dos de Repostería indican sábados. Las dos de Inglés ya indican martes y jueves y PRE-ICFES conserva sus tres grupos. Las ofertas pausadas siguieron pausadas; no se añadieron programas ni jornadas.\n\nLa franja diurna queda entre 7:00 a. m. y 6:00 p. m.; falta la hora concreta de cada grupo, no los días. La nocturna sigue de 6:30 a 9:00 p. m. Inglés conserva 3–6 p. m. y 6–9 p. m. PRE-ICFES conserva G1 sábado 7–12, G2 sábado 1–6 y G3 domingo 7–12. La nueva instrucción del titular sustituye la indicación anterior de teoría de Repostería entre semana; no se inventó su hora de entrada o salida.\n\nLos precios, planes, fechas financieras y demás campos se conservaron. En 22 guardados se cotejaron automáticamente todos los valores renderizados de programa/planes antes y después, excepto Jornada; los otros dos se hicieron con esos controles sin modificar y lectura posterior de su ficha. Un primer texto diurno excedió los 100 caracteres permitidos: el servidor rechazó Jornada antes de guardar; se acortó la redacción y se guardó la misma ficha correctamente.\n\nEl contacto señalado recibió una sola aclaración humana por WhatsApp: precios de Aduanas de contado y de ambos planes financiados, calendario y clases de lunes a viernes en nocturna. Diagnóstico nativo: **Entregado, 2 de diciembre a las 22:26:10 Bogotá, un intento**. No se acreditó lectura. Se restauró IA y se comprobó `Control humano=false`. Los identificadores y el texto completo están sólo en el anexo privado.\n\n## Causa comprobada\n\nLa ficha de Aduanas contenía contado de 1.374.500 pesos, plan de 365.000 + tres cuotas de 365.000 (1.460.000) y plan de 688.000 + tres cuotas de 253.000 (1.447.000), por el primer semestre de 2027. Los planes y tarifa conservan vigencia hasta el 17 de diciembre de 2026 y cuotas del 8 de marzo, 12 de abril y 11 de mayo de 2027, sujetas a cambio.\n\nEn el chat, el anuncio nativo dice «Aduanas y Procesos Logísticos» y mostraba «Programa del anuncio por vincular». El interés CRM estaba vacío y el orientador general no recuperaba el programa para las preguntas genéricas. La revisión nativa sin IA de «¿Cuánto vale la matrícula y qué facilidades de pago hay?» devolvió 17 fuentes institucionales sin ficha académica. Al mencionar explícitamente Aduanas, aparecieron 15 fuentes incluida la ficha pertinente. La IA había afirmado erróneamente que faltaban precios y ofrecido una jornada diurna que la ficha no tiene. No fue ausencia de importes ni rechazo del modelo.\n\n## Corrección del consumidor\n\nCuando no hay vínculo manual del anuncio, su referencia autenticada puede identificar nombres completos o alias del catálogo activo. Las cantidades, promociones o instrucciones de la publicidad no son fuente financiera. Varias familias exigen aclaración; una respuesta auténtica separada de jornada puede precisar una sola familia. El vínculo manual explícito conserva prioridad. Un cambio de interés posterior, una aclaración pendiente, un reinicio deliberado, una oferta inactiva o una referencia no acreditada no se sustituyen por un anuncio antiguo. No se usa el texto de nuestra propia respuesta para asignar un interés.\n\nAntes de generar una respuesta sobre dinero, el catálogo produce `price_verification` con la revisión y el resultado por programa: importes disponibles, programa no identificado, oferta no disponible, contexto omitido por tamaño o ausencia de importes revisados vigentes. Las fechas/condiciones pendientes se distinguen de la disponibilidad de importes. La regla del modelo exige informar los precios conocidos y prohíbe convertir un programa no identificado en «no está cargado». La comprobación reutiliza la misma lectura del catálogo; no añade peticiones a SIIE ni otra llamada LLM. Es una comprobación de contexto e instrucción del generador, no una garantía universal de obediencia del modelo.\n\nLa política compartida de días alcanza al orientador y a los especialistas. No cambió modelos, topes, voz, permisos, No contactar, modo Humano ni automatización de SIIE. Producción financiera queda reservada a P26.\n\n## Validación y límites\n\n**270 pruebas backend focalizadas pasan**: 173 de catálogo/precios/contexto/anuncios y 97 de respuestas fundamentadas/admisiones. Ruff E9/F y comprobación de espacios pasan. Las pruebas nuevas reprodujeron cuatro fallos antes del arreglo y cubren cambios explícitos, ambigüedad, reinicio, referencia no acreditada, jornada auténtica, precios con fechas pendientes y llegada de la comprobación al generador. Las pruebas no llaman a proveedores ni a bases externas. No hubo cambio frontend.\n\nLa regresión existente `test_large_comparisons_keep_selected_financing_whole_and_mark_omissions` falla por `admissions_context_limit` al comparar seis fichas grandes. También se reprodujo con la política de HEAD en un proceso separado, sin modificar la aplicación: 29.602 caracteres de sistema y 23.390 de evidencia superan el tope de 40.000. Con la política nueva: 30.087 y 23.875. Se conserva como fallo previo conocido; no se aumentó el tope ni se cortaron cuotas/condiciones para ocultarlo. No se declara suite global verde.\n\nPublicación y verificación nativa posterior del arreglo de contexto: pendientes en este corte. Los cambios de fichas y la entrega manual anteriores sí están acreditados. P25 conserva 22/32 operaciones observadas y 2/8 cierres; P26 sigue 0/8, sin activar. Los grafos son procedencia offline y no entrenamiento de memoria CRM ni prueba de aceptación de producción.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_1",
+      "label": "program-days-price-verification-20261202.json",
+      "source_file": "artifacts/live/program-days-price-verification-20261202.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"as_of_date_bogota\": \"2026-12-02\",\n  \"scope\": \"reviewed_program_weekdays_and_ad_catalogue_price_retrieval\",\n  \"academic_cards\": {\n    \"reviewed\": 27,\n    \"active\": 24,\n    \"paused\": 3,\n    \"schedule_only_updates\": 24,\n    \"mon_to_fri_offerings\": 22,\n    \"pastry_saturday_offerings\": 2,\n    \"english_tuesday_thursday_unchanged\": 2,\n    \"preicfes_groups_unchanged\": 1,\n    \"reload_readback_complete\": true,\n    \"paused_offerings_preserved\": true,\n    \"rendered_other_field_comparisons\": 22,\n    \"other_two_edits_schedule_only\": true,\n    \"price_or_financial_date_changes\": 0\n  },\n  \"native_case\": {\n    \"ad_headline\": \"Aduanas y Procesos Logísticos\",\n    \"manual_ad_mapping_at_diagnosis\": false,\n    \"generic_question_sources_before\": 17,\n    \"generic_question_program_profile_before\": false,\n    \"explicit_program_question_sources\": 15,\n    \"explicit_program_question_profile_found\": true,\n    \"manual_correction_delivered_bogota\": \"2026-12-02T22:26:10-05:00\",\n    \"attempts\": 1,\n    \"delivery_state\": \"delivered\",\n    \"new_read_receipt_observed\": false,\n    \"human_mode_restored_false\": true,\n    \"automatic_send_acceptance\": false,\n    \"identifiers\": \"private_local_protocol_only\"\n  },\n  \"validation\": {\n    \"backend_focalized_passed\": 270,\n    \"existing_context_budget_failure_reproduced_on_head\": true,\n    \"full_suite_green\": false,\n    \"external_calls_in_tests\": 0,\n    \"new_frontend_changes\": false,\n    \"publication\": \"pending\",\n    \"native_postdeploy_preview\": \"pending\"\n  },\n  \"phases_unchanged\": {\"P25_observed_operations\": \"22/32\", \"P25_closures\": \"2/8\", \"P26\": \"0/8\"},\n  \"siie_post_calls\": 0,\n  \"payments\": 0,\n  \"graph_scope\": \"offline_provenance_not_crm_memory\"\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_2",
       "label": "SERVICE_REENTRY_PRICES_20261202.md",
       "source_file": "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
       "source_location": "Documento completo",
@@ -2253,7 +2655,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_1",
+      "id": "contact_lifecycle_3",
       "label": "service-reentry-prices-20261202.json",
       "source_file": "artifacts/live/service-reentry-prices-20261202.json",
       "source_location": "Documento completo",
@@ -2262,7 +2664,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_2",
+      "id": "contact_lifecycle_4",
       "label": "CONTACT_LIFECYCLE_20261202.md",
       "source_file": "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
       "source_location": "Documento completo",
@@ -2271,7 +2673,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_3",
+      "id": "contact_lifecycle_5",
       "label": "contact-lifecycle-20261202.json",
       "source_file": "artifacts/live/contact-lifecycle-20261202.json",
       "source_location": "Documento completo",
@@ -2281,6 +2683,782 @@
     }
   ],
   "edges": [
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "unicodedata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "app_institutional_db",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "app_institutional_program_commercial",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "app_modules_agents_domain",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "app_modules_ai_infrastructure_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_admission_question",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_preparatory_program",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_relevant_programs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_compact_commercial_facts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog",
+      "target": "backend_app_institutional_agent_catalog_catalog_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog",
+      "target": "backend_app_institutional_agent_catalog_catalog_programs",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog",
+      "target": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L196",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_admission_question",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_preparatory_program",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_relevant_programs",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_relevant_programs",
+      "target": "backend_app_institutional_agent_catalog_admission_question",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_relevant_programs",
+      "target": "backend_app_institutional_agent_catalog_preparatory_program",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "target": "backend_app_institutional_agent_catalog_compact_commercial_facts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "target": "backend_app_institutional_agent_catalog_catalog_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L199",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "target": "backend_app_institutional_agent_catalog_relevant_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "target": "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L296",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_rationale_1",
+      "target": "backend_app_institutional_agent_catalog",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_rationale_19",
+      "target": "backend_app_institutional_agent_catalog_admission_question",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_rationale_52",
+      "target": "backend_app_institutional_agent_catalog_compact_commercial_facts",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_rationale_82",
+      "target": "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_rationale_123",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "app_institutional_financial_guidance",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "backend_app_institutional_cbn_profile_reviewed_sources",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L210",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "backend_app_institutional_cbn_profile_general_instructions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "backend_app_institutional_cbn_profile_recommended_delivery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile_reviewed_sources",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile_rationale_1",
+      "target": "backend_app_institutional_cbn_profile",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile_rationale_211",
+      "target": "backend_app_institutional_cbn_profile_reviewed_sources",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_generic_ad_price_question_keeps_customs_catalogue",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_customer_change_or_clarification_wins_over_old_ad",
+      "target": "backend_tests_test_ad_program_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_customer_change_or_clarification_wins_over_old_ad",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_generic_ad_words_cannot_invent_a_programme",
+      "target": "backend_tests_test_ad_program_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_generic_ad_words_cannot_invent_a_programme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_two_programmes_in_ad_require_clarification",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_native_schedule_reply_refines_same_ad_family",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_non_native_schedule_is_not_a_customer_choice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_admin_ad_mapping_keeps_precedence_over_ad_copy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad",
+      "target": "backend_tests_test_ad_program_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_weekdays_and_exceptions_reach_general_and_specialist_prompts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_prices_are_checked_before_missing_claim_even_with_pending_dates",
+      "target": "backend_tests_test_ad_program_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_prices_are_checked_before_missing_claim_even_with_pending_dates",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_price_check_distinguishes_unknown_paused_and_context_limit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_selected_price_check_is_not_overwritten_by_deduplicated_summary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_catalogue_price_check_reaches_generation_before_model",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L147",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_tests_test_ad_program_continuity_test_fresh_catalogue_read_checks_available_amounts_even_without_start_date",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_generic_ad_price_question_keeps_customs_catalogue",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_customer_change_or_clarification_wins_over_old_ad",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_generic_ad_words_cannot_invent_a_programme",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_two_programmes_in_ad_require_clarification",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_native_schedule_reply_refines_same_ad_family",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_non_native_schedule_is_not_a_customer_choice",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_admin_ad_mapping_keeps_precedence_over_ad_copy",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_rationale_1",
+      "target": "backend_tests_test_ad_program_continuity",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_service_resumption",
       "target": "app_institutional",
@@ -2600,7 +3778,7 @@
     },
     {
       "source": "backend_app_institutional_sales_context",
-      "target": "app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2664,7 +3842,7 @@
     },
     {
       "source": "backend_app_institutional_sales_context",
-      "target": "backend_app_institutional_sales_context_history",
+      "target": "backend_app_institutional_sales_context_ad_catalogue_candidates",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
@@ -2674,11 +3852,21 @@
     },
     {
       "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_sales_context_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
       "target": "backend_app_institutional_sales_context_catalog_data",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L75",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2688,7 +3876,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L83",
+      "source_location": "L111",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2710,6 +3898,16 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
       "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_rationale_66",
+      "target": "backend_app_institutional_sales_context_ad_catalogue_candidates",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2737,7 +3935,7 @@
     },
     {
       "source": "backend_app_institutional_grounded_replies",
-      "target": "app_institutional_agent_catalog",
+      "target": "backend_app_institutional_agent_catalog",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2803,7 +4001,7 @@
     },
     {
       "source": "backend_app_institutional_grounded_replies",
-      "target": "app_institutional_cbn_profile",
+      "target": "backend_app_institutional_cbn_profile",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2829,7 +4027,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L70",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2839,7 +4037,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L76",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2849,7 +4047,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L323",
+      "source_location": "L338",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2859,7 +4057,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L350",
+      "source_location": "L365",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2870,7 +4068,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L127",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8600,6 +9798,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_service_resumption",
       "target": "backend_app_institutional_automatic_optout_supported",
       "relation": "imports",
@@ -8651,6 +9860,72 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
       "source_location": "L148",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_agent_catalog_admission_question",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_agent_catalog_preparatory_program",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8864,6 +10139,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_contact_lifecycle",
       "target": "backend_app_institutional_workspace_primary",
       "relation": "imports",
@@ -9040,6 +10326,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_meta_history",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_meta_history",
+      "target": "backend_app_institutional_agent_catalog_relevant_programs",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_contact_lifecycle",
       "target": "backend_app_institutional_whatsapp_aliases_matches",
       "relation": "imports",
@@ -9047,6 +10355,94 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L321",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_sales_context",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_conversation_scope",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_masterclass_interests",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_sales_contact",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_grounded_replies",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_agent_catalog",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9623,6 +11019,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_ad_program_continuity_test_price_check_distinguishes_unknown_paused_and_context_limit",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_selected_price_check_is_not_overwritten_by_deduplicated_summary",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_service_resumption_receive",
       "target": "backend_app_institutional_automatic_optout_supported",
       "relation": "calls",
@@ -9696,6 +11114,105 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/service_resumption.py",
       "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_matches",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_matches",
+      "target": "backend_app_institutional_agent_catalog_admission_question",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_matches",
+      "target": "backend_app_institutional_agent_catalog_preparatory_program",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_interest",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_ad_catalogue_candidates",
+      "target": "backend_app_institutional_agent_catalog_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_catalog_data",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies_context",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies_context",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L281",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9850,6 +11367,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
       "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
+      "target": "backend_app_institutional_cbn_profile_facts_for",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10009,12 +11548,80 @@
     },
     {
       "source": "backend_app_institutional_meta_history_install",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_meta_history_install",
       "target": "backend_app_institutional_channel_events_valid_external",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/meta_history.py",
       "source_location": "L406",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_meta_history_install",
+      "target": "backend_app_institutional_agent_catalog_relevant_programs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L410",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_meta_history_sync",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L353",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_programs",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agent_catalog_catalog_read_context",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agent_catalog.py",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_prices_are_checked_before_missing_claim_even_with_pending_dates",
+      "target": "backend_app_institutional_agent_catalog_verify_price_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10050,7 +11657,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L67",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10062,7 +11669,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L77",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10074,7 +11681,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L87",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10086,7 +11693,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L111",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10567,6 +12174,42 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_selection",
+      "target": "backend_app_institutional_sales_context_configure",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_catalogue_price_check_reaches_generation_before_model",
+      "target": "backend_app_institutional_grounded_replies_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L156",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity_test_fresh_catalogue_read_checks_available_amounts_even_without_start_date",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },

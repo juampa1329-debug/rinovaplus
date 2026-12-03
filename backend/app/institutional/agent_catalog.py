@@ -119,6 +119,34 @@ def bounded_commercial_context(selected, informational, limit=20_000):
     return selected, bounded
 
 
+def verify_price_context(selected, informational):
+    """Record what the fresh catalogue read actually checked, before the LLM."""
+    checked = {}
+    for item in ([selected] if selected else []) + informational:
+        if item["program_id"] in checked:
+            continue
+        commercial = item.get("commercial") or {}
+        cash = any(type(commercial.get(k)) is int for k in ("price_cop", "full_cost_cash_cop"))
+        financing = any(
+            any(type(plan.get(k)) is int for k in ("initial_payment_cop", "total_cost_cop"))
+            or any(type(part.get("amount_cop")) is int for part in plan.get("installments", []))
+            for plan in commercial.get("financial_plans", [])
+        )
+        state = ("offering_unavailable" if item.get("available") is False
+                 else "focused_lookup_required" if item.get("commercial_details_omitted")
+                 else "amounts_available" if cash or financing else "no_current_reviewed_amounts")
+        checked[item["program_id"]] = {
+            "program_id": item["program_id"], "name": item["name"],
+            "revision": item.get("revision"), "state": state,
+            "cash_available": cash, "financing_available": financing,
+            "pending_confirmation": commercial.get("pending_confirmation", []),
+            "can_state_prices_missing": state == "no_current_reviewed_amounts",
+        }
+    return {"performed": True, "source": "fresh_reviewed_crm_catalogue",
+            "state": "checked" if checked else "program_not_identified",
+            "programs": list(checked.values()), "ad_copy_is_price_source": False}
+
+
 class Catalog:
     def __init__(self, settings):
         self.settings = settings
@@ -265,6 +293,8 @@ class Catalog:
                 "catalog_has_more": catalog["has_more"],
                 "authority": catalog["authority"],
                 "academic_writes_allowed": False,
+                **({"price_verification": verify_price_context(selected, informational)}
+                   if skill_policy.get("turn_plan", {}).get("money_relevant") else {}),
             },
             "sources": sources,
             "fingerprint": fingerprint,

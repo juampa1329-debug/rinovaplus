@@ -57,10 +57,16 @@ PAYMENT_POLICY = (
     + FINANCIAL_GUIDANCE
 )
 SCHEDULE_PRACTICE_POLICY = (
-    "\nJORNADAS Y PRÁCTICAS CONFIRMADAS POR EL TITULAR (2026-11-26): para las carreras técnicas, "
+    "\nJORNADAS Y PRÁCTICAS CONFIRMADAS POR EL TITULAR (días actualizados 2026-12-02): "
+    "los programas tienen clases de lunes a viernes, salvo las excepciones que siguen. "
+    "Repostería: sábados, con horas del grupo por confirmar. Inglés: martes y jueves, "
+    "de 3:00 a 6:00 p. m. o de 6:00 a 9:00 p. m., según la jornada elegida. PRE-ICFES "
+    "conserva G1 sábado 7:00 a. m.–12:00 m., G2 sábado 1:00–6:00 p. m. y G3 domingo "
+    "7:00 a. m.–12:00 m. Los días ya están confirmados; no los describas como pendientes "
+    "ni inventes jornadas adicionales. Para las carreras técnicas, "
     "la jornada diurna es la franja de 7:00 a. m. a 6:00 p. m.; las clases se distribuyen dentro "
     "de ese horario. No significa clase continua durante once horas ni permite al estudiante elegir "
-    "libremente cualquier horario. Los días y horas concretos dependen del grupo y deben confirmarse. "
+    "libremente cualquier horario. Las horas concretas de cada grupo diurno deben confirmarse. "
     "La jornada nocturna es de 6:30 a 9:00 p. m. Generalmente el último semestre pasa a jornada "
     "nocturna por las prácticas; no afirmes que todo el programa diurno es nocturno ni que aplica "
     "obligatoriamente a cada grupo. CBN cuenta con más de 600 convenios de prácticas en el sector "
@@ -77,7 +83,8 @@ SCHEDULE_PRACTICE_POLICY = (
     "trabajo, sin inventar empresa asignada, monto, duración, cupo individual o contratación garantizada. "
     "Los requisitos y la asignación de cada práctica se confirman según el programa. No extrapoles "
     "estas prácticas ni la franja técnica a Inglés o PRE-ICFES, que conservan sus horarios específicos. "
-    "Repostería conserva prácticas los sábados y teoría los sábados o entre semana, con horas de grupo por confirmar."
+    "La actualización de días del 2 de diciembre prevalece sobre indicaciones anteriores de días "
+    "por confirmar o de teoría de Repostería entre semana."
 )
 PROGRAM_VALUE_POLICY = (
     "\nBENEFICIOS REVISADOS (2026-11-27): responde la consulta y conecta 1–2 ventajas documentadas "
@@ -110,8 +117,8 @@ FACTS = [
     },
     {
         "topic": "jornadas_tecnicas_y_practicas",
-        "reviewed_at": "2026-11-26",
-        "source": "owner_reviewed:2026-11-26:daytime-window-paid-internships",
+        "reviewed_at": "2026-12-02",
+        "source": "owner_reviewed:2026-12-02:weekdays-and-program-exceptions",
         "text": SCHEDULE_PRACTICE_POLICY.strip(),
     },
     {

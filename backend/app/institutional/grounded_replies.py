@@ -45,6 +45,19 @@ RULES = (
     "no decidas la elegibilidad individual. Sólo ofrece PRE-ICFES cuando se solicite esa preparación. "
 )
 DECISION_RULE = "Devuelve decision=responder y una respuesta útil, o decision=revisar y texto vacío."
+PRICE_VERIFICATION_RULES = (
+    "\nCOMPROBACIÓN PREVIA DE PRECIOS: el servidor ya consultó la ficha vigente y dejó "
+    "el resultado en catalogo.price_verification. Si indica amounts_available, informa "
+    "los importes disponibles de esa ficha: no digas que no están cargados ni prometas "
+    "consultar con Admisiones lo que ya está confirmado. pending_confirmation señala "
+    "sólo condiciones o fechas pendientes; no invalida los importes conocidos. Si el "
+    "estado es program_not_identified, aclara el programa o la jornada, sin afirmar "
+    "que no tiene precios. focused_lookup_required significa contexto incompleto, "
+    "no ausencia de tarifas. offering_unavailable no permite ofrecer datos históricos. "
+    "Sólo no_current_reviewed_amounts acredita que la ficha consultada no aportó "
+    "importes vigentes; explica esa limitación concreta sin inventar un fallo interno. "
+    "La copia del anuncio nunca sustituye las cifras revisadas del catálogo."
+)
 PUBLICATION_RULES = (
     "\nUna felicitación, agradecimiento o muestra de apoyo sin consulta comercial se contesta "
     "con un agradecimiento público breve y natural, aunque no identifique ningún programa. "
@@ -239,6 +252,8 @@ def context(
     )
     system += skill_instructions(skill_policy)
     system += style_instructions(config)
+    if material.get("price_verification"):
+        system += PRICE_VERIFICATION_RULES
     from app.institutional.institution_contacts import POLICY as CONTACT_POLICY
     system += CONTACT_POLICY
     if reply_turn and not public:

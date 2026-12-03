@@ -1,3 +1,5 @@
+> Actualización 2 de diciembre de 2026: días confirmados y guardados en las 27 fichas: lunes a viernes, excepto Repostería sábados, Inglés martes/jueves y PRE-ICFES con sus grupos actuales. Los faltantes históricos de días que aparecen más abajo quedan superados; horas concretas de grupo diurno y Repostería aún no confirmadas. Véase PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md.
+
 # Información pendiente por programa — 26 de noviembre de 2026
 
 Se revisaron nativamente 27 ofertas: **24 activas y 3 pausadas**. Las 24 activas tienen contado, financiación (abono, cuotas, total y fechas), duración, jornada, modalidad, requisitos y contenidos. **No falta reenviar los precios actuales de Inglés, Turismo ni PRE-ICFES.** Hubo fallos al recuperar esas fichas en determinados recorridos, que se documentan por separado.

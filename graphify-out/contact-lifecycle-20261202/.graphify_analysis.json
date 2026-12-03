@@ -1,94 +1,6 @@
 {
   "communities": {
     "0": [
-      "backend_app_institutional_contact_lifecycle",
-      "backend_app_institutional_contact_lifecycle_administrator",
-      "backend_app_institutional_contact_lifecycle_deletecontact",
-      "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
-      "backend_app_institutional_contact_lifecycle_fingerprint",
-      "backend_app_institutional_contact_lifecycle_install",
-      "backend_app_institutional_contact_lifecycle_now",
-      "backend_app_institutional_contact_lifecycle_preview",
-      "backend_app_institutional_contact_lifecycle_py_field_validator",
-      "backend_app_institutional_contact_lifecycle_py_strict",
-      "backend_app_institutional_contact_lifecycle_rationale_1",
-      "backend_app_institutional_contact_lifecycle_rationale_69",
-      "backend_app_institutional_contact_lifecycle_remove",
-      "backend_app_institutional_contact_lifecycle_restore",
-      "backend_app_institutional_contact_lifecycle_restorecontact",
-      "backend_app_institutional_contact_lifecycle_retired_identity",
-      "backend_app_institutional_contact_lifecycle_route_key",
-      "backend_app_institutional_contact_lifecycle_snapshot",
-      "backend_app_institutional_contact_lifecycle_stop_work",
-      "backend_app_institutional_contact_lifecycle_validate_review",
-      "backend_app_institutional_siie_records",
-      "backend_app_institutional_siie_records_get",
-      "backend_app_institutional_siie_records_put",
-      "backend_app_institutional_siie_records_rationale_1",
-      "backend_app_institutional_siie_records_recent",
-      "backend_app_institutional_siie_records_section",
-      "backend_app_institutional_whatsapp_aliases_matches",
-      "backend_tests_test_contact_lifecycle",
-      "backend_tests_test_contact_lifecycle_py_parametrize",
-      "backend_tests_test_contact_lifecycle_rationale_1",
-      "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
-      "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
-      "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
-      "backend_tests_test_contact_lifecycle_test_delayed_events_and_aliases_use_old_thread_while_fresh_input_can_create_new",
-      "backend_tests_test_contact_lifecycle_test_deployed_routes_are_registered_and_require_admin",
-      "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
-      "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
-      "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
-      "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
-      "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
-      "backend_tests_test_contact_lifecycle_test_repeated_number_reuse_keeps_each_older_generation_in_its_original_thread",
-      "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
-      "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance",
-      "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
-      "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation"
-    ],
-    "1": [
-      "backend_app_institutional_channel_events_stage",
-      "backend_app_institutional_channel_outbox_enqueue",
-      "backend_app_institutional_grounded_replies",
-      "backend_app_institutional_grounded_replies_context",
-      "backend_app_institutional_grounded_replies_parse",
-      "backend_app_institutional_grounded_replies_rationale_1",
-      "backend_app_institutional_grounded_replies_redact",
-      "backend_app_institutional_grounded_replies_request_body",
-      "backend_app_institutional_sales_context",
-      "backend_app_institutional_sales_context_catalog_data",
-      "backend_app_institutional_sales_context_configure",
-      "backend_app_institutional_sales_context_history",
-      "backend_app_institutional_sales_context_interest",
-      "backend_app_institutional_sales_context_matches",
-      "backend_app_institutional_sales_context_rationale_1",
-      "backend_app_institutional_whatsapp_gemini",
-      "backend_app_institutional_whatsapp_gemini_available",
-      "backend_app_institutional_whatsapp_gemini_configured_account",
-      "backend_app_institutional_whatsapp_gemini_finish",
-      "backend_app_institutional_whatsapp_gemini_model_config",
-      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
-      "backend_app_institutional_whatsapp_gemini_rationale_1",
-      "backend_app_institutional_whatsapp_gemini_rationale_313",
-      "backend_app_institutional_whatsapp_gemini_reply_context",
-      "backend_app_institutional_whatsapp_gemini_worker",
-      "backend_app_institutional_whatsapp_gemini_worker_init",
-      "backend_app_institutional_whatsapp_gemini_worker_once",
-      "backend_tests_test_current_interest_prices",
-      "backend_tests_test_current_interest_prices_py_parametrize",
-      "backend_tests_test_current_interest_prices_rationale_1",
-      "backend_tests_test_current_interest_prices_test_accepting_assistant_payment_offer_keeps_prices",
-      "backend_tests_test_current_interest_prices_test_agent_preview_deduplicates_only_exact_shared_policies",
-      "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
-      "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
-      "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
-      "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
-      "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
-      "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
-      "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation"
-    ],
-    "2": [
       "backend_app_institutional_automatic_optout",
       "backend_app_institutional_automatic_optout_rationale_1",
       "backend_app_institutional_automatic_optout_rationale_64",
@@ -125,9 +37,67 @@
       "backend_app_institutional_service_resumption_receive",
       "backend_app_institutional_service_resumption_resume_pending",
       "backend_app_institutional_whatsapp_gemini_source",
-      "backend_app_institutional_workspace_primary"
+      "backend_app_institutional_workspace_primary",
+      "backend_tests_test_contact_lifecycle_store",
+      "backend_tests_test_service_resumption",
+      "backend_tests_test_service_resumption_fixture",
+      "backend_tests_test_service_resumption_py_parametrize",
+      "backend_tests_test_service_resumption_test_followup_stays_held_even_when_service_is_allowed",
+      "backend_tests_test_service_resumption_test_historical_closure_preserves_resumed_sibling_and_uncertain_jobs",
+      "backend_tests_test_service_resumption_test_ingress_reopens_before_schedule_only_for_new_request",
+      "backend_tests_test_service_resumption_test_new_customer_message_reopens_once_preserving_consent_and_control",
+      "backend_tests_test_service_resumption_test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request",
+      "backend_tests_test_service_resumption_test_pending_recovery_uses_only_fresh_unworked_native_request",
+      "backend_tests_test_service_resumption_test_reopening_requires_live_routed_source_after_latest_canonical_stop",
+      "backend_tests_test_service_resumption_test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop",
+      "backend_tests_test_service_resumption_test_stop_open_ordinary_closure_and_unattributed_input_do_not_reopen"
     ],
-    "3": [
+    "1": [
+      "backend_app_institutional_contact_lifecycle",
+      "backend_app_institutional_contact_lifecycle_administrator",
+      "backend_app_institutional_contact_lifecycle_deletecontact",
+      "backend_app_institutional_contact_lifecycle_deletecontact_explicit",
+      "backend_app_institutional_contact_lifecycle_fingerprint",
+      "backend_app_institutional_contact_lifecycle_install",
+      "backend_app_institutional_contact_lifecycle_now",
+      "backend_app_institutional_contact_lifecycle_preview",
+      "backend_app_institutional_contact_lifecycle_py_field_validator",
+      "backend_app_institutional_contact_lifecycle_py_strict",
+      "backend_app_institutional_contact_lifecycle_rationale_1",
+      "backend_app_institutional_contact_lifecycle_rationale_69",
+      "backend_app_institutional_contact_lifecycle_remove",
+      "backend_app_institutional_contact_lifecycle_restore",
+      "backend_app_institutional_contact_lifecycle_restorecontact",
+      "backend_app_institutional_contact_lifecycle_retired_identity",
+      "backend_app_institutional_contact_lifecycle_route_key",
+      "backend_app_institutional_contact_lifecycle_snapshot",
+      "backend_app_institutional_contact_lifecycle_stop_work",
+      "backend_app_institutional_contact_lifecycle_validate_review",
+      "backend_app_institutional_siie_records",
+      "backend_app_institutional_siie_records_get",
+      "backend_app_institutional_siie_records_put",
+      "backend_app_institutional_siie_records_rationale_1",
+      "backend_app_institutional_siie_records_section",
+      "backend_tests_test_contact_lifecycle",
+      "backend_tests_test_contact_lifecycle_py_parametrize",
+      "backend_tests_test_contact_lifecycle_rationale_1",
+      "backend_tests_test_contact_lifecycle_test_active_transport_or_unreconciled_finance_blocks_deletion",
+      "backend_tests_test_contact_lifecycle_test_api_rejects_non_admin_even_with_crm_write",
+      "backend_tests_test_contact_lifecycle_test_authenticated_whatsapp_alias_sql_excludes_retired_routes_but_preserves_optout",
+      "backend_tests_test_contact_lifecycle_test_delayed_events_and_aliases_use_old_thread_while_fresh_input_can_create_new",
+      "backend_tests_test_contact_lifecycle_test_deployed_routes_are_registered_and_require_admin",
+      "backend_tests_test_contact_lifecycle_test_explicit_confirmation_cannot_be_coerced",
+      "backend_tests_test_contact_lifecycle_test_no_contact_is_hidden_without_releasing_number_or_erasing_optout",
+      "backend_tests_test_contact_lifecycle_test_preexisting_recent_login_does_not_replace_password_after_this_review",
+      "backend_tests_test_contact_lifecycle_test_real_ingress_after_deletion_separates_fresh_chat_from_delayed_input",
+      "backend_tests_test_contact_lifecycle_test_removal_releases_route_and_phone_but_preserves_finance_and_receipts",
+      "backend_tests_test_contact_lifecycle_test_repeated_number_reuse_keeps_each_older_generation_in_its_original_thread",
+      "backend_tests_test_contact_lifecycle_test_restoration_never_merges_a_new_contact_using_same_number",
+      "backend_tests_test_contact_lifecycle_test_restore_returns_original_identity_without_reactivating_ai_or_finance",
+      "backend_tests_test_contact_lifecycle_test_same_command_does_not_delete_twice_even_after_old_review_expires",
+      "backend_tests_test_contact_lifecycle_test_stale_or_swapped_review_fails_before_mutation"
+    ],
+    "2": [
       "backend_app_institutional_channel_events",
       "backend_app_institutional_channel_events_bounded_provider",
       "backend_app_institutional_channel_events_create_contact",
@@ -145,12 +115,12 @@
       "backend_app_institutional_channel_events_rationale_38",
       "backend_app_institutional_channel_events_rationale_76",
       "backend_app_institutional_channel_events_replyable_message",
+      "backend_app_institutional_channel_events_stage",
       "backend_app_institutional_channel_events_valid_external",
       "backend_app_institutional_channel_events_whatsapp_profile_names",
       "backend_app_institutional_channel_events_whatsapp_reply_text",
       "backend_app_institutional_meta_history",
       "backend_app_institutional_meta_history_echo",
-      "backend_app_institutional_meta_history_install",
       "backend_app_institutional_meta_history_private_accepted",
       "backend_app_institutional_meta_history_project",
       "backend_app_institutional_meta_history_py_strict",
@@ -158,13 +128,17 @@
       "backend_app_institutional_meta_history_sync",
       "backend_app_institutional_whatsapp_aliases",
       "backend_app_institutional_whatsapp_aliases_context_keys",
+      "backend_app_institutional_whatsapp_aliases_matches",
       "backend_app_institutional_whatsapp_aliases_rationale_1",
       "backend_app_institutional_whatsapp_aliases_rationale_36",
       "backend_app_institutional_whatsapp_aliases_reviewed_person",
       "backend_app_institutional_whatsapp_aliases_select",
       "backend_app_institutional_whatsapp_gemini_schedule"
     ],
-    "4": [
+    "3": [
+      "backend_app_institutional_siie_records_recent",
+      "backend_app_institutional_workspace_active_user",
+      "backend_app_institutional_workspace_install",
       "backend_app_institutional_workspace_members",
       "backend_app_institutional_workspace_page_changed",
       "backend_app_institutional_workspace_read_contact",
@@ -188,7 +162,6 @@
       "backend_app_institutional_workspace_workspace_listing",
       "backend_app_institutional_workspace_workspace_messages",
       "backend_app_institutional_workspace_workspace_notes",
-      "backend_app_institutional_workspace_workspace_policy",
       "backend_app_institutional_workspace_workspace_populate_inbox_risk",
       "backend_app_institutional_workspace_workspace_populate_preview_senders",
       "backend_app_institutional_workspace_workspace_read",
@@ -196,9 +169,92 @@
       "backend_app_institutional_workspace_workspace_transaction",
       "backend_app_institutional_workspace_workspace_write"
     ],
+    "4": [
+      "backend_app_institutional_channel_outbox",
+      "backend_app_institutional_channel_outbox_actor_allowed",
+      "backend_app_institutional_channel_outbox_dispatcher",
+      "backend_app_institutional_channel_outbox_dispatcher_frontier",
+      "backend_app_institutional_channel_outbox_dispatcher_init",
+      "backend_app_institutional_channel_outbox_dispatcher_once",
+      "backend_app_institutional_channel_outbox_enqueue",
+      "backend_app_institutional_channel_outbox_increment_reservation",
+      "backend_app_institutional_channel_outbox_mark_sending",
+      "backend_app_institutional_channel_outbox_rationale_1",
+      "backend_app_institutional_channel_outbox_ready",
+      "backend_app_institutional_channel_outbox_reserve",
+      "backend_app_institutional_sales_context_configure",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_313",
+      "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once",
+      "backend_app_institutional_workspace_workspace_policy"
+    ],
     "5": [
+      "backend_app_institutional_cbn_profile",
+      "backend_app_institutional_cbn_profile_facts_for",
+      "backend_app_institutional_cbn_profile_general_instructions",
+      "backend_app_institutional_cbn_profile_rationale_1",
+      "backend_app_institutional_cbn_profile_rationale_211",
+      "backend_app_institutional_cbn_profile_recommended_delivery",
+      "backend_app_institutional_cbn_profile_reviewed_sources",
+      "backend_app_institutional_grounded_replies",
+      "backend_app_institutional_grounded_replies_context",
+      "backend_app_institutional_grounded_replies_parse",
+      "backend_app_institutional_grounded_replies_rationale_1",
+      "backend_app_institutional_grounded_replies_redact",
+      "backend_app_institutional_grounded_replies_request_body",
+      "backend_tests_test_ad_program_continuity_test_catalogue_price_check_reaches_generation_before_model",
+      "backend_tests_test_current_interest_prices",
+      "backend_tests_test_current_interest_prices_py_parametrize",
+      "backend_tests_test_current_interest_prices_rationale_1",
+      "backend_tests_test_current_interest_prices_test_accepting_assistant_payment_offer_keeps_prices",
+      "backend_tests_test_current_interest_prices_test_agent_preview_deduplicates_only_exact_shared_policies",
+      "backend_tests_test_current_interest_prices_test_campaign_button_retrieves_current_candidate_family_not_old_advertisement",
+      "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
+      "backend_tests_test_current_interest_prices_test_crm_interest_recovers_short_question_without_overriding_change_or_reset",
+      "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
+      "backend_tests_test_current_interest_prices_test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre",
+      "backend_tests_test_current_interest_prices_test_payment_rules_reach_general_and_specialists_without_inventing_bank_details",
+      "backend_tests_test_current_interest_prices_test_unresolved_campaign_fallback_and_public_isolation"
+    ],
+    "6": [
+      "backend_app_institutional_agent_catalog",
+      "backend_app_institutional_agent_catalog_admission_question",
+      "backend_app_institutional_agent_catalog_bounded_commercial_context",
+      "backend_app_institutional_agent_catalog_catalog",
+      "backend_app_institutional_agent_catalog_catalog_init",
+      "backend_app_institutional_agent_catalog_catalog_programs",
+      "backend_app_institutional_agent_catalog_catalog_read_context",
+      "backend_app_institutional_agent_catalog_compact_commercial_facts",
+      "backend_app_institutional_agent_catalog_normalized",
+      "backend_app_institutional_agent_catalog_preparatory_program",
+      "backend_app_institutional_agent_catalog_rationale_1",
+      "backend_app_institutional_agent_catalog_rationale_19",
+      "backend_app_institutional_agent_catalog_rationale_52",
+      "backend_app_institutional_agent_catalog_rationale_82",
+      "backend_app_institutional_agent_catalog_relevant_programs",
+      "backend_app_institutional_meta_history_install",
+      "backend_app_institutional_sales_context",
+      "backend_app_institutional_sales_context_ad_catalogue_candidates",
+      "backend_app_institutional_sales_context_catalog_data",
+      "backend_app_institutional_sales_context_history",
+      "backend_app_institutional_sales_context_interest",
+      "backend_app_institutional_sales_context_matches",
+      "backend_app_institutional_sales_context_rationale_1",
+      "backend_app_institutional_sales_context_rationale_66",
+      "backend_tests_test_ad_program_continuity_test_fresh_catalogue_read_checks_available_amounts_even_without_start_date"
+    ],
+    "7": [
       "backend_app_institutional_workspace",
-      "backend_app_institutional_workspace_active_user",
       "backend_app_institutional_workspace_command",
       "backend_app_institutional_workspace_contactwrite",
       "backend_app_institutional_workspace_contactwrite_sql_lengths",
@@ -206,7 +262,6 @@
       "backend_app_institutional_workspace_conversationread",
       "backend_app_institutional_workspace_conversationwrite",
       "backend_app_institutional_workspace_conversationwrite_observed_read",
-      "backend_app_institutional_workspace_install",
       "backend_app_institutional_workspace_manualwrite",
       "backend_app_institutional_workspace_mergewrite",
       "backend_app_institutional_workspace_mergewrite_explicit",
@@ -224,36 +279,27 @@
       "backend_app_institutional_workspace_taskwrite_validate_values",
       "model_validator"
     ],
-    "6": [
-      "backend_tests_test_contact_lifecycle_store",
-      "backend_tests_test_service_resumption",
-      "backend_tests_test_service_resumption_fixture",
-      "backend_tests_test_service_resumption_py_parametrize",
-      "backend_tests_test_service_resumption_test_followup_stays_held_even_when_service_is_allowed",
-      "backend_tests_test_service_resumption_test_historical_closure_preserves_resumed_sibling_and_uncertain_jobs",
-      "backend_tests_test_service_resumption_test_ingress_reopens_before_schedule_only_for_new_request",
-      "backend_tests_test_service_resumption_test_new_customer_message_reopens_once_preserving_consent_and_control",
-      "backend_tests_test_service_resumption_test_operator_opening_does_not_restore_marketing_and_can_bind_new_customer_request",
-      "backend_tests_test_service_resumption_test_pending_recovery_uses_only_fresh_unworked_native_request",
-      "backend_tests_test_service_resumption_test_reopening_requires_live_routed_source_after_latest_canonical_stop",
-      "backend_tests_test_service_resumption_test_service_dispatch_requires_same_identity_and_invalidates_on_new_stop",
-      "backend_tests_test_service_resumption_test_stop_open_ordinary_closure_and_unattributed_input_do_not_reopen"
-    ],
-    "7": [
-      "backend_app_institutional_channel_outbox",
-      "backend_app_institutional_channel_outbox_actor_allowed",
-      "backend_app_institutional_channel_outbox_dispatcher",
-      "backend_app_institutional_channel_outbox_dispatcher_frontier",
-      "backend_app_institutional_channel_outbox_dispatcher_init",
-      "backend_app_institutional_channel_outbox_dispatcher_once",
-      "backend_app_institutional_channel_outbox_increment_reservation",
-      "backend_app_institutional_channel_outbox_mark_sending",
-      "backend_app_institutional_channel_outbox_rationale_1",
-      "backend_app_institutional_channel_outbox_ready",
-      "backend_app_institutional_channel_outbox_reserve",
-      "backend_app_institutional_whatsapp_gemini_dispatch_authorized"
-    ],
     "8": [
+      "backend_app_institutional_agent_catalog_rationale_123",
+      "backend_app_institutional_agent_catalog_verify_price_context",
+      "backend_tests_test_ad_program_continuity",
+      "backend_tests_test_ad_program_continuity_py_parametrize",
+      "backend_tests_test_ad_program_continuity_rationale_1",
+      "backend_tests_test_ad_program_continuity_selection",
+      "backend_tests_test_ad_program_continuity_test_admin_ad_mapping_keeps_precedence_over_ad_copy",
+      "backend_tests_test_ad_program_continuity_test_customer_change_or_clarification_wins_over_old_ad",
+      "backend_tests_test_ad_program_continuity_test_generic_ad_price_question_keeps_customs_catalogue",
+      "backend_tests_test_ad_program_continuity_test_generic_ad_words_cannot_invent_a_programme",
+      "backend_tests_test_ad_program_continuity_test_native_schedule_reply_refines_same_ad_family",
+      "backend_tests_test_ad_program_continuity_test_non_native_schedule_is_not_a_customer_choice",
+      "backend_tests_test_ad_program_continuity_test_price_check_distinguishes_unknown_paused_and_context_limit",
+      "backend_tests_test_ad_program_continuity_test_prices_are_checked_before_missing_claim_even_with_pending_dates",
+      "backend_tests_test_ad_program_continuity_test_reset_untrusted_or_missing_mapped_program_does_not_restore_old_ad",
+      "backend_tests_test_ad_program_continuity_test_selected_price_check_is_not_overwritten_by_deduplicated_summary",
+      "backend_tests_test_ad_program_continuity_test_two_programmes_in_ad_require_clarification",
+      "backend_tests_test_ad_program_continuity_test_weekdays_and_exceptions_reach_general_and_specialist_prompts"
+    ],
+    "9": [
       "frontend_src_institution_contactdeletion",
       "frontend_src_institution_contactdeletion_contactdeletion",
       "frontend_src_institution_contactdeletion_deletedcontacts",
@@ -263,65 +309,77 @@
       "frontend_src_institution_contactdeletion_test_review",
       "frontend_src_institution_contactdeletion_trash"
     ],
-    "9": [
+    "10": [
       "backend_app_institutional_contact_preference_nocontactwrite",
       "backend_app_institutional_contact_preference_nocontactwrite_explicit_confirmation",
       "backend_app_institutional_contact_preference_nocontactwrite_reason_text",
       "backend_app_institutional_contact_preference_py_field_validator",
       "backend_app_institutional_contact_preference_py_strict"
     ],
-    "10": [
+    "11": [
       "frontend_src_institution_contactpreference",
       "frontend_src_institution_contactpreference_contactpreference",
       "frontend_src_institution_contactpreference_test",
       "frontend_src_institution_contactpreference_test_mock"
     ],
-    "11": [
+    "12": [
       "contact_lifecycle_0"
     ],
-    "12": [
+    "13": [
       "contact_lifecycle_1"
     ],
-    "13": [
+    "14": [
       "contact_lifecycle_2"
     ],
-    "14": [
+    "15": [
       "contact_lifecycle_3"
+    ],
+    "16": [
+      "contact_lifecycle_4"
+    ],
+    "17": [
+      "contact_lifecycle_5"
     ]
   },
   "cohesion": {
-    "0": 0.09696969696969697,
-    "1": 0.08097165991902834,
-    "2": 0.12312312312312312,
-    "3": 0.11764705882352941,
-    "4": 0.17471264367816092,
-    "5": 0.12,
-    "6": 0.2948717948717949,
-    "7": 0.2878787878787879,
-    "8": 0.32142857142857145,
-    "9": 0.5,
-    "10": 0.6666666666666666,
-    "11": 1.0,
+    "0": 0.09387755102040816,
+    "1": 0.10299003322259136,
+    "2": 0.11904761904761904,
+    "3": 0.1532258064516129,
+    "4": 0.13105413105413105,
+    "5": 0.11692307692307692,
+    "6": 0.15,
+    "7": 0.13405797101449277,
+    "8": 0.20261437908496732,
+    "9": 0.32142857142857145,
+    "10": 0.5,
+    "11": 0.6666666666666666,
     "12": 1.0,
     "13": 1.0,
-    "14": 1.0
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0
   },
   "labels": {
-    "0": "test contact lifecycle.py",
-    "1": "whatsapp gemini.py",
-    "2": "primary()",
-    "3": "Eventos y recibos entrantes",
-    "4": "Workspace",
-    "5": "workspace.py",
-    "6": "test service resumption.py",
-    "7": "channel outbox.py",
-    "8": "ContactDeletion.test.tsx",
-    "9": "Preferencias y exclusiones",
-    "10": "ContactPreference.test.tsx",
-    "11": "SERVICE REENTRY PRICES 20261202.md",
-    "12": "service-reentry-prices-20261202.json",
-    "13": "CONTACT LIFECYCLE 20261202.md",
-    "14": "contact-lifecycle-20261202.json"
+    "0": "primary()",
+    "1": "test contact lifecycle.py",
+    "2": "Eventos y recibos entrantes",
+    "3": "Workspace",
+    "4": "whatsapp gemini.py",
+    "5": "test current interest prices.py",
+    "6": "sales context.py",
+    "7": "workspace.py",
+    "8": "test ad program continuity.py",
+    "9": "ContactDeletion.test.tsx",
+    "10": "Preferencias y exclusiones",
+    "11": "ContactPreference.test.tsx",
+    "12": "PROGRAM DAYS PRICE VERIFICATION 20261202.md",
+    "13": "program-days-price-verification-20261202.json",
+    "14": "SERVICE REENTRY PRICES 20261202.md",
+    "15": "service-reentry-prices-20261202.json",
+    "16": "CONTACT LIFECYCLE 20261202.md",
+    "17": "contact-lifecycle-20261202.json"
   },
   "gods": [
     {
@@ -330,13 +388,13 @@
       "degree": 24
     },
     {
-      "id": "backend_app_institutional_contact_lifecycle_remove",
-      "label": "remove()",
-      "degree": 19
-    },
-    {
       "id": "backend_app_institutional_workspace_rows",
       "label": "rows()",
+      "degree": 21
+    },
+    {
+      "id": "backend_app_institutional_contact_lifecycle_remove",
+      "label": "remove()",
       "degree": 19
     },
     {
@@ -355,6 +413,11 @@
       "degree": 15
     },
     {
+      "id": "backend_app_institutional_agent_catalog_catalog",
+      "label": "Catalog",
+      "degree": 13
+    },
+    {
       "id": "backend_app_institutional_service_resumption_resume_pending",
       "label": "resume_pending()",
       "degree": 11
@@ -365,13 +428,8 @@
       "degree": 11
     },
     {
-      "id": "backend_app_institutional_service_resumption_canonical",
-      "label": "canonical()",
-      "degree": 10
-    },
-    {
-      "id": "backend_app_institutional_contact_preference_blocked",
-      "label": "blocked()",
+      "id": "backend_tests_test_ad_program_continuity_selection",
+      "label": "selection()",
       "degree": 10
     }
   ],
@@ -388,33 +446,22 @@
       "why": "inferred connection - not explicitly stated in source; bridges separate communities; peripheral node `history()` unexpectedly reaches hub `rows()`"
     },
     {
-      "source": "catalog_data()",
-      "target": "rows()",
-      "source_files": [
-        "backend/app/institutional/sales_context.py",
-        "backend/app/institutional/workspace.py"
-      ],
-      "confidence": "INFERRED",
-      "relation": "calls",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities; peripheral node `catalog_data()` unexpectedly reaches hub `rows()`"
-    },
-    {
-      "source": "recent()",
-      "target": "rows()",
-      "source_files": [
-        "backend/app/institutional/siie_records.py",
-        "backend/app/institutional/workspace.py"
-      ],
-      "confidence": "INFERRED",
-      "relation": "calls",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities; peripheral node `recent()` unexpectedly reaches hub `rows()`"
-    },
-    {
       "source": "receive()",
       "target": "event()",
       "source_files": [
         "backend/app/institutional/service_resumption.py",
         "backend/app/institutional/channel_events.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "catalog_data()",
+      "target": "rows()",
+      "source_files": [
+        "backend/app/institutional/sales_context.py",
+        "backend/app/institutional/workspace.py"
       ],
       "confidence": "INFERRED",
       "relation": "calls",
@@ -430,17 +477,28 @@
       "confidence": "INFERRED",
       "relation": "calls",
       "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "receive()",
+      "target": "event()",
+      "source_files": [
+        "backend/app/institutional/automatic_optout.py",
+        "backend/app/institutional/channel_events.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `incoming()` connect `Eventos y recibos entrantes` to `test contact lifecycle.py`, `primary()`?",
+      "question": "Why does `configure()` connect `whatsapp gemini.py` to `Workspace`, `sales context.py`?",
       "why": "High betweenness centrality (0.003) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `receive()` connect `primary()` to `Eventos y recibos entrantes`?",
+      "question": "Why does `incoming()` connect `Eventos y recibos entrantes` to `primary()`, `test contact lifecycle.py`?",
       "why": "High betweenness centrality (0.002) - this node is a cross-community bridge."
     },
     {
@@ -450,23 +508,23 @@
     },
     {
       "type": "low_cohesion",
-      "question": "Should `test contact lifecycle.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09696969696969697 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
-      "question": "Should `whatsapp gemini.py` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08097165991902834 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
       "question": "Should `primary()` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.12312312312312312 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09387755102040816 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `test contact lifecycle.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10299003322259136 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Eventos y recibos entrantes` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.11904761904761904 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `whatsapp gemini.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13105413105413105 - nodes in this community are weakly interconnected."
     }
   ]
 }

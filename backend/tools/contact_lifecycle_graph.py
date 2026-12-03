@@ -5,12 +5,17 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+    "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
     "artifacts/live/service-reentry-prices-20261202.json",
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/agent_catalog.py",
+    "backend/app/institutional/cbn_profile.py",
+    "backend/tests/test_ad_program_continuity.py",
     "backend/app/institutional/service_resumption.py",
     "backend/app/institutional/sales_context.py",
     "backend/app/institutional/grounded_replies.py",
