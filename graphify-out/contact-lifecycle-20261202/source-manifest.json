@@ -7,6 +7,11 @@
       "lines": 88,
       "kind": "semantic"
     },
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": {
+      "sha256": "7feaae6d5ba317a70a45fb91f61410705927ee52f3a4aea22dc6e55ced6b33b6",
+      "lines": 104,
+      "kind": "semantic"
+    },
     "artifacts/live/program-days-price-verification-20261202.json": {
       "sha256": "6bebb852e45e9c51e2c52a309341ef90b3c53f3d2672057927b583297d64798f",
       "lines": 71,
@@ -17,9 +22,19 @@
       "lines": 72,
       "kind": "semantic"
     },
+    "backend/app/institutional/advisor_recovery.py": {
+      "sha256": "fc8f89317c4042d950bb2260ae8bf45cb4ca4ec8dcda6f525da3a7b7d9ff329a",
+      "lines": 133,
+      "kind": "code"
+    },
     "backend/app/institutional/agent_catalog.py": {
       "sha256": "87b53715353b54270555d33ad61a28ada6d420201bf812443c42f600a608a7c4",
       "lines": 302,
+      "kind": "code"
+    },
+    "backend/app/institutional/agents.py": {
+      "sha256": "f90b072795eadb8875a80d10cbcbbfeeda63ee24f955bd1d2e7c25942f206cfb",
+      "lines": 622,
       "kind": "code"
     },
     "backend/app/institutional/automatic_optout.py": {
@@ -33,13 +48,18 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_events.py": {
-      "sha256": "88f15c19811f2d940cee1377f96ca18d1c8c59a6a32a43ad9ad8535936f012cc",
-      "lines": 1006,
+      "sha256": "9b1c873ccdf47248e393c082ea21750981f64a80ef3100e9f7a91ab0341f0627",
+      "lines": 1010,
       "kind": "code"
     },
     "backend/app/institutional/channel_outbox.py": {
       "sha256": "555c38f2937922bfb45c1dbd298ae567985415d1461dcf1c91359889683a2179",
       "lines": 974,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_workspace.py": {
+      "sha256": "39a59ad305d8aac5491dd14ad468aa2c14da759285452f157f8c3effdde0873c",
+      "lines": 637,
       "kind": "code"
     },
     "backend/app/institutional/contact_lifecycle.py": {
@@ -53,8 +73,8 @@
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
-      "sha256": "1ca5cf8662364f347fcf641706bc46015b940ed860faf1658d0ac2f1f1eec8ce",
-      "lines": 395,
+      "sha256": "62dbee738842c028ba53d59c783331bad378eaade817f676a5ac8751cb6b7ebc",
+      "lines": 399,
       "kind": "code"
     },
     "backend/app/institutional/meta_history.py": {
@@ -62,9 +82,19 @@
       "lines": 450,
       "kind": "code"
     },
+    "backend/app/institutional/phone_handoff.py": {
+      "sha256": "3416704efc67868e7810ba94db4fdde08648f6dbd2210e12db5da4173f7f86de",
+      "lines": 124,
+      "kind": "code"
+    },
     "backend/app/institutional/sales_context.py": {
-      "sha256": "2fc995237c9d5ba0255b0610c44242c70aadc46dde792acd5a495a0a6da69225",
-      "lines": 201,
+      "sha256": "bba359eed0d1520a5f47e0ca5c1165e7fda616738fd0a7ad34e91071a62e96d9",
+      "lines": 202,
+      "kind": "code"
+    },
+    "backend/app/institutional/sales_referrals.py": {
+      "sha256": "657688980ccbc64efff25d7faaaa5e927ef91bf4d3ed2b37d195bdc357b2b0be",
+      "lines": 86,
       "kind": "code"
     },
     "backend/app/institutional/service_resumption.py": {
@@ -73,7 +103,7 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_records.py": {
-      "sha256": "9a05a6d123570bcabd5920b3235783e9f274cdaa3c14aa1ba73e1a66cbe70868",
+      "sha256": "82ce062ddda07105a78b7f8279be4a4486720fb6f913abb8194325cc3f461d1c",
       "lines": 105,
       "kind": "code"
     },
@@ -83,8 +113,13 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "21a5df747a5d13ac71ba3bac6a0b91dc146fd7da8f77a8fd992b8911348f2ed9",
-      "lines": 1110,
+      "sha256": "449b105268e52b3b1304d281da68aa5041ce143a1c1191e89509671ce6e06e62",
+      "lines": 1119,
+      "kind": "code"
+    },
+    "backend/app/institutional/whatsapp_notices.py": {
+      "sha256": "df9505939996bc8fb814128a6d7b73360142c0b5cc148ca8387ba3f6c5005277",
+      "lines": 96,
       "kind": "code"
     },
     "backend/app/institutional/workspace.py": {
@@ -103,13 +138,23 @@
       "kind": "code"
     },
     "backend/tests/test_current_interest_prices.py": {
-      "sha256": "584177ccb3e03c1edd53a4a250adf783b9f64c66476c6ced6ecacfef16a0b7ff",
-      "lines": 195,
+      "sha256": "a15f0e0de1a4b9eba3684ceb4fdcc638e0b15f3bda2adae53a6228679d38f5f2",
+      "lines": 201,
+      "kind": "code"
+    },
+    "backend/tests/test_phone_handoff.py": {
+      "sha256": "c4fc9ef942079a95e16273ebe18d5cfb65fceea5e59d79126ee1cb60b3c2bb8e",
+      "lines": 118,
       "kind": "code"
     },
     "backend/tests/test_service_resumption.py": {
       "sha256": "10fba4183465990d0e1bc6565c1ac9394fc94c67f695fbd93ff8bb68e7a7e1bb",
       "lines": 195,
+      "kind": "code"
+    },
+    "backend/tests/test_transport_service_continuity.py": {
+      "sha256": "81bb0a9075b34aa65f12980bf75c4045f6d4931827cdc47993f440ba97cd5444",
+      "lines": 143,
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
@@ -120,6 +165,11 @@
     "docs/adaptation/CONTACT_LIFECYCLE_20261202.md": {
       "sha256": "399c4bdaf7a416b2e1a62a3562b6256a029c91ffb5d6e529ff8b0d07db0342af",
       "lines": 45,
+      "kind": "semantic"
+    },
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md": {
+      "sha256": "2fb45229df21a2d44eb0f275aadab9e555565b58d7a5e63c2dfad224977504c0",
+      "lines": 61,
       "kind": "semantic"
     },
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md": {
@@ -133,9 +183,19 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "a1f973f1dd1d8b03366f7cc0705fb94fd87da6f8e35ac919712df92b725e0aee",
-      "lines": 76,
+      "sha256": "144cb54eab6fddb3a43882eb955226d1408fb7ef757298231dc3ccc228f83c28",
+      "lines": 98,
       "kind": "build_input"
+    },
+    "frontend/src/institution/ChatAdReferral.test.tsx": {
+      "sha256": "55cef5ae6a6c7c4b05eac7c46ee50c4e587b544e51a93fee160fa94ea0867353",
+      "lines": 52,
+      "kind": "code"
+    },
+    "frontend/src/institution/ChatAdReferral.tsx": {
+      "sha256": "94dc6955984f7e4c03b62adc613045d49769426f258dcf43d63d980d143924c0",
+      "lines": 71,
+      "kind": "code"
     },
     "frontend/src/institution/ContactDeletion.test.tsx": {
       "sha256": "badb4a335173d624163a3e47d515f3f0a4c0146a413f0b6804db19ae32f614b1",
@@ -156,10 +216,17 @@
       "sha256": "1adfe76b746d8d531ad922700ce6ee3a1c392e81ca4693162ef9a04d7943a644",
       "lines": 81,
       "kind": "code"
+    },
+    "frontend/src/institution/MissingReplies.tsx": {
+      "sha256": "ee7c39d85693be22b4c0e75ca0a7378532ab26e6740fc0c9d8ec22201379e442",
+      "lines": 191,
+      "kind": "code"
     }
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
     "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
@@ -172,53 +239,67 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 6,
-    "code_sources": 23,
-    "semantic_nodes": 6,
+    "semantic_sources": 8,
+    "code_sources": 34,
+    "semantic_nodes": 8,
     "semantic_edges": 0,
-    "ast_nodes": 300,
-    "ast_edges": 936,
+    "ast_nodes": 406,
+    "ast_edges": 1273,
     "literal_code_references": 0,
-    "raw_edges": 936,
-    "nodes": 306,
-    "edges": 703,
-    "communities": 18
+    "raw_edges": 1273,
+    "nodes": 414,
+    "edges": 949,
+    "communities": 24
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 232,
+    "excluded_dangling_edges": 322,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports_from": 186,
-      "imports": 46
+      "imports": 68,
+      "imports_from": 254
     },
-    "duplicate_pair_groups": 1,
-    "compacted_parallel_edges": 1,
+    "duplicate_pair_groups": 2,
+    "compacted_parallel_edges": 2,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "2f1b527d568de208880e3f8eb59d3c9398e6436a8326b54a2ed0e520dfb3e737",
+  "input_fingerprint": "133d4cdd638f0f320c83f03aadf1352035afb2b1ae543e185b5b173339a7ee06",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L138"
+        },
+        {
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L139"
+        }
+      ]
+    },
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
       "target": "backend_app_institutional_workspace_primary",
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L802"
+          "source_location": "L803"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L806"
+          "source_location": "L807"
         }
       ]
     }
   ],
-  "graph_sha256": "a4edb74299d772fc51340ab7a7ce9ce79b23c701917bdb4678ce993c86f12871",
+  "graph_sha256": "145eba133e081cb7d9bbbe0b94df18b2b33e3add6aeab95d2d8c46623f335822",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "0eb1c59133fe9e17997fc87c647088c584af20fb29fc7651869293f98a596700"
+  "query_sha256": "3574575086c7e0681928e7da9e8e0c830dfe111249cac579e8919ea8dd0679cb"
 }

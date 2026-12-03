@@ -2,6 +2,11 @@
   "schema": 1,
   "snapshot_note": "PRE-ICFES preparation provenance; production policy remains off.",
   "sources": {
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": {
+      "sha256": "7feaae6d5ba317a70a45fb91f61410705927ee52f3a4aea22dc6e55ced6b33b6",
+      "lines": 104,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-automatic-preparation-20261202.json": {
       "sha256": "c3342a3a1b12e74b965a8c76e6d9c40ce32717e8db8ba935f6ea63bd0fd45cf0",
       "lines": 258,
@@ -32,19 +37,24 @@
       "lines": 39,
       "kind": "semantic"
     },
+    "backend/app/institutional/advisor_recovery.py": {
+      "sha256": "fc8f89317c4042d950bb2260ae8bf45cb4ca4ec8dcda6f525da3a7b7d9ff329a",
+      "lines": 133,
+      "kind": "code"
+    },
     "backend/app/institutional/channel_workers.py": {
-      "sha256": "f982eeeecc0f70cdc4801b970080ebaa16173a7c65ff4fd5b5b1c1ddcbb65f3d",
-      "lines": 269,
+      "sha256": "c14402388bc7b4876184a57c329c37c49549e1756cb3892ba9e6a779b700adcc",
+      "lines": 270,
       "kind": "code"
     },
     "backend/app/institutional/diagnostics.py": {
-      "sha256": "098d49339dee650b0ffaf533035a9cf5559721087154c168eade9278b1294928",
-      "lines": 96,
+      "sha256": "53dc78470ee7f53f7f9df9df0eec153ff4b51dc545809c55d23d3099c9985be0",
+      "lines": 102,
       "kind": "code"
     },
     "backend/app/institutional/financial_guidance.py": {
-      "sha256": "7b7a6a535001a1bb9b66cf7c2ec4bf7ddeaa08123f08ad4990839dd8c4865c8d",
-      "lines": 95,
+      "sha256": "0215ecfcc9eb84631e17f95631685c068f3c4e7b51c184be431a18bdf221da4d",
+      "lines": 126,
       "kind": "code"
     },
     "backend/app/institutional/reply_delivery.py": {
@@ -53,8 +63,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_agent.py": {
-      "sha256": "0e0282675faf6c4e135f00afc41f1898c9be5205aad79f9193c9f9693da299a7",
-      "lines": 704,
+      "sha256": "73482afc185c7507d254c98e36daffda3257ef3f32c0a9371840a7ab3c80ac61",
+      "lines": 755,
       "kind": "code"
     },
     "backend/app/institutional/siie_classification.py": {
@@ -73,8 +83,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "7817dc34231bb16e950fc0984d6fd4d1390310d983bde81eadd8e78fc1ef0761",
-      "lines": 600,
+      "sha256": "335342b883180253faf54bf50c0babc6c0ca0d22a3bdf0361a630e47b4aaee13",
+      "lines": 644,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
@@ -108,18 +118,18 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_coexistence.py": {
-      "sha256": "1d607de91a33f38a0af712be84e7fc8d8353eda3decbd19e4dee6552370da692",
-      "lines": 347,
+      "sha256": "78e3f7cda774b2cbb6bdcbd4bebf3605e4073634d8109ea19f7eba0cf2c369fe",
+      "lines": 350,
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "21a5df747a5d13ac71ba3bac6a0b91dc146fd7da8f77a8fd992b8911348f2ed9",
-      "lines": 1110,
+      "sha256": "449b105268e52b3b1304d281da68aa5041ce143a1c1191e89509671ce6e06e62",
+      "lines": 1119,
       "kind": "code"
     },
     "backend/tests/test_grounded_social_replies.py": {
-      "sha256": "1848c01cb0a248e67c99445a0ac5ec0417e6d932df77746a6ad33c5b53ee3df4",
-      "lines": 631,
+      "sha256": "6fc75b1d1a192ab5f4c7e4ccce9a7c20d7d1ca883b7aeed45c46454094f5c752",
+      "lines": 636,
       "kind": "code"
     },
     "backend/tests/test_institutional_voice.py": {
@@ -138,13 +148,18 @@
       "kind": "code"
     },
     "backend/tests/test_siie_next_installment.py": {
-      "sha256": "2e570d003b4801373883653477080cee499ef9d02b5437753ba23759139f6307",
-      "lines": 273,
+      "sha256": "25dd89060b9fe08c58aa50a11cb7f9e74585b385f7e7011e12ca9e09d597db49",
+      "lines": 339,
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
       "sha256": "ab311891209491554d0e8c40090ecec92e020bccb13814075c0bfdaf91f63aac",
       "lines": 662,
+      "kind": "code"
+    },
+    "backend/tests/test_transport_service_continuity.py": {
+      "sha256": "81bb0a9075b34aa65f12980bf75c4045f6d4931827cdc47993f440ba97cd5444",
+      "lines": 143,
       "kind": "code"
     },
     "backend/tests/test_voice_links.py": {
@@ -161,6 +176,11 @@
       "sha256": "b1c11dff43b276460565ad3cf7e03b6dcf4545fd4601f0ada670937271ef2174",
       "lines": 740,
       "kind": "build_input"
+    },
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md": {
+      "sha256": "2fb45229df21a2d44eb0f275aadab9e555565b58d7a5e63c2dfad224977504c0",
+      "lines": 61,
+      "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
       "sha256": "fa00ae99076b36ee0e73267bb1c942ff711f1fc9086ca4a5d43610faecf452b1",
@@ -208,8 +228,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "ac1009e0527039f0b22d39f17fd95b0f5930b22c5e782a0c943a797c65ed7304",
-      "lines": 175,
+      "sha256": "e080c8107b1aae7cdcaf8eaaecf0a3bc4803a987e4af313f538fa4ae4a24d92e",
+      "lines": 197,
       "kind": "build_input"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
@@ -228,23 +248,23 @@
       "kind": "code"
     },
     "frontend/src/institution/SiiePreicfes.test.tsx": {
-      "sha256": "3f3a6f4c3411d308bb1b7e1b3fa632c133d252cf7d649a98d75b6667432739c1",
-      "lines": 474,
+      "sha256": "2cbbaab89084a9941afa0494df1fc21e73b997f2889b9bf91228fe9e59d08fd7",
+      "lines": 555,
       "kind": "code"
     },
     "frontend/src/institution/SiiePreicfes.tsx": {
-      "sha256": "44a75f32d2a560ea1b92f0b21a94671310c01b2cd841329fbec3a33b0d717bb3",
-      "lines": 840,
+      "sha256": "93382bb236467b1f035dd60feb2c99ca12097d7d5af6adefa80a13488bc1c9dd",
+      "lines": 876,
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
-      "sha256": "6088af36b83fd0d935912fa1f34f4e0f86d25dd381cf9ee5943a4a943915c014",
-      "lines": 2829,
+      "sha256": "95fe7e52aee36efff43cbeec67228fbf6152372233b841d019ace5492b8b52fd",
+      "lines": 2832,
       "kind": "code"
     },
     "frontend/src/institution/api.tsx": {
-      "sha256": "e312ca1a776e7f20599cf0afafbde4359bd6eeae241bea7768d77d39750dee0b",
-      "lines": 939,
+      "sha256": "3e603656e9895f747af2310718f082b37ea96a5b96a4ab3e97df975a6318e085",
+      "lines": 945,
       "kind": "code"
     },
     "frontend/src/test/institutionWorkspace.test.tsx": {
@@ -255,6 +275,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
     "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
@@ -276,32 +298,46 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 15,
-    "code_sources": 33,
-    "semantic_nodes": 15,
+    "semantic_sources": 17,
+    "code_sources": 35,
+    "semantic_nodes": 17,
     "semantic_edges": 0,
-    "ast_nodes": 631,
-    "ast_edges": 1964,
+    "ast_nodes": 663,
+    "ast_edges": 2073,
     "literal_code_references": 0,
-    "raw_edges": 1964,
-    "nodes": 646,
-    "edges": 1525,
-    "communities": 44
+    "raw_edges": 2073,
+    "nodes": 680,
+    "edges": 1610,
+    "communities": 46
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 431,
+    "excluded_dangling_edges": 454,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 147,
-      "imports_from": 284
+      "imports": 151,
+      "imports_from": 303
     },
-    "duplicate_pair_groups": 5,
-    "compacted_parallel_edges": 7,
+    "duplicate_pair_groups": 6,
+    "compacted_parallel_edges": 8,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "51bb8099a352e6d4e808fe3f3d9f809808b9f425a653421fde15afa93d69dc97",
+  "input_fingerprint": "491bfb03e1614711c2a10963afd12c5dd1c15a633719bd76b0acd177710f4eca",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L138"
+        },
+        {
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L139"
+        }
+      ]
+    },
     {
       "source": "frontend_src_test_institutionworkspace_test",
       "target": "frontend_src_institution_workspace",
@@ -381,12 +417,12 @@
       ]
     }
   ],
-  "graph_sha256": "a70eb0774fd91c5a228a032c6f7be3b9c4430474518fdf9f4ecce34efe1d638d",
+  "graph_sha256": "9c89134d12204561ac9f864fb8fff691c8671badfa8524a6f5a3d3374d36250f",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "042c9a4cd13883fe00683bb9ad3e424d76d4576b72b5c020438b876c9d0b76d7"
+  "query_sha256": "5fc99d8d2edf781a965fd42d62234fca2539205a42c7dc63c9e1b6f496b3ddac"
 }

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "scope": "inbox_ad_notices_phone_handoff_and_unpaid_voucher_copy",
+  "code_commits": [
+    "fab3aac3",
+    "8a71ac2f",
+    "48b98ec2",
+    "ef24c921",
+    "0a5d72be"
+  ],
+  "main_modified": false,
+  "backend_tests": {
+    "passed": 701,
+    "scope": "focused",
+    "global_suite_green": false,
+    "isolated_postgres_run": false
+  },
+  "frontend_tests": {
+    "passed": 78,
+    "typecheck": true,
+    "modified_lint": true,
+    "workspace_build": true,
+    "institution_build": true
+  },
+  "native_evidence": {
+    "ad_card_actual_referral_visible": true,
+    "absent_content_diagnostic": "whatsapp_unsupported_unknown_text0_referral0_error131060",
+    "initial_coexistence_history_available": false,
+    "ad_correction_one": {
+      "time_bogota": "18:04",
+      "state": "sent",
+      "ai_restored": true
+    },
+    "ad_correction_two": {
+      "time_bogota": "18:06",
+      "state": "delivered",
+      "ai_restored": true
+    },
+    "support_paused_service_reply": {
+      "time_bogota": "18:04",
+      "state": "delivered",
+      "new_pdf": false
+    },
+    "phone_handoff": {
+      "enabled": true,
+      "hours": 2,
+      "saved_revision": 43,
+      "reloaded": true,
+      "native_expiry_observed": false
+    },
+    "support_first_installment_adopted": true,
+    "support_original_order_query": "403 recipient_binding_required; renewed existing binding; then 404 operation_not_found",
+    "ad_specialist_selected_without_manual_interest": true,
+    "support_binding_renewed": true,
+    "support_writes_disabled_after_binding": true,
+    "support_first_installment_exact_order_validated": true,
+    "ad_draft_real_endpoint_fix": "native draft identifies Electronics and no longer requests resending; no draft sent",
+    "legacy_outgoing_revoke_label_verified": true,
+    "support_first_installment_adoption": {
+      "existing_order_http": 200,
+      "predecessor_payment_http": 200,
+      "at_utc_reported_by_backend": "2026-12-03T23:42:15.823Z",
+      "journal_preserved": true,
+      "new_emission": false
+    },
+    "support_ai_grant": "temporarily_enabled_for_same_pilot; awaiting_fresh_incoming_request"
+  },
+  "deployment": {
+    "48b98ec2": {
+      "backend_healthy_utc": "2026-12-03T22:57:51Z",
+      "backend_rollout_utc": "2026-12-03T22:57:57Z",
+      "frontend": "success"
+    },
+    "ef24c921": {
+      "backend_healthy_utc": "2026-12-03T23:22:49Z",
+      "backend_rollout_utc": "2026-12-03T23:22:56Z"
+    },
+    "0a5d72be": {
+      "backend_healthy_utc": "2026-12-03T23:41:19Z",
+      "backend_rollout_utc": "2026-12-03T23:41:25Z",
+      "frontend": "new_review_button_observed"
+    }
+  },
+  "safety": {
+    "siie_new_post": 1,
+    "payments": 0,
+    "siie_writes_enabled": false,
+    "siie_general_policy_enabled": false,
+    "gateway_enabled": false,
+    "moodle": false,
+    "production_siie_enabled": false,
+    "prices_changed": false,
+    "model_changes": false,
+    "ddl": false,
+    "siie_post_purpose": "renew_existing_test_binding_only"
+  },
+  "phase_acceptance": {
+    "P25_operations_with_native_case": "22/32",
+    "P25_closures": "2/8",
+    "P26": "0/8"
+  },
+  "note": "Provenance only. No customer data, credentials, CRM memory update or full production acceptance."
+}

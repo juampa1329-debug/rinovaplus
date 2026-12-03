@@ -6,6 +6,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
     "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
@@ -23,6 +25,8 @@ DOCUMENTS = (
     "artifacts/live/siie-api-validation-plan-20261201.json",
 )
 CODE = (
+    "backend/app/institutional/advisor_recovery.py",
+    "backend/tests/test_transport_service_continuity.py",
     "backend/app/institutional/siie_identity.py",
     "backend/app/institutional/financial_guidance.py",
     "frontend/src/institution/Workspace.tsx",

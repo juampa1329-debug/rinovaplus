@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "a70eb0774fd91c5a228a032c6f7be3b9c4430474518fdf9f4ecce34efe1d638d",
+  "graph_sha256": "9c89134d12204561ac9f864fb8fff691c8671badfa8524a6f5a3d3374d36250f",
   "scope_sources": [
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
     "artifacts/live/preicfes-flexible-identity-20261202.json",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
@@ -25,6 +27,8 @@
     "siie_preparation_12",
     "siie_preparation_13",
     "siie_preparation_14",
+    "siie_preparation_15",
+    "siie_preparation_16",
     "siie_preparation_2",
     "siie_preparation_3",
     "siie_preparation_4",

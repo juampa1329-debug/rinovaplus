@@ -1,6 +1,940 @@
 {
   "nodes": [
     {
+      "id": "backend_app_institutional_agents",
+      "label": "agents.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_contextcommand",
+      "label": "ContextCommand",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L37",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "contextwrite",
+      "label": "ContextWrite",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_invalidate",
+      "label": "invalidate()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_expire_requests",
+      "label": "expire_requests()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents",
+      "label": "Agents",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L112",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "agentsservice",
+      "label": "AgentsService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_source_scope",
+      "label": ".source_scope()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L115",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L123",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_catalog",
+      "label": ".catalog()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L130",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_supervision",
+      "label": ".supervision()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L150",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_transaction",
+      "label": ".transaction()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L211",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_check_conversation",
+      "label": ".check_conversation()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L281",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_conversation_state",
+      "label": ".conversation_state()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L291",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_draft_conversation",
+      "label": ".draft_conversation()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L308",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_save_context",
+      "label": ".save_context()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L352",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_reserve",
+      "label": ".reserve()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L360",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_execute_action",
+      "label": ".execute_action()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L383",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_conversation",
+      "label": ".conversation()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L428",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_restore_version",
+      "label": ".restore_version()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L438",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_simulate",
+      "label": ".simulate()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L458",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_agents_execute",
+      "label": ".execute()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L467",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_agents_rationale_1",
+      "label": "Institutional authority and durable human-requested agent inference.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff",
+      "label": "phone_handoff.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_now",
+      "label": "now()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_human_requested",
+      "label": "human_requested()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_pause_state",
+      "label": "pause_state()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_cancel",
+      "label": "cancel()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_observe",
+      "label": "observe()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_resume",
+      "label": "resume()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_worker",
+      "label": "Worker",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L103",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_worker_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L104",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_worker_once",
+      "label": ".once()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L107",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_rationale_1",
+      "label": "Expiring native-advisor pauses. Manual control and financial grants are…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_phone_handoff_rationale_35",
+      "label": "Called only after a fresh native app echo was projected, never our own send.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices",
+      "label": "whatsapp_notices.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_display",
+      "label": "display()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_guidance",
+      "label": "guidance()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_enrich",
+      "label": "enrich()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "label": "diagnostic_code()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_diagnostics",
+      "label": "diagnostics()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L63",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_rationale_1",
+      "label": "Readable transport notices; missing provider content is never reconstructed.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_whatsapp_notices_rationale_47",
+      "label": "Only a closed set of structural facts, never message/referral/error text.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery",
+      "label": "advisor_recovery.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery_eligible",
+      "label": "eligible()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery_candidates",
+      "label": "candidates()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery_proof",
+      "label": "proof()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery_install",
+      "label": "install()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L85",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_advisor_recovery_rationale_1",
+      "label": "Reviewed recovery of a campaign button incorrectly handed off, never an IO…",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals",
+      "label": "sales_referrals.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_sanitize",
+      "label": "sanitize()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_card",
+      "label": "card()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_links",
+      "label": "links()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_origin",
+      "label": "origin()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_rationale_1",
+      "label": "Signed inbound Click-to-WhatsApp attribution; local ad-to-program bindings.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_sales_referrals_rationale_29",
+      "label": "Display only authenticated referral fields; never infer an absent ad.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace",
+      "label": "channel_workspace.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_generic_social_name",
+      "label": "generic_social_name()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_social_avatar_url",
+      "label": "social_avatar_url()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_followup_evidence",
+      "label": "followup_evidence()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_followup_risk",
+      "label": "followup_risk()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace",
+      "label": "Workspace",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L101",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_populate_preview_senders",
+      "label": ".populate_preview_senders()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L104",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_conversation_risk",
+      "label": ".conversation_risk()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L130",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_populate_inbox_risk",
+      "label": ".populate_inbox_risk()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L146",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_social_profile",
+      "label": ".social_profile()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L163",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_apply",
+      "label": ".apply()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L236",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_detail",
+      "label": ".detail()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L409",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_workspace_messages",
+      "label": ".messages()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L466",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_rationale_1",
+      "label": "P4 transport extension of the accepted P3 human workspace.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_workspace_rationale_72",
+      "label": "Read-only fallback for a routed chat without a current assessment.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff",
+      "label": "test_phone_handoff.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_setup",
+      "label": "setup()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_timer",
+      "label": "timer()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L44",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_fresh_phone_response_pauses_and_starts_two_hour_timer",
+      "label": "test_fresh_phone_response_pauses_and_starts_two_hour_timer()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "label": "test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L59",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "label": "test_expiry_uses_last_advisor_response_and_editable_hours()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "label": "test_expiry_never_overrides_later_control_close_suppression_or_human_request()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards",
+      "label": "test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L94",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_manual_control_cancels_deadline_even_without_an_epoch_change",
+      "label": "test_manual_control_cancels_deadline_even_without_an_epoch_change()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L105",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_phone_handoff_test_timer_configuration_defaults_to_two_hours_and_remains_opt_in",
+      "label": "test_timer_configuration_defaults_to_two_hours_and_remains_opt_in()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L111",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity",
+      "label": "test_transport_service_continuity.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_unavailable_attachment_does_not_discard_legible_ad_context",
+      "label": "test_unavailable_attachment_does_not_discard_legible_ad_context()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_revoke_is_a_readable_notice_and_never_starts_a_model_turn",
+      "label": "test_revoke_is_a_readable_notice_and_never_starts_a_model_turn()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy",
+      "label": "test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_new_routes_use_existing_inbox_and_administrative_permissions",
+      "label": "test_new_routes_use_existing_inbox_and_administrative_permissions()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts",
+      "label": "test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_draft_and_automatic_context_share_unavailable_ad_guidance",
+      "label": "test_draft_and_automatic_context_share_unavailable_ad_guidance()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L62",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_ad_origin_uses_verified_exact_event_when_projection_has_no_referral",
+      "label": "test_ad_origin_uses_verified_exact_event_when_projection_has_no_referral()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L76",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf",
+      "label": "test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L101",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_real_human_requests_exceptions_and_negations_do_not_get_paused_service_fallback",
+      "label": "test_real_human_requests_exceptions_and_negations_do_not_get_paused_service_fallback()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L110",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_first_installment_does_not_route_to_early_childhood",
+      "label": "test_first_installment_does_not_route_to_early_childhood()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_closed_service_context_is_scoped_and_has_no_financial_details",
+      "label": "test_closed_service_context_is_scoped_and_has_no_financial_details()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L121",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
+      "label": "test_worker_replies_to_paused_pilot_without_handoff_or_tools()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L140",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_chatadreferral",
+      "label": "ChatAdReferral.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_chatadreferral_adreferral",
+      "label": "AdReferral",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L1",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_chatadreferral_allowed",
+      "label": "allowed()",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_chatadreferral_chatadreferral",
+      "label": "ChatAdReferral()",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_chatadreferral_test",
+      "label": "ChatAdReferral.test.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/ChatAdReferral.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_missingreplies",
+      "label": "MissingReplies.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_missingreplies_candidate",
+      "label": "Candidate",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_missingreplies_missingreplies",
+      "label": "MissingReplies()",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_missingreplies_recovery",
+      "label": "Recovery()",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_agent_catalog",
       "label": "agent_catalog.py",
       "file_type": "code",
@@ -527,7 +1461,7 @@
       "label": "interest()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L49",
+      "source_location": "L50",
       "_callable": true,
       "_origin": "ast"
     },
@@ -536,7 +1470,7 @@
       "label": "ad_catalogue_candidates()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L65",
+      "source_location": "L66",
       "_callable": true,
       "_origin": "ast"
     },
@@ -545,7 +1479,7 @@
       "label": "history()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L98",
+      "source_location": "L99",
       "_callable": true,
       "_origin": "ast"
     },
@@ -554,7 +1488,7 @@
       "label": "catalog_data()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L108",
+      "source_location": "L109",
       "_callable": true,
       "_origin": "ast"
     },
@@ -563,7 +1497,7 @@
       "label": "configure()",
       "file_type": "code",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L116",
+      "source_location": "L117",
       "_callable": true,
       "_origin": "ast"
     },
@@ -576,11 +1510,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_sales_context_rationale_66",
+      "id": "backend_app_institutional_sales_context_rationale_67",
       "label": "Resolve only catalogue labels in an authenticated referral, never its prices.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L66",
+      "source_location": "L67",
       "_origin": "ast"
     },
     {
@@ -614,7 +1548,7 @@
       "label": "request_body()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L338",
+      "source_location": "L342",
       "_callable": true,
       "_origin": "ast"
     },
@@ -623,7 +1557,7 @@
       "label": "parse()",
       "file_type": "code",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L365",
+      "source_location": "L369",
       "_callable": true,
       "_origin": "ast"
     },
@@ -945,7 +1879,7 @@
       "label": "finish()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L496",
+      "source_location": "L497",
       "_callable": true,
       "_origin": "ast"
     },
@@ -954,7 +1888,7 @@
       "label": "Worker",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L542",
+      "source_location": "L543",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -964,7 +1898,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L543",
+      "source_location": "L544",
       "_callable": true,
       "_origin": "ast"
     },
@@ -973,7 +1907,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L547",
+      "source_location": "L548",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1192,7 +2126,7 @@
       "label": "test_conversation_preview_carries_server_candidates_without_fabricating_customer_history()",
       "file_type": "code",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L171",
+      "source_location": "L172",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1463,7 +2397,7 @@
       "label": "event()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L160",
+      "source_location": "L161",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1472,7 +2406,7 @@
       "label": "whatsapp_profile_names()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L175",
+      "source_location": "L176",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1481,7 +2415,7 @@
       "label": "normalize()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L197",
+      "source_location": "L198",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1490,7 +2424,7 @@
       "label": "stage()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L376",
+      "source_location": "L377",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1499,7 +2433,7 @@
       "label": "create_contact()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L389",
+      "source_location": "L390",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1508,7 +2442,7 @@
       "label": "message_time()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L435",
+      "source_location": "L436",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1517,7 +2451,7 @@
       "label": "incoming()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L447",
+      "source_location": "L448",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1526,7 +2460,7 @@
       "label": "delivery()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L638",
+      "source_location": "L642",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1535,7 +2469,7 @@
       "label": "project()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L657",
+      "source_location": "L661",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1544,7 +2478,7 @@
       "label": "EventWorker",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L793",
+      "source_location": "L797",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -1554,7 +2488,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L794",
+      "source_location": "L798",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1563,7 +2497,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L797",
+      "source_location": "L801",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1572,7 +2506,7 @@
       "label": ".project_once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L942",
+      "source_location": "L946",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2647,6 +3581,24 @@
     },
     {
       "id": "contact_lifecycle_0",
+      "label": "INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+      "source_file": "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Anuncios, avisos de WhatsApp y continuidad — 3 de diciembre de 2026\n\n## Alcance y resultados\n\nSe corrigen tres situaciones distintas: referencias de anuncios descartadas al aparecer `unsupported`, avisos de mensajes eliminados y derivaciones a Humano en consultas rutinarias de un piloto financiero desactivado. Se añade el retorno configurable a IA tras una respuesta nueva desde WhatsApp Business. Los datos de programas, precios, fechas, modelos y consentimientos promocionales no se modifican.\n\n### Anuncios y contenido no disponible\n\nEl recibo original autenticado de un caso no contiene texto ni referencia de anuncio; su diagnóstico estructural es `whatsapp_unsupported_unknown_text0_referral0_error131060`. No se reconstruye un anuncio ausente ni se atribuye ese código a una causa no documentada. Ese contacto recibió una aclaración humana del programa identificado por el titular y volvió a IA; el interés comercial quedó guardado sin asignación académica.\n\nUn segundo caso sí conserva título, descripción y enlace del anuncio en el evento autenticado. Su tarjeta ya se observa dentro del chat. Antes, el borrador todavía pedía reenviar el contenido. La resolución comercial recupera la referencia del evento exacto con recibo verificado cuando falta en la proyección ExternalMessage: se observó nativamente el cambio del orientador al especialista de Electrónica, sin guardar interés ni asignar programa. El worker automático y el endpoint real de borradores institucionales tienen recorridos distintos; ambos reciben ahora la orientación sobre el aviso. El borrador utiliza una instrucción enlazada al contexto resuelto en el servidor, sin fabricar un mensaje del aspirante. El texto publicitario identifica el programa; precios y condiciones proceden del catálogo revisado.\n\nLa tarjeta muestra «Anuncio», título, descripción, enlace y miniatura sólo cuando existe una URL HTTPS de un CDN de Meta permitido. No consulta servidores arbitrarios, no inventa imágenes y no expone el identificador de clic al modelo ni al usuario. Una parte no disponible no invalida el texto legible ni la referencia auténtica. Si no existe ningún contexto, la IA pregunta brevemente por el programa en lugar de afirmar que recibió un archivo defectuoso.\n\nLa recuperación inicial de historial no está habilitada actualmente para la cuenta consultada: la UI exige un alta de coexistencia completada en Rinova durante las últimas 24 horas. No se desconectó ni reinscribió el número. Reintentar un webhook no garantiza obtener contenido que no venía en el recibo original.\n\n### Mensajes eliminados\n\n`revoke` se presenta como «Mensaje eliminado por el contacto» en entradas y «Mensaje eliminado» en salidas importadas. La vista previa usa el rótulo neutral. Es una presentación del evento: no borra mensajes históricos ni identifica por inferencia un mensaje original que el proveedor no haya relacionado. Las eliminaciones no generan un turno automático. Se observó nativamente una salida importada todavía con el marcador antiguo y se amplió la corrección para cubrirla.\n\n### Soporte y consultas financieras con el piloto pausado\n\nLos diagnósticos muestran derivaciones solicitadas por el modelo con texto vacío ante consultas de pago y siguiente cuota. No se atribuyen esos tres episodios a un cambio automático causado por una entrada de WhatsApp. La expresión «primera cuota» también podía recuperar Primera Infancia: se excluye ese falso referente sin impedir preguntas explícitas sobre ese programa.\n\nUn contexto cerrado y acotado del mismo trámite permite explicar que el piloto Test está pausado, sin revelar sus datos financieros ni conceder herramientas. Se conserva la derivación cuando la persona pide un asesor o plantea una excepción. La recuperación administrativa sólo prepara una entrada auténtica reciente, del mismo hilo/cuenta/época, ya en IA, con una derivación sin texto y sin efecto financiero anterior; firma la revisión y usa una operación única. No reproduce envíos históricos ni habilita SIIE.\n\nLa recuperación de Soporte produjo una respuesta **Entregada a las 18:04 Bogotá** explicando que el piloto estaba pausado, sin confirmar pago ni generar otro volante. La cita visible apunta a un saludo anterior; esa presentación no demuestra que el mensaje financiero no se haya leído y queda separada del resultado de entrega. No se reenvió otro texto para corregir sólo esa cita.\n\n### Retorno a IA tras respuesta desde el teléfono\n\nEn Ajustes → Inteligencia artificial quedó guardada y recargada la opción de pausar por una salida nativa nueva y volver a IA después de **2 horas desde la última respuesta**. El plazo es editable entre 1 y 168 horas. La opción conserva el valor por defecto desactivado para otras instalaciones; en esta institución quedó activada, revisión 43.\n\nEl temporizador cifrado usa el almacenamiento existente, sin DDL. Sólo una salida nueva de la app, ya proyectada y sin correspondencia con la propia cola de Rinova, puede armarlo. Un eco histórico, duplicado o anterior no lo renueva. Las pausas manuales, cierres, No contactar, una petición de atención humana o un cambio posterior de control impiden la reanudación. Al vencer, sólo prepara una consulta auténtica reciente que todavía no tenga operación; no envía una bienvenida sin petición pendiente. No concede permisos financieros ni reactiva campañas.\n\nEl plazo de dos horas está verificado en UI y en pruebas con reloj controlado. **No se ha observado aún un vencimiento nativo de dos horas**; no se presenta como aceptación real de ese recorrido. Una salida nativa puede provenir de una automatización configurada en WhatsApp Business; el evento no acredita por sí solo quién escribió físicamente.\n\n### Cuota pendiente: devolver el volante existente\n\nLa herramienta de siguiente cuota consulta primero PagoEstado. Con `pending`, `paymentConfirmed=false`, orderId coincidente e importe confirmado cero o ausente, devuelve el PDF de la orden actual, verificando su descriptor. No realiza POST de Volante ni de Plan. Con `partial`, `requires_review`, contrato inconsistente o error de consulta, no avanza de cuota ni afirma un pago. Sólo `paid` confirmado permite intentar la cuota inmediata bajo las guardas vigentes.\n\nLa regresión verifica GET PagoEstado → GET VolantePdf y el mismo orderId/PDF, sin ninguna escritura financiera nueva. Una petición repetida de siguiente cuota no salta la cuota recién emitida que sigue pendiente.\n\nEn el piloto histórico de Soporte, la orden activa conservada era el abono pagado. El PDF de la primera cuota se recuperó aparte por orderId después del rechazo `assignment_changed`, sin adoptar aquella orden ni conciliar el requestId original. Dos lecturas nativas del resultado original devolvieron HTTP403 / `recipient_binding_required` (23:20:42.553 y 23:24:59.190 UTC). Con aprobación puntual del titular se renovó sólo el vínculo por un POST confirmado y se apagaron de nuevo las escrituras. El mismo GET original pasó a HTTP404 / `operation_not_found`; no acredita una orden ni permite repetir el POST.\n\nSe incorpora una recuperación administrativa explícita por orderId para el volante ya existente. Requiere permiso `settings.webhooks.write`, autenticación reciente, revisión, versión vigente, el mismo entorno/remitente y ausencia de efecto incierto. Reconsulta la orden exacta y PagoEstado del predecesor; sólo admite la cuota inmediata de la misma asignación e importe. Conserva intacto el diario original y registra la revisión externa por separado. El caso incierto, sin pago confirmado, con remitente cambiado, cuota saltada o revisión obsoleta no modifica la ficha. No es una herramienta libre del modelo ni cambia el resultado histórico rechazado de SIIE.\n\nLa recuperación nativa confirmó GET de la orden y GET PagoEstado de su predecesor, ambos HTTP200; el servicio completó a las 23:42:15.823 UTC según el backend. La primera cuota existente quedó como orden actual y el diario original se conservó. Se habilitó temporalmente la gestión por IA sólo para ese piloto, con escrituras apagadas, a la espera de una petición nueva desde Soporte. Todavía no se acredita consulta automática del pago de la primera cuota ni devolución nueva del PDF. Referencias nominales y de órdenes permanecen en el anexo local; las pruebas aisladas no se toman como entrega.\n\n## Validación y publicación\n\n- 701 pruebas focalizadas de backend pasan; incluyen contratos HTTP, idempotencia, guardas de Humano, recuperación de órdenes, pagos y continuidad.\n- 78 pruebas de frontend pasan; tipos, lint de archivos modificados y build Workspace completados. Build institucional anterior conservado. Node local 22 frente a 24 declarado y usado por Coolify; advertencia histórica del tamaño de bundle.\n- Ruff E9/F63/F7/F82 y diff sin errores de espacios. La traducción de la nueva consulta SQL se valida con el parser PostgreSQL; no se ejecutó una base PostgreSQL aislada.\n- No se declara suite global verde: sigue documentada la comparación extensa que devuelve contexto 413.\n- Commits publicados: `fab3aac3`, `8a71ac2f`, `48b98ec2`, `ef24c921` y `0a5d72be`, ramas de trabajo y deploy, main intacta. Ver el artefacto para los cortes nativos de despliegue y verificaciones finales.\n\n## Pendientes y guardas conservadas\n\nFalta una petición nueva de Soporte para verificar nativamente PagoEstado de su primera cuota y devolución del mismo PDF por IA; también falta observar un vencimiento nativo del temporizador. La recuperación administrativa por consultas ya se observó en UI y logs. La renovación puntual del vínculo usó escrituras Test temporalmente y se volvieron a apagar; no se habilitaron política general, pasarela, Moodle ni Producción. Se conserva P25 en **22/32 operaciones con algún caso nativo y 2/8 cierres**, P26 en **0/8**. Ni este informe ni el grafo actualizan la memoria privada del CRM o acreditan aceptación productiva de SIIE.\n\nPersisten avisos de consultas de base de datos lentas en rutas listing/anchor/eligible_job. No se modificaron límites, índices ni infraestructura dentro de esta corrección. La investigación de rendimiento conserva su fase y requiere medición específica. No se enviaron correos ni se programaron apagados históricos.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_1",
+      "label": "inbox-ad-notices-phone-handoff-20261203.json",
+      "source_file": "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"schema_version\": 1,\n  \"date\": \"2026-12-03\",\n  \"scope\": \"inbox_ad_notices_phone_handoff_and_unpaid_voucher_copy\",\n  \"code_commits\": [\n    \"fab3aac3\",\n    \"8a71ac2f\",\n    \"48b98ec2\",\n    \"ef24c921\",\n    \"0a5d72be\"\n  ],\n  \"main_modified\": false,\n  \"backend_tests\": {\n    \"passed\": 701,\n    \"scope\": \"focused\",\n    \"global_suite_green\": false,\n    \"isolated_postgres_run\": false\n  },\n  \"frontend_tests\": {\n    \"passed\": 78,\n    \"typecheck\": true,\n    \"modified_lint\": true,\n    \"workspace_build\": true,\n    \"institution_build\": true\n  },\n  \"native_evidence\": {\n    \"ad_card_actual_referral_visible\": true,\n    \"absent_content_diagnostic\": \"whatsapp_unsupported_unknown_text0_referral0_error131060\",\n    \"initial_coexistence_history_available\": false,\n    \"ad_correction_one\": {\n      \"time_bogota\": \"18:04\",\n      \"state\": \"sent\",\n      \"ai_restored\": true\n    },\n    \"ad_correction_two\": {\n      \"time_bogota\": \"18:06\",\n      \"state\": \"delivered\",\n      \"ai_restored\": true\n    },\n    \"support_paused_service_reply\": {\n      \"time_bogota\": \"18:04\",\n      \"state\": \"delivered\",\n      \"new_pdf\": false\n    },\n    \"phone_handoff\": {\n      \"enabled\": true,\n      \"hours\": 2,\n      \"saved_revision\": 43,\n      \"reloaded\": true,\n      \"native_expiry_observed\": false\n    },\n    \"support_first_installment_adopted\": true,\n    \"support_original_order_query\": \"403 recipient_binding_required; renewed existing binding; then 404 operation_not_found\",\n    \"ad_specialist_selected_without_manual_interest\": true,\n    \"support_binding_renewed\": true,\n    \"support_writes_disabled_after_binding\": true,\n    \"support_first_installment_exact_order_validated\": true,\n    \"ad_draft_real_endpoint_fix\": \"native draft identifies Electronics and no longer requests resending; no draft sent\",\n    \"legacy_outgoing_revoke_label_verified\": true,\n    \"support_first_installment_adoption\": {\n      \"existing_order_http\": 200,\n      \"predecessor_payment_http\": 200,\n      \"at_utc_reported_by_backend\": \"2026-12-03T23:42:15.823Z\",\n      \"journal_preserved\": true,\n      \"new_emission\": false\n    },\n    \"support_ai_grant\": \"temporarily_enabled_for_same_pilot; awaiting_fresh_incoming_request\"\n  },\n  \"deployment\": {\n    \"48b98ec2\": {\n      \"backend_healthy_utc\": \"2026-12-03T22:57:51Z\",\n      \"backend_rollout_utc\": \"2026-12-03T22:57:57Z\",\n      \"frontend\": \"success\"\n    },\n    \"ef24c921\": {\n      \"backend_healthy_utc\": \"2026-12-03T23:22:49Z\",\n      \"backend_rollout_utc\": \"2026-12-03T23:22:56Z\"\n    },\n    \"0a5d72be\": {\n      \"backend_healthy_utc\": \"2026-12-03T23:41:19Z\",\n      \"backend_rollout_utc\": \"2026-12-03T23:41:25Z\",\n      \"frontend\": \"new_review_button_observed\"\n    }\n  },\n  \"safety\": {\n    \"siie_new_post\": 1,\n    \"payments\": 0,\n    \"siie_writes_enabled\": false,\n    \"siie_general_policy_enabled\": false,\n    \"gateway_enabled\": false,\n    \"moodle\": false,\n    \"production_siie_enabled\": false,\n    \"prices_changed\": false,\n    \"model_changes\": false,\n    \"ddl\": false,\n    \"siie_post_purpose\": \"renew_existing_test_binding_only\"\n  },\n  \"phase_acceptance\": {\n    \"P25_operations_with_native_case\": \"22/32\",\n    \"P25_closures\": \"2/8\",\n    \"P26\": \"0/8\"\n  },\n  \"note\": \"Provenance only. No customer data, credentials, CRM memory update or full production acceptance.\"\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_2",
       "label": "PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
       "source_file": "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
       "source_location": "Documento completo",
@@ -2655,7 +3607,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_1",
+      "id": "contact_lifecycle_3",
       "label": "program-days-price-verification-20261202.json",
       "source_file": "artifacts/live/program-days-price-verification-20261202.json",
       "source_location": "Documento completo",
@@ -2664,7 +3616,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_2",
+      "id": "contact_lifecycle_4",
       "label": "SERVICE_REENTRY_PRICES_20261202.md",
       "source_file": "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
       "source_location": "Documento completo",
@@ -2673,7 +3625,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_3",
+      "id": "contact_lifecycle_5",
       "label": "service-reentry-prices-20261202.json",
       "source_file": "artifacts/live/service-reentry-prices-20261202.json",
       "source_location": "Documento completo",
@@ -2682,7 +3634,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_4",
+      "id": "contact_lifecycle_6",
       "label": "CONTACT_LIFECYCLE_20261202.md",
       "source_file": "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
       "source_location": "Documento completo",
@@ -2691,7 +3643,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_5",
+      "id": "contact_lifecycle_7",
       "label": "contact-lifecycle-20261202.json",
       "source_file": "artifacts/live/contact-lifecycle-20261202.json",
       "source_location": "Documento completo",
@@ -2701,6 +3653,1661 @@
     }
   ],
   "edges": [
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agent_catalog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agents_contextcommand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_contextcommand",
+      "target": "contextwrite",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agents_invalidate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agents_expire_requests",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agents_agents",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "agentsservice",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_source_scope",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_catalog",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_supervision",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_check_conversation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L281",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_conversation_state",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L291",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_draft_conversation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_save_context",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L352",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_reserve",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L360",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_execute_action",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L383",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_conversation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L428",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_restore_version",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L438",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_simulate",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L458",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L467",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_invalidate",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_expire_requests",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_catalog",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_supervision",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_supervision",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_transaction",
+      "target": "backend_app_institutional_agents_invalidate",
+      "relation": "indirect_call",
+      "context": "assignment",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_transaction",
+      "target": "backend_app_institutional_agents_agents_check_conversation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L278",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_check_conversation",
+      "target": "backend_app_institutional_agents_agents_conversation_state",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L282",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_draft_conversation",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L309",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_draft_conversation",
+      "target": "backend_app_institutional_agents_agents_conversation_state",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_draft_conversation",
+      "target": "backend_app_institutional_agents_agents_simulate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L343",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_save_context",
+      "target": "backend_app_institutional_agents_contextcommand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L355",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_reserve",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L364",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_execute_action",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L391",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_restore_version",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L439",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_simulate",
+      "target": "backend_app_institutional_agents_agents",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L463",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_simulate",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L465",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_execute",
+      "target": "backend_app_institutional_agents_agents_simulate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L469",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_execute",
+      "target": "backend_app_institutional_agents_agents_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L476",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_execute",
+      "target": "backend_app_institutional_agents_expire_requests",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L477",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_execute",
+      "target": "backend_app_institutional_agents_agents_check_conversation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L580",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_rationale_1",
+      "target": "backend_app_institutional_agents",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_now",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_human_requested",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_pause_state",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_resume",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff_worker",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_worker",
+      "target": "backend_app_institutional_phone_handoff_worker_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_worker",
+      "target": "backend_app_institutional_phone_handoff_worker_once",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_observe",
+      "target": "backend_app_institutional_phone_handoff_now",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_observe",
+      "target": "backend_app_institutional_phone_handoff_pause_state",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_phone_handoff_now",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_phone_handoff_pause_state",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_phone_handoff_human_requested",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_worker_once",
+      "target": "backend_app_institutional_phone_handoff_resume",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_rationale_1",
+      "target": "backend_app_institutional_phone_handoff",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_rationale_35",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_whatsapp_notices_display",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_whatsapp_notices_guidance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_whatsapp_notices_diagnostics",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_enrich",
+      "target": "backend_app_institutional_whatsapp_notices_guidance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_diagnostics",
+      "target": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_rationale_1",
+      "target": "backend_app_institutional_whatsapp_notices",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_rationale_47",
+      "target": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_advisor_recovery_eligible",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_advisor_recovery_candidates",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_advisor_recovery_proof",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_advisor_recovery_install",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_candidates",
+      "target": "backend_app_institutional_advisor_recovery_eligible",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_rationale_1",
+      "target": "backend_app_institutional_advisor_recovery",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals",
+      "target": "backend_app_institutional_sales_referrals_links",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals",
+      "target": "backend_app_institutional_sales_referrals_origin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals_card",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals_origin",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals_origin",
+      "target": "backend_app_institutional_sales_referrals_links",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals_rationale_1",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_referrals_rationale_29",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_referrals.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_outbox",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_workspace",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_workspace_generic_social_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_workspace_social_avatar_url",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_workspace_followup_evidence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_workspace_followup_risk",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "parent",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_populate_preview_senders",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_conversation_risk",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_populate_inbox_risk",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L146",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_social_profile",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_apply",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_detail",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L409",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_channel_workspace_workspace_messages",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L466",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_conversation_risk",
+      "target": "backend_app_institutional_channel_workspace_followup_evidence",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_conversation_risk",
+      "target": "backend_app_institutional_channel_workspace_followup_risk",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_populate_inbox_risk",
+      "target": "backend_app_institutional_channel_workspace_followup_evidence",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_populate_inbox_risk",
+      "target": "backend_app_institutional_channel_workspace_followup_risk",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_social_profile",
+      "target": "backend_app_institutional_channel_workspace_social_avatar_url",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_social_profile",
+      "target": "backend_app_institutional_channel_workspace_generic_social_name",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L228",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_rationale_1",
+      "target": "backend_app_institutional_channel_workspace",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_rationale_72",
+      "target": "backend_app_institutional_channel_workspace_followup_risk",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_fresh_phone_response_pauses_and_starts_two_hour_timer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "target": "backend_tests_test_phone_handoff_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "target": "backend_tests_test_phone_handoff_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "target": "backend_tests_test_phone_handoff_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_manual_control_cancels_deadline_even_without_an_epoch_change",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_tests_test_phone_handoff_test_timer_configuration_defaults_to_two_hours_and_remains_opt_in",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_fresh_phone_response_pauses_and_starts_two_hour_timer",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_manual_control_cancels_deadline_even_without_an_epoch_change",
+      "target": "backend_tests_test_phone_handoff_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_manual_control_cancels_deadline_even_without_an_epoch_change",
+      "target": "backend_tests_test_phone_handoff_timer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_unavailable_attachment_does_not_discard_legible_ad_context",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_unavailable_attachment_does_not_discard_legible_ad_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_revoke_is_a_readable_notice_and_never_starts_a_model_turn",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_new_routes_use_existing_inbox_and_administrative_permissions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_draft_and_automatic_context_share_unavailable_ad_guidance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_ad_origin_uses_verified_exact_event_when_projection_has_no_referral",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_real_human_requests_exceptions_and_negations_do_not_get_paused_service_fallback",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_real_human_requests_exceptions_and_negations_do_not_get_paused_service_fallback",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_first_installment_does_not_route_to_early_childhood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_closed_service_context_is_scoped_and_has_no_financial_details",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_closed_service_context_is_scoped_and_has_no_financial_details",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
+      "target": "backend_tests_test_transport_service_continuity_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L138",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_transport_service_continuity.py",
+          "source_location": "L139",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 2
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral",
+      "target": "frontend_src_institution_chatadreferral_adreferral",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral",
+      "target": "frontend_src_institution_chatadreferral_allowed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral",
+      "target": "frontend_src_institution_chatadreferral_chatadreferral",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral_chatadreferral",
+      "target": "frontend_src_institution_chatadreferral_allowed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral_test",
+      "target": "frontend_src_institution_chatadreferral",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_chatadreferral_test",
+      "target": "frontend_src_institution_chatadreferral_chatadreferral",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChatAdReferral.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_missingreplies_candidate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_missingreplies_missingreplies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_missingreplies_recovery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_agent_catalog",
       "target": "backend_app_institutional_agent_catalog_normalized",
@@ -3665,7 +6272,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3675,7 +6282,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L65",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3685,7 +6292,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3695,7 +6302,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L108",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3705,7 +6312,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L116",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3716,7 +6323,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3731,12 +6338,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_sales_context_rationale_66",
+      "source": "backend_app_institutional_sales_context_rationale_67",
       "target": "backend_app_institutional_sales_context_ad_catalogue_candidates",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L66",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3788,7 +6395,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L338",
+      "source_location": "L342",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3798,7 +6405,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
-      "source_location": "L365",
+      "source_location": "L369",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4216,7 +6823,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L496",
+      "source_location": "L497",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4226,7 +6833,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L542",
+      "source_location": "L543",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4236,7 +6843,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L543",
+      "source_location": "L544",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4246,7 +6853,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L547",
+      "source_location": "L548",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4334,7 +6941,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L570",
+      "source_location": "L571",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4345,7 +6952,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L599",
+      "source_location": "L600",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4356,7 +6963,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L602",
+      "source_location": "L603",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4367,7 +6974,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L667",
+      "source_location": "L668",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4378,7 +6985,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1098",
+      "source_location": "L1107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4748,12 +7355,23 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
+      "target": "backend_tests_test_current_interest_prices_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L171",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_current_interest_prices",
       "target": "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_current_interest_prices.py",
-      "source_location": "L171",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5144,6 +7762,17 @@
     },
     {
       "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
       "target": "backend_app_institutional_channel_events_valid_external",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -5188,7 +7817,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L160",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5198,7 +7827,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L175",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5208,7 +7837,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L197",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5218,7 +7847,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L376",
+      "source_location": "L377",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5228,7 +7857,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L389",
+      "source_location": "L390",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5238,7 +7867,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L435",
+      "source_location": "L436",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5248,7 +7877,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L447",
+      "source_location": "L448",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5258,7 +7887,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L638",
+      "source_location": "L642",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5268,7 +7897,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L657",
+      "source_location": "L661",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5278,7 +7907,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L793",
+      "source_location": "L797",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5288,7 +7917,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L794",
+      "source_location": "L798",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5298,7 +7927,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L797",
+      "source_location": "L801",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5308,7 +7937,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L942",
+      "source_location": "L946",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5341,7 +7970,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L167",
+      "source_location": "L168",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5352,7 +7981,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L170",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5363,7 +7992,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L183",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5374,7 +8003,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L207",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5385,7 +8014,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L255",
+      "source_location": "L256",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5396,7 +8025,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L263",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5407,7 +8036,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L268",
+      "source_location": "L269",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5418,7 +8047,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L391",
+      "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5429,7 +8058,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L448",
+      "source_location": "L449",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5440,7 +8069,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L462",
+      "source_location": "L463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5451,7 +8080,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L486",
+      "source_location": "L487",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5462,7 +8091,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L604",
+      "source_location": "L608",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5473,7 +8102,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L666",
+      "source_location": "L670",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5484,7 +8113,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L705",
+      "source_location": "L709",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5495,7 +8124,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L757",
+      "source_location": "L761",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5506,7 +8135,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L823",
+      "source_location": "L827",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5517,7 +8146,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L840",
+      "source_location": "L844",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5528,7 +8157,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L948",
+      "source_location": "L952",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5539,7 +8168,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L981",
+      "source_location": "L985",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7735,6 +10364,204 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_sales_context_configure",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents",
+      "target": "backend_app_institutional_whatsapp_notices_guidance",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L340",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_contact_preference_blocked",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_whatsapp_gemini_schedule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_whatsapp_gemini_schedule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_outbox_enqueue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_workspace_workspace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_whatsapp_notices_display",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L239",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_agents_invalidate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L374",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L592",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_ad_program_continuity",
       "target": "backend_app_institutional_agent_catalog_verify_price_context",
       "relation": "imports",
@@ -7845,6 +10672,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_sales_referrals_origin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_grounded_replies",
       "target": "backend_app_institutional_agent_catalog_catalog",
       "relation": "imports",
@@ -7863,6 +10701,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L336",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8055,12 +10904,23 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L422",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
       "target": "backend_app_institutional_channel_outbox_enqueue",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1012",
+      "source_location": "L1021",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8110,12 +10970,23 @@
     },
     {
       "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
       "target": "backend_app_institutional_contact_lifecycle_retired_identity",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L463",
+      "source_location": "L464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8126,7 +10997,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L480",
+      "source_location": "L481",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8137,7 +11008,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L480",
+      "source_location": "L481",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8148,7 +11019,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L602",
+      "source_location": "L603",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_phone_handoff_human_requested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L605",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L605",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8159,7 +11052,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L613",
+      "source_location": "L617",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8170,7 +11063,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L615",
+      "source_location": "L619",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8181,7 +11074,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L663",
+      "source_location": "L667",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8264,6 +11157,17 @@
     },
     {
       "source": "backend_app_institutional_meta_history",
+      "target": "backend_app_institutional_channel_workspace_generic_social_name",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_meta_history",
       "target": "backend_app_institutional_agent_catalog_catalog",
       "relation": "imports",
       "context": "import",
@@ -8296,6 +11200,116 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_phone_handoff",
+      "target": "backend_app_institutional_siie_records",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_app_institutional_phone_handoff",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_app_institutional_contact_preference",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_app_institutional_whatsapp_gemini",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff",
+      "target": "backend_app_institutional_workspace",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_channel_events",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_sales_context",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_whatsapp_notices",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_grounded_replies",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_ad_program_continuity",
       "target": "backend_app_institutional_sales_context",
       "relation": "imports_from",
@@ -8303,6 +11317,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_ad_program_continuity.py",
       "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8450,6 +11475,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_app_institutional_sales_referrals",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_app_institutional_agents",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_contact_lifecycle",
       "target": "backend_app_institutional_siie_records",
       "relation": "imports_from",
@@ -8523,6 +11570,105 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_contact_preference_blocked",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_whatsapp_gemini_schedule",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_notices_diagnostics",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_notices.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_install",
+      "target": "backend_app_institutional_whatsapp_gemini_source",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_install",
+      "target": "backend_app_institutional_whatsapp_gemini_schedule",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8643,7 +11789,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8654,7 +11800,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8665,7 +11811,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8676,7 +11822,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8687,7 +11833,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L109",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8698,7 +11844,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L124",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_sales_referrals_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8721,6 +11878,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
       "source_location": "L281",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies_context",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L338",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8868,6 +12036,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L424",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_current_interest_prices_test_generic_first_step_in_campaign_is_not_a_preschool_program_reference",
       "target": "backend_app_institutional_sales_context_matches",
       "relation": "calls",
@@ -8929,7 +12108,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L464",
+      "source_location": "L465",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8940,7 +12119,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L482",
+      "source_location": "L483",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8951,7 +12130,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L482",
+      "source_location": "L483",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_sales_referrals_sanitize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L565",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8962,7 +12152,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L603",
+      "source_location": "L604",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_phone_handoff_human_requested",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L606",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L607",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8973,7 +12185,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L614",
+      "source_location": "L618",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8984,7 +12196,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L664",
+      "source_location": "L668",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9055,6 +12267,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_meta_history_project",
+      "target": "backend_app_institutional_channel_workspace_generic_social_name",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/meta_history.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_meta_history_install",
       "target": "backend_app_institutional_agent_catalog_catalog",
       "relation": "calls",
@@ -9088,6 +12311,36 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_agents_contextcommand",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L11",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L11",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace",
+      "target": "backend_app_institutional_workspace_workspace",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L20",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_meta_history_sync",
       "target": "backend_app_institutional_agent_catalog_catalog",
       "relation": "uses",
@@ -9095,6 +12348,150 @@
       "source_file": "backend/app/institutional/meta_history.py",
       "source_location": "L353",
       "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_init",
+      "target": "backend_app_institutional_agent_catalog_catalog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_supervision",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L155",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_transaction",
+      "target": "backend_app_institutional_channel_events_event",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_transaction",
+      "target": "backend_tests_test_ad_program_continuity_selection",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_draft_conversation",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L322",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_agents_agents_draft_conversation",
+      "target": "backend_app_institutional_whatsapp_notices_guidance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/agents.py",
+      "source_location": "L342",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_populate_preview_senders",
+      "target": "backend_app_institutional_whatsapp_notices_display",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_apply",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L240",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_apply",
+      "target": "backend_app_institutional_channel_outbox_enqueue",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L278",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_apply",
+      "target": "backend_app_institutional_agents_invalidate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L376",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_messages",
+      "target": "backend_app_institutional_sales_referrals_card",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L593",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_messages",
+      "target": "backend_app_institutional_whatsapp_notices_display",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L621",
+      "weight": 1.0,
       "_origin": "ast"
     },
     {
@@ -9146,18 +12543,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_service_resumption_resume_pending",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/service_resumption.py",
-      "source_location": "L149",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_sales_context_history",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -9165,7 +12550,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9177,7 +12562,31 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L110",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_agents_agents_conversation",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9189,7 +12598,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L120",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9214,18 +12623,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/automatic_optout.py",
       "source_location": "L54",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_automatic_optout_reconciler_once",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/automatic_optout.py",
-      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9351,25 +12748,13 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L549",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_whatsapp_gemini_worker_once",
       "target": "backend_app_institutional_channel_events_incoming",
       "relation": "indirect_call",
       "context": "argument",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L752",
+      "source_location": "L753",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9381,7 +12766,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L802",
+      "source_location": "L803",
       "weight": 1.0,
       "_origin": "ast",
       "parallel_assertions": [
@@ -9391,7 +12776,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L802",
+          "source_location": "L803",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -9401,7 +12786,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L806",
+          "source_location": "L807",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -9416,7 +12801,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1030",
+      "source_location": "L1039",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9441,6 +12826,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_service_resumption.py",
       "source_location": "L180",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_current_interest_prices_test_conversation_preview_carries_server_candidates_without_fabricating_customer_history",
+      "target": "backend_app_institutional_agents_agents_simulate",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9476,7 +12873,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L617",
+      "source_location": "L621",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L639",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9488,7 +12897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L726",
+      "source_location": "L730",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9500,19 +12909,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L745",
+      "source_location": "L749",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_eventworker_once",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "source": "backend_app_institutional_channel_events_project",
+      "target": "backend_app_institutional_phone_handoff_observe",
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L798",
+      "source_location": "L783",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9524,19 +12933,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L868",
+      "source_location": "L872",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_events_eventworker_project_once",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
+      "source": "backend_app_institutional_channel_outbox_ready",
+      "target": "backend_app_institutional_advisor_recovery_eligible",
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_events.py",
-      "source_location": "L943",
+      "source_file": "backend/app/institutional/channel_outbox.py",
+      "source_location": "L311",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9553,30 +12962,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_channel_outbox_dispatcher_frontier",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_outbox.py",
-      "source_location": "L540",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_channel_outbox_dispatcher_once",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/channel_outbox.py",
-      "source_location": "L580",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_app_institutional_channel_outbox_dispatcher_once",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -9585,6 +12970,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_outbox.py",
       "source_location": "L585",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_outbox_dispatcher_once",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_outbox.py",
+      "source_location": "L932",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9609,18 +13006,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/meta_history.py",
       "source_location": "L114",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_meta_history_private_accepted",
-      "target": "backend_app_institutional_workspace_workspace_transaction",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/meta_history.py",
-      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9693,6 +13078,234 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_cancel",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_cancel",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_observe",
+      "target": "backend_app_institutional_siie_records_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_observe",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_phone_handoff_resume",
+      "target": "backend_app_institutional_siie_records_put",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/phone_handoff.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_fresh_phone_response_pauses_and_starts_two_hour_timer",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_old_echoes_manual_pauses_and_disabled_policy_never_arm_timer",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_uses_last_advisor_response_and_editable_hours",
+      "target": "backend_app_institutional_phone_handoff_resume",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_never_overrides_later_control_close_suppression_or_human_request",
+      "target": "backend_app_institutional_phone_handoff_resume",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_expiry_only_schedules_authentic_unanswered_input_through_existing_guards",
+      "target": "backend_app_institutional_phone_handoff_resume",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_phone_handoff_test_manual_control_cancels_deadline_even_without_an_epoch_change",
+      "target": "backend_app_institutional_phone_handoff_cancel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_phone_handoff.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_unavailable_attachment_does_not_discard_legible_ad_context",
+      "target": "backend_app_institutional_whatsapp_notices_enrich",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_revoke_is_a_readable_notice_and_never_starts_a_model_turn",
+      "target": "backend_app_institutional_whatsapp_notices_display",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_revoke_is_a_readable_notice_and_never_starts_a_model_turn",
+      "target": "backend_app_institutional_channel_events_replyable_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_revoke_is_a_readable_notice_and_never_starts_a_model_turn",
+      "target": "backend_app_institutional_channel_events_bounded_provider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy",
+      "target": "backend_app_institutional_whatsapp_notices_diagnostic_code",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_draft_and_automatic_context_share_unavailable_ad_guidance",
+      "target": "backend_app_institutional_grounded_replies_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_ad_origin_uses_verified_exact_event_when_projection_has_no_referral",
+      "target": "backend_app_institutional_sales_referrals_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_transport_service_continuity_test_first_installment_does_not_route_to_early_childhood",
+      "target": "backend_app_institutional_sales_context_matches",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_transport_service_continuity.py",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },

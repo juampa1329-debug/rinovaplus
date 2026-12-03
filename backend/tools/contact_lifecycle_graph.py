@@ -5,6 +5,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
     "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
@@ -13,6 +15,17 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/agents.py",
+    "backend/app/institutional/phone_handoff.py",
+    "backend/app/institutional/whatsapp_notices.py",
+    "backend/app/institutional/advisor_recovery.py",
+    "backend/app/institutional/sales_referrals.py",
+    "backend/app/institutional/channel_workspace.py",
+    "backend/tests/test_phone_handoff.py",
+    "backend/tests/test_transport_service_continuity.py",
+    "frontend/src/institution/ChatAdReferral.tsx",
+    "frontend/src/institution/ChatAdReferral.test.tsx",
+    "frontend/src/institution/MissingReplies.tsx",
     "backend/app/institutional/agent_catalog.py",
     "backend/app/institutional/cbn_profile.py",
     "backend/tests/test_ad_program_continuity.py",

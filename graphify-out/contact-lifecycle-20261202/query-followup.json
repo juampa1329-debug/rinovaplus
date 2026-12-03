@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "a4edb74299d772fc51340ab7a7ce9ce79b23c701917bdb4678ce993c86f12871",
+  "graph_sha256": "145eba133e081cb7d9bbbe0b94df18b2b33e3add6aeab95d2d8c46623f335822",
   "scope_sources": [
+    "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
+    "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
     "artifacts/live/program-days-price-verification-20261202.json",
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
@@ -14,7 +16,9 @@
     "contact_lifecycle_2",
     "contact_lifecycle_3",
     "contact_lifecycle_4",
-    "contact_lifecycle_5"
+    "contact_lifecycle_5",
+    "contact_lifecycle_6",
+    "contact_lifecycle_7"
   ],
   "complete": true,
   "note": "Provenance only; not CRM memory or proof of live deletion."
