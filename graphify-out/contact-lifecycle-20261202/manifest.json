@@ -135,13 +135,13 @@
     "semantic_hash": "4ba37417034e69e8ad38ce112311285a"
   },
   "artifacts/live/program-days-price-verification-20261202.json": {
-    "mtime": 1796270064.714699,
-    "ast_hash": "c796012bada1ea3e74f24d47d2d17735",
-    "semantic_hash": "c796012bada1ea3e74f24d47d2d17735"
+    "mtime": 1796270813.9321852,
+    "ast_hash": "856c3026d27e1b093180c220549f6ec0",
+    "semantic_hash": "856c3026d27e1b093180c220549f6ec0"
   },
   "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md": {
-    "mtime": 1796270064.2440155,
-    "ast_hash": "c9848cc2e2bb7c0c2f5d1090befdb6a6",
-    "semantic_hash": "c9848cc2e2bb7c0c2f5d1090befdb6a6"
+    "mtime": 1796270813.9321852,
+    "ast_hash": "165461ecb6b0720bc7d2d3c3648b2739",
+    "semantic_hash": "165461ecb6b0720bc7d2d3c3648b2739"
   }
 }

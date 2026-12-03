@@ -8,8 +8,8 @@
       "kind": "semantic"
     },
     "artifacts/live/program-days-price-verification-20261202.json": {
-      "sha256": "956c139e3be3d46d2e27946c2d77b2b43bd413e1c82c07ecbd3aaa7dc19601a3",
-      "lines": 51,
+      "sha256": "6bebb852e45e9c51e2c52a309341ef90b3c53f3d2672057927b583297d64798f",
+      "lines": 71,
       "kind": "semantic"
     },
     "artifacts/live/service-reentry-prices-20261202.json": {
@@ -123,8 +123,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md": {
-      "sha256": "c6c5530cdbe2cdf0faf711752c894e470c1a8fb1ebfe66ebf64066f95a9b4034",
-      "lines": 35,
+      "sha256": "42a67e67d61eca3166c6745d2bbb7c0d8bad794098c8801fa5d287afba598bc5",
+      "lines": 47,
       "kind": "semantic"
     },
     "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md": {
@@ -133,7 +133,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "97b15f37647946a61f072f69af59156ccdcdac308b1d04459c93975ef94c1683",
+      "sha256": "a1f973f1dd1d8b03366f7cc0705fb94fd87da6f8e35ac919712df92b725e0aee",
       "lines": 76,
       "kind": "build_input"
     },
@@ -196,7 +196,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "024dfba817e9fe66a9c6ed4bb7a2d6bb9ab3a47f6d05307b5dc523f467e09f10",
+  "input_fingerprint": "2f1b527d568de208880e3f8eb59d3c9398e6436a8326b54a2ed0e520dfb3e737",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_whatsapp_gemini_worker_once",
@@ -213,12 +213,12 @@
       ]
     }
   ],
-  "graph_sha256": "3e80116b50de23c6d5628ed1a6c2aa7d9da7cbd99e14205027d213e1f6bb158f",
+  "graph_sha256": "a4edb74299d772fc51340ab7a7ce9ce79b23c701917bdb4678ce993c86f12871",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "f4aac77fc7ca8270679601d0a29109c26d1fe6b72cdb5cb7fc83283a92df735b"
+  "query_sha256": "0eb1c59133fe9e17997fc87c647088c584af20fb29fc7651869293f98a596700"
 }

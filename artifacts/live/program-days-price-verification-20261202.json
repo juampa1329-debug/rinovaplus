@@ -37,14 +37,34 @@
     "full_suite_green": false,
     "external_calls_in_tests": 0,
     "new_frontend_changes": false,
-    "publication": "066cb4c2_deployed_headline_priority_adjustment_pending",
+    "publication": "70b42543_deployed",
     "first_backend_healthy_utc": "2026-12-03T03:48:19Z",
     "first_backend_rollout_utc": "2026-12-03T03:48:26Z",
     "first_native_preview_sources": 19,
-    "first_native_preview_programs": ["ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN", "LOGISTICA PORTUARIA Y MARITIMA"],
-    "native_postdeploy_preview": "headline_priority_adjustment_pending"
+    "first_native_preview_programs": [
+      "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN",
+      "LOGISTICA PORTUARIA Y MARITIMA"
+    ],
+    "native_postdeploy_preview": "confirmed_context_and_financial_amounts",
+    "backend_deployment_id": "kdlj1jfcrxtyvtjbehqzbahu",
+    "backend_healthy_utc": "2026-12-03T03:56:15Z",
+    "backend_rollout_utc": "2026-12-03T03:56:22Z",
+    "generic_question_sources_after": 18,
+    "program_profiles_after": [
+      "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN"
+    ],
+    "native_specialist_version": 1,
+    "paid_preview_generations": 1,
+    "same_attempt_completed_later_without_retry": true,
+    "preview_sent_to_customer": false,
+    "commercial_wording_review_pending": true,
+    "supervision_state_label_review_pending": true
   },
-  "phases_unchanged": {"P25_observed_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
+  "phases_unchanged": {
+    "P25_observed_operations": "22/32",
+    "P25_closures": "2/8",
+    "P26": "0/8"
+  },
   "siie_post_calls": 0,
   "payments": 0,
   "graph_scope": "offline_provenance_not_crm_memory"

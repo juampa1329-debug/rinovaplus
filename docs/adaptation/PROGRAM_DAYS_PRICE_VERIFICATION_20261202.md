@@ -1,3 +1,15 @@
+## Cierre publicado y comprobación nativa final
+
+`70b42543` publicado en las ramas de trabajo y despliegue, sin modificar main. Backend `kdlj1jfcrxtyvtjbehqzbahu`: Finished, healthy03Dic03:56:15UTC y rollout03:56:22 (2Dic22:56:15/22:56:22Bogotá). Se pulsó Redeploy una vez para cada uno de los dos commits de código; no se repitió una publicación incierta.
+
+Después de recargar el mismo chat, el supervisor pasó del orientador general al especialista **ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN ·26, versión1**. La pregunta genérica original recuperó18fuentes con una sola ficha de programa, Aduanas. No se escribió un interés CRM, no se creó vínculo manual del anuncio ni se reasignó una matrícula para conseguirlo.
+
+Se hizo una generación de borrador, sin envío. El mismo intento mostró primero aviso de posible consumo y después entregó el texto; no se inició otra generación. El borrador informa correctamente 1.374.500 contado, 365.000+3×365.000=1.460.000 y 688.000+3×253.000=1.447.000, vigencia17Dic2026 y fechas8Mar/12Abr/11May2027. Esto acredita recuperación y uso de cifras en una vista previa, no un nuevo turno automático entregado al cliente. La autorización local de consumo quedó desmarcada y el chat sigue en IA.
+
+El borrador contiene la frase comercial «aseguras tu ingreso con el abono inicial», que es demasiado categórica para una matrícula no corroborada. No se envió; permanece como punto de revisión comercial de P22, sin convertir una afirmación del modelo en hecho institucional. Supervisión mostró «Estado no disponible / Sin incidencia registrada» para ese intento, aunque después hubo texto: pendiente de presentación operativa de P24. No se atribuye al modelo ni al borrador un timeout de otra consulta observado en los logs.
+
+Fichas y entrega manual verificadas según el corte anterior; 276pruebas focalizadas, Ruff y grafos offline aprobados. El fallo previo de comparación de seis fichas se conserva, sin suite global verde. Sin nuevas llamadas de SIIE, pagos, cambios de modelos, permisos, bajas, correos o apagados históricos; P25/P26 conservados.
+
 # Días de clase y comprobación de precios desde anuncios — 2 de diciembre de 2026
 
 ## Fichas guardadas y atención recuperada
