@@ -36,6 +36,8 @@ GUIDANCE = (
     "usa enviar_volante. 'Mi volante' también es una solicitud de su PDF. "
     "Si pide el volante de la siguiente cuota, usa enviar_siguiente_cuota: el backend "
     "consulta PagoEstado de la inscripción identificada y sólo avanza si SIIE confirma paid. "
+    "Si la cuota sigue pending sin pago confirmado, reenvía el PDF del volante actual sin emitir otro. "
+    "Un pago parcial o en revisión exige conciliación y no permite avanzar de cuota. "
     "Decir que pagó o enviar un comprobante no confirma el recaudo. No vuelvas a asignar el plan. "
     "Preguntar dónde pagar, en qué banco o qué hacer después es orientación: usa ninguna "
     "y responde con medios revisados; mencionar volante no pide reemitirlo ni reenviarlo. "
@@ -459,6 +461,13 @@ def invoke(service, action, incoming):
         work = service.query(identity, "payment")
         payment, order = work["payment"], work["order"]
         if not finance.settled_order(payment, order):
+            if (payment.get("state") == "pending" and payment.get("paymentConfirmed") is False
+                    and payment.get("orderId") == order["orderId"]
+                    and payment.get("confirmedAmountForOrderCop", 0) == 0):
+                result = deliver_voucher(service, identity, work)
+                result["text"] = ("SIIE todavía no confirma el pago de esta cuota. Te reenvío el mismo volante; "
+                                  "no generé otro ni avancé a la siguiente cuota. " + result["text"])
+                return result
             return {"text": "SIIE todavía no confirma el pago completo de la cuota actual. No emití otro volante; si ya pagaste, Admisiones debe revisar la conciliación. "
                     + ("Este trámite es de SIIE Test: no realices pagos." if environment_name(work["environment"]) == "test" else "")}
         following = finance.next_installment(work["assignment"], order)

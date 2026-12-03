@@ -6,8 +6,9 @@ DELETED = "Mensaje eliminado por el contacto"
 UNAVAILABLE = "Contenido no disponible en la API de WhatsApp"
 
 
-def display(body):
-    return {"[revoke]": DELETED, "[unsupported]": UNAVAILABLE}.get(body, body)
+def display(body, direction="incoming"):
+    deleted = DELETED if direction == "incoming" else "Mensaje eliminado"
+    return {"[revoke]": deleted, "[unsupported]": UNAVAILABLE}.get(body, body)
 
 
 def enrich(context, body):

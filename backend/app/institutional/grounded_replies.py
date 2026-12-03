@@ -322,7 +322,7 @@ def context(
     payment_guidance = for_turn(question, public=public, reply_turn=reply_turn)
     payload["orientacion_financiera"] = payment_guidance
     query = json.dumps(payload, ensure_ascii=False, default=str)
-    return {
+    result = {
         "system": system,
         "skill_policy": skill_policy,
         "query": query,
@@ -333,6 +333,10 @@ def context(
         "payment_guidance": payment_guidance,
         **({"reply_turn": reply_turn} if reply_turn and not public else {}),
     }
+    from app.institutional.whatsapp_notices import UNAVAILABLE, enrich
+    if not public and question in {"[unsupported]", UNAVAILABLE}:
+        enrich(result, question)
+    return result
 
 
 def request_body(value, max_tokens=1500, temperature=0.3):

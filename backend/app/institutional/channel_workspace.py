@@ -105,7 +105,7 @@ class Workspace(Parent):
         from app.institutional.whatsapp_notices import display
         for item in items:
             if item.get("preview"):
-                item["preview"] = display(item["preview"])
+                item["preview"] = display(item["preview"], direction=None)
         if not items:
             return
         values = db.rows(c,
@@ -617,9 +617,8 @@ class Workspace(Parent):
             for message in result["items"]:
                 if message["id"] in reactions:
                     message.update(reactions[message["id"]])
-                if message.get("direction") == "incoming":
-                    from app.institutional.whatsapp_notices import display
-                    message["body"] = display(message["body"])
+                from app.institutional.whatsapp_notices import display
+                message["body"] = display(message["body"], message.get("direction"))
                 if message.get("replyTo"):
                     from app.institutional.whatsapp_notices import display
                     message["replyTo"]["body"] = display(message["replyTo"]["body"])

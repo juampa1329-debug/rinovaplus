@@ -25,6 +25,7 @@ def test_unavailable_attachment_does_not_discard_legible_ad_context(body, origin
 
 def test_revoke_is_a_readable_notice_and_never_starts_a_model_turn():
     assert notices.display("[revoke]") == "Mensaje eliminado por el contacto"
+    assert notices.display("[revoke]", "outgoing") == "Mensaje eliminado"
     assert notices.display("[unsupported]") == notices.UNAVAILABLE
     assert notices.display("consulta normal") == "consulta normal"
     assert not channel_events.replyable_message("whatsapp", {"type": "revoke", "id": "wamid.synthetic"})
@@ -56,6 +57,43 @@ def test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts():
     value["referral"]["image_url"] = "https://fbcdn.net.attacker.example/image"
     assert "image_url" not in card(value)
     assert card({"type": "unsupported"}) is None
+
+
+def test_draft_and_automatic_context_share_unavailable_ad_guidance(monkeypatch):
+    from app.institutional import grounded_replies as replies
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "rows", lambda *_: [])
+    monkeypatch.setattr(replies, "search", lambda *_: [])
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=lambda *_: {"material": {}}))
+    referral = {"authority": "signed_ad_referral_not_program_facts", "headline": "Electrónica", "source_id": "123"}
+    value = replies.context(None, SimpleNamespace(), "[unsupported]",
+                            selection={"configuration": {}, "ad_referral": referral})
+    assert "conserva texto legible o una referencia autenticada" in value["system"]
+    assert json.loads(value["query"])["anuncio_de_origen"] == referral
+
+
+def test_ad_origin_uses_verified_exact_event_when_projection_has_no_referral(monkeypatch):
+    from pglast import parse_sql
+    from app.institutional import sales_referrals as referrals
+    from app.institutional.operations_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+    query = []
+    reference = {"source_id": "123", "headline": "Mantenimiento", "ctwa_clid": "private-click"}
+    def one(_c, sql, *params):
+        query.append(sql)
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        assert params == ("institution", "thread", 7)
+        return {"Payload": "{}", "EventPayload": json.dumps({"provider": {"referral": reference}}), "MessageId": "ad", "Sequence": 6}
+    monkeypatch.setattr(referrals.db, "one", one)
+    monkeypatch.setattr(referrals.db, "institution", lambda *_: "institution")
+    monkeypatch.setattr(referrals, "links", lambda *_: {"items": [], "revision": 0})
+    result = referrals.origin(None, None, "thread", 7)
+    assert result["headline"] == "Mantenimiento" and result["sequence"] == 6
+    assert "ctwa_clid" not in result
+    assert "r.Authentication='verified'" in query[0] and "w.IntegrationId=x.IntegrationId" in query[0]
+    assert "w.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId" in query[0]
+    assert "w.Kind='message'" in query[0] and "m.Direction='incoming'" in query[0]
 
 
 @pytest.mark.parametrize("question", ["Podrían confirmarme si ya aparece el pago de la primera cuota",

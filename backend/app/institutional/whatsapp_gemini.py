@@ -419,8 +419,8 @@ def reply_context(c, settings, data, source_value):
                                "integration": data["integration"], "identity": data["identity"]},
     )
     result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["reply_turn"]])
-    if data.get("input_kind") == "unsupported":
-        from app.institutional.whatsapp_notices import enrich
+    from app.institutional.whatsapp_notices import UNAVAILABLE, enrich
+    if data.get("input_kind") == "unsupported" and interpreted["Body"] not in {"[unsupported]", UNAVAILABLE}:
         enrich(result, interpreted["Body"])
     from app.institutional import image_inputs
 

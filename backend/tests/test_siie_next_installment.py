@@ -113,13 +113,23 @@ def test_each_documented_siie_payment_basis_can_advance_the_verified_order(finan
     assert p.calls.count(("GET", "PagoEstado.aspx")) == 1 and p.calls.count(("POST", "Volante.aspx")) == 2
 
 
-@pytest.mark.parametrize("state", ["pending", "partial", "requires_review"])
+@pytest.mark.parametrize("state", ["partial", "requires_review"])
 def test_unconfirmed_payment_does_not_emit_even_when_customer_claims_paid(financed, state):
     p = financed
     p.state["payment"] = state
     result = agent.invoke(p.service, "enviar_siguiente_cuota", "Ya pagué, envíame el volante de la siguiente cuota")
     assert "pdf" not in result and "todavía no confirma" in result["text"]
     assert p.calls.count(("POST", "Volante.aspx")) == 1
+
+
+def test_pending_payment_resends_exact_current_voucher_without_any_financial_post(financed):
+    p = financed
+    p.state["payment"] = "pending"
+    before = list(p.calls)
+    result = agent.invoke(p.service, "enviar_siguiente_cuota", "Ya pagué, envíame el volante de la siguiente cuota")
+    assert result["order"]["orderId"] == p.order["orderId"]
+    assert result["pdf"] == p.pdf and "mismo volante" in result["text"] and "no realices pagos" in result["text"]
+    assert p.calls[len(before):] == [("GET", "PagoEstado.aspx"), ("GET", "VolantePdf.aspx")]
 
 
 def test_uncertain_next_order_recovers_original_without_a_second_post(financed):
@@ -206,7 +216,8 @@ def test_repeated_next_request_cannot_skip_an_unpaid_new_installment(financed):
     next_order = agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)["order"]
     p.payments[next_order["orderId"]] = "pending"
     p.service.data["incoming"] = str(uuid4())
-    assert "pdf" not in agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
+    result = agent.invoke(p.service, "enviar_siguiente_cuota", REQUEST)
+    assert result["order"]["orderId"] == next_order["orderId"] and "mismo volante" in result["text"]
     assert p.calls.count(("POST", "Volante.aspx")) == 2
 
 

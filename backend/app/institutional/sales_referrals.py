@@ -52,9 +52,17 @@ def links(c, settings):
 
 def origin(c, settings, conversation, sequence):
     row = db.one(c,
-        "SELECT TOP(1) x.Payload,m.MessageId,m.Sequence FROM crm_channels2.ExternalMessage x "
-        "JOIN crm.Message m ON m.MessageId=x.MessageId WHERE x.InstitutionId=? AND m.ConversationId=? "
-        "AND m.Sequence<=? AND ((m.Direction='incoming' AND JSON_VALUE(x.Payload,'$.referral.source_id') IS NOT NULL) OR JSON_VALUE(x.Payload,'$.comment_source.program_id') IS NOT NULL) ORDER BY m.Sequence DESC",
+        "SELECT TOP(1) x.Payload,e.EventPayload,m.MessageId,m.Sequence FROM crm_channels2.ExternalMessage x "
+        "JOIN crm.Message m ON m.MessageId=x.MessageId "
+        "OUTER APPLY(SELECT TOP(1) w.Payload AS EventPayload FROM crm_channels2.WebhookEvent w "
+        "JOIN crm_channels2.WebhookReceipt r ON r.InstitutionId=w.InstitutionId AND r.ReceiptId=w.ReceiptId "
+        "AND r.Authentication='verified' WHERE w.InstitutionId=x.InstitutionId AND w.IntegrationId=x.IntegrationId "
+        "AND w.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId AND w.Kind='message' "
+        "AND JSON_VALUE(x.Payload,'$.referral.source_id') IS NULL "
+        "AND JSON_VALUE(w.Payload,'$.provider.referral.source_id') IS NOT NULL ORDER BY w.CreatedAt DESC) e "
+        "WHERE x.InstitutionId=? AND m.ConversationId=? AND m.Sequence<=? "
+        "AND ((m.Direction='incoming' AND (JSON_VALUE(x.Payload,'$.referral.source_id') IS NOT NULL "
+        "OR e.EventPayload IS NOT NULL)) OR JSON_VALUE(x.Payload,'$.comment_source.program_id') IS NOT NULL) ORDER BY m.Sequence DESC",
         db.institution(settings), conversation, sequence)
     if not row:
         return None
@@ -65,6 +73,8 @@ def origin(c, settings, conversation, sequence):
         return {**value, "source_message_id": str(row["MessageId"]), "sequence": row["Sequence"],
                 "source_type": "comment_private_reply", "authority": "accepted_private_reply_not_academic_confirmation"}
     referral = sanitize(json.loads(row["Payload"]).get("referral"))
+    if not referral and row.get("EventPayload"):
+        referral = sanitize(json.loads(row["EventPayload"]).get("provider", {}).get("referral"))
     if not referral:
         return None
     mapping = links(c, settings)
