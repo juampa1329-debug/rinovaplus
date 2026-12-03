@@ -7,6 +7,21 @@ import {
 } from "./ErrorFeedback";
 
 const details: Record<string, [string, string, string]> = {
+  csrf_required: [
+    "La sesión de esta pestaña cambió",
+    "La verificación de sesión no coincide con la sesión vigente. No se ejecutó la operación y el borrador se conserva.",
+    "Recarga RinovaPlus y consulta la versión guardada antes de volver a editar.",
+  ],
+  deployment_origin_required: [
+    "La ventana no presentó el origen autorizado",
+    "El servidor rechazó la operación antes de ejecutarla porque no llegó desde el origen autorizado de RinovaPlus.",
+    "Abre RinovaPlus directamente en su dominio. No cambies permisos ni desactives las protecciones de origen.",
+  ],
+  local_access_required: [
+    "No se pudo validar esta ventana",
+    "Falta la verificación del cliente de RinovaPlus. No se ejecutó la operación.",
+    "Recarga la aplicación desde su dominio y conserva tu borrador.",
+  ],
   outbound_storage_wait: [
     "El envío espera al servidor",
     "El mensaje sigue en cola. RinovaPlus volverá a comprobar la conversación antes de enviarlo.",
@@ -148,18 +163,43 @@ details.messaging_response_window_closed = [
   "El contacto lleva más de 24 horas sin escribir. Este mensaje permanece en cola y todavía no se ha enviado.",
   "Espera una nueva entrada del contacto o revisa la atención humana en Meta Business Suite. Si respondes por otro medio, cancela primero este envío pendiente para evitar duplicados. Las plantillas aprobadas corresponden a WhatsApp.",
 ];
-details.operator_cancelled = ["Envío retirado por un operador", "El mensaje se canceló antes del primer intento y su historial se conserva.", "No se volverá a enviar automáticamente."];
+details.operator_cancelled = [
+  "Envío retirado por un operador",
+  "El mensaje se canceló antes del primer intento y su historial se conserva.",
+  "No se volverá a enviar automáticamente.",
+];
 details.provider_outcome_unknown = details.delivery_uncertain;
 details.provider_result_unknown = details.delivery_uncertain;
 details.send_lease_expired = details.delivery_uncertain;
-details.provider_response_timeout = ["El modelo agotó el tiempo de respuesta", "El proveedor no confirmó una respuesta dentro del plazo.", "Revisa el intento de respaldo en Diagnósticos y la configuración de OpenRouter. No repitas una salida que ya esté confirmada."];
+details.provider_response_timeout = [
+  "El modelo agotó el tiempo de respuesta",
+  "El proveedor no confirmó una respuesta dentro del plazo.",
+  "Revisa el intento de respaldo en Diagnósticos y la configuración de OpenRouter. No repitas una salida que ya esté confirmada.",
+];
 details.provider_timeout_or_network = details.provider_response_timeout;
-details.language_reply_truncated = ["El modelo devolvió una respuesta cortada", "La generación terminó al alcanzar su límite de salida. Ese texto incompleto no se envió al contacto.", "Diagnósticos muestra la recuperación breve y los respaldos configurados. Si se agotaron, atiende la consulta pendiente sin repetir envíos confirmados."];
-details.language_reply_invalid_contract = ["La respuesta del modelo no pudo validarse", "El contenido recibido no cumplió el formato requerido para una respuesta segura. No se envió ese contenido.", "Revisa los respaldos en Diagnósticos y atiende la consulta si ninguno pudo completarla."];
-details.language_backup_invalid_response = details.language_reply_invalid_contract;
+details.language_reply_truncated = [
+  "El modelo devolvió una respuesta cortada",
+  "La generación terminó al alcanzar su límite de salida. Ese texto incompleto no se envió al contacto.",
+  "Diagnósticos muestra la recuperación breve y los respaldos configurados. Si se agotaron, atiende la consulta pendiente sin repetir envíos confirmados.",
+];
+details.language_reply_invalid_contract = [
+  "La respuesta del modelo no pudo validarse",
+  "El contenido recibido no cumplió el formato requerido para una respuesta segura. No se envió ese contenido.",
+  "Revisa los respaldos en Diagnósticos y atiende la consulta si ninguno pudo completarla.",
+];
+details.language_backup_invalid_response =
+  details.language_reply_invalid_contract;
 details.language_reply_incomplete = details.language_reply_invalid_contract;
-details.openrouter_payment_required = ["OpenRouter rechazó la consulta por saldo o cupo", "La cuenta o la API key no tuvo crédito disponible para ese intento.", "Revisa Credits y el límite de la clave en OpenRouter. Tener una tarjeta guardada no acredita saldo disponible."];
-details.media_story_source_unavailable = ["No está disponible la fuente de la historia", "El evento conservado no incluye una mención recuperable.", "Consulta la historia en Instagram. No se fabricará una imagen ni se enviará una respuesta automática a este evento."];
+details.openrouter_payment_required = [
+  "OpenRouter rechazó la consulta por saldo o cupo",
+  "La cuenta o la API key no tuvo crédito disponible para ese intento.",
+  "Revisa Credits y el límite de la clave en OpenRouter. Tener una tarjeta guardada no acredita saldo disponible.",
+];
+details.media_story_source_unavailable = [
+  "No está disponible la fuente de la historia",
+  "El evento conservado no incluye una mención recuperable.",
+  "Consulta la historia en Instagram. No se fabricará una imagen ni se enviará una respuesta automática a este evento.",
+];
 details.gemini_reply_context_changed = [
   "La respuesta perdió vigencia antes de enviarse",
   "El contexto o la configuración cambió después de preparar esta respuesta. RinovaPlus la detuvo antes de enviarla.",
@@ -239,16 +279,22 @@ export function MessageDelivery({
   const report = useContext(ErrorFeedbackContext);
   if (state === "queued" && reason === "outbound_storage_wait") {
     return (
-      <small className="inbox-delivery" data-state="queued"
-        title="El mensaje se conserva en cola y se comprobará de nuevo antes de enviarlo.">
+      <small
+        className="inbox-delivery"
+        data-state="queued"
+        title="El mensaje se conserva en cola y se comprobará de nuevo antes de enviarlo."
+      >
         Esperando al servidor
       </small>
     );
   }
   if (state === "cancelled" && unsentDraft) {
     return (
-      <small className="inbox-delivery" data-state="discarded"
-        title="Borrador descartado antes del primer intento de envío. El historial se conserva; consulta el diagnóstico para ver el motivo.">
+      <small
+        className="inbox-delivery"
+        data-state="discarded"
+        title="Borrador descartado antes del primer intento de envío. El historial se conserva; consulta el diagnóstico para ver el motivo."
+      >
         Descartado · no enviado
       </small>
     );

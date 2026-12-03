@@ -25,6 +25,26 @@ def sanitize(value):
     return result
 
 
+def card(provider):
+    """Display only authenticated referral fields; never infer an absent ad."""
+    source = sanitize(provider.get("referral"))
+    if not source:
+        return None
+    result = {k: source[k] for k in ("headline", "body", "source_url") if source.get(k)}
+    raw = provider["referral"]
+    image = raw.get("thumbnail_url") or raw.get("image_url")
+    if isinstance(image, str) and len(image) <= 2500:
+        try:
+            url = urlsplit(image)
+            host = url.hostname or ""
+            if url.scheme == "https" and not url.username and not url.password and url.port in {None, 443} and (
+                host.endswith(".fbcdn.net") or host.endswith(".cdninstagram.com")):
+                result["image_url"] = image
+        except ValueError:
+            pass
+    return result or None
+
+
 def links(c, settings):
     value = db.one(c, "SELECT Document,Revision FROM crm_access.Setting WHERE InstitutionId=? AND Section='sales-ad-links'", db.institution(settings))
     return {"items": json.loads(value["Document"])["items"], "revision": value["Revision"]} if value else {"items": [], "revision": 0}

@@ -623,6 +623,12 @@ const messages: Record<string, string> = {
   conversation_closed:
     "El chat está cerrado. Ábrelo antes de cambiar el modo de atención.",
   permission_denied: "Tu rol no permite esta operación.",
+  csrf_required:
+    "La sesión de esta pestaña no coincide con la sesión vigente. Recarga RinovaPlus antes de volver a guardar.",
+  deployment_origin_required:
+    "La petición no llegó desde el origen autorizado de RinovaPlus. No se ejecutó la operación.",
+  local_access_required:
+    "No se pudo validar el acceso de esta ventana a RinovaPlus. No se ejecutó la operación.",
   session_required: "Tu sesión terminó. Inicia sesión de nuevo.",
   module_disabled: "Este módulo está deshabilitado por la institución.",
   server_temporarily_unavailable:

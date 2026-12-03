@@ -589,6 +589,8 @@ class Workspace(Parent):
                         "AND e.IntegrationId=x.IntegrationId AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId "
                         "WHERE x.InstitutionId=? AND x.MessageId IN(" + ",".join("?" for _ in ids) + ") AND e.Kind IN('message','message_echo')", db.institution(self.profile), *ids)
                     social = {str(v["MessageId"]).lower(): presentation(json.loads(v["Payload"]).get("provider", {})) for v in sources}
+                    from app.institutional.sales_referrals import card
+                    ads = {str(v["MessageId"]).lower(): card(json.loads(v["Payload"]).get("provider", {})) for v in sources}
             except HTTPException as failure:
                 if failure.status_code != 503:
                     raise
@@ -596,6 +598,8 @@ class Workspace(Parent):
                 result["socialPresentationUnavailable"] = True
                 return result
             for message in result["items"]:
+                if message.get("direction") == "incoming" and ads.get(message["id"]):
+                    message["adReferral"] = ads[message["id"]]
                 if social.get(message["id"]):
                     message["socialSource"] = social[message["id"]]
                     if message["body"] == "[multimedia]":

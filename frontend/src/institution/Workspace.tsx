@@ -1,4 +1,5 @@
 import { ContactPreference } from "./ContactPreference";
+import { ChatAdReferral } from "./ChatAdReferral";
 import { SiieIdentification } from "./SiieIdentification";
 import { NoContactList } from "./NoContactList";
 import { ContactDeletion, DeletedContacts } from "./ContactDeletion";
@@ -154,6 +155,7 @@ type Detail = {
   revision: string;
 };
 type Message = {
+  adReferral?: import("./ChatAdReferral").AdReferral;
   socialSource?: { kind: string; label: string; temporary: boolean };
   attachments?: Attachment[];
   replyTo?: { id: string; body: string; direction: string };
@@ -1923,6 +1925,7 @@ function Conversation({
                     : "Edición recibida · original no disponible"}
                 </small>
               )}
+              {message.adReferral && <ChatAdReferral value={message.adReferral} />}
               {message.replyTo && (
                 <blockquote
                   className="inbox-quoted-message"

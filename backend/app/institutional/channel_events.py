@@ -139,6 +139,7 @@ def bounded_provider(value, depth=0):
         "context",
         "reaction", "message_id", "emoji", "action", "edit", "original_message_id", "revoke", "unsupported", "errors", "code",
         "referral", "source_id", "source_type", "source_url", "headline", "ctwa_clid",
+        "image_url", "thumbnail_url", "media_type",
     }
     if depth > 5:
         return None

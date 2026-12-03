@@ -48,6 +48,16 @@ def test_new_routes_use_existing_inbox_and_administrative_permissions():
     assert core_permission("/api/institution/diagnostics/whatsapp-notices", "GET") == ("users.manage", None)
 
 
+def test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts():
+    from app.institutional.sales_referrals import card
+    value = {"referral": {"source_id": "123", "source_type": "ad", "headline": "Mantenimiento", "body": "3 semestres",
+        "source_url": "https://fb.me/ad", "image_url": "https://scontent.xx.fbcdn.net/preview.jpg", "ctwa_clid": "not-for-display"}}
+    assert card(value) == {"headline": "Mantenimiento", "body": "3 semestres", "source_url": "https://fb.me/ad", "image_url": "https://scontent.xx.fbcdn.net/preview.jpg"}
+    value["referral"]["image_url"] = "https://fbcdn.net.attacker.example/image"
+    assert "image_url" not in card(value)
+    assert card({"type": "unsupported"}) is None
+
+
 @pytest.mark.parametrize("question", ["Podrían confirmarme si ya aparece el pago de la primera cuota",
     "Por favor podrían enviarme el volante de la siguiente cuota", "Envíame mi volante"])
 def test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf(question):
