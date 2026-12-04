@@ -1,14 +1,53 @@
 {
   "version": "p24-transaction-cold-warm-v1",
   "date": "2026-12-04",
-  "status": "instrumentation_tested_baseline_pending",
+  "status": "optimized_local_soak_passed_native_comparison_pending",
   "read_only_prototypes": {
-    "edit_query_execution_pairs_ms": [[165.466,73.852],[165.395,73.589],[165.923,73.521]],
-    "edit_query_wall_pairs_ms": [[170.83,74.51],[163.54,74.07],[167.14,74.64]],
+    "edit_query_execution_pairs_ms": [
+      [
+        165.466,
+        73.852
+      ],
+      [
+        165.395,
+        73.589
+      ],
+      [
+        165.923,
+        73.521
+      ]
+    ],
+    "edit_query_wall_pairs_ms": [
+      [
+        170.83,
+        74.51
+      ],
+      [
+        163.54,
+        74.07
+      ],
+      [
+        167.14,
+        74.64
+      ]
+    ],
     "edit_query_equal": true,
     "edit_query_rows": 0,
     "edit_query_ids": 7,
-    "selection_pairs_ms": [[417.18,190.15],[261.06,185.85],[271.87,195.71]],
+    "selection_pairs_ms": [
+      [
+        417.18,
+        190.15
+      ],
+      [
+        261.06,
+        185.85
+      ],
+      [
+        271.87,
+        195.71
+      ]
+    ],
     "selection_context_and_config_equal": true,
     "provider_io": false,
     "writes": false
@@ -28,8 +67,666 @@
     "sample_transmission": false,
     "payload_or_identity_collection": false
   },
-  "baseline": [],
+  "baseline": {
+    "scope": "authenticated public app, single-tab lab; not RUM or maximum capacity",
+    "browser": "Chrome/158.0.0.0",
+    "build": "1796419655779",
+    "viewport": [
+      1280,
+      720
+    ],
+    "visibility": "visible",
+    "throttling": "none applied by probe; desktop conditions",
+    "cache": "fresh document; observed asset transfers, no forced HTTP cache clearing",
+    "samples": [
+      {
+        "run": 1,
+        "document_route": "inbox",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 66.4,
+          "dom_content_ms": 420.8
+        },
+        "assets": {
+          "count": 8,
+          "transfer_bytes": 343335,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "inbox",
+            "kind": "document_new",
+            "commit_ms": 1649.9,
+            "next_frames_ms": 1667.7
+          },
+          {
+            "route": "clients",
+            "kind": "spa",
+            "commit_ms": 600.6,
+            "next_frames_ms": 616.5
+          }
+        ],
+        "requests": [
+          {
+            "resource": "inbox",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 669.2,
+            "server_app_ms": 600.3,
+            "server_sql_ms": 529.6,
+            "server_compile_ms": 25.2,
+            "server_queries": 22
+          },
+          {
+            "resource": "clients",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 401.1,
+            "server_app_ms": 330.8,
+            "server_sql_ms": 244.4,
+            "server_compile_ms": 34.3,
+            "server_queries": 188
+          }
+        ]
+      },
+      {
+        "run": 2,
+        "document_route": "clients",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 66.6,
+          "dom_content_ms": 402
+        },
+        "assets": {
+          "count": 8,
+          "transfer_bytes": 343335,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "clients",
+            "kind": "document_new",
+            "commit_ms": 1429.7,
+            "next_frames_ms": 1440.5
+          },
+          {
+            "route": "inbox",
+            "kind": "spa",
+            "commit_ms": 887.6,
+            "next_frames_ms": 905.4
+          }
+        ],
+        "requests": [
+          {
+            "resource": "clients",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 428.2,
+            "server_app_ms": 359.8,
+            "server_sql_ms": 275.5,
+            "server_compile_ms": 34.7,
+            "server_queries": 188
+          },
+          {
+            "resource": "inbox",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 695.9,
+            "server_app_ms": 624,
+            "server_sql_ms": 545.4,
+            "server_compile_ms": 26.5,
+            "server_queries": 22
+          }
+        ]
+      },
+      {
+        "run": 3,
+        "document_route": "inbox",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 66.1,
+          "dom_content_ms": 408.7
+        },
+        "assets": {
+          "count": 8,
+          "transfer_bytes": 343335,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "inbox",
+            "kind": "document_new",
+            "commit_ms": 1651,
+            "next_frames_ms": 1669.3
+          },
+          {
+            "route": "clients",
+            "kind": "spa",
+            "commit_ms": 573.5,
+            "next_frames_ms": 600.3
+          }
+        ],
+        "requests": [
+          {
+            "resource": "inbox",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 681.9,
+            "server_app_ms": 611,
+            "server_sql_ms": 540.6,
+            "server_compile_ms": 25,
+            "server_queries": 22
+          },
+          {
+            "resource": "clients",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 371.7,
+            "server_app_ms": 303,
+            "server_sql_ms": 233.9,
+            "server_compile_ms": 31.5,
+            "server_queries": 188
+          }
+        ]
+      },
+      {
+        "run": 4,
+        "document_route": "clients",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 65.3,
+          "dom_content_ms": 398.4
+        },
+        "assets": {
+          "count": 8,
+          "transfer_bytes": 343335,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "clients",
+            "kind": "document_new",
+            "commit_ms": 1357.4,
+            "next_frames_ms": 1365.9
+          },
+          {
+            "route": "inbox",
+            "kind": "spa",
+            "commit_ms": 859.1,
+            "next_frames_ms": 885.9
+          }
+        ],
+        "requests": [
+          {
+            "resource": "clients",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 395.2,
+            "server_app_ms": 322.1,
+            "server_sql_ms": 241.1,
+            "server_compile_ms": 32.2,
+            "server_queries": 188
+          },
+          {
+            "resource": "inbox",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 668.8,
+            "server_app_ms": 600.2,
+            "server_sql_ms": 535.2,
+            "server_compile_ms": 24.9,
+            "server_queries": 22
+          }
+        ]
+      },
+      {
+        "run": 5,
+        "document_route": "inbox",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 66.3,
+          "dom_content_ms": 409.9
+        },
+        "assets": {
+          "count": 8,
+          "transfer_bytes": 343335,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "inbox",
+            "kind": "document_new",
+            "commit_ms": 1649.8,
+            "next_frames_ms": 1668.5
+          },
+          {
+            "route": "clients",
+            "kind": "spa",
+            "commit_ms": 573.2,
+            "next_frames_ms": 584.7
+          }
+        ],
+        "requests": [
+          {
+            "resource": "inbox",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 677,
+            "server_app_ms": 607.8,
+            "server_sql_ms": 536.5,
+            "server_compile_ms": 25.2,
+            "server_queries": 22
+          },
+          {
+            "resource": "clients",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 373.8,
+            "server_app_ms": 305.3,
+            "server_sql_ms": 234.8,
+            "server_compile_ms": 31.5,
+            "server_queries": 188
+          }
+        ]
+      },
+      {
+        "run": 6,
+        "document_route": "clients",
+        "navigation": {
+          "type": "reload",
+          "ttfb_ms": 64,
+          "dom_content_ms": 404.5
+        },
+        "assets": {
+          "count": 9,
+          "transfer_bytes": 347644,
+          "zero_transfer_count": 0
+        },
+        "views": [
+          {
+            "route": "clients",
+            "kind": "document_new",
+            "commit_ms": 1298.3,
+            "next_frames_ms": 1308.5
+          },
+          {
+            "route": "inbox",
+            "kind": "spa",
+            "commit_ms": 864,
+            "next_frames_ms": 881.3
+          }
+        ],
+        "requests": [
+          {
+            "resource": "clients",
+            "kind": "document_new",
+            "status": 200,
+            "failed": false,
+            "http_ms": 361,
+            "server_app_ms": 291.9,
+            "server_sql_ms": 223.5,
+            "server_compile_ms": 30.8,
+            "server_queries": 188
+          },
+          {
+            "resource": "inbox",
+            "kind": "spa",
+            "status": 200,
+            "failed": false,
+            "http_ms": 674.9,
+            "server_app_ms": 606,
+            "server_sql_ms": 539.7,
+            "server_compile_ms": 25.2,
+            "server_queries": 22
+          }
+        ]
+      }
+    ],
+    "console_errors": []
+  },
   "after": [],
-  "deployment": {"status":"pending"},
-  "acceptance": {"p24":"0/6","p25_operations":"22/32","p25_global":"2/8","p26":"0/8"}
+  "deployment": {
+    "status": "baseline_instrumentation_healthy",
+    "backend_commit": "00db2be2",
+    "backend_healthy_utc": "2026-12-04T21:26:48Z",
+    "frontend_commit": "5cb169b5",
+    "frontend_status": "Success"
+  },
+  "acceptance": {
+    "p24": "0/6",
+    "p25_operations": "22/32",
+    "p25_global": "2/8",
+    "p26": "0/8"
+  },
+  "native_transaction_baseline": [
+    {
+      "write": true,
+      "held_ms": 1375,
+      "connect_ms": 8.6,
+      "setup_ms": 2.5,
+      "lock_ms": 0.5,
+      "body_ms": 1372.5,
+      "finish_ms": 2.1,
+      "sql_ms": 1225.6,
+      "compile_ms": 65.4,
+      "queries": 236
+    },
+    {
+      "write": true,
+      "held_ms": 1549,
+      "connect_ms": 10,
+      "setup_ms": 2.4,
+      "lock_ms": 0.5,
+      "body_ms": 1547.4,
+      "finish_ms": 1.6,
+      "sql_ms": 1396.6,
+      "compile_ms": 65.1,
+      "queries": 230
+    },
+    {
+      "write": true,
+      "held_ms": 2027,
+      "connect_ms": 9,
+      "setup_ms": 2.5,
+      "lock_ms": 0.5,
+      "body_ms": 2025.2,
+      "finish_ms": 2,
+      "sql_ms": 1857,
+      "compile_ms": 69.3,
+      "queries": 249
+    }
+  ],
+  "validation": {
+    "backend_focused": 669,
+    "financial_continuity_guards": 218,
+    "overlap": 3,
+    "ruff": true,
+    "diff_check": true,
+    "global_suite": false
+  },
+  "soak": {
+    "scope": "HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render",
+    "label": "coldwarm",
+    "users": 20,
+    "requested_seconds": 600,
+    "elapsed_seconds": 600.15,
+    "requests": 6000,
+    "errors": 0,
+    "expected_rejections_before_after": true,
+    "protected_before": {
+      "human": 900,
+      "unread": 900,
+      "jobs": 0
+    },
+    "protected_after": {
+      "human": 900,
+      "unread": 900,
+      "jobs": 0
+    },
+    "runtime_connections": [
+      {
+        "second": 0.0,
+        "runtime_connections": 7
+      },
+      {
+        "second": 30.1,
+        "runtime_connections": 18
+      },
+      {
+        "second": 60.1,
+        "runtime_connections": 19
+      },
+      {
+        "second": 90.2,
+        "runtime_connections": 20
+      },
+      {
+        "second": 120.2,
+        "runtime_connections": 20
+      },
+      {
+        "second": 150.3,
+        "runtime_connections": 20
+      },
+      {
+        "second": 180.4,
+        "runtime_connections": 18
+      },
+      {
+        "second": 210.4,
+        "runtime_connections": 13
+      },
+      {
+        "second": 240.4,
+        "runtime_connections": 5
+      },
+      {
+        "second": 270.5,
+        "runtime_connections": 4
+      },
+      {
+        "second": 300.5,
+        "runtime_connections": 3
+      },
+      {
+        "second": 330.5,
+        "runtime_connections": 1
+      },
+      {
+        "second": 360.5,
+        "runtime_connections": 0
+      },
+      {
+        "second": 390.5,
+        "runtime_connections": 0
+      },
+      {
+        "second": 420.6,
+        "runtime_connections": 0
+      },
+      {
+        "second": 450.6,
+        "runtime_connections": 0
+      },
+      {
+        "second": 480.6,
+        "runtime_connections": 0
+      },
+      {
+        "second": 510.7,
+        "runtime_connections": 0
+      },
+      {
+        "second": 540.7,
+        "runtime_connections": 0
+      },
+      {
+        "second": 570.7,
+        "runtime_connections": 0
+      }
+    ],
+    "final_runtime_connections": 0,
+    "timings": {
+      "inbox": {
+        "n": 1000,
+        "median_ms": 369.35,
+        "p95_ms": 419.13,
+        "min_ms": 249.22,
+        "max_ms": 464.8
+      },
+      "search": {
+        "n": 1000,
+        "median_ms": 380.57,
+        "p95_ms": 430.54,
+        "min_ms": 293.05,
+        "max_ms": 483.48
+      },
+      "human_filter": {
+        "n": 1000,
+        "median_ms": 363.36,
+        "p95_ms": 416.28,
+        "min_ms": 243.51,
+        "max_ms": 455.69
+      },
+      "crm": {
+        "n": 1000,
+        "median_ms": 446.35,
+        "p95_ms": 502.23,
+        "min_ms": 370.08,
+        "max_ms": 581.84
+      },
+      "messages": {
+        "n": 1000,
+        "median_ms": 422.73,
+        "p95_ms": 471.52,
+        "min_ms": 348.19,
+        "max_ms": 511.43
+      },
+      "crm_all": {
+        "n": 1000,
+        "median_ms": 408.58,
+        "p95_ms": 454.38,
+        "min_ms": 347.44,
+        "max_ms": 490.71
+      }
+    },
+    "per_minute": [
+      {
+        "minute": 1,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 412.79,
+          "p95_ms": 483.83,
+          "min_ms": 297.04,
+          "max_ms": 542.36
+        }
+      },
+      {
+        "minute": 2,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 415.45,
+          "p95_ms": 483.76,
+          "min_ms": 243.51,
+          "max_ms": 532.5
+        }
+      },
+      {
+        "minute": 3,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 407.74,
+          "p95_ms": 471.09,
+          "min_ms": 285.21,
+          "max_ms": 526.25
+        }
+      },
+      {
+        "minute": 4,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 408.03,
+          "p95_ms": 470.64,
+          "min_ms": 292.67,
+          "max_ms": 544.47
+        }
+      },
+      {
+        "minute": 5,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 407.38,
+          "p95_ms": 471.15,
+          "min_ms": 262.99,
+          "max_ms": 539.72
+        }
+      },
+      {
+        "minute": 6,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 399.94,
+          "p95_ms": 475.07,
+          "min_ms": 247.11,
+          "max_ms": 541.62
+        }
+      },
+      {
+        "minute": 7,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 397.03,
+          "p95_ms": 472.08,
+          "min_ms": 276.78,
+          "max_ms": 527.64
+        }
+      },
+      {
+        "minute": 8,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 378.12,
+          "p95_ms": 439.54,
+          "min_ms": 249.22,
+          "max_ms": 527.01
+        }
+      },
+      {
+        "minute": 9,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 380.14,
+          "p95_ms": 438.24,
+          "min_ms": 253.51,
+          "max_ms": 518.88
+        }
+      },
+      {
+        "minute": 10,
+        "requests": 600,
+        "errors": 0,
+        "timings": {
+          "n": 600,
+          "median_ms": 379.93,
+          "p95_ms": 448.06,
+          "min_ms": 264.53,
+          "max_ms": 581.84
+        }
+      }
+    ]
+  },
+  "crm_equivalence": {
+    "full_api_equal": true,
+    "old_queries": 188,
+    "new_queries": 42,
+    "cases": 3
+  }
 }

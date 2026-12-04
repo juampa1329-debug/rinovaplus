@@ -1,6 +1,6 @@
 # P24 · Transacciones y carga fría/caliente — 4 de diciembre de 2026
 
-Estado: instrumentación comprobada; línea base y optimización final pendientes. Continúa f52a5a2c/416f0821. No cierra la aceptación global de P24 ni cambia P25/P26.
+Estado: línea base nativa recogida, corrección y carga local aprobadas; publicación y comparación posterior pendientes. Continúa f52a5a2c/416f0821. No cierra la aceptación global de P24 ni cambia P25/P26.
 
 ## Qué se está midiendo
 
@@ -24,4 +24,18 @@ Todas esas pruebas usaron el rol configurado, transacciones de lectura y bloqueo
 
 Instrumentación:92pruebas focalizadas de backend aprobadas;62UI en la primera corrida más la prueba nueva de aislamiento de fallo del observador (4casos del módulo al final). Tipos, ESLint modificado, RuffE9/F y build Workspace aprobados. No es la suite global. Node22local frente24declarado y de Coolify; advertencia histórica por chunks grandes conservada.
 
-Pendientes: línea base de navegador repetida, equivalencia PostgreSQL de casos positivos/negativos, optimizaciones justificadas, comparación posterior, despliegue saludable y actualización final de roadmap/grafos. Sin DDL, índices, infraestructura, modelos, precios, SIIE writes, Moodle o pagos.
+## Línea base nativa
+
+Seis documentos nuevos autenticados y seis navegaciones SPA, tres por vista y modalidad: Chromium158, ventana1280×720 visible, misma compilación1796419655779. Se transfirieron343.335bytes de assets en las primeras muestras,347.644en la última; no hubo transferencias cero observadas. No se forzó vaciado de caché ni se simularon dispositivos o redes lentos. Consola sin errores. Medianas hasta commit de la lista: Inbox frío1649,9ms/caliente864,0ms; CRM frío1357,4ms/caliente573,5ms. Respuestas completas: Inbox22consultas/669–696ms; CRM188consultas/361–428ms. Las muestras numéricas están en el artefacto adjunto.
+
+Tres escritores reales de1375/1549/2027ms empleaban1226/1397/1857ms en SQL con236/230/249consultas; el bloqueo era0,5ms y la salida de la transacción1,6–2,1ms. El mayor statement y la etiqueta final commit no representan el coste completo. Se identificaron lecturas repetidas en preparación/validación del agente y proyección de ediciones. No se ha ejecutado un worker de diagnóstico ni creado mensajes para medirlo.
+
+## Corrección acotada y validación
+
+- Selección de agente reutilizada sólo en un ámbito explícito del mismo cursor/transacción, con copia defensiva y generación invalidada ante cualquier intento de escritura, savepoint o rollback. Las comprobaciones de fuente, consentimiento, Humano, lease y despacho siguen activas; no hay caché entre transacciones.
+- Proyección PostgreSQL de ediciones por conjuntos con todos los cotejos de institución, cuenta, conversación, identidad y recibo autenticado. Dieciséis casos positivos y negativos comparan la consulta anterior con la nueva. SQLServer conserva su ruta anterior.
+- Riesgo del CRM agrupado por página, conservando todos los miembros y conversaciones, el orden de desempate anterior, estados y evidencia. La respuesta completa del API es idéntica en los casos comparados:42consultas frente188. No hay caché ni recorte de conversaciones.
+
+669pruebas focalizadas aprobadas, más218comprobaciones de SIIE simulado/continuidad y riesgo (tres se solapan). RuffE9/F y diffcheck aprobados. No es suite global verde. Carga HTTP/TCP local con Uvicorn/PostgreSQL real,20sesiones/600,15s/6000GET/0errores. Por ruta1000GET, p95 entre416,28y502,23ms.900Humanos/900sinleer/0SendJob antes/después, permisos/CSRF/origen rechazados y conexiones runtime finales0. Parte de la regresión compartió CPU al principio: no es capacidad máxima ni latencia de Producción.
+
+Pendientes en este corte: comparación posterior del navegador, despliegue saludable y actualización final de roadmap/grafos. La frontera de primera página todavía registró una lectura cercana a1s y no forma parte de este cambio; no se promete que todas las transacciones queden por debajo de1s. Sin DDL, índices, infraestructura, modelos, precios, SIIE writes, Moodle o pagos.

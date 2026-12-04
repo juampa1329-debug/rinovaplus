@@ -56,3 +56,27 @@ def test_empty_search_preserves_full_crm_results_and_metadata(monkeypatch, filte
             assert len(result.json()["items"]) == 25
     finally:
         client.close()
+
+
+@pytest.mark.parametrize("filters",["","?q=Sintetico+0001","?origin=social"])
+def test_client_risk_batch_preserves_complete_authorized_api_response(monkeypatch,filters):
+    if os.getenv("RINOVA_P24_LOAD")!="1":pytest.skip("requires disposable localhost:55425 fixture")
+    from tools.p24_load_rehearsal import PREFIX,SESSIONS,settings
+    from app.institutional import inbox_risk
+    from app.institutional.workspace import risk
+    s=settings();owner=json.loads(SESSIONS.read_text(encoding="utf-8"))["users"][0]
+    client=TestClient(create_app(s,workspace=Workspace(s)),base_url="http://127.0.0.1:4178",client=("127.0.0.1",50000),
+        headers={"X-CRM-Local":"1"},cookies={cookie_name(s):owner["token"]})
+    try:
+        result=client.get(PREFIX+"clients"+filters,headers={"X-CRM-Performance":"1"})
+        assert result.status_code==200,result.text
+        def legacy(c,items):
+            for row in items:row["risk"]=risk(c,row["id"])
+        monkeypatch.setattr(inbox_risk,"populate_contacts",legacy)
+        old=client.get(PREFIX+"clients"+filters,headers={"X-CRM-Performance":"1"})
+        assert old.status_code==200,old.text
+        assert result.json()==old.json()
+        if not filters:
+            assert 'db_queries;desc="42"' in result.headers["Server-Timing"]
+            assert 'db_queries;desc="188"' in old.headers["Server-Timing"]
+    finally:client.close()

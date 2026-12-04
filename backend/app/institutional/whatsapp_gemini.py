@@ -24,6 +24,7 @@ from app.institutional import grounded_replies, voice_audio, reply_delivery, rep
 from app.modules.agents.service import resolve_conversation
 from app.modules.ai.infrastructure.providers import AiError
 from app.institutional import language_resilience
+from app.institutional.selection_reads import selection_reads, selected as read_selection
 
 ACTION = "whatsapp_gemini_intro"
 ACTOR = "system:gemini-whatsapp"
@@ -249,10 +250,11 @@ def model_config(c, settings, data):
     saved_ai = setting(c, settings, "ai")
     preferred = saved_ai["document"]
     channel = data.get("channel", "whatsapp")
-    selected = resolve_conversation(
-        c,
+    selected = read_selection(
+        c, settings,
         data["conversation"],
         "facebook" if channel == "messenger" else channel,
+        resolve_conversation,
     )
     config = selected["configuration"]
     from app.institutional.language_stages import policy, configuration, stage, capability_route
@@ -326,6 +328,11 @@ def projection_model_binding(c, settings, data, config, binding):
 
 
 def dispatch_authorized(c, settings, job, payload):
+    with selection_reads(c):
+        return _dispatch_authorized(c, settings, job, payload)
+
+
+def _dispatch_authorized(c, settings, job, payload):
     if "siiePreparation" in payload:
         from app.institutional.siie_onboarding import authorize_dispatch
         authorize_dispatch(c, settings, job, payload)
@@ -410,8 +417,8 @@ def _reply_context(c, settings, data, source_value):
         {**source_value, "MessageId": data["incoming"], "Direction": "incoming"},
     ])[0]
     channel = data.get("channel", "whatsapp")
-    selected = resolve_conversation(
-        c, data["conversation"], "facebook" if channel == "messenger" else channel
+    selected = read_selection(
+        c, settings, data["conversation"], "facebook" if channel == "messenger" else channel, resolve_conversation
     )
     selected = getattr(c, "campaign_reply_context", lambda _, value, __: value)(data["conversation"], selected, source_value["Sequence"])
     result = grounded_replies.context(
@@ -554,7 +561,7 @@ class Worker:
 
     def once(self):
         settings, lease = self.settings, str(uuid4())
-        with transaction(settings, True, anonymous=True) as c:
+        with transaction(settings, True, anonymous=True) as c, selection_reads(c):
             delivery_options = setting(c, settings, "ai")["document"]
             row = one(
                 c,
@@ -946,7 +953,7 @@ class Worker:
                 )
             except HTTPException as error:
                 state, code = "failed", error.detail
-        with transaction(settings, True, anonymous=True) as c:
+        with transaction(settings, True, anonymous=True) as c, selection_reads(c):
             if state != "confirmed":
                 if finish(c, settings, operation, state, code, data, lease):
                     from app.institutional.context_recovery import replan

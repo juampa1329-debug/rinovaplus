@@ -365,23 +365,7 @@ def risk_projection(row, *, sequence, stage, state, now):
 def risk(c, contact, conversation=None):
     ids = members(c, contact)
     canonical_stage = read_contact(c, ids[0])["stage"]
-    slots = ",".join("?" for _ in ids)
-    found = db.rows(
-        c,
-        (
-            "SELECT v.ConversationId,v.State,p.Stage,"
-            "(SELECT COALESCE(MAX(Sequence),0) FROM c"
-            "rm.Message WHERE ConversationId=v.Conver"
-            "sationId) AS InputSequence FROM crm.Conv"
-            "ersation v JOIN crm.Contact p ON p.Conta"
-            "ctId=v.ContactId WHERE v.ContactId IN ("
-        )
-        + slots
-        + ")"
-        + (" AND v.ConversationId=?" if conversation else ""),
-        *ids,
-        *([conversation] if conversation else []),
-    )
+    found = risk_conversations(c, ids, conversation)
     now = c.execute("SELECT SYSUTCDATETIME()").fetchval().replace(tzinfo=timezone.utc)
     assessments = []
     for item in found:
@@ -475,6 +459,17 @@ def risk(c, contact, conversation=None):
         conversationCount=len(found),
         trainedPrediction=False,
     )
+
+
+def risk_conversations(c, ids, conversation=None):
+    # Keep the exact legacy per-group lookup and its row order, including the
+    # fallback/tie selected by risk(). Only the surrounding projections batch.
+    return db.rows(c,
+        "SELECT v.ConversationId,v.State,p.Stage,"
+        "(SELECT COALESCE(MAX(Sequence),0) FROM crm.Message WHERE ConversationId=v.ConversationId) AS InputSequence "
+        "FROM crm.Conversation v JOIN crm.Contact p ON p.ContactId=v.ContactId WHERE v.ContactId IN ("
+        + ",".join("?" for _ in ids) + ")" + (" AND v.ConversationId=?" if conversation else ""),
+        *ids, *([conversation] if conversation else []))
 
 
 BASE = (
@@ -1045,8 +1040,11 @@ class Workspace:
             for item in items:
                 if area == "inbox" and channel:
                     item["channel"] = channel
-                if area != "inbox":
+                if area != "inbox" and getattr(c, "dialect", None) != "postgresql":
                     item["risk"] = risk(c, item["id"])
+            if area == "clients" and getattr(c, "dialect", None) == "postgresql":
+                from app.institutional.inbox_risk import populate_contacts
+                populate_contacts(c, items)
             if area == "inbox":
                 self.populate_inbox_risk(c, items)
                 self.populate_preview_senders(c, items)

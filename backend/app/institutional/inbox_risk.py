@@ -81,3 +81,45 @@ def populate(c, items):
             raise HTTPException(409, "page_changed")
         row["risk"] = dict(prepared[conversation][1], conversationId=conversation,
             scope="contact_group", conversationCount=1, trainedPrediction=False)
+
+
+def populate_contacts(c, items):
+    """Canonical CRM page; preserve all group conversations and legacy ties."""
+    from app.institutional.workspace import risk_conversations, risk_projection
+
+    if not items:
+        return
+    ids = list(dict.fromkeys(db.uid(row["id"]) for row in items))
+    slots = ",".join("?" for _ in ids)
+    contacts = db.rows(c, "SELECT ContactId,CustomValues FROM crm.Contact WHERE ContactId IN(" + slots + ")", *ids)
+    found_contacts = {str(row["ContactId"]).lower(): row for row in contacts}
+    for contact in ids:
+        if contact not in found_contacts:
+            raise HTTPException(404, "client_not_found")
+        if json.loads(found_contacts[contact]["CustomValues"]).get("_rinovaDeleted") is True:
+            raise HTTPException(410, "contact_deleted")
+    merges = db.rows(c, "SELECT TargetContactId,SourceContactId FROM crm_workspace.Merge "
+        "WHERE Active=1 AND TargetContactId IN(" + slots + ") ORDER BY SourceContactId", *ids)
+    members = {contact: [contact] for contact in ids}
+    for row in merges:
+        members[str(row["TargetContactId"]).lower()].append(db.uid(str(row["SourceContactId"])))
+    groups = {contact: risk_conversations(c, members[contact]) for contact in ids}
+    conversations = list(dict.fromkeys(str(v["ConversationId"]).lower() for group in groups.values() for v in group))
+    views = {}
+    for start in range(0, len(conversations), 500):
+        chunk = [{"conversationId": value} for value in conversations[start:start + 500]]
+        populate(c, chunk)
+        views.update((row["conversationId"], row["risk"]) for row in chunk)
+    for row in items:
+        group = groups[db.uid(row["id"])]
+        projections = [views[str(v["ConversationId"]).lower()] for v in group]
+        known = [v for v in projections if v["status"] == "known"]
+        unknown = [v for v in projections if v["status"] == "unknown"]
+        if known:
+            selected = max(known, key=lambda v: v["score"])
+        elif projections:
+            selected = (unknown or projections)[0]
+        else:
+            now = c.execute("SELECT SYSUTCDATETIME()").fetchval().replace(tzinfo=timezone.utc)
+            selected = risk_projection(None, sequence=0, stage="", state="open", now=now)
+        row["risk"] = dict(selected, scope="contact_group", conversationCount=len(group), trainedPrediction=False)
