@@ -162,6 +162,14 @@ export function installP24Measurement(): () => void {
         {
           version: 1,
           scope: "single_tab_lab",
+          browser:
+            navigator.userAgent.match(/(?:Chrome|Chromium|Edg)\/[\d.]+/)?.[0] ??
+            "unknown",
+          build:
+            document
+              .querySelector('meta[name="rinova-build"]')
+              ?.getAttribute("content") ?? "unknown",
+          throttling: "none_applied_by_probe",
           viewport: [window.innerWidth, window.innerHeight],
           navigation: navigation
             ? {
