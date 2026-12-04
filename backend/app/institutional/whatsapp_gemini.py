@@ -396,6 +396,13 @@ def dispatch_authorized(c, settings, job, payload):
 
 
 def reply_context(c, settings, data, source_value):
+    from app.institutional.channel_edits import context_reads
+
+    with context_reads(c):
+        return _reply_context(c, settings, data, source_value)
+
+
+def _reply_context(c, settings, data, source_value):
     from app.institutional.sales_context import configure as configure_sales
 
     configure_sales(c, settings)

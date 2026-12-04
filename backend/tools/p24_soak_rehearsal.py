@@ -46,6 +46,8 @@ def run(seconds, users, label):
     paths = [("inbox", "inbox"), ("search", "inbox?q=Sintetico+0001"),
         ("human_filter", "inbox?channel=instagram&control=human"),
         ("crm", "clients?q=Sintetico+00"), ("messages", "conversations/"+document["conversation"]+"/messages")]
+    if label == "final":
+        paths.append(("crm_all", "clients"))
     def client(index):
         # An ephemeral loopback socket leaves any user's existing 4178 service
         # untouched. Keep the actual rehearsal Host boundary, like a local proxy.
@@ -147,7 +149,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds",type=int,default=600)
     parser.add_argument("--users",type=int,default=20)
-    parser.add_argument("--label",choices=["before","after","smoke"],required=True)
+    parser.add_argument("--label",choices=["before","after","smoke","final"],required=True)
     args=parser.parse_args()
     if not 10<=args.seconds<=1800 or not 1<=args.users<=20:
         parser.error("bounded disposable rehearsal: 10–1800 seconds, 1–20 users")

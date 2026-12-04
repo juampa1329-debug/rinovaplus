@@ -1,36 +1,46 @@
-# P24 · Frontera, origen de campaña y prueba prolongada — 4 de diciembre de 2026
+# P24 · Consultas restantes y carga prolongada — 4 de diciembre de 2026
 
-Estado de este corte: pruebas terminadas y aprobadas;15minutos/9.000GET con20usuarios y cero errores entre ambas corridas. Publicación, backend saludable y aceptación nativa aún pendientes. Continúa el lote 2f9e4bde/97b06e03. P24 global0/6, P25 22/32 y2/8, P26 0/8 conservados.
+Segundo lote aprobado localmente; publicación y aceptación nativa pendientes. El primer lote 2988d091 ya quedó saludable a las 19:41:38 UTC y terminó rollout a las 19:41:46 UTC. P24 sigue parcialmente implementada y con aceptación global 0/6: faltan mediciones de campo y objetivos representativos acordados con Admisiones. P25 22/32 y 2/8; P26 0/8 conservados.
 
-## Evidencia y decisión
+## Resultado medido
 
-| Señal | Condiciones | Antes | Variante final | Igualdad |
-|---|---|---:|---:|---|
-| Frontera de campañas con cursor, firma60f31046efe7 | Tres parejas SQL nativas, rol configurado, READ ONLY REPEATABLE READ por pareja | Mediana1.977,996ms | Mediana83,981ms | Las mismas23filas, mismo orden en las tres parejas |
-| Origen de botón comercial, firma5e53788acd1f | Tres parejas SQL nativas con el mismo mensaje y referencias | Mediana302,374ms | Mediana32,459ms | Mismo registro en las tres parejas |
-| Desactivar JIT en frontera antigua | Tres parejas nativas, sin compilación JIT efectiva | 2.027,871–2.111,242ms | 2.018,440–2.092,201ms | Mismas23filas; no resuelve el coste |
+| Operación | Antes | Después | Comprobación |
+|---|---:|---:|---|
+| Frontera de campañas con cursor | 1.978 ms | 84 ms | Tres parejas SQL nativas; mismas 23 filas y orden |
+| Referencia de botón comercial | 302 ms | 32 ms | Tres parejas SQL nativas; mismo registro |
+| CRM sin texto de búsqueda | 2.219 ms | 101 ms | Tres parejas SQL nativas; mismas 25 filas, campos, orden y metadatos SIIE |
+| Preparación del contexto | 843 ms | 674 ms | Prototipo de lectura nativa; mismo fingerprint en tres parejas, 55→53 consultas |
 
-Frontera, pares finales1974,499→83,373;1979,375→88,789;1977,996→83,981ms. Origen302,374→33,518;307,815→32,160;301,122→32,459ms. Son SQL controlados y no percentiles HTTP/render. La consulta de origen había aparecido como la más costosa de transacciones completas de1094–1230ms; ese dato no significa que la consulta o COMMIT consumieran toda esa duración. No se promete que la transacción completa baje exactamente en la misma proporción.
+Son medianas de operaciones controladas, no percentiles HTTP ni tiempos de render. Los pares y sus condiciones están en el artefacto JSON. La primera consulta con cursor se midió 1974,499→83,373;1979,375→88,789;1977,996→83,981 ms. Origen:302,374→33,518;307,815→32,160;301,122→32,459 ms. Después de instalar 2988d091 se comparó el código real: frontera 2025,987→86,349;2013,357→83,868;2012,269→83,112 ms; origen154,118→32,103;149,340→31,828;152,073→31,484 ms. Resultados y orden idénticos en cada pareja; primera página con SQL y parámetros idénticos al anterior.
 
-Los diagnósticos usan conexiones explícitamente de lectura, timeout8s intacto y consultas construidas fuera del servidor API; sólo se imprimieron tiempos, cantidades y planes sin parámetros ni valores de filas. No se invocó un worker real para generar señales, campañas, mensajes o trámites. Tampoco se cambiaron configuración global, índices o tamaño del servidor.
+El primer despliegue permitió encontrar una firma distinta del CRM:53fae63171ad. Con q vacío se recorrían contactos canónicos y sus hermanos para demostrar que existía el contacto que ya estaba unido. Omitir exclusivamente ese predicado tautológico produjo2214,096→99,615;2218,889→102,172;2222,464→100,817 ms. Con búsqueda no vacía conserva los cruces con canónico/alias/teléfono. Materializar la página del CRM antes de enriquecerla apenas reducía2286→2159 ms: se descartó esa variante. Desactivar JIT tampoco resolvía la frontera de2s; no se cambió configuración global por esas hipótesis.
 
-## Cambio acotado y controles conservados
+Los avisos con stage=commit miden la transacción completa hasta ese punto, no sólo COMMIT. Tras el primer lote persistían transacciones de1–2s aunque su mayor sentencia fuera de140–150ms. Un perfil de preparación pura mostró55consultas y cuatro lecturas de ediciones que sumaban unos307ms. Reutilizar sólo ausencias durante esa preparación dio955,52→691,24;842,91→673,92;781,03→674,35 ms, con fingerprint igual. No se ejecutaron inferencia, reserva, envío ni trámites; se bloquearon conexiones de proveedores dentro del proceso diagnóstico, sin modificar procesos del servidor.
 
-backend/app/institutional/campaign_inactivity.py materializa únicamente el rango de trabajos de las páginas con cursor de PostgreSQL antes de cruzarlo con identidades, programas y consentimiento. El plan anterior repetía esa búsqueda por miles de identidades. La primera página conserva exactamente su consulta anterior. La selección previa no lleva TOP: siguen siendo candidatos todos los que corresponden al rango; el límite24 se aplica después de todas las condiciones. Mantiene fechas empatadas, UUID de desempate, orden, reinicio del cursor, programa canónico y alias declarados, exclusiones, cuenta/institución, estado de entrega, conversación IA/abierta, consentimiento vigente más reciente y origen de campaña real. La revalidación bajo el escritor continúa sin cambios antes de crear cualquier señal.
+## Cambios y controles conservados
 
-backend/app/institutional/broadcast_conversation.py selecciona primero el mensaje entrante exacto y luego cruza sus referencias. Se conservan la institución, cuenta, conversación, identidad del destinatario, CurrentQueueId, mensaje de origen anterior, recibo procesado, externalId/context.id, estado aceptado y orden del original. El título nativo sigue cotejándose con el texto de entrada. Esa procedencia aporta contexto comercial; no confirma identidad académica ni precios. Las selecciones previas sólo transportan columnas necesarias, sin copiar cargas grandes. La rama SQL Server mantiene su forma anterior.
+- campaign_inactivity materializa sólo el rango de candidatos de páginas con cursor en PostgreSQL. No aplica TOP antes de comprobar elegibilidad. Primera página y rama SQL Server conservadas; filtro de programa, alias canónico, institución, cuenta, consentimiento reciente, baja, Humano, cierre, entrega y campaña auténtica siguen antes del límite24. Revalidación bajo escritor intacta.
+- broadcast_conversation selecciona primero el MessageId exacto y luego sus referencias. Mantiene institución, cuenta, identidad, conversación, CurrentQueueId, secuencia anterior, recibo procesado y cotejo del título. No infiere identidad académica ni precios.
+- workspace elimina el EXISTS de búsqueda sólo cuando q está vacío. Etapa, etiquetas, ciudad, tipo, procedencia, SIIE, papelera, canónico, orden y paginación permanecen. No hay caché del CRM.
+- channel_edits y reply_context reutilizan únicamente IDs entrantes ya comprobados sin edición, dentro de una preparación. No guardan cuerpos ni verificaciones positivas. Las ediciones encontradas o no verificables se consultan otra vez; fallos no se convierten en ausencias. Conversaciones separadas, limpieza ante excepción y ámbitos anidados probados. Cada nueva preparación y la revalidación final empiezan sin ese estado.
 
-## Regresión y prueba prolongada reproducible
+No se modificaron DDL, índices, recursos, límites de API, modelos, precios, permisos financieros ni datos de SIIE. Las comparaciones de Producción usaron el rol configurado y transacciones READ ONLY REPEATABLE READ por pareja; no imprimieron parámetros, datos de filas, prompts, claves o información personal.
 
-63 casos de equivalencia sobre PostgreSQL aislado:52 variantes de frontera con/sin cursor y distinto origen (consentimiento vencido, baja más reciente, Humano, cierre, campaña sintética, destinatario/cuenta diferentes, fusión canónica, programa y alias, estados y exclusiones);11 variantes de origen, incluidas referencia a un mensaje anterior y referencias inválidas. Comparan las consultas anteriores y nuevas ejecutadas por PostgreSQL, no sólo cadenas SQL. Otras4 pruebas verifican que la primera página no materialice, que la selección previa no limite filas y que se mantengan condiciones y parámetros. Regresión final:463pruebas focalizadas pasan en una corrida; Ruff E9/F y diff check pasan. No se afirma suite global verde. No hay cambios de frontend; se comprobará la interfaz nativa tras el despliegue.
+## Pruebas focalizadas
 
-Herramienta backend/tools/p24_soak_rehearsal.py, usando el fixture de backend/tools/p24_load_rehearsal.py:155tablas versionadas,4.500contactos/conversaciones,54.000mensajes,21sesiones distintas y900conversaciones en Humano/sinleer. Sólo acepta la base desechable127.0.0.1:55425/rinovaplus_rehearsal y su rol runtime restringido. No copia datos de Producción. Cada sesión ejecuta hasta30GET por minuto, conservando los límites reales de API; alterna Inbox, búsqueda, Instagram/Humano, CRM y mensajes. Un escritor sintético actualiza una nota del fixture bajo el bloqueo institucional durante la carga.
+628pruebas pasan en la corrida final:63equivalencias sobre PostgreSQL real (52fronteras y11referencias),4formas SQL,6respuestas CRM completas antiguas/nuevas por API autenticada y7casos de ámbito de ediciones, además de continuidad, voz, imágenes, Humano, bajas, campañas, permisos, concurrencia y ciclo del contacto. Las seis comparaciones CRM usan el fixture localhost y autorización real; la instrumentación que reconstruye el predicado antiguo vive sólo en el proceso de ensayo. Ruff E9/F y diff check pasan. No es la suite global ni una prueba nueva de render. No hubo cambios de frontend.
 
-Esta vez se usa HTTP/TCP local contra Uvicorn, con puerto efímero para dejar intacto un servicio local que ya ocupa4178. Host de ensayo conservado como en un proxy local; no se relajan sus controles. lifespan apagado y OutboundEnabled=0: no se inician workers de canales, IA o finanzas. Permisos, CSRF, origen y sesión se validan normalmente. La herramienta comprueba rechazos antes y después, contador900 en cada lectura Inbox,900Humanos conservados, cero trabajos de salida y ninguna conexión runtime abierta al finalizar. Credenciales/sesiones sintéticas permanecen en .local fuera de Git.
+## Carga prolongada con varios usuarios
 
-Línea base:20usuarios durante300,15s,3.000GET, cero errores; se verificaron nuevamente los rechazos esperados y las invariantes. Corrida posterior:20usuarios durante600,24s y6.000GET, cero errores. En cada uno de los diez minutos completó600GET sin errores; p95global por minuto500,78–539,72ms. p95por ruta:Inbox396,07ms, búsqueda403,79ms, filtroHumano393,44ms, CRM558,96ms y mensajes442,17ms. La base de cinco minutos registró, respectivamente,403,23/414,28/400,06/563,40/451,03ms. Se conservaron900Humanos/900sinleer/ceroSendJob; el muestreo de conexiones runtime osciló0–20 y terminó en0 en ambas corridas. No se observa degradación sostenida en esta ventana; no prueba ausencia de fugas de memoria o estabilidad a largo plazo. Hubo ejecución de regresiones durante ambas ventanas locales; no es una comparación de rendimiento bajo recursos de servidor exclusivos. No se comparan tiempos absolutos con el ensayo ASGI en proceso del lote anterior. La carga HTTP verifica estabilidad de lecturas y concurrencia; no ejecuta modelos ni campañas. Las mejoras de las dos consultas de worker se acreditan por las parejas SQL y las pruebas de equivalencia, no se atribuyen al p95 de estos endpoints.
+Fixture desechable PostgreSQL16:155tablas versionadas,4.500contactos/conversaciones,54.000mensajes,21sesiones,900conversaciones Humano y900sin leer. Sin copia de Producción. Herramienta p24_soak_rehearsal.py por HTTP/TCP loopback con Uvicorn y PostgreSQL real. Sólo permite127.0.0.1:55425/rinovaplus_rehearsal. Puerto HTTP efímero; el servicio local existente en4178 quedó intacto. lifespan desactivado y OutboundEnabled=0: no workers de canales, IA o finanzas.
 
-Para reproducir, preparar un contenedor desechable PostgreSQL16-alpine en el puerto exacto del fixture y usar las dependencias fijadas del backend:
+Cada sesión hace hasta30GET/minuto, sin alterar los límites reales. Alterna Inbox, búsqueda, filtro Instagram/Humano, búsqueda CRM e historial; la corrida final agrega CRM sin filtros. Un escritor sintético modifica una nota del fixture bajo bloqueo institucional. Se comprueban permisos, CSRF y origen antes y después; cada Inbox conserva900sinleer. No se crean mensajes ni SendJob, y900Humanos permanecen iguales.
+
+Línea base:20usuarios/300,15s/3.000GET/ceroerrores. Primera corrida posterior:20usuarios/600,24s/6.000GET/ceroerrores. Corrida final con seis rutas:20usuarios/600,17s/6000GET/ceroerrores. Las tres ventanas suman25minutos y15000GET. No son25minutos continuos; son una ventana de5y dos de10minutos.
+
+p95final por ruta: Inbox386,88ms; búsqueda396,24; filtroHumano384,71; búsquedaCRM600,36; historial440,71; CRMsin filtros556,54. Conexiones runtime0 al finalizar y rechazos esperados conservados. El JSON incluye cada minuto y muestreos de conexiones. Hubo regresiones en paralelo durante las ventanas: no es benchmark con CPU exclusiva. No se infieren ausencia de fugas de memoria ni estabilidad a largo plazo sólo de estas muestras.
+
+Para reproducir con el contenedor desechable exacto y dependencias fijadas del proyecto:
 
 ```powershell
 $env:PYTHONPATH = "backend"
@@ -38,12 +48,15 @@ python backend/tools/p24_load_rehearsal.py prepare
 python backend/tools/p24_load_rehearsal.py seed
 python backend/tools/p24_soak_rehearsal.py --seconds 300 --users 20 --label before
 python backend/tools/p24_soak_rehearsal.py --seconds 600 --users 20 --label after
+python backend/tools/p24_soak_rehearsal.py --seconds 600 --users 20 --label final
 ```
 
-No reutilizar claves, sesiones ni datos de prueba fuera de ese entorno. El arranque inicial detectó4178ocupado; se cambió el ensayo a puerto efímero sin detener aquel servicio. Se reutilizó httpx2 de las dependencias fijadas del proyecto.
+Sesiones y claves sintéticas quedan ignoradas en .local, no en Git. La herramienta usa httpx2 de las dependencias fijadas. La carga incluye TCP/API/autorización/SQL; excluye TLS, proxy público, navegador, render y modelos. No es SLA ni capacidad máxima de Producción; el p95 de API no acredita la mejora SQL de los workers.
 
-## Publicación y límites
+## Publicación, recorrido nativo y pendientes
 
-Pendientes en este corte: commit/push y redeploy, salud y recorrido nativo posterior. Reversión: revert del commit de runtime en las ramas de trabajo/deploy y redeploy, sin reset/force-push ni cambios de datos. No hay migración o índice que revertir. Producción SIIE, Moodle, pagos, modelos y fichas comerciales quedan fuera de este lote.
+Segundo lote aprobado localmente; publicación y aceptación nativa pendientes. En el primer lote se verificaron Inbox1259conversaciones/941sinleer (WhatsApp910/Messenger14/Instagram17), segunda página25filas y regreso; búsquedaSoporte8; PRE-ICFES+Humano1 y+IA0, manteniendo contador global941. CRM4557, búsquedaPatry1. Filtros restaurados; sin abrir, editar ni enviar chats; consola sin errores. Los recuentos son de ese momento, no constantes institucionales.
 
-La prueba local incluye TCP, API, autorización y PostgreSQL real; excluye TLS, proxy público, navegador, render y modelos externos. No es un SLA ni demuestra capacidad máxima de Producción. Siguen abiertos P24.1 de frío/caliente y correlación por petición, el resto de composición del CRM, refrescos y métricas de cola/modelo/canal. La aceptación general no se infiere de un único despliegue. Evidencia agregada en artifacts/live/p24-remaining-soak-20261204.json; grafo offline de procedencia separado de memoria CRM.
+Reversión: revert del commit de runtime en trabajo/deploy y redeploy, sin reset/force-push ni cambios de datos. No hay migración o índice que revertir. Main permanece intacta. Grafos offline de procedencia separados de memoria CRM.
+
+P24 sigue abierta por línea base de campo fría/caliente y correlación por petición, composición y refrescos restantes, espera de conexión/bloqueo y métricas de cola/modelo/canal. La carga aislada prolongada y estas consultas concretas ya tienen evidencia. No se afirma que desaparezcan todos los avisos ni que toda transacción quede bajo1s. Producción SIIE/P26, Moodle y pagos no se activaron.

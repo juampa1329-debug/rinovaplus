@@ -1,7 +1,7 @@
 {
-  "version": "p24-remaining-soak-v1",
+  "version": "p24-remaining-soak-v2",
   "date": "2026-12-04",
-  "status": "tested_ready_for_deployment",
+  "status": "tested_ready_for_second_deployment",
   "native_sql": {
     "scope": "configured backend role, read-only repeatable-read pairs, no provider calls or server process changes",
     "frontier": {
@@ -59,6 +59,69 @@
         2092.201
       ],
       "jit_compilation": false
+    },
+    "installed_first_batch": {
+      "frontier": {
+        "statement": "0e3ebff74363",
+        "pairs_ms": [
+          [
+            2025.987,
+            86.349
+          ],
+          [
+            2013.357,
+            83.868
+          ],
+          [
+            2012.269,
+            83.112
+          ]
+        ],
+        "equal_each": true,
+        "rows": 23
+      },
+      "origin": {
+        "statement": "4c825c22bc6e",
+        "pairs_ms": [
+          [
+            154.118,
+            32.103
+          ],
+          [
+            149.34,
+            31.828
+          ],
+          [
+            152.073,
+            31.484
+          ]
+        ],
+        "equal_each": true,
+        "rows": 1
+      },
+      "first_page_sql_and_args_equal": true
+    },
+    "crm_empty_search": {
+      "previous_statement": "53fae63171ad",
+      "pairs_ms": [
+        [
+          2214.096,
+          99.615
+        ],
+        [
+          2218.889,
+          102.172
+        ],
+        [
+          2222.464,
+          100.817
+        ]
+      ],
+      "median_before_ms": 2218.889,
+      "median_after_ms": 100.817,
+      "equal_each": true,
+      "rows": 25,
+      "scope": "read-only repeatable-read SQL pairs; unchanged fields, order and SIIE metadata; empty search only"
     }
   },
   "tests": {
@@ -66,9 +129,11 @@
     "postgres_equivalence_cases": 63,
     "new_query_shape_cases": 4,
     "global_suite": false,
-    "backend": 463,
+    "backend": 628,
     "ruff": true,
-    "diff_check": true
+    "diff_check": true,
+    "empty_search_pg_api_cases": 6,
+    "edit_scope_cases": 7
   },
   "soak": {
     "before": {
@@ -494,15 +559,321 @@
           }
         }
       ]
+    },
+    "final": {
+      "scope": "HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render",
+      "label": "final",
+      "users": 20,
+      "requested_seconds": 600,
+      "elapsed_seconds": 600.17,
+      "requests": 6000,
+      "errors": 0,
+      "expected_rejections_before_after": true,
+      "protected_before": {
+        "human": 900,
+        "unread": 900,
+        "jobs": 0
+      },
+      "protected_after": {
+        "human": 900,
+        "unread": 900,
+        "jobs": 0
+      },
+      "runtime_connections": [
+        {
+          "second": 0.0,
+          "runtime_connections": 1
+        },
+        {
+          "second": 30.1,
+          "runtime_connections": 20
+        },
+        {
+          "second": 60.1,
+          "runtime_connections": 16
+        },
+        {
+          "second": 90.1,
+          "runtime_connections": 19
+        },
+        {
+          "second": 120.2,
+          "runtime_connections": 20
+        },
+        {
+          "second": 150.2,
+          "runtime_connections": 20
+        },
+        {
+          "second": 180.3,
+          "runtime_connections": 17
+        },
+        {
+          "second": 210.3,
+          "runtime_connections": 17
+        },
+        {
+          "second": 240.4,
+          "runtime_connections": 16
+        },
+        {
+          "second": 270.4,
+          "runtime_connections": 8
+        },
+        {
+          "second": 300.4,
+          "runtime_connections": 6
+        },
+        {
+          "second": 330.4,
+          "runtime_connections": 7
+        },
+        {
+          "second": 360.5,
+          "runtime_connections": 3
+        },
+        {
+          "second": 390.5,
+          "runtime_connections": 7
+        },
+        {
+          "second": 420.5,
+          "runtime_connections": 6
+        },
+        {
+          "second": 450.5,
+          "runtime_connections": 4
+        },
+        {
+          "second": 480.6,
+          "runtime_connections": 1
+        },
+        {
+          "second": 510.6,
+          "runtime_connections": 0
+        },
+        {
+          "second": 540.6,
+          "runtime_connections": 0
+        },
+        {
+          "second": 570.7,
+          "runtime_connections": 0
+        }
+      ],
+      "final_runtime_connections": 0,
+      "timings": {
+        "inbox": {
+          "n": 1000,
+          "median_ms": 345.05,
+          "p95_ms": 386.88,
+          "min_ms": 255.14,
+          "max_ms": 427.48
+        },
+        "search": {
+          "n": 1000,
+          "median_ms": 358.17,
+          "p95_ms": 396.24,
+          "min_ms": 273.75,
+          "max_ms": 460.57
+        },
+        "human_filter": {
+          "n": 1000,
+          "median_ms": 340.6,
+          "p95_ms": 384.71,
+          "min_ms": 209.66,
+          "max_ms": 420.66
+        },
+        "crm": {
+          "n": 1000,
+          "median_ms": 543.04,
+          "p95_ms": 600.36,
+          "min_ms": 456.36,
+          "max_ms": 668.95
+        },
+        "messages": {
+          "n": 1000,
+          "median_ms": 393.71,
+          "p95_ms": 440.71,
+          "min_ms": 323.48,
+          "max_ms": 470.78
+        },
+        "crm_all": {
+          "n": 1000,
+          "median_ms": 509.07,
+          "p95_ms": 556.54,
+          "min_ms": 426.16,
+          "max_ms": 598.42
+        }
+      },
+      "per_minute": [
+        {
+          "minute": 1,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 388.72,
+            "p95_ms": 575.94,
+            "min_ms": 250.27,
+            "max_ms": 668.95
+          }
+        },
+        {
+          "minute": 2,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 366.91,
+            "p95_ms": 548.47,
+            "min_ms": 253.92,
+            "max_ms": 623.76
+          }
+        },
+        {
+          "minute": 3,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 383.94,
+            "p95_ms": 564.74,
+            "min_ms": 253.58,
+            "max_ms": 622.83
+          }
+        },
+        {
+          "minute": 4,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 382.52,
+            "p95_ms": 574.78,
+            "min_ms": 209.66,
+            "max_ms": 641.43
+          }
+        },
+        {
+          "minute": 5,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 383.73,
+            "p95_ms": 566.36,
+            "min_ms": 278.41,
+            "max_ms": 628.49
+          }
+        },
+        {
+          "minute": 6,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 378.1,
+            "p95_ms": 552.57,
+            "min_ms": 228.46,
+            "max_ms": 637.2
+          }
+        },
+        {
+          "minute": 7,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 380.97,
+            "p95_ms": 561.73,
+            "min_ms": 245.58,
+            "max_ms": 641.65
+          }
+        },
+        {
+          "minute": 8,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 379.2,
+            "p95_ms": 552.7,
+            "min_ms": 273.56,
+            "max_ms": 616.42
+          }
+        },
+        {
+          "minute": 9,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 384.01,
+            "p95_ms": 560.16,
+            "min_ms": 263.35,
+            "max_ms": 621.87
+          }
+        },
+        {
+          "minute": 10,
+          "requests": 600,
+          "errors": 0,
+          "timings": {
+            "n": 600,
+            "median_ms": 382.7,
+            "p95_ms": 556.43,
+            "min_ms": 210.17,
+            "max_ms": 608.45
+          }
+        }
+      ]
     }
   },
   "deployment": {
-    "status": "pending"
+    "status": "second_batch_pending",
+    "first": {
+      "commit": "2988d091",
+      "healthy_utc": "2026-12-04T19:41:38Z",
+      "rollout_utc": "2026-12-04T19:41:46Z",
+      "native_inbox": true,
+      "native_crm": true,
+      "console_errors": []
+    },
+    "second": {
+      "commit": "pendiente",
+      "healthy_utc": "pendiente",
+      "rollout_utc": "pendiente"
+    }
   },
   "acceptance": {
     "p24_global": "0/6; partial field acceptance",
     "p25_operations": "22/32",
     "p25_global": "2/8",
     "p26_global": "0/8"
+  },
+  "native_context": {
+    "scope": "pure preparation, read-only configured role, provider network blocked within diagnostic process",
+    "pairs_ms": [
+      [
+        955.52,
+        691.24
+      ],
+      [
+        842.91,
+        673.92
+      ],
+      [
+        781.03,
+        674.35
+      ]
+    ],
+    "median_before_ms": 842.91,
+    "median_after_ms": 674.35,
+    "queries_before": 55,
+    "queries_after": 53,
+    "fingerprint_equal_each": true,
+    "prototype": true,
+    "limits": "not a worker send or HTTP timing; profile does not mutate server process"
   }
 }

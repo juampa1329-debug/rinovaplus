@@ -1,6 +1,7 @@
 """Attributable incoming edits. Keep originals and never replay old provider IO."""
 
 import json
+from contextlib import contextmanager
 
 from cryptography.exceptions import InvalidTag
 
@@ -85,8 +86,45 @@ def project(c, settings, conversation, messages):
     return result
 
 
+class _MissingEdits:
+    """Only negative lookups, scoped to one pure context preparation."""
+    def __init__(self):
+        self.absent = {}
+
+    def project(self, c, settings, conversation, messages):
+        known = self.absent.setdefault(str(conversation).lower(), set())
+        requested = [m for m in messages if m.get("direction") == "incoming"
+                     and str(m["id"]).lower() not in known]
+        result = project(c, settings, conversation, requested)
+        # Positive and unverifiable edits are always revalidated. Failures never
+        # become absence. No bodies, proof or cross-transaction values are kept.
+        known.update(str(m["id"]).lower() for m in requested if str(m["id"]).lower() not in result)
+        return result
+
+
+@contextmanager
+def context_reads(c):
+    """Do not carry absent-edit results to a new turn or final revalidation."""
+    if not hasattr(c, "__dict__"):
+        yield
+        return
+    name = "_reply_missing_edits"
+    missing = object()
+    previous = vars(c).get(name, missing)
+    setattr(c, name, _MissingEdits())
+    try:
+        yield
+    finally:
+        if previous is missing:
+            delattr(c, name)
+        else:
+            setattr(c, name, previous)
+
+
 def history(c, settings, conversation, messages):
-    presentation = project(c, settings, conversation,
+    scope = getattr(c, "_reply_missing_edits", None)
+    projector = scope.project if isinstance(scope, _MissingEdits) else project
+    presentation = projector(c, settings, conversation,
         [{"id": str(v["MessageId"]).lower(), "body": v["Body"], "direction": v["Direction"]}
          for v in messages if v.get("MessageId")])
     result = []

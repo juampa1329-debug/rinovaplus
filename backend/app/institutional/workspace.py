@@ -742,31 +742,30 @@ class Workspace:
                     params.append(academicState)
                 # A grouped source can match; the canonical person is selected before
                 # pagination.
-                where.append(
-                    (
-                        "EXISTS(SELECT 1 FROM crm.Contact f WHERE"
-                        " (f.ContactId=p.ContactId OR EXISTS(SELE"
-                        "CT 1 FROM crm_workspace.Merge g WHERE g."
-                        "Active=1 AND g.TargetContactId=p.Contact"
-                        "Id AND g.SourceContactId=f.ContactId)) A"
-                        "ND (?='' OR f.Name LIKE ? OR f.Phone LIK"
-                        "E ?"
+                if q:
+                    where.append(
+                        "EXISTS(SELECT 1 FROM crm.Contact f WHERE "
+                        "(f.ContactId=p.ContactId OR EXISTS(SELECT 1 FROM crm_workspace.Merge g "
+                        "WHERE g.Active=1 AND g.TargetContactId=p.ContactId AND g.SourceContactId=f.ContactId)) "
+                        "AND (?='' OR f.Name LIKE ? OR f.Phone LIKE ?"
                         + (" OR EXISTS(SELECT 1 FROM crm_channels2.ExternalIdentity phoneIdentity "
                            "WHERE phoneIdentity.InstitutionId=? AND phoneIdentity.ContactId=f.ContactId "
                            "AND phoneIdentity.ExternalId LIKE ?)" if self.operational_channels else "")
-                        + ")) AND (?='' OR p.Stage=?) AND (?='' "
+                        + "))")
+                    params.extend([q, pattern(q), pattern(q),
+                                   *([db.institution(self.profile), pattern(q)] if self.operational_channels else [])])
+                # With an empty search, f=p always satisfies the old EXISTS:
+                # p is already an inner-joined Contact. Avoid scanning every
+                # canonical/sibling contact to prove that tautology again.
+                where.append(
+                        "(?='' OR p.Stage=?) AND (?='' "
                         "OR EXISTS(SELECT 1 FROM STRING_SPLIT(p.T"
                         "ags,',') WHERE LTRIM(RTRIM(value))=?)) A"
                         "ND (?='' OR p.City=?) AND (?='' OR p.Typ"
                         "e=?)"
-                    )
                 )
                 params.extend(
                     [
-                        q,
-                        pattern(q),
-                        pattern(q),
-                        *([db.institution(self.profile), pattern(q)] if self.operational_channels else []),
                         stage,
                         stage,
                         tag,
