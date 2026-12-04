@@ -1,5 +1,8 @@
 # P25 · Validación de las APIs SIIE en Test, sin Moodle
 
+> Reensayo del 4 de diciembre de 2026: [resultado vigente](SIIE_API_RECHECK_20261204.md). Requisitos/condiciones de G1 y valores 10°/11°/UNIÓN LIBRE ya están presentes y legibles; G2 es de tarde. Persisten una etiqueta de Beca mal codificada y generated_at casi tres horas adelantado. PagoEstado del volante actual y descarga del PDF existente funcionaron. No hubo nuevas escrituras ni cobertura adicional de negativos; se conservan 22/32 y 2/8, P26 sin activar. Los apartados anteriores se conservan como historia cuando contradigan este reensayo.
+
+
 **Estado vigente: P25 en curso, corte 1 de diciembre de 2026 a las 20:04 Bogotá. 22/32 operaciones con algún caso nativo; ninguna fila completamente aceptada; 2/8 criterios de cierre.** Formulario público/webhook, nueva corroboración/vínculo/planes y alta de aspirante observados. Corrección multipart 20e0bdd desplegada y reensayada; 408 pruebas backend focalizadas pasan. Corrida parcial cerrada con escrituras OFF, pasarela OFF y 44 Humano. [Informe vigente y pendientes](P25_SIIE_TEAM_HANDOFF.md). P26 0/8, sin activar.
 
 ## Fuente y decisiones del titular

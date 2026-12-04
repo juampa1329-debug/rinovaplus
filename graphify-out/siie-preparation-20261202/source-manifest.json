@@ -32,6 +32,11 @@
       "lines": 147,
       "kind": "semantic"
     },
+    "artifacts/live/siie-api-recheck-20261204.json": {
+      "sha256": "eb0587c4c89e20cb6aef49eb7c0866aa25e000688f73488e60a52e63d9572715",
+      "lines": 19,
+      "kind": "semantic"
+    },
     "artifacts/live/siie-api-validation-plan-20261201.json": {
       "sha256": "8b59437cd6cb2a8a2e394f1df47b2f8e50781808cfc1bdd11d1d7140606747f2",
       "lines": 883,
@@ -193,8 +198,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "fa00ae99076b36ee0e73267bb1c942ff711f1fc9086ca4a5d43610faecf452b1",
-      "lines": 275,
+      "sha256": "6501b8ef8dfc069e2fbec4a46bdbf61220f570489ca7eb15f944d58b33e40d92",
+      "lines": 278,
       "kind": "semantic"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
@@ -232,6 +237,11 @@
       "lines": 60,
       "kind": "semantic"
     },
+    "docs/adaptation/SIIE_API_RECHECK_20261204.md": {
+      "sha256": "8f6b521c551aae9e32c7129da0122cbb6b9866226f96e53ea481b238626f9966",
+      "lines": 43,
+      "kind": "semantic"
+    },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
       "sha256": "b8c26c4584471646c8472daffbf1b580794d94333157e34cfc27ae142f977f1c",
       "lines": 27,
@@ -243,8 +253,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "1ae16bc68cade786e21fb674cbfa01b7f63d7272204dab5c12fa350a8d80e84a",
-      "lines": 219,
+      "sha256": "9f820a4fbc5a396ed165d7f469f1bf6b9a131d271cd2773473779e72ae504c18",
+      "lines": 241,
       "kind": "build_input"
     },
     "frontend/src/institution/MissingReplies.tsx": {
@@ -295,6 +305,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/SIIE_API_RECHECK_20261204.md",
+    "artifacts/live/siie-api-recheck-20261204.json",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
     "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
@@ -320,17 +332,17 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 19,
+    "semantic_sources": 21,
     "code_sources": 37,
-    "semantic_nodes": 19,
+    "semantic_nodes": 21,
     "semantic_edges": 0,
     "ast_nodes": 677,
     "ast_edges": 2138,
     "literal_code_references": 0,
     "raw_edges": 2138,
-    "nodes": 696,
+    "nodes": 698,
     "edges": 1647,
-    "communities": 49
+    "communities": 51
   },
   "integrity_counts": {
     "excluded_dangling_edges": 481,
@@ -344,7 +356,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "d191e7c4764ecadc0f941f9376327882d1800b00b8ee2bb2364636f0838ede50",
+  "input_fingerprint": "02b4f445b4a1ac4f89dc985362e8b6e219ab8ee7927c587a5a0d5ad33cee3a49",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -453,12 +465,12 @@
       ]
     }
   ],
-  "graph_sha256": "fb662f0c770c479506e6387994dcef10811d9a9db7c1e2f71c0705891b5e5916",
+  "graph_sha256": "1f1c667835688d756de876bb76e0a87b2227a896431b5b7521dfe9ac91d1006e",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "c2d7d1afbc7ecb26ea96d8047174aa05c9e394a44c38887695085b2747499c83"
+  "query_sha256": "0ea88c4dde01581cdb4d2ca50171945546d4c8ad50a4e186e3beada41f419826"
 }

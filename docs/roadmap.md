@@ -1,3 +1,9 @@
+## Reensayo SIIE y alcance de rendimiento — 2026-12-04
+
+P24 sigue parcialmente implementada y con aceptación0/6: consultas, carga inicial, refrescos, cola y carga multiusuario requieren cierre medido. Estado legible consolidado en docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md; no nuevas optimizaciones ni infraestructura por esta consulta del titular.
+
+P25 reensayo nativo sólo lecturas en SIIE Test: G1 con requisitos/condiciones y detalle cotizable; grados10°/11°/UNIÓN LIBRE y G2tarde corregidos. Persiste etiquetaBeca malcodificada y generated_at casi3h futuro (18:44:51Z frente relojposterior15:48:53UTC). PagoEstado del volanteactual pending aceptado yPDFexistente descargado568299bytes, huellalocal registrada. No otra inscripción/vínculo/asignación/emisión/pago/Moodle/mensaje; writesTestOFF/grantOFF/pasarelaOFF/ProducciónOFF, catálogo local intacto. Aviso genérico de plan ya asignado y etiqueta de resumen frente detalle son pendientes Rinova. No se repitieron casos de escritura/negativos remotos; P25 conserva22/32 y2/8/P26 0/8. Informe SIIE_API_RECHECK_20261204.md y artefacto agregado; referencias nominales locales, no publicar PDF ni credenciales.
+
 ## Cierre: precios, Turismo B1 y agentes del Inbox — 2026-12-04
 
 Ocho aclaraciones de precios/comparación Entregadas, una por contacto, más aclaración B1 distinta Entregada; controles Humanos previos conservados y tomas temporales restauradas. Turismo incluye Inglés hasta B1 confirmado por titular: ficha revisión10 guardada y recargada, sin cambiar precios/fechas/beca. Alias de Aduanas y Puertos ampliados. Comparación Inglés/Turismo real con OpenRouter Flash respondió los importes de ambas opciones sin handoff; no envió al cliente ni cambió modelos. Auditoría administrativa de precios por página y hasta40mensajes; relectura exacta desde3Dic16:00→4Dic09:30Bogotá,3páginas/72entradas/27revisiones, límites y falsos positivos explicitados, no censo universal.

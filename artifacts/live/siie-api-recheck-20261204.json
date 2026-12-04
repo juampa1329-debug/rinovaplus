@@ -1,0 +1,19 @@
+{
+  "date_bogota": "2026-12-04",
+  "environment": "https://siieplus.online/SIIEWebPlusTest/",
+  "kind": "bounded_native_read_recheck",
+  "source": "RinovaPlus UI and public Test form; no hidden browser calls",
+  "results": {
+    "S01": {"requirements_present": true, "plan_conditions_present": true, "detail_quotable": true, "all_offers_or_negatives_accepted": false},
+    "S02": {"grade_10_clean": true, "grade_11_clean": true, "union_libre_clean": true, "scholarship_label_mojibake_remaining": true},
+    "S03": {"g2_public_hours": "Saturday 13:00-18:00", "commercial_schedule": "TARDE", "document_requirement_loaded": true},
+    "S04": {"generated_at_received": "2026-12-04T18:44:51.9130698Z", "subsequent_utc_clock": "2026-12-04T15:48:53Z", "future_timestamp_remaining": true, "new_webhook_occurred_at_tested": false},
+    "J01": {"current_order_payment_state": "pending", "response_accepted_by_rinova": true, "existing_pdf_downloaded": true, "local_bytes": 568299, "local_sha256": "94ceb13dd5226e03de894ea1881b5fca0f02c1cfc479f6c8eefd4a52b635b94b", "independent_descriptor_comparison_claim": false}
+  },
+  "other_reads": {"offered_period": "2027-A", "followup_states": 11, "commercial_programs_first_page": 25},
+  "rinova_pending": ["Misleading configuration notice for an existing plan", "Summary offer list says incomplete while detail is quotable", "Unexecuted write and negative cases remain in P25 matrix"],
+  "new_external_writes": {"registration": 0, "binding": 0, "assignment": 0, "voucher_issue": 0, "payment": 0, "moodle": 0, "messages": 0},
+  "closure": {"test_writes": false, "individual_agent_permission": false, "gateway": false, "production_activated": false, "catalog_copied_to_local_programs": false},
+  "phase_progress_preserved": {"P25_native_cases": "22/32", "P25_acceptance": "2/8", "P26_acceptance": "0/8"},
+  "latency_or_global_green_claim": false
+}

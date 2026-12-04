@@ -3,11 +3,11 @@
 # Graph Report - .  (2026-12-04)
 
 ## Corpus Check
-- 56 files · ~8,246 words
+- 57 files · ~8,770 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 540 nodes · 1230 edges · 29 communities (26 shown, 3 thin omitted)
+- 541 nodes · 1230 edges · 30 communities (27 shown, 3 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 50 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
@@ -59,7 +59,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 3 thin omitted)
+## Communities (30 total, 3 thin omitted)
 
 ### Community 0 - "workspace.py"
 Cohesion: 0.07

@@ -1,5 +1,8 @@
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
+> Reensayo del 4 de diciembre de 2026: [resultado vigente](SIIE_API_RECHECK_20261204.md). Requisitos/condiciones de G1 y valores 10°/11°/UNIÓN LIBRE ya están presentes y legibles; G2 es de tarde. Persisten una etiqueta de Beca mal codificada y generated_at casi tres horas adelantado. PagoEstado del volante actual y descarga del PDF existente funcionaron. No hubo nuevas escrituras ni cobertura adicional de negativos; se conservan 22/32 y 2/8, P26 sin activar. Los apartados anteriores se conservan como historia cuando contradigan este reensayo.
+
+
 > Actualización 2 de diciembre de 2026: el punto **P25-J01 / PagoEstado** ya tiene diagnóstico y positivo nativo. El rechazo se localizó en `data.verificationBasis / literal_mismatch`. La actualización del proveedor `Rinova-P25.md` documenta dos bases nuevas además de la histórica; Rinova incorporó esa lista cerrada en `371331dd`, desplegado saludable a las 21:39:06 UTC. La consulta del mismo piloto ahora muestra **paid**, sin efectuar pagos. El detalle y los pendientes de aceptación constan en [PREICFES_NEXT_INSTALLMENT_20261202.md](PREICFES_NEXT_INSTALLMENT_20261202.md). El punto 5 de abajo conserva el corte histórico del 1 de diciembre y no debe remitirse como un error de SIIE aún sin diagnosticar. Los demás puntos no se dan por reensayados por esta corrección. Producción sigue reservada a P26.
 
 ## Reensayo posterior a la corrección SIIE — 2 de diciembre, 18:36 Bogotá

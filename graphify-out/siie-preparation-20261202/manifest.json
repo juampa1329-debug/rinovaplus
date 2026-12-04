@@ -195,9 +195,9 @@
     "semantic_hash": "e65f6c05c928631f22dd2bc70757e54e"
   },
   "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-    "mtime": 1796255004.8973346,
-    "ast_hash": "c6e1396ff31fe82a4f40d1eeca92a181",
-    "semantic_hash": "c6e1396ff31fe82a4f40d1eeca92a181"
+    "mtime": 1796399591.3108761,
+    "ast_hash": "8be90014304b262e6674e1db2ede4f26",
+    "semantic_hash": "8be90014304b262e6674e1db2ede4f26"
   },
   "backend/app/institutional/siie_identity.py": {
     "mtime": 1796256540.0569317,
@@ -278,5 +278,15 @@
     "mtime": 1796398370.6560423,
     "ast_hash": "59760ab0846a48e53590cbaa9698311e",
     "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
+  },
+  "artifacts/live/siie-api-recheck-20261204.json": {
+    "mtime": 1796399523.3686311,
+    "ast_hash": "49b81c1d74b8011e65fbfb1a6f75cd4f",
+    "semantic_hash": "49b81c1d74b8011e65fbfb1a6f75cd4f"
+  },
+  "docs/adaptation/SIIE_API_RECHECK_20261204.md": {
+    "mtime": 1796399522.9009974,
+    "ast_hash": "b96fe434982d0d41138522c76f46797e",
+    "semantic_hash": "b96fe434982d0d41138522c76f46797e"
   }
 }

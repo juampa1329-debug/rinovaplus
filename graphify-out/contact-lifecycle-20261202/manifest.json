@@ -278,5 +278,10 @@
     "mtime": 1796398370.6560423,
     "ast_hash": "59760ab0846a48e53590cbaa9698311e",
     "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
+  },
+  "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
+    "mtime": 1796399522.4193592,
+    "ast_hash": "d22d8549d6c11aa21912ff0d2acd4ebb",
+    "semantic_hash": "d22d8549d6c11aa21912ff0d2acd4ebb"
   }
 }

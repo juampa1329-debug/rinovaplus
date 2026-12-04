@@ -212,6 +212,11 @@
       "lines": 61,
       "kind": "semantic"
     },
+    "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
+      "sha256": "31154eeaf967af25edaf1d470a4a498040d37532cbfc3b539770ad2eea682742",
+      "lines": 35,
+      "kind": "semantic"
+    },
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
       "sha256": "1defc38b1b1f9c8c5527322fc851a69a03272006f19cf303f04519417785e274",
       "lines": 60,
@@ -228,8 +233,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "814f481ec1fe97c49fb553ff85697efee3ddbb65dd8a0df2c4624388e6182e53",
-      "lines": 120,
+      "sha256": "f9f8807a92fefb4c22e229172c480ad9bc62894223885261374a254a7e62b1ea",
+      "lines": 131,
       "kind": "build_input"
     },
     "frontend/src/institution/ChatAdReferral.test.tsx": {
@@ -295,6 +300,7 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
     "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
@@ -311,17 +317,17 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 10,
+    "semantic_sources": 11,
     "code_sources": 46,
-    "semantic_nodes": 10,
+    "semantic_nodes": 11,
     "semantic_edges": 0,
     "ast_nodes": 530,
     "ast_edges": 1655,
     "literal_code_references": 0,
     "raw_edges": 1655,
-    "nodes": 540,
+    "nodes": 541,
     "edges": 1230,
-    "communities": 29
+    "communities": 30
   },
   "integrity_counts": {
     "excluded_dangling_edges": 420,
@@ -335,7 +341,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "cfeb45e039d7d74290682db4a28072e5dacba366708be74f9796fe657fd1b18b",
+  "input_fingerprint": "28a51f7de10931562722e3b994ab1a26b112b4d9df94d1f1a6317dab233d0a61",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_inbox_agents_test_agent_filter_materializes_once_before_count_without_parameter_explosion",
@@ -408,12 +414,12 @@
       ]
     }
   ],
-  "graph_sha256": "616074acc1556db569dc85a736256e4dacb9c154854289e709ff04889b555975",
+  "graph_sha256": "d83dbe7ca1280c1f3bb5decfbcbf36efa0d55f423a11935164e734c285f89a06",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "9da3aa0226132f3f282882b5bad29e94d1665e615909d4e5185c7c86f44ad7a3"
+  "query_sha256": "5fa8e91456da7841b59cfad4197106c0d4a2748ee142b95ceedf95145f1fc3fe"
 }

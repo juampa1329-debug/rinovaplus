@@ -575,27 +575,30 @@
       "contact_lifecycle_1"
     ],
     "21": [
-      "contact_lifecycle_2"
+      "contact_lifecycle_10"
     ],
     "22": [
-      "contact_lifecycle_3"
+      "contact_lifecycle_2"
     ],
     "23": [
-      "contact_lifecycle_4"
+      "contact_lifecycle_3"
     ],
     "24": [
-      "contact_lifecycle_5"
+      "contact_lifecycle_4"
     ],
     "25": [
-      "contact_lifecycle_6"
+      "contact_lifecycle_5"
     ],
     "26": [
-      "contact_lifecycle_7"
+      "contact_lifecycle_6"
     ],
     "27": [
-      "contact_lifecycle_8"
+      "contact_lifecycle_7"
     ],
     "28": [
+      "contact_lifecycle_8"
+    ],
+    "29": [
       "contact_lifecycle_9"
     ]
   },
@@ -628,7 +631,8 @@
     "25": 1.0,
     "26": 1.0,
     "27": 1.0,
-    "28": 1.0
+    "28": 1.0,
+    "29": 1.0
   },
   "labels": {
     "0": "workspace.py",
@@ -650,16 +654,17 @@
     "16": "AgentConversationPanel.tsx",
     "17": "ContactPreference.test.tsx",
     "18": "MissingReplies.tsx",
-    "19": "PRICES AGENT ATTENTION 20261204.md",
-    "20": "prices-agent-attention-20261204.json",
-    "21": "INBOX AD NOTICES PHONE HANDOFF",
-    "22": "inbox-ad-notices-phone-handoff-20261203.json",
-    "23": "PROGRAM DAYS PRICE VERIFICATION 20261202.md",
-    "24": "program-days-price-verification-20261202.json",
-    "25": "SERVICE REENTRY PRICES 20261202.md",
-    "26": "service-reentry-prices-20261202.json",
-    "27": "CONTACT LIFECYCLE 20261202.md",
-    "28": "contact-lifecycle-20261202.json"
+    "19": "P24 PERFORMANCE STATUS 20261204.md",
+    "20": "PRICES AGENT ATTENTION 20261204.md",
+    "21": "contact-lifecycle-20261202.json",
+    "22": "prices-agent-attention-20261204.json",
+    "23": "INBOX AD NOTICES PHONE HANDOFF",
+    "24": "inbox-ad-notices-phone-handoff-20261203.json",
+    "25": "PROGRAM DAYS PRICE VERIFICATION 20261202.md",
+    "26": "program-days-price-verification-20261202.json",
+    "27": "SERVICE REENTRY PRICES 20261202.md",
+    "28": "service-reentry-prices-20261202.json",
+    "29": "CONTACT LIFECYCLE 20261202.md"
   },
   "gods": [
     {

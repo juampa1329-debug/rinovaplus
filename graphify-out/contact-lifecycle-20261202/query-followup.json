@@ -1,6 +1,7 @@
 {
-  "graph_sha256": "616074acc1556db569dc85a736256e4dacb9c154854289e709ff04889b555975",
+  "graph_sha256": "d83dbe7ca1280c1f3bb5decfbcbf36efa0d55f423a11935164e734c285f89a06",
   "scope_sources": [
+    "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
     "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
@@ -15,6 +16,7 @@
   "nodes": [
     "contact_lifecycle_0",
     "contact_lifecycle_1",
+    "contact_lifecycle_10",
     "contact_lifecycle_2",
     "contact_lifecycle_3",
     "contact_lifecycle_4",
