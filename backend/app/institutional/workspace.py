@@ -905,11 +905,12 @@ class Workspace:
                 where.append("v.ControlMode=?")
                 params.append(control)
             if agent:
-                from app.institutional.inbox_agents import available, predicate as agent_predicate
+                from app.institutional.inbox_agents import available, filter_membership
                 if not available(self.profile):
                     raise HTTPException(422, "inbox_agents_unavailable")
-                where.append(agent_predicate())
-                params.extend([agent, db.institution(self.profile), agent])
+                agent_predicate, agent_members = filter_membership(c, self.profile, agent)
+                where.append(agent_predicate)
+                params.append(agent_members)
             if program:
                 where.append("p.Program LIKE ?")
                 params.append(pattern(program))

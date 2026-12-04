@@ -73,3 +73,19 @@ it("combines agent and control filters without replacing the comments queue", ()
     JSON.stringify(initialInboxFilters),
   );
 });
+
+it("keeps the selected agent removable while a filtered list is loading or fails", () => {
+  const props = {
+    filters: { ...initialInboxFilters, agent: "tourism" },
+    set: () => {}, stages: [], queues: [], comments: false, refresh: () => {},
+  };
+  const agents = [{ id: "tourism", name: "Turismo", school: "Turismo", state: "active" }];
+  const { rerender } = render(<InboxListControls {...props} agents={agents} />);
+  expect(screen.getByLabelText("Agente de IA")).toHaveValue("tourism");
+  rerender(<InboxListControls {...props} agents={undefined} />);
+  expect(screen.getByLabelText("Agente de IA")).toHaveValue("tourism");
+  expect(screen.getByRole("option", { name: "Turismo" })).toBeInTheDocument();
+  // An explicit empty catalogue from the server still takes effect.
+  rerender(<InboxListControls {...props} agents={[]} />);
+  expect(screen.queryByRole("option", { name: "Turismo" })).not.toBeInTheDocument();
+});

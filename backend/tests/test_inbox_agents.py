@@ -2,6 +2,9 @@ from datetime import datetime
 from types import SimpleNamespace
 from uuid import uuid4
 
+import json
+import pytest
+
 from pglast import parse_sql
 
 from app.institutional import inbox_agents as subject
@@ -34,18 +37,36 @@ def test_manual_assignment_precedes_execution_and_metadata_is_batched(monkeypatc
     assert all("configuration" not in v for v in options)
 
 
-def test_agent_filter_has_the_same_precedence_and_deterministic_last_execution():
-    sql="SELECT v.ConversationId FROM crm.Conversation v WHERE "+subject.predicate()
-    parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
-    assert sql.count("?")==3
-    assert "ma.Mode='manual'" in sql and "NOT EXISTS" in sql
-    assert "e.Sequence DESC,e.RequestId DESC" in sql and "SELECT TOP(1) e.AgentId" in sql
-    assert "e.ConversationId=v.ConversationId" in sql and "ROW_NUMBER" not in sql
-    assert "$.modelBinding.agent" in sql and "crm_channels2.ProviderOperation" in sql
-    assert "InstitutionId=?" in sql and "ActorRef='system:gemini-whatsapp'" in sql
-    assert "JSON_VALUE(j.Payload,'$.automationId')" in sql and "r.MessageId=m.MessageId" in sql
-    assert "op.OperationId=j.OperationId" not in sql
-    assert "$.conversation" not in sql and "crm_agents.Execution" not in sql
+@pytest.mark.parametrize("dialect", ["postgresql", None])
+@pytest.mark.parametrize("size", [0, 2101])
+def test_agent_filter_materializes_once_before_count_without_parameter_explosion(monkeypatch, dialect, size):
+    ids=[str(uuid4()) for _ in range(size)]
+    agent=str(uuid4())
+    seen=[]
+    monkeypatch.setattr(subject.db,"institution",lambda _: "institution")
+    def rows(_c, sql, *params):
+        seen.append(sql)
+        assert params==("institution",agent,agent)
+        if dialect=="postgresql":
+            parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
+            assert sql.startswith("WITH base AS MATERIALIZED")
+        else:
+            assert "MATERIALIZED" not in sql
+        assert "ma.Mode='manual' AND ia.AiAgentId=?" in sql
+        assert "(ma.Mode IS NULL OR ma.Mode<>'manual') AND latest.AgentId=?" in sql
+        assert "latest.rn=1" in sql and "e.Sequence DESC,e.RequestId DESC" in sql
+        assert "JSON_VALUE(j.Payload,'$.automationId')" in sql and "r.MessageId=m.MessageId" in sql
+        assert "op.OperationId=j.OperationId" not in sql
+        assert "$.conversation" not in sql and "crm_agents.Execution" not in sql
+        return [{"ConversationId":i} for i in ids+ids[:1]]
+    monkeypatch.setattr(subject.db,"rows",rows)
+    predicate, members=subject.filter_membership(SimpleNamespace(dialect=dialect),None,agent)
+    assert len(seen)==1
+    assert json.loads(members)==sorted(ids)
+    # Neither count nor page can expand the journal join per conversation.
+    assert predicate.count("?")==1 and "ProviderOperation" not in predicate
+    parse_sql(postgres_sql("SELECT v.ConversationId FROM crm.Conversation v WHERE "+predicate,
+                           layout()["tables"]).replace("%s","NULL"))
 
 
 def test_uninstalled_agent_module_does_not_add_queries(monkeypatch):

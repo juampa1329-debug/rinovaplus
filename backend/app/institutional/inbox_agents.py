@@ -1,5 +1,7 @@
 """Read-only agent attribution for Inbox pages; never resolve or run an agent."""
 
+import json
+
 from app.institutional import db
 
 
@@ -8,16 +10,26 @@ def available(settings):
     return all(name in tables for name in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program"))
 
 
-def predicate():
-    # The same precedence is used by populate: protected manual assignment,
-    # otherwise the most recent completed execution. Filter before pagination.
+def filter_membership(c, settings, agent):
+    # Compute the accepted-reply relation ONCE in this authorized read snapshot.
+    # Nesting it in the listing's count/page predicate lets PostgreSQL repeat the
+    # JSON/queue joins for every candidate and exceeded the native 8s deadline.
+    # A single bound JSON array also avoids SQL Server's 2100-parameter ceiling.
+    materialized = " MATERIALIZED" if getattr(c, "dialect", None) == "postgresql" else ""
+    matches = db.rows(c,
+        "WITH base AS" + materialized + " (SELECT e.ConversationId,e.AgentId,"
+        "ROW_NUMBER() OVER(PARTITION BY e.ConversationId ORDER BY e.Sequence DESC,e.RequestId DESC) AS rn "
+        "FROM (" + executions() + ") e) SELECT v.ConversationId FROM crm.Conversation v "
+        "LEFT JOIN crm_agents.Assignment ma ON ma.ConversationId=v.ConversationId "
+        "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId "
+        "LEFT JOIN base latest ON latest.ConversationId=v.ConversationId AND latest.rn=1 "
+        "WHERE (ma.Mode='manual' AND ia.AiAgentId=?) OR "
+        "((ma.Mode IS NULL OR ma.Mode<>'manual') AND latest.AgentId=?)",
+        db.institution(settings), agent, agent)
+    ids = sorted({str(row["ConversationId"]).lower() for row in matches})
     return (
-        "((EXISTS(SELECT 1 FROM crm_agents.Assignment ma JOIN crm_inbox.Assignment ia "
-        "ON ia.ConversationId=ma.ConversationId WHERE ma.ConversationId=v.ConversationId "
-        "AND ma.Mode='manual' AND ia.AiAgentId=?)) OR (NOT EXISTS(SELECT 1 FROM "
-        "crm_agents.Assignment ma WHERE ma.ConversationId=v.ConversationId AND ma.Mode='manual') "
-        "AND (SELECT TOP(1) e.AgentId FROM (" + executions() + ") e "
-        "WHERE e.ConversationId=v.ConversationId ORDER BY e.Sequence DESC,e.RequestId DESC)=?))"
+        "v.ConversationId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))",
+        json.dumps(ids),
     )
 
 

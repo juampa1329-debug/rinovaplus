@@ -34,6 +34,10 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
     cursor = Cursor()
     monkeypatch.setattr(workspace, "authorize", lambda *_: {"UserId": str(uuid4())})
     monkeypatch.setattr(workspace, "revision", lambda *_: "19")
+    if filters.get("agent"):
+        from app.institutional import inbox_agents
+        monkeypatch.setattr(inbox_agents, "filter_membership", lambda *_: (
+            "v.ConversationId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))", "[]"))
     service = workspace.Workspace.__new__(workspace.Workspace)
     service.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "table_map": {
         key: {} for key in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program")

@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { Client } from "../shared/demo";
 import { Button, Field, SelectField } from "../shared/ui";
@@ -367,7 +367,7 @@ export function InboxListControls({
   queues,
   comments,
   remarketing = false,
-  agents = [],
+  agents,
   refresh,
   children,
 }: {
@@ -381,6 +381,10 @@ export function InboxListControls({
   refresh: () => void;
   children?: ReactNode;
 }) {
+  // A new filter key briefly clears useRead.value. Keep the last catalogue
+  // through loading/errors so the active agent remains visible and removable.
+  const [knownAgents, setKnownAgents] = useState(agents ?? []);
+  if (agents !== undefined && agents !== knownAgents) setKnownAgents(agents);
   const update = (key: keyof InboxFilters, value: string) =>
     set({ ...filters, [key]: value });
   const count = Object.entries(filters).filter(
@@ -485,7 +489,7 @@ export function InboxListControls({
             value={filters.agent}
             options={[
               { value: "", label: "Todos los agentes" },
-              ...agents.map((a) => ({ value: a.id, label: a.name })),
+              ...(agents ?? knownAgents).map((a) => ({ value: a.id, label: a.name })),
             ]}
             onChange={(event) => update("agent", event.target.value)}
           />
