@@ -42,7 +42,8 @@ def test_agent_filter_has_the_same_precedence_and_deterministic_last_execution()
     assert "e.CreatedAt DESC,e.RequestId DESC" in sql and "ranked.AgentRank=1" in sql
     assert "$.modelBinding.agent" in sql and "crm_channels2.ProviderOperation" in sql
     assert "InstitutionId=?" in sql and "ActorRef='system:gemini-whatsapp'" in sql
-    assert "op.OperationId=j.OperationId" in sql and "r.MessageId=m.MessageId" in sql
+    assert "JSON_VALUE(j.Payload,'$.automationId')" in sql and "r.MessageId=m.MessageId" in sql
+    assert "op.OperationId=j.OperationId" not in sql
     assert "$.conversation" not in sql and "crm_agents.Execution" not in sql
 
 
