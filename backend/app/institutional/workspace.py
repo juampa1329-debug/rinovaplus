@@ -1066,11 +1066,15 @@ class Workspace:
                 response["agentOptions"] = agent_options
                 response["socialProfiles"] = bool(getattr(self, "operational_channels", False))
                 response["remarketingViews"] = bool(self.operational_channels)
-                response["unreadByChannel"] = dict(c.execute(
-                    "SELECT sources.Channel,COUNT(*) FROM "
-                    f"(SELECT {channel_expression} AS Channel "
-                    "FROM crm.Conversation v WHERE v.Unread=1) sources GROUP BY sources.Channel"
-                ).fetchall())
+                if getattr(c, "dialect", None) == "postgresql":
+                    from app.institutional.inbox_counts import unread_counts
+                    response["unreadByChannel"] = unread_counts(c, operational=self.operational_channels)
+                else:
+                    response["unreadByChannel"] = dict(c.execute(
+                        "SELECT sources.Channel,COUNT(*) FROM "
+                        f"(SELECT {channel_expression} AS Channel "
+                        "FROM crm.Conversation v WHERE v.Unread=1) sources GROUP BY sources.Channel"
+                    ).fetchall())
             return response
 
     def detail(self, conversation):

@@ -114,18 +114,28 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
     from app.institutional.campaign_replacement import silence
 
     statuses = "'delivered','read'" if campaign_origin(doc) else "'sent','delivered','read'"
-    query = (
-        "WITH base AS " + ("MATERIALIZED " if getattr(s, "postgres_profile", False) else "") + "("
-        "SELECT q.* FROM crm_channels2.SendJob q WHERE q.InstitutionId=? AND q.IntegrationId=? "
-        "AND q.QueueId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))) "
-        "SELECT q.QueueId,q.IdentityId,q.CreatedAt,MIN(receipt.CreatedAt) AS ObservedAt "
-        "FROM base q JOIN crm_channels2.ExternalIdentity i ON i.InstitutionId=q.InstitutionId AND i.IdentityId=q.IdentityId "
-        "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
-        "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
+    postgres = getattr(s, "postgres_profile", False)
+    receipt_join = (
         "JOIN crm_channels2.WebhookEvent receipt ON receipt.InstitutionId=q.InstitutionId "
         "AND receipt.IntegrationId=q.IntegrationId AND receipt.ProviderEventId COLLATE Latin1_General_100_BIN2=q.ExternalId "
         "AND receipt.Kind='status' AND receipt.Status='processed' AND JSON_VALUE(receipt.Payload,'$.text') IN(" + statuses + ") "
-        "WHERE q.State IN(" + statuses + ") "
+    )
+    # Aggregate only these <=24 jobs' authentic receipts before evaluating the
+    # reply/newer-send/signal fences. Otherwise the PostgreSQL plan can repeat
+    # those fences once per status receipt. The writer uses the same checks.
+    observed = "observed.ObservedAt" if postgres else "MIN(receipt.CreatedAt)"
+    query = (
+        "WITH base AS " + ("MATERIALIZED " if postgres else "") + "("
+        "SELECT q.* FROM crm_channels2.SendJob q WHERE q.InstitutionId=? AND q.IntegrationId=? "
+        "AND q.QueueId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))) "
+        + (",observed AS MATERIALIZED (SELECT q.QueueId,MIN(receipt.CreatedAt) AS ObservedAt FROM base q "
+           + receipt_join + "GROUP BY q.QueueId) " if postgres else "")
+        + "SELECT q.QueueId,q.IdentityId,q.CreatedAt," + observed + " AS ObservedAt "
+        "FROM base q JOIN crm_channels2.ExternalIdentity i ON i.InstitutionId=q.InstitutionId AND i.IdentityId=q.IdentityId "
+        "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+        "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
+        + ("JOIN observed ON observed.QueueId=q.QueueId " if postgres else receipt_join)
+        + "WHERE q.State IN(" + statuses + ") "
         "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=DATEADD(minute,?,SYSUTCDATETIME())) "
         + ("AND i.LastIncomingAt IS NOT NULL AND EXISTS(SELECT 1 FROM crm_channels2.MessageRoute inbound "
            "JOIN crm.Message received ON received.MessageId=inbound.MessageId WHERE inbound.InstitutionId=q.InstitutionId "
@@ -150,8 +160,9 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
            "AND JSON_VALUE(f.Document,'$.followup_only')='true' AND JSON_VALUE(f.Document,'$.exit_on_response')='true' "
            "AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL) " if silence(doc) else "")
         + ") AND JSON_VALUE(e.Document,'$.inactivity_queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
-        "GROUP BY q.QueueId,q.IdentityId,q.CreatedAt,i.LastIncomingAt HAVING MIN(receipt.CreatedAt)<=DATEADD(minute,?,SYSUTCDATETIME()) "
-        "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=MIN(receipt.CreatedAt)) ORDER BY q.CreatedAt,q.QueueId OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY"
+        + ("AND " if postgres else "GROUP BY q.QueueId,q.IdentityId,q.CreatedAt,i.LastIncomingAt HAVING ")
+        + observed + "<=DATEADD(minute,?,SYSUTCDATETIME()) "
+        "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=" + observed + ") ORDER BY q.CreatedAt,q.QueueId OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY"
     )
     return one(c, query, institution(s), doc["integration_id"], json.dumps([str(x) for x in ids]),
                -trigger["idle_minutes"], *((identity,) if identity else ()), trigger["RecordId"], -trigger["idle_minutes"])
