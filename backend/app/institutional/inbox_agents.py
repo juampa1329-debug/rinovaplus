@@ -16,9 +16,8 @@ def predicate():
         "ON ia.ConversationId=ma.ConversationId WHERE ma.ConversationId=v.ConversationId "
         "AND ma.Mode='manual' AND ia.AiAgentId=?)) OR (NOT EXISTS(SELECT 1 FROM "
         "crm_agents.Assignment ma WHERE ma.ConversationId=v.ConversationId AND ma.Mode='manual') "
-        "AND v.ConversationId IN(SELECT ranked.ConversationId FROM(SELECT e.ConversationId,e.AgentId,"
-        "ROW_NUMBER() OVER(PARTITION BY e.ConversationId ORDER BY e.CreatedAt DESC,e.RequestId DESC) AS AgentRank "
-        "FROM (" + executions() + ") e) ranked WHERE ranked.AgentRank=1 AND ranked.AgentId=?)))"
+        "AND (SELECT TOP(1) e.AgentId FROM (" + executions() + ") e "
+        "WHERE e.ConversationId=v.ConversationId ORDER BY e.Sequence DESC,e.RequestId DESC)=?))"
     )
 
 
@@ -29,7 +28,7 @@ def executions():
     # an empty handoff is not an agent currently answering the conversation.
     return (
         "SELECT m.ConversationId,TRY_CONVERT(uniqueidentifier,JSON_VALUE(op.ResultMetadata,'$.modelBinding.agent')) AS AgentId,"
-        "m.CreatedAt,op.OperationId AS RequestId FROM crm.Message m "
+        "m.CreatedAt,m.Sequence,op.OperationId AS RequestId FROM crm.Message m "
         "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? AND r.ActorKind='bot' "
         "JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId "
         "AND j.MessageId=m.MessageId AND j.State IN('accepted','sent','delivered','read') "
@@ -56,12 +55,11 @@ def populate(c, settings, items):
     values = db.rows(c,
         "SELECT v.ConversationId,ma.Mode,ia.AiAgentId,e.AgentId AS LastAgentId,e.CreatedAt AS LastAgentAt "
         "FROM crm.Conversation v LEFT JOIN crm_agents.Assignment ma ON ma.ConversationId=v.ConversationId "
-        "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId LEFT JOIN (SELECT latest.*,"
-        "ROW_NUMBER() OVER(PARTITION BY latest.ConversationId ORDER BY latest.CreatedAt DESC,latest.RequestId DESC) AS AgentRank "
-        "FROM (" + executions() + ") latest WHERE latest.ConversationId IN(" + ",".join("?" for _ in items) + ")) e "
-        "ON e.ConversationId=v.ConversationId AND e.AgentRank=1 "
+        "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId OUTER APPLY (SELECT TOP(1) "
+        "latest.AgentId,latest.CreatedAt FROM (" + executions() + ") latest "
+        "WHERE latest.ConversationId=v.ConversationId ORDER BY latest.Sequence DESC,latest.RequestId DESC) e "
         "WHERE v.ConversationId IN(" + ",".join("?" for _ in items) + ")",
-        db.institution(settings), *[v["conversationId"] for v in items], *[v["conversationId"] for v in items])
+        db.institution(settings), *[v["conversationId"] for v in items])
     by_id = {str(v["ConversationId"]).lower(): v for v in values}
     catalog = {v["id"]: v for v in options}
     for item in items:

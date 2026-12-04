@@ -39,7 +39,8 @@ def test_agent_filter_has_the_same_precedence_and_deterministic_last_execution()
     parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
     assert sql.count("?")==3
     assert "ma.Mode='manual'" in sql and "NOT EXISTS" in sql
-    assert "e.CreatedAt DESC,e.RequestId DESC" in sql and "ranked.AgentRank=1" in sql
+    assert "e.Sequence DESC,e.RequestId DESC" in sql and "SELECT TOP(1) e.AgentId" in sql
+    assert "e.ConversationId=v.ConversationId" in sql and "ROW_NUMBER" not in sql
     assert "$.modelBinding.agent" in sql and "crm_channels2.ProviderOperation" in sql
     assert "InstitutionId=?" in sql and "ActorRef='system:gemini-whatsapp'" in sql
     assert "JSON_VALUE(j.Payload,'$.automationId')" in sql and "r.MessageId=m.MessageId" in sql
