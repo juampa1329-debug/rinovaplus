@@ -4,6 +4,7 @@ import { useResource, ResourceState } from "./Settings";
 import { explainInboxError } from "./InboxDelivery";
 import { MissingReplies } from "./MissingReplies";
 import { ContinuityPilot } from "./ContinuityPilot";
+import { PriceAudit } from "./PriceAudit";
 
 function WhatsAppNotices({ conversation }: { conversation: string }) {
   const [opened, setOpened] = useState(false);
@@ -215,6 +216,7 @@ export function DiagnosticsWorkspace() {
         </p>
       )}
       {data.error && <Notice error>{data.error}</Notice>}
+      {!selectedComment && !selectedConversation && <PriceAudit />}
       {!selectedComment && (
         <MissingReplies conversation={selectedConversation} />
       )}

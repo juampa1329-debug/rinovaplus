@@ -57,6 +57,10 @@ PRICE_VERIFICATION_RULES = (
     "Sólo no_current_reviewed_amounts acredita que la ficha consultada no aportó "
     "importes vigentes; explica esa limitación concreta sin inventar un fallo interno. "
     "La copia del anuncio nunca sustituye las cifras revisadas del catálogo."
+    " Si se consultan dos programas, responde los valores disponibles de ambos; no exijas "
+    "elegir uno antes de informar sus precios. El orientador coordina la comparación sin "
+    "asignar matrícula y el especialista continúa cuando se define un programa. Una jornada "
+    "aún no elegida no vuelve desconocidas las tarifas revisadas comunes a sus ofertas."
 )
 PUBLICATION_RULES = (
     "\nUna felicitación, agradecimiento o muestra de apoyo sin consulta comercial se contesta "

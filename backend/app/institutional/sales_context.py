@@ -43,20 +43,40 @@ def matches(programs, profiles, text):
             scores.append((score, p))
     if not scores:
         return []
+    # A literal alias for another programme must not disappear just because
+    # one name also contributes an extra matching token (Inglés y Turismo).
+    explicit = []
+    for _, program in scores:
+        labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]
+        if any(len(label) >= 3 and label not in STOP
+               and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", text)
+               for label in (normalized(v.strip()) for v in labels)):
+            explicit.append(program)
+    if explicit:
+        return explicit
     maximum = max(score for score, _ in scores)
     return [p for score, p in scores if score == maximum]
 
 
 def interest(programs, profiles, history):
-    for message in reversed(history):
+    for index in range(len(history)-1, -1, -1):
+        message = history[index]
         if message["Direction"] != "incoming":
             continue
         found = matches(programs, profiles, message["Body"])
         if found:
+            if not re.search(r"\b(?:prefiero|mejor quiero|ahora|sino|no quiero|no me interesa)\b", normalized(message["Body"])):
+                for earlier in reversed(history[:index]):
+                    if earlier["Direction"] != "incoming":
+                        break
+                    if re.search(r"\b(?:otro programa|cambiar de programa|no quiero|no me interesa)\b", normalized(earlier["Body"])):
+                        break
+                    found = list({v["program_id"]: v for v in [*matches(programs, profiles, earlier["Body"]), *found]}.values())
+            multiple = len({normalized(v["name"]) for v in found}) > 1
             return {"program_id": found[0]["program_id"] if len(found) == 1 else None,
                     "candidates": [{k: v.get(k) for k in ("program_id", "name", "schedule")} for v in found],
                     "source_message_id": str(message["MessageId"]), "sequence": message["Sequence"],
-                    "status": "declared_interest" if len(found) == 1 else "needs_clarification", "academic_confirmation": False}
+                    "status": "multiple_program_inquiry" if multiple else "declared_interest" if len(found) == 1 else "needs_clarification", "academic_confirmation": False}
         if re.search(r"\b(?:no quiero|no me interesa|otro programa|cambiar de programa)\b", normalized(message["Body"])):
             return {"program_id": None, "candidates": [], "status": "needs_clarification", "academic_confirmation": False,
                     "sequence": message["Sequence"], "source_message_id": str(message["MessageId"])}

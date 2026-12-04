@@ -53,7 +53,7 @@ def core_permission(path, method):
         return "settings.ai." + ("read" if method == "GET" else "write"), "settings"
     if path.startswith("/api/institution/notifications"):
         return "self", None
-    if path in {"/api/institution/operations", "/api/institution/diagnostics", "/api/institution/diagnostics/whatsapp-notices"}:
+    if path in {"/api/institution/operations", "/api/institution/diagnostics", "/api/institution/diagnostics/whatsapp-notices", "/api/institution/diagnostics/price-audit"}:
         return "users.manage", None
     if path.startswith(("/api/institution/provider-catalog/", "/api/institution/provider-balance/")):
         return "settings.providers.read", "settings"

@@ -233,6 +233,10 @@ def pdf_request(body):
 
 def next_voucher_request(body):
     text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
+    # Greetings are presentation, not a second financial instruction. Keep the
+    # remainder fully anchored so negations, conditions and quotes still fail.
+    text = re.sub(r"^(?:\s*(?:hola|buenos dias|buenas tardes|buenas noches)[,!.:\s]*){1,2}", "", text)
+    text = " ".join(text.split())
     return bool(re.fullmatch(
         r"\s*[¿]?(?:ya pague[,!.]?\s+)?(?:por favor[,!]?\s+)?"
         r"(?:(?:me\s+)?(?:pueden|podrian|puedes|podrias)\s+(?:regalar|enviar|mandar|generar|dar|compartir)(?:me)?|"
@@ -647,7 +651,7 @@ def store_pdf(service, result):
     identity = str(
         uuid5(
             UUID(result["flow_id"]),
-            "pdf:" + order["orderId"] + ":" + order["pdf"]["version"],
+            "pdf:" + order["orderId"] + ":" + order["pdf"]["version"] + ":" + db.uid(service.data["incoming"]),
         )
     )
     with service.tx(True) as c:

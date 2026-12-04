@@ -117,7 +117,7 @@ def for_turn(question, *, history=(), public=False, simulation_focus=None):
         last = history[-1] if history and isinstance(history[-1], dict) else {}
         offered = str(last.get("text", last.get("content", "")))
         accepted_offer = bool(
-            re.fullmatch(r"\W*(?:si|claro|dale|listo|por favor|si por favor|si claro)\W*", text)
+            re.fullmatch(r"\W*(?:si+|claro|dale|listo|por favor|si+ por favor|si+ claro)\W*", text)
             and (last.get("direction") == "outgoing" or last.get("role") == "assistant")
             and turn_plan(offered, has_history=True)["money_relevant"]
             and "?" in offered

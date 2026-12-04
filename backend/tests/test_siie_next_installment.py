@@ -218,13 +218,15 @@ def test_last_installment_does_not_create_an_extra_charge(financed):
     assert p.calls.count(("POST", "Volante.aspx")) == 4
 
 
-@pytest.mark.parametrize("body", [REQUEST, "Envíame el volante de la próxima cuota", "Ya pagué, quiero el volante de la siguiente cuota"])
+@pytest.mark.parametrize("body", [REQUEST, "Envíame el volante de la próxima cuota", "Ya pagué, quiero el volante de la siguiente cuota",
+    "Buenos dias\nPor favor podrían enviarme el volante de la siguiente cuota", "Hola, buenos días.\nEnvíame el volante de la siguiente cuota"])
 def test_clear_request_overrides_an_omitted_model_action(body):
     assert agent.forced_action({"public": {}}, body, body) == "enviar_siguiente_cuota"
 
 
 @pytest.mark.parametrize("body", ["No quiero el volante de la siguiente cuota", "Si pago, ¿me envías la siguiente cuota?",
-    "¿Cuánto vale la siguiente cuota?", "Ya pagué", "Quiero cambiar las cuotas"])
+    "¿Cuánto vale la siguiente cuota?", "Ya pagué", "Quiero cambiar las cuotas", "Hola. No quiero el volante de la siguiente cuota",
+    "Buenos días, si pago, envíame el volante de la siguiente cuota", 'Buenos días. Me dijeron "envíame el volante de la siguiente cuota"'])
 def test_other_messages_do_not_authorize_next_order(financed, body):
     p = financed
     assert not agent.next_voucher_request(body)

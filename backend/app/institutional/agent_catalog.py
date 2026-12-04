@@ -89,7 +89,7 @@ def bounded_commercial_context(selected, informational, limit=20_000):
     requested = ([selected] if selected else []) + additional
     # Keep the existing admission prompt budget for broad catalogue comparisons.
     # A focused pair can use nonduplicated facts without expanding that budget.
-    if len(requested) == 2 and sum(len(json.dumps(v, ensure_ascii=False)) for v in requested) > budget:
+    if 2 <= len(requested) <= 4 and sum(len(json.dumps(v, ensure_ascii=False)) for v in requested) > budget:
         selected = compact_commercial_facts(selected)
         informational = [compact_commercial_facts(v) for v in informational]
     used = len(json.dumps(selected, ensure_ascii=False)) if selected else 0

@@ -83,6 +83,8 @@ def read(c, settings, conversation=None, comment=None):
 
 
 def install(app, settings):
+    from app.institutional.price_audit import install as install_price_audit
+    install_price_audit(app, settings)
     @app.get("/api/institution/diagnostics/whatsapp-notices")
     def transport_notices(request: Request, conversation_id: str):
         from app.institutional.whatsapp_notices import diagnostics as transport_diagnostics

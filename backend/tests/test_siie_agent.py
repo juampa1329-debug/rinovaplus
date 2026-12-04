@@ -583,7 +583,7 @@ def test_repeated_document_is_not_queued_again_or_overwritten(monkeypatch):
         tx=lambda *a, **k: nullcontext(cursor),
         actor=lambda c: None,
         settings=SimpleNamespace(),
-        data={"conversation": str(uuid4())},
+        data={"conversation": str(uuid4()), "incoming": str(uuid4())},
     )
     monkeypatch.setattr(agent.db, "one", lambda *_: {"MessageId": str(uuid4())})
     monkeypatch.setattr(agent.db, "institution", lambda *_: str(uuid4()))
@@ -602,6 +602,34 @@ def test_repeated_document_is_not_queued_again_or_overwritten(monkeypatch):
         },
     )
     assert result == {"already_queued": True}
+
+
+def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send(monkeypatch, tmp_path):
+    import hashlib
+    from app.institutional import channel_media
+    from app.modules.inbox.infrastructure import media_files as files
+    inserted=[]
+    c=SimpleNamespace(execute=lambda sql,*args: inserted.append(args))
+    service=SimpleNamespace(tx=lambda *a,**k:nullcontext(c),actor=lambda _:None,guard=lambda:None,settings=SimpleNamespace(),
+        data={k:str(uuid4()) for k in ("conversation","integration","identity","incoming")})
+    content=b"%PDF-1.7\nfixture copy\n%%EOF"
+    digest=hashlib.sha256(content).hexdigest()
+    result={"flow_id":str(uuid4()),"order":{"orderId":str(uuid4()),"pdf":{"version":digest,"sha256":digest}},"pdf":content}
+    looked_up=[]
+    def existing(_c,_sql,*args):
+        looked_up.append(args[-1])
+        return {"MessageId":str(uuid4())} if len(looked_up)==1 else None
+    monkeypatch.setattr(agent.db,"one",existing)
+    monkeypatch.setattr(agent.db,"institution",lambda *_:"institution")
+    monkeypatch.setattr(channel_media,"quota",lambda *_:None)
+    monkeypatch.setattr(channel_media,"mark_ready",lambda *_:None)
+    monkeypatch.setattr(files,"path",lambda identity,suffix:tmp_path/(identity+suffix))
+    monkeypatch.setattr(files,"inspect_file",lambda *_:{"hash":bytes.fromhex(digest),"mime":"application/pdf"})
+    assert agent.store_pdf(service,result)=={"already_queued":True}
+    service.data["incoming"]=str(uuid4())
+    copied=agent.store_pdf(service,result)
+    assert looked_up[0]!=copied["media_id"]==looked_up[1]
+    assert len(inserted)==1 and copied["order_id"]==result["order"]["orderId"]
 
 
 @pytest.mark.parametrize("body,model_action,voice", [("Mi volante", "enviar_volante", False),
