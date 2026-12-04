@@ -1,7 +1,7 @@
 {
   "version": "p24-transaction-cold-warm-v1",
   "date": "2026-12-04",
-  "status": "optimized_local_soak_passed_native_comparison_pending",
+  "status": "membership_fix_tested_awaiting_deployment_native_comparison",
   "read_only_prototypes": {
     "edit_query_execution_pairs_ms": [
       [
@@ -452,7 +452,8 @@
     "overlap": 3,
     "ruff": true,
     "diff_check": true,
-    "global_suite": false
+    "global_suite": false,
+    "membership_regression": 292
   },
   "soak": {
     "scope": "HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render",
@@ -728,5 +729,106 @@
     "old_queries": 188,
     "new_queries": 42,
     "cases": 3
+  },
+  "intermediate_deployment": {
+    "commit": "5407bc81817c3c72eb118220308a0de8a08f8369",
+    "healthy_utc": "2026-12-04T22:08:11Z",
+    "rollout_utc": "2026-12-04T22:08:18Z",
+    "status": "healthy_but_native_inbox_regression_detected"
+  },
+  "intermediate_measurements": {
+    "inbox_document_ms": [
+      7308.5,
+      6637.8
+    ],
+    "inbox_spa_ms": [
+      6044
+    ],
+    "inbox_api_ms": [
+      6247.2,
+      5853.9,
+      5658.5
+    ],
+    "crm_document_ms": [
+      1320.5
+    ],
+    "crm_spa_ms": [
+      514.6
+    ],
+    "crm_api_ms": [
+      320.5,
+      332.1
+    ],
+    "crm_queries": 42,
+    "retained": true
+  },
+  "installed_read_only_pairs": {
+    "crm_risk_ms": [
+      [
+        101.03,
+        27.18
+      ],
+      [
+        74.61,
+        28.09
+      ],
+      [
+        86.76,
+        27.4
+      ]
+    ],
+    "crm_risk_queries": [
+      175,
+      29
+    ],
+    "crm_groups": 25,
+    "equal": true,
+    "selection_ms": [
+      [
+        380.83,
+        156.56
+      ],
+      [
+        211.3,
+        158.06
+      ],
+      [
+        220.02,
+        154.32
+      ]
+    ],
+    "selection_queries": [
+      80,
+      61
+    ],
+    "context_config_equal": true,
+    "writes": false,
+    "provider_io": false
+  },
+  "membership_diagnosis": {
+    "jit": "off",
+    "plan": "repeated comment origin and broadcast pending scans",
+    "external_message_loops": 1318,
+    "send_job_index_loops": 4157,
+    "inbox_same_ids_and_order": 1282,
+    "pairs_ms": [
+      [
+        2839.67,
+        151.46
+      ],
+      [
+        2699.22,
+        161.22
+      ],
+      [
+        2579.96,
+        135.86
+      ]
+    ],
+    "comment_pending": 38,
+    "broadcast_pending": 3066,
+    "pairs_equal": true,
+    "indexes_changed": false,
+    "ddl": false
   }
 }

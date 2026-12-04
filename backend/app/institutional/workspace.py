@@ -721,8 +721,14 @@ class Workspace:
                     # real durable campaign message, without enrolling/sending.
                     where.append(outreach)
                 else:
-                    where.append(view_predicate(queue))
-                    where.append("NOT " + BROADCAST_PENDING)
+                    if getattr(c, "dialect", None) == "postgresql":
+                        from app.institutional.inbox_membership import filters as membership_filters
+                        membership_predicates, membership_params = membership_filters(c, queue)
+                        where.extend(membership_predicates)
+                        params.extend(membership_params)
+                    else:
+                        where.append(view_predicate(queue))
+                        where.append("NOT " + BROADCAST_PENDING)
             if area == "clients":
                 where.append(ALIASES)
                 if contactOrigin == "siie":

@@ -39,3 +39,13 @@ Tres escritores reales de1375/1549/2027ms empleaban1226/1397/1857ms en SQL con23
 669pruebas focalizadas aprobadas, más218comprobaciones de SIIE simulado/continuidad y riesgo (tres se solapan). RuffE9/F y diffcheck aprobados. No es suite global verde. Carga HTTP/TCP local con Uvicorn/PostgreSQL real,20sesiones/600,15s/6000GET/0errores. Por ruta1000GET, p95 entre416,28y502,23ms.900Humanos/900sinleer/0SendJob antes/después, permisos/CSRF/origen rechazados y conexiones runtime finales0. Parte de la regresión compartió CPU al principio: no es capacidad máxima ni latencia de Producción.
 
 Pendientes en este corte: comparación posterior del navegador, despliegue saludable y actualización final de roadmap/grafos. La frontera de primera página todavía registró una lectura cercana a1s y no forma parte de este cambio; no se promete que todas las transacciones queden por debajo de1s. Sin DDL, índices, infraestructura, modelos, precios, SIIE writes, Moodle o pagos.
+
+## Comprobación posterior y segunda corrección
+
+5407bc81 quedó saludable22:08:11UTC/rollout22:08:18. Las lecturas instaladas dieron igual riesgo de25grupos (175→29consultas, mediana86,76→27,40ms) e igual contexto/configuración del agente (80→61consultas, mediana220,02→156,56ms). La transacción diagnóstica suma muchas repeticiones y no representa un worker real.
+
+La medición nativa posterior NO se aceptó como cierre: CRM42consultas/320–332ms, pero Inbox5659–6247ms. Se conservan esas muestras en el artefacto. El mismo digest del listado y JIT desactivado mostraron otro plan costoso: origen de comentarios recorrido1318veces y trabajos salientes4157veces. El SQL del listado no había cambiado en5407; no se atribuye el nuevo plan exclusivamente a ese commit ni se oculta el resultado con otra recarga.
+
+Se preparó la pertenencia a esas vistas una sola vez en el mismo snapshot autorizado, compartida por conteo y página; no hay caché entre peticiones ni cambios de bandeja, campañas o envíos. Tres comparaciones nativas de todas las1282conversaciones devolvieron los mismos IDs y orden:2839,67→151,46;2699,22→161,22;2579,96→135,86ms incluyendo las dos consultas nuevas. SQLServer y las vistas de remarketing conservan sus rutas anteriores.292pruebas de regresión aprobadas, incluidas51equivalencias PostgreSQL de origen, recibos duplicados, cuenta/canal, mensajes entrantes y respuesta API completa. Una variante con un paréntesis extra falló localmente y se corrigió antes de publicar; su carga se detuvo y se reinició con la variante aprobada. No fue un error del servidor de Producción.
+
+Esta segunda corrección aún requiere despliegue, nueva comparación nativa y cierre de la carga prolongada final. Las muestras de una primera carga de diez minutos ya aprobada permanecen separadas.
