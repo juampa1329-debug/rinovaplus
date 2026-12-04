@@ -1340,19 +1340,15 @@ class AgentsService:
                     baseline,
                 )
             agent_id = selection["agent_id"] if selection else None
-            cursor.execute(
-                (
-                    "IF EXISTS(SELECT 1 FROM crm_inbox.Assignment WHERE "
-                    "ConversationId=?) UPDATE crm_inbox.Assignment SET AiAgentId=? "
-                    "WHERE ConversationId=? ELSE INSERT "
-                    "crm_inbox.Assignment(ConversationId,AiAgentId) VALUES(?,?)"
-                ),
-                key,
-                agent_id,
-                key,
-                key,
-                agent_id,
-            )
+            # The institutional transaction serializes writers. Keep this
+            # portable: PostgreSQL cannot execute a T-SQL IF EXISTS batch.
+            bound = cursor.execute(
+                "SELECT 1 FROM crm_inbox.Assignment WHERE ConversationId=?", key,
+            ).fetchone()
+            if bound:
+                cursor.execute("UPDATE crm_inbox.Assignment SET AiAgentId=? WHERE ConversationId=?", agent_id, key)
+            else:
+                cursor.execute("INSERT crm_inbox.Assignment(ConversationId,AiAgentId) VALUES(?,?)", key, agent_id)
             mode = "human" if request.mode == "human" else "ai"
             change_control(cursor, key, (current[0], current[1]), (mode, current[1]))
             cursor.execute(
