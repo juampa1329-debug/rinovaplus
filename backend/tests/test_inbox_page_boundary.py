@@ -36,7 +36,7 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
     monkeypatch.setattr(workspace, "revision", lambda *_: "19")
     service = workspace.Workspace.__new__(workspace.Workspace)
     service.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "table_map": {
-        key: {} for key in ("crm_agents.Profile", "crm_agents.Execution", "crm_agents5.Program")
+        key: {} for key in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program")
     }})
     service.operational_channels = True
     service.transaction = lambda: nullcontext(cursor)

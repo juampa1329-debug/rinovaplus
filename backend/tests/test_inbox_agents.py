@@ -11,7 +11,7 @@ from app.institutional.postgres_dialect import postgres_sql
 
 def test_manual_assignment_precedes_execution_and_metadata_is_batched(monkeypatch):
     manual, latest, one, two = (str(uuid4()) for _ in range(4))
-    settings = SimpleNamespace(ticket={"table_map": {k:{} for k in ("crm_agents.Profile", "crm_agents.Execution", "crm_agents5.Program")}})
+    settings = SimpleNamespace(ticket={"table_map": {k:{} for k in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program")}})
     monkeypatch.setattr(subject.db, "institution", lambda _: "institution")
     queries=[]
     def rows(_c, sql, *params):
@@ -42,6 +42,8 @@ def test_agent_filter_has_the_same_precedence_and_deterministic_last_execution()
     assert "e.CreatedAt DESC,e.RequestId DESC" in sql and "ranked.AgentRank=1" in sql
     assert "$.modelBinding.agent" in sql and "crm_channels2.ProviderOperation" in sql
     assert "InstitutionId=?" in sql and "ActorRef='system:gemini-whatsapp'" in sql
+    assert "op.OperationId=j.OperationId" in sql and "r.MessageId=m.MessageId" in sql
+    assert "$.conversation" not in sql and "crm_agents.Execution" not in sql
 
 
 def test_uninstalled_agent_module_does_not_add_queries(monkeypatch):

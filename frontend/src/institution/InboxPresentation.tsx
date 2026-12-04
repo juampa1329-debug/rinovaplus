@@ -491,7 +491,7 @@ export function InboxListControls({
           />
         </div>
         <p className="scope-text">
-          Asignación manual o último agente utilizado. El modo Humano se
+          Asignación manual o último agente que respondió. El modo Humano se
           conserva aunque haya atendido antes una IA.
         </p>
       </details>

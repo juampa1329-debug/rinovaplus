@@ -40,7 +40,7 @@ export function InboxAgent({
   human: boolean;
 }) {
   const label = agent
-    ? `${human ? "Atención humana. " : ""}${agent.source === "manual" ? "Agente asignado" : "Último agente utilizado"}: ${agent.name}${agent.school ? ` · ${agent.school}` : ""}`
+    ? `${human ? "Atención humana. " : ""}${agent.source === "manual" ? "Agente asignado" : "Último agente que respondió"}: ${agent.name}${agent.school ? ` · ${agent.school}` : ""}`
     : human
       ? "Atención humana · sin agente IA registrado"
       : "Sin agente IA registrado todavía";

@@ -18,7 +18,7 @@ it("names the school and distinguishes historical IA from current human control"
     />,
   );
   const dot = screen.getByRole("img", {
-    name: /Atención humana.*Último agente utilizado: Turismo/,
+    name: /Atención humana.*Último agente que respondió: Turismo/,
   });
   expect(dot).toHaveAttribute("data-school", "turismo");
   expect(dot).toHaveAttribute(

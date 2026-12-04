@@ -5,7 +5,7 @@ from app.institutional import db
 
 def available(settings):
     tables = settings.ticket.get("table_map", {})
-    return all(name in tables for name in ("crm_agents.Profile", "crm_agents.Execution", "crm_agents5.Program"))
+    return all(name in tables for name in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program"))
 
 
 def predicate():
@@ -23,16 +23,20 @@ def predicate():
 
 
 def executions():
-    # The live channel worker has its own durable operation journal; the agent
-    # simulator's Execution table alone does not describe real Inbox replies.
+    # Follow the indexed outgoing message -> queue -> operation relationship.
+    # Do not search every operation's JSON conversation field for each page.
+    # Only an actual accepted reply supplies historical attribution; a draft or
+    # an empty handoff is not an agent currently answering the conversation.
     return (
-        "SELECT ConversationId,AgentId,CreatedAt,RequestId FROM crm_agents.Execution "
-        "WHERE ConversationId IS NOT NULL AND State='completed' UNION ALL "
-        "SELECT TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.conversation')) AS ConversationId,"
-        "TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.modelBinding.agent')) AS AgentId,CreatedAt,"
-        "OperationId AS RequestId FROM crm_channels2.ProviderOperation WHERE InstitutionId=? "
-        "AND Action='whatsapp_gemini_intro' AND ActorRef='system:gemini-whatsapp' AND Status='confirmed' "
-        "AND TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.modelBinding.agent')) IS NOT NULL"
+        "SELECT m.ConversationId,TRY_CONVERT(uniqueidentifier,JSON_VALUE(op.ResultMetadata,'$.modelBinding.agent')) AS AgentId,"
+        "m.CreatedAt,op.OperationId AS RequestId FROM crm.Message m "
+        "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? AND r.ActorKind='bot' "
+        "JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId "
+        "AND j.MessageId=m.MessageId AND j.State IN('accepted','sent','delivered','read') "
+        "JOIN crm_channels2.ProviderOperation op ON op.OperationId=j.OperationId AND op.InstitutionId=j.InstitutionId "
+        "AND op.IntegrationId=j.IntegrationId WHERE m.Direction='outgoing' "
+        "AND op.Action='whatsapp_gemini_intro' AND op.ActorRef='system:gemini-whatsapp' AND op.Status='confirmed' "
+        "AND TRY_CONVERT(uniqueidentifier,JSON_VALUE(op.ResultMetadata,'$.modelBinding.agent')) IS NOT NULL"
     )
 
 
