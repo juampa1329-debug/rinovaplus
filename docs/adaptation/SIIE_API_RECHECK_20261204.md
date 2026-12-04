@@ -2,6 +2,14 @@
 
 Reensayo desde RinovaPlus contra `https://siieplus.online/SIIEWebPlusTest/`, con la clave ya configurada. Se consultó también el formulario público del mismo entorno. **Sólo lecturas externas; cero nuevas inscripciones, asignaciones, emisiones, mensajes, pagos o llamadas Moodle.** Escrituras de Test y gestión de IA del piloto permanecieron desactivadas; pasarela apagada. No se copiaron ofertas al catálogo local ni se cambiaron las fichas comerciales.
 
+## Aclaración del titular: autenticación por token
+
+El emisor usa `shared_token`. Este reensayo no pide volver a HMAC ni sincronizar relojes para autenticar el webhook. El segundo pendiente se refiere exclusivamente a la calidad de `generated_at`, un dato temporal del catálogo; el token no depende de ese reloj. La validación temporal de los datos del evento es una regla distinta de su autenticación y no se cambió aquí.
+
+Texto vigente para SIIE:
+
+> Mantengan el webhook autenticado por token como está configurado. Quedan dos ajustes de datos: (1) corregir la codificación de la opción de Beca del Ministerio de Tecnología/Información/Comunicaciones en CatalogosInscripcion y revisar el catálogo completo; (2) revisar la hora real y serialización de generated_at en Commercial/Offer: la oferta 1211-n1 devolvió 2026-12-04T18:44:51.9130698Z, cuando el reloj UTC consultado después marcaba 15:48:53. Este segundo punto es metadato comercial, no un requisito de sincronización para el token ni evidencia de rechazo de autenticación. G1 ya entrega requisitos/condiciones, G2 es TARDE y PagoEstado/PDF existente funcionaron. Para comprobar esos ajustes basta repetir los GET, sin nueva inscripción, asignación, emisión ni pago.
+
 ## Resultado de los pendientes informados a SIIE
 
 | Pendiente | Resultado observado ahora | Estado de este reensayo |

@@ -605,6 +605,25 @@ function open(page = "clients", actions = session.actions) {
     showWorkspace: (shownPage: string | null) => view.rerender(tree(shownPage)),
   };
 }
+
+it("starts the message read while the contact detail is still pending, without enabling writes", async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).includes(`/inbox/${conv[0]}/detail`)) await pending;
+    return original(input, init);
+  });
+  open("inbox");
+  fireEvent.click(await screen.findByRole("button", { name: /Persona 0/ }));
+  await waitFor(() => expect(calls.some(call => call.path.includes(`${conv[0]}/messages`))).toBe(true));
+  expect(screen.getByText("Cargando ficha…")).toBeVisible();
+  expect(screen.queryByPlaceholderText("Escribe un mensaje…")).not.toBeInTheDocument();
+  expect(calls.some(call => call.method !== "GET")).toBe(false);
+  release();
+  expect(await screen.findByText("Mensaje registrado")).toBeVisible();
+  expect(calls.filter(call => call.path.includes(`${conv[0]}/messages`) && call.method === "GET")).toHaveLength(1);
+});
 it("shows a reaction with its exact source and makes the automatic transcript available on demand", async () => {
   reactionAndTranscript = true;
   open("inbox");
@@ -718,7 +737,7 @@ it("keeps the CRM panel collapsed across threads and shows each program code", a
   await select();
   fireEvent.click(screen.getByRole("button", { name: "Ocultar ficha CRM" }));
   expect(screen.getByLabelText("Nombre visible")).not.toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: /^Persona 1/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Persona 1/ }));
   const show = await screen.findByRole("button", { name: "Ver ficha CRM" });
   expect(show).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(show);
@@ -863,7 +882,7 @@ it.each([
 async function select(index = 0) {
   fireEvent.click(
     await screen.findByRole("button", {
-      name: new RegExp(`^Persona ${index}`),
+      name: new RegExp(`Persona ${index}`),
     }),
   );
   await screen.findByLabelText("Nombre visible");
@@ -1140,7 +1159,7 @@ it("keeps a ficha draft across unmount and explicitly rebases a rejected conflic
 });
 it("creates only with the institution's configured stage and a valid visible name", async () => {
   open();
-  await screen.findByRole("button", { name: /^Persona 0/ });
+  await screen.findByRole("button", { name: /Persona 0/ });
   fireEvent.click(
     await screen.findByRole("button", { name: "Nuevo contacto" }),
   );
@@ -1198,14 +1217,14 @@ it("clears the selected conversation and unread counter when its messages load",
   readOnOpen = true;
   open("inbox");
   expect(await screen.findByText("2 sin leer")).toBeVisible();
-  const row = await screen.findByRole("button", { name: /^Persona 0/ });
+  const row = await screen.findByRole("button", { name: /Persona 0/ });
   expect(row).toHaveAttribute("data-unread");
   fireEvent.click(row);
   await screen.findByText("Mensaje registrado");
   expect(await screen.findByText("1 sin leer")).toBeVisible();
   expect(row).not.toHaveAttribute("data-unread");
   expect(row).not.toHaveTextContent("Sin leer");
-  expect(screen.getByRole("button", { name: /^Persona 1/ })).toHaveAttribute(
+  expect(screen.getByRole("button", { name: /Persona 1/ })).toHaveAttribute(
     "data-unread",
   );
   const writes = calls.filter((call) => call.method === "PUT");
@@ -1220,10 +1239,10 @@ it("shows the Meta profile in an opened conversation and its Inbox row", async (
   socialProfileEnabled = true;
   open("inbox");
   fireEvent.click(
-    await screen.findByRole("button", { name: /^Contacto de Messenger/ }),
+    await screen.findByRole("button", { name: /Contacto de Messenger/ }),
   );
   await screen.findByRole("heading", { name: "Ana de Messenger" });
-  const row = screen.getByRole("button", { name: /^Ana de Messenger/ });
+  const row = screen.getByRole("button", { name: /Ana de Messenger/ });
   expect(row.querySelector("img")).toHaveAttribute(
     "src",
     "https://scontent.example.fbcdn.net/avatar.jpg",
@@ -1232,10 +1251,10 @@ it("shows the Meta profile in an opened conversation and its Inbox row", async (
 it("resolves an unnamed Meta row without opening it and does not rewrite CRM", async () => {
   socialProfileEnabled = true;
   open("inbox");
-  await screen.findByRole("button", { name: /^Contacto de Messenger/ });
+  await screen.findByRole("button", { name: /Contacto de Messenger/ });
   await screen.findByRole(
     "button",
-    { name: /^Ana de Messenger/ },
+    { name: /Ana de Messenger/ },
     { timeout: 4000 },
   );
   expect(
@@ -1252,10 +1271,10 @@ it.each(["Contacto de Instagram", "Contacto de Messenger"])(
     socialProfileEnabled = true;
     socialPlaceholder = placeholder;
     open("inbox");
-    await screen.findByRole("button", { name: /^Contacto de Messenger/ });
+    await screen.findByRole("button", { name: /Contacto de Messenger/ });
     await screen.findByRole(
       "button",
-      { name: /^Ana de Messenger/ },
+      { name: /Ana de Messenger/ },
       { timeout: 4000 },
     );
     expect(

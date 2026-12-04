@@ -80,6 +80,10 @@ def test_sla_boundary_no_fabricated_start_or_waiting_pause(
 
 
 def test_typed_filters_are_sql_predicates_before_paging(monkeypatch):
+    from app.modules.inbox.application import service
+    # This fixture has no channel schema/catalog result; channel detection is
+    # covered separately. Keep this test focused on typed predicates/paging.
+    monkeypatch.setattr(service, "channel_expression", lambda _: "'local'")
     monkeypatch.setattr(InboxOperations, "present", lambda _: True)
     monkeypatch.setattr(InboxOperations, "verify", staticmethod(lambda _: None))
     cursor = ReadCursor([[]])

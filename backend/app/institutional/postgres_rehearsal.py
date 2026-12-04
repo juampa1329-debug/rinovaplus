@@ -196,7 +196,7 @@ def load(env):
 
 
 @contextmanager
-def _transaction(settings, write=False, *, permission=None, anonymous=False, recent=False):
+def _transaction(settings, write=False, *, permission=None, anonymous=False, recent=False, _api_rate=False):
     from psycopg2 import Error
 
     stage = "connect"
@@ -223,7 +223,9 @@ def _transaction(settings, write=False, *, permission=None, anonymous=False, rec
                 raise ProfileError("postgres_identity_changed")
             # Security/idempotency paths require serialized writes, not a shared
             # lock around slow read-only lists. No change to the write frontier.
-            if write:
+            if _api_rate and (not write or not anonymous or permission or recent):
+                raise ValueError("invalid_api_rate_scope")
+            if write and not _api_rate:
                 stage = "institution_lock"
                 raw.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (settings.ticket["context"][0][1],))
             acquired = monotonic()
@@ -277,6 +279,17 @@ def transaction(settings, write=False, *, permission=None, anonymous=False, rece
                 # The rejected transaction never acquired the institutional
                 # lock, authorized business work, or yielded to its caller.
                 LOG.info("postgres_writer_wait attempt=%s", attempt + 1)
+        yield cursor
+
+
+@contextmanager
+def api_authentication_transaction(settings):
+    """Only authenticate() may use this counter transaction, never CRM writes.
+
+    The caller checks current session/permissions before consuming its unique
+    atomic bucket; each business transaction still reauthorizes at its frontier.
+    """
+    with _transaction(settings, True, anonymous=True, _api_rate=True) as cursor:
         yield cursor
 
 

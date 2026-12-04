@@ -536,8 +536,9 @@ class Workspace:
         return risk(c, contact, conversation)
 
     def populate_inbox_risk(self, c, items):
-        for row in items:
-            row["risk"] = risk(c, row["id"], row["conversationId"])
+        from app.institutional.inbox_risk import populate
+
+        populate(c, items)
 
     def populate_preview_senders(self, c, items):
         pass

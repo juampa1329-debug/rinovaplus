@@ -1,5 +1,8 @@
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
+> Aclaración 4 de diciembre: webhook por shared_token conservado; no se solicita sincronizar el reloj para autenticar. Los dos pendientes de origen y el texto actualizado están en SIIE_API_RECHECK_20261204.md, apartado «Aclaración del titular». generated_at es metadato comercial.
+
+
 > Reensayo del 4 de diciembre de 2026: [resultado vigente](SIIE_API_RECHECK_20261204.md). Requisitos/condiciones de G1 y valores 10°/11°/UNIÓN LIBRE ya están presentes y legibles; G2 es de tarde. Persisten una etiqueta de Beca mal codificada y generated_at casi tres horas adelantado. PagoEstado del volante actual y descarga del PDF existente funcionaron. No hubo nuevas escrituras ni cobertura adicional de negativos; se conservan 22/32 y 2/8, P26 sin activar. Los apartados anteriores se conservan como historia cuando contradigan este reensayo.
 
 

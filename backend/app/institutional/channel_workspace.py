@@ -552,12 +552,15 @@ class Workspace(Parent):
                         "SELECT MediaId,MessageId,FileName,Kind"
                         ",State FROM crm_channels4.MediaAsset W"
                         "HERE InstitutionId=? AND ConversationI"
-                        "d=? AND MessageId IS NOT NULL AND Stat"
-                        "e<>'deleted'"
-                    ),
+                        "d=? AND State<>'deleted' AND MessageId IN("
+                    ) + ",".join("?" for _ in ids) + ")",
                     db.institution(self.profile),
                     conversation,
+                    *ids,
                 )
+                media_by_id = {}
+                for asset in media:
+                    media_by_id.setdefault(str(asset["MessageId"]).lower(), []).append(asset)
                 for message in result["items"]:
                     message["attachments"] = [
                         {
@@ -566,8 +569,7 @@ class Workspace(Parent):
                             "kind": v["Kind"],
                             "state": v["State"],
                         }
-                        for v in media
-                        if str(v["MessageId"]).lower() == message["id"]
+                        for v in media_by_id.get(message["id"], [])
                     ]
                 from app.institutional.conversation_scope import audio_history
                 audio_messages = [{"MessageId": m["id"], "Direction": m["direction"], "Body": m["body"]}

@@ -146,6 +146,28 @@ def test_optional_story_projection_failure_never_blocks_message_history(monkeypa
     assert result["items"][0]["body"] == "hello" and result["socialPresentationUnavailable"]
 
 
+def test_history_reads_only_media_for_the_visible_page_and_keeps_multiple_attachments(monkeypatch):
+    from app.institutional import channel_workspace
+    message, older, asset, second = [str(uuid4()) for _ in range(4)]
+    monkeypatch.setattr(channel_workspace.Parent, "messages", lambda *_: {
+        "items": [{"id": message, "body": "PDF", "direction": "outgoing"}], "before": "12", "hasMore": True})
+    workspace = object.__new__(channel_workspace.Workspace)
+    workspace.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    workspace.transaction = lambda: nullcontext(None)
+    def rows(_c, query, *args):
+        assert query.count("?") == len(args)
+        parse_sql(postgres_sql(query, layout()["tables"]).replace("%s", "NULL"))
+        if "FROM crm_channels4.MediaAsset" in query:
+            assert "MessageId IN(?)" in query and args[-1] == message and older not in args
+            assert "State<>'deleted'" in query
+            return [{"MediaId": aid, "MessageId": message, "FileName": "test.pdf", "Kind": "document", "State": "stored"} for aid in (asset, second)]
+        return []
+    monkeypatch.setattr(channel_workspace.db, "rows", rows)
+    result = workspace.messages(str(uuid4()), "12")
+    assert result["before"] == "12" and result["hasMore"]
+    assert [a["id"] for a in result["items"][0]["attachments"]] == [asset, second]
+
+
 def test_inbox_uses_accepted_original_once_without_erasing_early_meta_echo(monkeypatch):
     from app.institutional import channel_workspace
     original, echo, native = [str(uuid4()) for _ in range(3)]

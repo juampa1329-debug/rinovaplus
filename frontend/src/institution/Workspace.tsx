@@ -157,6 +157,7 @@ type Detail = {
   notes: { id: string; body: string; author: string; createdAt: string }[];
   revision: string;
 };
+type MessagePage = { items: Message[]; before: string | null; hasMore: boolean };
 type Message = {
   adReferral?: import("./ChatAdReferral").AdReferral;
   socialSource?: { kind: string; label: string; temporary: boolean };
@@ -1487,6 +1488,13 @@ function Person({
     true,
     page === "inbox" ? 15000 : 0,
   );
+  const [before, setBefore] = useState("");
+  const messages = useRead<MessagePage>(
+    `conversations/${conversation}/messages${before ? `?before=${before}` : ""}`,
+    `${refresh}:${before ? "" : (liveRevision ?? "")}`,
+    page === "inbox",
+    detail.value?.channelAccounts?.length && !before ? 10000 : 0,
+  );
   if (!detail.value)
     return (
       <div>
@@ -1516,8 +1524,9 @@ function Person({
           conversation={conversation}
           socialProfile={socialProfile}
           detail={detail.value}
-          refresh={refresh}
-          liveRevision={liveRevision}
+          data={messages}
+          before={before}
+          setBefore={setBefore}
           changed={changed}
           drafts={messageDrafts}
           users={users}
@@ -1611,8 +1620,9 @@ function Conversation({
   receivingAccount,
   conversation,
   detail,
-  refresh,
-  liveRevision,
+  data,
+  before,
+  setBefore,
   changed,
   drafts,
   users,
@@ -1625,8 +1635,9 @@ function Conversation({
   receivingAccount?: Pick<Row, "accountName" | "accountPhone">;
   conversation: string;
   detail: Detail;
-  refresh: number;
-  liveRevision?: string;
+  data: ReturnType<typeof useRead<MessagePage>>;
+  before: string;
+  setBefore: Dispatch<SetStateAction<string>>;
   changed: () => void;
   drafts: Map<string, string>;
   users: { id: string; name: string }[];
@@ -1640,18 +1651,7 @@ function Conversation({
   const timeline = useRef<HTMLOListElement>(null);
   const channel = detail.channelAccounts?.[0]?.channel;
   const { session } = useInstitution(),
-    [before, setBefore] = useState(""),
     [attachmentBusy, setAttachmentBusy] = useState(false),
-    data = useRead<{
-      items: Message[];
-      before: string | null;
-      hasMore: boolean;
-    }>(
-      `conversations/${conversation}/messages${before ? `?before=${before}` : ""}`,
-      `${refresh}:${before ? "" : (liveRevision ?? "")}`,
-      true,
-      channel && !before ? 10000 : 0,
-    ),
     [body, setBody] = useState(drafts.get(conversation) ?? ""),
     [attachment, setAttachment] = useState<Attachment | null>(null),
     [state, setState] = useCachedDraft(

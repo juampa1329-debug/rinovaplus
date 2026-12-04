@@ -525,7 +525,16 @@ class Identity:
         return result
 
     def authenticate(self, authority):
-        with transaction(self.settings, True, anonymous=True) as c:
+        postgres = bool(getattr(self.settings, "postgres_profile", False))
+        if postgres:
+            from app.institutional.api_rate import consume
+            from app.institutional.postgres_rehearsal import api_authentication_transaction
+
+            context = api_authentication_transaction(self.settings)
+        else:
+            consume = rate
+            context = transaction(self.settings, True, anonymous=True)
+        with context as c:
             value = authorize(
                 c, self.settings, authority, authority.get("permission", "self")
             )
@@ -537,7 +546,7 @@ class Identity:
                 ),
                 institution(self.settings),
             ).fetchval()
-            allowed = rate(
+            allowed = consume(
                 c,
                 self.settings,
                 "api:" + value["UserId"],

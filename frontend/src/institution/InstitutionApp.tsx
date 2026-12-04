@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ComponentType } from "react";
 import { Button, Field, Notice, PageHeading, SelectField } from "../shared/ui";
@@ -24,28 +24,30 @@ import {
 } from "./Settings";
 import { Audit, Profile, Roles, Security, Users } from "./Access";
 import { Channels, ChannelWebhooks, Webhooks } from "./Channels";
-import { Comments } from "./Comments";
+const Comments = lazy(() => import("./Comments").then(module => ({ default: module.Comments })));
 import { CommentNotifications } from "./CommentNotifications";
 import { ChannelRuntime } from "./ChannelOperations";
 import { allowNavigation } from "./drafts";
-import { AgentsWorkspace } from "./AgentsWorkspace";
-import { AcademicPrograms } from "./AcademicPrograms";
+const AgentsWorkspace = lazy(() => import("./AgentsWorkspace").then(module => ({ default: module.AgentsWorkspace })));
+const AcademicPrograms = lazy(() => import("./AcademicPrograms").then(module => ({ default: module.AcademicPrograms })));
 import { KnowledgeWorkspace } from "./KnowledgeWorkspace";
-import { CampaignWorkspace } from "./CampaignWorkspace";
-import { AdsWorkspace } from "./AdsWorkspace";
-import { LearningWorkspace } from "./LearningWorkspace";
-import { OperationsWorkspace } from "./OperationsWorkspace";
-import { DiagnosticsWorkspace } from "./DiagnosticsWorkspace";
-import { EmailPreferences, EmailWorkspace } from "./EmailWorkspace";
-import { VoiceWorkspace } from "./VoiceWorkspace";
-import { BroadcastWorkspace } from "./BroadcastWorkspace";
+const CampaignWorkspace = lazy(() => import("./CampaignWorkspace").then(module => ({ default: module.CampaignWorkspace })));
+const AdsWorkspace = lazy(() => import("./AdsWorkspace").then(module => ({ default: module.AdsWorkspace })));
+const LearningWorkspace = lazy(() => import("./LearningWorkspace").then(module => ({ default: module.LearningWorkspace })));
+const OperationsWorkspace = lazy(() => import("./OperationsWorkspace").then(module => ({ default: module.OperationsWorkspace })));
+const DiagnosticsWorkspace = lazy(() => import("./DiagnosticsWorkspace").then(module => ({ default: module.DiagnosticsWorkspace })));
+const EmailWorkspace = lazy(() => import("./EmailWorkspace").then(module => ({ default: module.EmailWorkspace })));
+const EmailPreferences = lazy(() => import("./EmailWorkspace").then(module => ({ default: module.EmailPreferences })));
+const VoiceWorkspace = lazy(() => import("./VoiceWorkspace").then(module => ({ default: module.VoiceWorkspace })));
+const BroadcastWorkspace = lazy(() => import("./BroadcastWorkspace").then(module => ({ default: module.BroadcastWorkspace })));
 import "./knowledge.css";
 import { AssistantChat as AgentAssistantChat } from "../modules/ai/pages/AgentAssistantChat";
 import { BrandMark } from "../shared/BrandMark";
 import { Icon } from "../shared/Icon";
-import { Dashboard } from "./Dashboard";
-import { SiieWorkspace } from "./SiieWorkspace";
+const Dashboard = lazy(() => import("./Dashboard").then(module => ({ default: module.Dashboard })));
+const SiieWorkspace = lazy(() => import("./SiieWorkspace").then(module => ({ default: module.SiieWorkspace })));
 import { AccessLayout } from "./AccessLayout";
+import { DeferredPage } from "./DeferredPage";
 
 const sections = [
   ["overview", "Dashboard"],
@@ -701,6 +703,7 @@ function Shell({
                       ))}
                   </nav>
                 )}
+                <DeferredPage key={`${location.page}:${location.tab}`}>
                 {enabled === false ? (
                   <Notice>
                     Este módulo está deshabilitado por la institución. Un
@@ -873,6 +876,7 @@ function Shell({
                     </Button>
                   </section>
                 )}
+                </DeferredPage>
               </>
             )}
           </div>
