@@ -237,6 +237,8 @@ def next_voucher_request(body):
     # remainder fully anchored so negations, conditions and quotes still fail.
     text = re.sub(r"^(?:\s*(?:hola|buenos dias|buenas tardes|buenas noches)[,!.:\s]*){1,2}", "", text)
     text = " ".join(text.split())
+    if re.fullmatch(r"(?:el|mi) volante(?: de pago)? de (?:la )?(?:siguiente|proxima) cuota(?: por favor)?[.!\s]*", text):
+        return True
     return bool(re.fullmatch(
         r"\s*[¿]?(?:ya pague[,!.]?\s+)?(?:por favor[,!]?\s+)?"
         r"(?:(?:me\s+)?(?:pueden|podrian|puedes|podrias)\s+(?:regalar|enviar|mandar|generar|dar|compartir)(?:me)?|"

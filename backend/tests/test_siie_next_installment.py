@@ -219,7 +219,8 @@ def test_last_installment_does_not_create_an_extra_charge(financed):
 
 
 @pytest.mark.parametrize("body", [REQUEST, "Envíame el volante de la próxima cuota", "Ya pagué, quiero el volante de la siguiente cuota",
-    "Buenos dias\nPor favor podrían enviarme el volante de la siguiente cuota", "Hola, buenos días.\nEnvíame el volante de la siguiente cuota"])
+    "Buenos dias\nPor favor podrían enviarme el volante de la siguiente cuota", "Hola, buenos días.\nEnvíame el volante de la siguiente cuota",
+    "El volante de la siguiente cuota", "Mi volante de la próxima cuota por favor"])
 def test_clear_request_overrides_an_omitted_model_action(body):
     assert agent.forced_action({"public": {}}, body, body) == "enviar_siguiente_cuota"
 

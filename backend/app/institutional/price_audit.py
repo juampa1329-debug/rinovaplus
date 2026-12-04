@@ -30,9 +30,11 @@ def summarize(row, history, since):
         if for_turn(message["Body"], history=prior)["turn_plan"]["money_relevant"]:
             questions.append({"id": str(message["MessageId"]), "body": message["Body"][:2000],
                               "at": db.utc(message["CreatedAt"]), "sequence": message["Sequence"]})
-    if not questions:
+    # A busy thread may have pushed a relevant question outside this bounded
+    # slice. Surface it for manual history review instead of silently omitting it.
+    if not questions and len(history) < HISTORY:
         return None
-    earliest = questions[0]["sequence"]
+    earliest = questions[0]["sequence"] if questions else history[0]["Sequence"]-1
     answers = [{"body": v["Body"][:2400], "at": db.utc(v["CreatedAt"]),
                 "state": v.get("SendState") or ("imported" if v.get("ActorKind") == "external" else "unconfirmed"),
                 "actor": v.get("ActorKind") or "unknown"}

@@ -83,3 +83,12 @@ def test_two_english_schedules_and_tourism_keep_all_prices_without_repeated_guid
 def test_elongated_yes_keeps_the_price_offer_instead_of_omitting_financial_facts():
     policy=for_turn("Sii",history=[{"direction":"outgoing","text":"¿Quieres conocer las opciones de financiación y requisitos?"}])
     assert policy["turn_plan"]["money_relevant"] is True
+
+
+def test_bounded_history_without_recognized_question_is_not_silently_excluded():
+    at=datetime.now(timezone.utc).replace(tzinfo=None)
+    row={"ConversationId":uuid4(),"Name":"Fixture","Channel":"whatsapp","DisplayName":"Account","ControlMode":"human","State":"open"}
+    history=[{"MessageId":uuid4(),"Sequence":i,"Direction":"outgoing","Body":"Gracias","CreatedAt":at} for i in range(40)]
+    result=audit.summarize(row,history,at-timedelta(hours=1))
+    assert result["questions"]==[] and result["history_truncated"] is True
+    assert result["mode"]=="human" and result["requires_review"] is True

@@ -91,7 +91,7 @@ function OpenPriceAudit() {
         <>
           <p>
             {result.scanned} conversaciones examinadas · {result.items.length}{" "}
-            con consultas financieras · página {result.offset / 25 + 1}
+            para revisar · página {result.offset / 25 + 1}
           </p>
           <ol>
             {result.items.map((v) => (
@@ -112,6 +112,7 @@ function OpenPriceAudit() {
                   </Notice>
                 )}
                 <h5>Consultas recibidas</h5>
+                {!v.questions.length && <p>Sin consulta financiera reconocida en este tramo; revisa el historial anterior.</p>}
                 {v.questions.map((q) => (
                   <p key={q.id}>
                     <time>{new Date(q.at).toLocaleString("es-CO")}</time> ·{" "}
