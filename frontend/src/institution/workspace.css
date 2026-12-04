@@ -1313,3 +1313,24 @@
 .diagnostic-timeline summary { cursor: pointer; }
 .diagnostic-timeline details { margin-block-start: .7rem; }
 .inbox-source-context { display: block; font-weight: 700; padding-block: .3rem; }
+.inbox-agent-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 9px;
+  --school-color: #879b9d;
+}
+.inbox-agent-indicator[data-school="turismo"] { --school-color: #ba3f89; }
+.inbox-agent-indicator[data-school="gastronom"] { --school-color: #355cc3; }
+.inbox-agent-indicator[data-school="logistica"] { --school-color: #f39436; }
+.inbox-agent-indicator[data-school="administracion"] { --school-color: #4aa45b; }
+.inbox-agent-indicator[data-school="salud"] { --school-color: #3699e0; }
+.inbox-agent-indicator[data-school="idiomas"] { --school-color: #3bb69d; }
+.inbox-agent-indicator[data-school="educacion"] { --school-color: #9d70cf; }
+.inbox-agent-indicator[data-school="tic"] { --school-color: #26abbc; }
+.inbox-agent-indicator[data-school="preparacion"] { --school-color: #587dc7; }
+.inbox-agent-indicator > i { width: 8px; height: 8px; border-radius: 50%; background: var(--school-color); box-shadow: 0 0 0 1px var(--surface, #fff); }
+.inbox-agent-tooltip { display: none; position: absolute; z-index: 8; top: 16px; left: 0; width: 235px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 3px 12px #0004; font-size: 12px; line-height: 1.4; white-space: normal; text-align: left; }
+.inbox-agent-indicator:hover .inbox-agent-tooltip,
+.inbox-conversation:focus-visible .inbox-agent-tooltip { display: block; }
+.inbox-attention-filters { margin-block: 6px; }

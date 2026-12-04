@@ -55,6 +55,7 @@ function ConversationAgents({
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const received = useRef<Conversation | null>(null);
+  const contextEditor = useRef<HTMLDetailsElement>(null);
   const receive = useCallback((result: Conversation, preserveDraft = true) => {
     const previous = received.current;
     setDetail(result);
@@ -107,13 +108,14 @@ function ConversationAgents({
       live = false;
     };
   }, [conversationId, refresh, institutional, receive]);
-  async function act(work: () => Promise<void>) {
+  async function act(work: () => Promise<void>, afterReload?: () => void) {
     setBusy(true);
     setError("");
     setFeedback("");
     try {
       await work();
       await load();
+      afterReload?.();
       setConfirmed(false);
       setFeedback(
         "Contexto confirmado. La operación no modifica estados del SIIE.",
@@ -138,6 +140,16 @@ function ConversationAgents({
   }
   if (catalog && !catalog.installed) return null;
   const activeContext = detail?.contexts.find((c) => c.id === contextId);
+  const manualAgent = catalog?.agents.find((a) => a.id === agentId);
+  const manualScopeMismatch =
+    mode === "manual" &&
+    !!manualAgent &&
+    (manualAgent.level === "guide"
+      ? !!activeContext
+      : !activeContext ||
+        manualAgent.program_id !== activeContext.program_id ||
+        (manualAgent.level === "stage" &&
+          manualAgent.stage_id !== activeContext.stage_id));
   const name = (id: string | null | undefined) =>
     catalog?.agents.find((a) => a.id === id)?.name ??
     "Sin responsable disponible";
@@ -147,6 +159,17 @@ function ConversationAgents({
       aria-label="Agentes y contexto de admisiones"
     >
       <h3>Agentes de admisiones</h3>
+      {detail && canWrite && (
+        <Button
+          variant="quiet"
+          onClick={() => {
+            setMode("manual");
+            setConfirmed(false);
+          }}
+        >
+          Asignar agente manualmente
+        </Button>
+      )}
       {error && <Notice error>{error}</Notice>}
       {feedback && <Notice>{feedback}</Notice>}
       {!detail && !error && <p>Cargando contexto de admisiones…</p>}
@@ -216,7 +239,7 @@ function ConversationAgents({
             {mode === "manual" && (
               <SelectField
                 id={`agents-owner-${conversationId}`}
-                label="Agente protegido"
+                label="Agente para esta conversación"
                 value={agentId}
                 options={[
                   { value: "", label: "Seleccione responsable" },
@@ -229,6 +252,26 @@ function ConversationAgents({
                   setConfirmed(false);
                 }}
               />
+            )}
+            {manualScopeMismatch && (
+              <Notice>
+                Confirma primero el interés del programa para asignar este
+                especialista.
+                {manualAgent?.program_id != null && (
+                  <Button
+                    variant="quiet"
+                    onClick={() => {
+                      edit(null);
+                      setProgram(String(manualAgent.program_id));
+                      setStage(manualAgent.stage_id || "");
+                      if (contextEditor.current)
+                        contextEditor.current.open = true;
+                    }}
+                  >
+                    Preparar interés de este programa
+                  </Button>
+                )}
+              </Notice>
             )}
             <p>
               {mode === "human"
@@ -262,7 +305,8 @@ function ConversationAgents({
               disabled={
                 !confirmed ||
                 !evidence.trim() ||
-                (mode === "manual" && !agentId)
+                (mode === "manual" && !agentId) ||
+                manualScopeMismatch
               }
               onClick={() =>
                 void act(async () => {
@@ -284,11 +328,11 @@ function ConversationAgents({
               {mode === "human"
                 ? "Tomar atención humana"
                 : mode === "manual"
-                  ? "Proteger asignación"
+                  ? "Asignar agente"
                   : "Confirmar atención automática"}
             </Button>
           </fieldset>
-          <details>
+          <details ref={contextEditor}>
             <summary>Confirmar programa, solicitud o cambio de etapa</summary>
             <fieldset disabled={busy || !canWrite}>
               <p>
@@ -404,24 +448,34 @@ function ConversationAgents({
               <Button
                 disabled={busy || !program || !confirmed || !evidence.trim()}
                 onClick={() =>
-                  void act(async () => {
-                    const key = editing?.id ?? newContextId;
-                    await api(
-                      `/conversations/${conversationId}/contexts/${key}`,
-                      "PUT",
-                      {
-                        ...mutation(editing?.revision ?? 0),
-                        program_id: Number(program),
-                        applicant_id: Number(applicant) || null,
-                        period_id: Number(period) || null,
-                        stage_id: stage || null,
-                        evidence,
-                        confirmed,
-                      },
-                    );
-                    setEditing(null);
-                    setNewContextId(crypto.randomUUID());
-                  })
+                  void act(
+                    async () => {
+                      const key = editing?.id ?? newContextId;
+                      await api(
+                        `/conversations/${conversationId}/contexts/${key}`,
+                        "PUT",
+                        {
+                          ...mutation(editing?.revision ?? 0),
+                          program_id: Number(program),
+                          applicant_id: Number(applicant) || null,
+                          period_id: Number(period) || null,
+                          stage_id: stage || null,
+                          evidence,
+                          confirmed,
+                        },
+                      );
+                      setEditing(null);
+                      setNewContextId(crypto.randomUUID());
+                    },
+                    mode === "manual" &&
+                      manualAgent?.program_id === Number(program)
+                      ? () => {
+                          setContextId(editing?.id ?? newContextId);
+                          setMode("manual");
+                          setAgentId(manualAgent.id);
+                        }
+                      : undefined,
+                  )
                 }
               >
                 Confirmar contexto y evidencia

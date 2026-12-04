@@ -57,6 +57,7 @@ import {
   initialInboxFilters,
 } from "./InboxPresentation";
 import type { SocialProfile } from "./InboxPresentation";
+import type { AgentAttention, AgentOption } from "./InboxAgent";
 
 export type Risk = {
   status: string;
@@ -95,6 +96,7 @@ type Row = {
   temperature?: string | null;
   leadScore?: number | null;
   program?: string | null;
+  agentAttention?: AgentAttention;
   contactOrigin?: string;
   academicState?: string | null;
   slaStatus?: string;
@@ -123,6 +125,7 @@ type Page = {
   socialProfiles?: boolean;
   remarketingViews?: boolean;
   pageChanged?: boolean;
+  agentOptions?: AgentOption[];
 };
 type Detail = {
   controlEpoch?: string;
@@ -986,6 +989,7 @@ function WorkspaceView({
                   queues={queues}
                   comments={showComments}
                   remarketing={!!list.value?.remarketingViews}
+                  agents={list.value?.agentOptions}
                   refresh={changed}
                 >
                   <MetaHistorySync done={changed} />
@@ -1925,7 +1929,9 @@ function Conversation({
                     : "Edición recibida · original no disponible"}
                 </small>
               )}
-              {message.adReferral && <ChatAdReferral value={message.adReferral} />}
+              {message.adReferral && (
+                <ChatAdReferral value={message.adReferral} />
+              )}
               {message.replyTo && (
                 <blockquote
                   className="inbox-quoted-message"

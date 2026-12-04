@@ -5,6 +5,8 @@ import { Button, Field, SelectField } from "../shared/ui";
 import { Icon } from "../shared/Icon";
 import type { Risk } from "./Workspace";
 import { clockTime } from "./VoiceNote";
+import { InboxAgent } from "./InboxAgent";
+import type { AgentAttention, AgentOption } from "./InboxAgent";
 
 const channels = {
   local: "Web",
@@ -78,6 +80,8 @@ export type InboxFilters = {
   state: string;
   temperature: string;
   riskLevel: string;
+  agent: string;
+  control: string;
 };
 export const initialInboxFilters: InboxFilters = {
   q: "",
@@ -87,6 +91,8 @@ export const initialInboxFilters: InboxFilters = {
   state: "",
   temperature: "",
   riskLevel: "",
+  agent: "",
+  control: "",
 };
 
 type Option = { value: string; label: string };
@@ -361,6 +367,7 @@ export function InboxListControls({
   queues,
   comments,
   remarketing = false,
+  agents = [],
   refresh,
   children,
 }: {
@@ -370,6 +377,7 @@ export function InboxListControls({
   queues: Option[];
   comments: boolean;
   remarketing?: boolean;
+  agents?: AgentOption[];
   refresh: () => void;
   children?: ReactNode;
 }) {
@@ -454,6 +462,39 @@ export function InboxListControls({
           mensaje indican su envío real.
         </p>
       )}
+      <details className="inbox-filters inbox-attention-filters">
+        <summary>
+          Agentes y atención{" "}
+          {(filters.agent || filters.control) && <span>Activos</span>}
+        </summary>
+        <div className="inbox-filter-fields">
+          <SelectField
+            id="p3-control-filter"
+            label="Modo de atención"
+            value={filters.control}
+            options={[
+              { value: "", label: "IA y Humano" },
+              { value: "ai", label: "IA" },
+              { value: "human", label: "Humano" },
+            ]}
+            onChange={(event) => update("control", event.target.value)}
+          />
+          <SelectField
+            id="p3-agent-filter"
+            label="Agente de IA"
+            value={filters.agent}
+            options={[
+              { value: "", label: "Todos los agentes" },
+              ...agents.map((a) => ({ value: a.id, label: a.name })),
+            ]}
+            onChange={(event) => update("agent", event.target.value)}
+          />
+        </div>
+        <p className="scope-text">
+          Asignación manual o último agente utilizado. El modo Humano se
+          conserva aunque haya atendido antes una IA.
+        </p>
+      </details>
       <details className="inbox-filters">
         <summary>Filtros {count > 0 && <span>{count} activos</span>}</summary>
         <div className="inbox-filter-fields">
@@ -605,6 +646,8 @@ export function ConversationRow({
     program?: string | null;
     slaStatus?: string;
     risk: Risk;
+    mode?: string;
+    agentAttention?: AgentAttention;
   };
   selected: boolean;
   onSelect: () => void;
@@ -650,6 +693,7 @@ export function ConversationRow({
       </span>
       <span className="inbox-conversation-body">
         <span className="inbox-row-heading">
+          <InboxAgent agent={row.agentAttention} human={row.mode === "human"} />
           <strong>{name}</strong>
           {timestamp && <small>{timestamp}</small>}
         </span>

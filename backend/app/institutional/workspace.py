@@ -677,6 +677,8 @@ class Workspace:
         riskLevel="",
         after_revision="",
         live_pages=False,
+        agent="",
+        control="",
     ):
         with self.transaction() as c:
             if offset and not anchor:
@@ -899,6 +901,15 @@ class Workspace:
             if user:
                 where.append("a.UserId=?")
                 params.append(user)
+            if control:
+                where.append("v.ControlMode=?")
+                params.append(control)
+            if agent:
+                from app.institutional.inbox_agents import available, predicate as agent_predicate
+                if not available(self.profile):
+                    raise HTTPException(422, "inbox_agents_unavailable")
+                where.append(agent_predicate())
+                params.extend([agent, agent])
             if program:
                 where.append("p.Program LIKE ?")
                 params.append(pattern(program))
@@ -1033,6 +1044,8 @@ class Workspace:
             if area == "inbox":
                 self.populate_inbox_risk(c, items)
                 self.populate_preview_senders(c, items)
+                from app.institutional.inbox_agents import populate as populate_agents
+                agent_options = populate_agents(c, self.profile, items)
             response = {
                 "items": items,
                 "total": total,
@@ -1043,6 +1056,7 @@ class Workspace:
                 "pageChanged": changed_page,
             }
             if area == "inbox":
+                response["agentOptions"] = agent_options
                 response["socialProfiles"] = bool(getattr(self, "operational_channels", False))
                 response["remarketingViews"] = bool(self.operational_channels)
                 response["unreadByChannel"] = dict(c.execute(
@@ -1805,7 +1819,11 @@ def install(app, settings, workspace=None):
         anchor: str = Query("", pattern=r"^([0-9]{1,19})?$"),
         afterRevision: str = Query("", pattern=r"^([0-9]{1,20})?$"),
         livePages: bool = False,
+        agent: str = Query("", max_length=36),
+        control: Literal["", "ai", "human"] = "",
     ):
+        if agent:
+            db.uid(agent)
         if user:
             db.uid(user)
         return workspace.listing(
@@ -1820,6 +1838,8 @@ def install(app, settings, workspace=None):
             riskLevel=riskLevel,
             after_revision=afterRevision,
             live_pages=livePages,
+            agent=agent,
+            control=control,
             offset=offset,
             anchor=anchor,
         )

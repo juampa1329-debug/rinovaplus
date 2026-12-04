@@ -35,7 +35,9 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
     monkeypatch.setattr(workspace, "authorize", lambda *_: {"UserId": str(uuid4())})
     monkeypatch.setattr(workspace, "revision", lambda *_: "19")
     service = workspace.Workspace.__new__(workspace.Workspace)
-    service.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    service.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "table_map": {
+        key: {} for key in ("crm_agents.Profile", "crm_agents.Execution", "crm_agents5.Program")
+    }})
     service.operational_channels = True
     service.transaction = lambda: nullcontext(cursor)
     with pytest.raises(PageCaptured):
@@ -53,6 +55,8 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
     {"queue": "comment_origin"},
     {"queue": "remarketing_pending"},
     {"queue": "remarketing_origin"},
+    {"queue": "remarketing_origin", "agent": str(uuid4()), "control": "human"},
+    {"queue": "comment_origin", "agent": str(uuid4()), "control": "ai"},
     {"queue": "sla"},
     {"riskLevel": "medium"},
     {"offset": 25, "anchor": "18", "live_pages": True},

@@ -149,6 +149,116 @@ it("does not carry an unconfirmed program into another conversation", async () =
   expect(screen.getByLabelText("Programa confirmado")).toHaveValue("");
 });
 
+it("prepares a matching interest before assigning a specialist, without assigning it prematurely", async () => {
+  let contexts: { id: string; program_id: number; revision: number }[] = [];
+  const writes: { url: string; body: Record<string, unknown> }[] = [];
+  const catalog = {
+    installed: true,
+    stages: [],
+    sources: [],
+    counts: {},
+    legacy_agents: [],
+    agents: [
+      {
+        id: "tourism",
+        name: "Especialista Turismo",
+        level: "program",
+        program_id: 2,
+        stage_id: null,
+        state: "active",
+      },
+    ],
+    programs: {
+      items: programs,
+      has_more: false,
+      period: { id: 1, label: "Test" },
+    },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, options: RequestInit) => ({
+      ok: true,
+      status: 200,
+      json: async () => {
+        if (options.method === "PUT") {
+          const body = JSON.parse(String(options.body));
+          writes.push({ url, body });
+          if (url.includes("/contexts/"))
+            contexts = [
+              { id: url.split("/").pop()!, program_id: 2, revision: 1 },
+            ];
+          return { confirmed: true };
+        }
+        return url.includes("/conversations/")
+          ? {
+              mode: "automatic",
+              context_id: null,
+              revision: contexts.length,
+              contexts,
+              selection: null,
+            }
+          : catalog;
+      },
+    })),
+  );
+  render(
+    <AgentConversationPanel
+      conversationId="test-chat"
+      refresh={0}
+      onConfirmed={() => {}}
+    />,
+  );
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Asignar agente manualmente" }),
+  );
+  fireEvent.change(screen.getByLabelText("Agente para esta conversación"), {
+    target: { value: "tourism" },
+  });
+  expect(
+      screen.getByRole("button", { name: "Asignar agente" }),
+  ).toBeDisabled();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Preparar interés de este programa" }),
+  );
+  expect(screen.getByLabelText("Programa confirmado")).toHaveValue("2");
+  fireEvent.change(screen.getByLabelText("Motivo y evidencia de la decisión"), {
+    target: { value: "Interés expresado por el contacto." },
+  });
+  fireEvent.click(
+    screen.getByLabelText(
+      "Confirmo el programa, la postulación y la modalidad seleccionados.",
+    ),
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Confirmar contexto y evidencia" }),
+  );
+  await waitFor(() => expect(writes).toHaveLength(1));
+  await waitFor(() =>
+    expect(screen.getByLabelText("Programa y postulación")).toHaveValue(
+      contexts[0].id,
+    ),
+  );
+  expect(writes[0].url).toContain("/contexts/");
+  expect(screen.getByLabelText("Modalidad de atención")).toHaveValue("manual");
+  expect(screen.getByLabelText("Agente para esta conversación")).toHaveValue(
+    "tourism",
+  );
+  fireEvent.click(
+    screen.getByLabelText(
+      "Confirmo el programa, la postulación y la modalidad seleccionados.",
+    ),
+  );
+  fireEvent.click(
+      screen.getByRole("button", { name: "Asignar agente" }),
+  );
+  await waitFor(() => expect(writes).toHaveLength(2));
+  expect(writes[1].body).toMatchObject({
+    mode: "manual",
+    agent_id: "tourism",
+    context_id: contexts[0].id,
+  });
+});
+
 describe("Program dimensions", () => {
   it("combines school and schedule without changing the source catalog", () => {
     expect(
