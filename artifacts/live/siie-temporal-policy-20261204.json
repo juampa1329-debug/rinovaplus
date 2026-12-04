@@ -1,0 +1,31 @@
+{
+  "version": "siie-temporal-policy-v1",
+  "date": "2026-12-04",
+  "status": "implemented_tested_configuration_prepared_not_saved",
+  "configured_base_observed": "https://siieplus.online/SIIEWebPlusTest/",
+  "policy_prepared": {"https://siieplus.online/SIIEWebPlusTest/": "ignore_remote_clock"},
+  "permanent_while_configured": true,
+  "default": "strict",
+  "omissions": ["generated_at_age_or_lead", "occurred_at_future", "hmac_timestamp_300s_window"],
+  "unchanged": ["credentials", "cryptographic_signature_original_timestamp_and_raw_body", "persistent_event_id_deduplication", "sequence_order", "date_format_and_timezone", "binding_plan_and_session_expiry", "environment_pinning"],
+  "validation": {
+    "focused_checks": 190,
+    "regression_checks_including_postgres": 628,
+    "postgres_persistent_case": 1,
+    "overlapping_runs_not_summed": true,
+    "bad_signature_rejected": true,
+    "bad_token_rejected": true,
+    "remote_401_403_rejected": true,
+    "same_event_new_ingress_duplicate": true,
+    "changed_event_conflict": true,
+    "lower_sequence_did_not_replace_snapshot": true,
+    "new_local_contacts": 0,
+    "new_local_send_jobs": 0,
+    "ruff": true,
+    "global_suite": false
+  },
+  "native_gets": [],
+  "deployment": {"status": "not_deployed"},
+  "external_writes": {"registration": 0, "assignment": 0, "issuance": 0, "payment": 0, "webhook_test_post": 0},
+  "acceptance": {"p25_operations": "22/32", "p25_global": "2/8", "p26": "0/8"}
+}

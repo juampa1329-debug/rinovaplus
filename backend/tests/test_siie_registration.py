@@ -330,6 +330,7 @@ def test_shared_token_preserves_occurrence_and_deduplicates_without_request_time
 ):
     monkeypatch.setenv("SIIE_WEBHOOK_AUTH_MODE", "shared_token")
     monkeypatch.setenv("SIIE_WEBHOOK_TOKEN", TOKEN)
+    monkeypatch.setenv("SIIE_TEMPORAL_POLICIES", json.dumps({"https://siie.test/SIIEWebPlus/":"ignore_remote_clock"}))
     projections = []
 
     def project(cursor, settings, event, config):
@@ -351,8 +352,8 @@ def test_shared_token_preserves_occurrence_and_deduplicates_without_request_time
     assert first.status_code == 200 and first.json()["duplicate"] is False
     assert repeated.status_code == 200 and repeated.json()["duplicate"] is True
     assert conflict.status_code == 409
-    assert too_late.status_code == no_zone.status_code == 422
-    assert [item.occurred_at for item in projections] == [future.isoformat()]
+    assert too_late.status_code == 200 and no_zone.status_code == 422
+    assert [item.occurred_at for item in projections] == [future.isoformat(), (future + timedelta(minutes=6)).isoformat()]
     assert '"stage":"token_verified"' in caplog.text
     assert TOKEN not in caplog.text
 

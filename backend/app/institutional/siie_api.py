@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import httpx2 as httpx
 from fastapi import HTTPException, Request
 
-from app.institutional import siie_environment
+from app.institutional import siie_environment, siie_temporal
 
 ROUTES = {
     "programs": ("catalog", "Commercial/Programs.aspx"),
@@ -57,6 +57,7 @@ def status():
         "contract": "SIIE integration 2026-11-27 / single runtime base",
         "environment": siie_environment.current().document() if siie_environment.configured() else None,
         "gateway_enabled": False,
+        "temporal_policy": siie_temporal.current().mode,
     }
 
 
@@ -141,7 +142,7 @@ def _invalid():
     raise HTTPException(502, "siie_catalog_invalid_response")
 
 
-def _fresh(value):
+def _fresh(value, temporal_policy=None):
     if (
         value.get("schema_version") != "siie-crm-commercial-v1"
         or value.get("source_system") != "DBSIIE"
@@ -152,10 +153,11 @@ def _fresh(value):
         _invalid()
     try:
         generated = datetime.fromisoformat(value["generated_at"].replace("Z", "+00:00"))
-        if (
-            generated.tzinfo is None
-            or abs((datetime.now(timezone.utc) - generated).total_seconds()) > 86400
-        ):
+        policy = temporal_policy or siie_temporal.current()
+        if generated.tzinfo is None or generated.utcoffset() is None:
+            raise ValueError("timezone_required")
+        if (not policy.ignore_remote_clock
+                and abs((datetime.now(timezone.utc) - generated).total_seconds()) > 86400):
             raise ValueError("stale")
     except (ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(409, "siie_catalog_stale_or_mismatched") from None
@@ -185,7 +187,7 @@ def period_binding(actual, requested=None):
     return canonical
 
 
-def normalize(route, query, value, code):
+def normalize(route, query, value, code, *, temporal_policy=None):
     if not isinstance(value, dict):
         _invalid()
     if route in {"programs", "offers", "offer"}:
@@ -203,7 +205,7 @@ def normalize(route, query, value, code):
                 or partial.get("quotable") is not False
             ):
                 _invalid()
-            _fresh(partial)
+            _fresh(partial, temporal_policy)
             _quality(value.get("data_quality"))
             return {
                 "complete": False,
@@ -214,7 +216,7 @@ def normalize(route, query, value, code):
                 "siie_written": False,
                 "review_required": True,
             }
-        _fresh(value)
+        _fresh(value, temporal_policy)
         if route == "offer":
             if value.get("offer_id") != query["offer_id"]:
                 raise HTTPException(409, "siie_catalog_stale_or_mismatched")
@@ -351,6 +353,7 @@ def read(route, values=None, *, transport=None):
     if not configured(scope):
         raise HTTPException(409, "siie_not_configured")
     environment = siie_environment.current()
+    temporal_policy = siie_temporal.current(environment)
     key, _ = credential()
     if len(key) < 32 or any(ord(c) < 33 or ord(c) > 126 for c in key):
         raise HTTPException(409, "siie_credential_invalid")
@@ -403,7 +406,7 @@ def read(route, values=None, *, transport=None):
                     raise HTTPException(
                         502, known.get(source_code, "siie_catalog_unavailable")
                     )
-                result = normalize(route, query, value, response.status_code)
+                result = normalize(route, query, value, response.status_code, temporal_policy=temporal_policy)
                 correlation = response.headers.get("X-Correlation-ID", "")
                 correlation = (
                     correlation

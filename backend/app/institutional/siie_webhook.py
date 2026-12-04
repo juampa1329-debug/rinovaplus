@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, ValidationIn
 from starlette.concurrency import run_in_threadpool
 
 from app.institutional import siie_records as records
+from app.institutional import siie_temporal
 from app.institutional.channel_ingress import strict_json
 from app.institutional.db import audit, bound_hash, institution, one
 from app.institutional.siie_preicfes_log import finance_event, finance_scope
@@ -81,12 +82,12 @@ class Event(Strict):
     @classmethod
     def event_time(cls, value, info: ValidationInfo):
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        # A token-authenticated sender may run three hours ahead. Preserve its
-        # occurrence instant; the event sequence still determines ordering.
-        lead = timedelta(hours=3, minutes=5) if info.context == "shared_token" else timedelta(minutes=5)
-        if parsed.tzinfo is None or parsed > datetime.now(timezone.utc).replace(
+        policy = info.context if isinstance(info.context, siie_temporal.Policy) else siie_temporal.Policy()
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError("invalid_event_time")
+        if not policy.ignore_remote_clock and parsed > datetime.now(timezone.utc).replace(
             microsecond=0
-        ) + lead:
+        ) + timedelta(minutes=5):
             raise ValueError("invalid_event_time")
         return parsed.astimezone(timezone.utc).isoformat()
 
@@ -185,7 +186,11 @@ def verify(headers, raw, *, now=None):
     )
     skew = (time.time() if now is None else now) - int(timestamp)
     signature_matches = hmac.compare_digest(signature, expected)
-    if abs(skew) > 300 or not signature_matches:
+    # Bad cryptography never receives an exception. The original timestamp and
+    # raw body above are never rewritten or shifted to compensate for a clock.
+    policy = siie_temporal.current() if signature_matches else siie_temporal.Policy()
+    clock_rejected = not policy.ignore_remote_clock and abs(skew) > 300
+    if clock_rejected or not signature_matches:
         # Private operator diagnostics only. Never log request values, the key,
         # signature, payload or even its event/person identifiers.
         reason = (
@@ -200,6 +205,7 @@ def verify(headers, raw, *, now=None):
         )
         finance_event("webhook", "signature_rejected", http_status=403, code=reason, skew_seconds=round(skew))
         raise HTTPException(403, "siie_webhook_signature_rejected")
+    return policy
 
 
 def config(c, settings):
@@ -424,14 +430,15 @@ class Ingress:
         mode = auth_mode()
         if mode == "shared_token":
             verify_token(headers)
+            temporal_policy = siie_temporal.current()
             finance_event("webhook", "token_verified")
         elif mode == "hmac":
-            verify(headers, raw)
+            temporal_policy = verify(headers, raw)
             finance_event("webhook", "signature_verified")
         else:
             raise HTTPException(503, "siie_webhook_not_configured", headers={"Retry-After": "300"})
         try:
-            result = self.receive_verified(raw, mode=mode)
+            result = self.receive_verified(raw, mode=mode, temporal_policy=temporal_policy)
         except HTTPException as error:
             # Verification succeeded before storage/configuration was consulted.
             # Fixed codes only: never log body, document, key, signature or IDs.
@@ -446,9 +453,9 @@ class Ingress:
                       http_status=200, event_id=result["event_id"])
         return result
 
-    def receive_verified(self, raw, *, mode):
+    def receive_verified(self, raw, *, mode, temporal_policy=None):
         try:
-            event = Event.model_validate(strict_json(raw), context=mode)
+            event = Event.model_validate(strict_json(raw), context=temporal_policy or siie_temporal.current())
         except ValidationError as error:
             invalid_fields(error)
             raise HTTPException(422, "siie_webhook_invalid_event") from None
