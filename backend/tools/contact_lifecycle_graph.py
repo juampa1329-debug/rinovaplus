@@ -5,6 +5,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/P24_TRANSACTION_COLD_WARM_20261204.md",
+    "artifacts/live/p24-transaction-cold-warm-20261204.json",
     "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
     "artifacts/live/p24-remaining-soak-20261204.json",
     "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
@@ -24,6 +26,20 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/inbox_membership.py",
+    "backend/tests/test_p24_membership_postgres.py",
+    "backend/app/institutional/performance.py",
+    "backend/app/institutional/postgres_dialect.py",
+    "backend/app/institutional/api.py",
+    "backend/app/institutional/selection_reads.py",
+    "backend/tests/test_performance_measurement.py",
+    "backend/tests/test_selection_reads.py",
+    "backend/tests/test_p24_edits_postgres.py",
+    "backend/tests/test_p24_contacts_risk_postgres.py",
+    "frontend/src/institution/p24Measurement.ts",
+    "frontend/src/institution/p24Measurement.test.ts",
+    "frontend/src/institution/api.tsx",
+    "frontend/src/institution/workspace-main.tsx",
     "backend/app/institutional/channel_edits.py",
     "backend/tests/test_context_edit_reads.py",
     "backend/tests/test_p24_crm_empty_search_postgres.py",

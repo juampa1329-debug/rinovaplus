@@ -133,8 +133,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "048ce7c4fb1c606b15ce5972e51e40c01f700a01a48ee7d443729256c3fedfb8",
-      "lines": 1126,
+      "sha256": "d63e48a8c780f5792000690024904f2221854f2fa98383ab343336784d00e285",
+      "lines": 1133,
       "kind": "code"
     },
     "backend/tests/test_advisor_recovery.py": {
@@ -293,8 +293,8 @@
       "kind": "code"
     },
     "frontend/src/institution/api.tsx": {
-      "sha256": "3e603656e9895f747af2310718f082b37ea96a5b96a4ab3e97df975a6318e085",
-      "lines": 945,
+      "sha256": "1980970e95bb7ffdb8e1e19c2fafcb3a8e25d080d5bf406112e09c77e8f1e937",
+      "lines": 962,
       "kind": "code"
     },
     "frontend/src/test/institutionWorkspace.test.tsx": {
@@ -336,27 +336,27 @@
     "code_sources": 37,
     "semantic_nodes": 21,
     "semantic_edges": 0,
-    "ast_nodes": 678,
-    "ast_edges": 2139,
+    "ast_nodes": 679,
+    "ast_edges": 2143,
     "literal_code_references": 0,
-    "raw_edges": 2139,
-    "nodes": 699,
-    "edges": 1647,
-    "communities": 51
+    "raw_edges": 2143,
+    "nodes": 700,
+    "edges": 1645,
+    "communities": 44
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 481,
+    "excluded_dangling_edges": 486,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 160,
-      "imports_from": 321
+      "imports": 162,
+      "imports_from": 324
     },
-    "duplicate_pair_groups": 8,
-    "compacted_parallel_edges": 10,
+    "duplicate_pair_groups": 9,
+    "compacted_parallel_edges": 11,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "cb4f101d7facfab7faa6289b4629b3767f318d449c05c5555902f74af21a2306",
+  "input_fingerprint": "21cbbc45f38032a5b42755f9d832cba9b7acc082e40bd387c9f5aa476629dddf",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -416,15 +416,29 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L330"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L335"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
       "target": "backend_app_institutional_whatsapp_gemini_reply_context",
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L398"
+          "source_location": "L405"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L405"
+          "source_location": "L412"
         }
       ]
     },
@@ -479,12 +493,12 @@
       ]
     }
   ],
-  "graph_sha256": "d5b8bf715a09b610fcf06e29a1f1bc615a8616cad1f1dd52793396279d1f8f66",
+  "graph_sha256": "e9d005be9b3c9cf459f7b5a163fd10cfabd4579ce54cf04e454b204e1ab89b42",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "4b805be0e393f359194c65a80b29ca98c25504ccc1d66d2bf336cfce38032868"
+  "query_sha256": "d6d1d8d9c1c679f1169281b7e3711401c9dcf4efe2819b09c06fa9a7e879cdc7"
 }

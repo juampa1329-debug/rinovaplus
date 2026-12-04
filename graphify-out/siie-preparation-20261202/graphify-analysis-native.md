@@ -7,41 +7,34 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 699 nodes · 1647 edges · 51 communities (50 shown, 1 thin omitted)
+- 700 nodes · 1645 edges · 44 communities (42 shown, 2 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 92 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- HTTPException
+- siie agent.py
+- invoke()
 - test institutional voice.py
-- reply delivery.py
+- siie webhook.py
+- HTTPException
 - test siie environment finance.py
+- reply delivery.py
 - test siie onboarding.py
 - test whatsapp coexistence.py
-- invoke()
-- siie preicfes client.py
-- Espacio institucional
 - siie onboarding.py
-- test transport service continuity.py
+- Espacio institucional
+- siie preicfes client.py
 - .advance()
-- siie agent.py
-- test siie agent.py
 - test grounded social replies.py
+- api.tsx
 - SiiePreicfes.tsx
 - institutionWorkspace.test.tsx
-- whatsapp gemini.py
-- policy id()
-- api.tsx
-- candidates()
 - phone()
-- confirmation matches()
-- AgentFinance
+- policy id()
 - useTask()
 - useInstitution()
-- Strict
 - Workers
-- available()
-- edit identification()
+- save identification()
 
 ## God Nodes (most connected - your core abstractions)
 1. `invoke()` - 43 edges
@@ -70,67 +63,67 @@
 ## Import Cycles
 - None detected.
 
-## Communities (51 total, 1 thin omitted)
+## Communities (44 total, 2 thin omitted)
 
-### Community 0 - "HTTPException"
-Cohesion: 0.09
-Nodes (44): install(), accept_order(), future(), Finance, flow(), install(), live(), configured_file_handler() (+36 more)
+### Community 0 - "siie agent.py"
+Cohesion: 0.05
+Nodes (59): candidates(), eligible(), Reviewed recovery of a campaign button incorrectly handed off, never an IO…, Only the P4 C10 event/outbound consumers run in this application., for_turn(), _normalized(), Reviewed payment orientation, without authority to settle or alter a payment., Only an unambiguous procedural question may recover a model's empty review. (+51 more)
 
-### Community 1 - "test institutional voice.py"
+### Community 1 - "invoke()"
+Cohesion: 0.05
+Nodes (68): affirmative(), AgentFinance, assignment_question(), confirmation_matches(), deliver_voucher(), invoke(), Only our accepted tool question in the unchanged workflow can authorize a yes., State-based tools: never reassign an existing plan or re-POST an uncertain… (+60 more)
+
+### Community 2 - "test institutional voice.py"
 Cohesion: 0.07
 Nodes (55): assignment_options(), attach(), audio_fingerprint(), authorize_dispatch(), catalog_for(), check_decision(), complete(), generate() (+47 more)
 
-### Community 2 - "reply delivery.py"
-Cohesion: 0.07
-Nodes (40): install(), install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), chunks(), confirmed_meta_echo() (+32 more)
+### Community 3 - "siie webhook.py"
+Cohesion: 0.08
+Nodes (34): Retain only a fixed code; never blame the source for a local preflight., tool_failure(), Adopt, Configuration, install(), AgentPermission, install(), configured_file_handler() (+26 more)
 
-### Community 3 - "test siie environment finance.py"
-Cohesion: 0.10
-Nodes (32): assigned(), parametrize, Synthetic HTTP and durable-intent tests; no real people, keys or SIIE writes., test_assignment_rejects_invalid_or_missing_payment_confirmation(), test_bad_pdf_never_downloads_and_does_not_confirm_payment(), test_direct_order_and_recovery_validator_reject_invalid_scope_or_voucher_id(), test_existing_assignment_reports_payment_not_evaluated(), test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding() (+24 more)
+### Community 4 - "HTTPException"
+Cohesion: 0.17
+Nodes (22): accept_order(), Finance, flow(), live(), next_installment(), order_amount_matches(), payload(), Prepare (+14 more)
 
-### Community 4 - "test siie onboarding.py"
+### Community 5 - "test siie environment finance.py"
 Cohesion: 0.09
-Nodes (29): explicit_mode(), A model label alone cannot authorize a financial choice or quoted input., enqueue(), Local transaction only. No HTTP, message, grant or financial operation., save_identification(), test_explicit_financing_vocabulary(), test_natural_cash_choices_are_unambiguous(), parametrize (+21 more)
+Nodes (34): assigned(), env(), fixture, parametrize, Synthetic HTTP and durable-intent tests; no real people, keys or SIIE writes., test_assignment_rejects_invalid_or_missing_payment_confirmation(), test_bad_pdf_never_downloads_and_does_not_confirm_payment(), test_direct_order_and_recovery_validator_reject_invalid_scope_or_voucher_id() (+26 more)
 
-### Community 5 - "test whatsapp coexistence.py"
+### Community 6 - "reply delivery.py"
+Cohesion: 0.07
+Nodes (37): install(), install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), chunks(), confirmed_meta_echo() (+29 more)
+
+### Community 7 - "test siie onboarding.py"
+Cohesion: 0.10
+Nodes (29): enqueue(), IdentificationEdit, Local transaction only. No HTTP, message, grant or financial operation., parametrize, PRE-ICFES preparation invariants; synthetic stores and mock HTTP only., test_authenticated_event_creates_only_one_environment_pinned_local_intent(), test_challenge_is_sent_only_after_read_only_source_corroboration(), test_disabled_policy_never_creates_a_grant_or_job() (+21 more)
+
+### Community 8 - "test whatsapp coexistence.py"
 Cohesion: 0.14
 Nodes (28): attach_media(), history_status(), normalize(), peer(), project(), WhatsApp Business app onboarding and passive, account-scoped synchronization., Never interpret app echoes or historical messages as live inbound turns., recent_onboarding() (+20 more)
 
-### Community 6 - "invoke()"
-Cohesion: 0.12
-Nodes (29): deliver_voucher(), invoke(), State-based tools: never reassign an existing plan or re-POST an uncertain…, require_confirmed(), Command, test_existing_plan_cannot_be_changed_by_model_or_new_request(), test_pdf_integrity_error_never_returns_a_document(), test_uncertain_assignment_queries_original_instead_of_posting_again() (+21 more)
+### Community 9 - "siie onboarding.py"
+Cohesion: 0.16
+Nodes (25): granted_flows(), document_input(), identity_input(), number(), Deterministic document declarations, never extracted from media or model text., text(), type_input(), authorize_dispatch() (+17 more)
 
-### Community 7 - "siie preicfes client.py"
-Cohesion: 0.14
-Nodes (23): descriptor(), existing_order_contract(), FinanceContractError, installments(), parameters(), plan_readiness(), PlanConfigurationRequired, positive() (+15 more)
-
-### Community 8 - "Espacio institucional"
+### Community 10 - "Espacio institucional"
 Cohesion: 0.10
 Nodes (22): Activity(), AssigneePicker(), CreateContact(), DateZone, Detail, DraftCache, Message, MessagePage (+14 more)
 
-### Community 9 - "siie onboarding.py"
+### Community 11 - "siie preicfes client.py"
 Cohesion: 0.18
-Nodes (21): granted_flows(), document_input(), identity_input(), number(), Deterministic document declarations, never extracted from media or model text., text(), type_input(), begin_recovery() (+13 more)
+Nodes (21): descriptor(), existing_order_contract(), FinanceContractError, future(), installments(), parameters(), plan_readiness(), PlanConfigurationRequired (+13 more)
 
-### Community 10 - "test transport service continuity.py"
-Cohesion: 0.14
-Nodes (11): for_turn(), _normalized(), Reviewed payment orientation, without authority to settle or alter a payment., Only an unambiguous procedural question may recover a model's empty review., A truthful reply when financial tools are unavailable, without a takeover., unavailable_fallback(), parametrize, test_paused_pilot_explains_without_claiming_a_payment_or_issuing_pdf() (+3 more)
+### Community 12 - ".advance()"
+Cohesion: 0.29
+Nodes (4): PreparationFinance, Persist one outbox intent atomically with its workflow checkpoint., stable(), Worker
 
-### Community 11 - ".advance()"
-Cohesion: 0.26
-Nodes (6): chat(), PreparationFinance, Rechecked before remote requests and immediately before every send., Persist one outbox intent atomically with its workflow checkpoint., stable(), Worker
-
-### Community 12 - "siie agent.py"
+### Community 13 - "test grounded social replies.py"
 Cohesion: 0.16
-Nodes (18): environment_name(), attach(), check_grant(), enrich(), enrich_service(), forced_action(), next_voucher_request(), pdf_request() (+10 more)
+Nodes (10): parametrize, result(), test_generated_array_is_a_contract_failure_not_an_unknown_result(), test_generated_replies_are_not_limited_to_greetings(), test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration(), test_provider_enum_capitalization_preserves_the_closed_reply_decision(), test_publication_topic_precedes_generic_welcome_even_outside_catalog(), test_unknown_decisions_are_still_rejected() (+2 more)
 
-### Community 13 - "test siie agent.py"
-Cohesion: 0.14
-Nodes (16): requested(), fixture, parametrize, Agent tools on the real finance journal/HTTP adapter; synthetic data only., test_agent_chooses_assigns_emits_and_downloads_without_registration_or_payment(), test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(), test_expired_binding_requires_review_without_automatic_renewal(), test_grant_lookup_is_bounded_and_portable() (+8 more)
-
-### Community 14 - "test grounded social replies.py"
-Cohesion: 0.16
-Nodes (11): parametrize, result(), test_generated_array_is_a_contract_failure_not_an_unknown_result(), test_generated_dm_cannot_dispatch_with_changed_text_or_changed_context(), test_generated_replies_are_not_limited_to_greetings(), test_own_crm_projection_cannot_rebind_a_different_agent_model_key_or_configuration(), test_provider_enum_capitalization_preserves_the_closed_reply_decision(), test_publication_topic_precedes_generic_welcome_even_outside_catalog() (+3 more)
+### Community 14 - "api.tsx"
+Cohesion: 0.13
+Nodes (13): ApiError, Call, Context, Contract, Document, FieldSpec, messages, request() (+5 more)
 
 ### Community 15 - "SiiePreicfes.tsx"
 Cohesion: 0.14
@@ -140,73 +133,41 @@ Nodes (14): Job, labels, Policy, SiieAutomation(), ChoiceMessage, ExistingOrder,
 Cohesion: 0.12
 Nodes (12): Risk, RiskSummary(), WorkspaceP3(), assessedRisk, calls, caps, config, conv (+4 more)
 
-### Community 17 - "whatsapp gemini.py"
-Cohesion: 0.26
-Nodes (13): Safe orientation only; never overrides wait, human requests or financial tools., review_fallback(), authorize_dispatch(), dispatch_authorized(), finish(), model_config(), projection_model_binding(), Messaging replies using the selected engines and institutional send queues.… (+5 more)
-
-### Community 18 - "policy id()"
-Cohesion: 0.17
-Nodes (16): authorize_dispatch(), hint(), policy(), policy_id(), require_policy(), memory(), fixture, recovery_case() (+8 more)
-
-### Community 19 - "api.tsx"
-Cohesion: 0.14
-Nodes (13): ApiError, Call, Context, Contract, Document, FieldSpec, messages, request() (+5 more)
-
-### Community 20 - "candidates()"
-Cohesion: 0.27
-Nodes (12): candidates(), eligible(), Reviewed recovery of a campaign button incorrectly handed off, never an IO…, schedule(), parametrize, source(), test_candidate_query_requires_latest_unsent_button_and_verified_campaign(), test_mutation_candidate_read_is_bounded_by_selected_message_ids() (+4 more)
-
-### Community 21 - "phone()"
+### Community 17 - "phone()"
 Cohesion: 0.20
 Nodes (12): blocked(), mark(), phone_hash(), promotion_exclusions(), Source-backed SIIE classification, distinct from marketing consent and tags., registered_contacts(), receiver(), person_ref() (+4 more)
 
-### Community 22 - "confirmation matches()"
-Cohesion: 0.27
-Nodes (11): affirmative(), assignment_question(), confirmation_matches(), Only our accepted tool question in the unchanged workflow can authorize a yes., confirmation_fixture(), test_accepted_clarification_can_be_confirmed_without_repeating_pdf_word(), test_ambiguous_or_quoted_yes_does_not_authorize_pdf(), test_assignment_confirmation_names_the_selected_payment() (+3 more)
+### Community 18 - "policy id()"
+Cohesion: 0.26
+Nodes (12): environment_name(), hint(), policy(), policy_id(), require_policy(), memory(), fixture, recovery_case() (+4 more)
 
-### Community 23 - "AgentFinance"
-Cohesion: 0.24
-Nodes (7): AgentFinance, store_pdf(), test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable(), test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send(), test_lease_loss_stops_tools_before_source_io(), test_repeated_document_is_not_queued_again_or_overwritten(), test_worker_tool_uses_same_human_optout_account_fences_before_source_io()
-
-### Community 24 - "useTask()"
+### Community 19 - "useTask()"
 Cohesion: 0.24
 Nodes (8): operationFailure(), useTask(), Candidate, Recovery(), Identification, Response, SiieIdentification(), mock
 
-### Community 25 - "useInstitution()"
+### Community 20 - "useInstitution()"
 Cohesion: 0.39
 Nodes (12): useInstitution(), ContactEditor(), Conversation(), ManualAssessment(), MergePanel(), Notes(), SlaEditor(), TaskList() (+4 more)
-
-### Community 26 - "Strict"
-Cohesion: 0.20
-Nodes (11): Adopt, Configuration, AgentPermission, ExistingOrderReview, Strict, VoiceCheck, test_grant_requires_recent_operator_and_is_bound_to_one_existing_workflow(), external_installment() (+3 more)
-
-### Community 28 - "available()"
-Cohesion: 0.40
-Nodes (3): Only the P4 C10 event/outbound consumers run in this application., available(), configured_account()
-
-### Community 29 - "edit identification()"
-Cohesion: 0.50
-Nodes (5): edit_identification(), identification_value(), IdentificationEdit, test_invalid_crm_identification_never_writes_a_record(), test_manual_identification_is_one_encrypted_declared_value_and_cannot_replace_verified()
 
 ## Knowledge Gaps
 - **46 isolated node(s):** `Candidate`, `Row`, `Sla`, `Page`, `Detail` (+41 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `invoke()` connect `invoke()` to `HTTPException`, `test siie onboarding.py`, `siie preicfes client.py`, `siie agent.py`, `confirmation matches()`, `AgentFinance`?**
+- **Why does `invoke()` connect `invoke()` to `siie agent.py`, `policy id()`, `siie preicfes client.py`, `HTTPException`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **Why does `source()` connect `whatsapp gemini.py` to `HTTPException`, `reply delivery.py`, `available()`, `phone()`?**
+- **Why does `source()` connect `siie agent.py` to `phone()`, `HTTPException`, `reply delivery.py`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `invoke()` (e.g. with `.automatic_voucher_choice()` and `.pdf_confirmation()`) actually correct?**
   _`invoke()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Candidate`, `Row`, `Sla` to the rest of the system?**
   _46 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `HTTPException` be split into smaller, more focused modules?**
-  _Cohesion score 0.08902691511387163 - nodes in this community are weakly interconnected._
+- **Should `siie agent.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.051615051615051616 - nodes in this community are weakly interconnected._
+- **Should `invoke()` be split into smaller, more focused modules?**
+  _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
 - **Should `test institutional voice.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0670762928827445 - nodes in this community are weakly interconnected._
-- **Should `reply delivery.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06553911205073996 - nodes in this community are weakly interconnected._

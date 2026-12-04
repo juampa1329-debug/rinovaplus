@@ -25,9 +25,9 @@
     "semantic_hash": "e831d90c75b642ae4cfac446b9aabb15"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796415739.8373384,
-    "ast_hash": "517aca8ccfa107ec0ed31b51b807308b",
-    "semantic_hash": "517aca8ccfa107ec0ed31b51b807308b"
+    "mtime": 1796420593.7766316,
+    "ast_hash": "14f80d70e54b08f54f3ff932079997b2",
+    "semantic_hash": "14f80d70e54b08f54f3ff932079997b2"
   },
   "backend/app/institutional/channel_workers.py": {
     "mtime": 1796337403.343879,
@@ -215,9 +215,9 @@
     "semantic_hash": "260934fa84dab2e92875e1988ef08dfe"
   },
   "frontend/src/institution/api.tsx": {
-    "mtime": 1796338462.9111917,
-    "ast_hash": "01d3daa77e3a4985aefe2acec0ebf4d4",
-    "semantic_hash": "01d3daa77e3a4985aefe2acec0ebf4d4"
+    "mtime": 1796419212.1792903,
+    "ast_hash": "829e11c5999b7aac553d94a21d211f96",
+    "semantic_hash": "829e11c5999b7aac553d94a21d211f96"
   },
   "frontend/src/test/institutionWorkspace.test.tsx": {
     "mtime": 1796401065.15423,

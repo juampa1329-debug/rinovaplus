@@ -27,6 +27,11 @@
       "lines": 940,
       "kind": "semantic"
     },
+    "artifacts/live/p24-transaction-cold-warm-20261204.json": {
+      "sha256": "3d99a43b0db71c0cbacff8a9d7654ce6ba9c3b0583f64228fb1bd29e67d78b3e",
+      "lines": 1608,
+      "kind": "semantic"
+    },
     "artifacts/live/prices-agent-attention-20261204.json": {
       "sha256": "7042f9e3c8938e522fc2d2048d6dd4b1dbb5596783e59623543038bc114daf75",
       "lines": 147,
@@ -55,6 +60,11 @@
     "backend/app/institutional/agents.py": {
       "sha256": "f90b072795eadb8875a80d10cbcbbfeeda63ee24f955bd1d2e7c25942f206cfb",
       "lines": 622,
+      "kind": "code"
+    },
+    "backend/app/institutional/api.py": {
+      "sha256": "609fdd77e5874603a60f0d62c3c9693fccdb06959da6083bd1c3ee2aca21ee71",
+      "lines": 719,
       "kind": "code"
     },
     "backend/app/institutional/api_rate.py": {
@@ -88,8 +98,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_edits.py": {
-      "sha256": "ca123fb957d6f120c17cfbab38b6a2b1b062a921674e59dc27496200c308acbc",
-      "lines": 142,
+      "sha256": "e8b4e3db6b61fed14abc59ff6948cffa7a95be5557f7942454d148e4361b6c41",
+      "lines": 159,
       "kind": "code"
     },
     "backend/app/institutional/channel_events.py": {
@@ -132,9 +142,14 @@
       "lines": 29,
       "kind": "code"
     },
+    "backend/app/institutional/inbox_membership.py": {
+      "sha256": "f72403acb923f8f6b3d09f506a508941da24e694bb91d2cb23bcf1f32fccc20a",
+      "lines": 43,
+      "kind": "code"
+    },
     "backend/app/institutional/inbox_risk.py": {
-      "sha256": "50119076f5f201f1550f0d08708f675a52117541f55c6bb3adc11ebe6efa5926",
-      "lines": 83,
+      "sha256": "dfecfc9e6d5e3103668d33bb25a12c94329e4aa10650cf6a47a7f1524b628afa",
+      "lines": 125,
       "kind": "code"
     },
     "backend/app/institutional/meta_history.py": {
@@ -142,14 +157,24 @@
       "lines": 450,
       "kind": "code"
     },
+    "backend/app/institutional/performance.py": {
+      "sha256": "98eb71c063336a84086d7f222800b6fbeea94617b8a36120876d8d41432752c3",
+      "lines": 48,
+      "kind": "code"
+    },
     "backend/app/institutional/phone_handoff.py": {
       "sha256": "3416704efc67868e7810ba94db4fdde08648f6dbd2210e12db5da4173f7f86de",
       "lines": 124,
       "kind": "code"
     },
+    "backend/app/institutional/postgres_dialect.py": {
+      "sha256": "ed9f1f0fe95d69d8572c73700d696c390f66dead1a0e8d85f8cfac603b3fc390",
+      "lines": 340,
+      "kind": "code"
+    },
     "backend/app/institutional/postgres_rehearsal.py": {
-      "sha256": "81e3b764b5fcdf795cda6e60a2761e111a2c6fe7777f0f15f237b93b59c33188",
-      "lines": 303,
+      "sha256": "60b951d0bd8d87f3db942381f2bfd2370809b1b3f3bde24e3d881da8789b62fa",
+      "lines": 325,
       "kind": "code"
     },
     "backend/app/institutional/price_audit.py": {
@@ -165,6 +190,11 @@
     "backend/app/institutional/sales_referrals.py": {
       "sha256": "657688980ccbc64efff25d7faaaa5e927ef91bf4d3ed2b37d195bdc357b2b0be",
       "lines": 86,
+      "kind": "code"
+    },
+    "backend/app/institutional/selection_reads.py": {
+      "sha256": "455b8a99b588f16960c4c63d28b115ad53e338f580888db772d85dbf0db75e0a",
+      "lines": 35,
       "kind": "code"
     },
     "backend/app/institutional/service_resumption.py": {
@@ -183,8 +213,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "048ce7c4fb1c606b15ce5972e51e40c01f700a01a48ee7d443729256c3fedfb8",
-      "lines": 1126,
+      "sha256": "d63e48a8c780f5792000690024904f2221854f2fa98383ab343336784d00e285",
+      "lines": 1133,
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_notices.py": {
@@ -193,8 +223,8 @@
       "kind": "code"
     },
     "backend/app/institutional/workspace.py": {
-      "sha256": "a7058a0f5312a0d6e39ce9c30b50f785c75c53ad1a46c5e0c176844bad539e53",
-      "lines": 1962,
+      "sha256": "856494508ceded1f3692807610ef1bec510bd146a41075a5230c01da8d272009",
+      "lines": 1966,
       "kind": "code"
     },
     "backend/app/modules/agents/service.py": {
@@ -238,8 +268,8 @@
       "kind": "code"
     },
     "backend/tests/test_inbox_page_boundary.py": {
-      "sha256": "61faa03d849e6bb32fdbda5a59833c0a69fb267605abb373e02ec30b247d3250",
-      "lines": 132,
+      "sha256": "027d042bf694c9e1d3cc344495ac901854651c2a1a7101b8f50d987b399a869c",
+      "lines": 141,
       "kind": "code"
     },
     "backend/tests/test_p24_api_authentication.py": {
@@ -247,14 +277,29 @@
       "lines": 49,
       "kind": "code"
     },
+    "backend/tests/test_p24_contacts_risk_postgres.py": {
+      "sha256": "bc944423e6e5d279b9311b7b0fe84e123ab92c350a83afbe338004772f93b0ba",
+      "lines": 63,
+      "kind": "code"
+    },
     "backend/tests/test_p24_crm_empty_search_postgres.py": {
-      "sha256": "220420873ff7dff33929f7a976674c7a7dee218037eb59464129dac4eaff59af",
-      "lines": 58,
+      "sha256": "27b365d4706d9e57e512609b9d26f5b9a1c2c1ec8cb7c4f0dd9fd0c9cafd1b3a",
+      "lines": 82,
+      "kind": "code"
+    },
+    "backend/tests/test_p24_edits_postgres.py": {
+      "sha256": "9ee1ae89fee2bab8afc445be1aae5bae62102bbf0ac9c805d7d8df5b1c7cd4a3",
+      "lines": 72,
       "kind": "code"
     },
     "backend/tests/test_p24_frontier_query.py": {
       "sha256": "00dd8f81972008a7d7119758e0e6e574182a36402404cd65c72713fa60585ef4",
       "lines": 39,
+      "kind": "code"
+    },
+    "backend/tests/test_p24_membership_postgres.py": {
+      "sha256": "bcacae487a84aa7a36fa9c12197b71f70f4d70da23845e63ff1b24f2de616289",
+      "lines": 94,
       "kind": "code"
     },
     "backend/tests/test_p24_query_equivalence_postgres.py": {
@@ -272,6 +317,11 @@
       "lines": 212,
       "kind": "code"
     },
+    "backend/tests/test_performance_measurement.py": {
+      "sha256": "95ee383b23ff0759a7076d5dc4ea63337897a6e9b80952c7e00aeab74ef0e334",
+      "lines": 83,
+      "kind": "code"
+    },
     "backend/tests/test_phone_handoff.py": {
       "sha256": "c4fc9ef942079a95e16273ebe18d5cfb65fceea5e59d79126ee1cb60b3c2bb8e",
       "lines": 118,
@@ -280,6 +330,11 @@
     "backend/tests/test_price_audit.py": {
       "sha256": "09367c9f86960bba4a2f1d558aea866f05cbed5fb4cb6233527cd25a7c0da533",
       "lines": 94,
+      "kind": "code"
+    },
+    "backend/tests/test_selection_reads.py": {
+      "sha256": "9fcf1ed2cf46d41781531f4c9227c9ed2a7695bfa7cb186708daf386a2c8af88",
+      "lines": 78,
       "kind": "code"
     },
     "backend/tests/test_service_resumption.py": {
@@ -303,7 +358,7 @@
       "kind": "code"
     },
     "backend/tools/p24_soak_rehearsal.py": {
-      "sha256": "7221c43a3775af45cbe99532871c3db42011c9c3b55e7d47829cd2bffe0799b9",
+      "sha256": "e815536a10048458dd74c2c8db245ba3074fa2fc6ac8419684deaf377917fafa",
       "lines": 156,
       "kind": "code"
     },
@@ -328,13 +383,18 @@
       "kind": "semantic"
     },
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
-      "sha256": "a58507ab314c5b095c291b93089c7a6cc2c5c687ec6965f48441a41ab5e53a31",
-      "lines": 52,
+      "sha256": "31b0e0002b64cbb6357729edc954c5ab3417fbdb94a9593fc4b84162d8229112",
+      "lines": 49,
       "kind": "semantic"
     },
     "docs/adaptation/P24_REMAINING_SOAK_20261204.md": {
       "sha256": "1b3f1e2c0963f7b7b7e1fa26b1c71362491c0707381931f620edf06c17c21c3e",
       "lines": 70,
+      "kind": "semantic"
+    },
+    "docs/adaptation/P24_TRANSACTION_COLD_WARM_20261204.md": {
+      "sha256": "0b2ad1e9c93ef00d1f6f9795312538b813ac0cf4a4446b6503702366ed3f84d6",
+      "lines": 64,
       "kind": "semantic"
     },
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
@@ -353,8 +413,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "6456ac602beec47d05150e6697ed4978db2a2158552fb85c0e21014ff5987ef6",
-      "lines": 197,
+      "sha256": "83e16bc15bc726b53b680e0d54dbdb7c20bb30c545a7fa3ab71b9e52739bb0d4",
+      "lines": 219,
       "kind": "build_input"
     },
     "frontend/src/institution/ChatAdReferral.test.tsx": {
@@ -422,6 +482,26 @@
       "lines": 153,
       "kind": "code"
     },
+    "frontend/src/institution/api.tsx": {
+      "sha256": "1980970e95bb7ffdb8e1e19c2fafcb3a8e25d080d5bf406112e09c77e8f1e937",
+      "lines": 962,
+      "kind": "code"
+    },
+    "frontend/src/institution/p24Measurement.test.ts": {
+      "sha256": "786f0d430213c9a88c9b2ccdbcb3f9ad1916b056b7a9202aac826ed23edd64f4",
+      "lines": 80,
+      "kind": "code"
+    },
+    "frontend/src/institution/p24Measurement.ts": {
+      "sha256": "f6ea4fc31e3efde2879dfd5060fe3fec3a7b12ee5a5bed036cf5cc0252812dc2",
+      "lines": 277,
+      "kind": "code"
+    },
+    "frontend/src/institution/workspace-main.tsx": {
+      "sha256": "3cba62d12618d7d4eefb3489cebb908e98bb43c146fcc1e85308ed06613afcc6",
+      "lines": 18,
+      "kind": "code"
+    },
     "frontend/src/modules/agents/AgentConversationPanel.tsx": {
       "sha256": "7aafec20872caf02e9a0b85e89191bc1d500dac5e2505c5d82b741c8aa19b8ae",
       "lines": 606,
@@ -435,6 +515,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/P24_TRANSACTION_COLD_WARM_20261204.md",
+    "artifacts/live/p24-transaction-cold-warm-20261204.json",
     "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
     "artifacts/live/p24-remaining-soak-20261204.json",
     "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
@@ -458,32 +540,74 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 17,
-    "code_sources": 67,
-    "semantic_nodes": 17,
+    "semantic_sources": 19,
+    "code_sources": 81,
+    "semantic_nodes": 19,
     "semantic_edges": 0,
-    "ast_nodes": 708,
-    "ast_edges": 2306,
+    "ast_nodes": 812,
+    "ast_edges": 2741,
     "literal_code_references": 4,
-    "raw_edges": 2310,
-    "nodes": 725,
-    "edges": 1665,
-    "communities": 43
+    "raw_edges": 2745,
+    "nodes": 831,
+    "edges": 2039,
+    "communities": 52
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 633,
+    "excluded_dangling_edges": 688,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports": 191,
-      "imports_from": 442
+      "imports": 207,
+      "imports_from": 481
     },
-    "duplicate_pair_groups": 11,
-    "compacted_parallel_edges": 12,
+    "duplicate_pair_groups": 17,
+    "compacted_parallel_edges": 18,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "1938aababb2479ba82919d26813445dd57934f1c40078fc5115a0ae506e04559",
+  "input_fingerprint": "2d9c9981b7e7f484f2d878c72f94b8b25b162afa899797ef31c05dec3b828edd",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_p24_membership_postgres",
+      "target": "backend_app_institutional_inbox_membership",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p24_membership_postgres.py",
+          "source_location": "L8"
+        },
+        {
+          "source_file": "backend/tests/test_p24_membership_postgres.py",
+          "source_location": "L84"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p24_membership_postgres_test_exact_membership_guards_and_inbound_transition",
+      "target": "backend_tests_test_p24_membership_postgres_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p24_membership_postgres.py",
+          "source_location": "L40"
+        },
+        {
+          "source_file": "backend/tests/test_p24_membership_postgres.py",
+          "source_location": "L41"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_institution_api",
+      "target": "frontend_src_institution_p24measurement",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/api.tsx",
+          "source_location": "L2"
+        },
+        {
+          "source_file": "frontend/src/institution/api.tsx",
+          "source_location": "L3"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_p24_remaining_postgres_test_frontier_keeps_qualified_pages_and_range_ties",
       "target": "backend_tests_test_p24_remaining_postgres_py_parametrize",
@@ -540,7 +664,35 @@
         },
         {
           "source_file": "backend/app/institutional/postgres_rehearsal.py",
-          "source_location": "L265"
+          "source_location": "L287"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_p24_risk_postgres",
+      "target": "backend_app_institutional_postgres_dialect",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_p24_risk_postgres.py",
+          "source_location": "L15"
+        },
+        {
+          "source_file": "backend/tests/test_p24_risk_postgres.py",
+          "source_location": "L16"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_institution_institutionapp",
+      "target": "frontend_src_institution_api",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/InstitutionApp.tsx",
+          "source_location": "L17"
+        },
+        {
+          "source_file": "frontend/src/institution/InstitutionApp.tsx",
+          "source_location": "L18"
         }
       ]
     },
@@ -616,15 +768,29 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L330"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L335"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
       "target": "backend_app_institutional_whatsapp_gemini_reply_context",
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L398"
+          "source_location": "L405"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L405"
+          "source_location": "L412"
         }
       ]
     },
@@ -634,21 +800,21 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L810"
+          "source_location": "L817"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L814"
+          "source_location": "L821"
         }
       ]
     }
   ],
-  "graph_sha256": "e9e6baaa8feb064d2c74a3d726b393454cf0ba208b070c7b3d47471467467ff8",
+  "graph_sha256": "7b9c56bb8b42ac41a5dee91dbc88279f0451ac47b1cf353ce4ca733105d0444a",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "77e740bb30afcef29698606309b87c8b2b01941a5b73b3b13f24509a6bde589d"
+  "query_sha256": "6076ad36f116913a3d5a439d24861fd8b93728d573e89788646256dafc1544ba"
 }
