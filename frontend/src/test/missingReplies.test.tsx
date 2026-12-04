@@ -139,7 +139,7 @@ it("recovers paused service replies without enabling financial tools", async () 
   );
   expect(
     await screen.findByRole("alertdialog", {
-      name: "Responder sobre el trámite pausado",
+      name: "Retomar el trámite sin respuesta",
     }),
   ).toHaveTextContent("No se reenvían mensajes anteriores");
   fireEvent.click(

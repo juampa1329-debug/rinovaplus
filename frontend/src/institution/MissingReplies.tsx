@@ -155,11 +155,11 @@ function Recovery({
         <OperationDialog
           guidance={{
             title: service
-              ? "Responder sobre el trámite pausado"
+              ? "Retomar el trámite sin respuesta"
               : advisor
                 ? "Recuperar atención comercial"
                 : "Preparar las respuestas pendientes",
-            detail: `Se preparará una respuesta para ${chosen.length} conversaciones seleccionadas usando el contexto actual, las fuentes y las skills. ${service ? "El chat permanece en IA. No se habilita la gestión financiera ni se repiten operaciones de SIIE." : advisor ? "Los chats seleccionados vuelven a IA porque su único cambio a Humano fue la derivación automática del botón. Otras intervenciones humanas quedan excluidas." : "Se conserva el modo Humano."} Se conservan la espera y los presupuestos. No se reenvían mensajes anteriores.`,
+            detail: `Se preparará una respuesta para ${chosen.length} conversaciones seleccionadas usando el contexto actual, las fuentes y las skills. ${service ? "El chat permanece en IA. No se conceden permisos financieros: sólo un trámite ya autorizado puede consultar el pago y continuar a su cuota inmediata; uno pausado recibe una explicación. Los efectos inciertos se concilian sin repetir operaciones." : advisor ? "Los chats seleccionados vuelven a IA porque su único cambio a Humano fue la derivación automática del botón. Otras intervenciones humanas quedan excluidas." : "Se conserva el modo Humano."} Se conservan la espera y los presupuestos. No se reenvían mensajes anteriores.`,
             nextStep: chosen.map((v) => v.name).join(" · "),
           }}
           dismiss={() => setReview(false)}

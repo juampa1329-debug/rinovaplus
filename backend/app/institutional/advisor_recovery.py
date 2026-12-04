@@ -26,7 +26,7 @@ def eligible(row, service=False):
     )
 
 
-def candidates(c, s, conversation=None, *, service=False):
+def candidates(c, s, conversation=None, *, service=False, message_ids=()):
     result = []
     rows = db.rows(c,
         "SELECT TOP(100) m.MessageId,m.ConversationId,m.Body,m.Sequence,m.CreatedAt,"
@@ -50,7 +50,9 @@ def candidates(c, s, conversation=None, *, service=False):
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ProviderOperation newer WHERE newer.InstitutionId=r.InstitutionId "
         "AND newer.OperationId<>op.OperationId AND JSON_VALUE(newer.ResultMetadata,'$.incoming')=LOWER(CONVERT(varchar(36),m.MessageId))) "
         + ("AND m.ConversationId=? " if conversation else "")
-        + "ORDER BY m.CreatedAt DESC,m.Sequence DESC", db.institution(s), *((db.uid(conversation),) if conversation else ()))
+        + ("AND m.MessageId IN(" + ",".join("?" for _ in message_ids) + ") " if message_ids else "")
+        + "ORDER BY m.CreatedAt DESC,m.Sequence DESC", db.institution(s), *((db.uid(conversation),) if conversation else ()),
+        *[db.uid(str(value)) for value in message_ids])
     for row in rows:
         if not eligible(row, service):
             continue
@@ -121,7 +123,8 @@ def install(app, s):
             digest, prior = db.replay(c, s, actor["UserId"], str(body.operation_id), action, "", body.model_dump(mode="json"))
             if prior:
                 return prior
-            current = {db.uid(str(v["MessageId"])): v for v in candidates(c, s, service=service)}
+            current = {db.uid(str(v["MessageId"])): v for v in candidates(c, s, service=service,
+                message_ids=tuple(v.id for v in body.inputs))}
             from app.institutional.whatsapp_gemini import schedule, source
             from app.modules.inbox.application.state import change_control
             for selected in body.inputs:

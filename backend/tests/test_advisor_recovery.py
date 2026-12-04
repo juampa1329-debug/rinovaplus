@@ -53,6 +53,18 @@ def test_candidate_query_requires_latest_unsent_button_and_verified_campaign(mon
     assert recovery.candidates(None, settings, row["ConversationId"])[0]["PriorCampaignContext"] is False
 
 
+def test_mutation_candidate_read_is_bounded_by_selected_message_ids(monkeypatch):
+    message = str(uuid4())
+    def rows(_c, sql, *params):
+        assert "AND m.MessageId IN(?)" in sql
+        assert params[-1] == message and len(params) == sql.count("?")
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        return []
+    monkeypatch.setattr(recovery.db, "rows", rows)
+    settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    assert recovery.candidates(None, settings, service=True, message_ids=(message,)) == []
+
+
 @pytest.mark.parametrize("stale", [False, True])
 @pytest.mark.parametrize("service", [False, True])
 def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff(monkeypatch, stale, service):
@@ -68,7 +80,11 @@ def test_recovery_creates_new_operation_once_after_review_preserving_old_handoff
             return (1,)
     monkeypatch.setattr(recovery, "transaction", lambda *_a, **_k: nullcontext(Cursor()))
     monkeypatch.setattr(recovery, "authorize", lambda *_a, **k: calls.append(k) or {"UserId": "operator"})
-    monkeypatch.setattr(recovery, "candidates", lambda *_, **__: [row])
+    def selected_only(*_, **kwargs):
+        if kwargs.get("message_ids"):
+            assert tuple(map(str, kwargs["message_ids"])) == (row["MessageId"],)
+        return [row]
+    monkeypatch.setattr(recovery, "candidates", selected_only)
     monkeypatch.setattr(recovery, "proof", lambda *_: "a" * 64)
     monkeypatch.setattr(recovery.db, "replay", lambda _c, _s, _a, op, *_: (b"digest", saved.get(op)))
     monkeypatch.setattr(recovery.db, "record_operation", lambda _c, _s, _a, op, _kind, _r, _d, value: saved.__setitem__(op, value))
