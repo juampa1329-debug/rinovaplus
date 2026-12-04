@@ -18,8 +18,21 @@ def predicate():
         "crm_agents.Assignment ma WHERE ma.ConversationId=v.ConversationId AND ma.Mode='manual') "
         "AND v.ConversationId IN(SELECT ranked.ConversationId FROM(SELECT e.ConversationId,e.AgentId,"
         "ROW_NUMBER() OVER(PARTITION BY e.ConversationId ORDER BY e.CreatedAt DESC,e.RequestId DESC) AS AgentRank "
-        "FROM crm_agents.Execution e WHERE e.ConversationId IS NOT NULL AND e.State='completed') ranked "
-        "WHERE ranked.AgentRank=1 AND ranked.AgentId=?)))"
+        "FROM (" + executions() + ") e) ranked WHERE ranked.AgentRank=1 AND ranked.AgentId=?)))"
+    )
+
+
+def executions():
+    # The live channel worker has its own durable operation journal; the agent
+    # simulator's Execution table alone does not describe real Inbox replies.
+    return (
+        "SELECT ConversationId,AgentId,CreatedAt,RequestId FROM crm_agents.Execution "
+        "WHERE ConversationId IS NOT NULL AND State='completed' UNION ALL "
+        "SELECT TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.conversation')) AS ConversationId,"
+        "TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.modelBinding.agent')) AS AgentId,CreatedAt,"
+        "OperationId AS RequestId FROM crm_channels2.ProviderOperation WHERE InstitutionId=? "
+        "AND Action='whatsapp_gemini_intro' AND ActorRef='system:gemini-whatsapp' AND Status='confirmed' "
+        "AND TRY_CONVERT(uniqueidentifier,JSON_VALUE(ResultMetadata,'$.modelBinding.agent')) IS NOT NULL"
     )
 
 
@@ -38,11 +51,12 @@ def populate(c, settings, items):
     values = db.rows(c,
         "SELECT v.ConversationId,ma.Mode,ia.AiAgentId,e.AgentId AS LastAgentId,e.CreatedAt AS LastAgentAt "
         "FROM crm.Conversation v LEFT JOIN crm_agents.Assignment ma ON ma.ConversationId=v.ConversationId "
-        "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId OUTER APPLY(SELECT TOP(1) "
-        "AgentId,CreatedAt FROM crm_agents.Execution WHERE ConversationId=v.ConversationId "
-        "AND State='completed' ORDER BY CreatedAt DESC,RequestId DESC) e "
+        "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId LEFT JOIN (SELECT latest.*,"
+        "ROW_NUMBER() OVER(PARTITION BY latest.ConversationId ORDER BY latest.CreatedAt DESC,latest.RequestId DESC) AS AgentRank "
+        "FROM (" + executions() + ") latest WHERE latest.ConversationId IN(" + ",".join("?" for _ in items) + ")) e "
+        "ON e.ConversationId=v.ConversationId AND e.AgentRank=1 "
         "WHERE v.ConversationId IN(" + ",".join("?" for _ in items) + ")",
-        *[v["conversationId"] for v in items])
+        db.institution(settings), *[v["conversationId"] for v in items], *[v["conversationId"] for v in items])
     by_id = {str(v["ConversationId"]).lower(): v for v in values}
     catalog = {v["id"]: v for v in options}
     for item in items:

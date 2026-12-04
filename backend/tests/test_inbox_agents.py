@@ -37,9 +37,11 @@ def test_manual_assignment_precedes_execution_and_metadata_is_batched(monkeypatc
 def test_agent_filter_has_the_same_precedence_and_deterministic_last_execution():
     sql="SELECT v.ConversationId FROM crm.Conversation v WHERE "+subject.predicate()
     parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
-    assert sql.count("?")==2
+    assert sql.count("?")==3
     assert "ma.Mode='manual'" in sql and "NOT EXISTS" in sql
     assert "e.CreatedAt DESC,e.RequestId DESC" in sql and "ranked.AgentRank=1" in sql
+    assert "$.modelBinding.agent" in sql and "crm_channels2.ProviderOperation" in sql
+    assert "InstitutionId=?" in sql and "ActorRef='system:gemini-whatsapp'" in sql
 
 
 def test_uninstalled_agent_module_does_not_add_queries(monkeypatch):

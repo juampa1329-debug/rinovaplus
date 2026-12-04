@@ -909,7 +909,7 @@ class Workspace:
                 if not available(self.profile):
                     raise HTTPException(422, "inbox_agents_unavailable")
                 where.append(agent_predicate())
-                params.extend([agent, agent])
+                params.extend([agent, db.institution(self.profile), agent])
             if program:
                 where.append("p.Program LIKE ?")
                 params.append(pattern(program))
