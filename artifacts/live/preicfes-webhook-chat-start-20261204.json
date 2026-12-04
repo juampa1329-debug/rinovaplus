@@ -1,0 +1,41 @@
+{
+  "status": "local_validation_passed_native_rollout_pending",
+  "date_bogota": "2026-12-04",
+  "scope": "two_fictitious_preicfes_test_registrations",
+  "registrations_submitted_once": 2,
+  "webhooks_received_and_ui_matched": 2,
+  "recoverable_contact_resets": 2,
+  "reversible_unmerges": 1,
+  "historic_siie_records_removed": 0,
+  "new_plan_assignments_verified": 0,
+  "new_vouchers_verified": 0,
+  "new_pdfs_delivered_verified": 0,
+  "keep_chats_until_user_says": "test finalizado",
+  "validation": {
+    "initial_red_regressions": 6,
+    "backend_passed": 673,
+    "backend_skipped": 1,
+    "onboarding_passed": 126,
+    "ui_passed": 19,
+    "types": true,
+    "modified_eslint": true,
+    "workspace_build": true,
+    "guidance_context_failures_reproduced_in_head": 8,
+    "guidance_remaining_passed": 6,
+    "previous_registration_policy_chars": 1342,
+    "current_registration_policy_chars": 1331,
+    "global_suite_green": false,
+    "native_automatic_continuation": false
+  },
+  "controls": {
+    "test_preparation_temporarily_authorized": true,
+    "test_writes_temporarily_authorized": true,
+    "payment_gateway_enabled": false,
+    "production_enabled": false,
+    "permanent_test_remote_clock_policy_unchanged": true,
+    "no_financial_operation_replay": true,
+    "no_type_inferred_from_document_number": true
+  },
+  "acceptance_unchanged": {"P25_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
+  "private_references": "ignored_local_protocol_only"
+}

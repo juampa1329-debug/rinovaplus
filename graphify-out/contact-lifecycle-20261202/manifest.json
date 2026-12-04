@@ -125,9 +125,9 @@
     "semantic_hash": "6c0af4b053f32fb58ae570af4c2d6d64"
   },
   "backend/app/institutional/cbn_profile.py": {
-    "mtime": 1796268883.763657,
-    "ast_hash": "7ba806f1d0296469b65d72de58a36f54",
-    "semantic_hash": "7ba806f1d0296469b65d72de58a36f54"
+    "mtime": 1796428563.9697273,
+    "ast_hash": "138fca725b460110fdd05f99a8279b45",
+    "semantic_hash": "138fca725b460110fdd05f99a8279b45"
   },
   "backend/tests/test_ad_program_continuity.py": {
     "mtime": 1796270022.9096267,

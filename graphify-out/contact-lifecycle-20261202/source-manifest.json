@@ -93,8 +93,8 @@
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
-      "sha256": "0f0d97cf47c7df03efd0142047f53e3eee9ddb5d5ad81a1255f6385892b12022",
-      "lines": 259,
+      "sha256": "5acece22b0454b9ccfd627557f98d258f0d3434b2b856a32fb2820c69ba0797b",
+      "lines": 258,
       "kind": "code"
     },
     "backend/app/institutional/channel_edits.py": {
@@ -564,7 +564,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "2d9c9981b7e7f484f2d878c72f94b8b25b162afa899797ef31c05dec3b828edd",
+  "input_fingerprint": "efbfc172c7cb6e98dc094b2f2efe56161a2d7db82b516754aa674ab94b5954ad",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_p24_membership_postgres",
@@ -809,12 +809,12 @@
       ]
     }
   ],
-  "graph_sha256": "7b9c56bb8b42ac41a5dee91dbc88279f0451ac47b1cf353ce4ca733105d0444a",
+  "graph_sha256": "cbe6343487c3adaf3c5f5d3d3e247328a9076dcfa29ca35683e1468c595e1f88",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "6076ad36f116913a3d5a439d24861fd8b93728d573e89788646256dafc1544ba"
+  "query_sha256": "c67c5847fc9eb76cd670126fa1bfb6dc767070c4ca885538db9de91d888f83ec"
 }

@@ -139,6 +139,114 @@ def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepar
     assert not any(kind == "sf" for kind, _ in p.values)
 
 
+@pytest.mark.parametrize("state,code", [
+    ("waiting_chat", None), ("waiting_message", None),
+    ("review_required", "siie_automation_recipient_ambiguous"),
+    ("review_required", "siie_automation_channel_window_closed"),
+])
+def test_first_message_resumes_same_unstarted_webhook_without_magic_words(recovery_case, monkeypatch, state, code):
+    p = recovery_case
+    p.incoming["Body"] = "Ya terminé el formulario"
+    identity = intake.enqueue(None, p.settings, p.event)
+    job = p.values[("so", identity)]
+    job["metadata"].update(state=state, **({"code": code} if code else {}))
+    before_receipt = deepcopy(p.values[("se", p.event)])
+    p.values.pop(("sg", p.sender["contact_id"]))  # Form arrived before this new chat.
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: deepcopy(p.values[("se", p.event)]), raising=False)
+    assert p.start()
+    assert [key for key in p.values if key[0] == "so"] == [("so", identity)]
+    saved = p.values[("so", identity)]
+    assert saved["metadata"]["state"] == "pending" and "code" not in saved["metadata"]
+    assert saved["private"]["sender"] == p.sender
+    assert not saved["private"].get("proof") and not saved["private"].get("flow_id")
+    assert saved["private"]["outputs"] == {}
+    assert p.values[("se", p.event)] == before_receipt
+    assert not any(kind in {"sf", "sx"} for kind, _ in p.values)
+    before = deepcopy(p.values)
+    assert not p.start()
+    assert p.values == before
+
+
+@pytest.mark.parametrize("change", ["policy", "outputs", "proof", "flow", "human_review", "finished", "environment", "phone"])
+def test_arbitrary_first_message_cannot_resume_revoked_touched_or_other_registration(recovery_case, monkeypatch, change):
+    p = recovery_case
+    p.incoming["Body"] = "Ya terminé"
+    identity = intake.enqueue(None, p.settings, p.event)
+    job = p.values[("so", identity)]
+    job["metadata"]["state"] = "waiting_chat"
+    if change == "policy": job["private"]["policy_revision"] = 0
+    if change == "outputs": job["private"]["outputs"] = {"challenge": {"queue": str(uuid4())}}
+    if change == "proof": job["private"]["proof"] = {"message": str(uuid4())}
+    if change == "flow": job["private"]["flow_id"] = str(uuid4())
+    if change == "human_review": job["metadata"].update(state="review_required", code="siie_automation_human_or_closed")
+    if change == "finished": job["metadata"]["state"] = "completed"
+    if change == "environment": p.values[("se", p.event)]["private"]["received_environment"] = {"fingerprint": "other"}
+    if change == "phone": p.sender["waId"] = "573111111111"
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: deepcopy(p.values[("se", p.event)]), raising=False)
+    before = deepcopy(p.values)
+    assert not p.start()
+    assert p.values == before
+
+
+@pytest.mark.parametrize("code,state", [("siie_automation_waiting_chat", "waiting_chat"),
+                                        ("siie_automation_channel_window_closed", "waiting_message")])
+def test_worker_waits_for_authentic_chat_without_review_task_or_retry_loop(memory, monkeypatch, code, state):
+    p = memory
+    identity = intake.enqueue(None, p.settings, p.event)
+    worker = intake.Worker(p.settings)
+    worker.tx = lambda write=False: nullcontext(None)
+    monkeypatch.setattr(intake.db, "one", lambda *args: {"Section": "so:" + identity.replace("-", "")})
+    def unavailable():
+        raise HTTPException(409, code)
+    monkeypatch.setattr(worker, "advance", unavailable)
+    reviews = []
+    monkeypatch.setattr(worker, "review", reviews.append)
+    assert worker.once()
+    assert p.values[("so", identity)]["metadata"]["state"] == state
+    assert "lease" not in p.values[("so", identity)]["metadata"]
+    assert not reviews and not any(kind in {"sf", "sx"} for kind, _ in p.values)
+
+
+@pytest.mark.parametrize("routes,code", [([], "siie_automation_waiting_chat"),
+                                        ([{}, {}], "siie_automation_recipient_ambiguous")])
+def test_no_chat_is_waiting_but_multiple_whatsapp_routes_remain_ambiguous(recovery_case, monkeypatch, routes, code):
+    p = recovery_case
+    monkeypatch.setattr(intake.db, "rows", lambda *args: routes)
+    with pytest.raises(HTTPException, match=code):
+        intake.receiver(None, p.settings, p.event)
+
+
+@pytest.mark.parametrize("change", [None, "ambiguous", "retired", "environment", "phone", "foreign_route", "opaque_route"])
+def test_phone_discovery_is_bounded_authenticated_and_never_confirms_identity(recovery_case, monkeypatch, change):
+    p = recovery_case
+    from app.institutional import siie_classification
+    queries = []
+    source = p.values[("sg", p.sender["contact_id"])]
+    before = deepcopy(p.values)
+    def one(c, query, *params):
+        queries.append((query, params))
+        return (None if change == "foreign_route" else {"ExternalId": "opaque-id" if change == "opaque_route" else p.sender["waId"]})
+    def rows(c, query, *params):
+        queries.append((query, params))
+        found = {"Section": "sg:" + p.sender["contact_id"].replace("-", "")}
+        return [] if change == "retired" else [found, found] if change == "ambiguous" else [found]
+    monkeypatch.setattr(intake.db, "one", one)
+    monkeypatch.setattr(intake.db, "rows", rows)
+    monkeypatch.setattr(siie_classification, "phone_hash", lambda *args: "keyed-fixture")
+    if change == "environment": p.values[("se", p.event)]["private"]["received_environment"] = {"fingerprint": "other"}
+    if change == "phone": p.values[("se", p.event)]["private"]["event"]["persona"]["celular"] = "3111111111"
+    before = deepcopy(p.values)
+    result = intake.receipt_for_route(None, p.settings, {"IntegrationId": p.sender["channelAccountId"]},
+                                     {"IdentityId": p.sender["identity_id"], "ConversationId": p.sender["conversationId"]}, p.environment)
+    assert bool(result) is (change is None)
+    assert p.values == before and source["private"]["event_id"] == p.event
+    assert p.sender["identity_id"] in queries[0][1] and p.sender["channelAccountId"] in queries[0][1]
+    assert p.sender["conversationId"] in queries[0][1]
+    if len(queries) > 1:
+        assert "TOP(2)" in queries[1][0] and "p.Phone<>''" in queries[1][0]
+        assert queries[1][1][-1] == "keyed-fixture" and p.sender["waId"] not in queries[1][1]
+
+
 def test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner(recovery_case):
     p = recovery_case
     p.sender["waId"] = "573111111111"

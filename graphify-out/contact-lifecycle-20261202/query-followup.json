@@ -1,5 +1,5 @@
 {
-  "graph_sha256": "7b9c56bb8b42ac41a5dee91dbc88279f0451ac47b1cf353ce4ca733105d0444a",
+  "graph_sha256": "cbe6343487c3adaf3c5f5d3d3e247328a9076dcfa29ca35683e1468c595e1f88",
   "scope_sources": [
     "docs/adaptation/P24_TRANSACTION_COLD_WARM_20261204.md",
     "artifacts/live/p24-transaction-cold-warm-20261204.json",

@@ -32,6 +32,35 @@ it("does not enable, adopt, issue or even query on mounting", () => {
   ).not.toBeInTheDocument();
 });
 
+it("shows a normal waiting state before the new WhatsApp chat, without enabling or adopting anything", async () => {
+  mock.call.mockImplementation(async (path) =>
+    path.endsWith("/policy")
+      ? { environment, revision: 2, enabled: true }
+      : {
+          items: [
+            { id: "fixture-one", state: "waiting_chat" },
+            { id: "fixture-two", state: "waiting_message" },
+          ],
+        },
+  );
+  render(<SiieAutomation environment={environment} event="" />);
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Consultar automatización y pendientes",
+    }),
+  );
+  expect(
+    await screen.findByText(/Esperando el primer mensaje de WhatsApp/),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/Esperando un mensaje nuevo para continuar por WhatsApp/),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText(/Requiere revisión de Admisiones/),
+  ).not.toBeInTheDocument();
+  expect(mock.call.mock.calls.every((call) => !call[1])).toBe(true);
+});
+
 it("requires environment-bound reviewed policy and leaves old events untouched", async () => {
   let enabled = false;
   mock.call.mockImplementation(async (path, method, body) => {

@@ -6,6 +6,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
+    "artifacts/live/preicfes-webhook-chat-start-20261204.json",
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
     "artifacts/live/siie-temporal-policy-20261204.json",
     "docs/adaptation/SIIE_API_RECHECK_20261204.md",
@@ -31,6 +33,7 @@ DOCUMENTS = (
     "artifacts/live/siie-api-validation-plan-20261201.json",
 )
 CODE = (
+    "frontend/src/institution/SiieAutomation.test.tsx",
     "backend/app/institutional/siie_api.py",
     "backend/app/institutional/siie_environment.py",
     "backend/tests/test_siie_registration.py",

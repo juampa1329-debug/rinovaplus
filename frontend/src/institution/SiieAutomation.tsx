@@ -13,6 +13,8 @@ const prefix = "siie-registration/preicfes/automation";
 const labels: Record<string, string> = {
   pending: "Pendiente de preparar",
   running: "Verificando en SIIE",
+  waiting_chat: "Esperando el primer mensaje de WhatsApp",
+  waiting_message: "Esperando un mensaje nuevo para continuar por WhatsApp",
   identity_requested: "Esperando documento en WhatsApp",
   identity_mismatch: "Documento por verificar",
   retry: "Reintentando consulta segura",

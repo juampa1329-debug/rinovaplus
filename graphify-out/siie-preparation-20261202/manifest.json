@@ -1,8 +1,8 @@
 {
   "backend/app/institutional/siie_onboarding.py": {
-    "mtime": 1796257001.1245852,
-    "ast_hash": "fc2f8ff0ce0e9d60408465608c580885",
-    "semantic_hash": "fc2f8ff0ce0e9d60408465608c580885"
+    "mtime": 1796428406.5927832,
+    "ast_hash": "a91f595d7649f50b0ecb2d70eabcc56e",
+    "semantic_hash": "a91f595d7649f50b0ecb2d70eabcc56e"
   },
   "backend/app/institutional/siie_agent.py": {
     "mtime": 1796392869.4812474,
@@ -40,9 +40,9 @@
     "semantic_hash": "ad9c4601bc9e1d49cb0c16f3453e084e"
   },
   "backend/tests/test_siie_onboarding.py": {
-    "mtime": 1796256780.9520233,
-    "ast_hash": "5faee5d2d60dba262d94ba026b7e1ece",
-    "semantic_hash": "5faee5d2d60dba262d94ba026b7e1ece"
+    "mtime": 1796428452.4889274,
+    "ast_hash": "84c144aa32760ebc3cf30754ac85f84f",
+    "semantic_hash": "84c144aa32760ebc3cf30754ac85f84f"
   },
   "backend/tests/test_siie_agent.py": {
     "mtime": 1796391043.1336396,
@@ -50,9 +50,9 @@
     "semantic_hash": "f66e10e8947a91f24a7d26677c65b9e1"
   },
   "frontend/src/institution/SiieAutomation.tsx": {
-    "mtime": 1796231598.180787,
-    "ast_hash": "2b9f47d5c94729cdac6339766b33c465",
-    "semantic_hash": "2b9f47d5c94729cdac6339766b33c465"
+    "mtime": 1796428330.3733993,
+    "ast_hash": "b436b20a18dd805a7d4e901e8df95c2d",
+    "semantic_hash": "b436b20a18dd805a7d4e901e8df95c2d"
   },
   "frontend/src/institution/SiieIdentification.tsx": {
     "mtime": 1796257041.8370843,
@@ -328,5 +328,20 @@
     "mtime": 1796426544.339648,
     "ast_hash": "7d493629f083754721116a782ef40d1b",
     "semantic_hash": "7d493629f083754721116a782ef40d1b"
+  },
+  "frontend/src/institution/SiieAutomation.test.tsx": {
+    "mtime": 1796428681.5342903,
+    "ast_hash": "1a778d74849cb839baaa2f72b7bef92d",
+    "semantic_hash": "1a778d74849cb839baaa2f72b7bef92d"
+  },
+  "artifacts/live/preicfes-webhook-chat-start-20261204.json": {
+    "mtime": 1796428677.5070984,
+    "ast_hash": "5c67a2e221c3624e326a9aa24e4c1d47",
+    "semantic_hash": "5c67a2e221c3624e326a9aa24e4c1d47"
+  },
+  "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md": {
+    "mtime": 1796428676.398003,
+    "ast_hash": "d56d6dea860cef310ca189c72f147a53",
+    "semantic_hash": "d56d6dea860cef310ca189c72f147a53"
   }
 }

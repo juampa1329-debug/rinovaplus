@@ -4634,7 +4634,7 @@
       "label": "facts_for()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L205",
+      "source_location": "L204",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4643,7 +4643,7 @@
       "label": "reviewed_sources()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L210",
+      "source_location": "L209",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4652,7 +4652,7 @@
       "label": "general_instructions()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L225",
+      "source_location": "L224",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4661,7 +4661,7 @@
       "label": "recommended_delivery()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L248",
+      "source_location": "L247",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4674,11 +4674,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_cbn_profile_rationale_211",
+      "id": "backend_app_institutional_cbn_profile_rationale_210",
       "label": "Same approved facts in context, returned metadata and citation validation.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L211",
+      "source_location": "L210",
       "_origin": "ast"
     },
     {
@@ -21223,7 +21223,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L205",
+      "source_location": "L204",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21233,7 +21233,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L210",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21243,7 +21243,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L225",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21253,7 +21253,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L248",
+      "source_location": "L247",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21264,7 +21264,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L214",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21279,12 +21279,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_rationale_211",
+      "source": "backend_app_institutional_cbn_profile_rationale_210",
       "target": "backend_app_institutional_cbn_profile_reviewed_sources",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L211",
+      "source_location": "L210",
       "weight": 1.0,
       "_origin": "ast"
     },

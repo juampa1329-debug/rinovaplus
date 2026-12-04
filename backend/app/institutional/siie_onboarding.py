@@ -31,6 +31,8 @@ CHALLENGE = (
     "a la inscripción antes de consultar su plan y su volante."
 )
 ACCEPTED = {"accepted", "sent", "delivered", "read"}
+WAITING = {"siie_automation_waiting_chat": "waiting_chat",
+           "siie_automation_channel_window_closed": "waiting_message"}
 REVIEW_CODES = frozenset({
     "siie_automation_identity_required", "siie_automation_recipient_ambiguous",
     "siie_automation_delivery_review", "siie_automation_policy_disabled",
@@ -214,6 +216,8 @@ def receiver(c, settings, event_id):
                      "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId "
                      "WHERE i.InstitutionId=? AND i.ContactId=? AND a.Channel='whatsapp' AND v.State<>'closed'",
                      db.institution(settings), possible[0])
+    if not routes:
+        raise HTTPException(409, "siie_automation_waiting_chat")
     if len(routes) != 1:
         raise HTTPException(409, "siie_automation_recipient_ambiguous")
     sender = finance.sender(c, settings, str(routes[0]["ConversationId"]))
@@ -255,6 +259,42 @@ def recovery_receiver(c, settings, private):
     return event, sender
 
 
+def receipt_for_route(c, settings, item, linked, environment):
+    """One current registration by authenticated phone; no identity proof or grant.
+
+    A form may precede the first WhatsApp chat. Its CRM record is separate until
+    the document challenge succeeds. Retired contacts and ambiguous matches are
+    excluded; searchable metadata contains only the existing keyed phone hash.
+    """
+    from app.institutional.siie_classification import phone_hash
+    from app.institutional.siie_webhook import phone
+    route = db.one(c, "SELECT ExternalId FROM crm_channels2.ExternalIdentity WHERE InstitutionId=? "
+                   "AND IntegrationId=? AND IdentityId=? AND ConversationId=?",
+                   db.institution(settings), item["IntegrationId"], linked["IdentityId"], linked["ConversationId"])
+    raw = str(route["ExternalId"]) if route else ""
+    if not re.fullmatch(r"\+?[0-9]{7,15}", raw):
+        return None
+    number = phone(raw)
+    found = db.rows(c, "SELECT TOP(2) st.Section FROM crm_access.Setting st JOIN crm.Contact p "
+                    "ON st.Section=CONCAT('sg:',REPLACE(LOWER(CONVERT(varchar(36),p.ContactId)),'-','')) "
+                    "WHERE st.InstitutionId=? AND st.Section LIKE 'sg:%' AND p.Phone<>'' "
+                    "AND JSON_VALUE(st.Document,'$.metadata.classification')='registered' "
+                    "AND JSON_VALUE(st.Document,'$.metadata.phone_hash')=?",
+                    db.institution(settings), phone_hash(settings, number))
+    if len(found) != 1:
+        return None
+    source = records.get(c, settings, "sg", str(UUID(found[0]["Section"][3:])))
+    event_id = source["private"].get("event_id") if source else None
+    receipt = records.get(c, settings, "se", event_id) if event_id else None
+    event = receipt["private"].get("event", {}) if receipt else {}
+    person = event.get("persona") or {}
+    if (not receipt or receipt["private"].get("received_environment") != environment
+            or event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
+            or not isinstance(person, dict) or phone(person.get("celular", "")) != number):
+        return None
+    return receipt
+
+
 def begin_recovery(c, settings, item, linked, message, environment, saved):
     """Only local lookup and a new challenge. No merge, financial POST or inherited grant."""
     from app.institutional.siie_webhook import person_ref
@@ -266,8 +306,11 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     body = declaration["Body"] if declaration else ""
     declared = document_input(body)
     requested = bool(re.search(r"\b(?:MI|EL|UN|OTRO|SIGUIENTE)\s+VOLANTE\b", normalized(body)))
+    phone_source = None
     if not declared and not requested:
-        return False
+        phone_source = receipt_for_route(c, settings, item, linked, environment)
+        if not phone_source:
+            return False
     try:
         sender = finance.sender(c, settings, str(linked["ConversationId"]))
         _, _, incoming = chat(c, settings, sender)
@@ -286,7 +329,9 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     # is the fallback only; no substring/name scan or unbounded event traversal.
     current = records.get(c, settings, "sg", sender["contact_id"])
     event_id = current["private"].get("event_id") if current else None
-    receipt = records.get(c, settings, "se", event_id) if event_id else None
+    receipt = records.get(c, settings, "se", event_id) if event_id else phone_source
+    if not receipt and not declared:
+        receipt = receipt_for_route(c, settings, item, linked, environment)
     basis = "phone"
     from app.institutional.siie_webhook import phone
     candidate = receipt["private"].get("event", {}) if receipt else {}
@@ -304,6 +349,7 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     if not receipt:
         return False  # The ordinary agent asks for document/type without claiming a lookup succeeded.
     event = receipt["private"]["event"]
+    event_id = event["event_id"]
     if (event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
             or receipt["private"].get("received_environment") != environment
             or not isinstance(event.get("documento"), str) or not event["documento"]
@@ -315,6 +361,24 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
         return False  # No automatic renewal of a completed/revoked or ambiguous case.
     standard = stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
     previous = records.get(c, settings, "so", standard)
+    if previous:
+        old = previous["private"]
+        waiting = (previous["metadata"]["state"] in set(WAITING.values()) or
+                   previous["metadata"]["state"] == "review_required" and previous["metadata"].get("code") in {
+                       "siie_automation_recipient_ambiguous", "siie_automation_channel_window_closed"})
+        if (waiting and not old.get("outputs") and not old.get("proof") and not old.get("flow_id")
+                and old.get("environment") == environment and old.get("policy_revision") == saved["revision"]
+                and (not old.get("sender") or old["sender"] == sender)):
+            updated = {**old, "sender": sender, "attempts": 0,
+                       "recovery": {"basis": basis, "source_message": db.uid(message)}}
+            if declared:
+                updated["pending_number"] = {"number": declared, "message": db.uid(message)}
+            records.put(c, settings, "so", standard,
+                        {**{k: v for k, v in previous["metadata"].items() if k not in {"lease", "code"}},
+                         "state": "pending", "conversation": sender["conversationId"]}, updated, previous)
+            return True
+    if not declared and not requested:
+        return False  # A greeting cannot adopt old, revoked, ambiguous or already attempted work.
     if previous and previous["metadata"].get("state") != "review_required":
         old_sender = previous["private"].get("sender", {})
         if (basis != "document" or previous["metadata"].get("state") != "completed"
@@ -798,7 +862,14 @@ class Worker:
             retry = error.status_code in {429, 502, 503, 504} or error.detail == "siie_finance_pending_reconciliation" or waiting
             with self.tx() as c:
                 value = records.get(c, self.settings, "so", self.identity)
-            if retry and value and (waiting or value["private"].get("attempts", 0) < 5):
+            if (isinstance(error.detail, str) and error.detail in WAITING and value
+                    and not any(value["private"].get(k) for k in ("outputs", "proof", "flow_id"))):
+                with self.tx(True) as c:
+                    current = self.active(c)
+                    records.put(c, self.settings, "so", self.identity,
+                                {**{k: v for k, v in current["metadata"].items() if k not in {"lease", "code"}},
+                                 "state": WAITING[error.detail]}, {**current["private"], "attempts": 0}, current)
+            elif retry and value and (waiting or value["private"].get("attempts", 0) < 5):
                 with self.tx(True) as c:
                     self.save(c, "retry")
             else:
