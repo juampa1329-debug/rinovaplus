@@ -191,3 +191,22 @@ def test_risk_query_plan_reads_message_index_for_only_the_selected_page(database
         print(json.dumps(dict(synthetic=True, selected_rows=25,
             plan_execution_ms=report["Execution Time"],
             message_access=[dict(type=node["Node Type"], rows=node["Actual Rows"], loops=node["Actual Loops"]) for node in messages])))
+
+
+def test_jit_override_is_transaction_local_and_readonly(database):
+    dsn, _ = database
+    with psycopg2.connect(dsn) as conn:
+        conn.set_session(readonly=True)
+        with conn.cursor() as raw:
+            c = Cursor(raw, MAP, COLUMNS)
+            c.native("SHOW jit")
+            original = c.fetchval()
+            c.native("SET LOCAL jit=off")
+            c.native("SHOW jit")
+            assert c.fetchval() == "off"
+            c.native("SHOW transaction_read_only")
+            assert c.fetchval() == "on"
+        conn.commit()
+        with conn.cursor() as raw:
+            raw.execute("SHOW jit")
+            assert raw.fetchone()[0] == original

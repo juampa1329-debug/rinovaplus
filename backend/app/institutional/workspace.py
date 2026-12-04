@@ -694,6 +694,11 @@ class Workspace:
             changed_page = page_changed(area, offset, anchor, current_revision, live_pages=live_pages)
             if area == "inbox" and not offset and after_revision == current_revision:
                 return {"revision": current_revision, "unchanged": True}
+            if getattr(self.profile, "postgres_profile", False):
+                # The real 25-row plan spends seconds compiling hundreds of
+                # correlated projections. Limit this to the listing transaction;
+                # do not change PostgreSQL defaults or any writer's settings.
+                c.native("SET LOCAL jit=off")
             where = ["COALESCE(JSON_VALUE(p.CustomValues,'$._rinovaDeleted'),'false')<>'true'"]
             params = []
             if area == "inbox" and not (

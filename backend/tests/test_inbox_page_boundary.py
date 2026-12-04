@@ -17,11 +17,18 @@ class PageCaptured(Exception):
     pass
 
 
-def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
+def capture(monkeypatch, *, dialect="postgresql", area="inbox", postgres_profile=False, **filters):
     statements = []
 
     class Cursor:
+        jit_disabled = False
+
+        def native(self, sql):
+            assert postgres_profile and sql == "SET LOCAL jit=off"
+            self.jit_disabled = True
+
         def execute(self, sql, *args):
+            assert self.jit_disabled is postgres_profile
             statements.append((sql, args))
             if len(statements) == 2:
                 raise PageCaptured
@@ -39,7 +46,7 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
         monkeypatch.setattr(inbox_agents, "filter_membership", lambda *_: (
             "v.ConversationId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))", "[]"))
     service = workspace.Workspace.__new__(workspace.Workspace)
-    service.profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "table_map": {
+    service.profile = SimpleNamespace(postgres_profile=postgres_profile, ticket={"context": [[1, str(uuid4())]], "table_map": {
         key: {} for key in ("crm_agents.Profile", "crm_channels2.ProviderOperation", "crm_agents5.Program")
     }})
     service.operational_channels = True
@@ -50,6 +57,12 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", **filters):
         assert sql.count("?") == len(args)
         parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
     return statements
+
+
+@pytest.mark.parametrize("area", ["inbox", "clients"])
+def test_postgres_list_disables_jit_only_in_its_read_transaction_before_count_and_page(monkeypatch, area):
+    statements = capture(monkeypatch, area=area, postgres_profile=True)
+    assert len(statements) == 2
 
 
 @pytest.mark.parametrize("filters", [

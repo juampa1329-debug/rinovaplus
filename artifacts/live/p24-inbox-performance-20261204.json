@@ -1,7 +1,7 @@
 {
   "version": "p24-inbox-performance-v1",
   "date": "2026-12-04",
-  "status": "prepared",
+  "status": "first_release_healthy_jit_followup_prepared",
   "synthetic": {
     "database": "localhost-only",
     "risk": {
@@ -9,12 +9,12 @@
       "unrelated_messages": 50001,
       "queries_before": 213,
       "queries_after": 4,
-      "median_ms_before": 125.51,
-      "median_ms_after": 8.09,
+      "median_ms_before": 120.18,
+      "median_ms_after": 8.04,
       "concurrent_reads": 20,
       "concurrency": 10,
       "failures": 0,
-      "query_plan_ms": 0.459,
+      "query_plan_ms": 0.401,
       "index_only_rows": 1,
       "index_only_loops": 25
     },
@@ -28,7 +28,7 @@
     }
   },
   "checks": {
-    "backend": 377,
+    "backend": 380,
     "ui": 95,
     "ui_files": 5,
     "global_suite": false
@@ -76,5 +76,29 @@
     "P24": "0/6",
     "P25": "2/8",
     "P26": "0/8"
+  },
+  "commit": "a33a5a57",
+  "native_jit_diagnosis": {
+    "statement": "d8b89d78bde5",
+    "readonly": true,
+    "timeout_seconds": 8,
+    "default": {
+      "execution_ms": 6463.873,
+      "planning_ms": 50.58,
+      "rows": 25,
+      "jit_functions": 459,
+      "jit_total_ms": 6189.535
+    },
+    "local_jit_off": {
+      "execution_ms": 258.149,
+      "planning_ms": 54.395,
+      "rows": 25
+    },
+    "http_trace": false
+  },
+  "first_backend": {
+    "commit": "a33a5a57",
+    "healthy_utc": "2026-12-04T16:27:10Z",
+    "rollout_complete_utc": "2026-12-04T16:27:17Z"
   }
 }
