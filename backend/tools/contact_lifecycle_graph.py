@@ -5,6 +5,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
+    "artifacts/live/p24-counts-load-20261204.json",
     "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
     "artifacts/live/p24-inbox-performance-20261204.json",
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
@@ -20,6 +22,11 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/inbox_counts.py",
+    "backend/app/institutional/campaign_inactivity.py",
+    "backend/tests/test_inbox_counts.py",
+    "backend/tests/test_p24_query_equivalence_postgres.py",
+    "backend/tools/p24_load_rehearsal.py",
     "backend/app/institutional/inbox_risk.py",
     "backend/app/institutional/api_rate.py",
     "backend/app/institutional/auth.py",

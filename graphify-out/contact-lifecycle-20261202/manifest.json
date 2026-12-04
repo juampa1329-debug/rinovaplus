@@ -25,9 +25,9 @@
     "semantic_hash": "e9c48b7616474a01bbb7201ec9247e4f"
   },
   "backend/app/institutional/workspace.py": {
-    "mtime": 1796402438.1223578,
-    "ast_hash": "d19626c07d55e06e0dcd1275649be757",
-    "semantic_hash": "d19626c07d55e06e0dcd1275649be757"
+    "mtime": 1796405121.612295,
+    "ast_hash": "adb75b890b4b2abfc98f83b1ee8ff01d",
+    "semantic_hash": "adb75b890b4b2abfc98f83b1ee8ff01d"
   },
   "backend/app/institutional/siie_records.py": {
     "mtime": 1796337401.8829496,
@@ -280,9 +280,9 @@
     "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
   },
   "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
-    "mtime": 1796403187.1395726,
-    "ast_hash": "e3da4c4191eefcf95deeb033e8241968",
-    "semantic_hash": "e3da4c4191eefcf95deeb033e8241968"
+    "mtime": 1796407455.086363,
+    "ast_hash": "f4ba4eb49edfd1e7f48472a4b9b9b8d3",
+    "semantic_hash": "f4ba4eb49edfd1e7f48472a4b9b9b8d3"
   },
   "backend/app/institutional/inbox_risk.py": {
     "mtime": 1796400601.5604184,
@@ -338,5 +338,40 @@
     "mtime": 1796403187.1343472,
     "ast_hash": "8ebb11cde48a5c819d09afe028774f1e",
     "semantic_hash": "8ebb11cde48a5c819d09afe028774f1e"
+  },
+  "backend/app/institutional/inbox_counts.py": {
+    "mtime": 1796405121.090577,
+    "ast_hash": "297d263f164ae816706b9f62f15b2d52",
+    "semantic_hash": "297d263f164ae816706b9f62f15b2d52"
+  },
+  "backend/app/institutional/campaign_inactivity.py": {
+    "mtime": 1796406351.0078545,
+    "ast_hash": "aaa9427adb6cfc9860f7f541215075c1",
+    "semantic_hash": "aaa9427adb6cfc9860f7f541215075c1"
+  },
+  "backend/tests/test_inbox_counts.py": {
+    "mtime": 1796405122.1244037,
+    "ast_hash": "87fd2b875eec13867175c2a4ce70efef",
+    "semantic_hash": "87fd2b875eec13867175c2a4ce70efef"
+  },
+  "backend/tests/test_p24_query_equivalence_postgres.py": {
+    "mtime": 1796406578.359321,
+    "ast_hash": "1fb08aa128b6ede5755ce3bf81880a35",
+    "semantic_hash": "1fb08aa128b6ede5755ce3bf81880a35"
+  },
+  "backend/tools/p24_load_rehearsal.py": {
+    "mtime": 1796406756.2869337,
+    "ast_hash": "d2cf0b276f4af231f6cd6934412d9037",
+    "semantic_hash": "d2cf0b276f4af231f6cd6934412d9037"
+  },
+  "artifacts/live/p24-counts-load-20261204.json": {
+    "mtime": 1796407364.04333,
+    "ast_hash": "f32955602cd0e349edeb43c101fe1f1a",
+    "semantic_hash": "f32955602cd0e349edeb43c101fe1f1a"
+  },
+  "docs/adaptation/P24_COUNTS_LOAD_20261204.md": {
+    "mtime": 1796407455.0833628,
+    "ast_hash": "722409298e4de481bb14137a2a94e32e",
+    "semantic_hash": "722409298e4de481bb14137a2a94e32e"
   }
 }

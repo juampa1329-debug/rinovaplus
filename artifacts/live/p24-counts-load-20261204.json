@@ -1,7 +1,7 @@
 {
   "version": "p24-counts-load-v1",
   "date": "2026-12-04",
-  "status": "prepared_for_deployment",
+  "status": "deployed_verified_partial_p24",
   "native_unread": {
     "scope": "read-only repeatable-read SQL; JIT off in both variants",
     "samples_ms": [
@@ -213,7 +213,13 @@
     "p26_global": "0/8"
   },
   "deployment": {
-    "status": "pending"
+    "status": "Finished/healthy",
+    "runtime_commit": "2f9e4bdee9e774463fb27ec0641057b62497ad01",
+    "healthy_utc": "2026-12-04T17:56:41Z",
+    "rollout_complete_utc": "2026-12-04T17:57:00Z",
+    "ready_scope": "postgres_deployment",
+    "health_exit_code": 0,
+    "main_unchanged": true
   },
   "exclusions": [
     "no production DDL/index changes",
@@ -221,5 +227,57 @@
     "no SIIE writes or payments",
     "no provider/model changes",
     "not browser/network end-to-end SLA"
-  ]
+  ],
+  "deployed_sql": {
+    "scope": "actual installed functions on new container; read-only EXPLAIN ANALYZE; no synthetic auth",
+    "unread_ms": [
+      26.376,
+      23.5,
+      30.398
+    ],
+    "campaign_ms": [
+      214.153,
+      186.814,
+      202.805
+    ],
+    "campaign_jit": false,
+    "campaign_rows": 0,
+    "campaign_statement": "a567caadb636",
+    "frontier_ms": [
+      162.41,
+      152.546,
+      160.346
+    ]
+  },
+  "native_ui": {
+    "inbox_total": 1217,
+    "unread": 901,
+    "unread_by_channel": {
+      "whatsapp": 872,
+      "messenger": 12,
+      "instagram": 17
+    },
+    "page2_rows": 25,
+    "back_to_page1": true,
+    "search_results": 8,
+    "search_global_unread_preserved": true,
+    "search_with_preicfes_human": 1,
+    "search_with_preicfes_ai": 0,
+    "filters_restored": true,
+    "crm_total": 4547,
+    "crm_search_results": 1,
+    "console_errors_observed": 0,
+    "customer_sends_initiated": 0
+  },
+  "remaining_observed": {
+    "frontier_sql_ms": 2104,
+    "frontier_statement": "60f31046efe7",
+    "worker_origin_transaction_ms_range": [
+      1094,
+      1230
+    ],
+    "eligible_after_traffic_sql_ms": 682,
+    "eligible_after_traffic_transaction_ms": 1337,
+    "note": "bounded log observations; other queries/field performance remain open, not universal stability"
+  }
 }

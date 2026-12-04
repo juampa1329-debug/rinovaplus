@@ -1,6 +1,6 @@
 # P24 · No leídos, campañas y carga concurrente — 4 de diciembre de 2026
 
-Estado: implementación y pruebas terminadas; publicación y comprobación nativa pendientes de este corte. Continúa el trabajo de P24 ya publicado en a33a5a57/a37a3dd8. P24 conserva aceptación global 0/6; P25 22/32 operaciones y 2/8 aceptaciones, P26 0/8. No se activa SIIE Producción.
+Estado: publicado y desplegado saludable, con comprobación nativa posterior. Runtime 2f9e4bde; backend Finished/healthy17:56:41UTC y rollout completo17:57:00UTC (12:57Bogotá). Continúa el trabajo de P24 ya publicado en a33a5a57/a37a3dd8. P24 conserva aceptación global 0/6; P25 22/32 operaciones y 2/8 aceptaciones, P26 0/8. No se activa SIIE Producción.
 
 ## Cambios y causa
 
@@ -37,8 +37,16 @@ La carga comprobó además los rechazos reales: sin permiso de Inbox, escritura 
 
 ## Publicación, reversión y límites
 
-Pendientes en este corte: commit/push a trabajo y deploy, backend saludable y recarga nativa de Inbox/CRM con filtros/páginas; documentar después el resultado observado. Main se conserva. No hay migración, índice, cambio global de PostgreSQL, modelos, precios ni permisos financieros.
+Commit/push a trabajo y deploy completados; backend saludable y rollout final observados. Main se conserva. El cierre documental y los grafos se publican después del runtime; no requieren redesplegar un backend idéntico. No hay migración, índice, cambio global de PostgreSQL, modelos, precios ni permisos financieros.
 
 Reversión: commit de revert de este lote sobre trabajo/deploy y redeploy; no reset/force-push ni cambios de datos. No reutilizar sesiones sintéticas en Producción. El contenedor desechable se retira tras las pruebas.
 
 Siguen abiertos en P24: latencia HTTP/render en frío/caliente correlacionada por petición; carga del equipo real y ventanas prolongadas; costo de otras búsquedas/CRM por contacto; conexiones; cola IA/modelo/canal y descubrimiento de campañas de otros orígenes. La mejoría de esta firma no acredita que todos los 503 estén resueltos. Evidencia en artifacts/live/p24-counts-load-20261204.json; grafo offline de procedencia separado de memoria CRM.
+
+## Comprobación del código instalado y del tráfico real
+
+En el nuevo contenedor se repitió la medición usando las funciones realmente instaladas: no leídos26,376/23,500/30,398ms; elegibilidad de campañas214,153/186,814/202,805ms con JIT por defecto activado, sin compilación efectiva y cero filas elegibles. Frontera del mismo flujo162,410/152,546/160,346ms. No mezclar estas muestras posteriores con las parejas previas de la misma instantánea: hay carga activa y calentamiento diferentes.
+
+Después del rollout, Inbox1217conversaciones/901sinleer (WhatsApp872,Messenger12,Instagram17), segunda página25filas y regreso correcto. Búsqueda8resultados y PRE-ICFES+Humano1/PRE-ICFES+IA0 conservaron los901sinleer globales. Filtros y búsqueda restaurados, sin abrir/modificar chats. CRM4547fichas; búsquedaPatry1 sin reproducir el503. Consola de la pestaña sin errores capturados durante este recorrido; no demuestra ausencia global de errores.
+
+Los logs reales del nuevo runtime muestran la firma elegiblea567caadb636 a17:57:03UTC: SQL682ms/transacción1337ms bajo tráfico, sin timeout en esa muestra. Persisten otras firmas lentas: frontier60f31046efe7 a17:56:54UTC SQL2104ms/transacción2368ms, y origin:58 con transacciones de1094–1230ms. Quedan identificadas para el siguiente lote; este cambio no acredita resolver todas las fuentes de latencia o todos los503. El ensayo de carga fue aislado y no creó usuarios reales ni envíos a clientes. Contenedores locales desechables retirados al cierre.

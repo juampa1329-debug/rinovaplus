@@ -1,6 +1,6 @@
 # P24 · Velocidad, consultas y estabilidad de RinovaPlus
 
-Estado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Lotes P24 a33a5a57/a37a3dd8 publicados y desplegados saludables; segunda salud16:43:33UTC/rollout16:43:39. Listas, búsqueda, filtros, páginas, historial Humano y Dashboard comprobados. Riesgo por lote, contador API atómico, adjuntos por página, historial/detalle en paralelo y carga diferida de 13 módulos. Detalle, evidencia y límites en [informe P24](P24_INBOX_PERFORMANCE_20261204.md). No equivale a capacidad multiusuario general demostrada.
+Estado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Lotes P24 a33a5a57/a37a3dd8 publicados y desplegados saludables; segunda salud16:43:33UTC/rollout16:43:39. Listas, búsqueda, filtros, páginas, historial Humano y Dashboard comprobados. Riesgo por lote, contador API atómico, adjuntos por página, historial/detalle en paralelo y carga diferida de 13 módulos. Detalle, evidencia y límites en [informe P24](P24_INBOX_PERFORMANCE_20261204.md). No equivale a capacidad multiusuario general demostrada. Continuación 2f9e4bde publicada: conteo global por lotes, recibos de campañas preagrupados y carga aislada con 21 sesiones/hasta 20 usuarios; backend Finished/healthy17:56:41UTC/rollout17:57:00UTC; Inbox/búsqueda/filtros/paginación/CRM verificados. [Informe de esta continuación](P24_COUNTS_LOAD_20261204.md).
 
 ## Objetivo y criterios de cierre
 
@@ -25,7 +25,7 @@ Se han observado consultas de varios segundos, cancelación por tiempo de consul
 
 Riesgo del Inbox por lote, contador API independiente del escritor CRM, carga paralela de historial/detalle y módulos diferidos ya están implementados y probados localmente. Se obtuvo el plan SQL real: JIT6.189,535ms de6.463,873ms totales. Tres comparaciones de la misma página READ ONLY devolvieron filas/orden idénticos y medianas5.399,184→278,680ms con JIT local desactivado. Faltan tiempos HTTP/render y carga representativa, conexiones, riesgo por contacto del CRM y mostrar historial sin esperar la ficha. No se han cambiado infraestructura, índices o tamaño del servidor en el último arreglo. Cambiar de modelo de IA no acelera por sí mismo las consultas que construyen las listas del CRM.
 
-La prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos riesgos y pasa 20 lecturas con 10 conexiones. El contador acepta exactamente 7/40 solicitudes para límite 7 incluso con escritor CRM ocupado. El plan de Producción ya permitió corregir JIT por transacción; el recuento de no leídos permanece medido en0,4–1,5s de SQL en muestras. Falta medición por petición para la siguiente optimización. No aumentar límites ni recursos a ciegas.
+La prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos riesgos y pasa 20 lecturas con 10 conexiones. El contador acepta exactamente 7/40 solicitudes para límite 7 incluso con escritor CRM ocupado. El plan de Producción permitió corregir JIT por transacción. La continuación mide y optimiza el conteo global sin caché: tres pares SQL consistentes, mediana422,004→7,474ms e igualdad exacta. La elegibilidad de campañas conserva el mismo resultado y pasa de11.412,346ms a mediana178,709ms en lectura controlada. Carga ASGI con PostgreSQL real:360GET/hasta20usuarios y20GET con escritor ocupado, sin errores; permisos/CSRF/origen/revocación/Humano comprobados. Falta aún aceptación HTTP/render de campo; los tiempos SQL y la carga en proceso no son un SLA de Producción. No aumentar límites ni recursos a ciegas.
 
 ## Fuentes
 
@@ -33,3 +33,7 @@ La prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos
 - [Diagnóstico detallado de listas e historial](P24_INBOX_LIST_DIAGNOSIS_20261125.md).
 - [Página acotada y recuperación de errores](INBOX_PAGE_TIMEOUT_20261128.md).
 - [Comprobaciones del 4 de diciembre y límites](PRICES_AGENT_ATTENTION_20261204.md).
+
+## Siguiente corte tras conteos y carga concurrente
+
+La nueva consulta ya está comprobada en el contenedor instalado (23–30ms no leídos;187–214ms elegibilidad en lectura controlada). Bajo tráfico, elegibilidad682ms/transacción1337ms; persisten otra frontera SQL2104ms y transacciones origin:58 de1094–1230ms. La aceptación global no se cierra con una sola ventana. Próximo trabajo: correlación por petición y mediciones frías/calientes, costo restante de frontera/origen/CRM y prueba prolongada con usuarios reales. La carga aislada hasta20usuarios ya se hizo, conservando permisos y900Humanos; no está pendiente ese ensayo específico.
