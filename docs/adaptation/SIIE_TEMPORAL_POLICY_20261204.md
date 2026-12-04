@@ -1,6 +1,6 @@
 # SIIE · Política temporal por ambiente — 4 de diciembre de 2026
 
-Estado: implementación y pruebas locales aprobadas; configuración preparada en Coolify, sin guardar. Despliegue y GET posteriores pendientes. No se declara activa una variable preparada ni suficiente agregarla sin publicar el código.
+Estado: **activa en SIIE Test y comprobada después del rollout**. Variable guardada en Runtime y código publicado; backend `0f88790f` (implementación `f7fa56e4`) Finished/Success, saludable el 4 de diciembre a las **23:15:11 UTC (18:15:11 Bogotá)**, rollout terminado23:15:18UTC. Los procesos se reiniciaron en el nuevo contenedor. No bastó agregar la variable: se comprobó la política efectiva del código instalado.
 
 ## Configuración exacta
 
@@ -46,15 +46,23 @@ Se comprobaron fechas de metadatos a ±730 días, eventos a +900 días y timesta
 
 PostgreSQL desechable de 155 tablas, rol de runtime sin privilegios: dos instancias de Ingress y conexiones independientes, recibos y enlace cifrados reales. El evento futuro válido se guardó una vez; su duplicado, con otro espaciado y firma recalculada, devolvió `duplicate=true` y revisión 1. Cambiar contenido del mismo `event_id` se rechazó. Un evento nuevo de secuencia 9 posterior al de secuencia 10 quedó `stale_ignored` y no alteró el snapshot. El duplicado de éste tampoco se reprocesó. Firma incorrecta no guardó recibo. Cero contactos nuevos y cero SendJobs en esa prueba. No hubo red hacia SIIE.
 
-## Activación y comprobación nativa pendiente
+## Activación y comprobación nativa
 
-1. Guardar únicamente el JSON anterior en Runtime del backend que atiende `/hooks/siie/v1`, con las credenciales actuales intactas.
-2. Publicar el código, redesplegar el backend y comprobar salud del contenedor nuevo. Ese reinicio renueva los procesos del API y sus workers; no basta reiniciar el frontend.
-3. Comprobar en el proceso instalado la URL exacta y el modo efectivo, sin imprimir claves ni tokens.
-4. Repetir GET existentes de catálogos/detalle, conservando las fechas originales y verificando acceso con la clave actual. Las pruebas de firmas y duplicados son aisladas: no se enviarán eventos ficticios al receptor real para aumentar cobertura.
-5. Registrar el resultado real y actualizar procedencia/roadmap. Si un GET requiere un vínculo vencido, se informará ese vencimiento; no se renovará ni se emitirá un volante para eludirlo.
+El titular confirmó guardar el JSON y redesplegar. Coolify guardó la variable literal en Runtime, con Build time apagado. Las credenciales no se editaron. El módulo instalado tiene SHA-256 `26079399491f29901239d144708862161e78c0c8b0073e4716ab7bdabd7981f2`, cotejado con el repositorio. Tanto el selector de política como `siie_api.status()` informaron `ignore_remote_clock` para la URL exacta de Test. La URL `https://siieplus.online/SIIEWEBPLUS/` sin excepción devolvió `strict`. La autenticación actual siguió siendo `shared_token`, con credencial configurada.
 
-El código y JSON están listos para revisión. La política del control del navegador exige confirmación puntual antes de activar esta omisión de un control temporal de seguridad. Esa confirmación no amplía permisos financieros.
+Después del cierre del rollout se ejecutaron las lecturas existentes desde el mismo contenedor y los clientes de Rinova, con la clave actual:
+
+| GET existente | Resultado posterior al rollout | Duración |
+|---|---|---:|
+| `Periodos.aspx` | Contrato aceptado, 1 registro, read-only y sin guardar | 287,2 ms |
+| `Commercial/Programs.aspx`, período existente129 | Contrato aceptado, 25 registros, read-only y sin guardar | 239,2 ms |
+| `Commercial/Offer.aspx`, oferta existente1211-n1 | Detalle aceptado, read-only y sin guardar | 245,4 ms |
+
+El catálogo conservó `generated_at=2026-12-05T02:16:52.3900430Z` y el detalle `2026-12-05T02:16:52.6293788Z`, con el proceso de Rinova registrando su consulta alrededor de23:16:56UTC del4de diciembre. Se aceptaron sin corregir el reloj de origen ni restarles horas. Tres lecturas previas a finalizar el healthcheck también fueron aceptadas; sus resultados se conservan por separado, no se presentan como la comprobación posterior al rollout. Total diagnóstico: seis GET y cero POST.
+
+En un proceso diagnóstico independiente dentro del contenedor nuevo se verificaron también los validadores instalados, **sin llamar a Ingress ni escribir recibos**: metadatos/evento sintético900días adelante aceptados sin alteración; expiración financiera pasada rechazada; token actual aceptado y token incorrecto rechazado403; HMAC con timestamp original adelantado un año aceptado y tres alteraciones de firma/cuerpo/timestamp rechazadas403. Los ejemplos fueron sintéticos y las claves/firma/cuerpos no se imprimieron. La persistencia de duplicados y orden por secuencia se acredita con PostgreSQL aislado de la corrida de628pruebas, no con eventos ficticios al receptor real.
+
+No hubo cambios de código adicionales durante esta activación; se conservaron las pruebas ya aprobadas y se comprobó el código desplegado. No se renovaron vínculos ni se habilitaron herramientas/escrituras financieras o la pasarela. Ninguna lectura creó una inscripción, asignación, emisión, pago o mensaje. La omisión permanecerá mientras exista la entrada exacta en la variable; no hay tarea que reactive automáticamente los controles.
 
 ## Alcance y antecedentes
 

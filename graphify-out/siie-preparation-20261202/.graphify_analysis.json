@@ -344,6 +344,42 @@
       "backend_tests_test_siie_registration_test_old_draft_cannot_be_retargeted_or_replayed_in_another_environment"
     ],
     "5": [
+      "backend_app_institutional_siie_onboarding_enqueue",
+      "backend_app_institutional_siie_onboarding_policy_id",
+      "backend_app_institutional_siie_onboarding_rationale_82",
+      "backend_tests_test_siie_onboarding",
+      "backend_tests_test_siie_onboarding_memory",
+      "backend_tests_test_siie_onboarding_py_fixture",
+      "backend_tests_test_siie_onboarding_py_parametrize",
+      "backend_tests_test_siie_onboarding_rationale_1",
+      "backend_tests_test_siie_onboarding_recovery_case",
+      "backend_tests_test_siie_onboarding_test_all_literal_sql_added_by_preparation_parses_in_postgres",
+      "backend_tests_test_siie_onboarding_test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner",
+      "backend_tests_test_siie_onboarding_test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit",
+      "backend_tests_test_siie_onboarding_test_authenticated_event_creates_only_one_environment_pinned_local_intent",
+      "backend_tests_test_siie_onboarding_test_challenge_is_sent_only_after_read_only_source_corroboration",
+      "backend_tests_test_siie_onboarding_test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding",
+      "backend_tests_test_siie_onboarding_test_disabled_policy_never_creates_a_grant_or_job",
+      "backend_tests_test_siie_onboarding_test_document_proof_requires_unambiguous_plain_text",
+      "backend_tests_test_siie_onboarding_test_document_type_can_arrive_in_its_own_answer",
+      "backend_tests_test_siie_onboarding_test_identity_requires_both_type_and_number",
+      "backend_tests_test_siie_onboarding_test_leased_work_cannot_advance_after_policy_revocation",
+      "backend_tests_test_siie_onboarding_test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepared",
+      "backend_tests_test_siie_onboarding_test_natural_identity_declaration_never_needs_a_prescribed_format",
+      "backend_tests_test_siie_onboarding_test_new_academic_classification_preserves_verified_identification",
+      "backend_tests_test_siie_onboarding_test_no_assignment_before_the_payment_options_are_accepted_by_the_channel",
+      "backend_tests_test_siie_onboarding_test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation",
+      "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
+      "backend_tests_test_siie_onboarding_test_other_programs_do_not_start_preicfes_finance",
+      "backend_tests_test_siie_onboarding_test_policy_save_uses_real_audit_contract",
+      "backend_tests_test_siie_onboarding_test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering",
+      "backend_tests_test_siie_onboarding_test_preparation_dispatch_rechecks_control_identity_history_and_policy",
+      "backend_tests_test_siie_onboarding_test_previous_event_requires_explicit_adoption_and_never_crosses_known_environments",
+      "backend_tests_test_siie_onboarding_test_recovery_never_guesses_matches_or_renews_an_existing_grant",
+      "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
+      "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge"
+    ],
+    "6": [
       "backend_app_institutional_whatsapp_coexistence",
       "backend_app_institutional_whatsapp_coexistence_attach_media",
       "backend_app_institutional_whatsapp_coexistence_history_status",
@@ -377,39 +413,6 @@
       "backend_tests_test_whatsapp_coexistence_test_sync_acceptance_keeps_request_id_and_never_implies_history_consent",
       "backend_tests_test_whatsapp_coexistence_test_sync_fence_survives_unknown_effects_and_allows_only_definite_rejection_retry",
       "backend_tests_test_whatsapp_coexistence_test_unconfirmed_history_request_is_uncertain_not_retryable_success"
-    ],
-    "6": [
-      "backend_app_institutional_siie_agent_explicit_mode",
-      "backend_app_institutional_siie_agent_rationale_208",
-      "backend_app_institutional_siie_onboarding_enqueue",
-      "backend_app_institutional_siie_onboarding_rationale_82",
-      "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
-      "backend_tests_test_siie_agent_test_natural_cash_choices_are_unambiguous",
-      "backend_tests_test_siie_onboarding",
-      "backend_tests_test_siie_onboarding_py_parametrize",
-      "backend_tests_test_siie_onboarding_rationale_1",
-      "backend_tests_test_siie_onboarding_test_all_literal_sql_added_by_preparation_parses_in_postgres",
-      "backend_tests_test_siie_onboarding_test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner",
-      "backend_tests_test_siie_onboarding_test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit",
-      "backend_tests_test_siie_onboarding_test_authenticated_event_creates_only_one_environment_pinned_local_intent",
-      "backend_tests_test_siie_onboarding_test_disabled_policy_never_creates_a_grant_or_job",
-      "backend_tests_test_siie_onboarding_test_document_proof_requires_unambiguous_plain_text",
-      "backend_tests_test_siie_onboarding_test_document_type_can_arrive_in_its_own_answer",
-      "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
-      "backend_tests_test_siie_onboarding_test_identity_requires_both_type_and_number",
-      "backend_tests_test_siie_onboarding_test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepared",
-      "backend_tests_test_siie_onboarding_test_natural_identity_declaration_never_needs_a_prescribed_format",
-      "backend_tests_test_siie_onboarding_test_new_academic_classification_preserves_verified_identification",
-      "backend_tests_test_siie_onboarding_test_no_assignment_before_the_payment_options_are_accepted_by_the_channel",
-      "backend_tests_test_siie_onboarding_test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation",
-      "backend_tests_test_siie_onboarding_test_only_new_preicfes_registrations_start_preparation",
-      "backend_tests_test_siie_onboarding_test_other_programs_do_not_start_preicfes_finance",
-      "backend_tests_test_siie_onboarding_test_policy_save_uses_real_audit_contract",
-      "backend_tests_test_siie_onboarding_test_previous_event_requires_explicit_adoption_and_never_crosses_known_environments",
-      "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign",
-      "backend_tests_test_siie_onboarding_test_recovery_never_guesses_matches_or_renews_an_existing_grant",
-      "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_is_bounded_and_never_changes_a_financial_flow",
-      "backend_tests_test_siie_onboarding_test_reviewed_identity_resume_keeps_old_outputs_and_requires_new_challenge"
     ],
     "7": [
       "backend_app_institutional_siie_agent_deliver_voucher",
@@ -497,28 +500,6 @@
       "backend_tests_test_siie_agent_tool"
     ],
     "10": [
-      "backend_app_institutional_channel_workers",
-      "backend_app_institutional_channel_workers_lifespan",
-      "backend_app_institutional_channel_workers_rationale_1",
-      "backend_app_institutional_channel_workers_workers_start",
-      "backend_app_institutional_siie_environment_configured",
-      "backend_app_institutional_whatsapp_gemini",
-      "backend_app_institutional_whatsapp_gemini_available",
-      "backend_app_institutional_whatsapp_gemini_configured_account",
-      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
-      "backend_app_institutional_whatsapp_gemini_finish",
-      "backend_app_institutional_whatsapp_gemini_model_config",
-      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
-      "backend_app_institutional_whatsapp_gemini_rationale_1",
-      "backend_app_institutional_whatsapp_gemini_rationale_315",
-      "backend_app_institutional_whatsapp_gemini_schedule",
-      "backend_app_institutional_whatsapp_gemini_source",
-      "backend_app_institutional_whatsapp_gemini_worker",
-      "backend_app_institutional_whatsapp_gemini_worker_init",
-      "backend_app_institutional_whatsapp_gemini_worker_once",
-      "backend_tests_test_siie_agent_test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch"
-    ],
-    "11": [
       "backend_app_institutional_siie_onboarding_preparationfinance",
       "backend_app_institutional_siie_onboarding_preparationfinance_actor",
       "backend_app_institutional_siie_onboarding_preparationfinance_contact_linked",
@@ -539,7 +520,7 @@
       "backend_app_institutional_siie_onboarding_worker_tx",
       "backend_app_institutional_siie_onboarding_worker_update"
     ],
-    "12": [
+    "11": [
       "backend_app_institutional_siie_agent_granted_flows",
       "backend_app_institutional_siie_onboarding",
       "backend_app_institutional_siie_onboarding_authorize_dispatch",
@@ -559,7 +540,7 @@
       "backend_app_institutional_siie_webhook_phone",
       "backend_tests_test_siie_onboarding_test_identification_is_saved_encrypted_and_conflicts_require_review"
     ],
-    "13": [
+    "12": [
       "backend_tests_test_grounded_social_replies",
       "backend_tests_test_grounded_social_replies_py_parametrize",
       "backend_tests_test_grounded_social_replies_result",
@@ -579,7 +560,7 @@
       "backend_tests_test_grounded_social_replies_test_voice_worker_keeps_registration_link_clickable_and_fallback_complete",
       "backend_tests_test_grounded_social_replies_test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis"
     ],
-    "14": [
+    "13": [
       "frontend_src_institution_api",
       "frontend_src_institution_api_apierror",
       "frontend_src_institution_api_apierror_constructor",
@@ -598,7 +579,7 @@
       "frontend_src_institution_api_useintent",
       "frontend_src_institution_api_user"
     ],
-    "15": [
+    "14": [
       "frontend_src_institution_siieautomation",
       "frontend_src_institution_siieautomation_job",
       "frontend_src_institution_siieautomation_labels",
@@ -617,7 +598,7 @@
       "frontend_src_institution_siiepreicfes_test_environment",
       "frontend_src_institution_siiepreicfes_test_mock"
     ],
-    "16": [
+    "15": [
       "frontend_src_institution_workspace_risk",
       "frontend_src_institution_workspace_risksummary",
       "frontend_src_institution_workspace_workspacep3",
@@ -636,25 +617,7 @@
       "frontend_src_test_institutionworkspace_test_serverclientoverrides",
       "frontend_src_test_institutionworkspace_test_session"
     ],
-    "17": [
-      "backend_app_institutional_financial_guidance",
-      "backend_app_institutional_financial_guidance_for_turn",
-      "backend_app_institutional_financial_guidance_normalized",
-      "backend_app_institutional_financial_guidance_rationale_1",
-      "backend_app_institutional_financial_guidance_rationale_39",
-      "backend_app_institutional_financial_guidance_rationale_79",
-      "backend_app_institutional_financial_guidance_rationale_99",
-      "backend_app_institutional_financial_guidance_review_fallback",
-      "backend_app_institutional_financial_guidance_unavailable_fallback",
-      "backend_app_institutional_siie_agent_forced_action",
-      "backend_app_institutional_siie_agent_next_voucher_request",
-      "backend_app_institutional_siie_agent_pdf_request",
-      "backend_app_institutional_siie_agent_rationale_258",
-      "backend_app_institutional_siie_agent_tool_input",
-      "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
-      "backend_tests_test_siie_agent_test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan"
-    ],
-    "18": [
+    "16": [
       "backend_app_institutional_reply_delivery",
       "backend_app_institutional_reply_delivery_chunks",
       "backend_app_institutional_reply_delivery_confirmed_meta_echo",
@@ -672,7 +635,7 @@
       "backend_app_institutional_reply_delivery_require_previous",
       "backend_app_institutional_reply_delivery_typing"
     ],
-    "19": [
+    "17": [
       "backend_app_institutional_siie_identity",
       "backend_app_institutional_siie_identity_document_input",
       "backend_app_institutional_siie_identity_identity_input",
@@ -690,7 +653,7 @@
       "backend_tests_test_siie_onboarding_test_number_then_type_captures_two_authenticated_messages_without_guessing_type",
       "backend_tests_test_siie_onboarding_test_split_identity_proof_rechecks_both_message_routes_and_values"
     ],
-    "20": [
+    "18": [
       "backend_app_institutional_financial_guidance_environment_name",
       "backend_app_institutional_siie_agent",
       "backend_app_institutional_siie_agent_attach",
@@ -707,7 +670,24 @@
       "backend_tests_test_siie_agent_test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids",
       "backend_tests_test_transport_service_continuity_test_closed_service_context_is_scoped_and_has_no_financial_details"
     ],
-    "21": [
+    "19": [
+      "backend_app_institutional_financial_guidance_rationale_79",
+      "backend_app_institutional_financial_guidance_review_fallback",
+      "backend_app_institutional_whatsapp_gemini",
+      "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "backend_app_institutional_whatsapp_gemini_finish",
+      "backend_app_institutional_whatsapp_gemini_model_config",
+      "backend_app_institutional_whatsapp_gemini_projection_model_binding",
+      "backend_app_institutional_whatsapp_gemini_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_rationale_315",
+      "backend_app_institutional_whatsapp_gemini_source",
+      "backend_app_institutional_whatsapp_gemini_worker",
+      "backend_app_institutional_whatsapp_gemini_worker_init",
+      "backend_app_institutional_whatsapp_gemini_worker_once",
+      "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
+      "backend_tests_test_siie_agent_test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch"
+    ],
+    "20": [
       "backend_app_institutional_advisor_recovery",
       "backend_app_institutional_advisor_recovery_candidates",
       "backend_app_institutional_advisor_recovery_eligible",
@@ -723,7 +703,7 @@
       "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
       "backend_tests_test_advisor_recovery_test_reviewed_active_next_installment_requires_own_ready_flow"
     ],
-    "22": [
+    "21": [
       "backend_app_institutional_siie_agent_affirmative",
       "backend_app_institutional_siie_agent_agentfinance",
       "backend_app_institutional_siie_agent_agentfinance_actor",
@@ -739,23 +719,22 @@
       "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
       "backend_tests_test_siie_agent_test_worker_tool_uses_same_human_optout_account_fences_before_source_io"
     ],
-    "23": [
-      "backend_app_institutional_siie_onboarding_hint",
-      "backend_app_institutional_siie_onboarding_policy",
-      "backend_app_institutional_siie_onboarding_policy_id",
-      "backend_app_institutional_siie_onboarding_require_policy",
-      "backend_tests_test_siie_onboarding_memory",
-      "backend_tests_test_siie_onboarding_py_fixture",
-      "backend_tests_test_siie_onboarding_recovery_case",
-      "backend_tests_test_siie_onboarding_test_challenge_is_sent_only_after_read_only_source_corroboration",
-      "backend_tests_test_siie_onboarding_test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding",
-      "backend_tests_test_siie_onboarding_test_leased_work_cannot_advance_after_policy_revocation",
-      "backend_tests_test_siie_onboarding_test_policy_revision_revokes_outstanding_work",
-      "backend_tests_test_siie_onboarding_test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering",
-      "backend_tests_test_siie_onboarding_test_preparation_dispatch_rechecks_control_identity_history_and_policy",
-      "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production"
+    "22": [
+      "backend_app_institutional_financial_guidance",
+      "backend_app_institutional_financial_guidance_for_turn",
+      "backend_app_institutional_financial_guidance_normalized",
+      "backend_app_institutional_financial_guidance_rationale_1",
+      "backend_app_institutional_financial_guidance_rationale_39",
+      "backend_app_institutional_financial_guidance_rationale_99",
+      "backend_app_institutional_financial_guidance_unavailable_fallback",
+      "backend_app_institutional_siie_agent_forced_action",
+      "backend_app_institutional_siie_agent_next_voucher_request",
+      "backend_app_institutional_siie_agent_pdf_request",
+      "backend_app_institutional_siie_agent_rationale_258",
+      "backend_app_institutional_siie_agent_tool_input",
+      "backend_tests_test_siie_agent_test_voice_pdf_request_uses_only_attributable_transcript_and_cannot_choose_a_plan"
     ],
-    "24": [
+    "23": [
       "backend_tests_test_transport_service_continuity",
       "backend_tests_test_transport_service_continuity_py_parametrize",
       "backend_tests_test_transport_service_continuity_test_ad_card_uses_actual_referral_and_rejects_arbitrary_preview_hosts",
@@ -770,7 +749,7 @@
       "backend_tests_test_transport_service_continuity_test_unavailable_attachment_does_not_discard_legible_ad_context",
       "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools"
     ],
-    "25": [
+    "24": [
       "frontend_src_institution_api_operationfailure",
       "frontend_src_institution_api_usetask",
       "frontend_src_institution_missingreplies",
@@ -784,7 +763,7 @@
       "frontend_src_institution_siieidentification_test",
       "frontend_src_institution_siieidentification_test_mock"
     ],
-    "26": [
+    "25": [
       "frontend_src_institution_api_useinstitution",
       "frontend_src_institution_workspace_contacteditor",
       "frontend_src_institution_workspace_conversation",
@@ -797,6 +776,18 @@
       "frontend_src_institution_workspace_usecacheddraft",
       "frontend_src_institution_workspace_usecommand",
       "frontend_src_institution_workspace_useentity"
+    ],
+    "26": [
+      "backend_app_institutional_advisor_recovery_install",
+      "backend_app_institutional_diagnostics",
+      "backend_app_institutional_diagnostics_install",
+      "backend_app_institutional_diagnostics_projection",
+      "backend_app_institutional_diagnostics_rationale_1",
+      "backend_app_institutional_diagnostics_rationale_12",
+      "backend_app_institutional_diagnostics_read",
+      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "backend_app_institutional_reply_delivery_rationale_232",
+      "backend_app_institutional_whatsapp_gemini_schedule"
     ],
     "27": [
       "backend_app_institutional_channel_workers_workers",
@@ -811,17 +802,6 @@
       "backend_app_institutional_channel_workers_workers_stop"
     ],
     "28": [
-      "backend_app_institutional_advisor_recovery_install",
-      "backend_app_institutional_diagnostics",
-      "backend_app_institutional_diagnostics_install",
-      "backend_app_institutional_diagnostics_projection",
-      "backend_app_institutional_diagnostics_rationale_1",
-      "backend_app_institutional_diagnostics_rationale_12",
-      "backend_app_institutional_diagnostics_read",
-      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
-      "backend_app_institutional_reply_delivery_rationale_232"
-    ],
-    "29": [
       "backend_app_institutional_siie_agent_assignment_question",
       "backend_app_institutional_siie_agent_confirmation_matches",
       "backend_app_institutional_siie_agent_rationale_312",
@@ -831,6 +811,15 @@
       "backend_tests_test_siie_agent_test_real_finance_emits_once_after_bound_yes_and_rejects_unrelated_yes",
       "backend_tests_test_siie_agent_test_yes_cannot_confirm_a_different_or_unaccepted_question",
       "backend_tests_test_siie_agent_test_yes_to_same_accepted_tool_question_preserves_workflow_authority"
+    ],
+    "29": [
+      "backend_app_institutional_channel_workers",
+      "backend_app_institutional_channel_workers_lifespan",
+      "backend_app_institutional_channel_workers_rationale_1",
+      "backend_app_institutional_channel_workers_workers_start",
+      "backend_app_institutional_siie_environment_configured",
+      "backend_app_institutional_whatsapp_gemini_available",
+      "backend_app_institutional_whatsapp_gemini_configured_account"
     ],
     "30": [
       "backend_app_institutional_siie_onboarding_adopt",
@@ -842,79 +831,94 @@
       "basemodel"
     ],
     "31": [
+      "backend_app_institutional_siie_agent_explicit_mode",
+      "backend_app_institutional_siie_agent_rationale_208",
+      "backend_tests_test_siie_agent_test_explicit_financing_vocabulary",
+      "backend_tests_test_siie_agent_test_natural_cash_choices_are_unambiguous",
+      "backend_tests_test_siie_onboarding_test_financial_choice_aliases_are_explicit",
+      "backend_tests_test_siie_onboarding_test_questions_quotes_and_ambiguity_do_not_assign"
+    ],
+    "32": [
       "backend_app_institutional_siie_onboarding_edit_identification",
       "backend_app_institutional_siie_onboarding_identification_value",
       "backend_app_institutional_siie_onboarding_identificationedit",
       "backend_tests_test_siie_onboarding_test_invalid_crm_identification_never_writes_a_record",
       "backend_tests_test_siie_onboarding_test_manual_identification_is_one_encrypted_declared_value_and_cannot_replace_verified"
     ],
-    "32": [
-      "siie_preparation_0"
-    ],
     "33": [
-      "siie_preparation_1"
+      "backend_app_institutional_siie_onboarding_hint",
+      "backend_app_institutional_siie_onboarding_policy",
+      "backend_app_institutional_siie_onboarding_require_policy",
+      "backend_tests_test_siie_onboarding_test_policy_revision_revokes_outstanding_work",
+      "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production"
     ],
     "34": [
-      "siie_preparation_10"
+      "siie_preparation_0"
     ],
     "35": [
-      "siie_preparation_11"
+      "siie_preparation_1"
     ],
     "36": [
-      "siie_preparation_12"
+      "siie_preparation_10"
     ],
     "37": [
-      "siie_preparation_13"
+      "siie_preparation_11"
     ],
     "38": [
-      "siie_preparation_14"
+      "siie_preparation_12"
     ],
     "39": [
-      "siie_preparation_15"
+      "siie_preparation_13"
     ],
     "40": [
-      "siie_preparation_16"
+      "siie_preparation_14"
     ],
     "41": [
-      "siie_preparation_17"
+      "siie_preparation_15"
     ],
     "42": [
-      "siie_preparation_18"
+      "siie_preparation_16"
     ],
     "43": [
-      "siie_preparation_19"
+      "siie_preparation_17"
     ],
     "44": [
-      "siie_preparation_2"
+      "siie_preparation_18"
     ],
     "45": [
-      "siie_preparation_20"
+      "siie_preparation_19"
     ],
     "46": [
-      "siie_preparation_21"
+      "siie_preparation_2"
     ],
     "47": [
-      "siie_preparation_22"
+      "siie_preparation_20"
     ],
     "48": [
-      "siie_preparation_3"
+      "siie_preparation_21"
     ],
     "49": [
-      "siie_preparation_4"
+      "siie_preparation_22"
     ],
     "50": [
-      "siie_preparation_5"
+      "siie_preparation_3"
     ],
     "51": [
-      "siie_preparation_6"
+      "siie_preparation_4"
     ],
     "52": [
-      "siie_preparation_7"
+      "siie_preparation_5"
     ],
     "53": [
-      "siie_preparation_8"
+      "siie_preparation_6"
     ],
     "54": [
+      "siie_preparation_7"
+    ],
+    "55": [
+      "siie_preparation_8"
+    ],
+    "56": [
       "siie_preparation_9"
     ]
   },
@@ -924,35 +928,35 @@
     "2": 0.07179487179487179,
     "3": 0.11784511784511785,
     "4": 0.07184325108853411,
-    "5": 0.14015151515151514,
-    "6": 0.1010752688172043,
+    "5": 0.10338680926916222,
+    "6": 0.14015151515151514,
     "7": 0.1310344827586207,
     "8": 0.1,
     "9": 0.10507246376811594,
-    "10": 0.17894736842105263,
-    "11": 0.26900584795321636,
-    "12": 0.19607843137254902,
-    "13": 0.16339869281045752,
-    "14": 0.1323529411764706,
-    "15": 0.13970588235294118,
-    "16": 0.11764705882352941,
-    "17": 0.18333333333333332,
-    "18": 0.15833333333333333,
-    "19": 0.21666666666666667,
-    "20": 0.2,
-    "21": 0.2967032967032967,
-    "22": 0.21978021978021978,
-    "23": 0.1978021978021978,
-    "24": 0.19230769230769232,
-    "25": 0.24242424242424243,
-    "26": 0.3939393939393939,
+    "10": 0.26900584795321636,
+    "11": 0.19607843137254902,
+    "12": 0.16339869281045752,
+    "13": 0.1323529411764706,
+    "14": 0.13970588235294118,
+    "15": 0.11764705882352941,
+    "16": 0.15833333333333333,
+    "17": 0.21666666666666667,
+    "18": 0.2,
+    "19": 0.2571428571428571,
+    "20": 0.2967032967032967,
+    "21": 0.21978021978021978,
+    "22": 0.21794871794871795,
+    "23": 0.19230769230769232,
+    "24": 0.24242424242424243,
+    "25": 0.3939393939393939,
+    "26": 0.26666666666666666,
     "27": 0.24444444444444444,
-    "28": 0.3055555555555556,
-    "29": 0.3888888888888889,
+    "28": 0.3888888888888889,
+    "29": 0.38095238095238093,
     "30": 0.2857142857142857,
-    "31": 0.5,
-    "32": 1.0,
-    "33": 1.0,
+    "31": 0.3333333333333333,
+    "32": 0.5,
+    "33": 0.6,
     "34": 1.0,
     "35": 1.0,
     "36": 1.0,
@@ -973,7 +977,9 @@
     "51": 1.0,
     "52": 1.0,
     "53": 1.0,
-    "54": 1.0
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0
   },
   "labels": {
     "0": "test siie registration.py",
@@ -981,56 +987,58 @@
     "2": "siie preicfes client.py",
     "3": "HTTPException",
     "4": "test siie environment finance.py",
-    "5": "test whatsapp coexistence.py",
-    "6": "test siie onboarding.py",
+    "5": "test siie onboarding.py",
+    "6": "test whatsapp coexistence.py",
     "7": "invoke()",
     "8": "Espacio institucional",
     "9": "test siie agent.py",
-    "10": "whatsapp gemini.py",
-    "11": ".advance()",
-    "12": "siie onboarding.py",
-    "13": "test grounded social replies.py",
-    "14": "api.tsx",
-    "15": "SiiePreicfes.tsx",
-    "16": "institutionWorkspace.test.tsx",
-    "17": "unavailable fallback()",
-    "18": "reply delivery.py",
-    "19": "capture()",
-    "20": "siie agent.py",
-    "21": "candidates()",
-    "22": "AgentFinance",
-    "23": "policy id()",
-    "24": "test transport service continuity.py",
-    "25": "useTask()",
-    "26": "useInstitution()",
+    "10": ".advance()",
+    "11": "siie onboarding.py",
+    "12": "test grounded social replies.py",
+    "13": "api.tsx",
+    "14": "SiiePreicfes.tsx",
+    "15": "institutionWorkspace.test.tsx",
+    "16": "reply delivery.py",
+    "17": "capture()",
+    "18": "siie agent.py",
+    "19": "whatsapp gemini.py",
+    "20": "candidates()",
+    "21": "AgentFinance",
+    "22": "unavailable fallback()",
+    "23": "test transport service continuity.py",
+    "24": "useTask()",
+    "25": "useInstitution()",
+    "26": "diagnostics.py",
     "27": "Workers",
-    "28": "diagnostics.py",
-    "29": "confirmation matches()",
+    "28": "confirmation matches()",
+    "29": "configured()",
     "30": "Strict",
-    "31": "edit identification()",
-    "32": "SIIE TEMPORAL POLICY 20261204.md",
-    "33": "siie-temporal-policy-20261204.json",
-    "34": "PREICFES AUTOMATIC PREPARATION 20261202.md",
-    "35": "PREICFES NEW SUPPORT RECOVERY 20261202.md",
-    "36": "PREICFES FINANCED RESTART 20261202.md",
-    "37": "preicfes-financed-restart-20261202.json",
-    "38": "P26 PREICFES PRODUCTION.md",
-    "39": "preicfes-automatic-preparation-20261202.json",
-    "40": "VOICE LINKS TEXT 20261202.md",
-    "41": "voice-links-text-20261202.json",
-    "42": "PREICFES NEXT INSTALLMENT 20261202.md",
-    "43": "preicfes-next-installment-20261202.json",
-    "44": "SIIE API RECHECK 20261204.md",
-    "45": "Rinova-P25.md",
-    "46": "P25 SIIE TEAM HANDOFF.md",
-    "47": "siie-api-validation-plan-20261201.json",
-    "48": "siie-api-recheck-20261204.json",
-    "49": "PRICES AGENT ATTENTION 20261204.md",
-    "50": "prices-agent-attention-20261204.json",
-    "51": "INBOX AD NOTICES PHONE HANDOFF",
-    "52": "inbox-ad-notices-phone-handoff-20261203.json",
-    "53": "PREICFES FLEXIBLE IDENTITY 20261202.md",
-    "54": "preicfes-flexible-identity-20261202.json"
+    "31": "explicit mode()",
+    "32": "edit identification()",
+    "33": "require policy()",
+    "34": "SIIE TEMPORAL POLICY 20261204.md",
+    "35": "siie-temporal-policy-20261204.json",
+    "36": "PREICFES AUTOMATIC PREPARATION 20261202.md",
+    "37": "PREICFES NEW SUPPORT RECOVERY 20261202.md",
+    "38": "PREICFES FINANCED RESTART 20261202.md",
+    "39": "preicfes-financed-restart-20261202.json",
+    "40": "P26 PREICFES PRODUCTION.md",
+    "41": "preicfes-automatic-preparation-20261202.json",
+    "42": "VOICE LINKS TEXT 20261202.md",
+    "43": "voice-links-text-20261202.json",
+    "44": "PREICFES NEXT INSTALLMENT 20261202.md",
+    "45": "preicfes-next-installment-20261202.json",
+    "46": "SIIE API RECHECK 20261204.md",
+    "47": "Rinova-P25.md",
+    "48": "P25 SIIE TEAM HANDOFF.md",
+    "49": "siie-api-validation-plan-20261201.json",
+    "50": "siie-api-recheck-20261204.json",
+    "51": "PRICES AGENT ATTENTION 20261204.md",
+    "52": "prices-agent-attention-20261204.json",
+    "53": "INBOX AD NOTICES PHONE HANDOFF",
+    "54": "inbox-ad-notices-phone-handoff-20261203.json",
+    "55": "PREICFES FLEXIBLE IDENTITY 20261202.md",
+    "56": "preicfes-flexible-identity-20261202.json"
   },
   "gods": [
     {
@@ -1144,7 +1152,7 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `invoke()` connect `invoke()` to `siie preicfes client.py`, `HTTPException`, `test siie onboarding.py`, `unavailable fallback()`, `siie agent.py`, `AgentFinance`, `confirmation matches()`?",
+      "question": "Why does `invoke()` connect `invoke()` to `siie preicfes client.py`, `HTTPException`, `siie agent.py`, `AgentFinance`, `unavailable fallback()`, `confirmation matches()`, `explicit mode()`?",
       "why": "High betweenness centrality (0.002) - this node is a cross-community bridge."
     },
     {

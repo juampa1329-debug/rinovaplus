@@ -1,13 +1,27 @@
 {
   "version": "siie-temporal-policy-v1",
   "date": "2026-12-04",
-  "status": "implemented_tested_configuration_prepared_not_saved",
+  "status": "active_test_healthy_post_rollout_gets_verified",
   "configured_base_observed": "https://siieplus.online/SIIEWebPlusTest/",
-  "policy_prepared": {"https://siieplus.online/SIIEWebPlusTest/": "ignore_remote_clock"},
+  "policy_prepared": {
+    "https://siieplus.online/SIIEWebPlusTest/": "ignore_remote_clock"
+  },
   "permanent_while_configured": true,
   "default": "strict",
-  "omissions": ["generated_at_age_or_lead", "occurred_at_future", "hmac_timestamp_300s_window"],
-  "unchanged": ["credentials", "cryptographic_signature_original_timestamp_and_raw_body", "persistent_event_id_deduplication", "sequence_order", "date_format_and_timezone", "binding_plan_and_session_expiry", "environment_pinning"],
+  "omissions": [
+    "generated_at_age_or_lead",
+    "occurred_at_future",
+    "hmac_timestamp_300s_window"
+  ],
+  "unchanged": [
+    "credentials",
+    "cryptographic_signature_original_timestamp_and_raw_body",
+    "persistent_event_id_deduplication",
+    "sequence_order",
+    "date_format_and_timezone",
+    "binding_plan_and_session_expiry",
+    "environment_pinning"
+  ],
   "validation": {
     "focused_checks": 190,
     "regression_checks_including_postgres": 628,
@@ -22,10 +36,118 @@
     "new_local_contacts": 0,
     "new_local_send_jobs": 0,
     "ruff": true,
-    "global_suite": false
+    "global_suite": false,
+    "offline_graph_current": true
   },
-  "native_gets": [],
-  "deployment": {"status": "not_deployed"},
-  "external_writes": {"registration": 0, "assignment": 0, "issuance": 0, "payment": 0, "webhook_test_post": 0},
-  "acceptance": {"p25_operations": "22/32", "p25_global": "2/8", "p26": "0/8"}
+  "native_gets": [
+    {
+      "route": "periods",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 287.2,
+      "items": 1,
+      "generated_at": null,
+      "observed_server_utc": "2026-12-04T23:16:56.010832+00:00"
+    },
+    {
+      "route": "programs",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 239.2,
+      "items": 25,
+      "generated_at": "2026-12-05T02:16:52.3900430Z",
+      "observed_server_utc": "2026-12-04T23:16:56.250111+00:00"
+    },
+    {
+      "route": "offer",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 245.4,
+      "items": 0,
+      "generated_at": "2026-12-05T02:16:52.6293788Z",
+      "observed_server_utc": "2026-12-04T23:16:56.495742+00:00"
+    }
+  ],
+  "deployment": {
+    "status": "Finished_Success_healthy",
+    "commit": "0f88790f",
+    "deployment": "ktcwmjuyqidf5vyvtkzevlqk",
+    "processes_restarted": true,
+    "healthy_utc": "2026-12-04T23:15:11Z",
+    "rollout_utc": "2026-12-04T23:15:18Z",
+    "health_scope": "postgres_deployment",
+    "health_exit_code": 0
+  },
+  "external_writes": {
+    "registration": 0,
+    "assignment": 0,
+    "issuance": 0,
+    "payment": 0,
+    "webhook_test_post": 0
+  },
+  "acceptance": {
+    "p25_operations": "22/32",
+    "p25_global": "2/8",
+    "p26": "0/8"
+  },
+  "configured_policy": {
+    "https://siieplus.online/SIIEWebPlusTest/": "ignore_remote_clock"
+  },
+  "configuration": {
+    "saved": true,
+    "runtime": true,
+    "buildtime": false,
+    "literal": true,
+    "credentials_modified": false
+  },
+  "runtime": {
+    "container": "nwbyrdvtsfclmm6zyffjqjqp-20261204T231055",
+    "base": "https://siieplus.online/SIIEWebPlusTest/",
+    "mode": "ignore_remote_clock",
+    "api_status_mode": "ignore_remote_clock",
+    "auth_mode": "shared_token",
+    "credential_configured": true,
+    "unlisted_production_mode": "strict",
+    "policy_source_sha256": "26079399491f29901239d144708862161e78c0c8b0073e4716ab7bdabd7981f2"
+  },
+  "installed_isolated_validation": {
+    "observed_utc": "2026-12-04T23:14:14Z",
+    "future_metadata_and_occurrence_days": 900,
+    "future_accepted": true,
+    "dates_unchanged": true,
+    "expired_finance_rejected": true,
+    "current_token_valid_accepted": true,
+    "current_token_incorrect_rejected": true,
+    "hmac_original_bytes_one_year_skew_accepted": true,
+    "incorrect_hmac_body_timestamp_rejected_cases": 3,
+    "webhook_ingress_called": false
+  },
+  "native_gets_before_health": [
+    {
+      "route": "periods",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 2649.2,
+      "items": 1,
+      "generated_at": null
+    },
+    {
+      "route": "programs",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 300.8,
+      "items": 25,
+      "generated_at": "2026-12-05T02:14:13.4261247Z"
+    },
+    {
+      "route": "offer",
+      "accepted": true,
+      "read_only": true,
+      "duration_ms": 301.2,
+      "items": 0,
+      "generated_at": "2026-12-05T02:14:13.7386190Z"
+    }
+  ],
+  "diagnostic_external_get_count": 6,
+  "post_rollout_external_get_count": 3
 }

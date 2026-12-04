@@ -43,8 +43,8 @@
       "kind": "semantic"
     },
     "artifacts/live/siie-temporal-policy-20261204.json": {
-      "sha256": "279f3da759550862ff6384eab8fc371ac476c46e6bdb257fad27311ed6f03193",
-      "lines": 31,
+      "sha256": "4709fba344c234b93e87bd6818f8aaeaa87bd22f6a6d93a9627691d0de4243ab",
+      "lines": 153,
       "kind": "semantic"
     },
     "artifacts/live/voice-links-text-20261202.json": {
@@ -233,7 +233,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "3469ebf73f04d626c759d7528d1780c4c14183bd6da87a316b5637d7424494c5",
+      "sha256": "e57d2189499e0dd3848c8dd8d7a62d6763010e52a7a99a719acb639267055505",
       "lines": 283,
       "kind": "semantic"
     },
@@ -273,13 +273,13 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_API_RECHECK_20261204.md": {
-      "sha256": "46a3ce7b60142a65740b8e4b0ec7c4977d8e701af99c4938c1d891968da15cf2",
+      "sha256": "211896b239b6fd70bb86e2333b96c6077b92a44ec859ce3511a68d6e4d0c4501",
       "lines": 53,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md": {
-      "sha256": "95f6b65dc364c2f9a279f26e034439b614fa95c944b36533e62b5ee2c52ddb07",
-      "lines": 61,
+      "sha256": "958fea8f45216f00d5c35037abd5c0f226bbf74a1f1b58ef5b5c8f782b200f1e",
+      "lines": 69,
       "kind": "semantic"
     },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
@@ -293,7 +293,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "4e9cef7c44450a79f3ef5ad00f381f802bfdfe5ef01ccc27b6399536724b7bbd",
+      "sha256": "b23e016f17c94d7fc49eef4d0530a00ecc043512db5f7ceda553c354e7d1a918",
       "lines": 263,
       "kind": "build_input"
     },
@@ -384,7 +384,7 @@
     "raw_edges": 2513,
     "nodes": 807,
     "edges": 1950,
-    "communities": 55
+    "communities": 57
   },
   "integrity_counts": {
     "excluded_dangling_edges": 551,
@@ -398,7 +398,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "a547b2d9b8516e7ab4b92a7e9cc10c9e2b2ccc603a5ce06776b0fd198f16f223",
+  "input_fingerprint": "32855d5b7ba39986a4d6f071be138daaaedc513f058feff732b8d7ce44981b15",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -535,12 +535,12 @@
       ]
     }
   ],
-  "graph_sha256": "6f37a26498bdaa7dd17b12c43907c66eaee0d36ceb6a7a53d1451b6596f73ce8",
+  "graph_sha256": "050d9f536713051906dad2fb1e4c9c807a785262dc6621c31ec502d9df74c5cc",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "458906d49b593d2d41dc483648acf0130180c201c98827f327fb13affc7dc40a"
+  "query_sha256": "a427ee115a21ebe70bf12cb86103323af7faf436e3967318c8059ee43c3b89d2"
 }

@@ -1,4 +1,4 @@
-> Actualización del titular (4 de diciembre): no corregir ni compensar el reloj de SIIE. La política por ambiente `ignore_remote_clock` sustituye la recomendación anterior de sincronizarlo. Código f7fa56e4 probado; activación pendiente de confirmación puntual en Coolify. Formato y zona siguen obligatorios; Beca/codificación es un pendiente independiente. Véase [política vigente](SIIE_TEMPORAL_POLICY_20261204.md). El texto siguiente conserva evidencia histórica y no es una instrucción nueva para alterar el reloj.
+> Actualización vigente (4 de diciembre): no corregir ni compensar el reloj de SIIE. `ignore_remote_clock` está activo exclusivamente para SIIE Test mediante URL exacta, con redeploy saludable y GET posteriores aceptados. Sustituye la recomendación histórica de sincronizar el reloj. Formato/zona, autenticación, firma, deduplicación y vencimientos siguen obligatorios; Beca/codificación es independiente. Véase [política activa y comprobaciones](SIIE_TEMPORAL_POLICY_20261204.md). El texto siguiente conserva evidencia histórica y no es una instrucción nueva para alterar el reloj.
 
 # P25 · Reensayo de correcciones SIIE Test — 4 de diciembre de 2026
 
