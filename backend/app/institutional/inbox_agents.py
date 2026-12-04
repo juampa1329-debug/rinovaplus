@@ -15,17 +15,42 @@ def filter_membership(c, settings, agent):
     # Nesting it in the listing's count/page predicate lets PostgreSQL repeat the
     # JSON/queue joins for every candidate and exceeded the native 8s deadline.
     # A single bound JSON array also avoids SQL Server's 2100-parameter ceiling.
-    materialized = " MATERIALIZED" if getattr(c, "dialect", None) == "postgresql" else ""
-    matches = db.rows(c,
-        "WITH base AS" + materialized + " (SELECT e.ConversationId,e.AgentId,"
+    if getattr(c, "dialect", None) == "postgresql":
+        # PostgreSQL's compatibility JSON_VALUE expands a safe cast into many
+        # parses of a large ResultMetadata document. Select the last accepted
+        # generation first, then inspect that one document per conversation.
+        sql = (
+            "WITH base AS MATERIALIZED (SELECT DISTINCT ON (m.ConversationId) m.ConversationId,op.ResultMetadata "
+            "FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+            "AND r.InstitutionId=? AND r.ActorKind='bot' JOIN crm_channels2.SendJob j "
+            "ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId AND j.MessageId=m.MessageId "
+            "AND j.State IN('accepted','sent','delivered','read') JOIN crm_channels2.ProviderOperation op "
+            "ON op.OperationId=CASE WHEN pg_input_is_valid(j.Payload::jsonb->>'automationId','uuid') "
+            "THEN (j.Payload::jsonb->>'automationId')::uuid END "
+            "AND op.InstitutionId=j.InstitutionId AND op.IntegrationId=j.IntegrationId "
+            "WHERE m.Direction='outgoing' AND op.Action='whatsapp_gemini_intro' "
+            "AND op.ActorRef='system:gemini-whatsapp' AND op.Status='confirmed' "
+            "ORDER BY m.ConversationId,m.Sequence DESC,op.OperationId DESC) "
+            "SELECT v.ConversationId FROM crm.Conversation v "
+            "LEFT JOIN crm_agents.Assignment ma ON ma.ConversationId=v.ConversationId "
+            "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId "
+            "LEFT JOIN base latest ON latest.ConversationId=v.ConversationId "
+            "WHERE (ma.Mode='manual' AND ia.AiAgentId=?) OR "
+            "((ma.Mode IS NULL OR ma.Mode<>'manual') "
+            "AND lower(latest.ResultMetadata::jsonb#>>'{modelBinding,agent}')=?)"
+        )
+    else:
+        sql = (
+        "WITH base AS (SELECT e.ConversationId,e.AgentId,"
         "ROW_NUMBER() OVER(PARTITION BY e.ConversationId ORDER BY e.Sequence DESC,e.RequestId DESC) AS rn "
         "FROM (" + executions() + ") e) SELECT v.ConversationId FROM crm.Conversation v "
         "LEFT JOIN crm_agents.Assignment ma ON ma.ConversationId=v.ConversationId "
         "LEFT JOIN crm_inbox.Assignment ia ON ia.ConversationId=v.ConversationId "
         "LEFT JOIN base latest ON latest.ConversationId=v.ConversationId AND latest.rn=1 "
         "WHERE (ma.Mode='manual' AND ia.AiAgentId=?) OR "
-        "((ma.Mode IS NULL OR ma.Mode<>'manual') AND latest.AgentId=?)",
-        db.institution(settings), agent, agent)
+        "((ma.Mode IS NULL OR ma.Mode<>'manual') AND latest.AgentId=?)"
+        )
+    matches = db.rows(c, sql, db.institution(settings), agent, agent)
     ids = sorted({str(row["ConversationId"]).lower() for row in matches})
     return (
         "v.ConversationId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))",
@@ -47,8 +72,7 @@ def executions():
         "JOIN crm_channels2.ProviderOperation op ON op.OperationId=TRY_CONVERT(uniqueidentifier,JSON_VALUE(j.Payload,'$.automationId')) "
         "AND op.InstitutionId=j.InstitutionId "
         "AND op.IntegrationId=j.IntegrationId WHERE m.Direction='outgoing' "
-        "AND op.Action='whatsapp_gemini_intro' AND op.ActorRef='system:gemini-whatsapp' AND op.Status='confirmed' "
-        "AND TRY_CONVERT(uniqueidentifier,JSON_VALUE(op.ResultMetadata,'$.modelBinding.agent')) IS NOT NULL"
+        "AND op.Action='whatsapp_gemini_intro' AND op.ActorRef='system:gemini-whatsapp' AND op.Status='confirmed'"
     )
 
 

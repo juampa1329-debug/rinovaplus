@@ -50,12 +50,20 @@ def test_agent_filter_materializes_once_before_count_without_parameter_explosion
         if dialect=="postgresql":
             parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
             assert sql.startswith("WITH base AS MATERIALIZED")
+            before, after = sql.split(") SELECT v.ConversationId", 1)
+            assert "DISTINCT ON (m.ConversationId)" in before
+            assert "m.Sequence DESC,op.OperationId DESC" in before
+            assert "#>>'{modelBinding,agent}'" in after
+            assert "#>>'{modelBinding,agent}'" not in before
+            assert "JSON_VALUE" not in sql
+            assert "pg_input_is_valid(j.Payload::jsonb->>'automationId','uuid')" in sql
         else:
             assert "MATERIALIZED" not in sql
+            assert "latest.rn=1" in sql and "e.Sequence DESC,e.RequestId DESC" in sql
+            assert "JSON_VALUE(j.Payload,'$.automationId')" in sql
         assert "ma.Mode='manual' AND ia.AiAgentId=?" in sql
-        assert "(ma.Mode IS NULL OR ma.Mode<>'manual') AND latest.AgentId=?" in sql
-        assert "latest.rn=1" in sql and "e.Sequence DESC,e.RequestId DESC" in sql
-        assert "JSON_VALUE(j.Payload,'$.automationId')" in sql and "r.MessageId=m.MessageId" in sql
+        assert "(ma.Mode IS NULL OR ma.Mode<>'manual')" in sql
+        assert "r.MessageId=m.MessageId" in sql
         assert "op.OperationId=j.OperationId" not in sql
         assert "$.conversation" not in sql and "crm_agents.Execution" not in sql
         return [{"ConversationId":i} for i in ids+ids[:1]]
