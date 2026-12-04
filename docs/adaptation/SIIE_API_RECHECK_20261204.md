@@ -1,3 +1,5 @@
+> Actualización del titular (4 de diciembre): no corregir ni compensar el reloj de SIIE. La política por ambiente `ignore_remote_clock` sustituye la recomendación anterior de sincronizarlo. Código f7fa56e4 probado; activación pendiente de confirmación puntual en Coolify. Formato y zona siguen obligatorios; Beca/codificación es un pendiente independiente. Véase [política vigente](SIIE_TEMPORAL_POLICY_20261204.md). El texto siguiente conserva evidencia histórica y no es una instrucción nueva para alterar el reloj.
+
 # P25 · Reensayo de correcciones SIIE Test — 4 de diciembre de 2026
 
 Reensayo desde RinovaPlus contra `https://siieplus.online/SIIEWebPlusTest/`, con la clave ya configurada. Se consultó también el formulario público del mismo entorno. **Sólo lecturas externas; cero nuevas inscripciones, asignaciones, emisiones, mensajes, pagos o llamadas Moodle.** Escrituras de Test y gestión de IA del piloto permanecieron desactivadas; pasarela apagada. No se copiaron ofertas al catálogo local ni se cambiaron las fichas comerciales.

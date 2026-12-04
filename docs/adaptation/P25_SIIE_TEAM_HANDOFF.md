@@ -1,3 +1,5 @@
+> Actualización del titular (4 de diciembre): no corregir ni compensar el reloj de SIIE. La política por ambiente `ignore_remote_clock` sustituye la recomendación anterior de sincronizarlo. Código f7fa56e4 probado; activación pendiente de confirmación puntual en Coolify. Formato y zona siguen obligatorios; Beca/codificación es un pendiente independiente. Véase [política vigente](SIIE_TEMPORAL_POLICY_20261204.md). El texto siguiente conserva evidencia histórica y no es una instrucción nueva para alterar el reloj.
+
 # P25 · Informe de pruebas y pendientes para el equipo SIIE
 
 > Aclaración 4 de diciembre: webhook por shared_token conservado; no se solicita sincronizar el reloj para autenticar. Los dos pendientes de origen y el texto actualizado están en SIIE_API_RECHECK_20261204.md, apartado «Aclaración del titular». generated_at es metadato comercial.

@@ -42,6 +42,11 @@
       "lines": 883,
       "kind": "semantic"
     },
+    "artifacts/live/siie-temporal-policy-20261204.json": {
+      "sha256": "279f3da759550862ff6384eab8fc371ac476c46e6bdb257fad27311ed6f03193",
+      "lines": 31,
+      "kind": "semantic"
+    },
     "artifacts/live/voice-links-text-20261202.json": {
       "sha256": "bb32062927726371454d830580254df6659e7b46dcf8cf0e024f81a201404d5c",
       "lines": 39,
@@ -77,9 +82,19 @@
       "lines": 768,
       "kind": "code"
     },
+    "backend/app/institutional/siie_api.py": {
+      "sha256": "c04330575aa628582a30d0f64dc73e115f0b76b2651df8379f305a1d31ce0847",
+      "lines": 457,
+      "kind": "code"
+    },
     "backend/app/institutional/siie_classification.py": {
       "sha256": "0f814bca9422dc2cd21c528167563e13444716d7d492947ae2d929e786b1c718",
       "lines": 81,
+      "kind": "code"
+    },
+    "backend/app/institutional/siie_environment.py": {
+      "sha256": "d615bb9aa95541f72ff849ef884b5cc737884b9f752bc165d1ffea2d4f954d99",
+      "lines": 70,
       "kind": "code"
     },
     "backend/app/institutional/siie_identity.py": {
@@ -107,9 +122,14 @@
       "lines": 194,
       "kind": "code"
     },
+    "backend/app/institutional/siie_temporal.py": {
+      "sha256": "26079399491f29901239d144708862161e78c0c8b0073e4716ab7bdabd7981f2",
+      "lines": 54,
+      "kind": "code"
+    },
     "backend/app/institutional/siie_webhook.py": {
-      "sha256": "58071cca941294e8f856f3b28d9bf97f4cf1f22a9c91c4ff4f396b1254767dcb",
-      "lines": 550,
+      "sha256": "1474c8acc3d3928b5d12d07cda65cfffef605a4e9eccd98a2680d312ff04f9c2",
+      "lines": 557,
       "kind": "code"
     },
     "backend/app/institutional/voice_audio.py": {
@@ -172,6 +192,21 @@
       "lines": 662,
       "kind": "code"
     },
+    "backend/tests/test_siie_registration.py": {
+      "sha256": "940e45743960e88774066e1d9d306da2abd1b19c12763ece89dd00858820a3e4",
+      "lines": 1374,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_temporal.py": {
+      "sha256": "6db0a4f53acf7b9cfbdc746c2949e47c8800eaad1e06acbab516a429878975eb",
+      "lines": 136,
+      "kind": "code"
+    },
+    "backend/tests/test_siie_temporal_postgres.py": {
+      "sha256": "d02e69fe21d2be0b2c219f212c3eb4b046e25cbc59b4695cb3a3fbf0e903658c",
+      "lines": 56,
+      "kind": "code"
+    },
     "backend/tests/test_transport_service_continuity.py": {
       "sha256": "81bb0a9075b34aa65f12980bf75c4045f6d4931827cdc47993f440ba97cd5444",
       "lines": 143,
@@ -198,8 +233,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-      "sha256": "bdc38be2ea4fa1e0c6cb9c91433f1798de731be18fc8438a743f7383dfa61f6d",
-      "lines": 281,
+      "sha256": "3469ebf73f04d626c759d7528d1780c4c14183bd6da87a316b5637d7424494c5",
+      "lines": 283,
       "kind": "semantic"
     },
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
@@ -238,8 +273,13 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_API_RECHECK_20261204.md": {
-      "sha256": "c0ff1e20c9129e87599670c487f7b7050eccbe7f34008608afc5dea3f4571701",
-      "lines": 51,
+      "sha256": "46a3ce7b60142a65740b8e4b0ec7c4977d8e701af99c4938c1d891968da15cf2",
+      "lines": 53,
+      "kind": "semantic"
+    },
+    "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md": {
+      "sha256": "95f6b65dc364c2f9a279f26e034439b614fa95c944b36533e62b5ee2c52ddb07",
+      "lines": 61,
       "kind": "semantic"
     },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
@@ -253,8 +293,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "6d40103e3f25c653a263fd2067c8b9d61ac9e9443f5000ad848c5646ee562648",
-      "lines": 241,
+      "sha256": "4e9cef7c44450a79f3ef5ad00f381f802bfdfe5ef01ccc27b6399536724b7bbd",
+      "lines": 263,
       "kind": "build_input"
     },
     "frontend/src/institution/MissingReplies.tsx": {
@@ -305,6 +345,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
+    "artifacts/live/siie-temporal-policy-20261204.json",
     "docs/adaptation/SIIE_API_RECHECK_20261204.md",
     "artifacts/live/siie-api-recheck-20261204.json",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
@@ -332,31 +374,31 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 21,
-    "code_sources": 37,
-    "semantic_nodes": 21,
+    "semantic_sources": 23,
+    "code_sources": 43,
+    "semantic_nodes": 23,
     "semantic_edges": 0,
-    "ast_nodes": 679,
-    "ast_edges": 2143,
+    "ast_nodes": 784,
+    "ast_edges": 2513,
     "literal_code_references": 0,
-    "raw_edges": 2143,
-    "nodes": 700,
-    "edges": 1645,
-    "communities": 44
+    "raw_edges": 2513,
+    "nodes": 807,
+    "edges": 1950,
+    "communities": 55
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 486,
+    "excluded_dangling_edges": 551,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 162,
-      "imports_from": 324
+      "imports": 189,
+      "imports_from": 362
     },
     "duplicate_pair_groups": 9,
     "compacted_parallel_edges": 11,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "21cbbc45f38032a5b42755f9d832cba9b7acc082e40bd387c9f5aa476629dddf",
+  "input_fingerprint": "a547b2d9b8516e7ab4b92a7e9cc10c9e2b2ccc603a5ce06776b0fd198f16f223",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -493,12 +535,12 @@
       ]
     }
   ],
-  "graph_sha256": "e9d005be9b3c9cf459f7b5a163fd10cfabd4579ce54cf04e454b204e1ab89b42",
+  "graph_sha256": "6f37a26498bdaa7dd17b12c43907c66eaee0d36ceb6a7a53d1451b6596f73ce8",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "d6d1d8d9c1c679f1169281b7e3711401c9dcf4efe2819b09c06fa9a7e879cdc7"
+  "query_sha256": "458906d49b593d2d41dc483648acf0130180c201c98827f327fb13affc7dc40a"
 }

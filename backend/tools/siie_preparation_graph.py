@@ -6,6 +6,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
+    "artifacts/live/siie-temporal-policy-20261204.json",
     "docs/adaptation/SIIE_API_RECHECK_20261204.md",
     "artifacts/live/siie-api-recheck-20261204.json",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
@@ -29,6 +31,12 @@ DOCUMENTS = (
     "artifacts/live/siie-api-validation-plan-20261201.json",
 )
 CODE = (
+    "backend/app/institutional/siie_api.py",
+    "backend/app/institutional/siie_environment.py",
+    "backend/tests/test_siie_registration.py",
+    "backend/app/institutional/siie_temporal.py",
+    "backend/tests/test_siie_temporal.py",
+    "backend/tests/test_siie_temporal_postgres.py",
     "backend/tests/test_advisor_recovery.py",
     "frontend/src/institution/MissingReplies.tsx",
     "backend/app/institutional/advisor_recovery.py",
