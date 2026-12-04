@@ -55,9 +55,14 @@ def origin(c, settings, conversation, history):
     incoming = next((m for m in reversed(history) if m["Direction"] == "incoming" and contextual_entry(m["Body"])), None)
     if not incoming:
         return None
-    row = db.one(c,
-        "SELECT TOP(1) m.MessageId,m.Sequence,e.Payload,r.Snapshot,b.CampaignId,b.Name "
-        "FROM crm.Message m JOIN crm_channels2.ExternalMessage x ON x.MessageId=m.MessageId "
+    postgres = getattr(settings, "postgres_profile", False)
+    query = (
+        ("WITH base AS MATERIALIZED (SELECT MessageId,ConversationId,Sequence FROM crm.Message "
+         "WHERE ConversationId=? AND MessageId=? AND Direction='incoming') " if postgres else "")
+        + ("SELECT " if postgres else "SELECT TOP(1) ")
+        + "m.MessageId,m.Sequence,e.Payload,r.Snapshot,b.CampaignId,b.Name FROM "
+        + ("base" if postgres else "crm.Message") + " m "
+        "JOIN crm_channels2.ExternalMessage x ON x.MessageId=m.MessageId "
         "JOIN crm_channels2.MessageRoute ir ON ir.InstitutionId=x.InstitutionId "
         "AND ir.IntegrationId=x.IntegrationId AND ir.MessageId=m.MessageId "
         "JOIN crm_channels2.WebhookEvent e ON e.InstitutionId=x.InstitutionId AND e.IntegrationId=x.IntegrationId "
@@ -72,10 +77,19 @@ def origin(c, settings, conversation, history):
         "AND r.IdentityId=ir.IdentityId AND r.CurrentQueueId=q.QueueId "
         "JOIN crm_broadcast7.Campaign b ON b.InstitutionId=r.InstitutionId AND b.CampaignId=r.CampaignId "
         "AND b.IntegrationId=q.IntegrationId "
-        "WHERE x.InstitutionId=? AND m.ConversationId=? AND m.MessageId=? AND m.Direction='incoming' "
-        "AND q.ExternalId IS NOT NULL AND q.State IN('accepted','sent','delivered','read') "
-        "ORDER BY om.Sequence DESC,e.CreatedAt DESC",
-        db.institution(settings), conversation, incoming["MessageId"])
+        "WHERE x.InstitutionId=? "
+        + ("" if postgres else "AND m.ConversationId=? AND m.MessageId=? AND m.Direction='incoming' ")
+        + "AND q.ExternalId IS NOT NULL AND q.State IN('accepted','sent','delivered','read') "
+        "ORDER BY om.Sequence DESC,e.CreatedAt DESC"
+        + (" OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY" if postgres else "")
+    )
+    args = (db.institution(settings), conversation, incoming["MessageId"])
+    if postgres:
+        # The exact incoming message is already authoritative. Materialize it
+        # before joining receipt history, retaining all account/recipient/context
+        # checks and the ordering that selects the accepted original campaign.
+        args = (conversation, incoming["MessageId"], args[0])
+    row = db.one(c, query, *args)
     if not row:
         return None
     from app.institutional.channel_events import whatsapp_reply_text

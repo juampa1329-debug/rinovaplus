@@ -172,12 +172,25 @@ def frontier(c, s, doc, after=None):
     """Keyset scan; wrap to revisit late receipts. Cursor carries no authority."""
     conditions = doc.get("entry_conditions", {})
     args = [institution(s), doc["integration_id"]]
+    postgres = bool(getattr(s, "postgres_profile", False) and after)
+    scope = "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.State IN('sent','delivered','read') "
+    keyset = "AND (q.CreatedAt>? OR (q.CreatedAt=? AND q.QueueId>?)) " if after else ""
+    # Only cursor pages had this measured regression; keep the first-page plan.
+    # Preserve every qualifying candidate (no early TOP), without repeating the
+    # send-history range for each identity in the PostgreSQL join plan.
+    prefix = ""
+    if postgres:
+        prefix = ("WITH base AS MATERIALIZED (SELECT q.InstitutionId,q.IntegrationId,q.QueueId,"
+                  "q.IdentityId,q.State,q.CreatedAt FROM crm_channels2.SendJob q " + scope + keyset + ") ")
+        if after:
+            args.extend([after[0], after[0], after[1]])
     sql = (
-        "SELECT TOP(24) q.QueueId,q.CreatedAt FROM crm_channels2.SendJob q "
+        prefix + ("SELECT " if postgres else "SELECT TOP(24) ")
+        + "q.QueueId,q.CreatedAt FROM " + ("base" if postgres else "crm_channels2.SendJob") + " q "
         "JOIN crm_channels2.ExternalIdentity i ON i.InstitutionId=q.InstitutionId AND i.IdentityId=q.IdentityId "
         "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
         "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
-        "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.State IN('sent','delivered','read') "
+        + ("WHERE 1=1 " if postgres else scope)
     )
     for key, positive in (("program_ids", True), ("excluded_program_ids", False)):
         if conditions.get(key):
@@ -202,10 +215,12 @@ def frontier(c, s, doc, after=None):
             "WHERE newer_grant.InstitutionId=cg.InstitutionId AND newer_grant.IdentityId=cg.IdentityId "
             "AND newer_grant.VersionNo>cg.VersionNo)) "
         ) + delivery_sql()
-    if after:
-        sql += "AND (q.CreatedAt>? OR (q.CreatedAt=? AND q.QueueId>?)) "
+    if after and not postgres:
+        sql += keyset
         args.extend([after[0], after[0], after[1]])
     sql += "ORDER BY q.CreatedAt,q.QueueId"
+    if postgres:
+        sql += " OFFSET 0 ROWS FETCH NEXT 24 ROWS ONLY"
     return rows(c, sql, *args)
 
 
