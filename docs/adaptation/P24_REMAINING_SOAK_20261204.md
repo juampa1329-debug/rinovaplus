@@ -1,6 +1,6 @@
 # P24 · Consultas restantes y carga prolongada — 4 de diciembre de 2026
 
-Segundo lote aprobado localmente; publicación y aceptación nativa pendientes. El primer lote 2988d091 ya quedó saludable a las 19:41:38 UTC y terminó rollout a las 19:41:46 UTC. P24 sigue parcialmente implementada y con aceptación global 0/6: faltan mediciones de campo y objetivos representativos acordados con Admisiones. P25 22/32 y 2/8; P26 0/8 conservados.
+Runtime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. El primer lote 2988d091 ya quedó saludable a las 19:41:38 UTC y terminó rollout a las 19:41:46 UTC. P24 sigue parcialmente implementada y con aceptación global 0/6: faltan mediciones de campo y objetivos representativos acordados con Admisiones. P25 22/32 y 2/8; P26 0/8 conservados.
 
 ## Resultado medido
 
@@ -16,6 +16,8 @@ Son medianas de operaciones controladas, no percentiles HTTP ni tiempos de rende
 El primer despliegue permitió encontrar una firma distinta del CRM:53fae63171ad. Con q vacío se recorrían contactos canónicos y sus hermanos para demostrar que existía el contacto que ya estaba unido. Omitir exclusivamente ese predicado tautológico produjo2214,096→99,615;2218,889→102,172;2222,464→100,817 ms. Con búsqueda no vacía conserva los cruces con canónico/alias/teléfono. Materializar la página del CRM antes de enriquecerla apenas reducía2286→2159 ms: se descartó esa variante. Desactivar JIT tampoco resolvía la frontera de2s; no se cambió configuración global por esas hipótesis.
 
 Los avisos con stage=commit miden la transacción completa hasta ese punto, no sólo COMMIT. Tras el primer lote persistían transacciones de1–2s aunque su mayor sentencia fuera de140–150ms. Un perfil de preparación pura mostró55consultas y cuatro lecturas de ediciones que sumaban unos307ms. Reutilizar sólo ausencias durante esa preparación dio955,52→691,24;842,91→673,92;781,03→674,35 ms, con fingerprint igual. No se ejecutaron inferencia, reserva, envío ni trámites; se bloquearon conexiones de proveedores dentro del proceso diagnóstico, sin modificar procesos del servidor.
+
+En el runtime f52a5a2c ya instalado se contrastó otra fuente elegible, sin proveedores ni escrituras:636,95→390,02;426,56→355,27;429,34→373,05 ms. Medianas429,34→373,05 ms;60→57 consultas y fingerprint idéntico en cada pareja. Es otro contexto: no se compara directamente su tiempo absoluto con el prototipo anterior de55consultas.
 
 ## Cambios y controles conservados
 
@@ -55,7 +57,13 @@ Sesiones y claves sintéticas quedan ignoradas en .local, no en Git. La herramie
 
 ## Publicación, recorrido nativo y pendientes
 
-Segundo lote aprobado localmente; publicación y aceptación nativa pendientes. En el primer lote se verificaron Inbox1259conversaciones/941sinleer (WhatsApp910/Messenger14/Instagram17), segunda página25filas y regreso; búsquedaSoporte8; PRE-ICFES+Humano1 y+IA0, manteniendo contador global941. CRM4557, búsquedaPatry1. Filtros restaurados; sin abrir, editar ni enviar chats; consola sin errores. Los recuentos son de ese momento, no constantes institucionales.
+Runtime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. En el primer lote se verificaron Inbox1259conversaciones/941sinleer (WhatsApp910/Messenger14/Instagram17), segunda página25filas y regreso; búsquedaSoporte8; PRE-ICFES+Humano1 y+IA0, manteniendo contador global941. CRM4557, búsquedaPatry1. Filtros restaurados; sin abrir, editar ni enviar chats; consola sin errores. Los recuentos son de ese momento, no constantes institucionales.
+
+Después del segundo rollout se observaron Inbox1272conversaciones/951sinleer (920WhatsApp,14Messenger,17Instagram), CRM4565 y búsquedaPatry1. Paginación a2y regreso a1con25filas, búsqueda vaciada y selección de hilo vacía; consola sin errores. No se abrió, editó ni envió ningún chat para esta aceptación.
+
+En los registros del contenedor nuevo, durante su arranque y antes de healthy, siguen visibles:20:36:56UTC frontera primera página f10df6e528d0/758ms dentro de1260ms totales;20:39:13UTC una transacción escritora de1618ms cuya mayor sentencia de origen fue152ms. No son percentiles de operación estable después del rollout. Esa composición y las primeras páginas quedan para medición posterior; no se presenta el CTE del cursor como solución de toda transacción.
+
+También apareció un único aviso nginx de conexión al upstream rechazada a20:36:31UTC, un segundo antes de startup complete, para una petición de webhook. No se transcriben ruta sensible ni payload. La muestra no acredita pérdida de mensajes: falta correlacionar recibo/reintento y arranque/proxy, sin reenviar escrituras inciertas. El build conserva una advertencia histórica por ARG SIIE_CATALOG_API_TOKEN; no se cambiaron variables, claves o configuración de build en P24.
 
 Reversión: revert del commit de runtime en trabajo/deploy y redeploy, sin reset/force-push ni cambios de datos. No hay migración o índice que revertir. Main permanece intacta. Grafos offline de procedencia separados de memoria CRM.
 

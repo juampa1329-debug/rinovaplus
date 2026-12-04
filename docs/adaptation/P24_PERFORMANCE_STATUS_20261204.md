@@ -34,6 +34,19 @@ La prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos
 - [Página acotada y recuperación de errores](INBOX_PAGE_TIMEOUT_20261128.md).
 - [Comprobaciones del 4 de diciembre y límites](PRICES_AGENT_ATTENTION_20261204.md).
 
-## Siguiente corte tras conteos y carga concurrente
+## Continuación: consultas restantes y carga HTTP prolongada
 
-La nueva consulta ya está comprobada en el contenedor instalado (23–30ms no leídos;187–214ms elegibilidad en lectura controlada). Bajo tráfico, elegibilidad682ms/transacción1337ms; persisten otra frontera SQL2104ms y transacciones origin:58 de1094–1230ms. La aceptación global no se cierra con una sola ventana. Próximo trabajo: correlación por petición y mediciones frías/calientes, costo restante de frontera/origen/CRM y prueba prolongada con usuarios reales. La carga aislada hasta20usuarios ya se hizo, conservando permisos y900Humanos; no está pendiente ese ensayo específico.
+Segundo lote aprobado localmente; publicación y aceptación nativa pendientes. 2988d091 saludable19:41:38UTC/rollout19:41:46; Inbox, filtros, páginas yCRM nativos comprobados. Frontera1978→84ms, origen302→32ms, CRMsin búsqueda2219→101ms en parejas SQL nativas iguales. Preparación pura843→674ms/fingerprintigual; no es tiempo HTTP ni envío.
+
+628pruebas focalizadas pasan; no suiteglobal.20sesiones durante5+10+10minutos, 15000GET porHTTP/TCP local/Uvicorn/PGreal, ceroerrores,900Humanos/900sinleer/0SendJob yconexionesruntime0 conservados. La última ventana incluye CRMsin filtros. Sin cambios de límites, autenticación o idempotencia. [Informe y condiciones](P24_REMAINING_SOAK_20261204.md).
+
+P24 global0/6 sigue abierta por mediciones frías/calientes de campo y correlación por petición, composición/refrescos y métricas de cola/modelo/canal. Estas consultas y carga aislada prolongada ya tienen evidencia; no se extrapola a TLS/proxy/render o capacidad máxima de Producción. Main/P25/P26 conservados.
+## Continuación: consultas restantes y carga HTTP prolongada
+
+Runtime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. 2988d091 saludable19:41:38UTC/rollout19:41:46; Inbox, filtros, páginas yCRM nativos comprobados. Frontera1978→84ms, origen302→32ms, CRMsin búsqueda2219→101ms en parejas SQL nativas iguales. Preparación pura843→674ms/fingerprintigual; no es tiempo HTTP ni envío.
+
+628pruebas focalizadas pasan; no suiteglobal.20sesiones durante5+10+10minutos, 15000GET porHTTP/TCP local/Uvicorn/PGreal, ceroerrores,900Humanos/900sinleer/0SendJob yconexionesruntime0 conservados. La última ventana incluye CRMsin filtros. Sin cambios de límites, autenticación o idempotencia. [Informe y condiciones](P24_REMAINING_SOAK_20261204.md).
+
+P24 global0/6 sigue abierta por mediciones frías/calientes de campo y correlación por petición, composición/refrescos y métricas de cola/modelo/canal. Estas consultas y carga aislada prolongada ya tienen evidencia; no se extrapola a TLS/proxy/render o capacidad máxima de Producción. Main/P25/P26 conservados.
+
+Segundo runtime verificado: Inbox1272/951sinleer, CRM4565/búsqueda1/página2yregreso1/25filas/consola sin errores. Preparación instalada60→57consultas/fingerprintigual/mediana429→373ms en otro contexto. La ventana de arranque aún registra frontera758ms y transacción1618ms, además de un aviso upstream antes de startup complete: requiere correlación posterior, no prueba pérdida ni percentiles estables.

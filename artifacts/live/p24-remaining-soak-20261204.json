@@ -1,7 +1,7 @@
 {
   "version": "p24-remaining-soak-v2",
   "date": "2026-12-04",
-  "status": "tested_ready_for_second_deployment",
+  "status": "deployed_verified",
   "native_sql": {
     "scope": "configured backend role, read-only repeatable-read pairs, no provider calls or server process changes",
     "frontier": {
@@ -831,7 +831,7 @@
     }
   },
   "deployment": {
-    "status": "second_batch_pending",
+    "status": "verified",
     "first": {
       "commit": "2988d091",
       "healthy_utc": "2026-12-04T19:41:38Z",
@@ -841,9 +841,28 @@
       "console_errors": []
     },
     "second": {
-      "commit": "pendiente",
-      "healthy_utc": "pendiente",
-      "rollout_utc": "pendiente"
+      "commit": "f52a5a2c87286f4ccc7f94e854122d9d092b54b7",
+      "healthy_utc": "2026-12-04T20:40:29Z",
+      "rollout_utc": "2026-12-04T20:40:35Z",
+      "deployment": "vft5arlzinupbuuolzwvwksc",
+      "container": "nwbyrdvtsfclmm6zyffjqjqp-20261204T203615",
+      "native": {
+        "inbox_total": 1272,
+        "unread": 951,
+        "unread_by_channel": {
+          "whatsapp": 920,
+          "messenger": 14,
+          "instagram": 17
+        },
+        "crm_total": 4565,
+        "crm_search_results": 1,
+        "page2_and_back": true,
+        "restored_page1_rows": 25,
+        "console_errors": [],
+        "chat_opened": false,
+        "messages_sent": 0,
+        "filters_restored": true
+      }
     }
   },
   "acceptance": {
@@ -874,6 +893,48 @@
     "queries_after": 53,
     "fingerprint_equal_each": true,
     "prototype": true,
-    "limits": "not a worker send or HTTP timing; profile does not mutate server process"
+    "limits": "not a worker send or HTTP timing; profile does not mutate server process",
+    "installed_comparison": {
+      "pairs_ms": [
+        [
+          636.95,
+          390.02
+        ],
+        [
+          426.56,
+          355.27
+        ],
+        [
+          429.34,
+          373.05
+        ]
+      ],
+      "median_before_ms": 429.34,
+      "median_after_ms": 373.05,
+      "queries_before": 60,
+      "queries_after": 57,
+      "fingerprint_equal_each": true,
+      "scope": "another eligible source; three pairs in one read-only snapshot; provider network blocked"
+    }
+  },
+  "observed_remaining": {
+    "scope": "new container startup window, before healthy; not steady-state percentiles",
+    "frontier_first_page": {
+      "at_utc": "2026-12-04T20:36:56Z",
+      "held_ms": 1260,
+      "statement_ms": 758,
+      "statement": "f10df6e528d0"
+    },
+    "write_transaction": {
+      "at_utc": "2026-12-04T20:39:13Z",
+      "held_ms": 1618,
+      "largest_statement_ms": 152,
+      "statement": "4c825c22bc6e"
+    },
+    "startup_upstream_refused": {
+      "at_utc": "2026-12-04T20:36:31Z",
+      "startup_complete_utc": "2026-12-04T20:36:32Z",
+      "limits": "single visible hook request; no payload, endpoint ID or lost-message claim; correlate receipt/retry separately"
+    }
   }
 }

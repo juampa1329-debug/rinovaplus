@@ -5,6 +5,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
+    "artifacts/live/p24-remaining-soak-20261204.json",
     "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
     "artifacts/live/p24-counts-load-20261204.json",
     "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
@@ -22,6 +24,13 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/channel_edits.py",
+    "backend/tests/test_context_edit_reads.py",
+    "backend/tests/test_p24_crm_empty_search_postgres.py",
+    "backend/app/institutional/broadcast_conversation.py",
+    "backend/tests/test_p24_remaining_postgres.py",
+    "backend/tests/test_p24_frontier_query.py",
+    "backend/tools/p24_soak_rehearsal.py",
     "backend/app/institutional/inbox_counts.py",
     "backend/app/institutional/campaign_inactivity.py",
     "backend/tests/test_inbox_counts.py",

@@ -1,6 +1,418 @@
 {
   "nodes": [
     {
+      "id": "backend_app_institutional_channel_edits",
+      "label": "channel_edits.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_reference",
+      "label": "reference()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_recovered_provider",
+      "label": "recovered_provider()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_targets",
+      "label": "targets()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_project",
+      "label": "project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_missingedits",
+      "label": "_MissingEdits",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L89",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_missingedits_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L91",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_missingedits_project",
+      "label": ".project()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L94",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_context_reads",
+      "label": "context_reads()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L106",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_history",
+      "label": "history()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L124",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_rationale_1",
+      "label": "Attributable incoming edits. Keep originals and never replay old provider IO.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_rationale_90",
+      "label": "Only negative lookups, scoped to one pure context preparation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L90",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_channel_edits_rationale_107",
+      "label": "Do not carry absent-edit results to a new turn or final revalidation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L107",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads",
+      "label": "test_context_edit_reads.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_message",
+      "label": "message()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_test_negative_reads_only_reused_in_one_preparation",
+      "label": "test_negative_reads_only_reused_in_one_preparation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "label": "test_positive_and_unverifiable_edits_are_read_again()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L33",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_test_lookup_failure_is_not_cached_and_nested_scope_is_restored",
+      "label": "test_lookup_failure_is_not_cached_and_nested_scope_is_restored()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_test_worker_revalidation_sees_edit_appearing_after_prior_preparation",
+      "label": "test_worker_revalidation_sees_edit_appearing_after_prior_preparation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L74",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "label": "test_non_extensible_cursor_keeps_existing_path()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L100",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_context_edit_reads_rationale_1",
+      "label": "Absent edits may be reused within preparation, never across revalidation.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_crm_empty_search_postgres",
+      "label": "test_p24_crm_empty_search_postgres.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_crm_empty_search_postgres_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "label": "test_empty_search_preserves_full_crm_results_and_metadata()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_crm_empty_search_postgres_rationale_1",
+      "label": "Real authorized CRM responses against the old empty-search predicate.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation",
+      "label": "broadcast_conversation.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "label": "advisor_entry()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L31",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_contextual_entry",
+      "label": "contextual_entry()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_entry_turn",
+      "label": "entry_turn()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_origin",
+      "label": "origin()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_enrich",
+      "label": "enrich()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L111",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_rationale_1",
+      "label": "A signed reply to accepted campaign outreach can start a commercial AI turn.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_conversation_rationale_112",
+      "label": "The verified button also applies to confirmed or manually assigned agents.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres",
+      "label": "test_p24_remaining_postgres.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres_database",
+      "label": "database()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres_test_frontier_keeps_qualified_pages_and_range_ties",
+      "label": "test_frontier_keeps_qualified_pages_and_range_ties()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres_test_origin_keeps_exact_message_account_recipient_and_context",
+      "label": "test_origin_keeps_exact_message_account_recipient_and_context()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L98",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_remaining_postgres_rationale_1",
+      "label": "Range-first plans must preserve page boundaries and authenticated origins.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_frontier_query",
+      "label": "test_p24_frontier_query.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_frontier_query_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_frontier_query_test_only_cursor_pages_materialize_before_join_without_early_limit",
+      "label": "test_only_cursor_pages_materialize_before_join_without_early_limit()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_p24_frontier_query_rationale_1",
+      "label": "Limit the measured plan change to PostgreSQL cursor pages.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tools_p24_soak_rehearsal",
+      "label": "p24_soak_rehearsal.py",
+      "file_type": "code",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tools_p24_soak_rehearsal_snapshot",
+      "label": "snapshot()",
+      "file_type": "code",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tools_p24_soak_rehearsal_run",
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tools_p24_soak_rehearsal_rationale_1",
+      "label": "Sustained HTTP/TCP exercise; only the disposable P24 localhost fixture.",
+      "file_type": "rationale",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_inbox_counts",
       "label": "inbox_counts.py",
       "file_type": "code",
@@ -155,7 +567,7 @@
       "label": "anchor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L212",
+      "source_location": "L227",
       "_callable": true,
       "_origin": "ast"
     },
@@ -164,7 +576,7 @@
       "label": "entry_phase()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L232",
+      "source_location": "L247",
       "_callable": true,
       "_origin": "ast"
     },
@@ -173,7 +585,7 @@
       "label": "absolute_wait()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L239",
+      "source_location": "L254",
       "_callable": true,
       "_origin": "ast"
     },
@@ -210,11 +622,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_campaign_inactivity_rationale_213",
+      "id": "backend_app_institutional_campaign_inactivity_rationale_228",
       "label": "Frozen original delivery, rechecked at enrollment and immediately before send.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L213",
+      "source_location": "L228",
       "_origin": "ast"
     },
     {
@@ -4095,7 +4507,7 @@
       "label": "finish()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L497",
+      "source_location": "L504",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4104,7 +4516,7 @@
       "label": "Worker",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L543",
+      "source_location": "L550",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -4114,7 +4526,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L544",
+      "source_location": "L551",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4123,7 +4535,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L548",
+      "source_location": "L555",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5405,7 +5817,7 @@
       "label": ".detail()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1080",
+      "source_location": "L1079",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5414,7 +5826,7 @@
       "label": ".messages()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1187",
+      "source_location": "L1186",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5423,7 +5835,7 @@
       "label": ".exists()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1208",
+      "source_location": "L1207",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5432,7 +5844,7 @@
       "label": ".tasks()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1220",
+      "source_location": "L1219",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5441,7 +5853,7 @@
       "label": ".groups()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1277",
+      "source_location": "L1276",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5450,7 +5862,7 @@
       "label": ".activity()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1298",
+      "source_location": "L1297",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5459,7 +5871,7 @@
       "label": ".notes()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1348",
+      "source_location": "L1347",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5468,7 +5880,7 @@
       "label": ".write()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1374",
+      "source_location": "L1373",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5477,7 +5889,7 @@
       "label": ".apply()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1437",
+      "source_location": "L1436",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5486,7 +5898,7 @@
       "label": "install()",
       "file_type": "code",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1759",
+      "source_location": "L1758",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5797,6 +6209,24 @@
     },
     {
       "id": "contact_lifecycle_0",
+      "label": "P24_REMAINING_SOAK_20261204.md",
+      "source_file": "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# P24 · Consultas restantes y carga prolongada — 4 de diciembre de 2026\n\nRuntime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. El primer lote 2988d091 ya quedó saludable a las 19:41:38 UTC y terminó rollout a las 19:41:46 UTC. P24 sigue parcialmente implementada y con aceptación global 0/6: faltan mediciones de campo y objetivos representativos acordados con Admisiones. P25 22/32 y 2/8; P26 0/8 conservados.\n\n## Resultado medido\n\n| Operación | Antes | Después | Comprobación |\n|---|---:|---:|---|\n| Frontera de campañas con cursor | 1.978 ms | 84 ms | Tres parejas SQL nativas; mismas 23 filas y orden |\n| Referencia de botón comercial | 302 ms | 32 ms | Tres parejas SQL nativas; mismo registro |\n| CRM sin texto de búsqueda | 2.219 ms | 101 ms | Tres parejas SQL nativas; mismas 25 filas, campos, orden y metadatos SIIE |\n| Preparación del contexto | 843 ms | 674 ms | Prototipo de lectura nativa; mismo fingerprint en tres parejas, 55→53 consultas |\n\nSon medianas de operaciones controladas, no percentiles HTTP ni tiempos de render. Los pares y sus condiciones están en el artefacto JSON. La primera consulta con cursor se midió 1974,499→83,373;1979,375→88,789;1977,996→83,981 ms. Origen:302,374→33,518;307,815→32,160;301,122→32,459 ms. Después de instalar 2988d091 se comparó el código real: frontera 2025,987→86,349;2013,357→83,868;2012,269→83,112 ms; origen154,118→32,103;149,340→31,828;152,073→31,484 ms. Resultados y orden idénticos en cada pareja; primera página con SQL y parámetros idénticos al anterior.\n\nEl primer despliegue permitió encontrar una firma distinta del CRM:53fae63171ad. Con q vacío se recorrían contactos canónicos y sus hermanos para demostrar que existía el contacto que ya estaba unido. Omitir exclusivamente ese predicado tautológico produjo2214,096→99,615;2218,889→102,172;2222,464→100,817 ms. Con búsqueda no vacía conserva los cruces con canónico/alias/teléfono. Materializar la página del CRM antes de enriquecerla apenas reducía2286→2159 ms: se descartó esa variante. Desactivar JIT tampoco resolvía la frontera de2s; no se cambió configuración global por esas hipótesis.\n\nLos avisos con stage=commit miden la transacción completa hasta ese punto, no sólo COMMIT. Tras el primer lote persistían transacciones de1–2s aunque su mayor sentencia fuera de140–150ms. Un perfil de preparación pura mostró55consultas y cuatro lecturas de ediciones que sumaban unos307ms. Reutilizar sólo ausencias durante esa preparación dio955,52→691,24;842,91→673,92;781,03→674,35 ms, con fingerprint igual. No se ejecutaron inferencia, reserva, envío ni trámites; se bloquearon conexiones de proveedores dentro del proceso diagnóstico, sin modificar procesos del servidor.\n\nEn el runtime f52a5a2c ya instalado se contrastó otra fuente elegible, sin proveedores ni escrituras:636,95→390,02;426,56→355,27;429,34→373,05 ms. Medianas429,34→373,05 ms;60→57 consultas y fingerprint idéntico en cada pareja. Es otro contexto: no se compara directamente su tiempo absoluto con el prototipo anterior de55consultas.\n\n## Cambios y controles conservados\n\n- campaign_inactivity materializa sólo el rango de candidatos de páginas con cursor en PostgreSQL. No aplica TOP antes de comprobar elegibilidad. Primera página y rama SQL Server conservadas; filtro de programa, alias canónico, institución, cuenta, consentimiento reciente, baja, Humano, cierre, entrega y campaña auténtica siguen antes del límite24. Revalidación bajo escritor intacta.\n- broadcast_conversation selecciona primero el MessageId exacto y luego sus referencias. Mantiene institución, cuenta, identidad, conversación, CurrentQueueId, secuencia anterior, recibo procesado y cotejo del título. No infiere identidad académica ni precios.\n- workspace elimina el EXISTS de búsqueda sólo cuando q está vacío. Etapa, etiquetas, ciudad, tipo, procedencia, SIIE, papelera, canónico, orden y paginación permanecen. No hay caché del CRM.\n- channel_edits y reply_context reutilizan únicamente IDs entrantes ya comprobados sin edición, dentro de una preparación. No guardan cuerpos ni verificaciones positivas. Las ediciones encontradas o no verificables se consultan otra vez; fallos no se convierten en ausencias. Conversaciones separadas, limpieza ante excepción y ámbitos anidados probados. Cada nueva preparación y la revalidación final empiezan sin ese estado.\n\nNo se modificaron DDL, índices, recursos, límites de API, modelos, precios, permisos financieros ni datos de SIIE. Las comparaciones de Producción usaron el rol configurado y transacciones READ ONLY REPEATABLE READ por pareja; no imprimieron parámetros, datos de filas, prompts, claves o información personal.\n\n## Pruebas focalizadas\n\n628pruebas pasan en la corrida final:63equivalencias sobre PostgreSQL real (52fronteras y11referencias),4formas SQL,6respuestas CRM completas antiguas/nuevas por API autenticada y7casos de ámbito de ediciones, además de continuidad, voz, imágenes, Humano, bajas, campañas, permisos, concurrencia y ciclo del contacto. Las seis comparaciones CRM usan el fixture localhost y autorización real; la instrumentación que reconstruye el predicado antiguo vive sólo en el proceso de ensayo. Ruff E9/F y diff check pasan. No es la suite global ni una prueba nueva de render. No hubo cambios de frontend.\n\n## Carga prolongada con varios usuarios\n\nFixture desechable PostgreSQL16:155tablas versionadas,4.500contactos/conversaciones,54.000mensajes,21sesiones,900conversaciones Humano y900sin leer. Sin copia de Producción. Herramienta p24_soak_rehearsal.py por HTTP/TCP loopback con Uvicorn y PostgreSQL real. Sólo permite127.0.0.1:55425/rinovaplus_rehearsal. Puerto HTTP efímero; el servicio local existente en4178 quedó intacto. lifespan desactivado y OutboundEnabled=0: no workers de canales, IA o finanzas.\n\nCada sesión hace hasta30GET/minuto, sin alterar los límites reales. Alterna Inbox, búsqueda, filtro Instagram/Humano, búsqueda CRM e historial; la corrida final agrega CRM sin filtros. Un escritor sintético modifica una nota del fixture bajo bloqueo institucional. Se comprueban permisos, CSRF y origen antes y después; cada Inbox conserva900sinleer. No se crean mensajes ni SendJob, y900Humanos permanecen iguales.\n\nLínea base:20usuarios/300,15s/3.000GET/ceroerrores. Primera corrida posterior:20usuarios/600,24s/6.000GET/ceroerrores. Corrida final con seis rutas:20usuarios/600,17s/6000GET/ceroerrores. Las tres ventanas suman25minutos y15000GET. No son25minutos continuos; son una ventana de5y dos de10minutos.\n\np95final por ruta: Inbox386,88ms; búsqueda396,24; filtroHumano384,71; búsquedaCRM600,36; historial440,71; CRMsin filtros556,54. Conexiones runtime0 al finalizar y rechazos esperados conservados. El JSON incluye cada minuto y muestreos de conexiones. Hubo regresiones en paralelo durante las ventanas: no es benchmark con CPU exclusiva. No se infieren ausencia de fugas de memoria ni estabilidad a largo plazo sólo de estas muestras.\n\nPara reproducir con el contenedor desechable exacto y dependencias fijadas del proyecto:\n\n```powershell\n$env:PYTHONPATH = \"backend\"\npython backend/tools/p24_load_rehearsal.py prepare\npython backend/tools/p24_load_rehearsal.py seed\npython backend/tools/p24_soak_rehearsal.py --seconds 300 --users 20 --label before\npython backend/tools/p24_soak_rehearsal.py --seconds 600 --users 20 --label after\npython backend/tools/p24_soak_rehearsal.py --seconds 600 --users 20 --label final\n```\n\nSesiones y claves sintéticas quedan ignoradas en .local, no en Git. La herramienta usa httpx2 de las dependencias fijadas. La carga incluye TCP/API/autorización/SQL; excluye TLS, proxy público, navegador, render y modelos. No es SLA ni capacidad máxima de Producción; el p95 de API no acredita la mejora SQL de los workers.\n\n## Publicación, recorrido nativo y pendientes\n\nRuntime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. En el primer lote se verificaron Inbox1259conversaciones/941sinleer (WhatsApp910/Messenger14/Instagram17), segunda página25filas y regreso; búsquedaSoporte8; PRE-ICFES+Humano1 y+IA0, manteniendo contador global941. CRM4557, búsquedaPatry1. Filtros restaurados; sin abrir, editar ni enviar chats; consola sin errores. Los recuentos son de ese momento, no constantes institucionales.\n\nDespués del segundo rollout se observaron Inbox1272conversaciones/951sinleer (920WhatsApp,14Messenger,17Instagram), CRM4565 y búsquedaPatry1. Paginación a2y regreso a1con25filas, búsqueda vaciada y selección de hilo vacía; consola sin errores. No se abrió, editó ni envió ningún chat para esta aceptación.\n\nEn los registros del contenedor nuevo, durante su arranque y antes de healthy, siguen visibles:20:36:56UTC frontera primera página f10df6e528d0/758ms dentro de1260ms totales;20:39:13UTC una transacción escritora de1618ms cuya mayor sentencia de origen fue152ms. No son percentiles de operación estable después del rollout. Esa composición y las primeras páginas quedan para medición posterior; no se presenta el CTE del cursor como solución de toda transacción.\n\nTambién apareció un único aviso nginx de conexión al upstream rechazada a20:36:31UTC, un segundo antes de startup complete, para una petición de webhook. No se transcriben ruta sensible ni payload. La muestra no acredita pérdida de mensajes: falta correlacionar recibo/reintento y arranque/proxy, sin reenviar escrituras inciertas. El build conserva una advertencia histórica por ARG SIIE_CATALOG_API_TOKEN; no se cambiaron variables, claves o configuración de build en P24.\n\nReversión: revert del commit de runtime en trabajo/deploy y redeploy, sin reset/force-push ni cambios de datos. No hay migración o índice que revertir. Main permanece intacta. Grafos offline de procedencia separados de memoria CRM.\n\nP24 sigue abierta por línea base de campo fría/caliente y correlación por petición, composición y refrescos restantes, espera de conexión/bloqueo y métricas de cola/modelo/canal. La carga aislada prolongada y estas consultas concretas ya tienen evidencia. No se afirma que desaparezcan todos los avisos ni que toda transacción quede bajo1s. Producción SIIE/P26, Moodle y pagos no se activaron.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_1",
+      "label": "p24-remaining-soak-20261204.json",
+      "source_file": "artifacts/live/p24-remaining-soak-20261204.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"version\": \"p24-remaining-soak-v2\",\n  \"date\": \"2026-12-04\",\n  \"status\": \"deployed_verified\",\n  \"native_sql\": {\n    \"scope\": \"configured backend role, read-only repeatable-read pairs, no provider calls or server process changes\",\n    \"frontier\": {\n      \"previous_statement\": \"60f31046efe7\",\n      \"pairs_ms\": [\n        [\n          1974.499,\n          83.373\n        ],\n        [\n          1979.375,\n          88.789\n        ],\n        [\n          1977.996,\n          83.981\n        ]\n      ],\n      \"median_before_ms\": 1977.996,\n      \"median_after_ms\": 83.981,\n      \"equal_each\": true,\n      \"rows\": 23,\n      \"scope\": \"cursor pages only; first-page query preserved\"\n    },\n    \"origin\": {\n      \"previous_statement\": \"5e53788acd1f\",\n      \"pairs_ms\": [\n        [\n          302.374,\n          33.518\n        ],\n        [\n          307.815,\n          32.16\n        ],\n        [\n          301.122,\n          32.459\n        ]\n      ],\n      \"median_before_ms\": 302.374,\n      \"median_after_ms\": 32.459,\n      \"equal_each\": true,\n      \"rows\": 1\n    },\n    \"jit_only_diagnostic\": {\n      \"frontier_on_ms\": [\n        2111.242,\n        2027.871,\n        2053.55\n      ],\n      \"frontier_off_ms\": [\n        2067.775,\n        2018.44,\n        2092.201\n      ],\n      \"jit_compilation\": false\n    },\n    \"installed_first_batch\": {\n      \"frontier\": {\n        \"statement\": \"0e3ebff74363\",\n        \"pairs_ms\": [\n          [\n            2025.987,\n            86.349\n          ],\n          [\n            2013.357,\n            83.868\n          ],\n          [\n            2012.269,\n            83.112\n          ]\n        ],\n        \"equal_each\": true,\n        \"rows\": 23\n      },\n      \"origin\": {\n        \"statement\": \"4c825c22bc6e\",\n        \"pairs_ms\": [\n          [\n            154.118,\n            32.103\n          ],\n          [\n            149.34,\n            31.828\n          ],\n          [\n            152.073,\n            31.484\n          ]\n        ],\n        \"equal_each\": true,\n        \"rows\": 1\n      },\n      \"first_page_sql_and_args_equal\": true\n    },\n    \"crm_empty_search\": {\n      \"previous_statement\": \"53fae63171ad\",\n      \"pairs_ms\": [\n        [\n          2214.096,\n          99.615\n        ],\n        [\n          2218.889,\n          102.172\n        ],\n        [\n          2222.464,\n          100.817\n        ]\n      ],\n      \"median_before_ms\": 2218.889,\n      \"median_after_ms\": 100.817,\n      \"equal_each\": true,\n      \"rows\": 25,\n      \"scope\": \"read-only repeatable-read SQL pairs; unchanged fields, order and SIIE metadata; empty search only\"\n    }\n  },\n  \"tests\": {\n    \"status\": \"passed\",\n    \"postgres_equivalence_cases\": 63,\n    \"new_query_shape_cases\": 4,\n    \"global_suite\": false,\n    \"backend\": 628,\n    \"ruff\": true,\n    \"diff_check\": true,\n    \"empty_search_pg_api_cases\": 6,\n    \"edit_scope_cases\": 7\n  },\n  \"soak\": {\n    \"before\": {\n      \"scope\": \"HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render\",\n      \"label\": \"before\",\n      \"users\": 20,\n      \"requested_seconds\": 300,\n      \"elapsed_seconds\": 300.15,\n      \"requests\": 3000,\n      \"errors\": 0,\n      \"expected_rejections_before_after\": true,\n      \"protected_before\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"protected_after\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"runtime_connections\": [\n        {\n          \"second\": 0.0,\n          \"runtime_connections\": 1\n        },\n        {\n          \"second\": 30.0,\n          \"runtime_connections\": 6\n        },\n        {\n          \"second\": 60.1,\n          \"runtime_connections\": 16\n        },\n        {\n          \"second\": 90.1,\n          \"runtime_connections\": 15\n        },\n        {\n          \"second\": 120.2,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 150.3,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 180.3,\n          \"runtime_connections\": 16\n        },\n        {\n          \"second\": 210.4,\n          \"runtime_connections\": 18\n        },\n        {\n          \"second\": 240.4,\n          \"runtime_connections\": 8\n        },\n        {\n          \"second\": 270.4,\n          \"runtime_connections\": 7\n        }\n      ],\n      \"final_runtime_connections\": 0,\n      \"timings\": {\n        \"inbox\": {\n          \"n\": 600,\n          \"median_ms\": 353.79,\n          \"p95_ms\": 403.23,\n          \"min_ms\": 240.84,\n          \"max_ms\": 450.45\n        },\n        \"search\": {\n          \"n\": 600,\n          \"median_ms\": 364.34,\n          \"p95_ms\": 414.28,\n          \"min_ms\": 259.44,\n          \"max_ms\": 474.99\n        },\n        \"human_filter\": {\n          \"n\": 600,\n          \"median_ms\": 355.69,\n          \"p95_ms\": 400.06,\n          \"min_ms\": 240.59,\n          \"max_ms\": 451.15\n        },\n        \"crm\": {\n          \"n\": 600,\n          \"median_ms\": 498.7,\n          \"p95_ms\": 563.4,\n          \"min_ms\": 436.3,\n          \"max_ms\": 621.43\n        },\n        \"messages\": {\n          \"n\": 600,\n          \"median_ms\": 401.96,\n          \"p95_ms\": 451.03,\n          \"min_ms\": 345.97,\n          \"max_ms\": 500.56\n        }\n      },\n      \"per_minute\": [\n        {\n          \"minute\": 1,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 382.47,\n            \"p95_ms\": 538.76,\n            \"min_ms\": 240.84,\n            \"max_ms\": 621.43\n          }\n        },\n        {\n          \"minute\": 2,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 373.45,\n            \"p95_ms\": 512.54,\n            \"min_ms\": 240.59,\n            \"max_ms\": 583.32\n          }\n        },\n        {\n          \"minute\": 3,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 370.33,\n            \"p95_ms\": 514.02,\n            \"min_ms\": 265.47,\n            \"max_ms\": 564.89\n          }\n        },\n        {\n          \"minute\": 4,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 388.83,\n            \"p95_ms\": 530.72,\n            \"min_ms\": 274.77,\n            \"max_ms\": 593.47\n          }\n        },\n        {\n          \"minute\": 5,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 382.49,\n            \"p95_ms\": 523.24,\n            \"min_ms\": 243.45,\n            \"max_ms\": 587.39\n          }\n        }\n      ]\n    },\n    \"after\": {\n      \"scope\": \"HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render\",\n      \"label\": \"after\",\n      \"users\": 20,\n      \"requested_seconds\": 600,\n      \"elapsed_seconds\": 600.24,\n      \"requests\": 6000,\n      \"errors\": 0,\n      \"expected_rejections_before_after\": true,\n      \"protected_before\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"protected_after\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"runtime_connections\": [\n        {\n          \"second\": 0.0,\n          \"runtime_connections\": 0\n        },\n        {\n          \"second\": 30.0,\n          \"runtime_connections\": 2\n        },\n        {\n          \"second\": 60.1,\n          \"runtime_connections\": 13\n        },\n        {\n          \"second\": 90.1,\n          \"runtime_connections\": 19\n        },\n        {\n          \"second\": 120.1,\n          \"runtime_connections\": 19\n        },\n        {\n          \"second\": 150.1,\n          \"runtime_connections\": 19\n        },\n        {\n          \"second\": 180.2,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 210.3,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 240.3,\n          \"runtime_connections\": 15\n        },\n        {\n          \"second\": 270.4,\n          \"runtime_connections\": 9\n        },\n        {\n          \"second\": 300.4,\n          \"runtime_connections\": 11\n        },\n        {\n          \"second\": 330.4,\n          \"runtime_connections\": 5\n        },\n        {\n          \"second\": 360.4,\n          \"runtime_connections\": 5\n        },\n        {\n          \"second\": 390.5,\n          \"runtime_connections\": 4\n        },\n        {\n          \"second\": 420.5,\n          \"runtime_connections\": 4\n        },\n        {\n          \"second\": 450.5,\n          \"runtime_connections\": 3\n        },\n        {\n          \"second\": 480.5,\n          \"runtime_connections\": 3\n        },\n        {\n          \"second\": 510.6,\n          \"runtime_connections\": 0\n        },\n        {\n          \"second\": 540.6,\n          \"runtime_connections\": 0\n        },\n        {\n          \"second\": 570.6,\n          \"runtime_connections\": 0\n        }\n      ],\n      \"final_runtime_connections\": 0,\n      \"timings\": {\n        \"inbox\": {\n          \"n\": 1200,\n          \"median_ms\": 356.53,\n          \"p95_ms\": 396.07,\n          \"min_ms\": 265.82,\n          \"max_ms\": 511.98\n        },\n        \"search\": {\n          \"n\": 1200,\n          \"median_ms\": 363.83,\n          \"p95_ms\": 403.79,\n          \"min_ms\": 290.83,\n          \"max_ms\": 528.79\n        },\n        \"human_filter\": {\n          \"n\": 1200,\n          \"median_ms\": 352.06,\n          \"p95_ms\": 393.44,\n          \"min_ms\": 229.25,\n          \"max_ms\": 515.16\n        },\n        \"crm\": {\n          \"n\": 1200,\n          \"median_ms\": 498.35,\n          \"p95_ms\": 558.96,\n          \"min_ms\": 439.88,\n          \"max_ms\": 720.09\n        },\n        \"messages\": {\n          \"n\": 1200,\n          \"median_ms\": 400.9,\n          \"p95_ms\": 442.17,\n          \"min_ms\": 342.09,\n          \"max_ms\": 577.13\n        }\n      },\n      \"per_minute\": [\n        {\n          \"minute\": 1,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 371.59,\n            \"p95_ms\": 513.49,\n            \"min_ms\": 274.58,\n            \"max_ms\": 587.62\n          }\n        },\n        {\n          \"minute\": 2,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 367.69,\n            \"p95_ms\": 500.78,\n            \"min_ms\": 265.77,\n            \"max_ms\": 569.29\n          }\n        },\n        {\n          \"minute\": 3,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 372.89,\n            \"p95_ms\": 530.69,\n            \"min_ms\": 248.87,\n            \"max_ms\": 720.09\n          }\n        },\n        {\n          \"minute\": 4,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 374.06,\n            \"p95_ms\": 510.6,\n            \"min_ms\": 229.25,\n            \"max_ms\": 563.89\n          }\n        },\n        {\n          \"minute\": 5,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 382.08,\n            \"p95_ms\": 522.86,\n            \"min_ms\": 254.71,\n            \"max_ms\": 581.67\n          }\n        },\n        {\n          \"minute\": 6,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 370.8,\n            \"p95_ms\": 513.18,\n            \"min_ms\": 232.02,\n            \"max_ms\": 612.89\n          }\n        },\n        {\n          \"minute\": 7,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 371.52,\n            \"p95_ms\": 520.16,\n            \"min_ms\": 276.61,\n            \"max_ms\": 604.71\n          }\n        },\n        {\n          \"minute\": 8,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 387.58,\n            \"p95_ms\": 539.72,\n            \"min_ms\": 256.08,\n            \"max_ms\": 634.72\n          }\n        },\n        {\n          \"minute\": 9,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 388.53,\n            \"p95_ms\": 537.53,\n            \"min_ms\": 283.69,\n            \"max_ms\": 609.28\n          }\n        },\n        {\n          \"minute\": 10,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 373.15,\n            \"p95_ms\": 507.5,\n            \"min_ms\": 256.15,\n            \"max_ms\": 585.98\n          }\n        }\n      ]\n    },\n    \"final\": {\n      \"scope\": \"HTTP/TCP loopback + Uvicorn + real PostgreSQL; no proxy/browser/render\",\n      \"label\": \"final\",\n      \"users\": 20,\n      \"requested_seconds\": 600,\n      \"elapsed_seconds\": 600.17,\n      \"requests\": 6000,\n      \"errors\": 0,\n      \"expected_rejections_before_after\": true,\n      \"protected_before\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"protected_after\": {\n        \"human\": 900,\n        \"unread\": 900,\n        \"jobs\": 0\n      },\n      \"runtime_connections\": [\n        {\n          \"second\": 0.0,\n          \"runtime_connections\": 1\n        },\n        {\n          \"second\": 30.1,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 60.1,\n          \"runtime_connections\": 16\n        },\n        {\n          \"second\": 90.1,\n          \"runtime_connections\": 19\n        },\n        {\n          \"second\": 120.2,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 150.2,\n          \"runtime_connections\": 20\n        },\n        {\n          \"second\": 180.3,\n          \"runtime_connections\": 17\n        },\n        {\n          \"second\": 210.3,\n          \"runtime_connections\": 17\n        },\n        {\n          \"second\": 240.4,\n          \"runtime_connections\": 16\n        },\n        {\n          \"second\": 270.4,\n          \"runtime_connections\": 8\n        },\n        {\n          \"second\": 300.4,\n          \"runtime_connections\": 6\n        },\n        {\n          \"second\": 330.4,\n          \"runtime_connections\": 7\n        },\n        {\n          \"second\": 360.5,\n          \"runtime_connections\": 3\n        },\n        {\n          \"second\": 390.5,\n          \"runtime_connections\": 7\n        },\n        {\n          \"second\": 420.5,\n          \"runtime_connections\": 6\n        },\n        {\n          \"second\": 450.5,\n          \"runtime_connections\": 4\n        },\n        {\n          \"second\": 480.6,\n          \"runtime_connections\": 1\n        },\n        {\n          \"second\": 510.6,\n          \"runtime_connections\": 0\n        },\n        {\n          \"second\": 540.6,\n          \"runtime_connections\": 0\n        },\n        {\n          \"second\": 570.7,\n          \"runtime_connections\": 0\n        }\n      ],\n      \"final_runtime_connections\": 0,\n      \"timings\": {\n        \"inbox\": {\n          \"n\": 1000,\n          \"median_ms\": 345.05,\n          \"p95_ms\": 386.88,\n          \"min_ms\": 255.14,\n          \"max_ms\": 427.48\n        },\n        \"search\": {\n          \"n\": 1000,\n          \"median_ms\": 358.17,\n          \"p95_ms\": 396.24,\n          \"min_ms\": 273.75,\n          \"max_ms\": 460.57\n        },\n        \"human_filter\": {\n          \"n\": 1000,\n          \"median_ms\": 340.6,\n          \"p95_ms\": 384.71,\n          \"min_ms\": 209.66,\n          \"max_ms\": 420.66\n        },\n        \"crm\": {\n          \"n\": 1000,\n          \"median_ms\": 543.04,\n          \"p95_ms\": 600.36,\n          \"min_ms\": 456.36,\n          \"max_ms\": 668.95\n        },\n        \"messages\": {\n          \"n\": 1000,\n          \"median_ms\": 393.71,\n          \"p95_ms\": 440.71,\n          \"min_ms\": 323.48,\n          \"max_ms\": 470.78\n        },\n        \"crm_all\": {\n          \"n\": 1000,\n          \"median_ms\": 509.07,\n          \"p95_ms\": 556.54,\n          \"min_ms\": 426.16,\n          \"max_ms\": 598.42\n        }\n      },\n      \"per_minute\": [\n        {\n          \"minute\": 1,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 388.72,\n            \"p95_ms\": 575.94,\n            \"min_ms\": 250.27,\n            \"max_ms\": 668.95\n          }\n        },\n        {\n          \"minute\": 2,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 366.91,\n            \"p95_ms\": 548.47,\n            \"min_ms\": 253.92,\n            \"max_ms\": 623.76\n          }\n        },\n        {\n          \"minute\": 3,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 383.94,\n            \"p95_ms\": 564.74,\n            \"min_ms\": 253.58,\n            \"max_ms\": 622.83\n          }\n        },\n        {\n          \"minute\": 4,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 382.52,\n            \"p95_ms\": 574.78,\n            \"min_ms\": 209.66,\n            \"max_ms\": 641.43\n          }\n        },\n        {\n          \"minute\": 5,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 383.73,\n            \"p95_ms\": 566.36,\n            \"min_ms\": 278.41,\n            \"max_ms\": 628.49\n          }\n        },\n        {\n          \"minute\": 6,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 378.1,\n            \"p95_ms\": 552.57,\n            \"min_ms\": 228.46,\n            \"max_ms\": 637.2\n          }\n        },\n        {\n          \"minute\": 7,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 380.97,\n            \"p95_ms\": 561.73,\n            \"min_ms\": 245.58,\n            \"max_ms\": 641.65\n          }\n        },\n        {\n          \"minute\": 8,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 379.2,\n            \"p95_ms\": 552.7,\n            \"min_ms\": 273.56,\n            \"max_ms\": 616.42\n          }\n        },\n        {\n          \"minute\": 9,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 384.01,\n            \"p95_ms\": 560.16,\n            \"min_ms\": 263.35,\n            \"max_ms\": 621.87\n          }\n        },\n        {\n          \"minute\": 10,\n          \"requests\": 600,\n          \"errors\": 0,\n          \"timings\": {\n            \"n\": 600,\n            \"median_ms\": 382.7,\n            \"p95_ms\": 556.43,\n            \"min_ms\": 210.17,\n            \"max_ms\": 608.45\n          }\n        }\n      ]\n    }\n  },\n  \"deployment\": {\n    \"status\": \"verified\",\n    \"first\": {\n      \"commit\": \"2988d091\",\n      \"healthy_utc\": \"2026-12-04T19:41:38Z\",\n      \"rollout_utc\": \"2026-12-04T19:41:46Z\",\n      \"native_inbox\": true,\n      \"native_crm\": true,\n      \"console_errors\": []\n    },\n    \"second\": {\n      \"commit\": \"f52a5a2c87286f4ccc7f94e854122d9d092b54b7\",\n      \"healthy_utc\": \"2026-12-04T20:40:29Z\",\n      \"rollout_utc\": \"2026-12-04T20:40:35Z\",\n      \"deployment\": \"vft5arlzinupbuuolzwvwksc\",\n      \"container\": \"nwbyrdvtsfclmm6zyffjqjqp-20261204T203615\",\n      \"native\": {\n        \"inbox_total\": 1272,\n        \"unread\": 951,\n        \"unread_by_channel\": {\n          \"whatsapp\": 920,\n          \"messenger\": 14,\n          \"instagram\": 17\n        },\n        \"crm_total\": 4565,\n        \"crm_search_results\": 1,\n        \"page2_and_back\": true,\n        \"restored_page1_rows\": 25,\n        \"console_errors\": [],\n        \"chat_opened\": false,\n        \"messages_sent\": 0,\n        \"filters_restored\": true\n      }\n    }\n  },\n  \"acceptance\": {\n    \"p24_global\": \"0/6; partial field acceptance\",\n    \"p25_operations\": \"22/32\",\n    \"p25_global\": \"2/8\",\n    \"p26_global\": \"0/8\"\n  },\n  \"native_context\": {\n    \"scope\": \"pure preparation, read-only configured role, provider network blocked within diagnostic process\",\n    \"pairs_ms\": [\n      [\n        955.52,\n        691.24\n      ],\n      [\n        842.91,\n        673.92\n      ],\n      [\n        781.03,\n        674.35\n      ]\n    ],\n    \"median_before_ms\": 842.91,\n    \"median_after_ms\": 674.35,\n    \"queries_before\": 55,\n    \"queries_after\": 53,\n    \"fingerprint_equal_each\": true,\n    \"prototype\": true,\n    \"limits\": \"not a worker send or HTTP timing; profile does not mutate server process\",\n    \"installed_comparison\": {\n      \"pairs_ms\": [\n        [\n          636.95,\n          390.02\n        ],\n        [\n          426.56,\n          355.27\n        ],\n        [\n          429.34,\n          373.05\n        ]\n      ],\n      \"median_before_ms\": 429.34,\n      \"median_after_ms\": 373.05,\n      \"queries_before\": 60,\n      \"queries_after\": 57,\n      \"fingerprint_equal_each\": true,\n      \"scope\": \"another eligible source; three pairs in one read-only snapshot; provider network blocked\"\n    }\n  },\n  \"observed_remaining\": {\n    \"scope\": \"new container startup window, before healthy; not steady-state percentiles\",\n    \"frontier_first_page\": {\n      \"at_utc\": \"2026-12-04T20:36:56Z\",\n      \"held_ms\": 1260,\n      \"statement_ms\": 758,\n      \"statement\": \"f10df6e528d0\"\n    },\n    \"write_transaction\": {\n      \"at_utc\": \"2026-12-04T20:39:13Z\",\n      \"held_ms\": 1618,\n      \"largest_statement_ms\": 152,\n      \"statement\": \"4c825c22bc6e\"\n    },\n    \"startup_upstream_refused\": {\n      \"at_utc\": \"2026-12-04T20:36:31Z\",\n      \"startup_complete_utc\": \"2026-12-04T20:36:32Z\",\n      \"limits\": \"single visible hook request; no payload, endpoint ID or lost-message claim; correlate receipt/retry separately\"\n    }\n  }\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "contact_lifecycle_2",
       "label": "P24_COUNTS_LOAD_20261204.md",
       "source_file": "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
       "source_location": "Documento completo",
@@ -5805,7 +6235,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_1",
+      "id": "contact_lifecycle_3",
       "label": "p24-counts-load-20261204.json",
       "source_file": "artifacts/live/p24-counts-load-20261204.json",
       "source_location": "Documento completo",
@@ -5814,7 +6244,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_2",
+      "id": "contact_lifecycle_4",
       "label": "P24_INBOX_PERFORMANCE_20261204.md",
       "source_file": "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
       "source_location": "Documento completo",
@@ -5823,7 +6253,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_3",
+      "id": "contact_lifecycle_5",
       "label": "p24-inbox-performance-20261204.json",
       "source_file": "artifacts/live/p24-inbox-performance-20261204.json",
       "source_location": "Documento completo",
@@ -5832,16 +6262,16 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_4",
+      "id": "contact_lifecycle_6",
       "label": "P24_PERFORMANCE_STATUS_20261204.md",
       "source_file": "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# P24 · Velocidad, consultas y estabilidad de RinovaPlus\n\nEstado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Lotes P24 a33a5a57/a37a3dd8 publicados y desplegados saludables; segunda salud16:43:33UTC/rollout16:43:39. Listas, búsqueda, filtros, páginas, historial Humano y Dashboard comprobados. Riesgo por lote, contador API atómico, adjuntos por página, historial/detalle en paralelo y carga diferida de 13 módulos. Detalle, evidencia y límites en [informe P24](P24_INBOX_PERFORMANCE_20261204.md). No equivale a capacidad multiusuario general demostrada. Continuación 2f9e4bde publicada: conteo global por lotes, recibos de campañas preagrupados y carga aislada con 21 sesiones/hasta 20 usuarios; backend Finished/healthy17:56:41UTC/rollout17:57:00UTC; Inbox/búsqueda/filtros/paginación/CRM verificados. [Informe de esta continuación](P24_COUNTS_LOAD_20261204.md).\n\n## Objetivo y criterios de cierre\n\n| Criterio | Trabajo que falta acreditar |\n|---|---|\n| P24.1 · Línea base | Medir inicio de sesión, lista, búsqueda, apertura del chat y regreso, en frío y caliente. Separar HTTP, espera de conexión/bloqueo, SQL y render; registrar errores y p50/p95 con condiciones comparables. |\n| P24.2 · Consultas y base de datos | Obtener planes de las consultas lentas reales; reducir lecturas repetidas, recuentos y cálculo de riesgo por fila. Revisar la reconciliación y descubrimiento de trabajo. Proponer índices sólo con evidencia. |\n| P24.3 · Carga inicial | Diferir módulos y paneles secundarios; mostrar historial sin esperar todos los datos laterales, conservando autorización, borradores y control Humano. |\n| P24.4 · Refrescos | Evitar reconstrucciones completas innecesarias; coordinar revisiones y solicitudes por recurso, sesión y filtro. Conservar recuperación limitada de GET y evitar respuestas obsoletas o reintentos de escrituras. |\n| P24.5 · Cola de atención | Medir por separado espera configurada, elegibilidad, modelo y canal; evaluar concurrencia acotada conservando orden por conversación, idempotencia y comprobaciones antes de enviar. |\n| P24.6 · Carga y despliegue | Ensayar concurrencia representativa de Admisiones, comparar antes/después, verificar errores y documentar reversión antes de cerrar la fase. |\n\n## Mejoras puntuales ya publicadas\n\n- Selección de los 25 IDs de la página antes de enriquecer la vista del Inbox, con filtros antes de paginar.\n- Recuperación limitada de lecturas 502/503/504 y espera creciente entre reintentos; no se repiten POST para ocultar fallos.\n- Lecturas de agentes por lote. El 4 de diciembre el filtro dejó de analizar repetidamente metadatos de todo el historial para cada candidato: se selecciona la última generación aceptada antes de extraer su agente. Se comprobaron 66 conversaciones PRE-ICFES, dos páginas y combinación con IA/Humano.\n\n## Qué sigue abierto y por qué puede aparecer el aviso\n\nSe han observado consultas de varios segundos, cancelación por tiempo de consulta (`57014`) y espera por el bloqueo de escritor (`55P03`). Esas señales no permiten atribuir todos los 503 a la misma causa: cada incidente necesita correlación entre petición, backend y proxy. El último despliegue saludable tampoco prueba estabilidad bajo la carga de todo el equipo.\n\nRiesgo del Inbox por lote, contador API independiente del escritor CRM, carga paralela de historial/detalle y módulos diferidos ya están implementados y probados localmente. Se obtuvo el plan SQL real: JIT6.189,535ms de6.463,873ms totales. Tres comparaciones de la misma página READ ONLY devolvieron filas/orden idénticos y medianas5.399,184→278,680ms con JIT local desactivado. Faltan tiempos HTTP/render y carga representativa, conexiones, riesgo por contacto del CRM y mostrar historial sin esperar la ficha. No se han cambiado infraestructura, índices o tamaño del servidor en el último arreglo. Cambiar de modelo de IA no acelera por sí mismo las consultas que construyen las listas del CRM.\n\nLa prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos riesgos y pasa 20 lecturas con 10 conexiones. El contador acepta exactamente 7/40 solicitudes para límite 7 incluso con escritor CRM ocupado. El plan de Producción permitió corregir JIT por transacción. La continuación mide y optimiza el conteo global sin caché: tres pares SQL consistentes, mediana422,004→7,474ms e igualdad exacta. La elegibilidad de campañas conserva el mismo resultado y pasa de11.412,346ms a mediana178,709ms en lectura controlada. Carga ASGI con PostgreSQL real:360GET/hasta20usuarios y20GET con escritor ocupado, sin errores; permisos/CSRF/origen/revocación/Humano comprobados. Falta aún aceptación HTTP/render de campo; los tiempos SQL y la carga en proceso no son un SLA de Producción. No aumentar límites ni recursos a ciegas.\n\n## Fuentes\n\n- [Plan original y seis aceptaciones](P24_LOAD_PERFORMANCE_ANALYSIS_20261125.md).\n- [Diagnóstico detallado de listas e historial](P24_INBOX_LIST_DIAGNOSIS_20261125.md).\n- [Página acotada y recuperación de errores](INBOX_PAGE_TIMEOUT_20261128.md).\n- [Comprobaciones del 4 de diciembre y límites](PRICES_AGENT_ATTENTION_20261204.md).\n\n## Siguiente corte tras conteos y carga concurrente\n\nLa nueva consulta ya está comprobada en el contenedor instalado (23–30ms no leídos;187–214ms elegibilidad en lectura controlada). Bajo tráfico, elegibilidad682ms/transacción1337ms; persisten otra frontera SQL2104ms y transacciones origin:58 de1094–1230ms. La aceptación global no se cierra con una sola ventana. Próximo trabajo: correlación por petición y mediciones frías/calientes, costo restante de frontera/origen/CRM y prueba prolongada con usuarios reales. La carga aislada hasta20usuarios ya se hizo, conservando permisos y900Humanos; no está pendiente ese ensayo específico.\n",
+      "rationale": "# P24 · Velocidad, consultas y estabilidad de RinovaPlus\n\nEstado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Lotes P24 a33a5a57/a37a3dd8 publicados y desplegados saludables; segunda salud16:43:33UTC/rollout16:43:39. Listas, búsqueda, filtros, páginas, historial Humano y Dashboard comprobados. Riesgo por lote, contador API atómico, adjuntos por página, historial/detalle en paralelo y carga diferida de 13 módulos. Detalle, evidencia y límites en [informe P24](P24_INBOX_PERFORMANCE_20261204.md). No equivale a capacidad multiusuario general demostrada. Continuación 2f9e4bde publicada: conteo global por lotes, recibos de campañas preagrupados y carga aislada con 21 sesiones/hasta 20 usuarios; backend Finished/healthy17:56:41UTC/rollout17:57:00UTC; Inbox/búsqueda/filtros/paginación/CRM verificados. [Informe de esta continuación](P24_COUNTS_LOAD_20261204.md).\n\n## Objetivo y criterios de cierre\n\n| Criterio | Trabajo que falta acreditar |\n|---|---|\n| P24.1 · Línea base | Medir inicio de sesión, lista, búsqueda, apertura del chat y regreso, en frío y caliente. Separar HTTP, espera de conexión/bloqueo, SQL y render; registrar errores y p50/p95 con condiciones comparables. |\n| P24.2 · Consultas y base de datos | Obtener planes de las consultas lentas reales; reducir lecturas repetidas, recuentos y cálculo de riesgo por fila. Revisar la reconciliación y descubrimiento de trabajo. Proponer índices sólo con evidencia. |\n| P24.3 · Carga inicial | Diferir módulos y paneles secundarios; mostrar historial sin esperar todos los datos laterales, conservando autorización, borradores y control Humano. |\n| P24.4 · Refrescos | Evitar reconstrucciones completas innecesarias; coordinar revisiones y solicitudes por recurso, sesión y filtro. Conservar recuperación limitada de GET y evitar respuestas obsoletas o reintentos de escrituras. |\n| P24.5 · Cola de atención | Medir por separado espera configurada, elegibilidad, modelo y canal; evaluar concurrencia acotada conservando orden por conversación, idempotencia y comprobaciones antes de enviar. |\n| P24.6 · Carga y despliegue | Ensayar concurrencia representativa de Admisiones, comparar antes/después, verificar errores y documentar reversión antes de cerrar la fase. |\n\n## Mejoras puntuales ya publicadas\n\n- Selección de los 25 IDs de la página antes de enriquecer la vista del Inbox, con filtros antes de paginar.\n- Recuperación limitada de lecturas 502/503/504 y espera creciente entre reintentos; no se repiten POST para ocultar fallos.\n- Lecturas de agentes por lote. El 4 de diciembre el filtro dejó de analizar repetidamente metadatos de todo el historial para cada candidato: se selecciona la última generación aceptada antes de extraer su agente. Se comprobaron 66 conversaciones PRE-ICFES, dos páginas y combinación con IA/Humano.\n\n## Qué sigue abierto y por qué puede aparecer el aviso\n\nSe han observado consultas de varios segundos, cancelación por tiempo de consulta (`57014`) y espera por el bloqueo de escritor (`55P03`). Esas señales no permiten atribuir todos los 503 a la misma causa: cada incidente necesita correlación entre petición, backend y proxy. El último despliegue saludable tampoco prueba estabilidad bajo la carga de todo el equipo.\n\nRiesgo del Inbox por lote, contador API independiente del escritor CRM, carga paralela de historial/detalle y módulos diferidos ya están implementados y probados localmente. Se obtuvo el plan SQL real: JIT6.189,535ms de6.463,873ms totales. Tres comparaciones de la misma página READ ONLY devolvieron filas/orden idénticos y medianas5.399,184→278,680ms con JIT local desactivado. Faltan tiempos HTTP/render y carga representativa, conexiones, riesgo por contacto del CRM y mostrar historial sin esperar la ficha. No se han cambiado infraestructura, índices o tamaño del servidor en el último arreglo. Cambiar de modelo de IA no acelera por sí mismo las consultas que construyen las listas del CRM.\n\nLa prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos riesgos y pasa 20 lecturas con 10 conexiones. El contador acepta exactamente 7/40 solicitudes para límite 7 incluso con escritor CRM ocupado. El plan de Producción permitió corregir JIT por transacción. La continuación mide y optimiza el conteo global sin caché: tres pares SQL consistentes, mediana422,004→7,474ms e igualdad exacta. La elegibilidad de campañas conserva el mismo resultado y pasa de11.412,346ms a mediana178,709ms en lectura controlada. Carga ASGI con PostgreSQL real:360GET/hasta20usuarios y20GET con escritor ocupado, sin errores; permisos/CSRF/origen/revocación/Humano comprobados. Falta aún aceptación HTTP/render de campo; los tiempos SQL y la carga en proceso no son un SLA de Producción. No aumentar límites ni recursos a ciegas.\n\n## Fuentes\n\n- [Plan original y seis aceptaciones](P24_LOAD_PERFORMANCE_ANALYSIS_20261125.md).\n- [Diagnóstico detallado de listas e historial](P24_INBOX_LIST_DIAGNOSIS_20261125.md).\n- [Página acotada y recuperación de errores](INBOX_PAGE_TIMEOUT_20261128.md).\n- [Comprobaciones del 4 de diciembre y límites](PRICES_AGENT_ATTENTION_20261204.md).\n\n## Continuación: consultas restantes y carga HTTP prolongada\n\nSegundo lote aprobado localmente; publicación y aceptación nativa pendientes. 2988d091 saludable19:41:38UTC/rollout19:41:46; Inbox, filtros, páginas yCRM nativos comprobados. Frontera1978→84ms, origen302→32ms, CRMsin búsqueda2219→101ms en parejas SQL nativas iguales. Preparación pura843→674ms/fingerprintigual; no es tiempo HTTP ni envío.\n\n628pruebas focalizadas pasan; no suiteglobal.20sesiones durante5+10+10minutos, 15000GET porHTTP/TCP local/Uvicorn/PGreal, ceroerrores,900Humanos/900sinleer/0SendJob yconexionesruntime0 conservados. La última ventana incluye CRMsin filtros. Sin cambios de límites, autenticación o idempotencia. [Informe y condiciones](P24_REMAINING_SOAK_20261204.md).\n\nP24 global0/6 sigue abierta por mediciones frías/calientes de campo y correlación por petición, composición/refrescos y métricas de cola/modelo/canal. Estas consultas y carga aislada prolongada ya tienen evidencia; no se extrapola a TLS/proxy/render o capacidad máxima de Producción. Main/P25/P26 conservados.\n## Continuación: consultas restantes y carga HTTP prolongada\n\nRuntime f52a5a2c87286f4ccc7f94e854122d9d092b54b7 publicado en trabajo/deploy; backend saludable 2026-12-04T20:40:29Z, rollout 2026-12-04T20:40:35Z. 2988d091 saludable19:41:38UTC/rollout19:41:46; Inbox, filtros, páginas yCRM nativos comprobados. Frontera1978→84ms, origen302→32ms, CRMsin búsqueda2219→101ms en parejas SQL nativas iguales. Preparación pura843→674ms/fingerprintigual; no es tiempo HTTP ni envío.\n\n628pruebas focalizadas pasan; no suiteglobal.20sesiones durante5+10+10minutos, 15000GET porHTTP/TCP local/Uvicorn/PGreal, ceroerrores,900Humanos/900sinleer/0SendJob yconexionesruntime0 conservados. La última ventana incluye CRMsin filtros. Sin cambios de límites, autenticación o idempotencia. [Informe y condiciones](P24_REMAINING_SOAK_20261204.md).\n\nP24 global0/6 sigue abierta por mediciones frías/calientes de campo y correlación por petición, composición/refrescos y métricas de cola/modelo/canal. Estas consultas y carga aislada prolongada ya tienen evidencia; no se extrapola a TLS/proxy/render o capacidad máxima de Producción. Main/P25/P26 conservados.\n\nSegundo runtime verificado: Inbox1272/951sinleer, CRM4565/búsqueda1/página2yregreso1/25filas/consola sin errores. Preparación instalada60→57consultas/fingerprintigual/mediana429→373ms en otro contexto. La ventana de arranque aún registra frontera758ms y transacción1618ms, además de un aviso upstream antes de startup complete: requiere correlación posterior, no prueba pérdida ni percentiles estables.\n",
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_5",
+      "id": "contact_lifecycle_7",
       "label": "PRICES_AGENT_ATTENTION_20261204.md",
       "source_file": "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
       "source_location": "Documento completo",
@@ -5850,7 +6280,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_6",
+      "id": "contact_lifecycle_8",
       "label": "prices-agent-attention-20261204.json",
       "source_file": "artifacts/live/prices-agent-attention-20261204.json",
       "source_location": "Documento completo",
@@ -5859,7 +6289,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_7",
+      "id": "contact_lifecycle_9",
       "label": "INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_file": "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_location": "Documento completo",
@@ -5868,7 +6298,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_8",
+      "id": "contact_lifecycle_10",
       "label": "inbox-ad-notices-phone-handoff-20261203.json",
       "source_file": "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
       "source_location": "Documento completo",
@@ -5877,7 +6307,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_9",
+      "id": "contact_lifecycle_11",
       "label": "PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
       "source_file": "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
       "source_location": "Documento completo",
@@ -5886,7 +6316,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_10",
+      "id": "contact_lifecycle_12",
       "label": "program-days-price-verification-20261202.json",
       "source_file": "artifacts/live/program-days-price-verification-20261202.json",
       "source_location": "Documento completo",
@@ -5895,7 +6325,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_11",
+      "id": "contact_lifecycle_13",
       "label": "SERVICE_REENTRY_PRICES_20261202.md",
       "source_file": "docs/adaptation/SERVICE_REENTRY_PRICES_20261202.md",
       "source_location": "Documento completo",
@@ -5904,7 +6334,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_12",
+      "id": "contact_lifecycle_14",
       "label": "service-reentry-prices-20261202.json",
       "source_file": "artifacts/live/service-reentry-prices-20261202.json",
       "source_location": "Documento completo",
@@ -5913,7 +6343,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_13",
+      "id": "contact_lifecycle_15",
       "label": "CONTACT_LIFECYCLE_20261202.md",
       "source_file": "docs/adaptation/CONTACT_LIFECYCLE_20261202.md",
       "source_location": "Documento completo",
@@ -5922,7 +6352,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "contact_lifecycle_14",
+      "id": "contact_lifecycle_16",
       "label": "contact-lifecycle-20261202.json",
       "source_file": "artifacts/live/contact-lifecycle-20261202.json",
       "source_location": "Documento completo",
@@ -5932,6 +6362,702 @@
     }
   ],
   "edges": [
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_recovered_provider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_missingedits",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_missingedits",
+      "target": "backend_app_institutional_channel_edits_missingedits_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_missingedits",
+      "target": "backend_app_institutional_channel_edits_missingedits_project",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_recovered_provider",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_recovered_provider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_context_reads",
+      "target": "backend_app_institutional_channel_edits_missingedits",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_rationale_1",
+      "target": "backend_app_institutional_channel_edits",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_rationale_90",
+      "target": "backend_app_institutional_channel_edits_missingedits",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_rationale_107",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_test_negative_reads_only_reused_in_one_preparation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "target": "backend_tests_test_context_edit_reads_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_test_lookup_failure_is_not_cached_and_nested_scope_is_restored",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_test_worker_revalidation_sees_edit_appearing_after_prior_preparation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "target": "backend_tests_test_context_edit_reads_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_negative_reads_only_reused_in_one_preparation",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_lookup_failure_is_not_cached_and_nested_scope_is_restored",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_rationale_1",
+      "target": "backend_tests_test_context_edit_reads",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_app_institutional_channel_workspace",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "target": "backend_tests_test_p24_crm_empty_search_postgres_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_rationale_1",
+      "target": "backend_tests_test_p24_crm_empty_search_postgres",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_broadcast_conversation_contextual_entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_broadcast_conversation_entry_turn",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_broadcast_conversation_enrich",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_entry_turn",
+      "target": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_origin",
+      "target": "backend_app_institutional_broadcast_conversation_contextual_entry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_enrich",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_rationale_1",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_rationale_112",
+      "target": "backend_app_institutional_broadcast_conversation_enrich",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_database",
+      "target": "backend_tests_test_service_resumption_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_tests_test_p24_remaining_postgres_database",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_test_frontier_keeps_qualified_pages_and_range_ties",
+      "target": "backend_tests_test_p24_remaining_postgres_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_p24_remaining_postgres.py",
+          "source_location": "L42",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_p24_remaining_postgres.py",
+          "source_location": "L43",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_p24_remaining_postgres.py",
+          "source_location": "L44",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 3
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_tests_test_p24_remaining_postgres_test_frontier_keeps_qualified_pages_and_range_ties",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_test_origin_keeps_exact_message_account_recipient_and_context",
+      "target": "backend_tests_test_p24_remaining_postgres_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_tests_test_p24_remaining_postgres_test_origin_keeps_exact_message_account_recipient_and_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_rationale_1",
+      "target": "backend_tests_test_p24_remaining_postgres",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_frontier_query_test_only_cursor_pages_materialize_before_join_without_early_limit",
+      "target": "backend_tests_test_p24_frontier_query_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_p24_frontier_query.py",
+          "source_location": "L14",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_p24_frontier_query.py",
+          "source_location": "L15",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 2
+    },
+    {
+      "source": "backend_tests_test_p24_frontier_query",
+      "target": "backend_tests_test_p24_frontier_query_test_only_cursor_pages_materialize_before_join_without_early_limit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_frontier_query_rationale_1",
+      "target": "backend_tests_test_p24_frontier_query",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_app_institutional_channel_workspace",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_tools_p24_soak_rehearsal_snapshot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_tools_p24_soak_rehearsal_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_tools_p24_soak_rehearsal_snapshot",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_rationale_1",
+      "target": "backend_tools_p24_soak_rehearsal",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_inbox_counts",
       "target": "backend_app_institutional_inbox_counts_unread_query",
@@ -6099,7 +7225,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L212",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6109,7 +7235,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L232",
+      "source_location": "L247",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6119,7 +7245,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L239",
+      "source_location": "L254",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6240,7 +7366,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L184",
+      "source_location": "L197",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6251,7 +7377,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L185",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6262,7 +7388,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L186",
+      "source_location": "L199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6273,7 +7399,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L204",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6284,7 +7410,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L225",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6295,7 +7421,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L225",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6306,7 +7432,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L229",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6351,12 +7477,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_inactivity_rationale_213",
+      "source": "backend_app_institutional_campaign_inactivity_rationale_228",
       "target": "backend_app_institutional_campaign_inactivity_anchor",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L213",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13746,7 +14872,26 @@
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L398",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "parallel_assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L398",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L405",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ],
+      "parallel_assertion_count": 2
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
@@ -13754,7 +14899,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L497",
+      "source_location": "L504",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13764,7 +14909,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L543",
+      "source_location": "L550",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13774,7 +14919,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L544",
+      "source_location": "L551",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13784,7 +14929,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L548",
+      "source_location": "L555",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13872,7 +15017,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L571",
+      "source_location": "L578",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13883,7 +15028,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L600",
+      "source_location": "L607",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13894,7 +15039,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L603",
+      "source_location": "L610",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13905,7 +15050,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L668",
+      "source_location": "L675",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13916,7 +15061,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1107",
+      "source_location": "L1114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16130,7 +17275,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1080",
+      "source_location": "L1079",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16140,7 +17285,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1187",
+      "source_location": "L1186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16150,7 +17295,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1208",
+      "source_location": "L1207",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16160,7 +17305,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1220",
+      "source_location": "L1219",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16170,7 +17315,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1277",
+      "source_location": "L1276",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16180,7 +17325,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1298",
+      "source_location": "L1297",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16190,7 +17335,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1348",
+      "source_location": "L1347",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16200,7 +17345,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1374",
+      "source_location": "L1373",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16210,7 +17355,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1437",
+      "source_location": "L1436",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16220,7 +17365,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1759",
+      "source_location": "L1758",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16396,7 +17541,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L970",
+      "source_location": "L969",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16407,7 +17552,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L978",
+      "source_location": "L977",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16418,7 +17563,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L996",
+      "source_location": "L995",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16429,7 +17574,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1011",
+      "source_location": "L1010",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16440,7 +17585,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1012",
+      "source_location": "L1011",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16451,7 +17596,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1013",
+      "source_location": "L1012",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16462,7 +17607,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1050",
+      "source_location": "L1049",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16473,7 +17618,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1052",
+      "source_location": "L1051",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16484,7 +17629,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1053",
+      "source_location": "L1052",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16495,7 +17640,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1081",
+      "source_location": "L1080",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16506,13 +17651,24 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1096",
+      "source_location": "L1095",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_workspace_workspace_detail",
       "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_detail",
+      "target": "backend_app_institutional_workspace_members",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16523,23 +17679,12 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_detail",
-      "target": "backend_app_institutional_workspace_members",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1111",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_workspace_workspace_detail",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1113",
+      "source_location": "L1112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16550,7 +17695,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1151",
+      "source_location": "L1150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16561,7 +17706,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1166",
+      "source_location": "L1165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16572,13 +17717,24 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1180",
+      "source_location": "L1179",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_workspace_workspace_messages",
       "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_messages",
+      "target": "backend_app_institutional_workspace_workspace_exists",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16589,7 +17745,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_messages",
-      "target": "backend_app_institutional_workspace_workspace_exists",
+      "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16600,23 +17756,12 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_messages",
-      "target": "backend_app_institutional_workspace_rows",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1192",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_workspace_workspace_messages",
       "target": "backend_app_institutional_workspace_revision",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1204",
+      "source_location": "L1203",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16627,7 +17772,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1221",
+      "source_location": "L1220",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16638,7 +17783,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1224",
+      "source_location": "L1223",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16649,7 +17794,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1233",
+      "source_location": "L1232",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16660,13 +17805,24 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1248",
+      "source_location": "L1247",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_workspace_workspace_groups",
       "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1277",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_groups",
+      "target": "backend_app_institutional_workspace_primary",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16677,7 +17833,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_groups",
-      "target": "backend_app_institutional_workspace_primary",
+      "target": "backend_app_institutional_workspace_read_contact",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16688,29 +17844,29 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_groups",
-      "target": "backend_app_institutional_workspace_read_contact",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1280",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_workspace_workspace_groups",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1282",
+      "source_location": "L1281",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_workspace_workspace_activity",
       "target": "backend_app_institutional_workspace_workspace_transaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/workspace.py",
+      "source_location": "L1298",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_workspace_workspace_activity",
+      "target": "backend_app_institutional_workspace_members",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16721,7 +17877,7 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_activity",
-      "target": "backend_app_institutional_workspace_members",
+      "target": "backend_app_institutional_workspace_read_contact",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -16732,23 +17888,12 @@
     },
     {
       "source": "backend_app_institutional_workspace_workspace_activity",
-      "target": "backend_app_institutional_workspace_read_contact",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1301",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_workspace_workspace_activity",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1303",
+      "source_location": "L1302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16759,7 +17904,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1349",
+      "source_location": "L1348",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16770,7 +17915,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1350",
+      "source_location": "L1349",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16781,7 +17926,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1351",
+      "source_location": "L1350",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16792,7 +17937,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1353",
+      "source_location": "L1352",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16803,7 +17948,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1384",
+      "source_location": "L1383",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16814,7 +17959,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1405",
+      "source_location": "L1404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16825,7 +17970,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1410",
+      "source_location": "L1409",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16836,7 +17981,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1439",
+      "source_location": "L1438",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16847,7 +17992,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1472",
+      "source_location": "L1471",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16858,7 +18003,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1473",
+      "source_location": "L1472",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16869,7 +18014,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1571",
+      "source_location": "L1570",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16880,7 +18025,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1760",
+      "source_location": "L1759",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17312,6 +18457,160 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/ContactDeletion.test.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_app_institutional_auth_cookie_name",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_app_institutional_channel_workspace_workspace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_channel_events_whatsapp_reply_text",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation",
+      "target": "backend_app_institutional_sales_context_history",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_tools_p24_load_rehearsal_connect_admin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_app_institutional_auth_cookie_name",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_app_institutional_channel_workspace_workspace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_tools_p24_load_rehearsal_connect_admin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal",
+      "target": "backend_tools_p24_load_rehearsal_stats",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
@@ -17834,6 +19133,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_channel_workspace",
+      "target": "backend_app_institutional_channel_edits_missingedits_project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L628",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_transport_service_continuity",
       "target": "backend_app_institutional_sales_referrals_card",
       "relation": "imports",
@@ -17956,6 +19266,28 @@
     },
     {
       "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_broadcast_conversation_enrich",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context",
       "target": "backend_app_institutional_sales_referrals_origin",
       "relation": "imports",
       "context": "import",
@@ -17984,6 +19316,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_broadcast_conversation_entry_turn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies",
+      "target": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18209,12 +19563,23 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
       "target": "backend_app_institutional_whatsapp_notices_enrich",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L422",
+      "source_location": "L429",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18225,7 +19590,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1021",
+      "source_location": "L1028",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18297,6 +19662,17 @@
     },
     {
       "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
       "target": "backend_app_institutional_contact_lifecycle_retired_identity",
       "relation": "imports",
       "context": "import",
@@ -18325,6 +19701,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L481",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L531",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18544,7 +19931,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L914",
+      "source_location": "L913",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18555,7 +19942,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L914",
+      "source_location": "L913",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18566,7 +19953,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1054",
+      "source_location": "L1053",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18577,7 +19964,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1070",
+      "source_location": "L1069",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18589,6 +19976,61 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L321",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_app_institutional_channel_edits",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads",
+      "target": "backend_app_institutional_whatsapp_gemini",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres",
+      "target": "backend_app_institutional_campaign_inactivity",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_frontier_query",
+      "target": "backend_app_institutional_campaign_inactivity",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18714,6 +20156,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_advisor_recovery",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_phone_handoff",
       "target": "backend_app_institutional_phone_handoff",
       "relation": "imports_from",
@@ -18820,6 +20273,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_ad_program_continuity.py",
       "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_ad_program_continuity",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_ad_program_continuity.py",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18979,6 +20443,17 @@
     },
     {
       "source": "backend_tests_test_current_interest_prices",
+      "target": "backend_app_institutional_broadcast_conversation",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_current_interest_prices.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_current_interest_prices",
       "target": "backend_app_institutional_sales_referrals",
       "relation": "imports_from",
       "context": "submodule_import",
@@ -19073,6 +20548,105 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_reference",
+      "target": "backend_app_institutional_channel_events_valid_external",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_recovered_provider",
+      "target": "backend_app_institutional_channel_events_normalize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_origin",
+      "target": "backend_app_institutional_channel_events_whatsapp_reply_text",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_conversation_enrich",
+      "target": "backend_app_institutional_sales_context_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_conversation.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_app_institutional_channel_workspace_workspace",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_app_institutional_auth_cookie_name",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_tools_p24_load_rehearsal_connect_admin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_tools_p24_load_rehearsal_stats",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19573,12 +21147,34 @@
     },
     {
       "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_broadcast_conversation_enrich",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
       "target": "backend_app_institutional_agent_catalog_catalog",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/sales_context.py",
       "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_context.py",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19606,12 +21202,34 @@
     },
     {
       "source": "backend_app_institutional_grounded_replies_context",
+      "target": "backend_app_institutional_broadcast_conversation_entry_turn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L249",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies_context",
       "target": "backend_app_institutional_cbn_profile_facts_for",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/grounded_replies.py",
       "source_location": "L285",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_grounded_replies_context",
+      "target": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/grounded_replies.py",
+      "source_location": "L302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19782,7 +21400,7 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini_reply_context",
-      "target": "backend_app_institutional_sales_context_configure",
+      "target": "backend_app_institutional_channel_edits_context_reads",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -19793,12 +21411,23 @@
     },
     {
       "source": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "target": "backend_app_institutional_sales_context_configure",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L408",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini_reply_context",
       "target": "backend_app_modules_agents_service_resolve_conversation",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L406",
+      "source_location": "L413",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19809,7 +21438,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L424",
+      "source_location": "L431",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19880,6 +21509,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_channel_events_replyable_message",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_channel_events_incoming",
       "target": "backend_app_institutional_contact_lifecycle_retired_identity",
       "relation": "calls",
@@ -19909,6 +21549,28 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_events.py",
       "source_location": "L483",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_channel_edits_reference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L532",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_events_incoming",
+      "target": "backend_app_institutional_channel_edits_targets",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_events.py",
+      "source_location": "L533",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20150,6 +21812,126 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_channel_edits_targets",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits_project",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_worker_revalidation_sees_edit_appearing_after_prior_preparation",
+      "target": "backend_tools_p24_load_rehearsal_prepare",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "target": "backend_app_institutional_channel_workspace_workspace",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "target": "backend_app_institutional_auth_cookie_name",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_crm_empty_search_postgres_test_empty_search_preserves_full_crm_results_and_metadata",
+      "target": "backend_app_institutional_agents_agents_execute",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_p24_crm_empty_search_postgres.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_database",
+      "target": "backend_tools_p24_load_rehearsal_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_database",
+      "target": "backend_tools_p24_load_rehearsal_connect_admin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tools_p24_soak_rehearsal_run",
+      "target": "backend_app_institutional_phone_handoff_observe",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tools/p24_soak_rehearsal.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_campaign_inactivity_catalog_programs",
       "target": "backend_app_institutional_workspace_rows",
       "relation": "calls",
@@ -20205,7 +21987,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_inactivity.py",
-      "source_location": "L209",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20386,6 +22168,18 @@
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_inbox_agents.py",
       "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_price_audit_test_audit_keeps_accepted_price_offer_and_unsent_draft_distinct",
+      "target": "backend_tests_test_context_edit_reads_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_price_audit.py",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20631,6 +22425,18 @@
     },
     {
       "source": "backend_app_institutional_channel_workspace_workspace_messages",
+      "target": "backend_app_institutional_channel_edits_missingedits_project",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/channel_workspace.py",
+      "source_location": "L614",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workspace_workspace_messages",
       "target": "backend_app_institutional_whatsapp_notices_display",
       "relation": "calls",
       "context": "call",
@@ -20710,18 +22516,6 @@
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/sales_context.py",
       "source_location": "L131",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_sales_context_configure",
-      "target": "backend_app_institutional_whatsapp_notices_enrich",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/app/institutional/sales_context.py",
-      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20949,7 +22743,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L550",
+      "source_location": "L557",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20961,7 +22755,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L753",
+      "source_location": "L760",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20973,7 +22767,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L803",
+      "source_location": "L810",
       "weight": 1.0,
       "_origin": "ast",
       "parallel_assertions": [
@@ -20983,7 +22777,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L803",
+          "source_location": "L810",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -20993,7 +22787,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L807",
+          "source_location": "L814",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -21008,7 +22802,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L811",
+      "source_location": "L818",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21020,7 +22814,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1039",
+      "source_location": "L1046",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21032,7 +22826,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1092",
+      "source_location": "L1099",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21404,7 +23198,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L915",
+      "source_location": "L914",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21416,7 +23210,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L917",
+      "source_location": "L916",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21428,7 +23222,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1071",
+      "source_location": "L1070",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21440,7 +23234,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/workspace.py",
-      "source_location": "L1390",
+      "source_location": "L1389",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21537,6 +23331,138 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_contact_lifecycle.py",
       "source_location": "L350",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_negative_reads_only_reused_in_one_preparation",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_negative_reads_only_reused_in_one_preparation",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_positive_and_unverifiable_edits_are_read_again",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_lookup_failure_is_not_cached_and_nested_scope_is_restored",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_lookup_failure_is_not_cached_and_nested_scope_is_restored",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "target": "backend_app_institutional_channel_edits_context_reads",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_context_edit_reads_test_non_extensible_cursor_keeps_existing_path",
+      "target": "backend_app_institutional_channel_edits_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_context_edit_reads.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_test_frontier_keeps_qualified_pages_and_range_ties",
+      "target": "backend_app_institutional_campaign_inactivity_frontier",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_remaining_postgres_test_origin_keeps_exact_message_account_recipient_and_context",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_remaining_postgres.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_p24_frontier_query_test_only_cursor_pages_materialize_before_join_without_early_limit",
+      "target": "backend_app_institutional_campaign_inactivity_frontier",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_p24_frontier_query.py",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21741,6 +23667,30 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/phone_handoff.py",
       "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_eligible",
+      "target": "backend_app_institutional_broadcast_conversation_advisor_entry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_advisor_recovery_candidates",
+      "target": "backend_app_institutional_broadcast_conversation_origin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/advisor_recovery.py",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21956,7 +23906,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L410",
+      "source_location": "L417",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22501,7 +24451,7 @@
       "_origin": "ast"
     },
     {
-      "source": "contact_lifecycle_0",
+      "source": "contact_lifecycle_2",
       "target": "backend_tools_p24_load_rehearsal",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -22513,13 +24463,37 @@
       "_origin": "semantic"
     },
     {
-      "source": "contact_lifecycle_2",
+      "source": "contact_lifecycle_4",
       "target": "backend_tests_test_p24_risk_postgres",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
       "source_location": "L18",
+      "context": "Referencia literal a la ruta de código; no acredita comportamiento ejecutado.",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "contact_lifecycle_0",
+      "target": "backend_tools_p24_load_rehearsal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
+      "source_location": "L49, L50",
+      "context": "Referencia literal a la ruta de código; no acredita comportamiento ejecutado.",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "contact_lifecycle_0",
+      "target": "backend_tools_p24_soak_rehearsal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
+      "source_location": "L51, L52, L53",
       "context": "Referencia literal a la ruta de código; no acredita comportamiento ejecutado.",
       "weight": 1.0,
       "_origin": "semantic"

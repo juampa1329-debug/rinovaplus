@@ -2,21 +2,21 @@
   "raw_graphify_diagnostic": {
     "node_count": 699,
     "unverified_node_count": 0,
-    "raw_edge_count": 2138,
+    "raw_edge_count": 2139,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 481,
     "self_loop_edges": 1,
-    "valid_candidate_edges": 1657,
+    "valid_candidate_edges": 1658,
     "exact_duplicate_edges": 0,
     "directed_unique_endpoint_pairs": 1648,
-    "directed_same_endpoint_collapsed_edges": 9,
+    "directed_same_endpoint_collapsed_edges": 10,
     "undirected_unique_endpoint_pairs": 1648,
-    "undirected_same_endpoint_collapsed_edges": 9,
-    "same_endpoint_group_count": 7,
+    "undirected_same_endpoint_collapsed_edges": 10,
+    "same_endpoint_group_count": 8,
     "relation_variant_groups": 0,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 7,
+    "source_location_variant_groups": 8,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
     "post_build_node_count": 699,
@@ -197,8 +197,8 @@
       "imports": 160,
       "imports_from": 321
     },
-    "duplicate_pair_groups": 7,
-    "compacted_parallel_edges": 9,
+    "duplicate_pair_groups": 8,
+    "compacted_parallel_edges": 10,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
@@ -5160,7 +5160,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L425",
+      "source_location": "L432",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5171,7 +5171,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L442",
+      "source_location": "L449",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5600,6 +5600,28 @@
           "confidence": "EXTRACTED",
           "source_file": "frontend/src/test/institutionWorkspace.test.tsx",
           "source_location": "L19",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L398",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L405",
           "weight": 1.0,
           "_origin": "ast"
         }

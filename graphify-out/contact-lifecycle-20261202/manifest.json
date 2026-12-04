@@ -25,9 +25,9 @@
     "semantic_hash": "e9c48b7616474a01bbb7201ec9247e4f"
   },
   "backend/app/institutional/workspace.py": {
-    "mtime": 1796405121.612295,
-    "ast_hash": "adb75b890b4b2abfc98f83b1ee8ff01d",
-    "semantic_hash": "adb75b890b4b2abfc98f83b1ee8ff01d"
+    "mtime": 1796416298.5164323,
+    "ast_hash": "e8e966f6c8446df843ea7a927b201f23",
+    "semantic_hash": "e8e966f6c8446df843ea7a927b201f23"
   },
   "backend/app/institutional/siie_records.py": {
     "mtime": 1796337401.8829496,
@@ -85,9 +85,9 @@
     "semantic_hash": "d1124dd1fcf4552acad42ca75a3baf3b"
   },
   "backend/app/institutional/whatsapp_gemini.py": {
-    "mtime": 1796339928.6586,
-    "ast_hash": "573a7c111e484c54f681b260e408e0c6",
-    "semantic_hash": "573a7c111e484c54f681b260e408e0c6"
+    "mtime": 1796415739.8373384,
+    "ast_hash": "517aca8ccfa107ec0ed31b51b807308b",
+    "semantic_hash": "517aca8ccfa107ec0ed31b51b807308b"
   },
   "backend/tests/test_service_resumption.py": {
     "mtime": 1796252732.8436337,
@@ -280,9 +280,9 @@
     "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
   },
   "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
-    "mtime": 1796407455.086363,
-    "ast_hash": "f4ba4eb49edfd1e7f48472a4b9b9b8d3",
-    "semantic_hash": "f4ba4eb49edfd1e7f48472a4b9b9b8d3"
+    "mtime": 1796417441.560001,
+    "ast_hash": "c37babcc13ec3817aa423412ecc0c164",
+    "semantic_hash": "c37babcc13ec3817aa423412ecc0c164"
   },
   "backend/app/institutional/inbox_risk.py": {
     "mtime": 1796400601.5604184,
@@ -345,9 +345,9 @@
     "semantic_hash": "297d263f164ae816706b9f62f15b2d52"
   },
   "backend/app/institutional/campaign_inactivity.py": {
-    "mtime": 1796406351.0078545,
-    "ast_hash": "aaa9427adb6cfc9860f7f541215075c1",
-    "semantic_hash": "aaa9427adb6cfc9860f7f541215075c1"
+    "mtime": 1796412775.4479682,
+    "ast_hash": "f3460c9a060ae1920f50e3013612625a",
+    "semantic_hash": "f3460c9a060ae1920f50e3013612625a"
   },
   "backend/tests/test_inbox_counts.py": {
     "mtime": 1796405122.1244037,
@@ -373,5 +373,50 @@
     "mtime": 1796407455.0833628,
     "ast_hash": "722409298e4de481bb14137a2a94e32e",
     "semantic_hash": "722409298e4de481bb14137a2a94e32e"
+  },
+  "backend/app/institutional/channel_edits.py": {
+    "mtime": 1796415738.6573033,
+    "ast_hash": "88a7d866a24c2f25d3811a139c7f516a",
+    "semantic_hash": "88a7d866a24c2f25d3811a139c7f516a"
+  },
+  "backend/tests/test_context_edit_reads.py": {
+    "mtime": 1796415967.764035,
+    "ast_hash": "1ff55aa85e5b4bbf6c90fe0c637ca0d9",
+    "semantic_hash": "1ff55aa85e5b4bbf6c90fe0c637ca0d9"
+  },
+  "backend/tests/test_p24_crm_empty_search_postgres.py": {
+    "mtime": 1796415994.325401,
+    "ast_hash": "d086a4c20e1abe97d60cdf44241b8b56",
+    "semantic_hash": "d086a4c20e1abe97d60cdf44241b8b56"
+  },
+  "backend/app/institutional/broadcast_conversation.py": {
+    "mtime": 1796412729.7267175,
+    "ast_hash": "c28613e393c14e27669c6247787e6301",
+    "semantic_hash": "c28613e393c14e27669c6247787e6301"
+  },
+  "backend/tests/test_p24_remaining_postgres.py": {
+    "mtime": 1796412408.219455,
+    "ast_hash": "82917eca79ab71a2199a040b484129f3",
+    "semantic_hash": "82917eca79ab71a2199a040b484129f3"
+  },
+  "backend/tests/test_p24_frontier_query.py": {
+    "mtime": 1796412808.9177673,
+    "ast_hash": "268d65f242bf08319ab75ca7443f03cc",
+    "semantic_hash": "268d65f242bf08319ab75ca7443f03cc"
+  },
+  "backend/tools/p24_soak_rehearsal.py": {
+    "mtime": 1796415741.0545914,
+    "ast_hash": "ea6ddb3a62d5d17071507770a82a6894",
+    "semantic_hash": "ea6ddb3a62d5d17071507770a82a6894"
+  },
+  "artifacts/live/p24-remaining-soak-20261204.json": {
+    "mtime": 1796417441.5490005,
+    "ast_hash": "09f8b5c7e3e6dc04a73202594e0d9ac3",
+    "semantic_hash": "09f8b5c7e3e6dc04a73202594e0d9ac3"
+  },
+  "docs/adaptation/P24_REMAINING_SOAK_20261204.md": {
+    "mtime": 1796417441.5549998,
+    "ast_hash": "93c0fc2a8c43a79a155b053632885687",
+    "semantic_hash": "93c0fc2a8c43a79a155b053632885687"
   }
 }

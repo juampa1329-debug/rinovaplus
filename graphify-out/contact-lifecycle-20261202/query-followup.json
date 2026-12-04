@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "7dadfd742a52e06ab450612849320f6b44331580aea40a8a25460bb9cc100212",
+  "graph_sha256": "e9e6baaa8feb064d2c74a3d726b393454cf0ba208b070c7b3d47471467467ff8",
   "scope_sources": [
+    "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
+    "artifacts/live/p24-remaining-soak-20261204.json",
     "docs/adaptation/P24_COUNTS_LOAD_20261204.md",
     "artifacts/live/p24-counts-load-20261204.json",
     "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
@@ -25,6 +27,8 @@
     "contact_lifecycle_12",
     "contact_lifecycle_13",
     "contact_lifecycle_14",
+    "contact_lifecycle_15",
+    "contact_lifecycle_16",
     "contact_lifecycle_2",
     "contact_lifecycle_3",
     "contact_lifecycle_4",

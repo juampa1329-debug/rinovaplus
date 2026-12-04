@@ -133,8 +133,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "449b105268e52b3b1304d281da68aa5041ce143a1c1191e89509671ce6e06e62",
-      "lines": 1119,
+      "sha256": "048ce7c4fb1c606b15ce5972e51e40c01f700a01a48ee7d443729256c3fedfb8",
+      "lines": 1126,
       "kind": "code"
     },
     "backend/tests/test_advisor_recovery.py": {
@@ -337,9 +337,9 @@
     "semantic_nodes": 21,
     "semantic_edges": 0,
     "ast_nodes": 678,
-    "ast_edges": 2138,
+    "ast_edges": 2139,
     "literal_code_references": 0,
-    "raw_edges": 2138,
+    "raw_edges": 2139,
     "nodes": 699,
     "edges": 1647,
     "communities": 51
@@ -351,12 +351,12 @@
       "imports": 160,
       "imports_from": 321
     },
-    "duplicate_pair_groups": 7,
-    "compacted_parallel_edges": 9,
+    "duplicate_pair_groups": 8,
+    "compacted_parallel_edges": 10,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "ce38b7d5d2ac8ec661037eea052d882ddf2349f35a9b1f549552bd49418992ce",
+  "input_fingerprint": "cb4f101d7facfab7faa6289b4629b3767f318d449c05c5555902f74af21a2306",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -415,6 +415,20 @@
       ]
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L398"
+        },
+        {
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L405"
+        }
+      ]
+    },
+    {
       "source": "backend_app_institutional_voice_audio",
       "target": "backend_app_institutional_voice_audio_preview",
       "locations": [
@@ -465,12 +479,12 @@
       ]
     }
   ],
-  "graph_sha256": "f84ee3ce5e89d48bd8d213a74e5c71bd7dafc9e0232878bfee3a1cf1184e5928",
+  "graph_sha256": "d5b8bf715a09b610fcf06e29a1f1bc615a8616cad1f1dd52793396279d1f8f66",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "36e607036a9dab78dfc1d4462cc1177c1abd5995ef68f219b48e048b91570b03"
+  "query_sha256": "4b805be0e393f359194c65a80b29ca98c25504ccc1d66d2bf336cfce38032868"
 }
