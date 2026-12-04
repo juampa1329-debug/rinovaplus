@@ -195,9 +195,9 @@
     "semantic_hash": "e65f6c05c928631f22dd2bc70757e54e"
   },
   "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": {
-    "mtime": 1796399591.3108761,
-    "ast_hash": "8be90014304b262e6674e1db2ede4f26",
-    "semantic_hash": "8be90014304b262e6674e1db2ede4f26"
+    "mtime": 1796401489.7215178,
+    "ast_hash": "8f8789a6b6d9bc6ec6a6d569e1d3583c",
+    "semantic_hash": "8f8789a6b6d9bc6ec6a6d569e1d3583c"
   },
   "backend/app/institutional/siie_identity.py": {
     "mtime": 1796256540.0569317,
@@ -210,9 +210,9 @@
     "semantic_hash": "c6c4ffcddbf34ee24101d99ab558a784"
   },
   "frontend/src/institution/Workspace.tsx": {
-    "mtime": 1796394319.7060878,
-    "ast_hash": "8efd3afe2d43e5bd961e84888b4c7692",
-    "semantic_hash": "8efd3afe2d43e5bd961e84888b4c7692"
+    "mtime": 1796400900.3535967,
+    "ast_hash": "260934fa84dab2e92875e1988ef08dfe",
+    "semantic_hash": "260934fa84dab2e92875e1988ef08dfe"
   },
   "frontend/src/institution/api.tsx": {
     "mtime": 1796338462.9111917,
@@ -220,9 +220,9 @@
     "semantic_hash": "01d3daa77e3a4985aefe2acec0ebf4d4"
   },
   "frontend/src/test/institutionWorkspace.test.tsx": {
-    "mtime": 1796256787.816262,
-    "ast_hash": "b924f8735bdaaaa7ac1a701aa146cfa3",
-    "semantic_hash": "b924f8735bdaaaa7ac1a701aa146cfa3"
+    "mtime": 1796401065.15423,
+    "ast_hash": "b5e74dc3fdd34a0eb881edc4a5a1f174",
+    "semantic_hash": "b5e74dc3fdd34a0eb881edc4a5a1f174"
   },
   "frontend/src/institution/SiieIdentification.test.tsx": {
     "mtime": 1796256544.227981,
@@ -285,8 +285,8 @@
     "semantic_hash": "49b81c1d74b8011e65fbfb1a6f75cd4f"
   },
   "docs/adaptation/SIIE_API_RECHECK_20261204.md": {
-    "mtime": 1796399522.9009974,
-    "ast_hash": "b96fe434982d0d41138522c76f46797e",
-    "semantic_hash": "b96fe434982d0d41138522c76f46797e"
+    "mtime": 1796401489.7215178,
+    "ast_hash": "d4c2a90db1067ed19cd7666950ecfb42",
+    "semantic_hash": "d4c2a90db1067ed19cd7666950ecfb42"
   }
 }

@@ -1,6 +1,6 @@
 # P24 · Velocidad, consultas y estabilidad de RinovaPlus
 
-Estado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Las reparaciones puntuales del Inbox no equivalen a una mejora general de velocidad ni a capacidad multiusuario demostrada.
+Estado al 4 de diciembre de 2026: **implementación parcial; aceptación global 0/6**. La fase sigue abierta. Lotes P24 a33a5a57/a37a3dd8 publicados y desplegados saludables; segunda salud16:43:33UTC/rollout16:43:39. Listas, búsqueda, filtros, páginas, historial Humano y Dashboard comprobados. Riesgo por lote, contador API atómico, adjuntos por página, historial/detalle en paralelo y carga diferida de 13 módulos. Detalle, evidencia y límites en [informe P24](P24_INBOX_PERFORMANCE_20261204.md). No equivale a capacidad multiusuario general demostrada.
 
 ## Objetivo y criterios de cierre
 
@@ -23,9 +23,9 @@ Estado al 4 de diciembre de 2026: **implementación parcial; aceptación global 
 
 Se han observado consultas de varios segundos, cancelación por tiempo de consulta (`57014`) y espera por el bloqueo de escritor (`55P03`). Esas señales no permiten atribuir todos los 503 a la misma causa: cada incidente necesita correlación entre petición, backend y proxy. El último despliegue saludable tampoco prueba estabilidad bajo la carga de todo el equipo.
 
-Faltan la comparación representativa de tiempos y carga, planes SQL, agrupación completa del riesgo, revisión del contador de acceso y conexiones, carga paralela del historial y división del frontend por rutas. No se han cambiado infraestructura, índices o tamaño del servidor en el último arreglo. Cambiar de modelo de IA no acelera por sí mismo las consultas que construyen las listas del CRM.
+Riesgo del Inbox por lote, contador API independiente del escritor CRM, carga paralela de historial/detalle y módulos diferidos ya están implementados y probados localmente. Se obtuvo el plan SQL real: JIT6.189,535ms de6.463,873ms totales. Tres comparaciones de la misma página READ ONLY devolvieron filas/orden idénticos y medianas5.399,184→278,680ms con JIT local desactivado. Faltan tiempos HTTP/render y carga representativa, conexiones, riesgo por contacto del CRM y mostrar historial sin esperar la ficha. No se han cambiado infraestructura, índices o tamaño del servidor en el último arreglo. Cambiar de modelo de IA no acelera por sí mismo las consultas que construyen las listas del CRM.
 
-Prioridad propuesta: medir la ruta real, corregir el mayor coste SQL, desacoplar historial de paneles accesorios y después ajustar refrescos/concurrencia. No aumentar límites ni recursos a ciegas.
+La prueba PostgreSQL sintética compara 213 consultas con 4, devuelve los mismos riesgos y pasa 20 lecturas con 10 conexiones. El contador acepta exactamente 7/40 solicitudes para límite 7 incluso con escritor CRM ocupado. El plan de Producción ya permitió corregir JIT por transacción; el recuento de no leídos permanece medido en0,4–1,5s de SQL en muestras. Falta medición por petición para la siguiente optimización. No aumentar límites ni recursos a ciegas.
 
 ## Fuentes
 

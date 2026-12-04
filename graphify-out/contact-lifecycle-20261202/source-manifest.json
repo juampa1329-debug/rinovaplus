@@ -12,6 +12,11 @@
       "lines": 104,
       "kind": "semantic"
     },
+    "artifacts/live/p24-inbox-performance-20261204.json": {
+      "sha256": "061c0e6d4aa545bafb3859d64a201f65c02e32755263ea6e6df651e624f6a82a",
+      "lines": 170,
+      "kind": "semantic"
+    },
     "artifacts/live/prices-agent-attention-20261204.json": {
       "sha256": "7042f9e3c8938e522fc2d2048d6dd4b1dbb5596783e59623543038bc114daf75",
       "lines": 147,
@@ -42,6 +47,16 @@
       "lines": 622,
       "kind": "code"
     },
+    "backend/app/institutional/api_rate.py": {
+      "sha256": "a840fe616183a793ccfc7e98a1c86a6d9fc381487967f095b0381a18f0e7ed2c",
+      "lines": 26,
+      "kind": "code"
+    },
+    "backend/app/institutional/auth.py": {
+      "sha256": "e6831476dadab01c1100f950d3086e0fe0508e56e66a9645b371050dae8f16f0",
+      "lines": 644,
+      "kind": "code"
+    },
     "backend/app/institutional/automatic_optout.py": {
       "sha256": "8bd8df9f0afe9b3dfeb91fc2db88c0a4fe8355887e43ca2c8c688afefbe2744a",
       "lines": 132,
@@ -63,8 +78,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_workspace.py": {
-      "sha256": "39a59ad305d8aac5491dd14ad468aa2c14da759285452f157f8c3effdde0873c",
-      "lines": 637,
+      "sha256": "28aa4a995871d98dfec4b4aa07df78ea63cf23e306b37128181ea68a7d7c8ba8",
+      "lines": 639,
       "kind": "code"
     },
     "backend/app/institutional/contact_lifecycle.py": {
@@ -87,6 +102,11 @@
       "lines": 111,
       "kind": "code"
     },
+    "backend/app/institutional/inbox_risk.py": {
+      "sha256": "50119076f5f201f1550f0d08708f675a52117541f55c6bb3adc11ebe6efa5926",
+      "lines": 83,
+      "kind": "code"
+    },
     "backend/app/institutional/meta_history.py": {
       "sha256": "bd0415473c7c906c209ef9e0460695318754136181b5ca6d360e144606c26103",
       "lines": 450,
@@ -95,6 +115,11 @@
     "backend/app/institutional/phone_handoff.py": {
       "sha256": "3416704efc67868e7810ba94db4fdde08648f6dbd2210e12db5da4173f7f86de",
       "lines": 124,
+      "kind": "code"
+    },
+    "backend/app/institutional/postgres_rehearsal.py": {
+      "sha256": "81e3b764b5fcdf795cda6e60a2761e111a2c6fe7777f0f15f237b93b59c33188",
+      "lines": 303,
       "kind": "code"
     },
     "backend/app/institutional/price_audit.py": {
@@ -138,8 +163,8 @@
       "kind": "code"
     },
     "backend/app/institutional/workspace.py": {
-      "sha256": "4a7247865a31cc1ce81f0b471cf02139f2f1705f14a7c982aa088a134acea350",
-      "lines": 1953,
+      "sha256": "161f25deb15b8152882569124ef0294130ccef3bf86a94d354197d6962016bfb",
+      "lines": 1959,
       "kind": "code"
     },
     "backend/app/modules/agents/service.py": {
@@ -173,8 +198,18 @@
       "kind": "code"
     },
     "backend/tests/test_inbox_page_boundary.py": {
-      "sha256": "98bf23110f13aa004dfaf4ed2acf11ea65053f8c0f2dbff8b9bf1107b67595b4",
-      "lines": 119,
+      "sha256": "61faa03d849e6bb32fdbda5a59833c0a69fb267605abb373e02ec30b247d3250",
+      "lines": 132,
+      "kind": "code"
+    },
+    "backend/tests/test_p24_api_authentication.py": {
+      "sha256": "a55a4f097efe2728fc6b9612f89aee31bf66285d3618d719089a049c1a94945b",
+      "lines": 49,
+      "kind": "code"
+    },
+    "backend/tests/test_p24_risk_postgres.py": {
+      "sha256": "57e4b9fee90c4e1869b79b3f50f809d7186fbc08199cb9f13e0995ad27dd460b",
+      "lines": 212,
       "kind": "code"
     },
     "backend/tests/test_phone_handoff.py": {
@@ -212,8 +247,13 @@
       "lines": 61,
       "kind": "semantic"
     },
+    "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md": {
+      "sha256": "a3026e10b8723f10321e26cfcdadabf0ae627491aa96d62c5c8ee26ca0d21021",
+      "lines": 71,
+      "kind": "semantic"
+    },
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
-      "sha256": "31154eeaf967af25edaf1d470a4a498040d37532cbfc3b539770ad2eea682742",
+      "sha256": "0ba188a44a377f9c9599f5aa40cb16b9e3bf08e1c281b24d7a1f4567a6570c42",
       "lines": 35,
       "kind": "semantic"
     },
@@ -233,8 +273,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "f9f8807a92fefb4c22e229172c480ad9bc62894223885261374a254a7e62b1ea",
-      "lines": 131,
+      "sha256": "d3d82ff30d7036eff39c7f30064c62309a3e969acaa710f72bf5dee31aa06952",
+      "lines": 153,
       "kind": "build_input"
     },
     "frontend/src/institution/ChatAdReferral.test.tsx": {
@@ -267,6 +307,11 @@
       "lines": 81,
       "kind": "code"
     },
+    "frontend/src/institution/DeferredPage.tsx": {
+      "sha256": "ed3067316466140587b5e72c2ca13b2c08d668c22f8ceb8cd45baaede07c1385",
+      "lines": 20,
+      "kind": "code"
+    },
     "frontend/src/institution/InboxAgent.test.tsx": {
       "sha256": "8ac2d2674d383f15da22d7b8aea539501a198743840d1512cb458cd112d7fe61",
       "lines": 91,
@@ -280,6 +325,11 @@
     "frontend/src/institution/InboxPresentation.tsx": {
       "sha256": "d687d4e3ef6f1285a56a8fa40af318409b36ff95ddd76745a2f23bdda340d19d",
       "lines": 791,
+      "kind": "code"
+    },
+    "frontend/src/institution/InstitutionApp.tsx": {
+      "sha256": "2118249ccc3bb5ab34e1b4df50b64056c245c1b70edd519924803c9065d52098",
+      "lines": 970,
       "kind": "code"
     },
     "frontend/src/institution/MissingReplies.tsx": {
@@ -296,10 +346,17 @@
       "sha256": "7aafec20872caf02e9a0b85e89191bc1d500dac5e2505c5d82b741c8aa19b8ae",
       "lines": 606,
       "kind": "code"
+    },
+    "frontend/src/test/deferredPage.test.tsx": {
+      "sha256": "f277be5a535bda51255ce8d97cc9ec1e3cd16d62187457ea5a9ba732fb0a0d66",
+      "lines": 18,
+      "kind": "code"
     }
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
+    "artifacts/live/p24-inbox-performance-20261204.json",
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
     "artifacts/live/prices-agent-attention-20261204.json",
@@ -317,32 +374,60 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 11,
-    "code_sources": 46,
-    "semantic_nodes": 11,
+    "semantic_sources": 13,
+    "code_sources": 55,
+    "semantic_nodes": 13,
     "semantic_edges": 0,
-    "ast_nodes": 530,
-    "ast_edges": 1655,
-    "literal_code_references": 0,
-    "raw_edges": 1655,
-    "nodes": 541,
-    "edges": 1230,
-    "communities": 30
+    "ast_nodes": 614,
+    "ast_edges": 1966,
+    "literal_code_references": 1,
+    "raw_edges": 1967,
+    "nodes": 627,
+    "edges": 1415,
+    "communities": 37
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 420,
+    "excluded_dangling_edges": 545,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports": 102,
-      "imports_from": 318
+      "imports": 163,
+      "imports_from": 382
     },
-    "duplicate_pair_groups": 5,
-    "compacted_parallel_edges": 5,
+    "duplicate_pair_groups": 7,
+    "compacted_parallel_edges": 7,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "28a51f7de10931562722e3b994ab1a26b112b4d9df94d1f1a6317dab233d0a61",
+  "input_fingerprint": "f0d00f6f7716181707a2e4f0de0186d39a6a00d13d5ce16d599ecba17416a05b",
   "parallel_pair_summary": [
+    {
+      "source": "backend_app_institutional_postgres_rehearsal",
+      "target": "backend_app_institutional_postgres_rehearsal_transaction",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/postgres_rehearsal.py",
+          "source_location": "L199"
+        },
+        {
+          "source_file": "backend/app/institutional/postgres_rehearsal.py",
+          "source_location": "L265"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_institution_institutionapp_shell",
+      "target": "frontend_src_institution_institutionapp_route",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/InstitutionApp.tsx",
+          "source_location": "L463"
+        },
+        {
+          "source_file": "frontend/src/institution/InstitutionApp.tsx",
+          "source_location": "L489"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_inbox_agents_test_agent_filter_materializes_once_before_count_without_parameter_explosion",
       "target": "backend_tests_test_inbox_agents_py_parametrize",
@@ -414,12 +499,12 @@
       ]
     }
   ],
-  "graph_sha256": "d83dbe7ca1280c1f3bb5decfbcbf36efa0d55f423a11935164e734c285f89a06",
+  "graph_sha256": "18ef53bf150f3ce13f1b314b65811319ac1370d5061ce9049753802056022a66",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "5fa8e91456da7841b59cfad4197106c0d4a2748ee142b95ceedf95145f1fc3fe"
+  "query_sha256": "62293d1da4038cdaa7bd3f7ba82b516acadaf6d8b2d9d7b7d1bff6d39b91f04a"
 }

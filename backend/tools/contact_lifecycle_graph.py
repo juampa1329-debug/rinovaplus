@@ -5,6 +5,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md",
+    "artifacts/live/p24-inbox-performance-20261204.json",
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
     "artifacts/live/prices-agent-attention-20261204.json",
@@ -18,6 +20,15 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/inbox_risk.py",
+    "backend/app/institutional/api_rate.py",
+    "backend/app/institutional/auth.py",
+    "backend/app/institutional/postgres_rehearsal.py",
+    "backend/tests/test_p24_risk_postgres.py",
+    "backend/tests/test_p24_api_authentication.py",
+    "frontend/src/institution/DeferredPage.tsx",
+    "frontend/src/institution/InstitutionApp.tsx",
+    "frontend/src/test/deferredPage.test.tsx",
     "backend/app/institutional/inbox_agents.py",
     "backend/app/modules/agents/service.py",
     "backend/tests/test_agent_assignment_postgres.py",

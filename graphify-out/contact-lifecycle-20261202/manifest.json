@@ -25,9 +25,9 @@
     "semantic_hash": "e9c48b7616474a01bbb7201ec9247e4f"
   },
   "backend/app/institutional/workspace.py": {
-    "mtime": 1796397324.7288146,
-    "ast_hash": "8d9ff3fe0fbd6323fc098717033f219a",
-    "semantic_hash": "8d9ff3fe0fbd6323fc098717033f219a"
+    "mtime": 1796402438.1223578,
+    "ast_hash": "d19626c07d55e06e0dcd1275649be757",
+    "semantic_hash": "d19626c07d55e06e0dcd1275649be757"
   },
   "backend/app/institutional/siie_records.py": {
     "mtime": 1796337401.8829496,
@@ -170,9 +170,9 @@
     "semantic_hash": "46f74d09a00910c3fdfab386563c4cfe"
   },
   "backend/app/institutional/channel_workspace.py": {
-    "mtime": 1796340037.889638,
-    "ast_hash": "5e785d6c60310376c49852ecb2cb6a68",
-    "semantic_hash": "5e785d6c60310376c49852ecb2cb6a68"
+    "mtime": 1796400601.01474,
+    "ast_hash": "fcb1082f72b2a27bc051b17c1f23b2b9",
+    "semantic_hash": "fcb1082f72b2a27bc051b17c1f23b2b9"
   },
   "backend/tests/test_phone_handoff.py": {
     "mtime": 1796337852.217576,
@@ -235,9 +235,9 @@
     "semantic_hash": "292dcce5e28452967b545ab9765b19ad"
   },
   "backend/tests/test_inbox_page_boundary.py": {
-    "mtime": 1796397352.3974218,
-    "ast_hash": "7fd2df9979efcbd6b6b6c46ee2115633",
-    "semantic_hash": "7fd2df9979efcbd6b6b6c46ee2115633"
+    "mtime": 1796402438.6434445,
+    "ast_hash": "5510a18161090b09434b9a7a1a33feee",
+    "semantic_hash": "5510a18161090b09434b9a7a1a33feee"
   },
   "backend/tests/test_price_audit.py": {
     "mtime": 1796392280.922496,
@@ -280,8 +280,63 @@
     "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
   },
   "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md": {
-    "mtime": 1796399522.4193592,
-    "ast_hash": "d22d8549d6c11aa21912ff0d2acd4ebb",
-    "semantic_hash": "d22d8549d6c11aa21912ff0d2acd4ebb"
+    "mtime": 1796403187.1395726,
+    "ast_hash": "e3da4c4191eefcf95deeb033e8241968",
+    "semantic_hash": "e3da4c4191eefcf95deeb033e8241968"
+  },
+  "backend/app/institutional/inbox_risk.py": {
+    "mtime": 1796400601.5604184,
+    "ast_hash": "65ff9a74b28364ab3093be51f23a92dc",
+    "semantic_hash": "65ff9a74b28364ab3093be51f23a92dc"
+  },
+  "backend/app/institutional/api_rate.py": {
+    "mtime": 1796401162.995385,
+    "ast_hash": "ed84e49c52a6a95506af32b11f662aec",
+    "semantic_hash": "ed84e49c52a6a95506af32b11f662aec"
+  },
+  "backend/app/institutional/auth.py": {
+    "mtime": 1796401164.0602007,
+    "ast_hash": "884342150fd8a4001685513c442ecdaf",
+    "semantic_hash": "884342150fd8a4001685513c442ecdaf"
+  },
+  "backend/app/institutional/postgres_rehearsal.py": {
+    "mtime": 1796401163.536663,
+    "ast_hash": "5423b28b211c209627429c35ea8802b1",
+    "semantic_hash": "5423b28b211c209627429c35ea8802b1"
+  },
+  "backend/tests/test_p24_risk_postgres.py": {
+    "mtime": 1796402439.1431613,
+    "ast_hash": "2349e35ba631b2a8687f0d8662d2831e",
+    "semantic_hash": "2349e35ba631b2a8687f0d8662d2831e"
+  },
+  "backend/tests/test_p24_api_authentication.py": {
+    "mtime": 1796401260.1384828,
+    "ast_hash": "4b96de4b5cb629334a6f54bbdfa53817",
+    "semantic_hash": "4b96de4b5cb629334a6f54bbdfa53817"
+  },
+  "frontend/src/institution/DeferredPage.tsx": {
+    "mtime": 1796400835.959593,
+    "ast_hash": "84f467bc86e7b84765a06e471a8971f5",
+    "semantic_hash": "84f467bc86e7b84765a06e471a8971f5"
+  },
+  "frontend/src/institution/InstitutionApp.tsx": {
+    "mtime": 1796400858.7834702,
+    "ast_hash": "55e38c7676db40e9a222561d221a428d",
+    "semantic_hash": "55e38c7676db40e9a222561d221a428d"
+  },
+  "frontend/src/test/deferredPage.test.tsx": {
+    "mtime": 1796400943.2736685,
+    "ast_hash": "2afada1cfe9c4243703306e55a5b789d",
+    "semantic_hash": "2afada1cfe9c4243703306e55a5b789d"
+  },
+  "artifacts/live/p24-inbox-performance-20261204.json": {
+    "mtime": 1796403187.1390219,
+    "ast_hash": "d198b735e7bb0fcaf6fd22aae692f3fc",
+    "semantic_hash": "d198b735e7bb0fcaf6fd22aae692f3fc"
+  },
+  "docs/adaptation/P24_INBOX_PERFORMANCE_20261204.md": {
+    "mtime": 1796403187.1343472,
+    "ast_hash": "8ebb11cde48a5c819d09afe028774f1e",
+    "semantic_hash": "8ebb11cde48a5c819d09afe028774f1e"
   }
 }

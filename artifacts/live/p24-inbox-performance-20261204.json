@@ -1,7 +1,7 @@
 {
   "version": "p24-inbox-performance-v1",
   "date": "2026-12-04",
-  "status": "first_release_healthy_jit_followup_prepared",
+  "status": "deployed_verified_partial_p24",
   "synthetic": {
     "database": "localhost-only",
     "risk": {
@@ -64,7 +64,38 @@
       }
     ]
   },
-  "native_after": null,
+  "native_after": {
+    "inbox_all_total": 1198,
+    "crm_total": 4539,
+    "search_support": 1,
+    "preicfes_human_support": 1,
+    "preicfes_ai_support": 0,
+    "page2_rows": 25,
+    "restored_page": 1,
+    "support_control": "human",
+    "new_client_sends": 0,
+    "ui_console_errors_observed": 0,
+    "unread_count_statement": "a44273ea2c07",
+    "unread_count_samples": [
+      {
+        "utc": "16:44:40",
+        "sql_ms": 465,
+        "transaction_ms": 1014
+      },
+      {
+        "utc": "16:45:02",
+        "sql_ms": 1519,
+        "transaction_ms": 2198
+      },
+      {
+        "utc": "16:46:54",
+        "sql_ms": 364,
+        "transaction_ms": 1359
+      }
+    ],
+    "http_trace": false,
+    "notes": "live counts may change; no per-request correlation; no global error-free claim"
+  },
   "siie": {
     "auth_mode": "shared_token",
     "changed": false,
@@ -100,5 +131,40 @@
     "commit": "a33a5a57",
     "healthy_utc": "2026-12-04T16:27:10Z",
     "rollout_complete_utc": "2026-12-04T16:27:17Z"
+  },
+  "native_jit_repeated": {
+    "statement": "d8b89d78bde5",
+    "readonly": true,
+    "isolation": "REPEATABLE READ",
+    "pairs": [
+      {
+        "jit_on_ms": 4990.539,
+        "jit_off_ms": 278.68,
+        "rows": 25,
+        "identical_rows_and_order": true
+      },
+      {
+        "jit_on_ms": 6606.387,
+        "jit_off_ms": 395.438,
+        "rows": 25,
+        "identical_rows_and_order": true
+      },
+      {
+        "jit_on_ms": 5399.184,
+        "jit_off_ms": 256.53,
+        "rows": 25,
+        "identical_rows_and_order": true
+      }
+    ],
+    "median_jit_on_ms": 5399.184,
+    "median_jit_off_ms": 278.68,
+    "scope": "database query only; not HTTP or render"
+  },
+  "followup_commit": "a37a3dd8",
+  "backend": {
+    "commit": "a37a3dd8",
+    "finished": true,
+    "healthy_utc": "2026-12-04T16:43:33Z",
+    "rollout_complete_utc": "2026-12-04T16:43:39Z"
   }
 }

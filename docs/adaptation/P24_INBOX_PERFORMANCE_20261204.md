@@ -1,9 +1,10 @@
 # P24 · Primer lote de rendimiento del Inbox — 4 de diciembre de 2026
 
-Estado: primer lote a33a5a57 desplegado saludable 16:27:10 UTC/rollout completado 16:27:17. Listado y Dashboard nuevos observados. La observación localizó un segundo coste real JIT y su corrección está preparada para otro despliegue. La aceptación global P24 continúa 0/6: este lote no acredita todavía un SLA ni capacidad de toda Admisiones.
+Estado: a33a5a57 y a37a3dd8 publicados en trabajo/deploy, main intacta. Segundo backend Finished/Success, saludable16:43:33 UTC/rollout completado16:43:39. Frontend nuevo y recorridos nativos comprobados. La aceptación global P24 continúa 0/6: este lote no acredita todavía un SLA ni capacidad de toda Admisiones.
 
 ## Cambios y límites
 
+- JIT desactivado mediante SET LOCAL sólo durante la lectura del listado PostgreSQL (Inbox/CRM), tras medir su coste real; no se cambia la configuración global ni las escrituras.
 - Riesgo del listado por lote de 25 conversaciones, dentro de la misma transacción autorizada. Conserva etapa canónica de fusiones, evaluación más reciente, fecha/versión/secuencia, cierre, ejecución completada, identidad y pertenencia de cada mensaje de evidencia. El detalle individual y la precedencia del riesgo comercial siguen vigentes. No hay caché de datos entre usuarios.
 - Adjuntos limitados a los IDs de los 51 mensajes de la página; agrupación por mensaje, sin recorrer todos los adjuntos del hilo para cada fila. Conserva paginación, transcripciones, citas, anuncios y estados de entrega.
 - En PostgreSQL, el contador de acceso API utiliza UPSERT sobre su clave única existente por institución/usuario. Valida sesión, permisos, módulos y CSRF antes del contador. Mantiene presupuesto/reserva, 429, Retry-After y auditoría de denegación. Ya no espera el bloqueo del escritor general sólo para incrementar ese contador. Login/MFA/confirmación de identidad, escrituras de negocio, reautorización, CAS, idempotencia y serialización del worker conservan su recorrido. La limpieza de contadores antiguos permanece en los otros recorridos de acceso; no se borra por cada GET.
@@ -40,13 +41,13 @@ También persiste descubrimiento de campañas `eligible_job:156`, con cancelacio
 
 ## Despliegue, revisión y reversión
 
-Pendiente publicar en rama de trabajo y deploy; main se conserva. Tras backend saludable y frontend nuevo: probar Todas, búsqueda, paginación, agentes/IA/Humano y apertura del hilo Test sin enviar; revisar logs y conservar comparaciones con el alcance anterior. Sin planes SQL reales ni trazas HTTP, no cerrar los seis criterios globales.
+Publicado en rama de trabajo y deploy; main se conserva. Backend saludable y frontend nuevo observados. Se comprobaron Todas, búsqueda, paginación, agentes/IA/Humano, apertura del hilo Test y CRM sin enviar mensajes. Ya hay plan SQL real y comparación controlada; todavía faltan trazas HTTP/render y carga representativa para cerrar los seis criterios globales.
 
 Reversión de código: volver mediante un commit de reversión al contenido previo `b62a35c0` en las ramas de trabajo/despliegue y redesplegar frontend/backend. No hay migraciones que revertir ni índices que eliminar. No reset ni force-push de main.
 
 ## Pendientes P24
 
-Medición HTTP/render en frío/caliente y p50/p95 con peticiones correlacionadas; planes SQL de Producción para la proyección/cuentas/SLA/recuentos; cola de campañas y reconciliación; capacidad representativa con distintos usuarios reales; pooling de conexiones sólo si las mediciones lo justifican; presentación de historial independiente del detalle. Los ensayos locales anteriores prueban componentes específicos, no sustituyen esa aceptación de campo.
+Medición HTTP/render en frío/caliente y p50/p95 con peticiones correlacionadas; optimización adicional de recuentos, cuentas/SLA y CRM por contacto;  cola de campañas y reconciliación; capacidad representativa con distintos usuarios reales; pooling de conexiones sólo si las mediciones lo justifican; presentación de historial independiente del detalle. Los ensayos locales anteriores prueban componentes específicos, no sustituyen esa aceptación de campo.
 
 P25 conserva 22/32 operaciones con algún caso nativo y 2/8 aceptaciones; P26 0/8, SIIE Producción sin activar. Evidencia y grafo son de procedencia, separados de memoria CRM.
 
@@ -57,4 +58,14 @@ El primer lote no eliminó la lentitud principal: tras el cambio de tráfico se 
 - JIT por defecto: ejecución6.463,873ms, planificación50,58ms,25filas;459funciones compiladas. JIT6.189,535ms: generación34,113, inlining144,624, optimización2.732,287 y emisión3.278,511.
 - El mismo SQL y argumentos con SET LOCAL jit=off: ejecución258,149ms, planificación54,395ms,25filas; sin JIT. Son dos ejecuciones controladas, todavía no p95 ni aceptación de endpoint.
 
-Corrección: desactivar JIT sólo dentro de la transacción de listing en perfil PostgreSQL (Inbox y CRM); no cambiar la configuración global, timeouts, planes de negocio o permisos. Tres regresiones adicionales verifican la configuración anterior a count/page y su restauración al cerrar la transacción READ ONLY. Falta desplegar esta segunda corrección y comprobar búsqueda, filtros, páginas e historial con tráfico real.
+Corrección: desactivar JIT sólo dentro de la transacción de listing en perfil PostgreSQL (Inbox y CRM); no cambiar la configuración global, timeouts, planes de negocio o permisos. Tres regresiones adicionales verifican la configuración anterior a count/page y su restauración al cerrar la transacción READ ONLY. La segunda corrección a37a3dd8 quedó desplegada saludable16:43:33UTC/rollout16:43:39 y esos recorridos fueron comprobados después.
+
+Comparación nativa repetida adicional, mismo SQL/argumentos y una instantánea READ ONLY REPEATABLE READ por pareja: (4.990,539→278,680 ms), (6.606,387→395,438 ms), (5.399,184→256,530 ms). Las tres devolvieron exactamente las mismas 25 filas y el mismo orden, sin imprimir valores. Medianas5.399,184→278,680ms. Son ejecuciones SQL reales controladas, no HTTP ni render, y no se mezclan con las medianas sintéticas de riesgo. Se reitera que no hubo cambios globales del servidor ni escrituras de datos. Segunda corrección publicada y desplegada a37a3dd8; segunda página nativa comprobada otra vez después del rollout:25filas, regreso a primera página correcto.
+
+## Aceptación nativa final y próximo coste
+
+Después del rollout final: Inbox Todas con1.198conversaciones en carga activa; búsqueda Soporte1; agentePRE-ICFES+Humano1, mismoagente+IA0; filtros y búsqueda restaurados. HiloTest abrió historial y adjuntos existentes, switchControlhumano marcado; sin tocar permisos/grants/finanzas. Dashboard cargó su módulo diferido y métricas. CRM cargó4.539fichas. Página2=25filas y vuelta aPágina1 confirmadas después del rollout. No se generó envío, pago ni escritura SIIE. Consola de la pestaña sin errores capturados en esa comprobación; no equivale a ausencia global de errores.
+
+La medición SQL directa demostró la mejora JIT, pero el tiempo de herramientas no se usa como tiempo de HTTP/render. Logs posteriores mantienen lecturas lentas distintas: recuento de no leídos `a44273ea2c07`, `listing:1069`, por ejemplo16:44:40UTC SQL465ms/transacción1.014ms;16:45:02SQL1.519/transacción2.198;16:46:54SQL364/transacción1.359. No mezclar esa firma con la proyección principal ni llamar a tres muestras p95. También se observó una firma de listado distinta a1.415ms/2.807ms. Estos costes, el riesgo por contacto del CRM, conexiones y la cola/reconciliación siguen abiertos enP24. No se eliminaron contadores o guardas para ocultar los errores.
+
+El cierre documental y los grafos se publican después del commit de runtime; no requieren volver a desplegar el backend idéntico. El contenedor PostgreSQL sintético se retira al terminar.
