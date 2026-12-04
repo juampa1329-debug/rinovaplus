@@ -124,14 +124,14 @@ it("recovers paused service replies without enabling financial tools", async () 
   render(<MissingReplies conversation="thread" service />);
   fireEvent.click(
     screen.getByRole("button", {
-      name: "Revisar consultas de trámites pausados",
+      name: "Revisar trámites sin respuesta",
     }),
   );
   expect(mocks.read).toHaveBeenCalledWith(
     "service-recovery?conversation_id=thread",
   );
   expect(
-    screen.getByText(/no se habilitan herramientas financieras/),
+    screen.getByText(/No concede permisos: la IA debe comprobar el pago/),
   ).toBeVisible();
   fireEvent.click(screen.getByRole("checkbox", { name: /Persona de ensayo/ }));
   fireEvent.click(

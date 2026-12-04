@@ -111,6 +111,27 @@ def test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant(mo
         return [row]
     monkeypatch.setattr(recovery.db, "rows", rows)
     monkeypatch.setattr(siie_agent, "granted_flows", lambda *_: ["active"] if active else [])
+    monkeypatch.setattr(siie_agent, "snapshot", lambda *_: None)
     monkeypatch.setattr(siie_agent, "service_scope", lambda *_: {"entorno": "test"})
     result = recovery.candidates(None, settings, service=True)
     assert bool(result) is not active
+
+
+@pytest.mark.parametrize("blocked", [None, "pending", "no_order", "other_question", "changed_sender"])
+def test_reviewed_active_next_installment_requires_own_ready_flow(monkeypatch, blocked):
+    from app.institutional import siie_agent
+    row = source()
+    row["Body"] = "Ya acabamos de pagar esa cuota puedes enviarme el de la siguiente?"
+    if blocked == "other_question":
+        row["Body"] = "Ya pagué, quiero hablar con una persona"
+    monkeypatch.setattr(recovery.db, "rows", lambda *_: [row])
+    monkeypatch.setattr(siie_agent, "granted_flows", lambda *_: ["own-flow"])
+    scope = {"flow_id": "own-flow", "revision": 7, "public": {
+        "plan_asignado": "FINANCIADO", "volante_emitido": blocked != "no_order",
+        "resultado_pendiente": blocked == "pending"}}
+    monkeypatch.setattr(siie_agent, "snapshot", lambda *_: None if blocked == "changed_sender" else scope)
+    settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    result = recovery.candidates(None, settings, service=True)
+    assert bool(result) is (blocked is None)
+    if result:
+        assert result[0]["CampaignId"] == "active-siie-next:own-flow:7"

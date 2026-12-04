@@ -29,7 +29,7 @@ export function MissingReplies({
   ) : (
     <Button variant="secondary" onClick={() => setOpened(true)}>
       {service
-        ? "Revisar consultas de trámites pausados"
+        ? "Revisar trámites sin respuesta"
         : advisor
           ? "Revisar solicitudes del botón comercial"
           : "Revisar entradas sin solicitud de IA"}
@@ -66,7 +66,7 @@ function Recovery({
       className="panel"
       aria-label={
         service
-          ? "Consultas de trámites pausados"
+          ? "Trámites sin respuesta"
           : advisor
             ? "Solicitudes comerciales derivadas por error"
             : "Entradas sin solicitud de IA"
@@ -74,14 +74,14 @@ function Recovery({
     >
       <h3>
         {service
-          ? "Trámites pausados sin respuesta"
+          ? "Trámites sin respuesta"
           : advisor
             ? "Solicitudes del botón sin respuesta"
             : "Consultas que no llegaron a iniciar la IA"}
       </h3>
       <p>
         {service
-          ? "Sólo consultas de las últimas 24 horas en chats ya devueltos a IA, con un trámite pausado y derivación sin respuesta ni envío. Se prepara una explicación nueva; no se habilitan herramientas financieras ni se repiten operaciones de SIIE."
+          ? "Sólo consultas de las últimas 24 horas en chats ya devueltos a IA, con derivación sin respuesta ni envío. Un trámite pausado recibe una explicación; uno autorizado sólo puede retomar una petición clara de siguiente cuota sobre su propio vínculo. No concede permisos: la IA debe comprobar el pago y los permisos vigentes antes de continuar."
           : advisor
             ? "Sólo botones de campañas verificadas de las últimas 24 horas, derivados automáticamente a Humano sin respuesta. Si hubo una intervención posterior, no se recuperan. Al confirmar vuelven a IA con una generación nueva; se conserva el registro anterior."
             : "Sólo aparecen las últimas entradas vigentes de chats en IA, recibidas en las últimas 24 horas, sin respuesta posterior ni operación de IA. No se repiten generaciones fallidas o envíos inciertos."}
@@ -98,7 +98,7 @@ function Recovery({
       {!data.value.items.length && (
         <p>
           {service
-            ? "No hay consultas recuperables de trámites pausados para este filtro."
+            ? "No hay trámites recuperables sin respuesta para este filtro."
             : advisor
               ? "No hay solicitudes comerciales recuperables para este filtro."
               : "No hay entradas sin solicitud de IA para este filtro."}

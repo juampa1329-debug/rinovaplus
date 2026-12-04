@@ -60,6 +60,20 @@ def candidates(c, s, conversation=None, *, service=False):
             data = {"conversation": db.uid(str(row["ConversationId"])), "identity": db.uid(str(row["IdentityId"])),
                     "integration": db.uid(str(row["IntegrationId"])), "channel": row["Channel"]}
             if siie_agent.granted_flows(c, s, data["conversation"]):
+                # An explicitly restored grant can continue an empty handoff,
+                # but only for a clear next-installment request on its own
+                # verified, non-pending flow. It still runs through the normal
+                # worker/payment/idempotency gates; never replays financial IO.
+                if not siie_agent.next_voucher_request(row["Body"]):
+                    continue
+                try:
+                    scope = siie_agent.snapshot(c, s, data)
+                except HTTPException:
+                    continue
+                if (scope and scope["public"]["plan_asignado"] and scope["public"]["volante_emitido"]
+                        and not scope["public"]["resultado_pendiente"]):
+                    row["CampaignId"] = f"active-siie-next:{scope['flow_id']}:{scope['revision']}"
+                    result.append(row)
                 continue
             scope = siie_agent.service_scope(c, s, data)
             if not scope or not unavailable_fallback({"siie_service_context": scope}, row["Body"]):
