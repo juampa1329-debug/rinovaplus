@@ -5,9 +5,9 @@
     "semantic_hash": "fc2f8ff0ce0e9d60408465608c580885"
   },
   "backend/app/institutional/siie_agent.py": {
-    "mtime": 1796339930.1049747,
-    "ast_hash": "fdb387be402799962b850cdec1527565",
-    "semantic_hash": "fdb387be402799962b850cdec1527565"
+    "mtime": 1796392869.4812474,
+    "ast_hash": "77520d535c4e7be5e84ba3d739dde5e8",
+    "semantic_hash": "77520d535c4e7be5e84ba3d739dde5e8"
   },
   "backend/app/institutional/siie_preicfes.py": {
     "mtime": 1796340944.0821455,
@@ -35,9 +35,9 @@
     "semantic_hash": "36d715c420895f6bb526fbf8bb7b563c"
   },
   "backend/app/institutional/diagnostics.py": {
-    "mtime": 1796337048.438966,
-    "ast_hash": "760d22e8c229db4dbe547ffcb1e10eed",
-    "semantic_hash": "760d22e8c229db4dbe547ffcb1e10eed"
+    "mtime": 1796390708.2384188,
+    "ast_hash": "ad9c4601bc9e1d49cb0c16f3453e084e",
+    "semantic_hash": "ad9c4601bc9e1d49cb0c16f3453e084e"
   },
   "backend/tests/test_siie_onboarding.py": {
     "mtime": 1796256780.9520233,
@@ -45,9 +45,9 @@
     "semantic_hash": "5faee5d2d60dba262d94ba026b7e1ece"
   },
   "backend/tests/test_siie_agent.py": {
-    "mtime": 1796246308.4158816,
-    "ast_hash": "e2cd9fca195013e872f065def3f9f73c",
-    "semantic_hash": "e2cd9fca195013e872f065def3f9f73c"
+    "mtime": 1796391043.1336396,
+    "ast_hash": "f66e10e8947a91f24a7d26677c65b9e1",
+    "semantic_hash": "f66e10e8947a91f24a7d26677c65b9e1"
   },
   "frontend/src/institution/SiieAutomation.tsx": {
     "mtime": 1796231598.180787,
@@ -155,9 +155,9 @@
     "semantic_hash": "133c1cadc84ab9286cc9ee792e623a3f"
   },
   "backend/tests/test_siie_next_installment.py": {
-    "mtime": 1796341053.1820116,
-    "ast_hash": "db8bf6abf1199c8bc36381becb987359",
-    "semantic_hash": "db8bf6abf1199c8bc36381becb987359"
+    "mtime": 1796392869.9428768,
+    "ast_hash": "7151eaf391ed73df42783e722f67037a",
+    "semantic_hash": "7151eaf391ed73df42783e722f67037a"
   },
   "backend/tests/test_siie_environment_finance.py": {
     "mtime": 1796248659.6431189,
@@ -210,9 +210,9 @@
     "semantic_hash": "c6c4ffcddbf34ee24101d99ab558a784"
   },
   "frontend/src/institution/Workspace.tsx": {
-    "mtime": 1796338409.9282937,
-    "ast_hash": "5de764fd9982500db9bf47106147398f",
-    "semantic_hash": "5de764fd9982500db9bf47106147398f"
+    "mtime": 1796394319.7060878,
+    "ast_hash": "8efd3afe2d43e5bd961e84888b4c7692",
+    "semantic_hash": "8efd3afe2d43e5bd961e84888b4c7692"
   },
   "frontend/src/institution/api.tsx": {
     "mtime": 1796338462.9111917,
@@ -240,9 +240,9 @@
     "semantic_hash": "90146a457d3b8dc55977b6710f2f4ea3"
   },
   "backend/app/institutional/advisor_recovery.py": {
-    "mtime": 1796337048.4379652,
-    "ast_hash": "7f1ecab1550b9e4b2c1d7c963a7a1932",
-    "semantic_hash": "7f1ecab1550b9e4b2c1d7c963a7a1932"
+    "mtime": 1796395430.355195,
+    "ast_hash": "42d4b05b1d3458a383b2e81da233e756",
+    "semantic_hash": "42d4b05b1d3458a383b2e81da233e756"
   },
   "backend/tests/test_transport_service_continuity.py": {
     "mtime": 1796339982.6013203,
@@ -258,5 +258,25 @@
     "mtime": 1796341807.2763474,
     "ast_hash": "c2acf7868b7848a105e7cab9084b2218",
     "semantic_hash": "c2acf7868b7848a105e7cab9084b2218"
+  },
+  "backend/tests/test_advisor_recovery.py": {
+    "mtime": 1796395463.2296965,
+    "ast_hash": "4507390914f30f7e61796a2f751a6b55",
+    "semantic_hash": "4507390914f30f7e61796a2f751a6b55"
+  },
+  "frontend/src/institution/MissingReplies.tsx": {
+    "mtime": 1796395327.5550814,
+    "ast_hash": "be0a71bc0dc8606679d5d7028279c2ad",
+    "semantic_hash": "be0a71bc0dc8606679d5d7028279c2ad"
+  },
+  "artifacts/live/prices-agent-attention-20261204.json": {
+    "mtime": 1796398370.6560423,
+    "ast_hash": "33c0d29bd89b23bece10ba6a130627b8",
+    "semantic_hash": "33c0d29bd89b23bece10ba6a130627b8"
+  },
+  "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
+    "mtime": 1796398370.6560423,
+    "ast_hash": "59760ab0846a48e53590cbaa9698311e",
+    "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
   }
 }

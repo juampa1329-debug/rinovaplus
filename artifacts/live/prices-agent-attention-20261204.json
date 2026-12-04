@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-04",
+  "scope": "Bounded price review, Tourism English B1, agent attribution and protected assignment, existing SIIE Test pilot",
+  "customer_delivery": {
+    "price_or_comparison_messages": 8,
+    "confirmed_delivered": 8,
+    "separate_tourism_b1_clarification_delivered": 1,
+    "promotional_consent_changed": false,
+    "previous_human_control_preserved": true,
+    "source": "Native Inbox receipts; nominal annex remains local"
+  },
+  "catalog": {
+    "tourism_revision": 10,
+    "tourism_english_exit_level": "B1",
+    "confirmation": "Institution owner in current conversation",
+    "prices_and_dates_changed": false,
+    "aliases_added": [
+      "Gestión aduanera",
+      "Gestión de aduanas",
+      "Puertos",
+      "Portuaria"
+    ]
+  },
+  "price_review": {
+    "initial_pages": 6,
+    "initial_scanned_entries": 142,
+    "initial_financial_review_entries": 50,
+    "exact_window_recheck": {
+      "since_bogota": "2026-12-03T16:00:00-05:00",
+      "until_bogota": "2026-12-04T09:30:00-05:00",
+      "pages": 3,
+      "scanned_entries": 72,
+      "review_entries": 27
+    },
+    "history_limit_per_thread": 40,
+    "note": "Entries are bounded review evidence, not a unique-conversation census or automatic delivery/correctness verdict. Long histories are surfaced separately."
+  },
+  "simulation": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.8-flash",
+    "primary_changed": false,
+    "profiles": 3,
+    "programs": [
+      "English day and night",
+      "Tourism"
+    ],
+    "prompt_tokens": 18578,
+    "completion_tokens": 2069,
+    "latency_ms": 18396,
+    "handoff": false,
+    "customer_message_sent": false,
+    "both_prices_and_financing_returned": true
+  },
+  "siie_test": {
+    "same_registration_and_assignment": true,
+    "pending_payment_branch": {
+      "same_existing_pdf": true,
+      "new_issue": false,
+      "at_bogota": "2026-12-04T08:23:27-05:00",
+      "receipt": "read",
+      "attempts": 1
+    },
+    "paid_branch": {
+      "reviewed_empty_handoff_recovered_once": true,
+      "prepared_at_bogota": "2026-12-04T09:47:11-05:00",
+      "next_installment": "2/3",
+      "amount_cop": 220000,
+      "pdf_delivered_at_bogota": "2026-12-04T09:49:13-05:00",
+      "attempts": 1
+    },
+    "closure": {
+      "writes": false,
+      "individual_agent_permission": false,
+      "general_test_policy": false,
+      "gateway": false,
+      "reception": true,
+      "chat": "human"
+    },
+    "payments_performed": 0,
+    "moodle_calls": 0,
+    "production_activated": false,
+    "ux_remaining": "PDF quoted a prior reaction; delivery and financial result are independently verified."
+  },
+  "validation": {
+    "focused_backend_passed": 813,
+    "focused_frontend_passed": 49,
+    "global_suite_claim": false,
+    "isolated_postgres_claim": false,
+    "native_agent_controls": {
+      "manual_assignment_saved": true,
+      "manual_assignment_restored": true,
+      "human_preserved": true,
+      "filters_verified": true,
+      "preicfes_total": 66,
+      "preicfes_support_human_count": 1,
+      "preicfes_support_ai_count": 0,
+      "school_dot_width_px": 9,
+      "observed_viewport": [
+        920,
+        901
+      ],
+      "mobile_390_acceptance": false,
+      "temporary_viewport_reset": true
+    },
+    "final_backend": {
+      "passed": 190,
+      "failed": 1,
+      "known_failure": "test_inbox_operations.py::test_typed_filters_are_sql_predicates_before_paging",
+      "same_failure_reproduced_at": "1420ed22",
+      "specific_filter_pagination_assignment_passed": 22,
+      "subsequent_affected_modules_passed": 173
+    },
+    "final_frontend": {
+      "specific_passed": 8,
+      "types": true,
+      "modified_eslint": true,
+      "workspace_build": true,
+      "ruff": true,
+      "passed": 49,
+      "files": 10
+    }
+  },
+  "release": {
+    "work_branch": "codex/siie-preicfes-agent",
+    "deploy_branch": "deploy/coolify-rinovaplus",
+    "main_unchanged": true,
+    "code_commit": "ab0099e3eb74502fe1140c03fbea0456c8ede503",
+    "final_rollout": {
+      "healthy": true,
+      "healthy_at_utc": "2026-12-04T15:27:08Z",
+      "completed_at_utc": "2026-12-04T15:27:15Z",
+      "deployment": "skrx3ox2fqa6wzktho6pc8bd"
+    },
+    "prior_rollout": {
+      "code_commit": "1420ed22",
+      "healthy_at_utc": "2026-12-04T15:09:07Z",
+      "completed_at_utc": "2026-12-04T15:09:37Z",
+      "filter_acceptance": false
+    }
+  },
+  "phase_progress": {
+    "P25_checks": "22/32",
+    "P25_acceptance": "2/8",
+    "P26_acceptance": "0/8"
+  },
+  "graph": "Offline provenance; not CRM memory training"
+}

@@ -27,6 +27,11 @@
       "lines": 127,
       "kind": "semantic"
     },
+    "artifacts/live/prices-agent-attention-20261204.json": {
+      "sha256": "7042f9e3c8938e522fc2d2048d6dd4b1dbb5596783e59623543038bc114daf75",
+      "lines": 147,
+      "kind": "semantic"
+    },
     "artifacts/live/siie-api-validation-plan-20261201.json": {
       "sha256": "8b59437cd6cb2a8a2e394f1df47b2f8e50781808cfc1bdd11d1d7140606747f2",
       "lines": 883,
@@ -38,8 +43,8 @@
       "kind": "semantic"
     },
     "backend/app/institutional/advisor_recovery.py": {
-      "sha256": "fc8f89317c4042d950bb2260ae8bf45cb4ca4ec8dcda6f525da3a7b7d9ff329a",
-      "lines": 133,
+      "sha256": "d447c305d6a4c42b55bc81fe3f2e8bb088ba5318ba78cad9165ebd6ef865a04d",
+      "lines": 150,
       "kind": "code"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -48,8 +53,8 @@
       "kind": "code"
     },
     "backend/app/institutional/diagnostics.py": {
-      "sha256": "53dc78470ee7f53f7f9df9df0eec153ff4b51dc545809c55d23d3099c9985be0",
-      "lines": 102,
+      "sha256": "da2790bd491bf7ebfb57c1ec5b6f596cb8296b2bd0058ad8f7935088f4dd1a97",
+      "lines": 104,
       "kind": "code"
     },
     "backend/app/institutional/financial_guidance.py": {
@@ -63,8 +68,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_agent.py": {
-      "sha256": "73482afc185c7507d254c98e36daffda3257ef3f32c0a9371840a7ab3c80ac61",
-      "lines": 755,
+      "sha256": "dd4e25403f5c2f9360367dba20ba2fac68b8cb309e75b6a11d39f874e4be6983",
+      "lines": 768,
       "kind": "code"
     },
     "backend/app/institutional/siie_classification.py": {
@@ -127,6 +132,11 @@
       "lines": 1119,
       "kind": "code"
     },
+    "backend/tests/test_advisor_recovery.py": {
+      "sha256": "63e60be18e26a7ff49b4fd96059aa40d68649948772de8eee3fa136eeec16a35",
+      "lines": 153,
+      "kind": "code"
+    },
     "backend/tests/test_grounded_social_replies.py": {
       "sha256": "6fc75b1d1a192ab5f4c7e4ccce9a7c20d7d1ca883b7aeed45c46454094f5c752",
       "lines": 636,
@@ -138,8 +148,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_agent.py": {
-      "sha256": "fa145b82a8d4199e8a635e7061361cdc3ed36dd84ce3b9e9f70ee690d17de3a0",
-      "lines": 814,
+      "sha256": "eb89c8293f129a7370ec23f3fd77dd02acf97f58e8e2f0c19ac45445f9b5d588",
+      "lines": 842,
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
@@ -148,8 +158,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_next_installment.py": {
-      "sha256": "25dd89060b9fe08c58aa50a11cb7f9e74585b385f7e7011e12ca9e09d597db49",
-      "lines": 339,
+      "sha256": "a17439043a1e67667d34889ef9c9df42c8582f220015f60e915f8d7c6de54309",
+      "lines": 344,
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
@@ -217,6 +227,11 @@
       "lines": 76,
       "kind": "semantic"
     },
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
+      "sha256": "1defc38b1b1f9c8c5527322fc851a69a03272006f19cf303f04519417785e274",
+      "lines": 60,
+      "kind": "semantic"
+    },
     "docs/adaptation/VOICE_LINKS_TEXT_20261202.md": {
       "sha256": "b8c26c4584471646c8472daffbf1b580794d94333157e34cfc27ae142f977f1c",
       "lines": 27,
@@ -228,9 +243,14 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "e080c8107b1aae7cdcaf8eaaecf0a3bc4803a987e4af313f538fa4ae4a24d92e",
-      "lines": 197,
+      "sha256": "1ae16bc68cade786e21fb674cbfa01b7f63d7272204dab5c12fa350a8d80e84a",
+      "lines": 219,
       "kind": "build_input"
+    },
+    "frontend/src/institution/MissingReplies.tsx": {
+      "sha256": "e6f87d9242b2f3427c920e11f85156a494cdcf51dcc2e4909934bb3ebdf228a9",
+      "lines": 191,
+      "kind": "code"
     },
     "frontend/src/institution/SiieAutomation.tsx": {
       "sha256": "9561f7a3057264edd1e2901a7eff7cd215c8468e91e48cc67808bee76a1efb43",
@@ -258,8 +278,8 @@
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
-      "sha256": "95fe7e52aee36efff43cbeec67228fbf6152372233b841d019ace5492b8b52fd",
-      "lines": 2832,
+      "sha256": "dcb312d82111644249df589d3125ebb41453f4cbb75b36dd2a90ad13cb4cbb6b",
+      "lines": 2838,
       "kind": "code"
     },
     "frontend/src/institution/api.tsx": {
@@ -275,6 +295,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
+    "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
@@ -298,32 +320,46 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 17,
-    "code_sources": 35,
-    "semantic_nodes": 17,
+    "semantic_sources": 19,
+    "code_sources": 37,
+    "semantic_nodes": 19,
     "semantic_edges": 0,
-    "ast_nodes": 663,
-    "ast_edges": 2073,
+    "ast_nodes": 677,
+    "ast_edges": 2138,
     "literal_code_references": 0,
-    "raw_edges": 2073,
-    "nodes": 680,
-    "edges": 1610,
-    "communities": 46
+    "raw_edges": 2138,
+    "nodes": 696,
+    "edges": 1647,
+    "communities": 49
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 454,
+    "excluded_dangling_edges": 481,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 151,
-      "imports_from": 303
+      "imports": 160,
+      "imports_from": 321
     },
-    "duplicate_pair_groups": 6,
-    "compacted_parallel_edges": 8,
+    "duplicate_pair_groups": 7,
+    "compacted_parallel_edges": 9,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "491bfb03e1614711c2a10963afd12c5dd1c15a633719bd76b0acd177710f4eca",
+  "input_fingerprint": "d191e7c4764ecadc0f941f9376327882d1800b00b8ee2bb2364636f0838ede50",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
+      "target": "backend_tests_test_advisor_recovery_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_advisor_recovery.py",
+          "source_location": "L68"
+        },
+        {
+          "source_file": "backend/tests/test_advisor_recovery.py",
+          "source_location": "L69"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
       "target": "backend_tests_test_transport_service_continuity_py_parametrize",
@@ -417,12 +453,12 @@
       ]
     }
   ],
-  "graph_sha256": "9c89134d12204561ac9f864fb8fff691c8671badfa8524a6f5a3d3374d36250f",
+  "graph_sha256": "fb662f0c770c479506e6387994dcef10811d9a9db7c1e2f71c0705891b5e5916",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "5fc99d8d2edf781a965fd42d62234fca2539205a42c7dc63c9e1b6f496b3ddac"
+  "query_sha256": "c2d7d1afbc7ecb26ea96d8047174aa05c9e394a44c38887695085b2747499c83"
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot_note": "Recoverable CRM deletion; no SIIE mutation or production acceptance.",
+  "snapshot_note": "CRM lifecycle, price recovery and Inbox agent attribution; evidence is separate from acceptance.",
   "sources": {
     "artifacts/live/contact-lifecycle-20261202.json": {
       "sha256": "8129e8402dab1eacfcabf38833236a9ad69d558ae1c58e9f956a25aa8965d5b1",
@@ -10,6 +10,11 @@
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": {
       "sha256": "7feaae6d5ba317a70a45fb91f61410705927ee52f3a4aea22dc6e55ced6b33b6",
       "lines": 104,
+      "kind": "semantic"
+    },
+    "artifacts/live/prices-agent-attention-20261204.json": {
+      "sha256": "7042f9e3c8938e522fc2d2048d6dd4b1dbb5596783e59623543038bc114daf75",
+      "lines": 147,
       "kind": "semantic"
     },
     "artifacts/live/program-days-price-verification-20261202.json": {
@@ -23,12 +28,12 @@
       "kind": "semantic"
     },
     "backend/app/institutional/advisor_recovery.py": {
-      "sha256": "fc8f89317c4042d950bb2260ae8bf45cb4ca4ec8dcda6f525da3a7b7d9ff329a",
-      "lines": 133,
+      "sha256": "d447c305d6a4c42b55bc81fe3f2e8bb088ba5318ba78cad9165ebd6ef865a04d",
+      "lines": 150,
       "kind": "code"
     },
     "backend/app/institutional/agent_catalog.py": {
-      "sha256": "87b53715353b54270555d33ad61a28ada6d420201bf812443c42f600a608a7c4",
+      "sha256": "08b9f0be092a9a846c48c93dbd142e5c47922edc549e61b951f70707a8f96a42",
       "lines": 302,
       "kind": "code"
     },
@@ -73,8 +78,13 @@
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
-      "sha256": "62dbee738842c028ba53d59c783331bad378eaade817f676a5ac8751cb6b7ebc",
-      "lines": 399,
+      "sha256": "d7618656a636cd05171c5440f26356484e097673c552a51e705ecf0658f738d6",
+      "lines": 403,
+      "kind": "code"
+    },
+    "backend/app/institutional/inbox_agents.py": {
+      "sha256": "318c3d82bddfb1cf3ac3e7cfc65ba947b19eccce5fdc23b05b720b12eed2a5da",
+      "lines": 111,
       "kind": "code"
     },
     "backend/app/institutional/meta_history.py": {
@@ -87,9 +97,14 @@
       "lines": 124,
       "kind": "code"
     },
+    "backend/app/institutional/price_audit.py": {
+      "sha256": "88c2dcfb40c7a836a86ab0c77214e93cabf7c35a0be157df6839e6f1879cbefe",
+      "lines": 83,
+      "kind": "code"
+    },
     "backend/app/institutional/sales_context.py": {
-      "sha256": "bba359eed0d1520a5f47e0ca5c1165e7fda616738fd0a7ad34e91071a62e96d9",
-      "lines": 202,
+      "sha256": "ed88057ed87ea463c257e768af119040d4b804686e201944e9cd9e19b45c72a9",
+      "lines": 222,
       "kind": "code"
     },
     "backend/app/institutional/sales_referrals.py": {
@@ -123,13 +138,23 @@
       "kind": "code"
     },
     "backend/app/institutional/workspace.py": {
-      "sha256": "60341b4faaaed26a37bcf7acff6b17221762a33cc0ada5ffca8e540cbf5d70a2",
-      "lines": 1932,
+      "sha256": "4a7247865a31cc1ce81f0b471cf02139f2f1705f14a7c982aa088a134acea350",
+      "lines": 1953,
+      "kind": "code"
+    },
+    "backend/app/modules/agents/service.py": {
+      "sha256": "7edde5941b1bdb27adf9f5dfccabfbd801e4348880577bc9b01e077a4eb61e27",
+      "lines": 1733,
       "kind": "code"
     },
     "backend/tests/test_ad_program_continuity.py": {
       "sha256": "51dea547c10f77f4af1e730eda03f9e4a0426a3613c76d41dbd8ca422a2d9dc6",
       "lines": 189,
+      "kind": "code"
+    },
+    "backend/tests/test_agent_assignment_postgres.py": {
+      "sha256": "dc7aa3290283e9e3136e103d8a86ae8d278ae6eec771e1079451857cac4ffebd",
+      "lines": 46,
       "kind": "code"
     },
     "backend/tests/test_contact_lifecycle.py": {
@@ -142,9 +167,24 @@
       "lines": 201,
       "kind": "code"
     },
+    "backend/tests/test_inbox_agents.py": {
+      "sha256": "09d026fe06805d81004aca20ae1fa35650b048519fcf614dd8f97277ca58f61c",
+      "lines": 82,
+      "kind": "code"
+    },
+    "backend/tests/test_inbox_page_boundary.py": {
+      "sha256": "98bf23110f13aa004dfaf4ed2acf11ea65053f8c0f2dbff8b9bf1107b67595b4",
+      "lines": 119,
+      "kind": "code"
+    },
     "backend/tests/test_phone_handoff.py": {
       "sha256": "c4fc9ef942079a95e16273ebe18d5cfb65fceea5e59d79126ee1cb60b3c2bb8e",
       "lines": 118,
+      "kind": "code"
+    },
+    "backend/tests/test_price_audit.py": {
+      "sha256": "09367c9f86960bba4a2f1d558aea866f05cbed5fb4cb6233527cd25a7c0da533",
+      "lines": 94,
       "kind": "code"
     },
     "backend/tests/test_service_resumption.py": {
@@ -172,6 +212,11 @@
       "lines": 61,
       "kind": "semantic"
     },
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
+      "sha256": "1defc38b1b1f9c8c5527322fc851a69a03272006f19cf303f04519417785e274",
+      "lines": 60,
+      "kind": "semantic"
+    },
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md": {
       "sha256": "42a67e67d61eca3166c6745d2bbb7c0d8bad794098c8801fa5d287afba598bc5",
       "lines": 47,
@@ -183,8 +228,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json": {
-      "sha256": "144cb54eab6fddb3a43882eb955226d1408fb7ef757298231dc3ccc228f83c28",
-      "lines": 98,
+      "sha256": "814f481ec1fe97c49fb553ff85697efee3ddbb65dd8a0df2c4624388e6182e53",
+      "lines": 120,
       "kind": "build_input"
     },
     "frontend/src/institution/ChatAdReferral.test.tsx": {
@@ -217,14 +262,41 @@
       "lines": 81,
       "kind": "code"
     },
+    "frontend/src/institution/InboxAgent.test.tsx": {
+      "sha256": "8ac2d2674d383f15da22d7b8aea539501a198743840d1512cb458cd112d7fe61",
+      "lines": 91,
+      "kind": "code"
+    },
+    "frontend/src/institution/InboxAgent.tsx": {
+      "sha256": "fd9b7ba56eea2d6eba3fb64c43736fa123b94569ef87850ed59ef10b545349eb",
+      "lines": 61,
+      "kind": "code"
+    },
+    "frontend/src/institution/InboxPresentation.tsx": {
+      "sha256": "d687d4e3ef6f1285a56a8fa40af318409b36ff95ddd76745a2f23bdda340d19d",
+      "lines": 791,
+      "kind": "code"
+    },
     "frontend/src/institution/MissingReplies.tsx": {
-      "sha256": "ee7c39d85693be22b4c0e75ca0a7378532ab26e6740fc0c9d8ec22201379e442",
+      "sha256": "e6f87d9242b2f3427c920e11f85156a494cdcf51dcc2e4909934bb3ebdf228a9",
       "lines": 191,
+      "kind": "code"
+    },
+    "frontend/src/institution/PriceAudit.tsx": {
+      "sha256": "9213b0676b31f2112a63af1e7325973ac73225bf3de469b429af770d724921d8",
+      "lines": 153,
+      "kind": "code"
+    },
+    "frontend/src/modules/agents/AgentConversationPanel.tsx": {
+      "sha256": "7aafec20872caf02e9a0b85e89191bc1d500dac5e2505c5d82b741c8aa19b8ae",
+      "lines": 606,
       "kind": "code"
     }
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
+    "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
@@ -239,32 +311,74 @@
     "docs/adaptation/fragments/continuity-20261202-contact-lifecycle.json"
   ],
   "counts": {
-    "semantic_sources": 8,
-    "code_sources": 34,
-    "semantic_nodes": 8,
+    "semantic_sources": 10,
+    "code_sources": 46,
+    "semantic_nodes": 10,
     "semantic_edges": 0,
-    "ast_nodes": 406,
-    "ast_edges": 1273,
+    "ast_nodes": 530,
+    "ast_edges": 1655,
     "literal_code_references": 0,
-    "raw_edges": 1273,
-    "nodes": 414,
-    "edges": 949,
-    "communities": 24
+    "raw_edges": 1655,
+    "nodes": 540,
+    "edges": 1230,
+    "communities": 29
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 322,
+    "excluded_dangling_edges": 420,
     "excluded_self_loop_edges": 0,
     "dangling_by_relation": {
-      "imports": 68,
-      "imports_from": 254
+      "imports": 102,
+      "imports_from": 318
     },
-    "duplicate_pair_groups": 2,
-    "compacted_parallel_edges": 2,
+    "duplicate_pair_groups": 5,
+    "compacted_parallel_edges": 5,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 0
   },
-  "input_fingerprint": "133d4cdd638f0f320c83f03aadf1352035afb2b1ae543e185b5b173339a7ee06",
+  "input_fingerprint": "cfeb45e039d7d74290682db4a28072e5dacba366708be74f9796fe657fd1b18b",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_inbox_agents_test_agent_filter_materializes_once_before_count_without_parameter_explosion",
+      "target": "backend_tests_test_inbox_agents_py_parametrize",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_inbox_agents.py",
+          "source_location": "L40"
+        },
+        {
+          "source_file": "backend/tests/test_inbox_agents.py",
+          "source_location": "L41"
+        }
+      ]
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent",
+      "locations": [
+        {
+          "source_file": "frontend/src/institution/InboxPresentation.tsx",
+          "source_location": "L8"
+        },
+        {
+          "source_file": "frontend/src/institution/InboxPresentation.tsx",
+          "source_location": "L9"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_agents_agents",
+      "target": "backend_app_modules_agents_service_agentsservice",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/agents.py",
+          "source_location": "L112"
+        },
+        {
+          "source_file": "backend/app/institutional/agents.py",
+          "source_location": "L28"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
       "target": "backend_tests_test_transport_service_continuity_py_parametrize",
@@ -294,12 +408,12 @@
       ]
     }
   ],
-  "graph_sha256": "145eba133e081cb7d9bbbe0b94df18b2b33e3add6aeab95d2d8c46623f335822",
+  "graph_sha256": "616074acc1556db569dc85a736256e4dacb9c154854289e709ff04889b555975",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "3574575086c7e0681928e7da9e8e0c830dfe111249cac579e8919ea8dd0679cb"
+  "query_sha256": "9da3aa0226132f3f282882b5bad29e94d1665e615909d4e5185c7c86f44ad7a3"
 }

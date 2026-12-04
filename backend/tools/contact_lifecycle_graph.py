@@ -1,10 +1,12 @@
-"""Offline provenance of CRM contact deletion; no CRM data or acceptance inferred."""
+"""Offline provenance of contact lifecycle and Inbox agents; no CRM memory writes."""
 import argparse
 import json
 
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
+    "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
@@ -15,6 +17,18 @@ DOCUMENTS = (
     "artifacts/live/contact-lifecycle-20261202.json",
 )
 CODE = (
+    "backend/app/institutional/inbox_agents.py",
+    "backend/app/modules/agents/service.py",
+    "backend/tests/test_agent_assignment_postgres.py",
+    "backend/app/institutional/price_audit.py",
+    "backend/tests/test_inbox_agents.py",
+    "backend/tests/test_inbox_page_boundary.py",
+    "backend/tests/test_price_audit.py",
+    "frontend/src/institution/InboxAgent.tsx",
+    "frontend/src/institution/InboxAgent.test.tsx",
+    "frontend/src/institution/InboxPresentation.tsx",
+    "frontend/src/institution/PriceAudit.tsx",
+    "frontend/src/modules/agents/AgentConversationPanel.tsx",
     "backend/app/institutional/agents.py",
     "backend/app/institutional/phone_handoff.py",
     "backend/app/institutional/whatsapp_notices.py",
@@ -70,11 +84,11 @@ def main():
     graph.OUT = graph.ROOT / "graphify-out/contact-lifecycle-20261202"
     graph.FRAGMENT_GLOBS = ("continuity-20261202-contact-lifecycle.json",)
     graph.CODE_SOURCES = CODE
-    graph.SNAPSHOT_NOTE = "Recoverable CRM deletion; no SIIE mutation or production acceptance."
+    graph.SNAPSHOT_NOTE = "CRM lifecycle, price recovery and Inbox agent attribution; evidence is separate from acceptance."
     graph.discover_document_scope = lambda: list(DOCUMENTS)
     graph.save_followup_query = query
     graph.spanish_report = lambda *_: (
-        "# Papelera de contactos\n\nProveniencia completa de documentación y código. "
+        "# Continuidad del Inbox, contactos y agentes\n\nProveniencia completa de documentación y código. "
         "Separa pruebas aisladas, publicación y ensayo nativo. No modifica memoria CRM.\n"
     )
     if args.command == "build":

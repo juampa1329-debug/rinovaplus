@@ -2,6 +2,24 @@
   "nodes": [
     {
       "id": "siie_preparation_0",
+      "label": "PRICES_AGENT_ATTENTION_20261204.md",
+      "source_file": "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# Precios, comparación de programas y agentes en Inbox — 4 de diciembre de 2026\n\n## Resultado comercial\n\nSe revisaron seis páginas de entradas recientes: 142 entradas en una ventana de 24 horas que incluía el intervalo solicitado desde las 16:00 Bogotá del día anterior. El diagnóstico devolvió 50 entradas con señales financieras; se cotejaron los mensajes y sus recibos antes de enviar. La selección es una ayuda de revisión, no una certificación automática de respuesta completa: lee hasta 40 mensajes por conversación y ahora señala también historiales que alcanzan ese límite aunque no detecte una pregunta financiera.\n\nLa relectura final quedó acotada exactamente del 3 de diciembre a las 16:00 al 4 de diciembre a las 09:30 Bogotá: tres páginas, 72 entradas examinadas y 27 para revisar. Se llegó al final; las preguntas financieras reconocidas tenían respuesta con importes, incluidas las aclaraciones enviadas hoy. Un texto religioso era un falso positivo por mencionar plata; no recibió una cotización comercial ajena. Los conteos son entradas de revisión, no un censo de conversaciones únicas ni una afirmación de que toda consulta no financiera esté resuelta.\n\nOcho contactos recibieron una aclaración humana de precios o comparación, una salida por contacto, con estado Entregado observado. Se respetó Humano cuando ya atendía un asesor y se restauró IA en los casos tomados temporalmente. El contacto indicado por el titular había cambiado de Turismo a Inglés por sus turnos de trabajo; «las dos cosas» respondía a una oferta de costos y requisitos. No se presenta ese caso como prueba de una petición simultánea ignorada. Se completó de todos modos la comparación solicitada.\n\nEl titular confirmó que Turismo incluye Inglés hasta B1. La introducción y el plan de estudios de esa ficha quedaron guardados y recargados en revisión 10, conservando precios, cuotas, fechas y beca. Una aclaración distinta sobre ese beneficio fue Entregada al mismo contacto a las 09:11 Bogotá. Esta confirmación no se extiende a los demás programas.\n\nSe añadieron alias comerciales para Gestión Aduanera y Puertos/Portuaria. La asociación comercial no confirma matrícula ni modifica por sí sola el programa académico.\n\n## Causas reproducidas y correcciones\n\n- La búsqueda conservaba sólo la coincidencia de mayor puntuación: Inglés podía desplazar a Turismo cuando ambos eran explícitos. Se conservan todos los nombres y alias literales de la consulta.\n- Las preguntas consecutivas del mismo bloque entrante podían perder el primer programa. Se reconstruye el bloque hasta una respuesta, reinicio o cambio explícito posterior; una preferencia nueva sigue teniendo prioridad.\n- Dos jornadas de Inglés más Turismo duplicaban orientación financiera dentro del contexto limitado. Se compacta esa orientación derivada, conservando los importes de las tres fichas y el límite original.\n- La instrucción comercial exige responder los precios conocidos de ambos programas antes de obligar a elegir uno. Un «sí» al ofrecimiento de precios conserva la intención financiera.\n\nUna simulación real desde Rinova, con la configuración guardada de Admisiones CBN y OpenRouter Flash, devolvió contado y financiación de Inglés y Turismo en una respuesta, sin derivar a Humano. La vista previa tenía las dos jornadas de Inglés y Turismo; la ejecución usó 18.578 tokens de entrada, 2.069 de salida y tardó 18,396 segundos. No envió mensajes ni cambió modelos o asignaciones. Los precios proceden del catálogo, no de un anuncio.\n\n## Controles del Inbox\n\nSe incorpora el acceso «Asignar agente manualmente» dentro de Agentes de admisiones. El servidor conserva la asignación protegida y exige programa/contexto compatibles, motivo y revisión. La UI puede preparar el interés correspondiente antes de asignar al especialista; guardar ese interés no asigna todavía al agente ni confirma una inscripción SIIE.\n\nUn punto junto al nombre muestra la escuela por color y un texto descriptivo. Distingue «Agente asignado» de «Último agente que respondió» y avisa si el chat está en Humano. Una respuesta pasada no se presenta como una consulta actual al motor. Los colores siguen las familias visuales de los folletos aportados; no se cuenta con códigos hexadecimales institucionales oficiales. La vista previa del mensaje conserva su contenido y estructura.\n\n«Agentes y atención» combina agente e IA/Humano con la bandeja, búsqueda y demás filtros. La selección se aplica antes del total y la paginación. La atribución consulta el catálogo y las conversaciones de la página en dos lecturas por lote, sin ejecutar modelos ni generar contexto por fila.\n\nLa comprobación nativa detectó incompatibilidades que las pruebas aisladas iniciales no habían acreditado: el worker de canales no usa el registro de ejecución del simulador, y la cola de envío tiene su propio identificador de operación. La lectura final sigue mensaje → ruta → cola aceptada → `automationId` de la generación, y consulta el agente del diario confiable. Evita escanear el identificador de conversación dentro del JSON completo de todas las generaciones. El filtro usa la misma procedencia que el indicador. La primera consulta correlacionada del total agotó el límite PostgreSQL de 8 segundos; el corte posterior calcula una sola relación materializada de respuestas aceptadas por lectura y pasa sus conversaciones como un único parámetro JSON al total y a la paginación. No aumenta el timeout, ni cambia índices o infraestructura. El catálogo visible del selector se conserva mientras carga o falla la consulta, evitando que el agente activo parezca «Todos».\n\nLa primera materialización todavía agotó el límite en `filter_membership`: el adaptador de `JSON_VALUE` analiza repetidamente el documento grande de resultados en el historial completo. La lectura PostgreSQL posterior selecciona primero la última generación aceptada de cada conversación, valida su referencia de envío y sólo después extrae su agente. Si esa respuesta reciente carece de un agente válido, el indicador queda sin atribución; no se sustituye por uno antiguo que podría inducir a error. La lectura de la página conserva la misma precedencia. La comprobación de tamaños superiores a 2.100 IDs asegura que el filtro conserva un único parámetro y no supera el límite de parámetros de SQL Server.\n\nPor separado, el guardado manual contenía un `IF EXISTS` de T-SQL que PostgreSQL rechaza; se reemplazó por lectura y actualización/inserción dentro del escritor y el control de revisión existentes. Una prueba ejecuta el servicio real con su traductor PostgreSQL en ambas ramas, conservando el asesor humano. La prueba nativa del 44 guardó Admisiones manual, observó el indicador de asignación y volvió a Automática conservando Humano; no envió mensajes ni invocó SIIE. El indicador observado mide 9 px y aporta nombre y escuela en su descripción. La ventana observada era de 920 × 901; el intento de viewport de 390 px no cambió la superficie y se restableció. No se acredita por ello una aceptación móvil a 390 px.\n\n## Piloto financiero separado\n\nSe continúa exclusivamente el trámite ficticio existente de Soporte en SIIE Test. Una petición de siguiente cuota recibió automáticamente el PDF de la primera cuota a las 08:23 Bogotá, un intento y Leído; SIIE aún informaba pendiente y no se emitió otro volante. Una consulta administrativa posterior observó `paid`. La petición de las 08:45 había terminado como derivación sin texto a Humano.\n\nSe corrigieron las peticiones nominales de siguiente cuota, los saludos iniciales y las peticiones contextuales después de declarar un pago. Una repetición explícita de un PDF usa una identidad de adjunto ligada a su entrada auténtica: el reintento de la misma entrada deduplica, una nueva petición permite otra copia. No se desactiva la verificación de pago, importe, remitente, asignación o cuota inmediata.\n\nEl titular autorizó temporalmente la gestión por IA y escrituras de ese piloto. La recepción y resultado final se acreditaron nativamente en el cierre descrito abajo. No se repitieron inscripción ni asignación, ni se realizaron pagos o Moodle. P26 de Producción permanece separada.\n\nEl cierre nativo acredita una recuperación revisada de la entrada auténtica de las 08:45:23 que había terminado sin texto ni herramienta. No se fabricó un mensaje nuevo del cliente ni se alteró la operación antigua. El panel preparó una sola generación a las 09:47:11; la IA continuó sobre el mismo trámite y entregó el PDF de la **cuota 2 de 3, por $220.000**, a las **09:49:13 Bogotá**, con **un intento**. No se utilizó un botón manual de emisión, asignación o adjunto. La nueva revisión se limita a las entradas elegidas antes de consultar elegibilidad, evitando recorrer otros contactos bajo el escritor. La cita visible del PDF apunta a una reacción anterior: queda como incidencia UX separada; no invalida el recibo ni acredita una entrada nueva.\n\nDespués de la entrega se guardaron escrituras de Test OFF, permiso individual de IA OFF y se observó política general Test OFF, pasarela OFF y recepción ON. Soporte volvió a Humano después de entregar el documento. No se repitieron registro ni plan, no se realizaron pagos y no se activó Producción.\n\n## Validación y límites\n\nLa comprobación previa pasó 813 pruebas focalizadas de backend. La regresión posterior a la materialización pasó 190 de backend y encontró un fallo de fixture en `test_inbox_operations.py::test_typed_filters_are_sql_predicates_before_paging`: el cursor ficticio no proporciona la fila de `OBJECT_ID` que espera la consulta del módulo. Se reprodujo el mismo fallo en una copia aislada del commit anterior `1420ed22`, sin modificar esos archivos ni ocultar el resultado. Las 22 pruebas específicas de filtro, paginación y guardado PostgreSQL pasan; la regresión final de interfaz pasa 49 pruebas en diez archivos, incluida la conservación del catálogo. TypeScript, ESLint de archivos modificados, Ruff E9/F63/F7/F82 y build del Workspace pasan. Incluyen filtros combinados antes de paginar, precedencia de asignación manual, preparación de contexto sin asignación prematura, continuidad de precios y ramas de siguiente cuota. No constituyen una suite global verde ni una base PostgreSQL aislada; el build mantiene el aviso histórico de bundles grandes. Persisten consultas lentas documentadas; esta entrega no cambia infraestructura.\n\nLa regresión tras acotar la extracción de metadatos pasó otras 173 comprobaciones de los módulos afectados, sin repetir la prueba de fixture que ya fallaba en el commit previo. Los cambios están publicados en trabajo y despliegue hasta `ab0099e3`; main se conserva. El cierre añadirá el último despliegue saludable y la aceptación nativa del filtro. Datos nominales y referencias de mensajes/trámites quedan en el anexo privado local.\n\nP25 conserva 22/32 comprobaciones y 2/8 aceptaciones; P26 conserva 0/8. Los grafos son procedencia offline de código y evidencia, separados de la memoria del CRM. Sin DDL, seeds, cambios de precios/modelos, correos o apagados históricos.\n\n## Publicación y aceptación nativa final\n\nBackend `ab0099e3` saludable a las 2026-12-04T15:27:08Z, rollout terminado a las 2026-12-04T15:27:15Z, según Coolify. Filtro PRE-ICFES: 66 conversaciones. Combinado con búsqueda Soporte: Humano 1, IA 0; el mismo chat permaneció en Humano, sin cambiar controles ni enviar mensajes. El selector conserva el agente durante la consulta. Asignación manual en el 44 guardada y liberada a Automática/Humano como se describe arriba. Trabajo y despliegue publicados, main intacta. El commit documental posterior sólo registra evidencias y grafos.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_1",
+      "label": "prices-agent-attention-20261204.json",
+      "source_file": "artifacts/live/prices-agent-attention-20261204.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"date\": \"2026-12-04\",\n  \"scope\": \"Bounded price review, Tourism English B1, agent attribution and protected assignment, existing SIIE Test pilot\",\n  \"customer_delivery\": {\n    \"price_or_comparison_messages\": 8,\n    \"confirmed_delivered\": 8,\n    \"separate_tourism_b1_clarification_delivered\": 1,\n    \"promotional_consent_changed\": false,\n    \"previous_human_control_preserved\": true,\n    \"source\": \"Native Inbox receipts; nominal annex remains local\"\n  },\n  \"catalog\": {\n    \"tourism_revision\": 10,\n    \"tourism_english_exit_level\": \"B1\",\n    \"confirmation\": \"Institution owner in current conversation\",\n    \"prices_and_dates_changed\": false,\n    \"aliases_added\": [\n      \"Gestión aduanera\",\n      \"Gestión de aduanas\",\n      \"Puertos\",\n      \"Portuaria\"\n    ]\n  },\n  \"price_review\": {\n    \"initial_pages\": 6,\n    \"initial_scanned_entries\": 142,\n    \"initial_financial_review_entries\": 50,\n    \"exact_window_recheck\": {\n      \"since_bogota\": \"2026-12-03T16:00:00-05:00\",\n      \"until_bogota\": \"2026-12-04T09:30:00-05:00\",\n      \"pages\": 3,\n      \"scanned_entries\": 72,\n      \"review_entries\": 27\n    },\n    \"history_limit_per_thread\": 40,\n    \"note\": \"Entries are bounded review evidence, not a unique-conversation census or automatic delivery/correctness verdict. Long histories are surfaced separately.\"\n  },\n  \"simulation\": {\n    \"provider\": \"openrouter\",\n    \"model\": \"google/gemini-3.8-flash\",\n    \"primary_changed\": false,\n    \"profiles\": 3,\n    \"programs\": [\n      \"English day and night\",\n      \"Tourism\"\n    ],\n    \"prompt_tokens\": 18578,\n    \"completion_tokens\": 2069,\n    \"latency_ms\": 18396,\n    \"handoff\": false,\n    \"customer_message_sent\": false,\n    \"both_prices_and_financing_returned\": true\n  },\n  \"siie_test\": {\n    \"same_registration_and_assignment\": true,\n    \"pending_payment_branch\": {\n      \"same_existing_pdf\": true,\n      \"new_issue\": false,\n      \"at_bogota\": \"2026-12-04T08:23:27-05:00\",\n      \"receipt\": \"read\",\n      \"attempts\": 1\n    },\n    \"paid_branch\": {\n      \"reviewed_empty_handoff_recovered_once\": true,\n      \"prepared_at_bogota\": \"2026-12-04T09:47:11-05:00\",\n      \"next_installment\": \"2/3\",\n      \"amount_cop\": 220000,\n      \"pdf_delivered_at_bogota\": \"2026-12-04T09:49:13-05:00\",\n      \"attempts\": 1\n    },\n    \"closure\": {\n      \"writes\": false,\n      \"individual_agent_permission\": false,\n      \"general_test_policy\": false,\n      \"gateway\": false,\n      \"reception\": true,\n      \"chat\": \"human\"\n    },\n    \"payments_performed\": 0,\n    \"moodle_calls\": 0,\n    \"production_activated\": false,\n    \"ux_remaining\": \"PDF quoted a prior reaction; delivery and financial result are independently verified.\"\n  },\n  \"validation\": {\n    \"focused_backend_passed\": 813,\n    \"focused_frontend_passed\": 49,\n    \"global_suite_claim\": false,\n    \"isolated_postgres_claim\": false,\n    \"native_agent_controls\": {\n      \"manual_assignment_saved\": true,\n      \"manual_assignment_restored\": true,\n      \"human_preserved\": true,\n      \"filters_verified\": true,\n      \"preicfes_total\": 66,\n      \"preicfes_support_human_count\": 1,\n      \"preicfes_support_ai_count\": 0,\n      \"school_dot_width_px\": 9,\n      \"observed_viewport\": [\n        920,\n        901\n      ],\n      \"mobile_390_acceptance\": false,\n      \"temporary_viewport_reset\": true\n    },\n    \"final_backend\": {\n      \"passed\": 190,\n      \"failed\": 1,\n      \"known_failure\": \"test_inbox_operations.py::test_typed_filters_are_sql_predicates_before_paging\",\n      \"same_failure_reproduced_at\": \"1420ed22\",\n      \"specific_filter_pagination_assignment_passed\": 22,\n      \"subsequent_affected_modules_passed\": 173\n    },\n    \"final_frontend\": {\n      \"specific_passed\": 8,\n      \"types\": true,\n      \"modified_eslint\": true,\n      \"workspace_build\": true,\n      \"ruff\": true,\n      \"passed\": 49,\n      \"files\": 10\n    }\n  },\n  \"release\": {\n    \"work_branch\": \"codex/siie-preicfes-agent\",\n    \"deploy_branch\": \"deploy/coolify-rinovaplus\",\n    \"main_unchanged\": true,\n    \"code_commit\": \"ab0099e3eb74502fe1140c03fbea0456c8ede503\",\n    \"final_rollout\": {\n      \"healthy\": true,\n      \"healthy_at_utc\": \"2026-12-04T15:27:08Z\",\n      \"completed_at_utc\": \"2026-12-04T15:27:15Z\",\n      \"deployment\": \"skrx3ox2fqa6wzktho6pc8bd\"\n    },\n    \"prior_rollout\": {\n      \"code_commit\": \"1420ed22\",\n      \"healthy_at_utc\": \"2026-12-04T15:09:07Z\",\n      \"completed_at_utc\": \"2026-12-04T15:09:37Z\",\n      \"filter_acceptance\": false\n    }\n  },\n  \"phase_progress\": {\n    \"P25_checks\": \"22/32\",\n    \"P25_acceptance\": \"2/8\",\n    \"P26_acceptance\": \"0/8\"\n  },\n  \"graph\": \"Offline provenance; not CRM memory training\"\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_2",
       "label": "INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_file": "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_location": "Documento completo",
@@ -10,7 +28,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_1",
+      "id": "siie_preparation_3",
       "label": "inbox-ad-notices-phone-handoff-20261203.json",
       "source_file": "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
       "source_location": "Documento completo",
@@ -19,7 +37,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_2",
+      "id": "siie_preparation_4",
       "label": "PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_location": "Documento completo",
@@ -28,7 +46,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_3",
+      "id": "siie_preparation_5",
       "label": "preicfes-flexible-identity-20261202.json",
       "source_file": "artifacts/live/preicfes-flexible-identity-20261202.json",
       "source_location": "Documento completo",
@@ -37,7 +55,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_4",
+      "id": "siie_preparation_6",
       "label": "PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_file": "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_location": "Documento completo",
@@ -46,7 +64,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_5",
+      "id": "siie_preparation_7",
       "label": "PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_location": "Documento completo",
@@ -55,7 +73,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_6",
+      "id": "siie_preparation_8",
       "label": "PREICFES_FINANCED_RESTART_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
       "source_location": "Documento completo",
@@ -64,7 +82,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_7",
+      "id": "siie_preparation_9",
       "label": "preicfes-financed-restart-20261202.json",
       "source_file": "artifacts/live/preicfes-financed-restart-20261202.json",
       "source_location": "Documento completo",
@@ -73,7 +91,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_8",
+      "id": "siie_preparation_10",
       "label": "P26_PREICFES_PRODUCTION.md",
       "source_file": "docs/adaptation/P26_PREICFES_PRODUCTION.md",
       "source_location": "Documento completo",
@@ -82,7 +100,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_9",
+      "id": "siie_preparation_11",
       "label": "preicfes-automatic-preparation-20261202.json",
       "source_file": "artifacts/live/preicfes-automatic-preparation-20261202.json",
       "source_location": "Documento completo",
@@ -91,7 +109,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_10",
+      "id": "siie_preparation_12",
       "label": "VOICE_LINKS_TEXT_20261202.md",
       "source_file": "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
       "source_location": "Documento completo",
@@ -100,7 +118,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_11",
+      "id": "siie_preparation_13",
       "label": "voice-links-text-20261202.json",
       "source_file": "artifacts/live/voice-links-text-20261202.json",
       "source_location": "Documento completo",
@@ -109,7 +127,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_12",
+      "id": "siie_preparation_14",
       "label": "PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_location": "Documento completo",
@@ -118,7 +136,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_13",
+      "id": "siie_preparation_15",
       "label": "preicfes-next-installment-20261202.json",
       "source_file": "artifacts/live/preicfes-next-installment-20261202.json",
       "source_location": "Documento completo",
@@ -127,7 +145,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_14",
+      "id": "siie_preparation_16",
       "label": "Rinova-P25.md",
       "source_file": "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
       "source_location": "Documento completo",
@@ -136,7 +154,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_15",
+      "id": "siie_preparation_17",
       "label": "P25_SIIE_TEAM_HANDOFF.md",
       "source_file": "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
       "source_location": "Documento completo",
@@ -145,7 +163,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_16",
+      "id": "siie_preparation_18",
       "label": "siie-api-validation-plan-20261201.json",
       "source_file": "artifacts/live/siie-api-validation-plan-20261201.json",
       "source_location": "Documento completo",
@@ -157,6 +175,8 @@
   "edges": [],
   "hyperedges": [],
   "coverage": {
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": 60,
+    "artifacts/live/prices-agent-attention-20261204.json": 147,
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md": 61,
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": 104,
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md": 33,
@@ -176,6 +196,8 @@
     "artifacts/live/siie-api-validation-plan-20261201.json": 883
   },
   "source_sha256": {
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": "1defc38b1b1f9c8c5527322fc851a69a03272006f19cf303f04519417785e274",
+    "artifacts/live/prices-agent-attention-20261204.json": "7042f9e3c8938e522fc2d2048d6dd4b1dbb5596783e59623543038bc114daf75",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md": "2fb45229df21a2d44eb0f275aadab9e555565b58d7a5e63c2dfad224977504c0",
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": "7feaae6d5ba317a70a45fb91f61410705927ee52f3a4aea22dc6e55ced6b33b6",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md": "8cb58d87b70e711c3f31415497b806c60a4cf44e4432dd62810d4e62901e1f32",

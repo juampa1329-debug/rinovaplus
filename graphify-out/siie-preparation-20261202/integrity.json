@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 680,
+    "node_count": 696,
     "unverified_node_count": 0,
-    "raw_edge_count": 2073,
+    "raw_edge_count": 2138,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 454,
+    "dangling_endpoint_edges": 481,
     "self_loop_edges": 1,
-    "valid_candidate_edges": 1619,
+    "valid_candidate_edges": 1657,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 1611,
-    "directed_same_endpoint_collapsed_edges": 8,
-    "undirected_unique_endpoint_pairs": 1611,
-    "undirected_same_endpoint_collapsed_edges": 8,
-    "same_endpoint_group_count": 6,
+    "directed_unique_endpoint_pairs": 1648,
+    "directed_same_endpoint_collapsed_edges": 9,
+    "undirected_unique_endpoint_pairs": 1648,
+    "undirected_same_endpoint_collapsed_edges": 9,
+    "same_endpoint_group_count": 7,
     "relation_variant_groups": 0,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 6,
+    "source_location_variant_groups": 7,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 680,
-    "post_build_edge_count": 1614,
+    "post_build_node_count": 696,
+    "post_build_edge_count": 1651,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -117,6 +117,24 @@
         ]
       },
       {
+        "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
+        "target": "backend_tests_test_advisor_recovery_py_parametrize",
+        "edge_count": 2,
+        "relations": [
+          "references"
+        ],
+        "source_files": [
+          "backend/tests/test_advisor_recovery.py"
+        ],
+        "source_locations": [
+          "L68",
+          "L69"
+        ],
+        "contexts": [
+          "decorator"
+        ]
+      },
+      {
         "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
         "target": "backend_tests_test_transport_service_continuity_py_parametrize",
         "edge_count": 2,
@@ -169,40 +187,264 @@
         "contexts": [
           "import"
         ]
-      },
-      {
-        "source": "backend_app_institutional_voice_audio",
-        "target": "backend_app_institutional_voice_audio_preview",
-        "edge_count": 2,
-        "relations": [
-          "contains"
-        ],
-        "source_files": [
-          "backend/app/institutional/voice_audio.py"
-        ],
-        "source_locations": [
-          "L284",
-          "L41"
-        ],
-        "contexts": [
-          ""
-        ]
       }
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 454,
+    "excluded_dangling_edges": 481,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports": 151,
-      "imports_from": 303
+      "imports": 160,
+      "imports_from": 321
     },
-    "duplicate_pair_groups": 6,
-    "compacted_parallel_edges": 8,
+    "duplicate_pair_groups": 7,
+    "compacted_parallel_edges": 9,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
   "excluded_edges": [
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "fastapi_testclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "app_institutional_postgres_dialect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "app_modules_inbox_application",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_errorfeedback",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_errorfeedback_operationdialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_settings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_settings_useresource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_missingreplies",
+      "target": "frontend_src_institution_settings_resourcestate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/MissingReplies.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_advisor_recovery",
       "target": "json",
@@ -1366,6 +1608,39 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent_agentattention",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent_agentoption",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4593,6 +4868,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_advisor_recovery",
+      "target": "backend_app_modules_inbox_application_state",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_advisor_recovery.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_advisor_recovery",
       "target": "backend_app_institutional_broadcast_conversation",
       "relation": "imports_from",
@@ -4753,7 +5039,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L387",
+      "source_location": "L400",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4764,7 +5050,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L644",
+      "source_location": "L657",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5001,12 +5287,23 @@
     },
     {
       "source": "backend_tests_test_siie_agent",
+      "target": "backend_app_modules_inbox_infrastructure_media_files",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L610",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
       "target": "backend_app_institutional_channel_outbox",
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L614",
+      "source_location": "L642",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5213,6 +5510,30 @@
   ],
   "duplicate_pairs": [
     {
+      "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
+      "target": "backend_tests_test_advisor_recovery_py_parametrize",
+      "assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_advisor_recovery.py",
+          "source_location": "L68",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_advisor_recovery.py",
+          "source_location": "L69",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "backend_tests_test_transport_service_continuity_test_worker_replies_to_paused_pilot_without_handoff_or_tools",
       "target": "backend_tests_test_transport_service_continuity_py_parametrize",
       "assertions": [
@@ -5374,18 +5695,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 680,
+    "node_count": 696,
     "unverified_node_count": 0,
-    "raw_edge_count": 1610,
+    "raw_edge_count": 1647,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 1610,
+    "valid_candidate_edges": 1647,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 1610,
+    "directed_unique_endpoint_pairs": 1647,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 1610,
+    "undirected_unique_endpoint_pairs": 1647,
     "undirected_same_endpoint_collapsed_edges": 0,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -5393,8 +5714,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 680,
-    "post_build_edge_count": 1610,
+    "post_build_node_count": 696,
+    "post_build_edge_count": 1647,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

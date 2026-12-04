@@ -25,9 +25,9 @@
     "semantic_hash": "e9c48b7616474a01bbb7201ec9247e4f"
   },
   "backend/app/institutional/workspace.py": {
-    "mtime": 1796236068.198552,
-    "ast_hash": "4aa592a541c95b47c9139d63bf6924df",
-    "semantic_hash": "4aa592a541c95b47c9139d63bf6924df"
+    "mtime": 1796397324.7288146,
+    "ast_hash": "8d9ff3fe0fbd6323fc098717033f219a",
+    "semantic_hash": "8d9ff3fe0fbd6323fc098717033f219a"
   },
   "backend/app/institutional/siie_records.py": {
     "mtime": 1796337401.8829496,
@@ -65,14 +65,14 @@
     "semantic_hash": "0d2b6b1db846396d354da574fb499c7e"
   },
   "backend/app/institutional/sales_context.py": {
-    "mtime": 1796337048.4399662,
-    "ast_hash": "0efed433618cf9ca6497e0a34f3c94b4",
-    "semantic_hash": "0efed433618cf9ca6497e0a34f3c94b4"
+    "mtime": 1796390886.5889459,
+    "ast_hash": "6ef46859e064703103ae843c2b7bb84d",
+    "semantic_hash": "6ef46859e064703103ae843c2b7bb84d"
   },
   "backend/app/institutional/grounded_replies.py": {
-    "mtime": 1796339928.1820433,
-    "ast_hash": "e542f563870cc0f5c451572dedbbccb4",
-    "semantic_hash": "e542f563870cc0f5c451572dedbbccb4"
+    "mtime": 1796390841.14704,
+    "ast_hash": "c8fa08ac56d0d291256dff3b83d5f005",
+    "semantic_hash": "c8fa08ac56d0d291256dff3b83d5f005"
   },
   "backend/app/institutional/automatic_optout.py": {
     "mtime": 1796252017.75486,
@@ -120,9 +120,9 @@
     "semantic_hash": "c4c5fa07f254ee700f8b707450b068e7"
   },
   "backend/app/institutional/agent_catalog.py": {
-    "mtime": 1796269017.8353496,
-    "ast_hash": "b4bec3a8adf5a39e56bb2fa2b0c64ef4",
-    "semantic_hash": "b4bec3a8adf5a39e56bb2fa2b0c64ef4"
+    "mtime": 1796390634.344554,
+    "ast_hash": "6c0af4b053f32fb58ae570af4c2d6d64",
+    "semantic_hash": "6c0af4b053f32fb58ae570af4c2d6d64"
   },
   "backend/app/institutional/cbn_profile.py": {
     "mtime": 1796268883.763657,
@@ -160,9 +160,9 @@
     "semantic_hash": "accbf03b403a8f62626409bed45ece97"
   },
   "backend/app/institutional/advisor_recovery.py": {
-    "mtime": 1796337048.4379652,
-    "ast_hash": "7f1ecab1550b9e4b2c1d7c963a7a1932",
-    "semantic_hash": "7f1ecab1550b9e4b2c1d7c963a7a1932"
+    "mtime": 1796395430.355195,
+    "ast_hash": "42d4b05b1d3458a383b2e81da233e756",
+    "semantic_hash": "42d4b05b1d3458a383b2e81da233e756"
   },
   "backend/app/institutional/sales_referrals.py": {
     "mtime": 1796339927.7024963,
@@ -195,9 +195,9 @@
     "semantic_hash": "ac009e603945a4ce1fbd3e4a2635cf4c"
   },
   "frontend/src/institution/MissingReplies.tsx": {
-    "mtime": 1796337870.9296994,
-    "ast_hash": "2c782c8884743100eea63b9b4550c5a3",
-    "semantic_hash": "2c782c8884743100eea63b9b4550c5a3"
+    "mtime": 1796395327.5550814,
+    "ast_hash": "be0a71bc0dc8606679d5d7028279c2ad",
+    "semantic_hash": "be0a71bc0dc8606679d5d7028279c2ad"
   },
   "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json": {
     "mtime": 1796341806.6307702,
@@ -208,5 +208,75 @@
     "mtime": 1796341807.2763474,
     "ast_hash": "c2acf7868b7848a105e7cab9084b2218",
     "semantic_hash": "c2acf7868b7848a105e7cab9084b2218"
+  },
+  "backend/app/institutional/inbox_agents.py": {
+    "mtime": 1796397914.4963074,
+    "ast_hash": "15f4c76bd29b1dd7a8045bee783f60e6",
+    "semantic_hash": "15f4c76bd29b1dd7a8045bee783f60e6"
+  },
+  "backend/app/modules/agents/service.py": {
+    "mtime": 1796395980.3335257,
+    "ast_hash": "f64ada3774f0ad8b7f36e1af326a6dd4",
+    "semantic_hash": "f64ada3774f0ad8b7f36e1af326a6dd4"
+  },
+  "backend/tests/test_agent_assignment_postgres.py": {
+    "mtime": 1796395980.8102021,
+    "ast_hash": "2b927655b01e793c132742434fa90a26",
+    "semantic_hash": "2b927655b01e793c132742434fa90a26"
+  },
+  "backend/app/institutional/price_audit.py": {
+    "mtime": 1796392262.299625,
+    "ast_hash": "10a2e719f87bb8816d2a3ca37f0f77b5",
+    "semantic_hash": "10a2e719f87bb8816d2a3ca37f0f77b5"
+  },
+  "backend/tests/test_inbox_agents.py": {
+    "mtime": 1796397915.236012,
+    "ast_hash": "292dcce5e28452967b545ab9765b19ad",
+    "semantic_hash": "292dcce5e28452967b545ab9765b19ad"
+  },
+  "backend/tests/test_inbox_page_boundary.py": {
+    "mtime": 1796397352.3974218,
+    "ast_hash": "7fd2df9979efcbd6b6b6c46ee2115633",
+    "semantic_hash": "7fd2df9979efcbd6b6b6c46ee2115633"
+  },
+  "backend/tests/test_price_audit.py": {
+    "mtime": 1796392280.922496,
+    "ast_hash": "0a8c81d0853a64f948a1f02ec3c9f5a0",
+    "semantic_hash": "0a8c81d0853a64f948a1f02ec3c9f5a0"
+  },
+  "frontend/src/institution/InboxAgent.tsx": {
+    "mtime": 1796395684.86703,
+    "ast_hash": "df941323da33e17de592f4260be90fe6",
+    "semantic_hash": "df941323da33e17de592f4260be90fe6"
+  },
+  "frontend/src/institution/InboxAgent.test.tsx": {
+    "mtime": 1796397409.115577,
+    "ast_hash": "52e3d5fdc6419a3572a3e86306f48021",
+    "semantic_hash": "52e3d5fdc6419a3572a3e86306f48021"
+  },
+  "frontend/src/institution/InboxPresentation.tsx": {
+    "mtime": 1796397408.6400726,
+    "ast_hash": "33267046fdea2d519c3bfef3d2c9ce86",
+    "semantic_hash": "33267046fdea2d519c3bfef3d2c9ce86"
+  },
+  "frontend/src/institution/PriceAudit.tsx": {
+    "mtime": 1796392262.753625,
+    "ast_hash": "b16522562aa7dde9db3cbe4ad1e662fc",
+    "semantic_hash": "b16522562aa7dde9db3cbe4ad1e662fc"
+  },
+  "frontend/src/modules/agents/AgentConversationPanel.tsx": {
+    "mtime": 1796394319.7327182,
+    "ast_hash": "95b4f99a038bba4ee2d287ebf7f8008e",
+    "semantic_hash": "95b4f99a038bba4ee2d287ebf7f8008e"
+  },
+  "artifacts/live/prices-agent-attention-20261204.json": {
+    "mtime": 1796398370.6560423,
+    "ast_hash": "33c0d29bd89b23bece10ba6a130627b8",
+    "semantic_hash": "33c0d29bd89b23bece10ba6a130627b8"
+  },
+  "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
+    "mtime": 1796398370.6560423,
+    "ast_hash": "59760ab0846a48e53590cbaa9698311e",
+    "semantic_hash": "59760ab0846a48e53590cbaa9698311e"
   }
 }

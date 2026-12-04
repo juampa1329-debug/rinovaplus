@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "9c89134d12204561ac9f864fb8fff691c8671badfa8524a6f5a3d3374d36250f",
+  "graph_sha256": "fb662f0c770c479506e6387994dcef10811d9a9db7c1e2f71c0705891b5e5916",
   "scope_sources": [
+    "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
+    "artifacts/live/prices-agent-attention-20261204.json",
     "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
     "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
     "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
@@ -29,6 +31,8 @@
     "siie_preparation_14",
     "siie_preparation_15",
     "siie_preparation_16",
+    "siie_preparation_17",
+    "siie_preparation_18",
     "siie_preparation_2",
     "siie_preparation_3",
     "siie_preparation_4",
