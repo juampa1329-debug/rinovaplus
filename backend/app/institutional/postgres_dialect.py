@@ -235,8 +235,13 @@ class Cursor:
         self._aliases = {}
         self.slowest = (0, "none", "none")
         self.failed_statement = None
+        self.query_count = 0
+        self.sql_ms = 0.0
+        self.compile_ms = 0.0
+        self.write_serial = 0
 
     def execute(self, statement, *parameters):
+        compiling = monotonic()
         if BOUND_TOP.match(statement.strip()):
             parameters = (*parameters[1:], parameters[0])
         sql = postgres_sql(statement, self._table_map)
@@ -250,10 +255,14 @@ class Cursor:
                     value,
                 )
         # Imported SQL Server bit columns use a checked smallint in PostgreSQL.
+        self.compile_ms += (monotonic() - compiling) * 1000
         return self.native(sql, *(int(value) if isinstance(value, bool) else value for value in values))
 
     def native(self, sql, *parameters):
         unquoted = "".join(LITERALS.split(sql)[::2])
+        if (not re.match(r"^\s*(?:SELECT|WITH|SHOW|EXPLAIN)\b", unquoted, re.I)
+                or re.search(r"\b(?:INSERT|UPDATE|DELETE|MERGE|CALL|SAVEPOINT|ROLLBACK)\b", unquoted, re.I)):
+            self.write_serial += 1
         self._aliases = {
             alias.lower(): alias for alias in re.findall(r"\bAS\s+([a-zA-Z_]\w*)", unquoted, re.I)
         }
@@ -273,7 +282,10 @@ class Cursor:
             del frame
             raise
         finally:
-            elapsed = round((monotonic() - started) * 1000)
+            duration = (monotonic() - started) * 1000
+            self.query_count += 1
+            self.sql_ms += duration
+            elapsed = round(duration)
             if elapsed > self.slowest[0]:
                 frame = sys._getframe(1)
                 if frame.f_code.co_name == "execute" and frame.f_code.co_filename == __file__:

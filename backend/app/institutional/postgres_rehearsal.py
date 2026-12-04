@@ -203,8 +203,10 @@ def _transaction(settings, write=False, *, permission=None, anonymous=False, rec
     started = monotonic()
     acquired = None
     cursor = None
+    connected = setup_finished = body_started = body_finished = None
     try:
         with closing(settings.postgres_connect()) as conn, conn, conn.cursor() as raw:
+            connected = monotonic()
             if not write:
                 # A coherent committed snapshot keeps authorization, revision and
                 # records from one database view without making every Inbox GET
@@ -227,7 +229,10 @@ def _transaction(settings, write=False, *, permission=None, anonymous=False, rec
                 raise ValueError("invalid_api_rate_scope")
             if write and not _api_rate:
                 stage = "institution_lock"
+                setup_finished = monotonic()
                 raw.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (settings.ticket["context"][0][1],))
+            else:
+                setup_finished = monotonic()
             acquired = monotonic()
             stage = "authorization"
             cursor = Cursor(raw, settings.ticket["table_map"], settings.postgres_columns)
@@ -239,7 +244,11 @@ def _transaction(settings, write=False, *, permission=None, anonymous=False, rec
                     raise HTTPException(401, "session_required")
                 authorize(cursor, settings, authority, permission or authority["permission"], recent=recent)
             stage = "body"
-            yield cursor
+            body_started = monotonic()
+            try:
+                yield cursor
+            finally:
+                body_finished = monotonic()
             stage = "commit"
     except (Error, ProfileError, ValueError) as error:
         safe_tags = {"password_policy", "invalid_password", "unported_statement", "unmapped_crm_table", "unported_update_target", "unported_update_join", "unported_subquery_limit", "unported_outer_apply"}
@@ -255,10 +264,23 @@ def _transaction(settings, write=False, *, permission=None, anonymous=False, rec
             raise HTTPException(503, "storage_busy", headers={"Retry-After": "1"}) from None
         raise HTTPException(503, "general_storage_unavailable") from None
     finally:
+        ended = monotonic()
+        numeric = lambda name: value if isinstance(value := getattr(cursor, name, 0), (float, int)) else 0
+        sample = dict(connect=(connected-started)*1000 if connected else 0,
+            setup=(setup_finished-connected)*1000 if connected and setup_finished else 0,
+            lock=(acquired-setup_finished)*1000 if acquired and setup_finished else 0,
+            authority=(body_started-acquired)*1000 if body_started and acquired else 0,
+            body=(body_finished-body_started)*1000 if body_finished and body_started else 0,
+            finish=(ended-body_finished)*1000 if body_finished else 0,
+            sql=numeric("sql_ms"), compile=numeric("compile_ms"), queries=numeric("query_count"))
+        from app.institutional.performance import record
+        record(sample)
         if acquired is not None and (held := monotonic() - acquired) >= 1:
             timing = getattr(cursor, "slowest", None)
             statement_ms, statement_id, source = timing if isinstance(timing, tuple) else (0, "none", "none")
             LOG.warning("postgres_transaction_slow write=%s held_ms=%s stage=%s statement_ms=%s statement_id=%s source=%s", write, round(held * 1000), stage, statement_ms, statement_id, source)
+            LOG.warning("postgres_transaction_parts write=%s connect_ms=%s setup_ms=%s lock_ms=%s authority_ms=%s body_ms=%s finish_ms=%s sql_ms=%s compile_ms=%s queries=%s",
+                        write, *(round(sample[k], 1) for k in ("connect", "setup", "lock", "authority", "body", "finish", "sql", "compile", "queries")))
 
 
 @contextmanager

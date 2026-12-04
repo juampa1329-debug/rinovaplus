@@ -1,4 +1,6 @@
 import { siieHeaders, observeSiie } from "../shared/siieEnvironment";
+import { measureRequest } from "./p24Measurement";
+import type { RequestMeasurement } from "./p24Measurement";
 import {
   createContext,
   useCallback,
@@ -700,12 +702,26 @@ async function request<T>(
   body: unknown,
   csrf: string,
 ): Promise<T> {
+  const timing = measureRequest(path, method);
+  try {
+    return await requestPayload<T>(path, method, body, csrf, timing);
+  } catch (failure) {
+    timing?.failed();
+    throw failure;
+  } finally {
+    timing?.complete();
+  }
+}
+async function requestPayload<T>(
+  path: string, method: string, body: unknown, csrf: string, timing: RequestMeasurement | null,
+): Promise<T> {
   const response = await fetch(`/api/institution/${path}`, {
     method,
     credentials: "same-origin",
     cache: "no-store",
     headers: {
       "X-CRM-Local": "1",
+      ...(timing ? { "X-CRM-Performance": "1" } : {}),
       ...siieHeaders(path),
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       ...(csrf ? { "X-CSRF-Token": csrf } : {}),
@@ -713,6 +729,7 @@ async function request<T>(
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(45000),
   });
+  timing?.received(response.status, response.headers.get("Server-Timing"));
   const result = (await response.json().catch(() => null)) as {
     detail?: string;
   } | null;

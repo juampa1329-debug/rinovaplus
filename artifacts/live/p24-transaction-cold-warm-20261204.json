@@ -1,0 +1,35 @@
+{
+  "version": "p24-transaction-cold-warm-v1",
+  "date": "2026-12-04",
+  "status": "instrumentation_tested_baseline_pending",
+  "read_only_prototypes": {
+    "edit_query_execution_pairs_ms": [[165.466,73.852],[165.395,73.589],[165.923,73.521]],
+    "edit_query_wall_pairs_ms": [[170.83,74.51],[163.54,74.07],[167.14,74.64]],
+    "edit_query_equal": true,
+    "edit_query_rows": 0,
+    "edit_query_ids": 7,
+    "selection_pairs_ms": [[417.18,190.15],[261.06,185.85],[271.87,195.71]],
+    "selection_context_and_config_equal": true,
+    "provider_io": false,
+    "writes": false
+  },
+  "instrumentation": {
+    "backend_tests": 92,
+    "ui_initial_tests": 62,
+    "final_probe_tests": 4,
+    "types": true,
+    "lint": true,
+    "build": true,
+    "global_suite": false,
+    "max_requests_per_tab": 80,
+    "max_views_per_tab": 12,
+    "max_transactions_per_request": 8,
+    "persistence": false,
+    "sample_transmission": false,
+    "payload_or_identity_collection": false
+  },
+  "baseline": [],
+  "after": [],
+  "deployment": {"status":"pending"},
+  "acceptance": {"p24":"0/6","p25_operations":"22/32","p25_global":"2/8","p26":"0/8"}
+}

@@ -342,6 +342,9 @@ def create_app(
                 )
         return response
 
+    from app.institutional.performance import install as install_performance
+    install_performance(app)
+
     @app.exception_handler(RequestValidationError)
     @app.exception_handler(ValidationError)
     async def invalid(request, error):
