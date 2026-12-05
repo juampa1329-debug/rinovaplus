@@ -345,13 +345,13 @@
     "semantic_hash": "7928faa2fdf767100c4a4806996e4c93"
   },
   "artifacts/live/preicfes-payment-messages-20261204.json": {
-    "mtime": 1796432157.219288,
-    "ast_hash": "48f01bd57a27ee77a780729aff94402a",
-    "semantic_hash": "48f01bd57a27ee77a780729aff94402a"
+    "mtime": 1796432634.9814146,
+    "ast_hash": "fd9c1ce965099ecaafe05cec93c12419",
+    "semantic_hash": "fd9c1ce965099ecaafe05cec93c12419"
   },
   "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md": {
-    "mtime": 1796432155.4924655,
-    "ast_hash": "4237678388c77c7d512ef3173dbd9094",
-    "semantic_hash": "4237678388c77c7d512ef3173dbd9094"
+    "mtime": 1796432629.681606,
+    "ast_hash": "f86021183d44f5ec4f3d78adc45f91b3",
+    "semantic_hash": "f86021183d44f5ec4f3d78adc45f91b3"
   }
 }

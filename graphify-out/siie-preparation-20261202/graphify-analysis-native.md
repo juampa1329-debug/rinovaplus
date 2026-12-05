@@ -3,7 +3,7 @@
 # Graph Report - .  (2026-12-04)
 
 ## Corpus Check
-- 71 files · ~27,447 words
+- 71 files · ~27,603 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -23,7 +23,7 @@
 - test whatsapp coexistence.py
 - invoke()
 - Espacio institucional
-- source()
+- reply delivery.py
 - siie onboarding.py
 - siie agent.py
 - whatsapp gemini.py
@@ -34,13 +34,13 @@
 - api.tsx
 - institutionWorkspace.test.tsx
 - capture()
+- candidates()
 - AgentFinance
 - policy id()
 - useTask()
 - useInstitution()
 - SiiePreicfes.tsx
-- advisor recovery.py
-- candidates()
+- diagnostics.py
 - confirmation matches()
 - SiieAutomation.tsx
 - edit identification()
@@ -118,9 +118,9 @@ Nodes (30): invoke(), State-based tools: never reassign an existing plan or re-P
 Cohesion: 0.10
 Nodes (22): Activity(), AssigneePicker(), CreateContact(), DateZone, Detail, DraftCache, Message, MessagePage (+14 more)
 
-### Community 11 - "source()"
+### Community 11 - "reply delivery.py"
 Cohesion: 0.12
-Nodes (23): chunks(), confirmed_meta_echo(), diagnose_meta_echoes(), next_typing(), part_for(), pending_bot_history(), plan(), plan_document() (+15 more)
+Nodes (21): chunks(), confirmed_meta_echo(), next_typing(), part_for(), pending_bot_history(), plan(), plan_document(), plan_voice() (+13 more)
 
 ### Community 12 - "siie onboarding.py"
 Cohesion: 0.17
@@ -131,8 +131,8 @@ Cohesion: 0.14
 Nodes (18): environment_name(), for_turn(), _normalized(), Reviewed payment orientation, without authority to settle or alter a payment., Only an unambiguous procedural question may recover a model's empty review., attach(), check_grant(), deliver_voucher() (+10 more)
 
 ### Community 14 - "whatsapp gemini.py"
-Cohesion: 0.15
-Nodes (17): Safe orientation only; never overrides wait, human requests or financial tools., review_fallback(), require_previous(), authorize_dispatch(), enrich(), enrich_service(), audio_fingerprint(), input_audio() (+9 more)
+Cohesion: 0.16
+Nodes (17): Safe orientation only; never overrides wait, human requests or financial tools., review_fallback(), authorize_dispatch(), enrich(), enrich_service(), audio_fingerprint(), input_audio(), Only the bound provider asset; no caller URLs or user supplied audio flags. (+9 more)
 
 ### Community 15 - ".advance()"
 Cohesion: 0.26
@@ -162,33 +162,33 @@ Nodes (12): Risk, RiskSummary(), WorkspaceP3(), assessedRisk, calls, caps, confi
 Cohesion: 0.22
 Nodes (14): document_input(), identity_input(), number(), Deterministic document declarations, never extracted from media or model text., text(), type_input(), authorize_dispatch(), capture() (+6 more)
 
-### Community 22 - "AgentFinance"
+### Community 22 - "candidates()"
+Cohesion: 0.27
+Nodes (12): candidates(), eligible(), Reviewed recovery of a campaign button incorrectly handed off, never an IO…, schedule(), parametrize, source(), test_candidate_query_requires_latest_unsent_button_and_verified_campaign(), test_mutation_candidate_read_is_bounded_by_selected_message_ids() (+4 more)
+
+### Community 23 - "AgentFinance"
 Cohesion: 0.24
 Nodes (7): affirmative(), AgentFinance, store_pdf(), test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable(), test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send(), test_lease_loss_stops_tools_before_source_io(), test_repeated_document_is_not_queued_again_or_overwritten()
 
-### Community 23 - "policy id()"
+### Community 24 - "policy id()"
 Cohesion: 0.24
 Nodes (12): hint(), policy(), policy_id(), require_policy(), memory(), fixture, recovery_case(), test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding() (+4 more)
 
-### Community 24 - "useTask()"
+### Community 25 - "useTask()"
 Cohesion: 0.24
 Nodes (8): operationFailure(), useTask(), Candidate, Recovery(), Identification, Response, SiieIdentification(), mock
 
-### Community 25 - "useInstitution()"
+### Community 26 - "useInstitution()"
 Cohesion: 0.39
 Nodes (12): useInstitution(), ContactEditor(), Conversation(), ManualAssessment(), MergePanel(), Notes(), SlaEditor(), TaskList() (+4 more)
 
-### Community 26 - "SiiePreicfes.tsx"
+### Community 27 - "SiiePreicfes.tsx"
 Cohesion: 0.20
 Nodes (10): ChoiceMessage, ExistingOrder, Flow, Installment, money(), Option, SavedOperation, SiiePreicfes() (+2 more)
 
-### Community 27 - "advisor recovery.py"
-Cohesion: 0.24
-Nodes (8): install(), Reviewed recovery of a campaign button incorrectly handed off, never an IO…, install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), schedule()
-
-### Community 28 - "candidates()"
-Cohesion: 0.40
-Nodes (10): candidates(), eligible(), parametrize, source(), test_candidate_query_requires_latest_unsent_button_and_verified_campaign(), test_mutation_candidate_read_is_bounded_by_selected_message_ids(), test_only_untouched_automatic_empty_handoff_can_restore_ai(), test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant() (+2 more)
+### Community 28 - "diagnostics.py"
+Cohesion: 0.31
+Nodes (8): install(), install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), diagnose_meta_echoes(), Bounded flags for a scoped admin read, never source text or identifiers. This…
 
 ### Community 29 - "confirmation matches()"
 Cohesion: 0.39

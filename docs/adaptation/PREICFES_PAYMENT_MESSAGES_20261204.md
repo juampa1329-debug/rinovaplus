@@ -1,6 +1,6 @@
 # PRE-ICFES: chat activo, identidad natural y mensajes de pago
 
-Estado: **flujo financiado automático observado en Test; nuevo formato validado localmente, pendiente de publicar**. No activa SIIE Producción ni acredita un pago. Los pilotos anteriores siguen abiertos hasta «test finalizado».
+Estado: **flujo financiado automático observado en Test; formato de dos bloques publicado y backend saludable**. No activa SIIE Producción ni acredita un pago. Los pilotos anteriores siguen abiertos hasta «test finalizado».
 
 ## Ensayo con chat antes del formulario
 
@@ -8,7 +8,7 @@ Se retiraron recuperablemente las cinco fichas del teléfono de prueba en otras 
 
 Tras confirmar ese chat y con aprobación puntual del acuerdo, se envió una sola inscripción ficticia G1 en el formulario Test. Se cotejaron recibo, teléfono, documento y los cuatro identificadores nativos del webhook. Referencias en el protocolo privado, no en memoria comercial.
 
-El webhook se recibió el **4 de diciembre a las 19:29:16 Bogotá**. El mismo chat recibió el desafío automático con **Leído, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboración, vínculo, asignación o emisión.
+El webhook se recibió el **4 de diciembre a las 19:29:16 Bogotá**. El mismo chat recibió el desafío automático con **Leído, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboración, vínculo, asignación o emisión. Relectura del diario: vínculo, asignación y emisión confirmados con HTTP 200; no se reejecutaron.
 
 Número solo → pregunta por tipo **Leída 19:30:50**, sin inferir CC/TI ni repetir el número. Tipo natural «Cédula» → opciones de pago **Leídas 19:31:15**. Elección auténtica «Financiado» → PDF del abono inicial por **$220.000 COP, Leído 19:33:11, un intento**. Se observó un único adjunto en el hilo nuevo. El tipo figura declarado y el número cotejado con SIIE en la ficha. La selección sigue requiriendo texto original inequívoco.
 
@@ -43,6 +43,8 @@ Los dos textos adicionales no adjuntan otro PDF, esperan la aceptación de la pa
 
 ## Publicación y siguientes pasos
 
-Pendiente publicar el nuevo formato, comprobar el backend saludable y conservar los pilotos abiertos. La elección por números tiene validación aislada; no se afirma aceptación nativa de ese formato nuevo con una asignación real. El PDF del ensayo anterior pertenece al código ya desplegado antes de este cambio. No repetir inscripción, asignación, emisión o envío para simular esa aceptación.
+Código `9b217fd7` y ajuste compacto `6439aae6acd0e8cee6c26344d8c089dba58cf174` publicados en trabajo y despliegue; main intacta. Último despliegue Coolify `jp2298sytdimg3yby15ob0ex` Finished/Success; backend saludable **4 de diciembre a las 19:57:58 Bogotá** (`2026-12-05T00:57:58Z`) y rollout finalizado **19:58:04**. Las seis huellas de los módulos modificados se cotejaron en el contenedor activo con los archivos locales; sin leer configuración, credenciales o base de datos. Una entrada parcial al terminal dio error de sintaxis sin ejecutar Python; el comando simple de sólo lectura posterior confirmó las seis huellas. No se modificó el contenedor manualmente.
+
+La elección por números tiene validación aislada; no se afirma aceptación nativa de ese formato nuevo con una asignación real. El PDF del ensayo anterior pertenece al código ya desplegado antes de este cambio. No repetir inscripción, asignación, emisión o envío para simular esa aceptación. Las muestras enviadas al teléfono son la versión larga anterior a la última petición de acortar; el formato final quedó comprobado en código y pruebas, sin enviar otra muestra no solicitada.
 
 La preparación automática de Test y sus escrituras permanecen temporalmente autorizadas durante el ensayo; recepción ON, pasarela y SIIE Producción OFF. `ignore_remote_clock` de Test permanece vigente. Apagar los permisos temporales al cierre explícito del ensayo, sin alterar la excepción temporal permanente.

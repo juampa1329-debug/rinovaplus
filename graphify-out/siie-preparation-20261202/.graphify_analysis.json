@@ -519,7 +519,6 @@
       "backend_app_institutional_reply_delivery",
       "backend_app_institutional_reply_delivery_chunks",
       "backend_app_institutional_reply_delivery_confirmed_meta_echo",
-      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
       "backend_app_institutional_reply_delivery_next_typing",
       "backend_app_institutional_reply_delivery_part_for",
       "backend_app_institutional_reply_delivery_pending_bot_history",
@@ -534,10 +533,9 @@
       "backend_app_institutional_reply_delivery_rationale_170",
       "backend_app_institutional_reply_delivery_rationale_18",
       "backend_app_institutional_reply_delivery_rationale_200",
-      "backend_app_institutional_reply_delivery_rationale_243",
       "backend_app_institutional_reply_delivery_rationale_279",
+      "backend_app_institutional_reply_delivery_require_previous",
       "backend_app_institutional_reply_delivery_typing",
-      "backend_app_institutional_whatsapp_gemini_source",
       "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
       "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human"
     ],
@@ -589,7 +587,6 @@
     "14": [
       "backend_app_institutional_financial_guidance_rationale_88",
       "backend_app_institutional_financial_guidance_review_fallback",
-      "backend_app_institutional_reply_delivery_require_previous",
       "backend_app_institutional_siie_agent_authorize_dispatch",
       "backend_app_institutional_siie_agent_enrich",
       "backend_app_institutional_siie_agent_enrich_service",
@@ -604,6 +601,7 @@
       "backend_app_institutional_whatsapp_gemini_rationale_1",
       "backend_app_institutional_whatsapp_gemini_rationale_315",
       "backend_app_institutional_whatsapp_gemini_reply_context",
+      "backend_app_institutional_whatsapp_gemini_source",
       "backend_app_institutional_whatsapp_gemini_worker",
       "backend_app_institutional_whatsapp_gemini_worker_init",
       "backend_app_institutional_whatsapp_gemini_worker_once"
@@ -747,6 +745,23 @@
       "backend_tests_test_siie_onboarding_test_split_identity_proof_rechecks_both_message_routes_and_values"
     ],
     "22": [
+      "backend_app_institutional_advisor_recovery",
+      "backend_app_institutional_advisor_recovery_candidates",
+      "backend_app_institutional_advisor_recovery_eligible",
+      "backend_app_institutional_advisor_recovery_proof",
+      "backend_app_institutional_advisor_recovery_rationale_1",
+      "backend_app_institutional_whatsapp_gemini_schedule",
+      "backend_tests_test_advisor_recovery",
+      "backend_tests_test_advisor_recovery_py_parametrize",
+      "backend_tests_test_advisor_recovery_source",
+      "backend_tests_test_advisor_recovery_test_candidate_query_requires_latest_unsent_button_and_verified_campaign",
+      "backend_tests_test_advisor_recovery_test_mutation_candidate_read_is_bounded_by_selected_message_ids",
+      "backend_tests_test_advisor_recovery_test_only_untouched_automatic_empty_handoff_can_restore_ai",
+      "backend_tests_test_advisor_recovery_test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant",
+      "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
+      "backend_tests_test_advisor_recovery_test_reviewed_active_next_installment_requires_own_ready_flow"
+    ],
+    "23": [
       "backend_app_institutional_siie_agent_affirmative",
       "backend_app_institutional_siie_agent_agentfinance",
       "backend_app_institutional_siie_agent_agentfinance_actor",
@@ -761,7 +776,7 @@
       "backend_tests_test_siie_agent_test_lease_loss_stops_tools_before_source_io",
       "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten"
     ],
-    "23": [
+    "24": [
       "backend_app_institutional_siie_onboarding_hint",
       "backend_app_institutional_siie_onboarding_policy",
       "backend_app_institutional_siie_onboarding_policy_id",
@@ -775,7 +790,7 @@
       "backend_tests_test_siie_onboarding_test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering",
       "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production"
     ],
-    "24": [
+    "25": [
       "frontend_src_institution_api_operationfailure",
       "frontend_src_institution_api_usetask",
       "frontend_src_institution_missingreplies",
@@ -789,7 +804,7 @@
       "frontend_src_institution_siieidentification_test",
       "frontend_src_institution_siieidentification_test_mock"
     ],
-    "25": [
+    "26": [
       "frontend_src_institution_api_useinstitution",
       "frontend_src_institution_workspace_contacteditor",
       "frontend_src_institution_workspace_conversation",
@@ -803,7 +818,7 @@
       "frontend_src_institution_workspace_usecommand",
       "frontend_src_institution_workspace_useentity"
     ],
-    "26": [
+    "27": [
       "frontend_src_institution_siiepreicfes",
       "frontend_src_institution_siiepreicfes_choicemessage",
       "frontend_src_institution_siiepreicfes_existingorder",
@@ -817,31 +832,16 @@
       "frontend_src_institution_siiepreicfes_test_environment",
       "frontend_src_institution_siiepreicfes_test_mock"
     ],
-    "27": [
-      "backend_app_institutional_advisor_recovery",
+    "28": [
       "backend_app_institutional_advisor_recovery_install",
-      "backend_app_institutional_advisor_recovery_proof",
-      "backend_app_institutional_advisor_recovery_rationale_1",
       "backend_app_institutional_diagnostics",
       "backend_app_institutional_diagnostics_install",
       "backend_app_institutional_diagnostics_projection",
       "backend_app_institutional_diagnostics_rationale_1",
       "backend_app_institutional_diagnostics_rationale_12",
       "backend_app_institutional_diagnostics_read",
-      "backend_app_institutional_whatsapp_gemini_schedule"
-    ],
-    "28": [
-      "backend_app_institutional_advisor_recovery_candidates",
-      "backend_app_institutional_advisor_recovery_eligible",
-      "backend_tests_test_advisor_recovery",
-      "backend_tests_test_advisor_recovery_py_parametrize",
-      "backend_tests_test_advisor_recovery_source",
-      "backend_tests_test_advisor_recovery_test_candidate_query_requires_latest_unsent_button_and_verified_campaign",
-      "backend_tests_test_advisor_recovery_test_mutation_candidate_read_is_bounded_by_selected_message_ids",
-      "backend_tests_test_advisor_recovery_test_only_untouched_automatic_empty_handoff_can_restore_ai",
-      "backend_tests_test_advisor_recovery_test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant",
-      "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
-      "backend_tests_test_advisor_recovery_test_reviewed_active_next_installment_requires_own_ready_flow"
+      "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
+      "backend_app_institutional_reply_delivery_rationale_243"
     ],
     "29": [
       "backend_app_institutional_siie_agent_assignment_question",
@@ -965,10 +965,10 @@
     "8": 0.14015151515151514,
     "9": 0.11827956989247312,
     "10": 0.1,
-    "11": 0.11956521739130435,
+    "11": 0.11688311688311688,
     "12": 0.16666666666666666,
     "13": 0.14210526315789473,
-    "14": 0.14736842105263157,
+    "14": 0.15789473684210525,
     "15": 0.2631578947368421,
     "16": 0.1695906432748538,
     "17": 0.1437908496732026,
@@ -976,13 +976,13 @@
     "19": 0.1323529411764706,
     "20": 0.11764705882352941,
     "21": 0.21666666666666667,
-    "22": 0.24358974358974358,
-    "23": 0.24242424242424243,
+    "22": 0.26666666666666666,
+    "23": 0.24358974358974358,
     "24": 0.24242424242424243,
-    "25": 0.3939393939393939,
-    "26": 0.19696969696969696,
-    "27": 0.23636363636363636,
-    "28": 0.4,
+    "25": 0.24242424242424243,
+    "26": 0.3939393939393939,
+    "27": 0.19696969696969696,
+    "28": 0.3055555555555556,
     "29": 0.3888888888888889,
     "30": 0.2857142857142857,
     "31": 0.5,
@@ -1026,7 +1026,7 @@
     "8": "test whatsapp coexistence.py",
     "9": "invoke()",
     "10": "Espacio institucional",
-    "11": "source()",
+    "11": "reply delivery.py",
     "12": "siie onboarding.py",
     "13": "siie agent.py",
     "14": "whatsapp gemini.py",
@@ -1037,13 +1037,13 @@
     "19": "api.tsx",
     "20": "institutionWorkspace.test.tsx",
     "21": "capture()",
-    "22": "AgentFinance",
-    "23": "policy id()",
-    "24": "useTask()",
-    "25": "useInstitution()",
-    "26": "SiiePreicfes.tsx",
-    "27": "advisor recovery.py",
-    "28": "candidates()",
+    "22": "candidates()",
+    "23": "AgentFinance",
+    "24": "policy id()",
+    "25": "useTask()",
+    "26": "useInstitution()",
+    "27": "SiiePreicfes.tsx",
+    "28": "diagnostics.py",
     "29": "confirmation matches()",
     "30": "SiieAutomation.tsx",
     "31": "edit identification()",

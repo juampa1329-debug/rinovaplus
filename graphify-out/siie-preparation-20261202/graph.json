@@ -1294,7 +1294,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_advisor_recovery.py"
     },
@@ -1306,7 +1306,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_source",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "source()"
     },
@@ -1317,7 +1317,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_py_parametrize",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "parametrize"
     },
@@ -1329,7 +1329,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_only_untouched_automatic_empty_handoff_can_restore_ai",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_only_untouched_automatic_empty_handoff_can_restore_ai()"
     },
@@ -1341,7 +1341,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_candidate_query_requires_latest_unsent_button_and_verified_campaign",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_candidate_query_requires_latest_unsent_button_and_verified_campaign()"
     },
@@ -1353,7 +1353,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_mutation_candidate_read_is_bounded_by_selected_message_ids",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_mutation_candidate_read_is_bounded_by_selected_message_ids()"
     },
@@ -1365,7 +1365,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_recovery_creates_new_operation_once_after_review_preserving_old_handoff()"
     },
@@ -1377,7 +1377,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_paused_service_recovery_requires_ai_latest_input_and_no_active_grant()"
     },
@@ -1389,7 +1389,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_advisor_recovery_test_reviewed_active_next_installment_requires_own_ready_flow",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "test_reviewed_active_next_installment_requires_own_ready_flow()"
     },
@@ -1400,7 +1400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_missingreplies",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "missingreplies.tsx"
     },
@@ -1413,7 +1413,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_missingreplies_candidate",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "candidate"
     },
@@ -1425,7 +1425,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_missingreplies_missingreplies",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "missingreplies()"
     },
@@ -1437,7 +1437,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_missingreplies_recovery",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "recovery()"
     },
@@ -1448,8 +1448,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 22,
+      "community_name": "candidates()",
       "norm_label": "advisor_recovery.py"
     },
     {
@@ -1460,7 +1460,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery_eligible",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "eligible()"
     },
@@ -1472,7 +1472,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery_candidates",
-      "community": 28,
+      "community": 22,
       "community_name": "candidates()",
       "norm_label": "candidates()"
     },
@@ -1484,8 +1484,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery_proof",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 22,
+      "community_name": "candidates()",
       "norm_label": "proof()"
     },
     {
@@ -1496,8 +1496,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery_install",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "install()"
     },
     {
@@ -1507,8 +1507,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_advisor_recovery_rationale_1",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 22,
+      "community_name": "candidates()",
       "norm_label": "reviewed recovery of a campaign button incorrectly handed off, never an io..."
     },
     {
@@ -2087,7 +2087,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_usecache",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "usecache()"
     },
@@ -2099,7 +2099,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_usecacheddraft",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "usecacheddraft()"
     },
@@ -2111,7 +2111,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_useentity",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "useentity()"
     },
@@ -2135,7 +2135,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_usecommand",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "usecommand()"
     },
@@ -2206,7 +2206,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_contacteditor",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "contacteditor()"
     },
@@ -2242,7 +2242,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_conversation",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "conversation()"
     },
@@ -2278,7 +2278,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_slaeditor",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "slaeditor()"
     },
@@ -2290,7 +2290,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_manualassessment",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "manualassessment()"
     },
@@ -2302,7 +2302,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_notes",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "notes()"
     },
@@ -2314,7 +2314,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_tasklist",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "tasklist()"
     },
@@ -2326,7 +2326,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_workspace_mergepanel",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "mergepanel()"
     },
@@ -2475,7 +2475,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_api_operationfailure",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "operationfailure()"
     },
@@ -2547,7 +2547,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_api_useinstitution",
-      "community": 25,
+      "community": 26,
       "community_name": "useInstitution()",
       "norm_label": "useinstitution()"
     },
@@ -2583,7 +2583,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_api_usetask",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "usetask()"
     },
@@ -2752,7 +2752,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_test",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "siieidentification.test.tsx"
     },
@@ -2763,7 +2763,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_test_mock",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "mock"
     },
@@ -2822,7 +2822,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_onboarding_policy_id",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "policy_id()"
     },
@@ -2834,7 +2834,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_onboarding_policy",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "policy()"
     },
@@ -2846,7 +2846,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_onboarding_require_policy",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "require_policy()"
     },
@@ -2870,7 +2870,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_onboarding_hint",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "hint()"
     },
@@ -3727,7 +3727,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_affirmative",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "affirmative()"
     },
@@ -3752,7 +3752,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "agentfinance"
     },
@@ -3764,7 +3764,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_init",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".__init__()"
     },
@@ -3776,7 +3776,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_tx",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".tx()"
     },
@@ -3788,7 +3788,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_actor",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".actor()"
     },
@@ -3800,7 +3800,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_request",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".request()"
     },
@@ -3812,7 +3812,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_automatic_voucher_choice",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".automatic_voucher_choice()"
     },
@@ -3824,7 +3824,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_agentfinance_pdf_confirmation",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": ".pdf_confirmation()"
     },
@@ -3884,7 +3884,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_siie_agent_store_pdf",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "store_pdf()"
     },
@@ -4994,8 +4994,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_schedule",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 22,
+      "community_name": "candidates()",
       "norm_label": "schedule()"
     },
     {
@@ -5006,8 +5006,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_whatsapp_gemini_source",
-      "community": 11,
-      "community_name": "source()",
+      "community": 14,
+      "community_name": "whatsapp gemini.py",
       "norm_label": "source()"
     },
     {
@@ -5303,8 +5303,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "diagnostics.py"
     },
     {
@@ -5315,8 +5315,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics_projection",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "projection()"
     },
     {
@@ -5327,8 +5327,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics_read",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "read()"
     },
     {
@@ -5339,8 +5339,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics_install",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "install()"
     },
     {
@@ -5350,8 +5350,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics_rationale_1",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "read-only operational timeline. no prompt, credentials, payload or customer..."
     },
     {
@@ -5361,8 +5361,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "backend_app_institutional_diagnostics_rationale_12",
-      "community": 27,
-      "community_name": "advisor recovery.py",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "only explicitly selected telemetry crosses the administrative boundary."
     },
     {
@@ -5478,7 +5478,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_py_fixture",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "fixture"
     },
@@ -5490,7 +5490,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_recovery_case",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "recovery_case()"
     },
@@ -5694,7 +5694,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_memory",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "memory()"
     },
@@ -5742,7 +5742,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_test_policy_does_not_enable_production",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "test_test_policy_does_not_enable_production()"
     },
@@ -5754,7 +5754,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_policy_revision_revokes_outstanding_work",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "test_policy_revision_revokes_outstanding_work()"
     },
@@ -5838,7 +5838,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_leased_work_cannot_advance_after_policy_revocation",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "test_leased_work_cannot_advance_after_policy_revocation()"
     },
@@ -5862,7 +5862,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering()"
     },
@@ -5886,7 +5886,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_onboarding_test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding",
-      "community": 23,
+      "community": 24,
       "community_name": "policy id()",
       "norm_label": "test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding()"
     },
@@ -6564,7 +6564,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable()"
     },
@@ -6624,7 +6624,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_lease_loss_stops_tools_before_source_io",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "test_lease_loss_stops_tools_before_source_io()"
     },
@@ -6660,7 +6660,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_repeated_document_is_not_queued_again_or_overwritten",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "test_repeated_document_is_not_queued_again_or_overwritten()"
     },
@@ -6672,7 +6672,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_tests_test_siie_agent_test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send",
-      "community": 22,
+      "community": 23,
       "community_name": "AgentFinance",
       "norm_label": "test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send()"
     },
@@ -6790,7 +6790,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "siieidentification.tsx"
     },
@@ -6803,7 +6803,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_identification",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "identification"
     },
@@ -6816,7 +6816,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_response",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "response"
     },
@@ -6828,7 +6828,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siieidentification_siieidentification",
-      "community": 24,
+      "community": 25,
       "community_name": "useTask()",
       "norm_label": "siieidentification()"
     },
@@ -7264,7 +7264,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "reply_delivery.py"
     },
     {
@@ -7276,7 +7276,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_chunks",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "chunks()"
     },
     {
@@ -7288,7 +7288,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_plan",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "plan()"
     },
     {
@@ -7300,7 +7300,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_part_for",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "part_for()"
     },
     {
@@ -7312,7 +7312,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_plan_voice",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "plan_voice()"
     },
     {
@@ -7324,7 +7324,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_plan_document",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "plan_document()"
     },
     {
@@ -7336,7 +7336,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_quote_reference",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "quote_reference()"
     },
     {
@@ -7347,8 +7347,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_require_previous",
-      "community": 14,
-      "community_name": "whatsapp gemini.py",
+      "community": 11,
+      "community_name": "reply delivery.py",
       "norm_label": "require_previous()"
     },
     {
@@ -7360,7 +7360,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_typing",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "typing()"
     },
     {
@@ -7372,7 +7372,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "confirmed_meta_echo()"
     },
     {
@@ -7384,7 +7384,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_pending_bot_history",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "pending_bot_history()"
     },
     {
@@ -7395,8 +7395,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
-      "community": 11,
-      "community_name": "source()",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "diagnose_meta_echoes()"
     },
     {
@@ -7408,7 +7408,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_next_typing",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "next_typing()"
     },
     {
@@ -7419,7 +7419,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_1",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "complete, ordered reply groups over the existing outbox, with no startup ddl."
     },
     {
@@ -7430,7 +7430,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_18",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "prefer paragraphs/sentences. never drop a tail or cut a word, url or emoji."
     },
     {
@@ -7441,7 +7441,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_105",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "one note followed by clickable text, sharing the existing ordered outbox."
     },
     {
@@ -7452,7 +7452,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_115",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "one pdf caption, then complete text messages under the same ordered group."
     },
     {
@@ -7463,7 +7463,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_126",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "quote the oldest pending input once; the newest input still fences dispatch."
     },
     {
@@ -7474,7 +7474,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_170",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "best effort provider action, never a message receipt fabricated by the crm."
     },
     {
@@ -7485,7 +7485,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_200",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "recognize a redundant projection only by the provider's accepted id. an echo..."
     },
     {
@@ -7495,8 +7495,8 @@
       "source_location": "L243",
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_243",
-      "community": 11,
-      "community_name": "source()",
+      "community": 28,
+      "community_name": "diagnostics.py",
       "norm_label": "bounded flags for a scoped admin read, never source text or identifiers. this..."
     },
     {
@@ -7507,7 +7507,7 @@
       "_origin": "ast",
       "id": "backend_app_institutional_reply_delivery_rationale_279",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "show processing during the actual persisted gap, after prior acceptance."
     },
     {
@@ -7601,7 +7601,7 @@
       "_origin": "ast",
       "id": "backend_tests_test_voice_links_test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "test_mixed_plan_orders_one_note_then_clickable_text_and_keeps_full_urls()"
     },
     {
@@ -7637,7 +7637,7 @@
       "_origin": "ast",
       "id": "backend_tests_test_voice_links_test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human",
       "community": 11,
-      "community_name": "source()",
+      "community_name": "reply delivery.py",
       "norm_label": "test_real_dispatch_keeps_voice_and_link_order_and_stops_both_in_human()"
     },
     {
@@ -9439,7 +9439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "siiepreicfes.tsx"
     },
@@ -9452,7 +9452,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_installment",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "installment"
     },
@@ -9465,7 +9465,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_option",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "option"
     },
@@ -9478,7 +9478,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_flow",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "flow"
     },
@@ -9491,7 +9491,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_choicemessage",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "choicemessage"
     },
@@ -9504,7 +9504,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_savedoperation",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "savedoperation"
     },
@@ -9517,7 +9517,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_existingorder",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "existingorder"
     },
@@ -9529,7 +9529,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_money",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "money()"
     },
@@ -9541,7 +9541,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_siiepreicfes",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "siiepreicfes()"
     },
@@ -9552,7 +9552,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_test",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "siiepreicfes.test.tsx"
     },
@@ -9563,7 +9563,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_test_mock",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "mock"
     },
@@ -9574,7 +9574,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "frontend_src_institution_siiepreicfes_test_environment",
-      "community": 26,
+      "community": 27,
       "community_name": "SiiePreicfes.tsx",
       "norm_label": "environment"
     },
@@ -9583,7 +9583,7 @@
       "source_file": "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "# PRE-ICFES: chat activo, identidad natural y mensajes de pago\n\nEstado: **flujo financiado autom\u00e1tico observado en Test; nuevo formato validado localmente, pendiente de publicar**. No activa SIIE Producci\u00f3n ni acredita un pago. Los pilotos anteriores siguen abiertos hasta \u00abtest finalizado\u00bb.\n\n## Ensayo con chat antes del formulario\n\nSe retiraron recuperablemente las cinco fichas del tel\u00e9fono de prueba en otras cuentas, con revisi\u00f3n individual y contrase\u00f1a; la b\u00fasqueda qued\u00f3 en cero. No se borraron \u00f3rdenes o inscripciones SIIE. Una entrada aut\u00e9ntica posterior cre\u00f3 un hilo nuevo, en IA y sin identificaci\u00f3n anterior. El agente comparti\u00f3 el enlace comercial de Producci\u00f3n; no se cambi\u00f3 ese enlace global por un ensayo.\n\nTras confirmar ese chat y con aprobaci\u00f3n puntual del acuerdo, se envi\u00f3 una sola inscripci\u00f3n ficticia G1 en el formulario Test. Se cotejaron recibo, tel\u00e9fono, documento y los cuatro identificadores nativos del webhook. Referencias en el protocolo privado, no en memoria comercial.\n\nEl webhook se recibi\u00f3 el **4 de diciembre a las 19:29:16 Bogot\u00e1**. El mismo chat recibi\u00f3 el desaf\u00edo autom\u00e1tico con **Le\u00eddo, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboraci\u00f3n, v\u00ednculo, asignaci\u00f3n o emisi\u00f3n.\n\nN\u00famero solo \u2192 pregunta por tipo **Le\u00edda 19:30:50**, sin inferir CC/TI ni repetir el n\u00famero. Tipo natural \u00abC\u00e9dula\u00bb \u2192 opciones de pago **Le\u00eddas 19:31:15**. Elecci\u00f3n aut\u00e9ntica \u00abFinanciado\u00bb \u2192 PDF del abono inicial por **$220.000 COP, Le\u00eddo 19:33:11, un intento**. Se observ\u00f3 un \u00fanico adjunto en el hilo nuevo. El tipo figura declarado y el n\u00famero cotejado con SIIE en la ficha. La selecci\u00f3n sigue requiriendo texto original inequ\u00edvoco.\n\nLa consulta de Diagn\u00f3sticos en caliente permaneci\u00f3 visualmente pendiente tras actualizar; una recarga mostr\u00f3 la finalizaci\u00f3n y el recibo reales. No se atribuye esa demora visual a falta de env\u00edo ni se reintent\u00f3. Queda por investigar esa actualizaci\u00f3n dentro de P24; no es una aceptaci\u00f3n nueva de latencia.\n\nSe enviaron a petici\u00f3n del titular tres muestras humanas de los textos del volante (todas Le\u00eddas) y una muestra de contado/financiado (Entregada). Se rotularon Test, sin pagos ni segundo PDF. El chat se devolvi\u00f3 a IA despu\u00e9s de cada muestra. Son vistas de redacci\u00f3n, no nuevas operaciones o cotizaciones aceptadas.\n\n## Estructura determinista y datos de SIIE\n\nLa plantilla de identidad y opciones usa **dos bloques**, emojis, importes COP y fechas legibles. A petici\u00f3n del titular se acort\u00f3 la primera muestra: confirmaci\u00f3n breve junto a contado; financiado con sus vencimientos y la instrucci\u00f3n para responder al final, sin p\u00e1rrafos adicionales ni repetir el total de contado. Los importes, conceptos y vencimientos proceden de la cotizaci\u00f3n vigente. Contado siempre es opci\u00f3n 1 y financiado opci\u00f3n 2, incluso si SIIE devuelve otro orden. Tambi\u00e9n se entienden \u00abopci\u00f3n 1\u00bb, \u00abopci\u00f3n 2\u00bb, \u00abplan A\u00bb, \u00abplan B\u00bb y las expresiones naturales anteriores; una pregunta, condici\u00f3n, negaci\u00f3n, cita, audio transcrito o letra suelta no elige un plan.\n\nUn n\u00famero s\u00f3lo se ejecuta si el backend conserva ese mensaje de opciones numeradas para la misma inscripci\u00f3n y modalidad, aceptado por el canal, inmediatamente anterior, dentro de treinta minutos y de la misma \u00e9poca de control. Los mensajes antiguos sin numeraci\u00f3n no adquieren ese permiso. Se conservan revisi\u00f3n del entorno, identidad, Humano, No contactar, cotizaci\u00f3n vigente, idempotencia y conciliaci\u00f3n. No se modifican ni reenv\u00edan las opciones antiguas ya entregadas.\n\nAl entregar un volante real, el backend prepara un grupo ordenado:\n\n1. Texto breve del volante con un \u00fanico PDF.\n2. Davivienda, efectivo en el banco, puntos de Buenavista/Las Olas e impresi\u00f3n l\u00e1ser.\n3. Sede de la avenida del Libertador: \u00fanicamente tarjetas d\u00e9bito/cr\u00e9dito; efectivo s\u00f3lo en el banco.\n\nSon instrucciones confirmadas por el titular el 4 de diciembre. No se inventan horarios, datos de recaudo, enlaces de pago ni procedimiento para enviar comprobantes. Los agentes generales y especialistas heredan la misma orientaci\u00f3n compartida. El importe no se escribe en la plantilla y la emisi\u00f3n no acredita pago.\n\nLos dos textos adicionales no adjuntan otro PDF, esperan la aceptaci\u00f3n de la parte anterior y revalidan remitente, contexto, control y autorizaci\u00f3n financiera. Las notas de voz conservan su recorrido anterior. En Test el env\u00edo autom\u00e1tico conserva s\u00f3lo PDF y advertencia de no pagar; las indicaciones bancarias reales no se a\u00f1aden al ensayo.\n\n## Comprobaciones y l\u00edmites\n\n- **835 backend focalizadas pasan, una omitida**, incluyendo guardas SIIE, identidad natural, orden de entregas y continuidad. Nuevos casos reproducidos en rojo antes del cambio; luego verdes. No servicios externos en estas pruebas.\n- Opciones 1/2 y A/B, preguntas/negaciones/citas, falta de mensaje numerado, entrega pendiente, cambio de \u00e9poca, cat\u00e1logo en orden inverso, importe/vencimiento inalterados, asignaci\u00f3n y emisi\u00f3n idempotentes cubiertos.\n- Worker real ejercitado con PDF y dos textos: un adjunto, tres partes; reejecuci\u00f3n sin duplicar y modo Humano bloqueando la salida. Compatibilidad con salidas anteriores de una sola parte preservada.\n- Ruff E9/F aprobado. Ocho fallos de `admissions_context_limit` de orientaci\u00f3n se reprodujeron con ambos m\u00f3dulos originales de HEAD ejecutados en memoria: mismos ocho fallos y seis casos que pasan. No se declara suite global verde. Pol\u00edtica compartida 1411 frente 1408 caracteres; pol\u00edtica de pagos 2795 frente 2787. Sin elevar l\u00edmites.\n- No nueva prueba negativa de documento en el chat real. El c\u00f3digo existente rechaza n\u00fameros distintos, pide corregir y deriva tras tres intentos completos fallidos; tipo declarado no equivale a cotejo del tipo en SIIE.\n- P25 conserva **22/32 operaciones y 2/8 cierres**; P26 conserva **0/8**. La evidencia del ensayo respalda el recorrido, sin aceptar la habilitaci\u00f3n general de Producci\u00f3n.\n\n## Publicaci\u00f3n y siguientes pasos\n\nPendiente publicar el nuevo formato, comprobar el backend saludable y conservar los pilotos abiertos. La elecci\u00f3n por n\u00fameros tiene validaci\u00f3n aislada; no se afirma aceptaci\u00f3n nativa de ese formato nuevo con una asignaci\u00f3n real. El PDF del ensayo anterior pertenece al c\u00f3digo ya desplegado antes de este cambio. No repetir inscripci\u00f3n, asignaci\u00f3n, emisi\u00f3n o env\u00edo para simular esa aceptaci\u00f3n.\n\nLa preparaci\u00f3n autom\u00e1tica de Test y sus escrituras permanecen temporalmente autorizadas durante el ensayo; recepci\u00f3n ON, pasarela y SIIE Producci\u00f3n OFF. `ignore_remote_clock` de Test permanece vigente. Apagar los permisos temporales al cierre expl\u00edcito del ensayo, sin alterar la excepci\u00f3n temporal permanente.\n",
+      "rationale": "# PRE-ICFES: chat activo, identidad natural y mensajes de pago\n\nEstado: **flujo financiado autom\u00e1tico observado en Test; formato de dos bloques publicado y backend saludable**. No activa SIIE Producci\u00f3n ni acredita un pago. Los pilotos anteriores siguen abiertos hasta \u00abtest finalizado\u00bb.\n\n## Ensayo con chat antes del formulario\n\nSe retiraron recuperablemente las cinco fichas del tel\u00e9fono de prueba en otras cuentas, con revisi\u00f3n individual y contrase\u00f1a; la b\u00fasqueda qued\u00f3 en cero. No se borraron \u00f3rdenes o inscripciones SIIE. Una entrada aut\u00e9ntica posterior cre\u00f3 un hilo nuevo, en IA y sin identificaci\u00f3n anterior. El agente comparti\u00f3 el enlace comercial de Producci\u00f3n; no se cambi\u00f3 ese enlace global por un ensayo.\n\nTras confirmar ese chat y con aprobaci\u00f3n puntual del acuerdo, se envi\u00f3 una sola inscripci\u00f3n ficticia G1 en el formulario Test. Se cotejaron recibo, tel\u00e9fono, documento y los cuatro identificadores nativos del webhook. Referencias en el protocolo privado, no en memoria comercial.\n\nEl webhook se recibi\u00f3 el **4 de diciembre a las 19:29:16 Bogot\u00e1**. El mismo chat recibi\u00f3 el desaf\u00edo autom\u00e1tico con **Le\u00eddo, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboraci\u00f3n, v\u00ednculo, asignaci\u00f3n o emisi\u00f3n. Relectura del diario: v\u00ednculo, asignaci\u00f3n y emisi\u00f3n confirmados con HTTP 200; no se reejecutaron.\n\nN\u00famero solo \u2192 pregunta por tipo **Le\u00edda 19:30:50**, sin inferir CC/TI ni repetir el n\u00famero. Tipo natural \u00abC\u00e9dula\u00bb \u2192 opciones de pago **Le\u00eddas 19:31:15**. Elecci\u00f3n aut\u00e9ntica \u00abFinanciado\u00bb \u2192 PDF del abono inicial por **$220.000 COP, Le\u00eddo 19:33:11, un intento**. Se observ\u00f3 un \u00fanico adjunto en el hilo nuevo. El tipo figura declarado y el n\u00famero cotejado con SIIE en la ficha. La selecci\u00f3n sigue requiriendo texto original inequ\u00edvoco.\n\nLa consulta de Diagn\u00f3sticos en caliente permaneci\u00f3 visualmente pendiente tras actualizar; una recarga mostr\u00f3 la finalizaci\u00f3n y el recibo reales. No se atribuye esa demora visual a falta de env\u00edo ni se reintent\u00f3. Queda por investigar esa actualizaci\u00f3n dentro de P24; no es una aceptaci\u00f3n nueva de latencia.\n\nSe enviaron a petici\u00f3n del titular tres muestras humanas de los textos del volante (todas Le\u00eddas) y una muestra de contado/financiado (Entregada). Se rotularon Test, sin pagos ni segundo PDF. El chat se devolvi\u00f3 a IA despu\u00e9s de cada muestra. Son vistas de redacci\u00f3n, no nuevas operaciones o cotizaciones aceptadas.\n\n## Estructura determinista y datos de SIIE\n\nLa plantilla de identidad y opciones usa **dos bloques**, emojis, importes COP y fechas legibles. A petici\u00f3n del titular se acort\u00f3 la primera muestra: confirmaci\u00f3n breve junto a contado; financiado con sus vencimientos y la instrucci\u00f3n para responder al final, sin p\u00e1rrafos adicionales ni repetir el total de contado. Los importes, conceptos y vencimientos proceden de la cotizaci\u00f3n vigente. Contado siempre es opci\u00f3n 1 y financiado opci\u00f3n 2, incluso si SIIE devuelve otro orden. Tambi\u00e9n se entienden \u00abopci\u00f3n 1\u00bb, \u00abopci\u00f3n 2\u00bb, \u00abplan A\u00bb, \u00abplan B\u00bb y las expresiones naturales anteriores; una pregunta, condici\u00f3n, negaci\u00f3n, cita, audio transcrito o letra suelta no elige un plan.\n\nUn n\u00famero s\u00f3lo se ejecuta si el backend conserva ese mensaje de opciones numeradas para la misma inscripci\u00f3n y modalidad, aceptado por el canal, inmediatamente anterior, dentro de treinta minutos y de la misma \u00e9poca de control. Los mensajes antiguos sin numeraci\u00f3n no adquieren ese permiso. Se conservan revisi\u00f3n del entorno, identidad, Humano, No contactar, cotizaci\u00f3n vigente, idempotencia y conciliaci\u00f3n. No se modifican ni reenv\u00edan las opciones antiguas ya entregadas.\n\nAl entregar un volante real, el backend prepara un grupo ordenado:\n\n1. Texto breve del volante con un \u00fanico PDF.\n2. Davivienda, efectivo en el banco, puntos de Buenavista/Las Olas e impresi\u00f3n l\u00e1ser.\n3. Sede de la avenida del Libertador: \u00fanicamente tarjetas d\u00e9bito/cr\u00e9dito; efectivo s\u00f3lo en el banco.\n\nSon instrucciones confirmadas por el titular el 4 de diciembre. No se inventan horarios, datos de recaudo, enlaces de pago ni procedimiento para enviar comprobantes. Los agentes generales y especialistas heredan la misma orientaci\u00f3n compartida. El importe no se escribe en la plantilla y la emisi\u00f3n no acredita pago.\n\nLos dos textos adicionales no adjuntan otro PDF, esperan la aceptaci\u00f3n de la parte anterior y revalidan remitente, contexto, control y autorizaci\u00f3n financiera. Las notas de voz conservan su recorrido anterior. En Test el env\u00edo autom\u00e1tico conserva s\u00f3lo PDF y advertencia de no pagar; las indicaciones bancarias reales no se a\u00f1aden al ensayo.\n\n## Comprobaciones y l\u00edmites\n\n- **835 backend focalizadas pasan, una omitida**, incluyendo guardas SIIE, identidad natural, orden de entregas y continuidad. Nuevos casos reproducidos en rojo antes del cambio; luego verdes. No servicios externos en estas pruebas.\n- Opciones 1/2 y A/B, preguntas/negaciones/citas, falta de mensaje numerado, entrega pendiente, cambio de \u00e9poca, cat\u00e1logo en orden inverso, importe/vencimiento inalterados, asignaci\u00f3n y emisi\u00f3n idempotentes cubiertos.\n- Worker real ejercitado con PDF y dos textos: un adjunto, tres partes; reejecuci\u00f3n sin duplicar y modo Humano bloqueando la salida. Compatibilidad con salidas anteriores de una sola parte preservada.\n- Ruff E9/F aprobado. Ocho fallos de `admissions_context_limit` de orientaci\u00f3n se reprodujeron con ambos m\u00f3dulos originales de HEAD ejecutados en memoria: mismos ocho fallos y seis casos que pasan. No se declara suite global verde. Pol\u00edtica compartida 1411 frente 1408 caracteres; pol\u00edtica de pagos 2795 frente 2787. Sin elevar l\u00edmites.\n- No nueva prueba negativa de documento en el chat real. El c\u00f3digo existente rechaza n\u00fameros distintos, pide corregir y deriva tras tres intentos completos fallidos; tipo declarado no equivale a cotejo del tipo en SIIE.\n- P25 conserva **22/32 operaciones y 2/8 cierres**; P26 conserva **0/8**. La evidencia del ensayo respalda el recorrido, sin aceptar la habilitaci\u00f3n general de Producci\u00f3n.\n\n## Publicaci\u00f3n y siguientes pasos\n\nC\u00f3digo `9b217fd7` y ajuste compacto `6439aae6acd0e8cee6c26344d8c089dba58cf174` publicados en trabajo y despliegue; main intacta. \u00daltimo despliegue Coolify `jp2298sytdimg3yby15ob0ex` Finished/Success; backend saludable **4 de diciembre a las 19:57:58 Bogot\u00e1** (`2026-12-05T00:57:58Z`) y rollout finalizado **19:58:04**. Las seis huellas de los m\u00f3dulos modificados se cotejaron en el contenedor activo con los archivos locales; sin leer configuraci\u00f3n, credenciales o base de datos. Una entrada parcial al terminal dio error de sintaxis sin ejecutar Python; el comando simple de s\u00f3lo lectura posterior confirm\u00f3 las seis huellas. No se modific\u00f3 el contenedor manualmente.\n\nLa elecci\u00f3n por n\u00fameros tiene validaci\u00f3n aislada; no se afirma aceptaci\u00f3n nativa de ese formato nuevo con una asignaci\u00f3n real. El PDF del ensayo anterior pertenece al c\u00f3digo ya desplegado antes de este cambio. No repetir inscripci\u00f3n, asignaci\u00f3n, emisi\u00f3n o env\u00edo para simular esa aceptaci\u00f3n. Las muestras enviadas al tel\u00e9fono son la versi\u00f3n larga anterior a la \u00faltima petici\u00f3n de acortar; el formato final qued\u00f3 comprobado en c\u00f3digo y pruebas, sin enviar otra muestra no solicitada.\n\nLa preparaci\u00f3n autom\u00e1tica de Test y sus escrituras permanecen temporalmente autorizadas durante el ensayo; recepci\u00f3n ON, pasarela y SIIE Producci\u00f3n OFF. `ignore_remote_clock` de Test permanece vigente. Apagar los permisos temporales al cierre expl\u00edcito del ensayo, sin alterar la excepci\u00f3n temporal permanente.\n",
       "_origin": "semantic",
       "id": "siie_preparation_0",
       "community": 32,
@@ -9595,7 +9595,7 @@
       "source_file": "artifacts/live/preicfes-payment-messages-20261204.json",
       "source_location": "Documento completo",
       "file_type": "document",
-      "rationale": "{\n  \"date_bogota\": \"2026-12-04\",\n  \"status\": \"native_existing_chat_webhook_financed_pdf_read_new_copy_pending_deployment\",\n  \"native_trial\": {\n    \"fresh_chat_before_test_registration\": true,\n    \"registration_submitted_once\": true,\n    \"webhook_received_bogota\": \"2026-12-04T19:29:16-05:00\",\n    \"identity_prompt_read_bogota\": \"2026-12-04T19:29:26-05:00\",\n    \"number_only_then_natural_document_type\": true,\n    \"payment_options_read_bogota\": \"2026-12-04T19:31:15-05:00\",\n    \"authentic_choice\": \"FINANCIADO\",\n    \"pdf_amount_cop\": 220000,\n    \"pdf_read_bogota\": \"2026-12-04T19:33:11-05:00\",\n    \"pdf_send_attempts\": 1,\n    \"pdf_attachments_visible\": 1,\n    \"manual_financial_buttons_used\": false,\n    \"human_payment_preview_messages_read\": 3,\n    \"human_options_preview_delivered\": true,\n    \"chat_restored_to_ai_after_previews\": true,\n    \"diagnostics_refresh_stale_until_reload\": true\n  },\n  \"new_copy\": {\n    \"compact_payment_blocks\": 2,\n    \"fixed_numbers\": {\"1\": \"CONTADO\", \"2\": \"FINANCIADO\"},\n    \"number_alias_requires_accepted_numbered_prompt_same_epoch\": true,\n    \"date_and_amount_source\": \"current_siie_quote\",\n    \"document_group_parts_outside_test\": 3,\n    \"pdf_attachments_per_group\": 1,\n    \"cash_only_at_bank\": true,\n    \"site_debit_credit_only\": true,\n    \"laser_printing\": true,\n    \"test_bank_followups_disabled\": true,\n    \"native_numbered_choice_acceptance_verified\": false\n  },\n  \"validation\": {\n    \"backend_passed\": 835,\n    \"backend_skipped\": 1,\n    \"ruff_e9_f\": true,\n    \"guidance_context_failures_reproduced_with_tracked_baseline\": 8,\n    \"guidance_other_passed\": 6,\n    \"shared_policy_chars_current_previous\": [1411, 1408],\n    \"payment_policy_chars_current_previous\": [2795, 2787],\n    \"global_suite_green\": false\n  },\n  \"acceptance_unchanged\": {\"P25_operations\": \"22/32\", \"P25_closures\": \"2/8\", \"P26\": \"0/8\"},\n  \"controls\": {\n    \"test_pilots_remain_open_until_explicit_completion\": true,\n    \"production_siie_enabled\": false,\n    \"payment_gateway_enabled\": false,\n    \"payments_performed\": 0,\n    \"moodle_calls\": 0,\n    \"permanent_test_clock_policy_unchanged\": true\n  },\n  \"private_references\": \"ignored_local_protocol_only\"\n}\n",
+      "rationale": "{\n  \"date_bogota\": \"2026-12-04\",\n  \"status\": \"native_existing_chat_webhook_financed_pdf_read_compact_copy_deployed_healthy\",\n  \"native_trial\": {\n    \"fresh_chat_before_test_registration\": true,\n    \"registration_submitted_once\": true,\n    \"webhook_received_bogota\": \"2026-12-04T19:29:16-05:00\",\n    \"identity_prompt_read_bogota\": \"2026-12-04T19:29:26-05:00\",\n    \"number_only_then_natural_document_type\": true,\n    \"payment_options_read_bogota\": \"2026-12-04T19:31:15-05:00\",\n    \"authentic_choice\": \"FINANCIADO\",\n    \"pdf_amount_cop\": 220000,\n    \"pdf_read_bogota\": \"2026-12-04T19:33:11-05:00\",\n    \"pdf_send_attempts\": 1,\n    \"pdf_attachments_visible\": 1,\n    \"manual_financial_buttons_used\": false,\n    \"binding_assignment_order_journal_http_200\": true,\n    \"human_payment_preview_messages_read\": 3,\n    \"human_options_preview_delivered\": true,\n    \"chat_restored_to_ai_after_previews\": true,\n    \"diagnostics_refresh_stale_until_reload\": true\n  },\n  \"new_copy\": {\n    \"compact_payment_blocks\": 2,\n    \"fixed_numbers\": {\n      \"1\": \"CONTADO\",\n      \"2\": \"FINANCIADO\"\n    },\n    \"number_alias_requires_accepted_numbered_prompt_same_epoch\": true,\n    \"date_and_amount_source\": \"current_siie_quote\",\n    \"document_group_parts_outside_test\": 3,\n    \"pdf_attachments_per_group\": 1,\n    \"cash_only_at_bank\": true,\n    \"site_debit_credit_only\": true,\n    \"laser_printing\": true,\n    \"test_bank_followups_disabled\": true,\n    \"native_numbered_choice_acceptance_verified\": false\n  },\n  \"validation\": {\n    \"backend_passed\": 835,\n    \"backend_skipped\": 1,\n    \"ruff_e9_f\": true,\n    \"guidance_context_failures_reproduced_with_tracked_baseline\": 8,\n    \"guidance_other_passed\": 6,\n    \"shared_policy_chars_current_previous\": [\n      1411,\n      1408\n    ],\n    \"payment_policy_chars_current_previous\": [\n      2795,\n      2787\n    ],\n    \"global_suite_green\": false\n  },\n  \"acceptance_unchanged\": {\n    \"P25_operations\": \"22/32\",\n    \"P25_closures\": \"2/8\",\n    \"P26\": \"0/8\"\n  },\n  \"controls\": {\n    \"test_pilots_remain_open_until_explicit_completion\": true,\n    \"production_siie_enabled\": false,\n    \"payment_gateway_enabled\": false,\n    \"payments_performed\": 0,\n    \"moodle_calls\": 0,\n    \"permanent_test_clock_policy_unchanged\": true\n  },\n  \"private_references\": \"ignored_local_protocol_only\",\n  \"deployment\": {\n    \"commit\": \"6439aae6acd0e8cee6c26344d8c089dba58cf174\",\n    \"backend_deployment\": \"jp2298sytdimg3yby15ob0ex\",\n    \"status\": \"Finished_Success_healthy\",\n    \"healthy_utc\": \"2026-12-05T00:57:58Z\",\n    \"rollout_utc\": \"2026-12-05T00:58:04Z\",\n    \"installed_module_hashes_matched\": {\n      \"siie_agent.py\": \"5c4c5c7a262ae307a0e7a69e51aa1df9121bc4af478a292eb314032c3fee09a2\",\n      \"siie_onboarding.py\": \"5a2c0fcdbf7f6d46ac1eba91b862778efa82b4fe350bcf1f70e52845949a6e25\",\n      \"reply_delivery.py\": \"a597e1d941b25a58b5a79948853a239c9e345b01da275bc643bb3e8ff101cdc9\",\n      \"whatsapp_gemini.py\": \"59d23a51ceeb97f0abdf7af99601b31990d2771bee5b54e944a7463346aa7bf6\",\n      \"financial_guidance.py\": \"543ff1e6ca4becd371ff4911469dfa436935eccb5c694ee35e7887ed6757a78f\",\n      \"cbn_profile.py\": \"5c41949774baa3f9819fa6243130d88d313eb55ee46063c493fd422eff8e606d\"\n    }\n  }\n}\n",
       "_origin": "semantic",
       "id": "siie_preparation_1",
       "community": 33,

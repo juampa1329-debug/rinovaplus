@@ -1,6 +1,6 @@
 {
   "date_bogota": "2026-12-04",
-  "status": "native_existing_chat_webhook_financed_pdf_read_new_copy_pending_deployment",
+  "status": "native_existing_chat_webhook_financed_pdf_read_compact_copy_deployed_healthy",
   "native_trial": {
     "fresh_chat_before_test_registration": true,
     "registration_submitted_once": true,
@@ -14,6 +14,7 @@
     "pdf_send_attempts": 1,
     "pdf_attachments_visible": 1,
     "manual_financial_buttons_used": false,
+    "binding_assignment_order_journal_http_200": true,
     "human_payment_preview_messages_read": 3,
     "human_options_preview_delivered": true,
     "chat_restored_to_ai_after_previews": true,
@@ -21,7 +22,10 @@
   },
   "new_copy": {
     "compact_payment_blocks": 2,
-    "fixed_numbers": {"1": "CONTADO", "2": "FINANCIADO"},
+    "fixed_numbers": {
+      "1": "CONTADO",
+      "2": "FINANCIADO"
+    },
     "number_alias_requires_accepted_numbered_prompt_same_epoch": true,
     "date_and_amount_source": "current_siie_quote",
     "document_group_parts_outside_test": 3,
@@ -38,11 +42,21 @@
     "ruff_e9_f": true,
     "guidance_context_failures_reproduced_with_tracked_baseline": 8,
     "guidance_other_passed": 6,
-    "shared_policy_chars_current_previous": [1411, 1408],
-    "payment_policy_chars_current_previous": [2795, 2787],
+    "shared_policy_chars_current_previous": [
+      1411,
+      1408
+    ],
+    "payment_policy_chars_current_previous": [
+      2795,
+      2787
+    ],
     "global_suite_green": false
   },
-  "acceptance_unchanged": {"P25_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
+  "acceptance_unchanged": {
+    "P25_operations": "22/32",
+    "P25_closures": "2/8",
+    "P26": "0/8"
+  },
   "controls": {
     "test_pilots_remain_open_until_explicit_completion": true,
     "production_siie_enabled": false,
@@ -51,5 +65,20 @@
     "moodle_calls": 0,
     "permanent_test_clock_policy_unchanged": true
   },
-  "private_references": "ignored_local_protocol_only"
+  "private_references": "ignored_local_protocol_only",
+  "deployment": {
+    "commit": "6439aae6acd0e8cee6c26344d8c089dba58cf174",
+    "backend_deployment": "jp2298sytdimg3yby15ob0ex",
+    "status": "Finished_Success_healthy",
+    "healthy_utc": "2026-12-05T00:57:58Z",
+    "rollout_utc": "2026-12-05T00:58:04Z",
+    "installed_module_hashes_matched": {
+      "siie_agent.py": "5c4c5c7a262ae307a0e7a69e51aa1df9121bc4af478a292eb314032c3fee09a2",
+      "siie_onboarding.py": "5a2c0fcdbf7f6d46ac1eba91b862778efa82b4fe350bcf1f70e52845949a6e25",
+      "reply_delivery.py": "a597e1d941b25a58b5a79948853a239c9e345b01da275bc643bb3e8ff101cdc9",
+      "whatsapp_gemini.py": "59d23a51ceeb97f0abdf7af99601b31990d2771bee5b54e944a7463346aa7bf6",
+      "financial_guidance.py": "543ff1e6ca4becd371ff4911469dfa436935eccb5c694ee35e7887ed6757a78f",
+      "cbn_profile.py": "5c41949774baa3f9819fa6243130d88d313eb55ee46063c493fd422eff8e606d"
+    }
+  }
 }
