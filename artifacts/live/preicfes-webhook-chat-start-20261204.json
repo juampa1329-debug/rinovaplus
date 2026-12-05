@@ -1,5 +1,5 @@
 {
-  "status": "local_validation_passed_native_rollout_pending",
+  "status": "deployed_healthy_two_test_pilots_open",
   "date_bogota": "2026-12-04",
   "scope": "two_fictitious_preicfes_test_registrations",
   "registrations_submitted_once": 2,
@@ -36,6 +36,28 @@
     "no_financial_operation_replay": true,
     "no_type_inferred_from_document_number": true
   },
-  "acceptance_unchanged": {"P25_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
-  "private_references": "ignored_local_protocol_only"
+  "acceptance_unchanged": {
+    "P25_operations": "22/32",
+    "P25_closures": "2/8",
+    "P26": "0/8"
+  },
+  "private_references": "ignored_local_protocol_only",
+  "deployment": {
+    "commit": "65f7bcc34a86da39a09049f2d863b02a785385cf",
+    "backend_deployment": "e4n7bu3jaob1y2xgc2coxsu8",
+    "status": "Finished_Success_healthy",
+    "healthy_utc": "2026-12-05T00:01:44Z",
+    "rollout_utc": "2026-12-05T00:01:50Z",
+    "installed_onboarding_sha256": "87b7bebd30b0c2e3b804e0e4dbbc05f01c0a80ad34ef8b85a0e117a85151b2d7"
+  },
+  "native_observations": {
+    "support_new_chat_different_from_retired": true,
+    "support_ai_open": true,
+    "support_identity_and_options_read": true,
+    "support_processed_before_new_backend_rollout": true,
+    "steven_no_new_chat_at_last_search": true,
+    "natural_first_message_acceptance_pending": true,
+    "extra_preparation_review_visible_not_diagnosed": true,
+    "diagnostic_settings_probe_rejected_before_database_access": true
+  }
 }

@@ -1,6 +1,6 @@
 # PRE-ICFES: inicio desde webhook y primer mensaje de WhatsApp
 
-Estado: corrección y validación locales aprobadas; publicación y aceptación nativa pendientes. Dos inscripciones ficticias nuevas recibidas en Test; no repetir formularios ni operaciones previas. El titular pidió conservar ambos chats hasta indicar **«test finalizado»**.
+Estado: **código publicado y backend saludable; los dos pilotos continúan abiertos**. La aceptación nativa del primer mensaje natural sigue pendiente. Dos inscripciones ficticias nuevas recibidas en Test; no repetir formularios ni operaciones previas. El titular pidió conservar ambos chats hasta indicar **«test finalizado»**.
 
 ## Causa y comportamiento
 
@@ -34,4 +34,15 @@ La preparación y las escrituras de Test se habilitaron con autorización puntua
 
 ## Publicación y comprobación nativa
 
-Pendientes al preparar este informe: publicar código, comprobar backend e interfaz nuevos y una entrada real desde cada teléfono. Conservar las dos inscripciones/webhooks existentes y sus documentos ficticios, sin reinscribir para probar la corrección. Verificar desafío único, número solo seguido del tipo, opciones y elección expresa antes del PDF; no usar botones financieros manuales para acreditar automatización.
+Código `65f7bcc34a86da39a09049f2d863b02a785385cf` publicado en las ramas de trabajo y despliegue, main conservada. Coolify `e4n7bu3jaob1y2xgc2coxsu8` Finished/Success, backend saludable el **4 de diciembre a las 19:01:44 Bogotá** (`2026-12-05T00:01:44Z`), rollout terminado19:01:50. Huella del módulo instalado cotejada con el archivo local: `87b7bebd30b0c2e3b804e0e4dbbc05f01c0a80ad34ef8b85a0e117a85151b2d7`. Interfaz recargada y política Test Habilitada, recepción y envíos revisados habilitados, pasarela desactivada, comprobados en la UI después del rollout. No se guardaron cambios adicionales de permisos. Falta la aceptación nativa del primer mensaje natural. Conservar las dos inscripciones/webhooks existentes y sus documentos ficticios, sin reinscribir para probar la corrección. Verificar desafío único, número solo seguido del tipo, opciones y elección expresa antes del PDF; no usar botones financieros manuales para acreditar automatización.
+
+
+## Continuación observada y límites pendientes
+
+Durante el despliegue, uno de los teléfonos abrió una conversación nueva, distinta de la retirada, y declaró su documento ficticio completo. El backend anterior pidió el tipo; tras su respuesta auténtica, entregó las opciones de pago con Leído. Se comprobó Abierta/IA y ausencia de las conversaciones anteriores en ese hilo. Esto acredita la continuación por documento y un vínculo preparado automáticamente, **no** el nuevo caso de primer saludo natural: se procesó antes del rollout. No se repitió la identidad ni se envió una respuesta manual para simular avance. Sigue pendiente la elección de plan y su PDF nuevo.
+
+La pregunta de tipo fue redundante después de una declaración que ya incluía CC; conserva el desafío posterior de la implementación previa y no se afirma resuelta esa experiencia. Para una entrada de sólo número se mantienen la pregunta y el cotejo de las dos entradas. El segundo número no tenía chat nuevo en la última búsqueda; se solicitó un único «Hola» para comprobar que el código nuevo retome el evento existente sin exigir palabras específicas ni otro formulario.
+
+La lista de preparación también mostró otra revisión del segundo evento; no se atribuye una causa sin su código. Un intento diagnóstico independiente de construir Settings con la ruta genérica fue rechazado por la guarda de destino SQL **antes de abrir una transacción o consultar datos**. No se alteró configuración ni se intentó saltar esa guarda. Se cotejó el archivo instalado con un comando puro sin Settings ni acceso a base de datos. Los recibos originales y los estados anteriores se conservan.
+
+Los dos chats/trámites se mantienen disponibles para la prueba hasta «test finalizado». No hay en este corte un nuevo PDF, emisión, asignación o pago acreditados. La preparación y las escrituras temporales siguen autorizadas para Test durante el ensayo; Producción y pasarela permanecen desactivadas. No se amplían las aceptaciones P25/P26 por esta observación parcial.

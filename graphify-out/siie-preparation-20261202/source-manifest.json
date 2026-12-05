@@ -28,8 +28,8 @@
       "kind": "semantic"
     },
     "artifacts/live/preicfes-webhook-chat-start-20261204.json": {
-      "sha256": "7098a21d1558cd363d69d6ce3cbc414fac1a6a2ddd3e7f77c2ba8ae68ddfb3be",
-      "lines": 41,
+      "sha256": "e70e7129051f1aa4ab2a830023b3fb42b300c30993468eb7225308e2541d742d",
+      "lines": 63,
       "kind": "semantic"
     },
     "artifacts/live/prices-agent-attention-20261204.json": {
@@ -273,8 +273,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md": {
-      "sha256": "ce7e9f33f32257621c8b0187211df176d813fba8f83caafe5decddaba1c5eb9e",
-      "lines": 37,
+      "sha256": "dd54980d0b07087cc5e52b76de7ee032527822c3cb6c5a5bcdb0918ac9aff39e",
+      "lines": 48,
       "kind": "semantic"
     },
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md": {
@@ -303,7 +303,7 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "c34544386facbccafe0f3787230881fea856646f9b79a7aefc83a0a354e001fb",
+      "sha256": "b7a9f44b055a82762c8c89a6d9c9c45aa69fe6c741e78f80b0bc106ce161fa7f",
       "lines": 285,
       "kind": "build_input"
     },
@@ -415,7 +415,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "d86c2778e8b878c134f31083f5fb6773bed3a69fa448e2e72c933bc39d1ccdc2",
+  "input_fingerprint": "e49758398f2b7464af4d01777f070dee4780be6a39b61b4198f5e2614ca50d80",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -552,12 +552,12 @@
       ]
     }
   ],
-  "graph_sha256": "36d50172b61e3b03c71027dc5147252d8031f963053d1128a1288b9556f3d199",
+  "graph_sha256": "7c6813218b8781c75fc87f5fa99d51739e68bcc175815d68af63a917cb83201f",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "af4e8dc81719de6a3790cb84e225d1505caf6c751212b3ae0fd1076a11b0f9cf"
+  "query_sha256": "7d7c519d1beedd2160d20cf7e27b0fb7fddb6413e5e192b9f24d9bf67a09c00a"
 }
