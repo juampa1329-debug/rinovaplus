@@ -251,9 +251,10 @@ export function ProspectExcel({
           />
           <h3>3. Relaciona las columnas con la ficha</h3>
           <p>
-            Nombre y teléfono son obligatorios. El programa puede venir de una
-            columna o indicarse para todo el grupo. Sólo se usan las columnas
-            que elijas.
+            Relaciona las columnas de nombre y teléfono. Si una persona no tiene
+            nombre, puede pasar con teléfono válido y recibirá un saludo general.
+            El programa puede venir de una columna o indicarse para todo el
+            grupo. Sólo se usan las columnas que elijas.
           </p>
           <div
             style={{
