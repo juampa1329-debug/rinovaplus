@@ -606,6 +606,28 @@ function open(page = "clients", actions = session.actions) {
   };
 }
 
+it("shows SIIE Test receipts and filters preinscritos from CRM", async () => {
+  const baseFetch = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    const path = String(input);
+    if (path.includes("/siie-registration/applicant-webhook?"))
+      return response({
+        items: [{ applicant_id: 412, period_id: 128, offer_id: 1234, event_id: "fixture-event" }],
+        test_active: true,
+        token_configured: true,
+        has_more: false,
+      });
+    return baseFetch(input, init);
+  });
+  open();
+  fireEvent.click(await screen.findByRole("button", { name: "Preinscritos SIIE" }));
+  expect(await screen.findByText("Aspirante 412")).toBeVisible();
+  await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([path]) =>
+    String(path).includes("/workspace/clients?") && String(path).includes("contactOrigin=siie") &&
+    String(path).includes("academicState=pre_registered"))).toBe(true));
+  expect(screen.getByRole("combobox", { name: "Clasificación de SIIE" })).toBeDisabled();
+});
+
 it("starts the message read while the contact detail is still pending, without enabling writes", async () => {
   const original = vi.mocked(fetch).getMockImplementation()!;
   let release!: () => void;

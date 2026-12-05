@@ -43,6 +43,7 @@ import { InboxSuggestion } from "./InboxSuggestion";
 import { MetaAutomationHelp } from "./MetaAutomationHelp";
 import { MetaHistorySync } from "./MetaHistorySync";
 import { ProspectImport } from "./ProspectImport";
+import { SiieApplicantReceipts } from "./SiieApplicantReceipts";
 import { MasterclassInterests } from "./MasterclassInterests";
 import {
   ChannelLabel,
@@ -700,6 +701,7 @@ function WorkspaceView({
     [tab, setTab] = useState("contacts"),
     [showContact, setShowContact] = useState(true),
     [creating, setCreating] = useState(false);
+  const siieProspects = page === "clients" && tab === "siie-prospects";
   const [workspaceSession] = useWorkspaceState("institutional");
   const drafts = workspaceSession.contacts,
     messages = workspaceSession.messages;
@@ -721,8 +723,8 @@ function WorkspaceView({
           city,
           contactType: type,
           program,
-          contactOrigin,
-          academicState,
+          contactOrigin: siieProspects ? "siie" : contactOrigin,
+          academicState: siieProspects ? "pre_registered" : academicState,
         }),
   });
   const list = useRead<Page>(
@@ -777,6 +779,7 @@ function WorkspaceView({
   const directory = { value: { items: [] as { id: string; name: string }[] } };
   const filterKey = JSON.stringify([
     page,
+    siieProspects,
     q,
     stage,
     tag,
@@ -817,6 +820,13 @@ function WorkspaceView({
   );
   if (!canRead)
     return <Notice>Tu rol no permite consultar este apartado.</Notice>;
+  const showSiieProspects = () => {
+    setTab("siie-prospects");
+    setSelected("");
+    setCreating(false);
+    setOffset(0);
+    setAnchor("");
+  };
   return (
     <div className={`p3-workspace${inbox ? " institutional-inbox" : ""}`}>
       {page === "clients" && (
@@ -827,6 +837,13 @@ function WorkspaceView({
             aria-pressed={tab === "contacts"}
           >
             Contactos
+          </Button>
+          <Button
+            variant="quiet"
+            onClick={showSiieProspects}
+            aria-pressed={siieProspects}
+          >
+            Preinscritos SIIE
           </Button>
           <Button
             variant="quiet"
@@ -859,10 +876,11 @@ function WorkspaceView({
         />
       ) : (
         <>
-          {page === "clients" && <ProspectImport changed={changed} />}
-          {page === "clients" && <DeletedContacts changed={changed} />}
-          {page === "clients" && <MasterclassInterests changed={changed} />}
-          {page === "clients" && <CommercialFollowupReview changed={changed} />}
+          {siieProspects && <SiieApplicantReceipts autoLoad />}
+          {page === "clients" && !siieProspects && <ProspectImport changed={changed} />}
+          {page === "clients" && !siieProspects && <DeletedContacts changed={changed} />}
+          {page === "clients" && !siieProspects && <MasterclassInterests changed={changed} />}
+          {page === "clients" && !siieProspects && <CommercialFollowupReview changed={changed} />}
           {!inbox && (
             <section
               className="panel p3-filters"
@@ -915,7 +933,8 @@ function WorkspaceView({
               <SelectField
                 id="p3-origin"
                 label="Origen del contacto"
-                value={contactOrigin}
+                disabled={siieProspects}
+                value={siieProspects ? "siie" : contactOrigin}
                 options={[
                   { value: "", label: "Todos los orígenes" },
                   { value: "siie", label: "SIIE · Webhook" },
@@ -931,7 +950,8 @@ function WorkspaceView({
               <SelectField
                 id="p3-academic-state"
                 label="Clasificación de SIIE"
-                value={academicState}
+                disabled={siieProspects}
+                value={siieProspects ? "pre_registered" : academicState}
                 options={[
                   { value: "", label: "Todas" },
                   { value: "pre_registered", label: "Preinscritos" },
@@ -952,7 +972,7 @@ function WorkspaceView({
               >
                 Actualizar listado
               </Button>
-              {session.actions.includes("crm.write") && (
+              {!siieProspects && session.actions.includes("crm.write") && (
                 <Button
                   disabled={
                     !cfg.ready ||
