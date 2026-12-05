@@ -16,7 +16,7 @@ from app.institutional import siie_environment, siie_records as records
 from app.institutional.channel_ingress import strict_json
 from app.institutional.crypto import canonical
 from app.institutional.db import audit, bound_hash, institution
-from app.institutional.siie_webhook import BEARER_PATTERN, TOKEN_PATTERN, Positive
+from app.institutional.siie_webhook import Positive
 from app.institutional.store import transaction
 
 PATH = "/hooks/siie/aspirantes/v1"
@@ -24,6 +24,8 @@ API = "/api/institution/siie-registration/applicant-webhook"
 TOKEN_ENV = "SIIE_APPLICANTS_WEBHOOK_TOKEN"
 TEST_BASE = "https://siieplus.online/SIIEWebPlusTest/"
 MAX_BODY = 16_384
+TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{29,512}")
+BEARER_PATTERN = re.compile(r"(?i:Bearer) (" + TOKEN_PATTERN.pattern + r")")
 LOG = logging.getLogger(__name__)
 
 Name = Annotated[str, Field(min_length=1, max_length=100, pattern=r"\S")]
@@ -48,7 +50,7 @@ class Applicant(BaseModel):
     Id_DocAspirante: Annotated[str, Field(min_length=1, max_length=16, pattern=r"\S")]
     TipoId: Annotated[int, Field(gt=0, le=255)]
     NombreAspirante: Name
-    PrimerApellido: Name
+    PrimerApellido: OptionalText
     SegundoApellido: OptionalText
     Telefono: OptionalText
     Celular: OptionalText
@@ -121,9 +123,15 @@ def parse(raw):
     raise HTTPException(422, "siie_applicant_webhook_invalid_event") from None
 
 
+def without_empty_values(data):
+    return {field: None if value == "" else value for field, value in data.items()}
+
+
 def store(settings, event):
-    data = event.data.model_dump()
+    data = without_empty_values(event.data.model_dump())
     link_ref = applicant_ref(settings, event.data.Id_Aspirante)
+    # Preserve the original event values in the receipt fingerprint, including
+    # for retries of events accepted before empty values were stored as null.
     digest = bound_hash(
         settings, event.model_dump(), "siie_applicant_webhook_event"
     ).hex()
@@ -134,7 +142,9 @@ def store(settings, event):
                 raise HTTPException(409, "siie_applicant_webhook_event_conflict")
         else:
             link = records.get(c, settings, "al", link_ref)
-            if link and canonical(link["private"]["data"]) != canonical(data):
+            if link and canonical(
+                without_empty_values(link["private"]["data"])
+            ) != canonical(data):
                 raise HTTPException(409, "siie_applicant_webhook_reference_conflict")
             if not link:
                 records.put(
@@ -234,4 +244,8 @@ def install(app, settings):
             link = records.get(c, settings, "al", applicant_ref(settings, applicant_id))
             if not link:
                 raise HTTPException(404, "siie_applicant_webhook_record_not_found")
-            return {**link["metadata"], **link["private"]}
+            return {
+                **link["metadata"],
+                **link["private"],
+                "data": without_empty_values(link["private"]["data"]),
+            }

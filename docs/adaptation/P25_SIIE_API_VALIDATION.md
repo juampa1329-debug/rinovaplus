@@ -119,9 +119,9 @@ El 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta f
 
 ### Webhook de aspirantes en Test
 
-**Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda el valor sin el prefijo `Bearer`, con Build time desactivado, y vuelve a desplegar el backend. Usa un token aleatorio de al menos 32 caracteres, con letras ASCII, números, guion o guion bajo. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.
+**Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda únicamente el valor, con Build time desactivado, y vuelve a desplegar el backend. Este receptor acepta de 29 a 512 caracteres de letras ASCII, números, guion o guion bajo y compara el secreto exacto. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.
 
-SIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_Aspirante` el mismo ID que devuelve `AspiranteRegistro.aspx` como `data.idAspirante`, o el ID de la fila insertada cuando el alta entra por el formulario. `FechaRegistro` la asigna SIIE y se omite del cuerpo. `occurred_at` marca el momento del evento y lleva una zona horaria explícita. El documento y los teléfonos viajan como texto para conservar ceros iniciales. `SegundoApellido`, `Telefono`, `Celular` y `Mail` pueden ser `null`. `Cnfrmdo` e `Interna` conservan su valor JSON nativo.
+SIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_Aspirante` el mismo ID que devuelve `AspiranteRegistro.aspx` como `data.idAspirante`, o el ID de la fila insertada cuando el alta entra por el formulario. `FechaRegistro` la asigna SIIE y se omite del cuerpo. `occurred_at` marca el momento del evento y lleva una zona horaria explícita. El documento y los teléfonos viajan como texto para conservar ceros iniciales. Los 13 campos permanecen en el objeto. `PrimerApellido`, `SegundoApellido`, `Telefono`, `Celular`, `Mail`, `Cnfrmdo` e `Interna` aceptan `null` o `""` cuando falte el dato. RinovaPlus conserva ambas formas como dato ausente, y conserva el tipo JSON de los demás valores.
 
 ```json
 {
@@ -135,8 +135,8 @@ SIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_As
     "Id_DocAspirante": "0000000451",
     "TipoId": 1,
     "NombreAspirante": "PRUEBA RINOVA",
-    "PrimerApellido": "NO MATRICULAR",
-    "SegundoApellido": null,
+    "PrimerApellido": "",
+    "SegundoApellido": "NO MATRICULAR",
     "Telefono": null,
     "Celular": null,
     "Mail": "aspirante@example.invalid",

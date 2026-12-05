@@ -144,14 +144,15 @@ def memory(monkeypatch, settings):
     return data, active, cfg
 
 
-def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(settings, memory, monkeypatch, caplog):
+@pytest.mark.parametrize("token_size", [29, 38])
+def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(settings, memory, monkeypatch, caplog, token_size):
     rows, active, _ = memory
     monkeypatch.setattr(intake, "transaction", registration.transaction)
     monkeypatch.setattr(intake, "audit", lambda *a, **kw: None)
     monkeypatch.setenv("SIIE_API_HOSTS", "siieplus.online")
     monkeypatch.setenv("SIIE_BASE_URL", intake.TEST_BASE)
     monkeypatch.delenv(intake.TOKEN_ENV, raising=False)
-    token = "test-dedicated-applicant-bearer-012345678"
+    token = "a" * token_size
     headers = {"Authorization": f"Bearer {token}"}
     app = FastAPI()
     intake.install(app, settings)
@@ -162,14 +163,17 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
         "occurred_at": "2026-12-05T10:00:00.1234567-05:00",
         "data": {
             "Id_Aspirante": 451, "Id_DocAspirante": "0000000451", "TipoId": 1,
-            "NombreAspirante": "PRIVATE SYNTHETIC", "PrimerApellido": "TEST", "SegundoApellido": None,
-            "Telefono": "06050000000", "Celular": None, "Mail": "", "Id_PrgOfrecido": 123,
+            "NombreAspirante": "PRIVATE SYNTHETIC", "PrimerApellido": "", "SegundoApellido": None,
+            "Telefono": "06050000000", "Celular": "", "Mail": "", "Id_PrgOfrecido": 123,
             "Id_Periodo": 129, "Cnfrmdo": 0, "Interna": "0",
         },
     }
     assert client.post(intake.PATH, headers=headers, json=event).status_code == 503
+    monkeypatch.setenv(intake.TOKEN_ENV, "a" * 28)
+    assert client.post(intake.PATH, headers=headers, json=event).status_code == 503
     monkeypatch.setenv(intake.TOKEN_ENV, token)
     assert client.post(intake.PATH, json=event).status_code == 403
+    assert client.post(intake.PATH, headers={"Authorization": f"Bearer {token[:-1]}A"}, json=event).status_code == 403
     assert client.post(intake.PATH, headers=[("authorization", headers["Authorization"])] * 2, json=event).status_code == 403
     assert client.post(intake.PATH + "?token=forbidden", headers=headers, json=event).status_code == 403
     api_key = registration.source.siie_api.credential()[0]
@@ -180,6 +184,8 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
         {**event, "environment": "production"},
         {**event, "event_type": "registration.created"},
         {**event, "occurred_at": "2026-12-05T10:00:00"},
+        {**event, "data": {**event["data"], "NombreAspirante": ""}},
+        {**event, "data": {**event["data"], "PrimerApellido": 123}},
         {**event, "data": {**event["data"], "Id_Aspirante": "451"}},
         {**event, "data": {**event["data"], "FechaRegistro": "PRIVATE-EXTRA"}},
         {**event, "data": {**event["data"], "PRIVATE-EXTRA": 1}},
@@ -207,7 +213,21 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
 
     found = client.get(intake.API, params={"applicant_id": 451}).json()["items"]
     assert found == [{"applicant_id": 451, "offer_id": 123, "period_id": 129, "event_id": event["event_id"]}]
-    assert client.get(intake.API + "/451").json()["data"] == event["data"]
+    stored = {**event["data"], "PrimerApellido": None, "Celular": None, "Mail": None}
+    link_key = ("al", intake.applicant_ref(settings, 451))
+    assert rows[link_key]["private"]["data"] == stored
+    received_data = client.get(intake.API + "/451").json()["data"]
+    assert received_data == stored
+    assert type(received_data["Cnfrmdo"]) is int and type(received_data["Interna"]) is str
+    assert intake.without_empty_values({"Interna": "", "Cnfrmdo": False}) == {"Interna": None, "Cnfrmdo": False}
+    # Previously stored optional empty strings remain equivalent to absent
+    # values when verifying a later event, and existing receipts still replay.
+    rows[link_key]["private"]["data"]["Mail"] = ""
+    assert client.get(intake.API + "/451").json()["data"] == stored
+    assert client.post(intake.PATH, headers=headers, json=event).json()["duplicate"] is True
+    replay = {**event, "event_id": str(uuid4()), "data": stored}
+    assert client.post(intake.PATH, headers=headers, json=replay).status_code == 200
+    assert len([kind for kind, _ in rows if kind == "al"]) == 1
     assert client.get(intake.API, params={"applicant_id": 452}).json()["items"] == []
     assert core_permission(intake.API, "GET") == ("crm.read", "admissions")
     assert core_permission(intake.API + "/451", "GET") == ("crm.write", "admissions")
