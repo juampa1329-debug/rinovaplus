@@ -50,6 +50,24 @@ const draft = {
   },
 };
 
+it("finds a Test webhook applicant by the same native ID as SIIE", async () => {
+  const previous = mock.call.getMockImplementation()!;
+  const row = { applicant_id: 451, period_id: 129, offer_id: 123, event_id: "fixture-event" };
+  mock.call.mockImplementation(async (path: string, ...args: unknown[]) => {
+    if (path.endsWith("/applicant-webhook/451"))
+      return { ...row, data: { Id_Aspirante: 451, Id_DocAspirante: "0000000451" } };
+    if (path.includes("/applicant-webhook?"))
+      return { test_active: true, token_configured: true, items: path.endsWith("&applicant_id=451") ? [row] : [], has_more: false };
+    return previous(path, ...args);
+  });
+  render(<SiieRegistration />);
+  fireEvent.click(await screen.findByRole("button", { name: "Consultar aspirantes recibidos" }));
+  fireEvent.change(await screen.findByRole("textbox", { name: "ID del aspirante en SIIE" }), { target: { value: "451" } });
+  fireEvent.click(screen.getByRole("button", { name: "Buscar aspirante recibido" }));
+  fireEvent.click(await screen.findByRole("button", { name: /Aspirante 451.*Período 129/ }));
+  await screen.findByText("0000000451");
+});
+
 it("shows an old environment draft without consulting new catalogs or enabling edits", async () => {
   mock.mode = "draft";
   const original = mock.call.getMockImplementation()!;

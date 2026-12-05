@@ -495,8 +495,10 @@ def install(app, settings):
     service = Registration(settings)
     from app.institutional.siie_preicfes import install as install_finance
     from app.institutional.siie_followups import install as install_followups
+    from app.institutional.siie_applicant_webhook import install as install_applicant_webhook
     install_finance(app, settings)
     install_followups(app, settings)
+    install_applicant_webhook(app, settings)
 
     @app.get(PREFIX + "/status")
     def status():

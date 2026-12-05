@@ -113,9 +113,44 @@ En **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período c
 
 - SIIE registra `CRMRINOVAPLUS` como usuario nativo de `ACSeguimiento` en las ramas de alta y actualización de `dbo.CRMAdmisionesSUDI`. RinovaPlus envía el ID y nombre del asesor autenticado en `autorCrmId` y `autorCrmNombre`. El historial permite verificar ambos orígenes por separado.
 - RinovaPlus conserva un comprobante por operación. Un reintento usa el mismo método, destino y cuerpo. La edición conserva el ID del seguimiento, usa la revisión consultada y crea una nueva operación. Ante un conflicto se vuelve a consultar el historial y se resuelve la diferencia antes de editar.
-- El webhook nuevo de aspirantes descrito en la guía de SIIE queda pendiente de acordar el esquema, la autenticación, el entorno, la identidad del evento y el acuse. El alta y los seguimientos de esta prueba usan las rutas de admisiones de la API existente.
+- El alta manual y los seguimientos usan las rutas de admisiones de la API de SIIE. RinovaPlus conserva en el comprobante del alta manual `data.idAspirante`, `data.idOferta` y `data.idPeriodo` cuando SIIE confirma la operación.
 
 El 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta ficticia en PRE-ICFES G1, período 2027-A. La búsqueda de SIIE devolvió la misma ficha con historial vacío. El seguimiento `54499` obtuvo HTTP 201 y revisión 1. La actualización cambió la observación y la fecha de contacto sobre el mismo ID con HTTP 200 y revisión 2. Al volver a consultar el historial figuraba una sola fila, con `CRMRINOVAPLUS` y el asesor por separado. El reintento byte a byte, el plazo de espera, el conflicto con una operación pendiente y el bloqueo fuera de Test se comprobaron con un simulador local. No se ejercitaron todos los negativos de la guía contra el proveedor. La prueba no creó una matrícula, un volante ni un pago.
+
+### Webhook de aspirantes en Test
+
+**Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda el valor sin el prefijo `Bearer`, con Build time desactivado, y vuelve a desplegar el backend. Usa un token aleatorio de al menos 32 caracteres, con letras ASCII, números, guion o guion bajo. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.
+
+SIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_Aspirante` el mismo ID que devuelve `AspiranteRegistro.aspx` como `data.idAspirante`, o el ID de la fila insertada cuando el alta entra por el formulario. `FechaRegistro` la asigna SIIE y se omite del cuerpo. `occurred_at` marca el momento del evento y lleva una zona horaria explícita. El documento y los teléfonos viajan como texto para conservar ceros iniciales. `SegundoApellido`, `Telefono`, `Celular` y `Mail` pueden ser `null`. `Cnfrmdo` e `Interna` conservan su valor JSON nativo.
+
+```json
+{
+  "schema_version": "siie-aspirantes-v1",
+  "event_type": "applicant.created",
+  "environment": "test",
+  "event_id": "b6fc55d5-5a5b-47cb-b42c-2864e4083678",
+  "occurred_at": "2026-12-05T15:00:00Z",
+  "data": {
+    "Id_Aspirante": 451,
+    "Id_DocAspirante": "0000000451",
+    "TipoId": 1,
+    "NombreAspirante": "PRUEBA RINOVA",
+    "PrimerApellido": "NO MATRICULAR",
+    "SegundoApellido": null,
+    "Telefono": null,
+    "Celular": null,
+    "Mail": "aspirante@example.invalid",
+    "Id_PrgOfrecido": 123,
+    "Cnfrmdo": 0,
+    "Id_Periodo": 129,
+    "Interna": 0
+  }
+}
+```
+
+Cambia los datos del ejemplo por los del alta ficticia de Test. Tras confirmar la transacción, RinovaPlus devuelve HTTP 200 con `received`, `event_id`, `idAspirante` y `duplicate`. Un reintento conserva cuerpo y `event_id` y devuelve `duplicate: true`. Un evento modificado con el mismo ID, o un alta con datos distintos sobre el mismo aspirante, devuelve 409. Ante timeout, 429 o 5xx reintenta con espera progresiva y respeta `Retry-After`. Comparte únicamente el `event_id`, el ID del aspirante, la hora y el código HTTP para conciliar el ensayo.
+
+En **Admisiones → Inscripción y webhook → Aspirantes recibidos · SIIE Test**, consulta y busca por el ID nativo para verificar el vínculo, el período y la oferta. El panel almacena el alta en una bandeja de pruebas de Admisiones. Una reentrega no crea otra ficha ni dispara una creación en SIIE, una inscripción o mensajería. La recepción real desde el formulario queda por verificar con el emisor de Johnny.
 
 ## Criterios de cierre de P25
 

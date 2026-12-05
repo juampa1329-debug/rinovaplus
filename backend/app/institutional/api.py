@@ -38,7 +38,7 @@ def core_permission(path, method):
     if path.startswith("/api/institution/siie-registration"):
         if path.endswith("/configuration"):
             return "settings.webhooks.write", "admissions"
-        if any(part in path for part in ("/records/sd/", "/records/sw/", "/records/se/", "/drafts/")):
+        if any(part in path for part in ("/records/sd/", "/records/sw/", "/records/se/", "/drafts/", "/applicant-webhook/")):
             # Complete forms include health and third-party family data. A
             # read-only CRM viewer may see list metadata, not private dossiers.
             return "crm.write", "admissions"

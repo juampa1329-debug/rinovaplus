@@ -10,6 +10,7 @@ import { useInstitution, useTask } from "./api";
 import "./siieRegistration.css";
 import { SiieGeography, type GeographySelection } from "./SiieGeography";
 import { SiieWebhookReadiness, SiieWebhookReceipts } from "./SiieWebhookPanel";
+import { SiieApplicantReceipts } from "./SiieApplicantReceipts";
 
 type Values = Record<string, unknown>;
 type Choice = { value: string | number; label: string };
@@ -733,6 +734,14 @@ export function SiieRegistration() {
                     {selected.context.schedule} ·{" "}
                     {states[selected.state] ?? selected.state}
                   </p>
+                  {selected.kind === "applicant" &&
+                    result?.state === "confirmed" &&
+                    result.data?.idAspirante != null && (
+                      <p>
+                        ID del aspirante en SIIE{" "}
+                        {String(result.data.idAspirante)}
+                      </p>
+                    )}
                   {result &&
                     !["draft", "rejected", "confirmed"].includes(
                       result.state,
@@ -1163,6 +1172,7 @@ export function SiieRegistration() {
               )}
             </div>
           </div>
+          <SiieApplicantReceipts />
           <SiieWebhookReceipts refreshKey={refreshKey} />
         </>
       )}

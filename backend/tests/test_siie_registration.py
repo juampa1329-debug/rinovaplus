@@ -17,6 +17,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
 from app.institutional import siie_forms as forms
+from app.institutional import siie_applicant_webhook as intake
 from app.institutional import siie_followups as followups
 from app.institutional import siie_records as records
 from app.institutional import siie_registration as registration
@@ -141,6 +142,79 @@ def memory(monkeypatch, settings):
     monkeypatch.setattr(registration, "config", lambda *a: cfg)
     monkeypatch.setattr(hook, "config", lambda *a: cfg)
     return data, active, cfg
+
+
+def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(settings, memory, monkeypatch, caplog):
+    rows, active, _ = memory
+    monkeypatch.setattr(intake, "transaction", registration.transaction)
+    monkeypatch.setattr(intake, "audit", lambda *a, **kw: None)
+    monkeypatch.setenv("SIIE_API_HOSTS", "siieplus.online")
+    monkeypatch.setenv("SIIE_BASE_URL", intake.TEST_BASE)
+    monkeypatch.delenv(intake.TOKEN_ENV, raising=False)
+    token = "test-dedicated-applicant-bearer-012345678"
+    headers = {"Authorization": f"Bearer {token}"}
+    app = FastAPI()
+    intake.install(app, settings)
+    client = TestClient(app)
+    event = {
+        "schema_version": "siie-aspirantes-v1", "environment": "test",
+        "event_id": str(uuid4()), "event_type": "applicant.created",
+        "occurred_at": "2026-12-05T10:00:00.1234567-05:00",
+        "data": {
+            "Id_Aspirante": 451, "Id_DocAspirante": "0000000451", "TipoId": 1,
+            "NombreAspirante": "PRIVATE SYNTHETIC", "PrimerApellido": "TEST", "SegundoApellido": None,
+            "Telefono": "06050000000", "Celular": None, "Mail": "", "Id_PrgOfrecido": 123,
+            "Id_Periodo": 129, "Cnfrmdo": 0, "Interna": "0",
+        },
+    }
+    assert client.post(intake.PATH, headers=headers, json=event).status_code == 503
+    monkeypatch.setenv(intake.TOKEN_ENV, token)
+    assert client.post(intake.PATH, json=event).status_code == 403
+    assert client.post(intake.PATH, headers=[("authorization", headers["Authorization"])] * 2, json=event).status_code == 403
+    assert client.post(intake.PATH + "?token=forbidden", headers=headers, json=event).status_code == 403
+    api_key = registration.source.siie_api.credential()[0]
+    assert client.post(intake.PATH, headers={"Authorization": f"Bearer {api_key}"}, json=event).status_code == 403
+    assert client.post(intake.PATH, headers=headers, content=b"{}").status_code == 415
+    assert client.post(intake.PATH, headers={**headers, "Content-Type": "application/json"}, content=b" " * 16385).status_code == 413
+    for invalid in (
+        {**event, "environment": "production"},
+        {**event, "event_type": "registration.created"},
+        {**event, "occurred_at": "2026-12-05T10:00:00"},
+        {**event, "data": {**event["data"], "Id_Aspirante": "451"}},
+        {**event, "data": {**event["data"], "FechaRegistro": "PRIVATE-EXTRA"}},
+        {**event, "data": {**event["data"], "PRIVATE-EXTRA": 1}},
+    ):
+        assert client.post(intake.PATH, headers=headers, json=invalid).status_code == 422
+    assert "PRIVATE" not in caplog.text and not rows
+
+    # Simulate a commit-path failure and require the same event to be recoverable.
+    def failing_audit(*args, **kwargs):
+        assert active["write"] and len(rows) == 2
+        raise HTTPException(503, "storage_busy")
+
+    monkeypatch.setattr(intake, "audit", failing_audit)
+    assert client.post(intake.PATH, headers=headers, json=event).status_code == 503 and not rows
+    monkeypatch.setattr(intake, "audit", lambda *a, **kw: None)
+    accepted = client.post(intake.PATH, headers=headers, json=event)
+    assert accepted.status_code == 200
+    assert accepted.json() == {"received": True, "duplicate": False, "event_id": event["event_id"], "idAspirante": 451}
+    assert len(rows) == 2 and client.post(intake.PATH, headers=headers, json=event).json()["duplicate"]
+    replacement = {**event, "data": {**event["data"], "Cnfrmdo": False}}
+    assert client.post(intake.PATH, headers=headers, json=replacement).status_code == 409
+    assert client.post(intake.PATH, headers=headers, json={**replacement, "event_id": str(uuid4())}).status_code == 409
+    again = client.post(intake.PATH, headers=headers, json={**event, "event_id": str(uuid4())})
+    assert again.status_code == 200 and len([kind for kind, _ in rows if kind == "al"]) == 1
+
+    found = client.get(intake.API, params={"applicant_id": 451}).json()["items"]
+    assert found == [{"applicant_id": 451, "offer_id": 123, "period_id": 129, "event_id": event["event_id"]}]
+    assert client.get(intake.API + "/451").json()["data"] == event["data"]
+    assert client.get(intake.API, params={"applicant_id": 452}).json()["items"] == []
+    assert core_permission(intake.API, "GET") == ("crm.read", "admissions")
+    assert core_permission(intake.API + "/451", "GET") == ("crm.write", "admissions")
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWEBPLUS/")
+    assert client.post(intake.PATH, headers=headers, json=event).status_code == 404
+    assert client.get(intake.API + "/451").status_code == 404
+    assert client.get(intake.API, params={"applicant_id": 451}).json()["items"] == []
 
 
 def test_followup_retry_preserves_receipt_scope_and_updates_one_record(settings, memory, monkeypatch):

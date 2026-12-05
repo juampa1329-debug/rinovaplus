@@ -17,8 +17,12 @@ def test_siie_proxy_logs_only_status_timing_and_preserves_delivery_guards():
         "$upstream_status",
         "$request_time",
     }
-    block = config.split("location = /hooks/siie/v1 {", 1)[1].split("\n        }", 1)[0]
-    assert "access_log /dev/stdout siie_webhook;" in block
-    assert "client_max_body_size 64k;" in block
-    assert "proxy_next_upstream off;" in block
-    assert "proxy_pass $backend;" in block
+    for path, limit in [
+        ("/hooks/siie/v1", "64k"),
+        ("/hooks/siie/aspirantes/v1", "16k"),
+    ]:
+        block = config.split(f"location = {path} {{", 1)[1].split("\n        }", 1)[0]
+        assert "access_log /dev/stdout siie_webhook;" in block
+        assert f"client_max_body_size {limit};" in block
+        assert "proxy_next_upstream off;" in block
+        assert "proxy_pass $backend;" in block

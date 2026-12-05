@@ -1,0 +1,173 @@
+import { useState } from "react";
+import { Button, Notice } from "../shared/ui";
+import { useInstitution, useTask } from "./api";
+
+type Row = {
+  applicant_id: number;
+  period_id: number;
+  offer_id: number;
+  event_id: string;
+};
+type Page = {
+  test_active: boolean;
+  token_configured: boolean;
+  items: Row[];
+  has_more: boolean;
+};
+type Detail = {
+  applicant_id: number;
+  data: Record<string, string | number | boolean | null>;
+};
+const base = "siie-registration/applicant-webhook";
+const labels = {
+  Id_Aspirante: "ID del aspirante",
+  Id_DocAspirante: "Documento",
+  TipoId: "Tipo de documento en SIIE",
+  NombreAspirante: "Nombres",
+  PrimerApellido: "Primer apellido",
+  SegundoApellido: "Segundo apellido",
+  Telefono: "Teléfono",
+  Celular: "Celular",
+  Mail: "Correo",
+  Id_PrgOfrecido: "ID de la oferta",
+  Cnfrmdo: "Confirmación en SIIE",
+  Id_Periodo: "ID del período",
+  Interna: "Origen interno en SIIE",
+};
+
+export function SiieApplicantReceipts() {
+  const { call, session } = useInstitution();
+  const task = useTask();
+  const [page, setPage] = useState<Page | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const [searchId, setSearchId] = useState("");
+  const [filtered, setFiltered] = useState(false);
+  const canReadDetails = session.actions.includes("crm.write");
+  const read = (next: number, id = "") =>
+    void task.run(async () => {
+      setDetail(null);
+      setPage(
+        await call<Page>(
+          `${base}?offset=${next}${id ? `&applicant_id=${id}` : ""}`,
+        ),
+      );
+      setFiltered(Boolean(id));
+      setOffset(next);
+    }, "");
+  const open = (id: number) =>
+    void task.run(async () => {
+      setDetail(null);
+      setDetail(await call<Detail>(`${base}/${id}`));
+    }, "");
+  return (
+    <section aria-label="Recepción de aspirantes de SIIE Test">
+      <header className="siie-registration-heading">
+        <h4>Aspirantes recibidos · SIIE Test</h4>
+        <Button variant="quiet" disabled={task.busy} onClick={() => read(0)}>
+          Consultar aspirantes recibidos
+        </Button>
+      </header>
+      {task.notices}
+      {page && !page.test_active && (
+        <Notice>Disponible con el entorno de SIIE Test.</Notice>
+      )}
+      {page?.test_active && (
+        <>
+          <Notice>
+            {page.token_configured
+              ? "Recepción habilitada en Test."
+              : "Falta configurar el token del webhook de aspirantes."}
+          </Notice>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              read(0, searchId);
+            }}
+          >
+            <label>
+              ID del aspirante en SIIE
+              <input
+                value={searchId}
+                inputMode="numeric"
+                onChange={(event) => setSearchId(event.target.value)}
+              />
+            </label>
+            <Button
+              type="submit"
+              disabled={
+                task.busy ||
+                !/^[1-9]\d{0,9}$/.test(searchId) ||
+                Number(searchId) > 2147483647
+              }
+            >
+              Buscar aspirante recibido
+            </Button>
+          </form>
+          <div className="siie-registration-list">
+            {page.items.map((row) => (
+              <Button
+                key={row.applicant_id}
+                variant="secondary"
+                disabled={!canReadDetails || task.busy}
+                aria-pressed={detail?.applicant_id === row.applicant_id}
+                onClick={() => open(row.applicant_id)}
+              >
+                <strong>Aspirante {row.applicant_id}</strong>
+                <span>
+                  Período {row.period_id} · Oferta {row.offer_id}
+                </span>
+                <small>Evento {row.event_id}</small>
+              </Button>
+            ))}
+            {!page.items.length && (
+              <p>
+                {filtered
+                  ? "Sin recepción para ese ID."
+                  : "Sin aspirantes recibidos en esta página."}
+              </p>
+            )}
+          </div>
+          {(offset > 0 || page.has_more) && (
+            <nav
+              className="siie-registration-actions"
+              aria-label="Páginas de aspirantes recibidos"
+            >
+              <Button
+                variant="quiet"
+                disabled={task.busy || offset === 0}
+                onClick={() => read(offset - 25)}
+              >
+                Anteriores
+              </Button>
+              <Button
+                variant="quiet"
+                disabled={task.busy || !page.has_more}
+                onClick={() => read(offset + 25)}
+              >
+                Más aspirantes
+              </Button>
+            </nav>
+          )}
+        </>
+      )}
+      {detail && (
+        <section aria-label={`Detalle del aspirante ${detail.applicant_id}`}>
+          <h5>Aspirante {detail.applicant_id}</h5>
+          <dl className="siie-webhook-checks">
+            {Object.entries(labels).map(([key, label]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>
+                  {detail.data[key] == null || detail.data[key] === ""
+                    ? "Sin dato"
+                    : String(detail.data[key])}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </section>
+  );
+}
