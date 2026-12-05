@@ -115,6 +115,8 @@ En **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período c
 - RinovaPlus conserva un comprobante por operación. Un reintento usa el mismo método, destino y cuerpo. La edición conserva el ID del seguimiento, usa la revisión consultada y crea una nueva operación. Ante un conflicto se vuelve a consultar el historial y se resuelve la diferencia antes de editar.
 - El webhook nuevo de aspirantes descrito en la guía de SIIE queda pendiente de acordar el esquema, la autenticación, el entorno, la identidad del evento y el acuse. El alta y los seguimientos de esta prueba usan las rutas de admisiones de la API existente.
 
+El 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta ficticia en PRE-ICFES G1, período 2027-A. La búsqueda de SIIE devolvió la misma ficha con historial vacío. El seguimiento `54499` obtuvo HTTP 201 y revisión 1. La actualización cambió la observación y la fecha de contacto sobre el mismo ID con HTTP 200 y revisión 2. Al volver a consultar el historial figuraba una sola fila, con `CRMRINOVAPLUS` y el asesor por separado. El reintento byte a byte, el plazo de espera, el conflicto con una operación pendiente y el bloqueo fuera de Test se comprobaron con un simulador local. No se ejercitaron todos los negativos de la guía contra el proveedor. La prueba no creó una matrícula, un volante ni un pago.
+
 ## Criterios de cierre de P25
 
 - [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.
