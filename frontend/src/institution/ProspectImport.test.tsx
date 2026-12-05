@@ -1,6 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ProspectImport } from "./ProspectImport";
+import {
+  peekImportedCampaign,
+  takeImportedCampaign,
+} from "./importCampaignDraft";
 
 const mock = vi.hoisted(() => ({
   call: vi.fn(),
@@ -37,6 +41,7 @@ async function upload() {
 }
 describe("Importación revisada", () => {
   beforeEach(() => {
+    takeImportedCampaign();
     mock.call.mockReset();
     mock.actions = ["crm.write", "settings.crm.write"];
   });
@@ -44,6 +49,84 @@ describe("Importación revisada", () => {
     mock.actions = ["crm.write"];
     render(<ProspectImport changed={vi.fn()} />);
     expect(screen.queryByText("Importar preinscritos al CRM")).toBeNull();
+  });
+  it("offers only newly committed clear contacts to a campaign and carries no consent or send", async () => {
+    const batch = {
+      ...source,
+      entries: [
+        {
+          ref: "clear",
+          name: "WhatsApp +573001112244",
+          review: [],
+          phone: "+573001112244",
+          programs: ["Cocina"],
+          stages: ["Pendiente de calificación"],
+        },
+        {
+          ref: "advanced",
+          name: "Persona avanzada",
+          review: [],
+          programs: ["Cocina"],
+          stages: ["Inscrito según origen"],
+        },
+        {
+          ref: "held",
+          name: "Persona compartida",
+          review: ["Compartido"],
+          programs: ["Cocina"],
+          stages: ["Pendiente de calificación"],
+        },
+      ],
+    };
+    mock.call.mockImplementation(async (path: string) => {
+      if (path.endsWith("preview"))
+        return {
+          items: batch.entries.map((e) => ({
+            ref: e.ref,
+            state: e.ref === "held" ? "review" : "ready",
+            reason: "Revisado",
+          })),
+        };
+      if (path.endsWith("fields")) return { added: [] };
+      return {
+        items: ["clear", "advanced"].map((ref) => ({
+          ref,
+          state: "imported",
+          reason: "Creado",
+          contact_id: `id-${ref}`,
+        })),
+      };
+    });
+    render(<ProspectImport changed={vi.fn()} />);
+    const file = new File([JSON.stringify(batch)], "sintetico.json", {
+      type: "application/json",
+    });
+    Object.defineProperty(file, "text", {
+      value: async () => JSON.stringify(batch),
+    });
+    fireEvent.change(
+      screen.getByLabelText("Lote JSON de preinscritos revisado"),
+      { target: { files: [file] } },
+    );
+    await screen.findByText("3 contactos en el lote.");
+    fireEvent.click(screen.getByText("Contrastar con CRM"));
+    await screen.findByText("Listos: 2 · Para revisión: 1 · Importados: 0");
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByText("Importar contactos revisados"));
+    const button = await screen.findByRole("button", {
+      name: "Preparar campaña · Cocina · 1 personas · saludo general",
+    });
+    fireEvent.click(button);
+    expect(peekImportedCampaign()).toMatchObject({
+      contactIds: ["id-clear"],
+      genericGreeting: true,
+      programs: ["Cocina"],
+    });
+    expect(
+      mock.call.mock.calls.some(([path]) =>
+        /consent|broadcast|activate/.test(path),
+      ),
+    ).toBe(false);
   });
   it("holds doubtful people and only submits the clear rows after confirmation", async () => {
     mock.call.mockImplementation(async (path: string) => {

@@ -6,6 +6,7 @@ import {
 } from "../institution/BroadcastWorkspace";
 import { SessionBoundary } from "../institution/api";
 import type { Session } from "../institution/api";
+import { prepareImportedCampaign, takeImportedCampaign } from "../institution/importCampaignDraft";
 const session: Session = {
   session_id: "s",
   csrf_token: "p7-csrf",
@@ -146,7 +147,37 @@ function setup(
   );
   return fetcher;
 }
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { vi.restoreAllMocks(); takeImportedCampaign(); });
+it("keeps the exact imported audience and generic greeting when choosing its sender", async () => {
+  prepareImportedCampaign({
+    name: "Excel · Cocina",
+    contactIds: ["new-1", "new-1", "new-2"],
+    genericGreeting: true,
+    programs: ["Cocina"],
+  });
+  const fetcher = setup();
+  await screen.findByRole("option", { name: "Admisiones WhatsApp" });
+  expect(screen.getByLabelText("Nombre de campaña")).toHaveValue(
+    "Excel · Cocina",
+  );
+  fireEvent.change(screen.getByLabelText("Cuenta de envío"), {
+    target: { value: "a" },
+  });
+  fireEvent.change(screen.getByLabelText("Plantilla e idioma"), {
+    target: { value: "t" },
+  });
+  expect(screen.getByLabelText("Variable body.1")).toHaveValue("literal");
+  expect(screen.getByDisplayValue("¿cómo estás?")).toBeInTheDocument();
+  expect(screen.getByText(/2 personas seleccionadas/)).toBeInTheDocument();
+  expect(
+    fetcher.mock.calls.some(
+      ([, init]) => init?.method && init.method !== "GET",
+    ),
+  ).toBe(false);
+});
+
+
+
 it("keeps the campaign draft while filtering or hiding the campaign list", async () => {
   const fetcher = setup();
   fireEvent.click(await screen.findByRole("button", { name: "Admisiones CBN · Borrador" }));

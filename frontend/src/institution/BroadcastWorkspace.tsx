@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  peekImportedCampaign,
+  takeImportedCampaign,
+} from "./importCampaignDraft";
+import type { ImportCampaignDraft } from "./importCampaignDraft";
 import { BroadcastAudience } from "./BroadcastAudience";
 import { BroadcastProspectSetup } from "./BroadcastProspectSetup";
 import { ReadableRecord } from "./ReadableRecord";
@@ -179,11 +184,16 @@ const stateLabel: Record<string, string> = {
   blocked: "Bloqueado",
 };
 const reasonLabel: Record<string, string> = {
-  commercial_progress_requires_case_followup: "Ya avanzó: requiere seguimiento de su caso, sin reactivación general",
-  advanced_stage_no_reactivation: "Etapa avanzada: no corresponde reactivación general",
-  source_enrolled_no_promotions: "Inscrito o matriculado según el archivo de origen: sin promociones",
-  source_declined_no_reactivation: "Negociación no aceptada en origen: revisar antes de reactivar",
-  source_interest_no_reactivation: "Interés confirmado en origen: corresponde seguimiento de su caso",
+  commercial_progress_requires_case_followup:
+    "Ya avanzó: requiere seguimiento de su caso, sin reactivación general",
+  advanced_stage_no_reactivation:
+    "Etapa avanzada: no corresponde reactivación general",
+  source_enrolled_no_promotions:
+    "Inscrito o matriculado según el archivo de origen: sin promociones",
+  source_declined_no_reactivation:
+    "Negociación no aceptada en origen: revisar antes de reactivar",
+  source_interest_no_reactivation:
+    "Interés confirmado en origen: corresponde seguimiento de su caso",
   broadcast_template_still_in_campaign:
     "Cambia la plantilla de las campañas que todavía la usan antes de eliminarla de la biblioteca.",
   broadcast_template_removed_from_library:
@@ -261,33 +271,38 @@ export function variableKeys(template?: Template) {
   }
   return [...keys];
 }
-const blank = (): Document => ({
-  name: "",
+const blank = (imported?: ImportCampaignDraft | null): Document => ({
+  name: imported?.name || "",
   integration_id: "",
   template_id: "",
   template_version: 1,
   filters: {
-    contact_ids: [],
+    contact_ids: imported?.contactIds || [],
     program_ids: [],
-    stages: [],
+    stages: imported ? ["Calificación", "Seguimiento"] : [],
     cities: [],
     tags: [],
   },
   variables: {},
   header_media_url: "",
   scheduled_local: null,
+  ...(imported ? { sent_stage: "Seguimiento" } : {}),
   timezone:
     Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Bogota",
 });
 
 export function BroadcastWorkspace() {
+  const [importDraft, setImportDraft] = useState(peekImportedCampaign);
+  useEffect(() => {
+    if (importDraft) takeImportedCampaign();
+  }, [importDraft]);
   const selectionVersion = useRef(0);
   const [visibleSelectionVersion, setVisibleSelectionVersion] = useState(0);
   const options = useResource<Options>("broadcasts/options"),
     listing = useResource<{ items: Campaign[] }>("broadcasts");
   const [tab, setTab] = useState("campaigns"),
     [chosen, setChosen] = useState<Campaign | null>(null),
-    [creating, setCreating] = useState(false),
+    [creating, setCreating] = useState(Boolean(importDraft)),
     [listVisible, setListVisible] = useState(true),
     [account, setAccount] = useState("");
   if (!options.value || !listing.value)
@@ -365,6 +380,7 @@ export function BroadcastWorkspace() {
               <Button
                 onClick={() => {
                   if (allowNavigation()) {
+                    setImportDraft(null);
                     selectionVersion.current += 1;
                     setVisibleSelectionVersion(selectionVersion.current);
                     setCreating(true);
@@ -385,6 +401,7 @@ export function BroadcastWorkspace() {
               hidden={!listVisible}
               onSelect={(c) => {
                 if (allowNavigation()) {
+                  setImportDraft(null);
                   selectionVersion.current += 1;
                   setVisibleSelectionVersion(selectionVersion.current);
                   setCreating(false);
@@ -396,6 +413,7 @@ export function BroadcastWorkspace() {
               <CampaignEditor
                 key={chosen ? `${chosen.id}-${chosen.revision}` : "new"}
                 initial={chosen}
+                imported={creating ? importDraft : null}
                 options={options.value}
                 refreshOptions={async () => {
                   await options.reload();
@@ -449,11 +467,13 @@ export function BroadcastWorkspace() {
 
 function CampaignEditor({
   initial,
+  imported,
   options,
   saved,
   refreshOptions,
 }: {
   initial: Campaign | null;
+  imported?: ImportCampaignDraft | null;
   options: Options;
   saved: (id: string) => Promise<void>;
   refreshOptions: () => Promise<void>;
@@ -462,9 +482,11 @@ function CampaignEditor({
     task = useTask(),
     intent = useIntent();
   const [key] = useState(() => initial?.id || crypto.randomUUID()),
-    [doc, setDoc] = useState<Document>(() => initial?.document || blank()),
+    [doc, setDoc] = useState<Document>(
+      () => initial?.document || blank(imported),
+    ),
     [baseline, setBaseline] = useState(() =>
-      JSON.stringify(initial?.document || blank()),
+      JSON.stringify(initial?.document || blank(imported)),
     ),
     [preview, setPreview] = useState<Preview | null>(null),
     [reviewed, setReviewed] = useState(false),
@@ -578,7 +600,10 @@ function CampaignEditor({
                 header_media_url: "",
                 header_media_id: "",
                 header_media_operation: null,
-                filters: { ...doc.filters, contact_ids: [] },
+                filters: {
+                  ...doc.filters,
+                  contact_ids: imported?.contactIds || [],
+                },
               })
             }
           />
@@ -612,10 +637,29 @@ function CampaignEditor({
                 variables: Object.fromEntries(
                   variableKeys(t).map((k) => [
                     k,
-                    t?.metadata?.variable_bindings?.[k] || {
-                      source: "literal",
-                      value: "",
-                    },
+                    imported && k === "body.1"
+                      ? {
+                          source: imported.genericGreeting
+                            ? "literal"
+                            : "customer_first_name",
+                          ...(imported.genericGreeting
+                            ? { value: "¿cómo estás?" }
+                            : {}),
+                        }
+                      : imported &&
+                          k === "body.2" &&
+                          [
+                            "cbn_orientacion_varios_intereses_juan_pablo_v1",
+                            "cbn_retoma_formacion_juan_pablo_v1",
+                          ].includes(t?.name || "")
+                        ? {
+                            source: "literal",
+                            value: imported.programs.join(" / "),
+                          }
+                        : t?.metadata?.variable_bindings?.[k] || {
+                            source: "literal",
+                            value: "",
+                          },
                   ]),
                 ),
               });
@@ -807,12 +851,14 @@ function CampaignEditor({
             disabled={!session.actions.includes("crm.write")}
             options={[
               { value: "", label: "Conservar la etapa actual" },
-              ...options.stages.map(value => ({ value, label: value })),
+              ...options.stages.map((value) => ({ value, label: value })),
             ]}
-            onChange={e => update({ sent_stage: e.target.value })}
+            onChange={(e) => update({ sent_stage: e.target.value })}
           />
-          <p>Se aplica cuando Meta confirma enviado, entregado o leído.
-            Si un asesor cambió la etapa después de preparar, se conserva su cambio.</p>
+          <p>
+            Se aplica cuando Meta confirma enviado, entregado o leído. Si un
+            asesor cambió la etapa después de preparar, se conserva su cambio.
+          </p>
           <div className="broadcast-binding">
             <Field
               id="bulk-schedule"
@@ -1247,20 +1293,26 @@ function CampaignReport({
                     </td>
                     <td>
                       {label(p.status)}
-                      {p.status === "queued" && p.error === "broadcast_cadence_wait" ? (
-                        <p className="broadcast-help">El CRM respeta el intervalo entre mensajes. No hace falta reintentar este envío.</p>
-                      ) : p.error && (
-                        <Button
-                          variant="quiet"
-                          onClick={(e) =>
-                            setFailure({
-                              code: p.error!,
-                              trigger: e.currentTarget,
-                            })
-                          }
-                        >
-                          Ver motivo y solución
-                        </Button>
+                      {p.status === "queued" &&
+                      p.error === "broadcast_cadence_wait" ? (
+                        <p className="broadcast-help">
+                          El CRM respeta el intervalo entre mensajes. No hace
+                          falta reintentar este envío.
+                        </p>
+                      ) : (
+                        p.error && (
+                          <Button
+                            variant="quiet"
+                            onClick={(e) =>
+                              setFailure({
+                                code: p.error!,
+                                trigger: e.currentTarget,
+                              })
+                            }
+                          >
+                            Ver motivo y solución
+                          </Button>
+                        )
                       )}
                     </td>
                     <td>{p.attempts}</td>
@@ -1536,16 +1588,19 @@ function TemplatePanel({
             {` (${templates.filter((t) => t.metadata?.library_removed).length})`}
           </Button>
         )}
-        {!showRemoved && templates.some((t) => t.paused && !t.metadata?.library_removed) && (
-          <Button
-            variant="quiet"
-            aria-pressed={showPaused}
-            onClick={() => setShowPaused(!showPaused)}
-          >
-            {showPaused ? "Ocultar versiones pausadas" : "Mostrar versiones pausadas"}
-            {` (${templates.filter((t) => t.paused && !t.metadata?.library_removed).length})`}
-          </Button>
-        )}
+        {!showRemoved &&
+          templates.some((t) => t.paused && !t.metadata?.library_removed) && (
+            <Button
+              variant="quiet"
+              aria-pressed={showPaused}
+              onClick={() => setShowPaused(!showPaused)}
+            >
+              {showPaused
+                ? "Ocultar versiones pausadas"
+                : "Mostrar versiones pausadas"}
+              {` (${templates.filter((t) => t.paused && !t.metadata?.library_removed).length})`}
+            </Button>
+          )}
         <Button
           disabled={task.busy}
           onClick={() =>
@@ -1587,108 +1642,131 @@ function TemplatePanel({
           borrador.
         </Notice>
       )}
-      {templates.filter((t) => showRemoved ? t.metadata?.library_removed : !t.metadata?.library_removed && (showPaused || !t.paused)).map((t) => (
-        <article className="broadcast-message" key={t.id}>
-          <h3>
-            {t.name} · {t.language}
-          </h3>
-          <p>
-            {t.category} ·{" "}
-            {t.origin === "operator"
-              ? "Borrador local"
-              : t.origin === "controlled"
-                ? "Proveedor de prueba controlado"
-                : "Catálogo de Meta"}{" "}
-            ·{" "}
-            <span
-              className={`broadcast-template-status status-${t.status.toLowerCase()}`}
-            >
-              {templateStatus(t.status)}
-            </span>{" "}
-            {t.paused && "· Pausada en CRM"}
-            {t.metadata?.library_removed && " · Eliminada de biblioteca"}
-          </p>
-          {t.metadata?.quality_score && (
+      {templates
+        .filter((t) =>
+          showRemoved
+            ? t.metadata?.library_removed
+            : !t.metadata?.library_removed && (showPaused || !t.paused),
+        )
+        .map((t) => (
+          <article className="broadcast-message" key={t.id}>
+            <h3>
+              {t.name} · {t.language}
+            </h3>
             <p>
-              Calidad informada por Meta:{" "}
-              {qualityLabel(t.metadata.quality_score)}
+              {t.category} ·{" "}
+              {t.origin === "operator"
+                ? "Borrador local"
+                : t.origin === "controlled"
+                  ? "Proveedor de prueba controlado"
+                  : "Catálogo de Meta"}{" "}
+              ·{" "}
+              <span
+                className={`broadcast-template-status status-${t.status.toLowerCase()}`}
+              >
+                {templateStatus(t.status)}
+              </span>{" "}
+              {t.paused && "· Pausada en CRM"}
+              {t.metadata?.library_removed && " · Eliminada de biblioteca"}
             </p>
-          )}
-          {t.status === "REJECTED" &&
-            rejectionReason(t.metadata?.rejection_reason) && (
-              <Notice error>
-                Motivo de rechazo de Meta:{" "}
-                {rejectionReason(t.metadata?.rejection_reason)}
-              </Notice>
+            {t.metadata?.quality_score && (
+              <p>
+                Calidad informada por Meta:{" "}
+                {qualityLabel(t.metadata.quality_score)}
+              </p>
             )}
-          {t.components
-            .filter((c) => c.text)
-            .map((c, i) => (
-              <p key={i}>{c.text}</p>
-            ))}
-          {t.origin === "operator" && !t.metadata?.library_removed && (
-            <div>
-              <label className="broadcast-check">
-                <input
-                  type="checkbox"
-                  checked={reviewed === t.id}
-                  onChange={(e) => setReviewed(e.target.checked ? t.id : "")}
-                />
-                Confirmo enviar «{t.name}» a revisión de Meta.
-              </label>
+            {t.status === "REJECTED" &&
+              rejectionReason(t.metadata?.rejection_reason) && (
+                <Notice error>
+                  Motivo de rechazo de Meta:{" "}
+                  {rejectionReason(t.metadata?.rejection_reason)}
+                </Notice>
+              )}
+            {t.components
+              .filter((c) => c.text)
+              .map((c, i) => (
+                <p key={i}>{c.text}</p>
+              ))}
+            {t.origin === "operator" && !t.metadata?.library_removed && (
+              <div>
+                <label className="broadcast-check">
+                  <input
+                    type="checkbox"
+                    checked={reviewed === t.id}
+                    onChange={(e) => setReviewed(e.target.checked ? t.id : "")}
+                  />
+                  Confirmo enviar «{t.name}» a revisión de Meta.
+                </label>
+                <Button
+                  disabled={reviewed !== t.id || task.busy}
+                  onClick={() =>
+                    void task.run(async () => {
+                      const r = await call<{ status: string }>(
+                        `broadcasts/templates/${t.id}/submit`,
+                        "POST",
+                        command(t.version, { confirmed: true }),
+                      );
+                      intent.clear();
+                      await reload();
+                      if (r.status !== "confirmed")
+                        throw Error(
+                          "La solicitud no quedó confirmada. Consulta su estado antes de repetirla.",
+                        );
+                    }, "Plantilla enviada a revisión. Sincroniza para consultar su aprobación.")
+                  }
+                >
+                  Enviar a revisión de Meta
+                </Button>
+              </div>
+            )}
+            {!t.metadata?.library_removed && (
               <Button
-                disabled={reviewed !== t.id || task.busy}
+                variant="quiet"
+                disabled={task.busy}
                 onClick={() =>
                   void task.run(async () => {
-                    const r = await call<{ status: string }>(
-                      `broadcasts/templates/${t.id}/submit`,
+                    await call(
+                      `broadcasts/templates/${t.id}/pause`,
                       "POST",
-                      command(t.version, { confirmed: true }),
+                      command(t.version, { paused: !t.paused }),
                     );
                     intent.clear();
                     await reload();
-                    if (r.status !== "confirmed")
-                      throw Error(
-                        "La solicitud no quedó confirmada. Consulta su estado antes de repetirla.",
-                      );
-                  }, "Plantilla enviada a revisión. Sincroniza para consultar su aprobación.")
+                  })
                 }
               >
-                Enviar a revisión de Meta
+                {t.paused ? "Permitir uso en CRM" : "Pausar uso en CRM"}
               </Button>
-            </div>
-          )}
-          {!t.metadata?.library_removed && <Button
-            variant="quiet"
-            disabled={task.busy}
-            onClick={() =>
-              void task.run(async () => {
-                await call(
-                  `broadcasts/templates/${t.id}/pause`,
-                  "POST",
-                  command(t.version, { paused: !t.paused }),
-                );
-                intent.clear();
-                await reload();
-              })
-            }
-          >
-            {t.paused ? "Permitir uso en CRM" : "Pausar uso en CRM"}
-          </Button>}
-          <Button
-            variant="quiet"
-            disabled={task.busy}
-            onClick={() => void task.run(async () => {
-              await call(`broadcasts/templates/${t.id}/library`, "POST",
-                command(t.version, { removed: !t.metadata?.library_removed, confirmed: true }));
-              intent.clear();
-              await reload();
-            }, t.metadata?.library_removed ? "Plantilla restaurada en pausa." : "Plantilla retirada de la biblioteca.")}
-          >
-            {t.metadata?.library_removed ? "Restaurar en pausa" : "Eliminar de biblioteca"}
-          </Button>
-        </article>
-      ))}
+            )}
+            <Button
+              variant="quiet"
+              disabled={task.busy}
+              onClick={() =>
+                void task.run(
+                  async () => {
+                    await call(
+                      `broadcasts/templates/${t.id}/library`,
+                      "POST",
+                      command(t.version, {
+                        removed: !t.metadata?.library_removed,
+                        confirmed: true,
+                      }),
+                    );
+                    intent.clear();
+                    await reload();
+                  },
+                  t.metadata?.library_removed
+                    ? "Plantilla restaurada en pausa."
+                    : "Plantilla retirada de la biblioteca.",
+                )
+              }
+            >
+              {t.metadata?.library_removed
+                ? "Restaurar en pausa"
+                : "Eliminar de biblioteca"}
+            </Button>
+          </article>
+        ))}
     </section>
   );
 }
@@ -2152,7 +2230,10 @@ function ConsentPanel({ account }: { account: string }) {
   const [query, setQuery] = useState("");
   const [offset, setOffset] = useState(0);
   useEffect(() => {
-    const timer = setTimeout(() => { setQuery(search); setOffset(0); }, 300);
+    const timer = setTimeout(() => {
+      setQuery(search);
+      setOffset(0);
+    }, 300);
     return () => clearTimeout(timer);
   }, [search]);
   const data = useResource<Cadence>(`broadcasts/accounts/${account}/cadence`),
@@ -2180,8 +2261,13 @@ function ConsentPanel({ account }: { account: string }) {
           Registra la evidencia de autorización para esta cuenta. No se deduce
           del teléfono ni de una conversación anterior.
         </p>
-        <Field id="consent-recipient-search" label="Buscar destinatario por nombre o número"
-          maxLength={100} value={search} onChange={e => setSearch(e.target.value)} />
+        <Field
+          id="consent-recipient-search"
+          label="Buscar destinatario por nombre o número"
+          maxLength={100}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         {!people.value ? (
           <ResourceState error={people.error} />
         ) : people.value.items.length === 0 ? (
@@ -2199,11 +2285,21 @@ function ConsentPanel({ account }: { account: string }) {
           />
         )}
         <div className="actions">
-          <Button variant="secondary" disabled={!offset}
-            onClick={() => setOffset(Math.max(0, offset - 100))}>Destinatarios anteriores</Button>
+          <Button
+            variant="secondary"
+            disabled={!offset}
+            onClick={() => setOffset(Math.max(0, offset - 100))}
+          >
+            Destinatarios anteriores
+          </Button>
           <span>Página {Math.floor(offset / 100) + 1}</span>
-          <Button variant="secondary" disabled={!people.value?.has_more}
-            onClick={() => setOffset(offset + 100)}>Más destinatarios</Button>
+          <Button
+            variant="secondary"
+            disabled={!people.value?.has_more}
+            onClick={() => setOffset(offset + 100)}
+          >
+            Más destinatarios
+          </Button>
         </div>
       </section>
       <BroadcastProspectSetup account={account} changed={people.reload} />
@@ -2313,25 +2409,33 @@ function ConsentEditor({
   const save = (state: string) => {
     if (!person) return;
     void task.run(async () => {
-      const body = state === "unregistered" ? {
-        revision: person.consent?.version || 0,
-        reason: "Corrección explícita de revocación inicial registrada por error; sin habilitar envíos",
-        evidence,
-        confirmed,
-      } : {
-        revision: person.consent?.version || 0,
-        reason: "Registro de consentimiento de mensajería",
-        state,
-        evidence,
-        origin,
-        expires_at:
-          state === "granted" ? new Date(expires).toISOString() : null,
-        confirmed,
-      };
-      await call(`broadcasts/accounts/${account}/consent/${id}${state === "unregistered" ? "/restore-unregistered" : ""}`, state === "unregistered" ? "POST" : "PUT", {
-        ...body,
-        operation_id: intent.get(body),
-      });
+      const body =
+        state === "unregistered"
+          ? {
+              revision: person.consent?.version || 0,
+              reason:
+                "Corrección explícita de revocación inicial registrada por error; sin habilitar envíos",
+              evidence,
+              confirmed,
+            }
+          : {
+              revision: person.consent?.version || 0,
+              reason: "Registro de consentimiento de mensajería",
+              state,
+              evidence,
+              origin,
+              expires_at:
+                state === "granted" ? new Date(expires).toISOString() : null,
+              confirmed,
+            };
+      await call(
+        `broadcasts/accounts/${account}/consent/${id}${state === "unregistered" ? "/restore-unregistered" : ""}`,
+        state === "unregistered" ? "POST" : "PUT",
+        {
+          ...body,
+          operation_id: intent.get(body),
+        },
+      );
       setClean(true);
       await reload();
     });
@@ -2344,10 +2448,13 @@ function ConsentEditor({
           id="consent-person"
           label="Destinatario"
           value={id}
-          options={[{ value: "", label: "Selecciona la persona que vas a modificar" }, ...people.map((p) => ({
-            value: p.id,
-            label: `${p.name} · ${p.phone}`,
-          }))]}
+          options={[
+            { value: "", label: "Selecciona la persona que vas a modificar" },
+            ...people.map((p) => ({
+              value: p.id,
+              label: `${p.name} · ${p.phone}`,
+            })),
+          ]}
           onChange={(e) => {
             if (allowNavigation()) {
               setId(e.target.value);
@@ -2400,7 +2507,11 @@ function ConsentEditor({
         <div className="institution-actions">
           <Button
             disabled={
-              !person || !confirmed || !evidence.trim() || !origin.trim() || !expires
+              !person ||
+              !confirmed ||
+              !evidence.trim() ||
+              !origin.trim() ||
+              !expires
             }
             onClick={() => save("granted")}
           >
@@ -2408,19 +2519,30 @@ function ConsentEditor({
           </Button>
           <Button
             variant="secondary"
-            disabled={!person || !confirmed || !evidence.trim() || !origin.trim()}
+            disabled={
+              !person || !confirmed || !evidence.trim() || !origin.trim()
+            }
             onClick={() => save("revoked")}
           >
             Revocar consentimiento
           </Button>
-          {session.user.role === "owner" && person?.consent?.state === "revoked" && person.consent.version === 1 && (
-            <Button variant="secondary" disabled={!confirmed || !evidence.trim()}
-              onClick={() => save("unregistered")}>
-              Restaurar sin autorización por error de registro
-            </Button>
-          )}
+          {session.user.role === "owner" &&
+            person?.consent?.state === "revoked" &&
+            person.consent.version === 1 && (
+              <Button
+                variant="secondary"
+                disabled={!confirmed || !evidence.trim()}
+                onClick={() => save("unregistered")}
+              >
+                Restaurar sin autorización por error de registro
+              </Button>
+            )}
         </div>
-        <p>Selecciona y verifica el nombre y número antes de modificar. La corrección de una revocación inicial conserva el historial y no habilita envíos.</p>
+        <p>
+          Selecciona y verifica el nombre y número antes de modificar. La
+          corrección de una revocación inicial conserva el historial y no
+          habilita envíos.
+        </p>
       </fieldset>
     </div>
   );

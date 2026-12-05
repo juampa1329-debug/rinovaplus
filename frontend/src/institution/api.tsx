@@ -69,6 +69,19 @@ export type Setting = {
   updated_at: string;
 };
 const messages: Record<string, string> = {
+  prospect_excel_invalid_file:
+    "No se pudo leer el Excel. Comprueba que no esté protegido y que corresponda al formato indicado.",
+  prospect_excel_format_required: "Selecciona un archivo Excel .xlsx o .xls.",
+  prospect_excel_too_large:
+    "El Excel supera el límite: 5 MB de archivo, 10.000 filas o 64 columnas. Divide el archivo o elimina filas vacías formateadas.",
+  prospect_excel_cell_too_long:
+    "Una celda contiene demasiado texto. Reduce su contenido o conserva esas observaciones para revisión.",
+  prospect_excel_mapping_required:
+    "Relaciona nombre y teléfono con columnas distintas, indica el programa y revisa el rango de filas.",
+  prospect_excel_sheet_required:
+    "Vuelve a elegir una hoja disponible en este archivo.",
+  prospect_excel_empty_selection:
+    "No hay contactos en ese rango, o supera 5.000 fichas. Revisa las filas seleccionadas.",
   crm_identification_invalid:
     "Selecciona el tipo de identificación y escribe un número válido. Tu edición se conserva.",
   crm_identification_verified_conflict:
@@ -713,7 +726,11 @@ async function request<T>(
   }
 }
 async function requestPayload<T>(
-  path: string, method: string, body: unknown, csrf: string, timing: RequestMeasurement | null,
+  path: string,
+  method: string,
+  body: unknown,
+  csrf: string,
+  timing: RequestMeasurement | null,
 ): Promise<T> {
   const response = await fetch(`/api/institution/${path}`, {
     method,

@@ -339,6 +339,9 @@ def process(profile, workspace, body, commit=False):
 
 
 def install(app, profile, workspace):
+    from app.institutional.prospect_excel import install as install_excel
+
+    install_excel(app, profile)
     prefix = "/api/institution/workspace/prospect-import"
 
     @app.post(prefix + "/fields")

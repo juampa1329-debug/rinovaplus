@@ -224,6 +224,8 @@ def create_app(
                         "/api/institution/media/upload",
                         "/api/institution/knowledge/upload",
                         "/api/institution/campaigns/assets",
+                        "/api/institution/workspace/prospect-import/excel/inspect",
+                        "/api/institution/workspace/prospect-import/excel/map",
                     } or (request.method == "POST"
                           and request.url.path.startswith("/api/institution/broadcasts/accounts/")
                           and request.url.path.endswith("/templates/sample")))
