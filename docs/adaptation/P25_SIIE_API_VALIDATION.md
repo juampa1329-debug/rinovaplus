@@ -150,7 +150,9 @@ SIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_As
 
 Cambia los datos del ejemplo por los del alta ficticia de Test. Tras confirmar la transacción, RinovaPlus devuelve HTTP 200 con `received`, `event_id`, `idAspirante` y `duplicate`. Un reintento conserva cuerpo y `event_id` y devuelve `duplicate: true`. Un evento modificado con el mismo ID, o un alta con datos distintos sobre el mismo aspirante, devuelve 409. Ante timeout, 429 o 5xx reintenta con espera progresiva y respeta `Retry-After`. Comparte únicamente el `event_id`, el ID del aspirante, la hora y el código HTTP para conciliar el ensayo.
 
-En **Admisiones → Inscripción y webhook → Aspirantes recibidos · SIIE Test**, consulta y busca por el ID nativo para verificar el vínculo, el período y la oferta. El panel almacena el alta en una bandeja de pruebas de Admisiones. Una reentrega no crea otra ficha ni dispara una creación en SIIE, una inscripción o mensajería. La recepción real desde el formulario queda por verificar con el emisor de Johnny.
+En **CRM → Preinscritos SIIE → Aspirantes recibidos · SIIE Test**, o desde **Admisiones → Inscripción y webhook**, busca por ID nativo para verificar el vínculo, el período y la oferta. Los recibos de este webhook de Test se conservan en una bandeja aislada de las campañas. El ID `2095225967` del emisor SIIE quedó recibido en Test con período `128` y oferta `1234`.
+
+La subpestaña del CRM también filtra las fichas vinculadas con clasificación **Preinscrito de SIIE**. Cada 30 minutos el backend concilia la entrega o lectura de una campaña revisada de Mensajería masiva recibida en la etapa de entrada. Un recibo válido de Meta permite mover la ficha a **Seguimiento** con la operación CRM idempotente que ya usa Mensajería masiva. Se respeta la etapa guardada por el asesor, los contactos con exclusión de mensajes y la clasificación de inscritos. La conciliación no crea envíos ni convierte el recibo de Test en contacto de campaña.
 
 ## Criterios de cierre de P25
 

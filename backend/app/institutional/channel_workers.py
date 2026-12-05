@@ -176,6 +176,7 @@ class Workers:
         from app.institutional.channel_media import MediaWorker
         from app.institutional.channel_recovery import maintenance
         from app.institutional.broadcast_catalog_refresh import Refresher
+        from app.institutional.broadcast_followup import PreinscritosReconciler
 
         events = EventWorker(self.settings)
         dispatcher = Dispatcher(self.settings, self.transport)
@@ -183,6 +184,7 @@ class Workers:
         catalog_refresh = Refresher(self.settings)
         from app.institutional.automatic_optout import Reconciler
         contact_preferences = Reconciler(self.settings)
+        preinscrito_followup = PreinscritosReconciler(self.settings)
         flow_worker = None
         failures = 0
         while not self.stop_event.is_set():
@@ -230,6 +232,11 @@ class Workers:
                         Worker(self.settings).once()
 
                     self.pulse.observe("broadcasts", run_broadcast)
+                if self.settings.ticket.get("version") == "cbn-institutional-operations-p11-v1":
+                    try:
+                        preinscrito_followup.once()
+                    except Exception:
+                        logger.warning("siie_prospect_followup_retry_required")
                 if not self.fast_queues:
                     self.pulse.observe("dispatch", dispatcher.once)
                 self.pulse.observe("maintenance", lambda: maintenance(self.settings))

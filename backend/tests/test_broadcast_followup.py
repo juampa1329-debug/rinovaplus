@@ -1,4 +1,5 @@
 import json
+from contextlib import contextmanager
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -103,3 +104,56 @@ def test_expired_authority_or_missing_crm_permission_keeps_receipt(
     monkeypatch.setattr(broadcasts, "authority", authority)
     assert not broadcast_followup.observe(c, settings, "queue", "delivered")
     assert state["updates"] == 0 and state["operations"] == 0
+
+
+def test_siie_reconciliation_uses_valid_receipt_and_runs_every_30_minutes(monkeypatch):
+    from pglast import parse_sql
+
+    from app.institutional import siie_webhook, store
+    from app.institutional.operations_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+
+    c, state, settings = harness(monkeypatch)
+    settings.ticket = {"version": "cbn-institutional-operations-p11-v1"}
+    clock = [1000]
+    calls = []
+    monkeypatch.setattr(broadcast_followup.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(siie_webhook, "config", lambda *_: {"stage_key": "qualification"})
+    monkeypatch.setattr(broadcast_followup, "read_configuration", lambda *_, **__: (
+        SimpleNamespace(stages=[SimpleNamespace(active=True, key="qualification", label="Calificación"),
+                                SimpleNamespace(active=True, key="followup", label="Seguimiento")]), 1,
+    ))
+    recipient = broadcast_dispatch.record(None, None, None)
+    snap = json.loads(recipient["Snapshot"])
+    snap["sent_stage"] = ""
+    recipient["Snapshot"] = json.dumps(snap)
+
+    @contextmanager
+    def transaction(_s, write=False, **kwargs):
+        assert kwargs["anonymous"]
+        c.write = write
+        yield c
+
+    def candidates(_c, sql, *params):
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        assert params[:4] == ("institution", "Calificación", "Seguimiento", "Seguimiento")
+        assert sql.count("?") == len(params)
+        assert "q.State IN('delivered','read')" in sql and "e.Status='processed'" in sql
+        assert "optout.ContactId=p.ContactId" in sql and "st.Section LIKE 'sg:%'" in sql
+        assert "='pre_registered'" in sql and "q.CreatedAt>=st.UpdatedAt" in sql
+        assert "NativeCampaignId=b.CampaignId" in sql
+        assert ("q.QueueId IN(?)" in sql) == c.write
+        calls.append((clock[0], c.write))
+        return [{"QueueId": "queue", "State": "delivered"}]
+
+    monkeypatch.setattr(store, "transaction", transaction)
+    monkeypatch.setattr(db, "rows", candidates)
+    worker = broadcast_followup.PreinscritosReconciler(settings)
+    worker.once()
+    assert (state["stage"], state["updates"]) == ("Seguimiento", 1)
+    clock[0] += 1799
+    worker.once()
+    assert calls == [(1000, False), (1000, True)]
+    clock[0] += 1
+    worker.once()
+    assert calls == [(1000, False), (1000, True), (2800, False), (2800, True)] and state["updates"] == 1

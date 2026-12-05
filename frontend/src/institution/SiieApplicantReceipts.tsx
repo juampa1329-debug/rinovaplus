@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Button, Notice } from "../shared/ui";
 import { useInstitution, useTask } from "./api";
 
@@ -35,7 +35,7 @@ const labels = {
   Interna: "Origen interno en SIIE",
 };
 
-export function SiieApplicantReceipts() {
+export function SiieApplicantReceipts({ autoLoad = false }: { autoLoad?: boolean }) {
   const { call, session } = useInstitution();
   const task = useTask();
   const [page, setPage] = useState<Page | null>(null);
@@ -55,6 +55,10 @@ export function SiieApplicantReceipts() {
       setFiltered(Boolean(id));
       setOffset(next);
     }, "");
+  const initialRead = useEffectEvent(() => read(0));
+  useEffect(() => {
+    if (autoLoad) initialRead();
+  }, [autoLoad]);
   const open = (id: number) =>
     void task.run(async () => {
       setDetail(null);
