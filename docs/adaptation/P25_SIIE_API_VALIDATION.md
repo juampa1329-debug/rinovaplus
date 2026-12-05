@@ -154,6 +154,12 @@ En **CRM → Preinscritos SIIE → Aspirantes recibidos · SIIE Test**, o desde 
 
 La subpestaña del CRM también filtra las fichas vinculadas con clasificación **Preinscrito de SIIE**. Cada 30 minutos el backend concilia la entrega o lectura de una campaña revisada de Mensajería masiva recibida en la etapa de entrada. Un recibo válido de Meta permite mover la ficha a **Seguimiento** con la operación CRM idempotente que ya usa Mensajería masiva. Se respeta la etapa guardada por el asesor, los contactos con exclusión de mensajes y la clasificación de inscritos. La conciliación no crea envíos ni convierte el recibo de Test en contacto de campaña.
 
+### Alta desde RinovaPlus y asesor de origen
+
+El alta revisada en Test usa `AspiranteRegistro.aspx` y conserva el ID de SIIE. Para automatizar el alta desde una ficha del CRM, la persona debe haber pedido iniciar el trámite y tener documento y tipo, nombres, primer apellido, celular, correo, oferta y período válidos del mismo entorno. Una ficha incompleta queda pendiente de completar. La relación de sincronización debe conservar el contacto de RinovaPlus, el entorno y el `idAspirante` que confirme SIIE. Frente a `applicant_exists` o a un resultado incierto, se concilia el mismo documento y oferta antes de iniciar otro POST. Una ficha recibida desde SIIE ya tiene su ID de origen.
+
+SIIE debe indicar cómo asignar **Rinova** en el campo de asesor al crear el aspirante y cómo comprobarlo en la ficha devuelta. `AspiranteRegistro.aspx` acepta un cuerpo cerrado sin campo de asesor. La opción a confirmar es que SIIE resuelva el asesor desde la credencial de integración o documente un campo oficial, su catálogo y la respuesta que lo acredita. El usuario de sistema de seguimientos `CRMRINOVAPLUS` acredita el origen de esa escritura y se valida por separado del asesor del aspirante. El alta automática de contactos reales y su atribución quedan pendientes de este contrato y de la habilitación del flujo productivo.
+
 ## Criterios de cierre de P25
 
 - [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.

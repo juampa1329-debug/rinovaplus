@@ -115,6 +115,9 @@ def test_siie_reconciliation_uses_valid_receipt_and_runs_every_30_minutes(monkey
 
     c, state, settings = harness(monkeypatch)
     settings.ticket = {"version": "cbn-institutional-operations-p11-v1"}
+    settings.postgres_profile = True
+    native_calls = []
+    c.native = lambda sql: native_calls.append(sql)
     clock = [1000]
     calls = []
     monkeypatch.setattr(broadcast_followup.time, "monotonic", lambda: clock[0])
@@ -157,3 +160,4 @@ def test_siie_reconciliation_uses_valid_receipt_and_runs_every_30_minutes(monkey
     clock[0] += 1
     worker.once()
     assert calls == [(1000, False), (1000, True), (2800, False), (2800, True)] and state["updates"] == 1
+    assert native_calls == ["SET LOCAL jit=off", "SET LOCAL jit=off"]

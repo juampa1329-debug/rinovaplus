@@ -184,7 +184,7 @@ class PreinscritosReconciler:
 
         with transaction(self.settings, anonymous=True) as c:
             if getattr(self.settings, "postgres_profile", False):
-                c.execute("SET LOCAL jit = off")
+                c.native("SET LOCAL jit=off")
             stages = configured_stages(c, self.settings)
             if not stages:
                 self.after = None
