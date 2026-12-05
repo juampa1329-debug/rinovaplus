@@ -255,8 +255,9 @@ def payment_options_message(options, *, numbered=False):
         if len(matches) != 1:
             raise HTTPException(409, "siie_automation_plan_ambiguous")
         option = matches[0]
-        lines = [emoji + " " + (code + " · " if numbered else "") + title,
-                 "💰 Total: " + money(option["amountCop"])]
+        lines = [emoji + " " + (code + " · " if numbered else "") + title]
+        if mode != "CONTADO" or len(option["installments"]) != 1:
+            lines.append("💰 Total: " + money(option["amountCop"]))
         for installment in option["installments"]:
             initial = ("ABONO" in installment["concept"].upper() or (
                 installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
@@ -265,8 +266,9 @@ def payment_options_message(options, *, numbered=False):
                 "Abono inicial" if mode == "FINANCIADO" and initial else installment["concept"].capitalize())
             lines.append("• " + label + ": " + money(installment["amountCop"]) + " — " + when(installment["dueDate"]))
         blocks.append("\n".join(lines))
-        answers.append(("«" + code + "» o " if numbered else "") + ("«contado»" if mode == "CONTADO" else "«financiado»"))
-    return "\n\n".join(blocks) + "\n\n👉 Puedes responder " + "; ".join(answers) + "."
+        label = "contado" if mode == "CONTADO" else "financiado"
+        answers.append("«" + code + "» (" + label + ")" if numbered else "«" + label + "»")
+    return "\n\n".join(blocks) + "\n👉 Responde " + " o ".join(answers) + "."
 
 
 def pdf_request(body):
@@ -544,7 +546,7 @@ def invoke(service, action, incoming):
     if action == "consultar_planes":
         work = service.query(identity, "plans")
         return {
-            "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n\n"
+            "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
             + payment_options_message(work["plans"]["options"])
         }
     if action in {"elegir_financiado", "elegir_contado"}:

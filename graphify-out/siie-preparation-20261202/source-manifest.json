@@ -27,6 +27,11 @@
       "lines": 127,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-payment-messages-20261204.json": {
+      "sha256": "3e073a80883a640113c2add40fbe3f5a6dcadf8bc83562f86672c9e2fa220419",
+      "lines": 55,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-webhook-chat-start-20261204.json": {
       "sha256": "e70e7129051f1aa4ab2a830023b3fb42b300c30993468eb7225308e2541d742d",
       "lines": 63,
@@ -73,18 +78,18 @@
       "kind": "code"
     },
     "backend/app/institutional/financial_guidance.py": {
-      "sha256": "0215ecfcc9eb84631e17f95631685c068f3c4e7b51c184be431a18bdf221da4d",
-      "lines": 126,
+      "sha256": "543ff1e6ca4becd371ff4911469dfa436935eccb5c694ee35e7887ed6757a78f",
+      "lines": 137,
       "kind": "code"
     },
     "backend/app/institutional/reply_delivery.py": {
-      "sha256": "8efbde27f43bbe502ec7ef65d2991ac632cdd8394cdab79c35c2344da682141f",
-      "lines": 299,
+      "sha256": "c60dfb73455e93c1dc6990e0706f26c52c88baaae8ca3d293f59ed0b50b9fff9",
+      "lines": 310,
       "kind": "code"
     },
     "backend/app/institutional/siie_agent.py": {
-      "sha256": "dd4e25403f5c2f9360367dba20ba2fac68b8cb309e75b6a11d39f874e4be6983",
-      "lines": 768,
+      "sha256": "5c4c5c7a262ae307a0e7a69e51aa1df9121bc4af478a292eb314032c3fee09a2",
+      "lines": 818,
       "kind": "code"
     },
     "backend/app/institutional/siie_api.py": {
@@ -108,8 +113,8 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_onboarding.py": {
-      "sha256": "87b7bebd30b0c2e3b804e0e4dbbc05f01c0a80ad34ef8b85a0e117a85151b2d7",
-      "lines": 1008,
+      "sha256": "5a2c0fcdbf7f6d46ac1eba91b862778efa82b4fe350bcf1f70e52845949a6e25",
+      "lines": 1005,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
@@ -158,8 +163,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "d63e48a8c780f5792000690024904f2221854f2fa98383ab343336784d00e285",
-      "lines": 1133,
+      "sha256": "59d23a51ceeb97f0abdf7af99601b31990d2771bee5b54e944a7463346aa7bf6",
+      "lines": 1136,
       "kind": "code"
     },
     "backend/tests/test_advisor_recovery.py": {
@@ -178,8 +183,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_agent.py": {
-      "sha256": "eb89c8293f129a7370ec23f3fd77dd02acf97f58e8e2f0c19ac45445f9b5d588",
-      "lines": 842,
+      "sha256": "3dcddcb8312a10714338cf21801192f666c669c0d1696d4546353f8c0b074ade",
+      "lines": 968,
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
@@ -193,8 +198,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_onboarding.py": {
-      "sha256": "fee468f319143403f1dd9980d999d23fe8b17da57128a44febd28c500bef690e",
-      "lines": 770,
+      "sha256": "e6429da169c1f829f346f950c7d786f4b563bb43d1c5dd8f9f49878a695aadf4",
+      "lines": 771,
       "kind": "code"
     },
     "backend/tests/test_siie_registration.py": {
@@ -272,6 +277,11 @@
       "lines": 76,
       "kind": "semantic"
     },
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md": {
+      "sha256": "2fa5a9c7521321877f2fe228a03e7972a71be8846ab78dc86bdfbd259108bfee",
+      "lines": 48,
+      "kind": "semantic"
+    },
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md": {
       "sha256": "dd54980d0b07087cc5e52b76de7ee032527822c3cb6c5a5bcdb0918ac9aff39e",
       "lines": 48,
@@ -303,8 +313,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json": {
-      "sha256": "b7a9f44b055a82762c8c89a6d9c9c45aa69fe6c741e78f80b0bc106ce161fa7f",
-      "lines": 285,
+      "sha256": "692febab5e6cd85e07fde0b3e7f7ffd368f403f9fbafe03d58d7e91741eedf8c",
+      "lines": 307,
       "kind": "build_input"
     },
     "frontend/src/institution/MissingReplies.tsx": {
@@ -360,6 +370,8 @@
   },
   "document_scope_pattern": "docs/adaptation/*2026112[45678].md",
   "discovered_document_scope": [
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
+    "artifacts/live/preicfes-payment-messages-20261204.json",
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
     "artifacts/live/preicfes-webhook-chat-start-20261204.json",
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
@@ -391,23 +403,23 @@
     "docs/adaptation/fragments/continuity-20261202-siie-preparation.json"
   ],
   "counts": {
-    "semantic_sources": 25,
+    "semantic_sources": 27,
     "code_sources": 44,
-    "semantic_nodes": 25,
+    "semantic_nodes": 27,
     "semantic_edges": 0,
-    "ast_nodes": 794,
-    "ast_edges": 2543,
+    "ast_nodes": 807,
+    "ast_edges": 2580,
     "literal_code_references": 0,
-    "raw_edges": 2543,
-    "nodes": 819,
-    "edges": 1978,
-    "communities": 52
+    "raw_edges": 2580,
+    "nodes": 834,
+    "edges": 2013,
+    "communities": 59
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 553,
+    "excluded_dangling_edges": 555,
     "excluded_self_loop_edges": 1,
     "dangling_by_relation": {
-      "imports_from": 364,
+      "imports_from": 366,
       "imports": 189
     },
     "duplicate_pair_groups": 9,
@@ -415,7 +427,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 1
   },
-  "input_fingerprint": "e49758398f2b7464af4d01777f070dee4780be6a39b61b4198f5e2614ca50d80",
+  "input_fingerprint": "637d1fe394fe857ef208802df3aa6c95204043fba3fc38837ad806dc1868552a",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_advisor_recovery_test_recovery_creates_new_operation_once_after_review_preserving_old_handoff",
@@ -552,12 +564,12 @@
       ]
     }
   ],
-  "graph_sha256": "7c6813218b8781c75fc87f5fa99d51739e68bcc175815d68af63a917cb83201f",
+  "graph_sha256": "5e4b075c5cec672f6f018538d2a430234cf7cc82b6ced917012dbf70bfc6a78a",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "7d7c519d1beedd2160d20cf7e27b0fb7fddb6413e5e192b9f24d9bf67a09c00a"
+  "query_sha256": "9add4a21cb20f7006faf74cfcc702cac78987ca716b8dd60956f33e55f1ea1a1"
 }

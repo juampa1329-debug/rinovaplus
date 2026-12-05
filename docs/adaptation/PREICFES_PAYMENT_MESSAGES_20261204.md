@@ -18,7 +18,7 @@ Se enviaron a petición del titular tres muestras humanas de los textos del vola
 
 ## Estructura determinista y datos de SIIE
 
-La plantilla de identidad y opciones usa espacios, emojis, importes COP y fechas legibles. Los importes, conceptos y vencimientos proceden de la cotización vigente. Contado siempre es opción 1 y financiado opción 2, incluso si SIIE devuelve otro orden. También se entienden «opción 1», «opción 2», «plan A», «plan B» y las expresiones naturales anteriores; una pregunta, condición, negación, cita, audio transcrito o letra suelta no elige un plan.
+La plantilla de identidad y opciones usa **dos bloques**, emojis, importes COP y fechas legibles. A petición del titular se acortó la primera muestra: confirmación breve junto a contado; financiado con sus vencimientos y la instrucción para responder al final, sin párrafos adicionales ni repetir el total de contado. Los importes, conceptos y vencimientos proceden de la cotización vigente. Contado siempre es opción 1 y financiado opción 2, incluso si SIIE devuelve otro orden. También se entienden «opción 1», «opción 2», «plan A», «plan B» y las expresiones naturales anteriores; una pregunta, condición, negación, cita, audio transcrito o letra suelta no elige un plan.
 
 Un número sólo se ejecuta si el backend conserva ese mensaje de opciones numeradas para la misma inscripción y modalidad, aceptado por el canal, inmediatamente anterior, dentro de treinta minutos y de la misma época de control. Los mensajes antiguos sin numeración no adquieren ese permiso. Se conservan revisión del entorno, identidad, Humano, No contactar, cotización vigente, idempotencia y conciliación. No se modifican ni reenvían las opciones antiguas ya entregadas.
 

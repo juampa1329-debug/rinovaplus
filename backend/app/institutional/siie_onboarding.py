@@ -817,13 +817,9 @@ class Worker:
                         {**value["metadata"], "automation_enabled": True, "automation_conversation": sender["conversationId"]},
                         {**value["private"], "agent_permission": grant}, value)
             db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
-        body = "✅ ¡Listo! Tu inscripción de PRE-ICFES está verificada."
+        body = "✅ Tu inscripción de PRE-ICFES está verificada."
         if private.get("proof", {}).get("document_type"):
-            declared_type = private["proof"]["document_type"]
-            type_label = {"CC": "cédula de ciudadanía", "TI": "tarjeta de identidad",
-                          "CE": "cédula de extranjería"}.get(declared_type, declared_type.casefold())
-            body += ("\n🪪 Corroboramos tu documento terminado en " + event["documento"][-4:]
-                     + ". Tipo indicado: " + type_label + ".")
+            body += "\n🪪 Documento terminado en " + event["documento"][-4:] + "."
         numbered_modes = None
         if work.get("assignment"):
             body += "\n\n📄 Tu plan ya está asignado. Puedes pedirme tu volante cuando lo necesites."
@@ -832,11 +828,10 @@ class Worker:
             if len({v["mode"] for v in options}) != len(options):
                 raise HTTPException(409, "siie_automation_plan_ambiguous")
             from app.institutional.siie_agent import payment_options_message
-            body += "\n\nElige cómo prefieres pagar:\n\n" + payment_options_message(options, numbered=True)
-            body += "\n📄 Al elegir, te enviaré el PDF del pago único o del abono inicial, según tu plan."
+            body += "\n" + payment_options_message(options, numbered=True)
             numbered_modes = [v["mode"] for v in options]
         if test:
-            body = "🧪 SIIE Test: este es un ensayo y no debes realizar pagos.\n\n" + body
+            body = "🧪 SIIE Test: no debes realizar pagos.\n" + body
         self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
 
     def once(self):

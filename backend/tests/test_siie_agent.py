@@ -268,6 +268,8 @@ def test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arri
     assert "Abono inicial: $220.000 COP" in text and "Cuota 1: $220.000 COP" in text
     assert "15 de diciembre de 2026" in text and "10 de febrero de 2027" in text
     assert "16 de diciembre" not in text and "«1»" in text and "«2»" in text
+    assert text.count("\n\n") == 1
+    assert text.count("$800.000 COP") == 1
     assert options == before
 
 

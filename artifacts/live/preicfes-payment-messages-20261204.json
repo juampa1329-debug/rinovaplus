@@ -20,6 +20,7 @@
     "diagnostics_refresh_stale_until_reload": true
   },
   "new_copy": {
+    "compact_payment_blocks": 2,
     "fixed_numbers": {"1": "CONTADO", "2": "FINANCIADO"},
     "number_alias_requires_accepted_numbered_prompt_same_epoch": true,
     "date_and_amount_source": "current_siie_quote",

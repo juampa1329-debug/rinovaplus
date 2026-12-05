@@ -1318,7 +1318,7 @@
       "label": "_normalized()",
       "file_type": "code",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L33",
+      "source_location": "L42",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1327,7 +1327,7 @@
       "label": "for_turn()",
       "file_type": "code",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L38",
+      "source_location": "L47",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1336,7 +1336,7 @@
       "label": "environment_name()",
       "file_type": "code",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L69",
+      "source_location": "L78",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1345,7 +1345,7 @@
       "label": "review_fallback()",
       "file_type": "code",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L78",
+      "source_location": "L87",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1354,7 +1354,7 @@
       "label": "unavailable_fallback()",
       "file_type": "code",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L98",
+      "source_location": "L109",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1367,27 +1367,27 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_financial_guidance_rationale_39",
+      "id": "backend_app_institutional_financial_guidance_rationale_48",
       "label": "Only an unambiguous procedural question may recover a model's empty review.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L39",
+      "source_location": "L48",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_financial_guidance_rationale_79",
+      "id": "backend_app_institutional_financial_guidance_rationale_88",
       "label": "Safe orientation only; never overrides wait, human requests or financial tools.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L79",
+      "source_location": "L88",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_financial_guidance_rationale_99",
+      "id": "backend_app_institutional_financial_guidance_rationale_110",
       "label": "A truthful reply when financial tools are unavailable, without a takeover.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L99",
+      "source_location": "L110",
       "_origin": "ast"
     },
     {
@@ -2361,7 +2361,7 @@
       "label": ".review()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L651",
+      "source_location": "L653",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2370,7 +2370,7 @@
       "label": ".link()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L678",
+      "source_location": "L680",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2379,7 +2379,7 @@
       "label": ".advance()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L716",
+      "source_location": "L718",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2388,7 +2388,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L840",
+      "source_location": "L837",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2397,7 +2397,7 @@
       "label": "Configuration",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L884",
+      "source_location": "L881",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2407,7 +2407,7 @@
       "label": "Adopt",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L891",
+      "source_location": "L888",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2417,7 +2417,7 @@
       "label": "IdentificationEdit",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L897",
+      "source_location": "L894",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2427,7 +2427,7 @@
       "label": "identification_contact()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L903",
+      "source_location": "L900",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2436,7 +2436,7 @@
       "label": "identification_value()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L910",
+      "source_location": "L907",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2445,7 +2445,7 @@
       "label": "edit_identification()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L916",
+      "source_location": "L913",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2454,7 +2454,7 @@
       "label": "install()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L943",
+      "source_location": "L940",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2640,7 +2640,7 @@
       "label": "granted_flows()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L55",
+      "source_location": "L56",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2649,7 +2649,7 @@
       "label": "check_grant()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L69",
+      "source_location": "L70",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2658,7 +2658,7 @@
       "label": "snapshot()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L80",
+      "source_location": "L81",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2667,7 +2667,7 @@
       "label": "enrich()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L134",
+      "source_location": "L135",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2676,7 +2676,7 @@
       "label": "service_scope()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L151",
+      "source_location": "L152",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2685,7 +2685,7 @@
       "label": "enrich_service()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L174",
+      "source_location": "L175",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2694,7 +2694,7 @@
       "label": "requested()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L193",
+      "source_location": "L194",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2703,7 +2703,25 @@
       "label": "explicit_mode()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L207",
+      "source_location": "L208",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_agent_option_mode",
+      "label": "option_mode()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L227",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_agent_payment_options_message",
+      "label": "payment_options_message()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L240",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2712,7 +2730,7 @@
       "label": "pdf_request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L226",
+      "source_location": "L274",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2721,7 +2739,7 @@
       "label": "next_voucher_request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L234",
+      "source_location": "L282",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2730,7 +2748,7 @@
       "label": "tool_input()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L257",
+      "source_location": "L305",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2739,7 +2757,7 @@
       "label": "forced_action()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L271",
+      "source_location": "L319",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2748,7 +2766,7 @@
       "label": "assignment_question()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L291",
+      "source_location": "L339",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2757,7 +2775,7 @@
       "label": "affirmative()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L301",
+      "source_location": "L349",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2766,7 +2784,7 @@
       "label": "confirmation_matches()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L311",
+      "source_location": "L359",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2775,7 +2793,7 @@
       "label": "AgentFinance",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L346",
+      "source_location": "L394",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2785,7 +2803,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L347",
+      "source_location": "L395",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2794,7 +2812,7 @@
       "label": ".tx()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L357",
+      "source_location": "L405",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2803,7 +2821,7 @@
       "label": ".actor()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L360",
+      "source_location": "L408",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2812,7 +2830,7 @@
       "label": ".request()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L388",
+      "source_location": "L436",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2821,7 +2839,7 @@
       "label": ".automatic_voucher_choice()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L394",
+      "source_location": "L442",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2830,7 +2848,7 @@
       "label": ".pdf_confirmation()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L415",
+      "source_location": "L467",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2839,7 +2857,7 @@
       "label": "invoke()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L456",
+      "source_location": "L508",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2848,7 +2866,7 @@
       "label": "deliver_voucher()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L566",
+      "source_location": "L611",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2857,7 +2875,7 @@
       "label": "require_confirmed()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L629",
+      "source_location": "L677",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2866,7 +2884,7 @@
       "label": "tool_failure()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L639",
+      "source_location": "L687",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2875,7 +2893,7 @@
       "label": "store_pdf()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L655",
+      "source_location": "L703",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2884,7 +2902,7 @@
       "label": "attach()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L729",
+      "source_location": "L777",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2893,7 +2911,7 @@
       "label": "authorize_dispatch()",
       "file_type": "code",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L754",
+      "source_location": "L802",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2906,51 +2924,67 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_152",
+      "id": "backend_app_institutional_siie_agent_rationale_153",
       "label": "A closed grant can explain its own pause, but cannot expose a record or run IO.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L152",
+      "source_location": "L153",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_208",
+      "id": "backend_app_institutional_siie_agent_rationale_209",
       "label": "A model label alone cannot authorize a financial choice or quoted input.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L208",
+      "source_location": "L209",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_258",
+      "id": "backend_app_institutional_siie_agent_rationale_228",
+      "label": "A short selection still needs its accepted, numbered quote before IO.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L228",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_agent_rationale_241",
+      "label": "Present source amounts and dates without changing the financial quote.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L241",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_siie_agent_rationale_306",
       "label": "Only a verified-media transcript may supply a voice request for a PDF.…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L258",
+      "source_location": "L306",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_312",
+      "id": "backend_app_institutional_siie_agent_rationale_360",
       "label": "Only our accepted tool question in the unchanged workflow can authorize a yes.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L312",
+      "source_location": "L360",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_457",
+      "id": "backend_app_institutional_siie_agent_rationale_509",
       "label": "State-based tools: never reassign an existing plan or re-POST an uncertain…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L457",
+      "source_location": "L509",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_siie_agent_rationale_640",
+      "id": "backend_app_institutional_siie_agent_rationale_688",
       "label": "Retain only a fixed code; never blame the source for a local preflight.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L640",
+      "source_location": "L688",
       "_origin": "ast"
     },
     {
@@ -4300,7 +4334,7 @@
       "label": "test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L529",
+      "source_location": "L530",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4309,7 +4343,7 @@
       "label": "test_no_assignment_before_the_payment_options_are_accepted_by_the_channel()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L556",
+      "source_location": "L557",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4318,7 +4352,7 @@
       "label": "test_leased_work_cannot_advance_after_policy_revocation()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L569",
+      "source_location": "L570",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4327,7 +4361,7 @@
       "label": "test_identity_proof_is_bound_to_document_event_and_actual_sender()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L588",
+      "source_location": "L589",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4336,7 +4370,7 @@
       "label": "test_preparation_corroborates_and_binds_before_grant_without_assigning_or_ordering()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L603",
+      "source_location": "L604",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4345,7 +4379,7 @@
       "label": "test_challenge_is_sent_only_after_read_only_source_corroboration()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L637",
+      "source_location": "L638",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4354,7 +4388,7 @@
       "label": "test_different_phone_never_gets_plans_or_a_grant_if_siie_rejects_the_binding()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L665",
+      "source_location": "L666",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4363,7 +4397,7 @@
       "label": "test_api_policy_requires_admin_review_and_old_receipt_adoption_is_explicit()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L706",
+      "source_location": "L707",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4372,7 +4406,7 @@
       "label": "test_policy_save_uses_real_audit_contract()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L731",
+      "source_location": "L732",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4381,7 +4415,7 @@
       "label": "test_all_literal_sql_added_by_preparation_parses_in_postgres()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L759",
+      "source_location": "L760",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4758,11 +4792,56 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_siie_agent_test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow",
+      "label": "test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L239",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan",
+      "label": "test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L253",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arrive_reversed",
+      "label": "test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arrive_reversed()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L257",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch",
+      "label": "test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L282",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing",
+      "label": "test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L306",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_siie_agent_confirmation_fixture",
       "label": "confirmation_fixture()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L234",
+      "source_location": "L315",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4771,7 +4850,7 @@
       "label": "test_yes_to_same_accepted_tool_question_preserves_workflow_authority()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L277",
+      "source_location": "L358",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4780,7 +4859,7 @@
       "label": "test_yes_cannot_confirm_a_different_or_unaccepted_question()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L301",
+      "source_location": "L382",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4789,7 +4868,7 @@
       "label": "test_ambiguous_or_quoted_yes_does_not_authorize_pdf()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L339",
+      "source_location": "L420",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4798,7 +4877,7 @@
       "label": "test_accepted_clarification_can_be_confirmed_without_repeating_pdf_word()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L344",
+      "source_location": "L425",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4807,7 +4886,7 @@
       "label": "test_real_finance_emits_once_after_bound_yes_and_rejects_unrelated_yes()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L357",
+      "source_location": "L438",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4816,7 +4895,7 @@
       "label": "test_confirmation_query_checks_last_message_in_same_identity_account_and_is_portable()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L390",
+      "source_location": "L471",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4825,7 +4904,7 @@
       "label": "test_model_has_no_arbitrary_or_ungranted_action()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L440",
+      "source_location": "L521",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4834,7 +4913,7 @@
       "label": "test_scoped_tools_are_absent_from_normal_or_public_generation_schema()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L445",
+      "source_location": "L526",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4843,7 +4922,7 @@
       "label": "test_grant_lookup_is_bounded_and_portable()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L459",
+      "source_location": "L540",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4852,7 +4931,7 @@
       "label": "test_worker_tool_uses_same_human_optout_account_fences_before_source_io()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L479",
+      "source_location": "L560",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4861,7 +4940,7 @@
       "label": "test_lease_loss_stops_tools_before_source_io()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L507",
+      "source_location": "L588",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4870,7 +4949,7 @@
       "label": "test_grant_requires_recent_operator_and_is_bound_to_one_existing_workflow()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L522",
+      "source_location": "L603",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4879,7 +4958,7 @@
       "label": "test_snapshot_exposes_quote_facts_without_legal_identity_or_source_ids()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L552",
+      "source_location": "L633",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4888,7 +4967,7 @@
       "label": "test_repeated_document_is_not_queued_again_or_overwritten()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L580",
+      "source_location": "L661",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4897,7 +4976,7 @@
       "label": "test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting_prior_send()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L607",
+      "source_location": "L688",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4906,7 +4985,25 @@
       "label": "test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch()",
       "file_type": "code",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L639",
+      "source_location": "L720",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_real_voucher_includes_reviewed_payment_followups_only_outside_test",
+      "label": "test_real_voucher_includes_reviewed_payment_followups_only_outside_test()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L936",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_siie_agent_test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment",
+      "label": "test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L956",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5361,11 +5458,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_reply_delivery_plan_document",
+      "label": "plan_document()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_reply_delivery_quote_reference",
       "label": "quote_reference()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L114",
+      "source_location": "L125",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5374,7 +5480,7 @@
       "label": "require_previous()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L140",
+      "source_location": "L151",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5383,7 +5489,7 @@
       "label": "typing()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L158",
+      "source_location": "L169",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5392,7 +5498,7 @@
       "label": "confirmed_meta_echo()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L188",
+      "source_location": "L199",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5401,7 +5507,7 @@
       "label": "pending_bot_history()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L221",
+      "source_location": "L232",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5410,7 +5516,7 @@
       "label": "diagnose_meta_echoes()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L231",
+      "source_location": "L242",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5419,7 +5525,7 @@
       "label": "next_typing()",
       "file_type": "code",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L267",
+      "source_location": "L278",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5449,42 +5555,50 @@
     },
     {
       "id": "backend_app_institutional_reply_delivery_rationale_115",
-      "label": "Quote the oldest pending input once; the newest input still fences dispatch.",
+      "label": "One PDF caption, then complete text messages under the same ordered group.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
       "source_location": "L115",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_159",
+      "id": "backend_app_institutional_reply_delivery_rationale_126",
+      "label": "Quote the oldest pending input once; the newest input still fences dispatch.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L126",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_reply_delivery_rationale_170",
       "label": "Best effort provider action, never a message receipt fabricated by the CRM.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L159",
+      "source_location": "L170",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_189",
+      "id": "backend_app_institutional_reply_delivery_rationale_200",
       "label": "Recognize a redundant projection only by the provider's accepted ID. An echo…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L189",
+      "source_location": "L200",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_232",
+      "id": "backend_app_institutional_reply_delivery_rationale_243",
       "label": "Bounded flags for a scoped admin read, never source text or identifiers. This…",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L232",
+      "source_location": "L243",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_reply_delivery_rationale_268",
+      "id": "backend_app_institutional_reply_delivery_rationale_279",
       "label": "Show processing during the actual persisted gap, after prior acceptance.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L268",
+      "source_location": "L279",
       "_origin": "ast"
     },
     {
@@ -7035,6 +7149,24 @@
     },
     {
       "id": "siie_preparation_0",
+      "label": "PREICFES_PAYMENT_MESSAGES_20261204.md",
+      "source_file": "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# PRE-ICFES: chat activo, identidad natural y mensajes de pago\n\nEstado: **flujo financiado automático observado en Test; nuevo formato validado localmente, pendiente de publicar**. No activa SIIE Producción ni acredita un pago. Los pilotos anteriores siguen abiertos hasta «test finalizado».\n\n## Ensayo con chat antes del formulario\n\nSe retiraron recuperablemente las cinco fichas del teléfono de prueba en otras cuentas, con revisión individual y contraseña; la búsqueda quedó en cero. No se borraron órdenes o inscripciones SIIE. Una entrada auténtica posterior creó un hilo nuevo, en IA y sin identificación anterior. El agente compartió el enlace comercial de Producción; no se cambió ese enlace global por un ensayo.\n\nTras confirmar ese chat y con aprobación puntual del acuerdo, se envió una sola inscripción ficticia G1 en el formulario Test. Se cotejaron recibo, teléfono, documento y los cuatro identificadores nativos del webhook. Referencias en el protocolo privado, no en memoria comercial.\n\nEl webhook se recibió el **4 de diciembre a las 19:29:16 Bogotá**. El mismo chat recibió el desafío automático con **Leído, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboración, vínculo, asignación o emisión.\n\nNúmero solo → pregunta por tipo **Leída 19:30:50**, sin inferir CC/TI ni repetir el número. Tipo natural «Cédula» → opciones de pago **Leídas 19:31:15**. Elección auténtica «Financiado» → PDF del abono inicial por **$220.000 COP, Leído 19:33:11, un intento**. Se observó un único adjunto en el hilo nuevo. El tipo figura declarado y el número cotejado con SIIE en la ficha. La selección sigue requiriendo texto original inequívoco.\n\nLa consulta de Diagnósticos en caliente permaneció visualmente pendiente tras actualizar; una recarga mostró la finalización y el recibo reales. No se atribuye esa demora visual a falta de envío ni se reintentó. Queda por investigar esa actualización dentro de P24; no es una aceptación nueva de latencia.\n\nSe enviaron a petición del titular tres muestras humanas de los textos del volante (todas Leídas) y una muestra de contado/financiado (Entregada). Se rotularon Test, sin pagos ni segundo PDF. El chat se devolvió a IA después de cada muestra. Son vistas de redacción, no nuevas operaciones o cotizaciones aceptadas.\n\n## Estructura determinista y datos de SIIE\n\nLa plantilla de identidad y opciones usa **dos bloques**, emojis, importes COP y fechas legibles. A petición del titular se acortó la primera muestra: confirmación breve junto a contado; financiado con sus vencimientos y la instrucción para responder al final, sin párrafos adicionales ni repetir el total de contado. Los importes, conceptos y vencimientos proceden de la cotización vigente. Contado siempre es opción 1 y financiado opción 2, incluso si SIIE devuelve otro orden. También se entienden «opción 1», «opción 2», «plan A», «plan B» y las expresiones naturales anteriores; una pregunta, condición, negación, cita, audio transcrito o letra suelta no elige un plan.\n\nUn número sólo se ejecuta si el backend conserva ese mensaje de opciones numeradas para la misma inscripción y modalidad, aceptado por el canal, inmediatamente anterior, dentro de treinta minutos y de la misma época de control. Los mensajes antiguos sin numeración no adquieren ese permiso. Se conservan revisión del entorno, identidad, Humano, No contactar, cotización vigente, idempotencia y conciliación. No se modifican ni reenvían las opciones antiguas ya entregadas.\n\nAl entregar un volante real, el backend prepara un grupo ordenado:\n\n1. Texto breve del volante con un único PDF.\n2. Davivienda, efectivo en el banco, puntos de Buenavista/Las Olas e impresión láser.\n3. Sede de la avenida del Libertador: únicamente tarjetas débito/crédito; efectivo sólo en el banco.\n\nSon instrucciones confirmadas por el titular el 4 de diciembre. No se inventan horarios, datos de recaudo, enlaces de pago ni procedimiento para enviar comprobantes. Los agentes generales y especialistas heredan la misma orientación compartida. El importe no se escribe en la plantilla y la emisión no acredita pago.\n\nLos dos textos adicionales no adjuntan otro PDF, esperan la aceptación de la parte anterior y revalidan remitente, contexto, control y autorización financiera. Las notas de voz conservan su recorrido anterior. En Test el envío automático conserva sólo PDF y advertencia de no pagar; las indicaciones bancarias reales no se añaden al ensayo.\n\n## Comprobaciones y límites\n\n- **835 backend focalizadas pasan, una omitida**, incluyendo guardas SIIE, identidad natural, orden de entregas y continuidad. Nuevos casos reproducidos en rojo antes del cambio; luego verdes. No servicios externos en estas pruebas.\n- Opciones 1/2 y A/B, preguntas/negaciones/citas, falta de mensaje numerado, entrega pendiente, cambio de época, catálogo en orden inverso, importe/vencimiento inalterados, asignación y emisión idempotentes cubiertos.\n- Worker real ejercitado con PDF y dos textos: un adjunto, tres partes; reejecución sin duplicar y modo Humano bloqueando la salida. Compatibilidad con salidas anteriores de una sola parte preservada.\n- Ruff E9/F aprobado. Ocho fallos de `admissions_context_limit` de orientación se reprodujeron con ambos módulos originales de HEAD ejecutados en memoria: mismos ocho fallos y seis casos que pasan. No se declara suite global verde. Política compartida 1411 frente 1408 caracteres; política de pagos 2795 frente 2787. Sin elevar límites.\n- No nueva prueba negativa de documento en el chat real. El código existente rechaza números distintos, pide corregir y deriva tras tres intentos completos fallidos; tipo declarado no equivale a cotejo del tipo en SIIE.\n- P25 conserva **22/32 operaciones y 2/8 cierres**; P26 conserva **0/8**. La evidencia del ensayo respalda el recorrido, sin aceptar la habilitación general de Producción.\n\n## Publicación y siguientes pasos\n\nPendiente publicar el nuevo formato, comprobar el backend saludable y conservar los pilotos abiertos. La elección por números tiene validación aislada; no se afirma aceptación nativa de ese formato nuevo con una asignación real. El PDF del ensayo anterior pertenece al código ya desplegado antes de este cambio. No repetir inscripción, asignación, emisión o envío para simular esa aceptación.\n\nLa preparación automática de Test y sus escrituras permanecen temporalmente autorizadas durante el ensayo; recepción ON, pasarela y SIIE Producción OFF. `ignore_remote_clock` de Test permanece vigente. Apagar los permisos temporales al cierre explícito del ensayo, sin alterar la excepción temporal permanente.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_1",
+      "label": "preicfes-payment-messages-20261204.json",
+      "source_file": "artifacts/live/preicfes-payment-messages-20261204.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"date_bogota\": \"2026-12-04\",\n  \"status\": \"native_existing_chat_webhook_financed_pdf_read_new_copy_pending_deployment\",\n  \"native_trial\": {\n    \"fresh_chat_before_test_registration\": true,\n    \"registration_submitted_once\": true,\n    \"webhook_received_bogota\": \"2026-12-04T19:29:16-05:00\",\n    \"identity_prompt_read_bogota\": \"2026-12-04T19:29:26-05:00\",\n    \"number_only_then_natural_document_type\": true,\n    \"payment_options_read_bogota\": \"2026-12-04T19:31:15-05:00\",\n    \"authentic_choice\": \"FINANCIADO\",\n    \"pdf_amount_cop\": 220000,\n    \"pdf_read_bogota\": \"2026-12-04T19:33:11-05:00\",\n    \"pdf_send_attempts\": 1,\n    \"pdf_attachments_visible\": 1,\n    \"manual_financial_buttons_used\": false,\n    \"human_payment_preview_messages_read\": 3,\n    \"human_options_preview_delivered\": true,\n    \"chat_restored_to_ai_after_previews\": true,\n    \"diagnostics_refresh_stale_until_reload\": true\n  },\n  \"new_copy\": {\n    \"compact_payment_blocks\": 2,\n    \"fixed_numbers\": {\"1\": \"CONTADO\", \"2\": \"FINANCIADO\"},\n    \"number_alias_requires_accepted_numbered_prompt_same_epoch\": true,\n    \"date_and_amount_source\": \"current_siie_quote\",\n    \"document_group_parts_outside_test\": 3,\n    \"pdf_attachments_per_group\": 1,\n    \"cash_only_at_bank\": true,\n    \"site_debit_credit_only\": true,\n    \"laser_printing\": true,\n    \"test_bank_followups_disabled\": true,\n    \"native_numbered_choice_acceptance_verified\": false\n  },\n  \"validation\": {\n    \"backend_passed\": 835,\n    \"backend_skipped\": 1,\n    \"ruff_e9_f\": true,\n    \"guidance_context_failures_reproduced_with_tracked_baseline\": 8,\n    \"guidance_other_passed\": 6,\n    \"shared_policy_chars_current_previous\": [1411, 1408],\n    \"payment_policy_chars_current_previous\": [2795, 2787],\n    \"global_suite_green\": false\n  },\n  \"acceptance_unchanged\": {\"P25_operations\": \"22/32\", \"P25_closures\": \"2/8\", \"P26\": \"0/8\"},\n  \"controls\": {\n    \"test_pilots_remain_open_until_explicit_completion\": true,\n    \"production_siie_enabled\": false,\n    \"payment_gateway_enabled\": false,\n    \"payments_performed\": 0,\n    \"moodle_calls\": 0,\n    \"permanent_test_clock_policy_unchanged\": true\n  },\n  \"private_references\": \"ignored_local_protocol_only\"\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_2",
       "label": "PREICFES_WEBHOOK_CHAT_START_20261204.md",
       "source_file": "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
       "source_location": "Documento completo",
@@ -7043,7 +7175,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_1",
+      "id": "siie_preparation_3",
       "label": "preicfes-webhook-chat-start-20261204.json",
       "source_file": "artifacts/live/preicfes-webhook-chat-start-20261204.json",
       "source_location": "Documento completo",
@@ -7052,7 +7184,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_2",
+      "id": "siie_preparation_4",
       "label": "SIIE_TEMPORAL_POLICY_20261204.md",
       "source_file": "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
       "source_location": "Documento completo",
@@ -7061,7 +7193,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_3",
+      "id": "siie_preparation_5",
       "label": "siie-temporal-policy-20261204.json",
       "source_file": "artifacts/live/siie-temporal-policy-20261204.json",
       "source_location": "Documento completo",
@@ -7070,7 +7202,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_4",
+      "id": "siie_preparation_6",
       "label": "SIIE_API_RECHECK_20261204.md",
       "source_file": "docs/adaptation/SIIE_API_RECHECK_20261204.md",
       "source_location": "Documento completo",
@@ -7079,7 +7211,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_5",
+      "id": "siie_preparation_7",
       "label": "siie-api-recheck-20261204.json",
       "source_file": "artifacts/live/siie-api-recheck-20261204.json",
       "source_location": "Documento completo",
@@ -7088,7 +7220,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_6",
+      "id": "siie_preparation_8",
       "label": "PRICES_AGENT_ATTENTION_20261204.md",
       "source_file": "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
       "source_location": "Documento completo",
@@ -7097,7 +7229,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_7",
+      "id": "siie_preparation_9",
       "label": "prices-agent-attention-20261204.json",
       "source_file": "artifacts/live/prices-agent-attention-20261204.json",
       "source_location": "Documento completo",
@@ -7106,7 +7238,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_8",
+      "id": "siie_preparation_10",
       "label": "INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_file": "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_location": "Documento completo",
@@ -7115,7 +7247,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_9",
+      "id": "siie_preparation_11",
       "label": "inbox-ad-notices-phone-handoff-20261203.json",
       "source_file": "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
       "source_location": "Documento completo",
@@ -7124,7 +7256,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_10",
+      "id": "siie_preparation_12",
       "label": "PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_location": "Documento completo",
@@ -7133,7 +7265,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_11",
+      "id": "siie_preparation_13",
       "label": "preicfes-flexible-identity-20261202.json",
       "source_file": "artifacts/live/preicfes-flexible-identity-20261202.json",
       "source_location": "Documento completo",
@@ -7142,7 +7274,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_12",
+      "id": "siie_preparation_14",
       "label": "PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_file": "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_location": "Documento completo",
@@ -7151,7 +7283,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_13",
+      "id": "siie_preparation_15",
       "label": "PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_location": "Documento completo",
@@ -7160,7 +7292,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_14",
+      "id": "siie_preparation_16",
       "label": "PREICFES_FINANCED_RESTART_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
       "source_location": "Documento completo",
@@ -7169,7 +7301,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_15",
+      "id": "siie_preparation_17",
       "label": "preicfes-financed-restart-20261202.json",
       "source_file": "artifacts/live/preicfes-financed-restart-20261202.json",
       "source_location": "Documento completo",
@@ -7178,7 +7310,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_16",
+      "id": "siie_preparation_18",
       "label": "P26_PREICFES_PRODUCTION.md",
       "source_file": "docs/adaptation/P26_PREICFES_PRODUCTION.md",
       "source_location": "Documento completo",
@@ -7187,7 +7319,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_17",
+      "id": "siie_preparation_19",
       "label": "preicfes-automatic-preparation-20261202.json",
       "source_file": "artifacts/live/preicfes-automatic-preparation-20261202.json",
       "source_location": "Documento completo",
@@ -7196,7 +7328,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_18",
+      "id": "siie_preparation_20",
       "label": "VOICE_LINKS_TEXT_20261202.md",
       "source_file": "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
       "source_location": "Documento completo",
@@ -7205,7 +7337,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_19",
+      "id": "siie_preparation_21",
       "label": "voice-links-text-20261202.json",
       "source_file": "artifacts/live/voice-links-text-20261202.json",
       "source_location": "Documento completo",
@@ -7214,7 +7346,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_20",
+      "id": "siie_preparation_22",
       "label": "PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_location": "Documento completo",
@@ -7223,7 +7355,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_21",
+      "id": "siie_preparation_23",
       "label": "preicfes-next-installment-20261202.json",
       "source_file": "artifacts/live/preicfes-next-installment-20261202.json",
       "source_location": "Documento completo",
@@ -7232,7 +7364,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_22",
+      "id": "siie_preparation_24",
       "label": "Rinova-P25.md",
       "source_file": "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
       "source_location": "Documento completo",
@@ -7241,7 +7373,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_23",
+      "id": "siie_preparation_25",
       "label": "P25_SIIE_TEAM_HANDOFF.md",
       "source_file": "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
       "source_location": "Documento completo",
@@ -7250,7 +7382,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_24",
+      "id": "siie_preparation_26",
       "label": "siie-api-validation-plan-20261201.json",
       "source_file": "artifacts/live/siie-api-validation-plan-20261201.json",
       "source_location": "Documento completo",
@@ -9862,7 +9994,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L33",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9872,7 +10004,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L38",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9882,7 +10014,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L69",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9892,7 +10024,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L78",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9902,7 +10034,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L98",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9913,7 +10045,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L45",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9924,7 +10056,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L102",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9939,32 +10071,32 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_financial_guidance_rationale_39",
+      "source": "backend_app_institutional_financial_guidance_rationale_48",
       "target": "backend_app_institutional_financial_guidance_for_turn",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L39",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_financial_guidance_rationale_79",
+      "source": "backend_app_institutional_financial_guidance_rationale_88",
       "target": "backend_app_institutional_financial_guidance_review_fallback",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L79",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_financial_guidance_rationale_99",
+      "source": "backend_app_institutional_financial_guidance_rationale_110",
       "target": "backend_app_institutional_financial_guidance_unavailable_fallback",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L99",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11574,7 +11706,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L651",
+      "source_location": "L653",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11584,7 +11716,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L678",
+      "source_location": "L680",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11594,7 +11726,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L716",
+      "source_location": "L718",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11604,7 +11736,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L840",
+      "source_location": "L837",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11614,7 +11746,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L884",
+      "source_location": "L881",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11624,7 +11756,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L884",
+      "source_location": "L881",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11634,7 +11766,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L891",
+      "source_location": "L888",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11644,7 +11776,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L891",
+      "source_location": "L888",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11654,7 +11786,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L897",
+      "source_location": "L894",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11664,7 +11796,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L897",
+      "source_location": "L894",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11674,7 +11806,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L903",
+      "source_location": "L900",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11684,7 +11816,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L910",
+      "source_location": "L907",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11694,7 +11826,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L916",
+      "source_location": "L913",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11704,7 +11836,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L943",
+      "source_location": "L940",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12210,7 +12342,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L652",
+      "source_location": "L654",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12221,7 +12353,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L658",
+      "source_location": "L660",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12232,35 +12364,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L668",
+      "source_location": "L670",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_onboarding_worker_link",
       "target": "backend_app_institutional_siie_onboarding_worker_tx",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L681",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_onboarding_worker_link",
-      "target": "backend_app_institutional_siie_onboarding_worker_active",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L682",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_siie_onboarding_worker_link",
-      "target": "backend_app_institutional_siie_onboarding_proof_valid",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -12271,7 +12381,18 @@
     },
     {
       "source": "backend_app_institutional_siie_onboarding_worker_link",
-      "target": "backend_app_institutional_siie_onboarding_chat",
+      "target": "backend_app_institutional_siie_onboarding_worker_active",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_onboarding.py",
+      "source_location": "L684",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_onboarding_worker_link",
+      "target": "backend_app_institutional_siie_onboarding_proof_valid",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -12282,12 +12403,23 @@
     },
     {
       "source": "backend_app_institutional_siie_onboarding_worker_link",
+      "target": "backend_app_institutional_siie_onboarding_chat",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_onboarding.py",
+      "source_location": "L687",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_onboarding_worker_link",
       "target": "backend_app_institutional_siie_onboarding_save_identification",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L711",
+      "source_location": "L713",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12298,7 +12430,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L717",
+      "source_location": "L719",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12309,7 +12441,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L718",
+      "source_location": "L720",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12320,7 +12452,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L725",
+      "source_location": "L727",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12331,7 +12463,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L734",
+      "source_location": "L736",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12342,7 +12474,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L740",
+      "source_location": "L742",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12353,7 +12485,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L743",
+      "source_location": "L745",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12364,7 +12496,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L744",
+      "source_location": "L746",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12375,7 +12507,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L756",
+      "source_location": "L758",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12386,7 +12518,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L781",
+      "source_location": "L783",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12397,7 +12529,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L784",
+      "source_location": "L786",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12408,7 +12540,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L785",
+      "source_location": "L787",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12419,7 +12551,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L796",
+      "source_location": "L798",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12430,7 +12562,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L843",
+      "source_location": "L840",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12441,7 +12573,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L859",
+      "source_location": "L856",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12452,7 +12584,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L868",
+      "source_location": "L865",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12463,7 +12595,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L874",
+      "source_location": "L871",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12474,7 +12606,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L878",
+      "source_location": "L875",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12485,7 +12617,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L934",
+      "source_location": "L931",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12730,7 +12862,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12740,7 +12872,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12750,7 +12882,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12760,7 +12892,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L80",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12770,7 +12902,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L134",
+      "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12780,7 +12912,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L151",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12790,7 +12922,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L174",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12800,7 +12932,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L193",
+      "source_location": "L194",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12810,7 +12942,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L207",
+      "source_location": "L208",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12820,7 +12972,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L226",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12830,7 +12982,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L234",
+      "source_location": "L282",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12840,7 +12992,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L257",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12850,7 +13002,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L271",
+      "source_location": "L319",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12860,7 +13012,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L291",
+      "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12870,7 +13022,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L301",
+      "source_location": "L349",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12880,7 +13032,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L311",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12890,7 +13042,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L346",
+      "source_location": "L394",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12900,7 +13052,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L347",
+      "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12910,7 +13062,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L357",
+      "source_location": "L405",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12920,7 +13072,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L360",
+      "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12930,7 +13082,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L388",
+      "source_location": "L436",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12940,7 +13092,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L394",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12950,7 +13102,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L415",
+      "source_location": "L467",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12960,7 +13112,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L456",
+      "source_location": "L508",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12970,7 +13122,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L566",
+      "source_location": "L611",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12980,7 +13132,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L629",
+      "source_location": "L677",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12990,7 +13142,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L639",
+      "source_location": "L687",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13000,7 +13152,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L655",
+      "source_location": "L703",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13010,7 +13162,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L729",
+      "source_location": "L777",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13020,7 +13172,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L754",
+      "source_location": "L802",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13031,7 +13183,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13042,7 +13194,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L90",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13053,7 +13205,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L274",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13064,7 +13216,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L276",
+      "source_location": "L324",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13075,7 +13227,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L280",
+      "source_location": "L328",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_forced_action",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13086,7 +13249,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L315",
+      "source_location": "L363",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13097,7 +13260,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L330",
+      "source_location": "L378",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13108,7 +13271,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L377",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13119,7 +13282,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L382",
+      "source_location": "L430",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13130,7 +13293,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L390",
+      "source_location": "L438",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13141,7 +13304,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L391",
+      "source_location": "L439",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13152,7 +13315,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L397",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13163,7 +13326,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L398",
+      "source_location": "L446",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13174,7 +13337,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L416",
+      "source_location": "L468",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13185,7 +13348,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L421",
+      "source_location": "L473",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13196,7 +13359,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L422",
+      "source_location": "L474",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13207,7 +13370,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L453",
+      "source_location": "L505",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13218,7 +13381,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L467",
+      "source_location": "L519",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13229,7 +13392,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L471",
+      "source_location": "L523",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13240,7 +13403,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L492",
+      "source_location": "L544",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_invoke",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L550",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_invoke",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L554",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13251,7 +13436,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L513",
+      "source_location": "L555",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13262,7 +13447,7 @@
       "context": "getattr",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L518",
+      "source_location": "L560",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13273,7 +13458,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L556",
+      "source_location": "L601",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13284,7 +13469,7 @@
       "context": "getattr",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L561",
+      "source_location": "L606",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13295,7 +13480,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L605",
+      "source_location": "L650",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13306,7 +13491,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L666",
+      "source_location": "L714",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13317,7 +13502,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L667",
+      "source_location": "L715",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13328,7 +13513,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L758",
+      "source_location": "L808",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13343,62 +13528,82 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_152",
+      "source": "backend_app_institutional_siie_agent_rationale_153",
       "target": "backend_app_institutional_siie_agent_service_scope",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L152",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_208",
+      "source": "backend_app_institutional_siie_agent_rationale_209",
       "target": "backend_app_institutional_siie_agent_explicit_mode",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L208",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_258",
+      "source": "backend_app_institutional_siie_agent_rationale_228",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L228",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_rationale_241",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_rationale_306",
       "target": "backend_app_institutional_siie_agent_tool_input",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L258",
+      "source_location": "L306",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_312",
+      "source": "backend_app_institutional_siie_agent_rationale_360",
       "target": "backend_app_institutional_siie_agent_confirmation_matches",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L312",
+      "source_location": "L360",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_457",
+      "source": "backend_app_institutional_siie_agent_rationale_509",
       "target": "backend_app_institutional_siie_agent_invoke",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L457",
+      "source_location": "L509",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_agent_rationale_640",
+      "source": "backend_app_institutional_siie_agent_rationale_688",
       "target": "backend_app_institutional_siie_agent_tool_failure",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L640",
+      "source_location": "L688",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15709,7 +15914,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1121",
+      "source_location": "L1124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16512,7 +16717,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L529",
+      "source_location": "L530",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16522,7 +16727,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L556",
+      "source_location": "L557",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16532,7 +16737,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L569",
+      "source_location": "L570",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16542,7 +16747,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L585",
+      "source_location": "L586",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -16553,7 +16758,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L588",
+      "source_location": "L589",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16563,7 +16768,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L603",
+      "source_location": "L604",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16573,7 +16778,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L636",
+      "source_location": "L637",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -16584,7 +16789,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L637",
+      "source_location": "L638",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16594,7 +16799,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L665",
+      "source_location": "L666",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16604,7 +16809,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L706",
+      "source_location": "L707",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16614,7 +16819,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L730",
+      "source_location": "L731",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -16625,7 +16830,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L731",
+      "source_location": "L732",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16635,7 +16840,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L759",
+      "source_location": "L760",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17461,12 +17666,95 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_agent_test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow",
+      "target": "backend_tests_test_siie_agent_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L234",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L239",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan",
+      "target": "backend_tests_test_siie_agent_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L249",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arrive_reversed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L257",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch",
+      "target": "backend_tests_test_siie_agent_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L276",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L282",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L306",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_agent",
       "target": "backend_tests_test_siie_agent_confirmation_fixture",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L234",
+      "source_location": "L315",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17476,7 +17764,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L264",
+      "source_location": "L345",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17487,7 +17775,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L277",
+      "source_location": "L358",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17497,7 +17785,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L282",
+      "source_location": "L363",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17508,7 +17796,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L301",
+      "source_location": "L382",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17518,7 +17806,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L336",
+      "source_location": "L417",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17529,7 +17817,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L339",
+      "source_location": "L420",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17539,7 +17827,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L344",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17549,7 +17837,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L357",
+      "source_location": "L438",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17559,7 +17847,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L390",
+      "source_location": "L471",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17569,7 +17857,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L429",
+      "source_location": "L510",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17580,7 +17868,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L440",
+      "source_location": "L521",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17590,7 +17878,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L445",
+      "source_location": "L526",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17600,7 +17888,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L459",
+      "source_location": "L540",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17610,7 +17898,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L471",
+      "source_location": "L552",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17621,7 +17909,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L479",
+      "source_location": "L560",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17631,7 +17919,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L507",
+      "source_location": "L588",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17641,7 +17929,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L522",
+      "source_location": "L603",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17651,7 +17939,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L552",
+      "source_location": "L633",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17661,7 +17949,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L580",
+      "source_location": "L661",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17671,7 +17959,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L607",
+      "source_location": "L688",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17681,7 +17969,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L635",
+      "source_location": "L716",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -17692,7 +17980,49 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L639",
+      "source_location": "L720",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_real_voucher_includes_reviewed_payment_followups_only_outside_test",
+      "target": "backend_tests_test_siie_agent_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L935",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_real_voucher_includes_reviewed_payment_followups_only_outside_test",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L936",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment",
+      "target": "backend_tests_test_siie_agent_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L953",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent",
+      "target": "backend_tests_test_siie_agent_test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L956",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17703,7 +18033,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L278",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17714,7 +18044,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L302",
+      "source_location": "L383",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17725,7 +18055,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L340",
+      "source_location": "L421",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17736,7 +18066,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L345",
+      "source_location": "L426",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17747,7 +18077,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L362",
+      "source_location": "L443",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17758,7 +18088,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L393",
+      "source_location": "L474",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18605,7 +18935,7 @@
     },
     {
       "source": "backend_app_institutional_reply_delivery",
-      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "target": "backend_app_institutional_reply_delivery_plan_document",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
@@ -18615,11 +18945,21 @@
     },
     {
       "source": "backend_app_institutional_reply_delivery",
+      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery",
       "target": "backend_app_institutional_reply_delivery_require_previous",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L140",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18629,7 +18969,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L158",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18639,7 +18979,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L188",
+      "source_location": "L199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18649,7 +18989,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L221",
+      "source_location": "L232",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18659,7 +18999,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L231",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18669,7 +19009,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L267",
+      "source_location": "L278",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18696,13 +19036,24 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_reply_delivery_plan_document",
+      "target": "backend_app_institutional_reply_delivery_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_reply_delivery_pending_bot_history",
       "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L227",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18713,7 +19064,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L244",
+      "source_location": "L255",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18724,7 +19075,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L290",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18735,7 +19086,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L295",
+      "source_location": "L306",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18771,7 +19122,7 @@
     },
     {
       "source": "backend_app_institutional_reply_delivery_rationale_115",
-      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "target": "backend_app_institutional_reply_delivery_plan_document",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
@@ -18780,42 +19131,52 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_159",
+      "source": "backend_app_institutional_reply_delivery_rationale_126",
+      "target": "backend_app_institutional_reply_delivery_quote_reference",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_delivery.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_delivery_rationale_170",
       "target": "backend_app_institutional_reply_delivery_typing",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L159",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_189",
+      "source": "backend_app_institutional_reply_delivery_rationale_200",
       "target": "backend_app_institutional_reply_delivery_confirmed_meta_echo",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L189",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_232",
+      "source": "backend_app_institutional_reply_delivery_rationale_243",
       "target": "backend_app_institutional_reply_delivery_diagnose_meta_echoes",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L232",
+      "source_location": "L243",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_reply_delivery_rationale_268",
+      "source": "backend_app_institutional_reply_delivery_rationale_279",
       "target": "backend_app_institutional_reply_delivery_next_typing",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L268",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21941,7 +22302,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L107",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21952,7 +22313,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L107",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22062,7 +22423,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L680",
+      "source_location": "L682",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_onboarding",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_onboarding.py",
+      "source_location": "L830",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22073,7 +22445,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L917",
+      "source_location": "L914",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22084,7 +22456,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22095,7 +22467,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L91",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22106,7 +22478,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L361",
+      "source_location": "L409",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22117,7 +22489,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L641",
+      "source_location": "L689",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22293,7 +22665,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L933",
+      "source_location": "L934",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22469,7 +22841,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L272",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22744,7 +23116,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22755,7 +23127,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23316,7 +23688,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L108",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23327,7 +23699,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/financial_guidance.py",
-      "source_location": "L108",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23569,7 +23941,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L922",
+      "source_location": "L919",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23580,7 +23952,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L93",
+      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23591,7 +23963,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L109",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23602,7 +23974,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L171",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23613,7 +23985,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L485",
+      "source_location": "L537",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_deliver_voucher",
+      "target": "backend_app_institutional_financial_guidance_environment_name",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L658",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23624,7 +24007,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L644",
+      "source_location": "L692",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23866,7 +24249,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L293",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24407,7 +24790,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L684",
+      "source_location": "L686",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24419,7 +24802,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L687",
+      "source_location": "L689",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24431,7 +24814,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L710",
+      "source_location": "L712",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24443,7 +24826,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L727",
+      "source_location": "L729",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24455,7 +24838,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L759",
+      "source_location": "L761",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24467,7 +24850,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L764",
+      "source_location": "L766",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24479,7 +24862,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L807",
+      "source_location": "L809",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_onboarding_worker_advance",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/siie_onboarding.py",
+      "source_location": "L831",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24491,7 +24886,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_onboarding.py",
-      "source_location": "L920",
+      "source_location": "L917",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24539,7 +24934,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24551,7 +24946,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24563,7 +24958,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L203",
+      "source_location": "L204",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_agent_payment_options_message",
+      "target": "httpexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/institutional/siie_agent.py",
+      "source_location": "L256",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24575,7 +24982,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L373",
+      "source_location": "L421",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24587,7 +24994,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L374",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24599,7 +25006,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L461",
+      "source_location": "L513",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24611,7 +25018,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L558",
+      "source_location": "L603",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24623,7 +25030,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L585",
+      "source_location": "L630",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24635,7 +25042,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L631",
+      "source_location": "L679",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24647,7 +25054,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L706",
+      "source_location": "L754",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24659,7 +25066,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L741",
+      "source_location": "L789",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24671,7 +25078,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L757",
+      "source_location": "L807",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25223,7 +25630,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
-      "source_location": "L1053",
+      "source_location": "L1056",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25307,7 +25714,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L422",
+      "source_location": "L503",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25319,7 +25726,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L495",
+      "source_location": "L576",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25331,7 +25738,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L703",
+      "source_location": "L784",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25343,7 +25750,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L767",
+      "source_location": "L849",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25355,7 +25762,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L783",
+      "source_location": "L865",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25535,7 +25942,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L153",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25547,7 +25954,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/reply_delivery.py",
-      "source_location": "L196",
+      "source_location": "L207",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26579,7 +26986,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L77",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26591,7 +26998,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26603,7 +27010,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L88",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26615,7 +27022,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L153",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26627,7 +27034,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L161",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26639,7 +27046,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L168",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26651,7 +27058,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L476",
+      "source_location": "L528",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26663,7 +27070,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L486",
+      "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26675,7 +27082,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L489",
+      "source_location": "L541",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26687,7 +27094,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L598",
+      "source_location": "L643",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26699,7 +27106,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/siie_agent.py",
-      "source_location": "L761",
+      "source_location": "L811",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27371,7 +27778,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L544",
+      "source_location": "L545",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27383,7 +27790,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L563",
+      "source_location": "L564",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27395,7 +27802,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L571",
+      "source_location": "L572",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27407,7 +27814,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L574",
+      "source_location": "L575",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27419,7 +27826,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L577",
+      "source_location": "L578",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27431,7 +27838,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L598",
+      "source_location": "L599",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27443,7 +27850,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L609",
+      "source_location": "L610",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27455,7 +27862,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L613",
+      "source_location": "L614",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27467,7 +27874,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L643",
+      "source_location": "L644",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27479,7 +27886,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L648",
+      "source_location": "L649",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27491,7 +27898,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L676",
+      "source_location": "L677",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27503,7 +27910,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_onboarding.py",
-      "source_location": "L680",
+      "source_location": "L681",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27796,6 +28203,78 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_siie_agent_test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L240",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow",
+      "target": "backend_app_institutional_siie_agent_forced_action",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan",
+      "target": "backend_app_institutional_siie_agent_option_mode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L254",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arrive_reversed",
+      "target": "backend_app_institutional_siie_agent_payment_options_message",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch",
+      "target": "backend_app_institutional_siie_agent_agentfinance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing",
+      "target": "backend_app_institutional_siie_agent_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L310",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_siie_agent_confirmation_fixture",
       "target": "backend_app_institutional_siie_agent_assignment_question",
       "relation": "calls",
@@ -27803,7 +28282,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L245",
+      "source_location": "L326",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27815,7 +28294,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L279",
+      "source_location": "L360",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27827,7 +28306,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L333",
+      "source_location": "L414",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27839,7 +28318,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L341",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27851,7 +28330,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L354",
+      "source_location": "L435",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27863,7 +28342,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L361",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27875,7 +28354,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L367",
+      "source_location": "L448",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27887,7 +28366,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L375",
+      "source_location": "L456",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27899,7 +28378,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L402",
+      "source_location": "L483",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27911,7 +28390,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L442",
+      "source_location": "L523",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27923,7 +28402,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L462",
+      "source_location": "L543",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27935,7 +28414,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L484",
+      "source_location": "L565",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27947,7 +28426,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L509",
+      "source_location": "L590",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27959,7 +28438,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L535",
+      "source_location": "L616",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27971,7 +28450,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L569",
+      "source_location": "L650",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27983,7 +28462,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L597",
+      "source_location": "L678",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27995,7 +28474,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L628",
+      "source_location": "L709",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28007,7 +28486,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L812",
+      "source_location": "L894",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28019,7 +28498,43 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_siie_agent.py",
-      "source_location": "L816",
+      "source_location": "L898",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_real_voucher_includes_reviewed_payment_followups_only_outside_test",
+      "target": "backend_app_institutional_siie_agent_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L939",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_real_voucher_includes_reviewed_payment_followups_only_outside_test",
+      "target": "backend_app_institutional_siie_agent_deliver_voucher",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L945",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_agent_test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment",
+      "target": "backend_app_institutional_siie_agent_authorize_dispatch",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_siie_agent.py",
+      "source_location": "L965",
       "weight": 1.0,
       "_origin": "ast"
     },

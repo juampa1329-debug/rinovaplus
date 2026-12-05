@@ -1,6 +1,8 @@
 {
-  "graph_sha256": "7c6813218b8781c75fc87f5fa99d51739e68bcc175815d68af63a917cb83201f",
+  "graph_sha256": "5e4b075c5cec672f6f018538d2a430234cf7cc82b6ced917012dbf70bfc6a78a",
   "scope_sources": [
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
+    "artifacts/live/preicfes-payment-messages-20261204.json",
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
     "artifacts/live/preicfes-webhook-chat-start-20261204.json",
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
@@ -46,6 +48,8 @@
     "siie_preparation_22",
     "siie_preparation_23",
     "siie_preparation_24",
+    "siie_preparation_25",
+    "siie_preparation_26",
     "siie_preparation_3",
     "siie_preparation_4",
     "siie_preparation_5",

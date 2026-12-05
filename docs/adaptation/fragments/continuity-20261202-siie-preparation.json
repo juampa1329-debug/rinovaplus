@@ -2,6 +2,24 @@
   "nodes": [
     {
       "id": "siie_preparation_0",
+      "label": "PREICFES_PAYMENT_MESSAGES_20261204.md",
+      "source_file": "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "# PRE-ICFES: chat activo, identidad natural y mensajes de pago\n\nEstado: **flujo financiado automático observado en Test; nuevo formato validado localmente, pendiente de publicar**. No activa SIIE Producción ni acredita un pago. Los pilotos anteriores siguen abiertos hasta «test finalizado».\n\n## Ensayo con chat antes del formulario\n\nSe retiraron recuperablemente las cinco fichas del teléfono de prueba en otras cuentas, con revisión individual y contraseña; la búsqueda quedó en cero. No se borraron órdenes o inscripciones SIIE. Una entrada auténtica posterior creó un hilo nuevo, en IA y sin identificación anterior. El agente compartió el enlace comercial de Producción; no se cambió ese enlace global por un ensayo.\n\nTras confirmar ese chat y con aprobación puntual del acuerdo, se envió una sola inscripción ficticia G1 en el formulario Test. Se cotejaron recibo, teléfono, documento y los cuatro identificadores nativos del webhook. Referencias en el protocolo privado, no en memoria comercial.\n\nEl webhook se recibió el **4 de diciembre a las 19:29:16 Bogotá**. El mismo chat recibió el desafío automático con **Leído, un intento, 19:29:26**. No hubo otra entrada del usuario tras enviar el formulario ni botones manuales de corroboración, vínculo, asignación o emisión.\n\nNúmero solo → pregunta por tipo **Leída 19:30:50**, sin inferir CC/TI ni repetir el número. Tipo natural «Cédula» → opciones de pago **Leídas 19:31:15**. Elección auténtica «Financiado» → PDF del abono inicial por **$220.000 COP, Leído 19:33:11, un intento**. Se observó un único adjunto en el hilo nuevo. El tipo figura declarado y el número cotejado con SIIE en la ficha. La selección sigue requiriendo texto original inequívoco.\n\nLa consulta de Diagnósticos en caliente permaneció visualmente pendiente tras actualizar; una recarga mostró la finalización y el recibo reales. No se atribuye esa demora visual a falta de envío ni se reintentó. Queda por investigar esa actualización dentro de P24; no es una aceptación nueva de latencia.\n\nSe enviaron a petición del titular tres muestras humanas de los textos del volante (todas Leídas) y una muestra de contado/financiado (Entregada). Se rotularon Test, sin pagos ni segundo PDF. El chat se devolvió a IA después de cada muestra. Son vistas de redacción, no nuevas operaciones o cotizaciones aceptadas.\n\n## Estructura determinista y datos de SIIE\n\nLa plantilla de identidad y opciones usa **dos bloques**, emojis, importes COP y fechas legibles. A petición del titular se acortó la primera muestra: confirmación breve junto a contado; financiado con sus vencimientos y la instrucción para responder al final, sin párrafos adicionales ni repetir el total de contado. Los importes, conceptos y vencimientos proceden de la cotización vigente. Contado siempre es opción 1 y financiado opción 2, incluso si SIIE devuelve otro orden. También se entienden «opción 1», «opción 2», «plan A», «plan B» y las expresiones naturales anteriores; una pregunta, condición, negación, cita, audio transcrito o letra suelta no elige un plan.\n\nUn número sólo se ejecuta si el backend conserva ese mensaje de opciones numeradas para la misma inscripción y modalidad, aceptado por el canal, inmediatamente anterior, dentro de treinta minutos y de la misma época de control. Los mensajes antiguos sin numeración no adquieren ese permiso. Se conservan revisión del entorno, identidad, Humano, No contactar, cotización vigente, idempotencia y conciliación. No se modifican ni reenvían las opciones antiguas ya entregadas.\n\nAl entregar un volante real, el backend prepara un grupo ordenado:\n\n1. Texto breve del volante con un único PDF.\n2. Davivienda, efectivo en el banco, puntos de Buenavista/Las Olas e impresión láser.\n3. Sede de la avenida del Libertador: únicamente tarjetas débito/crédito; efectivo sólo en el banco.\n\nSon instrucciones confirmadas por el titular el 4 de diciembre. No se inventan horarios, datos de recaudo, enlaces de pago ni procedimiento para enviar comprobantes. Los agentes generales y especialistas heredan la misma orientación compartida. El importe no se escribe en la plantilla y la emisión no acredita pago.\n\nLos dos textos adicionales no adjuntan otro PDF, esperan la aceptación de la parte anterior y revalidan remitente, contexto, control y autorización financiera. Las notas de voz conservan su recorrido anterior. En Test el envío automático conserva sólo PDF y advertencia de no pagar; las indicaciones bancarias reales no se añaden al ensayo.\n\n## Comprobaciones y límites\n\n- **835 backend focalizadas pasan, una omitida**, incluyendo guardas SIIE, identidad natural, orden de entregas y continuidad. Nuevos casos reproducidos en rojo antes del cambio; luego verdes. No servicios externos en estas pruebas.\n- Opciones 1/2 y A/B, preguntas/negaciones/citas, falta de mensaje numerado, entrega pendiente, cambio de época, catálogo en orden inverso, importe/vencimiento inalterados, asignación y emisión idempotentes cubiertos.\n- Worker real ejercitado con PDF y dos textos: un adjunto, tres partes; reejecución sin duplicar y modo Humano bloqueando la salida. Compatibilidad con salidas anteriores de una sola parte preservada.\n- Ruff E9/F aprobado. Ocho fallos de `admissions_context_limit` de orientación se reprodujeron con ambos módulos originales de HEAD ejecutados en memoria: mismos ocho fallos y seis casos que pasan. No se declara suite global verde. Política compartida 1411 frente 1408 caracteres; política de pagos 2795 frente 2787. Sin elevar límites.\n- No nueva prueba negativa de documento en el chat real. El código existente rechaza números distintos, pide corregir y deriva tras tres intentos completos fallidos; tipo declarado no equivale a cotejo del tipo en SIIE.\n- P25 conserva **22/32 operaciones y 2/8 cierres**; P26 conserva **0/8**. La evidencia del ensayo respalda el recorrido, sin aceptar la habilitación general de Producción.\n\n## Publicación y siguientes pasos\n\nPendiente publicar el nuevo formato, comprobar el backend saludable y conservar los pilotos abiertos. La elección por números tiene validación aislada; no se afirma aceptación nativa de ese formato nuevo con una asignación real. El PDF del ensayo anterior pertenece al código ya desplegado antes de este cambio. No repetir inscripción, asignación, emisión o envío para simular esa aceptación.\n\nLa preparación automática de Test y sus escrituras permanecen temporalmente autorizadas durante el ensayo; recepción ON, pasarela y SIIE Producción OFF. `ignore_remote_clock` de Test permanece vigente. Apagar los permisos temporales al cierre explícito del ensayo, sin alterar la excepción temporal permanente.\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_1",
+      "label": "preicfes-payment-messages-20261204.json",
+      "source_file": "artifacts/live/preicfes-payment-messages-20261204.json",
+      "source_location": "Documento completo",
+      "file_type": "document",
+      "rationale": "{\n  \"date_bogota\": \"2026-12-04\",\n  \"status\": \"native_existing_chat_webhook_financed_pdf_read_new_copy_pending_deployment\",\n  \"native_trial\": {\n    \"fresh_chat_before_test_registration\": true,\n    \"registration_submitted_once\": true,\n    \"webhook_received_bogota\": \"2026-12-04T19:29:16-05:00\",\n    \"identity_prompt_read_bogota\": \"2026-12-04T19:29:26-05:00\",\n    \"number_only_then_natural_document_type\": true,\n    \"payment_options_read_bogota\": \"2026-12-04T19:31:15-05:00\",\n    \"authentic_choice\": \"FINANCIADO\",\n    \"pdf_amount_cop\": 220000,\n    \"pdf_read_bogota\": \"2026-12-04T19:33:11-05:00\",\n    \"pdf_send_attempts\": 1,\n    \"pdf_attachments_visible\": 1,\n    \"manual_financial_buttons_used\": false,\n    \"human_payment_preview_messages_read\": 3,\n    \"human_options_preview_delivered\": true,\n    \"chat_restored_to_ai_after_previews\": true,\n    \"diagnostics_refresh_stale_until_reload\": true\n  },\n  \"new_copy\": {\n    \"compact_payment_blocks\": 2,\n    \"fixed_numbers\": {\"1\": \"CONTADO\", \"2\": \"FINANCIADO\"},\n    \"number_alias_requires_accepted_numbered_prompt_same_epoch\": true,\n    \"date_and_amount_source\": \"current_siie_quote\",\n    \"document_group_parts_outside_test\": 3,\n    \"pdf_attachments_per_group\": 1,\n    \"cash_only_at_bank\": true,\n    \"site_debit_credit_only\": true,\n    \"laser_printing\": true,\n    \"test_bank_followups_disabled\": true,\n    \"native_numbered_choice_acceptance_verified\": false\n  },\n  \"validation\": {\n    \"backend_passed\": 835,\n    \"backend_skipped\": 1,\n    \"ruff_e9_f\": true,\n    \"guidance_context_failures_reproduced_with_tracked_baseline\": 8,\n    \"guidance_other_passed\": 6,\n    \"shared_policy_chars_current_previous\": [1411, 1408],\n    \"payment_policy_chars_current_previous\": [2795, 2787],\n    \"global_suite_green\": false\n  },\n  \"acceptance_unchanged\": {\"P25_operations\": \"22/32\", \"P25_closures\": \"2/8\", \"P26\": \"0/8\"},\n  \"controls\": {\n    \"test_pilots_remain_open_until_explicit_completion\": true,\n    \"production_siie_enabled\": false,\n    \"payment_gateway_enabled\": false,\n    \"payments_performed\": 0,\n    \"moodle_calls\": 0,\n    \"permanent_test_clock_policy_unchanged\": true\n  },\n  \"private_references\": \"ignored_local_protocol_only\"\n}\n",
+      "_origin": "semantic"
+    },
+    {
+      "id": "siie_preparation_2",
       "label": "PREICFES_WEBHOOK_CHAT_START_20261204.md",
       "source_file": "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
       "source_location": "Documento completo",
@@ -10,7 +28,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_1",
+      "id": "siie_preparation_3",
       "label": "preicfes-webhook-chat-start-20261204.json",
       "source_file": "artifacts/live/preicfes-webhook-chat-start-20261204.json",
       "source_location": "Documento completo",
@@ -19,7 +37,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_2",
+      "id": "siie_preparation_4",
       "label": "SIIE_TEMPORAL_POLICY_20261204.md",
       "source_file": "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",
       "source_location": "Documento completo",
@@ -28,7 +46,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_3",
+      "id": "siie_preparation_5",
       "label": "siie-temporal-policy-20261204.json",
       "source_file": "artifacts/live/siie-temporal-policy-20261204.json",
       "source_location": "Documento completo",
@@ -37,7 +55,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_4",
+      "id": "siie_preparation_6",
       "label": "SIIE_API_RECHECK_20261204.md",
       "source_file": "docs/adaptation/SIIE_API_RECHECK_20261204.md",
       "source_location": "Documento completo",
@@ -46,7 +64,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_5",
+      "id": "siie_preparation_7",
       "label": "siie-api-recheck-20261204.json",
       "source_file": "artifacts/live/siie-api-recheck-20261204.json",
       "source_location": "Documento completo",
@@ -55,7 +73,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_6",
+      "id": "siie_preparation_8",
       "label": "PRICES_AGENT_ATTENTION_20261204.md",
       "source_file": "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
       "source_location": "Documento completo",
@@ -64,7 +82,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_7",
+      "id": "siie_preparation_9",
       "label": "prices-agent-attention-20261204.json",
       "source_file": "artifacts/live/prices-agent-attention-20261204.json",
       "source_location": "Documento completo",
@@ -73,7 +91,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_8",
+      "id": "siie_preparation_10",
       "label": "INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_file": "docs/adaptation/INBOX_AD_NOTICES_PHONE_HANDOFF_20261203.md",
       "source_location": "Documento completo",
@@ -82,7 +100,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_9",
+      "id": "siie_preparation_11",
       "label": "inbox-ad-notices-phone-handoff-20261203.json",
       "source_file": "artifacts/live/inbox-ad-notices-phone-handoff-20261203.json",
       "source_location": "Documento completo",
@@ -91,7 +109,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_10",
+      "id": "siie_preparation_12",
       "label": "PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FLEXIBLE_IDENTITY_20261202.md",
       "source_location": "Documento completo",
@@ -100,7 +118,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_11",
+      "id": "siie_preparation_13",
       "label": "preicfes-flexible-identity-20261202.json",
       "source_file": "artifacts/live/preicfes-flexible-identity-20261202.json",
       "source_location": "Documento completo",
@@ -109,7 +127,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_12",
+      "id": "siie_preparation_14",
       "label": "PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_file": "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
       "source_location": "Documento completo",
@@ -118,7 +136,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_13",
+      "id": "siie_preparation_15",
       "label": "PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
       "source_location": "Documento completo",
@@ -127,7 +145,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_14",
+      "id": "siie_preparation_16",
       "label": "PREICFES_FINANCED_RESTART_20261202.md",
       "source_file": "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
       "source_location": "Documento completo",
@@ -136,7 +154,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_15",
+      "id": "siie_preparation_17",
       "label": "preicfes-financed-restart-20261202.json",
       "source_file": "artifacts/live/preicfes-financed-restart-20261202.json",
       "source_location": "Documento completo",
@@ -145,7 +163,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_16",
+      "id": "siie_preparation_18",
       "label": "P26_PREICFES_PRODUCTION.md",
       "source_file": "docs/adaptation/P26_PREICFES_PRODUCTION.md",
       "source_location": "Documento completo",
@@ -154,7 +172,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_17",
+      "id": "siie_preparation_19",
       "label": "preicfes-automatic-preparation-20261202.json",
       "source_file": "artifacts/live/preicfes-automatic-preparation-20261202.json",
       "source_location": "Documento completo",
@@ -163,7 +181,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_18",
+      "id": "siie_preparation_20",
       "label": "VOICE_LINKS_TEXT_20261202.md",
       "source_file": "docs/adaptation/VOICE_LINKS_TEXT_20261202.md",
       "source_location": "Documento completo",
@@ -172,7 +190,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_19",
+      "id": "siie_preparation_21",
       "label": "voice-links-text-20261202.json",
       "source_file": "artifacts/live/voice-links-text-20261202.json",
       "source_location": "Documento completo",
@@ -181,7 +199,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_20",
+      "id": "siie_preparation_22",
       "label": "PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_file": "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
       "source_location": "Documento completo",
@@ -190,7 +208,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_21",
+      "id": "siie_preparation_23",
       "label": "preicfes-next-installment-20261202.json",
       "source_file": "artifacts/live/preicfes-next-installment-20261202.json",
       "source_location": "Documento completo",
@@ -199,7 +217,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_22",
+      "id": "siie_preparation_24",
       "label": "Rinova-P25.md",
       "source_file": "docs/adaptation/contracts/siie/20261202/Rinova-P25.md",
       "source_location": "Documento completo",
@@ -208,7 +226,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_23",
+      "id": "siie_preparation_25",
       "label": "P25_SIIE_TEAM_HANDOFF.md",
       "source_file": "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md",
       "source_location": "Documento completo",
@@ -217,7 +235,7 @@
       "_origin": "semantic"
     },
     {
-      "id": "siie_preparation_24",
+      "id": "siie_preparation_26",
       "label": "siie-api-validation-plan-20261201.json",
       "source_file": "artifacts/live/siie-api-validation-plan-20261201.json",
       "source_location": "Documento completo",
@@ -229,6 +247,8 @@
   "edges": [],
   "hyperedges": [],
   "coverage": {
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md": 48,
+    "artifacts/live/preicfes-payment-messages-20261204.json": 55,
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md": 48,
     "artifacts/live/preicfes-webhook-chat-start-20261204.json": 63,
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md": 69,
@@ -256,6 +276,8 @@
     "artifacts/live/siie-api-validation-plan-20261201.json": 883
   },
   "source_sha256": {
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md": "2fa5a9c7521321877f2fe228a03e7972a71be8846ab78dc86bdfbd259108bfee",
+    "artifacts/live/preicfes-payment-messages-20261204.json": "3e073a80883a640113c2add40fbe3f5a6dcadf8bc83562f86672c9e2fa220419",
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md": "dd54980d0b07087cc5e52b76de7ee032527822c3cb6c5a5bcdb0918ac9aff39e",
     "artifacts/live/preicfes-webhook-chat-start-20261204.json": "e70e7129051f1aa4ab2a830023b3fb42b300c30993468eb7225308e2541d742d",
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md": "958fea8f45216f00d5c35037abd5c0f226bbf74a1f1b58ef5b5c8f782b200f1e",
