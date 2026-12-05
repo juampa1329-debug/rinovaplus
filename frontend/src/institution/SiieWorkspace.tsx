@@ -6,6 +6,7 @@ import { ErrorFeedback } from "./ErrorFeedback";
 import type { OperationFailure } from "./ErrorFeedback";
 import { SiieContacts, SiieStudents } from "./SiieStudents";
 import { SiieRegistration } from "./SiieRegistration";
+import { SiieFollowups } from "./SiieFollowups";
 import "./siie.css";
 import { Icon } from "../shared/Icon";
 import {
@@ -621,6 +622,13 @@ function SiieWorkspaceContent({
               <>
                 <Button
                   type="button"
+                  variant="secondary"
+                  onClick={() => setTab("registration")}
+                >
+                  Registrar aspirante en SIIE
+                </Button>
+                <Button
+                  type="button"
                   onClick={() =>
                     load("periods", {}, (row) => {
                       setPeriods(row);
@@ -888,6 +896,31 @@ function SiieWorkspaceContent({
                           >
                             Consultar historial de seguimiento
                           </Button>
+                          <SiieFollowups
+                            key={
+                              text((applicant.aspirante as Row).idAspirante) +
+                              ":" +
+                              text((applicant.aspirante as Row).idPeriodo)
+                            }
+                            person={applicant.aspirante as Row}
+                            history={list(history?.items)}
+                            states={list(states?.items)}
+                            onConfirmed={() =>
+                              load(
+                                "history",
+                                {
+                                  idPeriodo: text(
+                                    (applicant.aspirante as Row).idPeriodo,
+                                  ),
+                                  idAspirante: text(
+                                    (applicant.aspirante as Row).idAspirante,
+                                  ),
+                                  offset: "0",
+                                },
+                                setHistory,
+                              )
+                            }
+                          />
                         </>
                       )}
                       {history && (
@@ -905,6 +938,12 @@ function SiieWorkspaceContent({
                                     ? " · Nota recortada en origen"
                                     : ""}
                                 </small>
+                                {p.autorCrmNombre && p.usuarioOrigen ? (
+                                  <small>
+                                    {" "}
+                                    · Usuario en SIIE {text(p.usuarioOrigen)}
+                                  </small>
+                                ) : null}
                               </li>
                             ))}
                           </ol>
@@ -969,9 +1008,8 @@ function SiieWorkspaceContent({
                   </ul>
                 )}
                 <p>
-                  El registro y la corrección de seguimientos en SIIE requieren
-                  una revisión antes de habilitar escrituras. Los estados de
-                  seguimiento no son estados de matrícula.
+                  Los estados de seguimiento registran la gestión del aspirante.
+                  La matrícula se consulta en Estudiantes y matrículas.
                 </p>
               </>
             )}

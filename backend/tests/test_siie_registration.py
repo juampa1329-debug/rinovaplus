@@ -17,6 +17,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
 from app.institutional import siie_forms as forms
+from app.institutional import siie_followups as followups
 from app.institutional import siie_records as records
 from app.institutional import siie_registration as registration
 from app.institutional import siie_registration_client as client
@@ -140,6 +141,78 @@ def memory(monkeypatch, settings):
     monkeypatch.setattr(registration, "config", lambda *a: cfg)
     monkeypatch.setattr(hook, "config", lambda *a: cfg)
     return data, active, cfg
+
+
+def test_followup_retry_preserves_receipt_scope_and_updates_one_record(settings, memory, monkeypatch):
+    journal, active, cfg = memory
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.test/SIIEWebPlusTest/")
+    environment = followups.siie_environment.current()
+    actor = str(uuid4())
+    monkeypatch.setattr(followups, "transaction", registration.transaction)
+    monkeypatch.setattr(followups, "config", lambda *a: cfg)
+    monkeypatch.setattr(followups, "authorize", lambda *a: {"UserId": actor, "DisplayName": " Asesora Test "})
+    monkeypatch.setattr(followups, "rate", lambda *a: True)
+    monkeypatch.setattr(followups, "audit", lambda *a: None)
+    calls = []
+
+    def provider(request):
+        assert not active["write"]
+        assert request.url.path == "/SIIEWebPlusTest/Api/CRM/v1/Seguimientos.aspx"
+        assert request.headers["X-API-Key"] == followups.siie_api.credential()[0]
+        sent = json.loads(request.content)
+        assert journal["su", sent["operationId"]]["private"]["result"]["state"] == "pending"
+        assert "Usuario" not in sent and set(sent) == {
+            "operationId", "idSeguimientoCrm", "idAspirante", "idPeriodo", "idEstadoSeguimiento",
+            "expectedRevision", "observacion", "proximoContacto", "ocurridoUtc", "autorCrmId", "autorCrmNombre",
+        }
+        assert sent["autorCrmId"] == actor and sent["autorCrmNombre"] == "Asesora Test"
+        calls.append((request.method, request.url.query, request.content))
+        if len(calls) == 1:
+            return httpx.Response(503, json={"status": "error", "code": "retry_operation"}, headers={"Retry-After": "3"})
+        editing = request.method == "PUT"
+        assert request.url.query == (b"idSeguimiento=456" if editing else b"")
+        return httpx.Response(200 if editing else 201, json={"status": "ok", "data": {
+            **{key: sent[key] for key in ("operationId", "idSeguimientoCrm", "idAspirante", "idPeriodo")},
+            "idSeguimiento": 456, "revision": sent["expectedRevision"] + 1,
+            "recibidoUtc": "2026-12-05T16:00:00.1234567Z",
+        }})
+
+    source_request = followups.source_request
+    monkeypatch.setattr(followups, "source_request", lambda *a: source_request(*a, transport=httpx.MockTransport(provider)))
+    app = FastAPI()
+    followups.install(app, settings)
+    local = TestClient(app, headers={"X-SIIE-Environment": environment.fingerprint})
+    route = followups.PREFIX
+    query = {"applicant_id": 123, "period_id": 129}
+    command = {
+        "reviewed": True, "operation_id": str(uuid4()), "crm_id": str(uuid4()), **query,
+        "state_id": 1, "observation": "PRUEBA — NO MATRICULAR", "next_contact": None,
+    }
+    assert local.get(route, params=query).json() == {"enabled": True, "latest": None}
+    assert local.post(route, json={**command, "reviewed": False}).status_code == 422
+    cfg["writes_enabled"] = False
+    assert local.post(route, json=command).status_code == 409
+    cfg["writes_enabled"] = True
+    queued = local.post(route, json=command).json()
+    assert (queued["state"], queued["retry_after"]) == ("retryable", 3)
+    assert local.post(route, json=command).json() == queued and len(calls) == 1
+    assert local.post(route, json={**command, "operation_id": str(uuid4())}).status_code == 409
+    retry_path = f"{route}/{command['operation_id']}/retry"
+    assert local.post(retry_path, params=query).status_code == 429
+    journal["su", command["operation_id"]]["private"]["available_at"] = 0
+    created = local.post(retry_path, params=query).json()
+    assert (created["state"], created["http_status"], created["data"]["revision"]) == ("confirmed", 201, 1)
+    assert calls[0] == calls[1]
+    revised = local.post(route, json={**command, "operation_id": str(uuid4()), "native_id": 456,
+                                      "revision": 1, "observation": "PRUEBA ACTUALIZADA"}).json()
+    assert (revised["http_status"], revised["data"]["idSeguimiento"], revised["data"]["revision"]) == (200, 456, 2)
+    assert local.get(route, params=query).json()["latest"] == revised
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.test/SIIEWebPlus/")
+    production = followups.siie_environment.current()
+    assert local.get(route, params=query).status_code == 409
+    assert local.post(route, json={**command, "operation_id": str(uuid4())},
+                      headers={"X-SIIE-Environment": production.fingerprint}).status_code == 409
+    assert len(calls) == 3
 
 
 def test_webhook_hmac_raw_body_domain_and_freshness(settings):

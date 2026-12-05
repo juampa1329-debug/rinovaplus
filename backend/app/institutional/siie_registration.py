@@ -494,7 +494,9 @@ class Registration:
 def install(app, settings):
     service = Registration(settings)
     from app.institutional.siie_preicfes import install as install_finance
+    from app.institutional.siie_followups import install as install_followups
     install_finance(app, settings)
+    install_followups(app, settings)
 
     @app.get(PREFIX + "/status")
     def status():

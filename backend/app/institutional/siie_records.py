@@ -13,7 +13,7 @@ from app.institutional.db import institution, key, one
 
 
 def section(kind, identity):
-    if kind not in {"sd", "sw", "se", "sl", "sg", "sf", "sx", "sp", "so", "ct", "cr", "hp"}:
+    if kind not in {"sd", "sw", "se", "sl", "sg", "sf", "sx", "sp", "so", "sa", "su", "ct", "cr", "hp"}:
         raise ValueError("invalid_siie_record_kind")
     return kind + ":" + UUID(str(identity)).hex
 

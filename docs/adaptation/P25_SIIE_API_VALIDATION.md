@@ -107,6 +107,14 @@ Estados: **Pendiente**, **Aprobado**, **Fallido**, **Bloqueado por configuració
 
 Cada fallo se asigna con evidencia a **SIIE**, **Rinova**, **configuración/entorno** o **pendiente de atribución**. No trasladar automáticamente a SIIE un fallo del consumidor. El informe final debe explicar qué funcionó, qué falló, qué se corrigió, qué requiere reensayo y qué sigue bloqueado. El [handoff al equipo SIIE](P25_SIIE_TEAM_HANDOFF.md) se actualiza sólo con problemas corroborados.
 
+## Aspirantes y seguimientos de admisiones
+
+En **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período correcto y selecciona **Gestionar seguimientos**. El alta del aspirante se prepara en **Inscripción y webhook**. Las escrituras de seguimiento requieren permisos de edición del CRM, revisión explícita y envíos revisados activos para SIIE Test.
+
+- SIIE registra `CRMRINOVAPLUS` como usuario nativo de `ACSeguimiento` en las ramas de alta y actualización de `dbo.CRMAdmisionesSUDI`. RinovaPlus envía el ID y nombre del asesor autenticado en `autorCrmId` y `autorCrmNombre`. El historial permite verificar ambos orígenes por separado.
+- RinovaPlus conserva un comprobante por operación. Un reintento usa el mismo método, destino y cuerpo. La edición conserva el ID del seguimiento, usa la revisión consultada y crea una nueva operación. Ante un conflicto se vuelve a consultar el historial y se resuelve la diferencia antes de editar.
+- El webhook nuevo de aspirantes descrito en la guía de SIIE queda pendiente de acordar el esquema, la autenticación, el entorno, la identidad del evento y el acuse. El alta y los seguimientos de esta prueba usan las rutas de admisiones de la API existente.
+
 ## Criterios de cierre de P25
 
 - [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.

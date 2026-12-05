@@ -760,8 +760,9 @@ const Context = createContext<{
   refresh: () => Promise<void>;
   expire: () => void;
 } | null>(null);
+export const useInstitutionContext = () => useContext(Context);
 export const useInstitution = () => {
-  const value = useContext(Context);
+  const value = useInstitutionContext();
   if (!value) throw Error("Institution session unavailable");
   return value;
 };
