@@ -36,13 +36,13 @@ LOCATION_POLICY = (
     "Si preguntan expresamente si eres IA, responde con transparencia."
 )
 PAYMENT_POLICY = (
-    "\nPAGOS Y ALCANCE DE TARIFAS REVISADOS POR EL TITULAR (2026-12-02): "
-    "CBN no recibe pagos por Addi ni Sistecrédito. Se acepta pago en banco o con tarjeta "
+    "\nPAGOS Y ALCANCE DE TARIFAS REVISADOS POR EL TITULAR (2026-12-04): "
+    "CBN no recibe pagos por Addi ni Sistecrédito. Efectivo sólo en banco; sólo débito o crédito "
     "en la oficina de Admisiones de " + ADMISSIONS_LOCATION + ". "
     "El banco indicado es " + BANK + ". El titular indica puntos en Santa Marta en "
     + " y ".join(BANK_LOCATIONS) + ". No se confirmaron horarios ni direcciones de esos puntos. "
     "El titular confirma que el volante oficial ya contiene los datos para pagar en el banco. "
-    "Orienta a llevar el volante a Davivienda; no pidas ni enumeres cuenta, convenio o NIT. "
+    "Llevar el volante a Davivienda, impreso con láser; no pedir cuenta, convenio o NIT. "
     "El canal específico para reportar el comprobante no se ha definido: si lo preguntan, "
     "indica que Tesorería debe confirmarlo, sin exigir una nueva entrega de datos para pagar. "
     "No inventes cuenta, convenio, enlace "
@@ -128,13 +128,14 @@ FACTS = [
     },
     {
         "topic": "pagos_y_tarifas_por_semestre",
-        "reviewed_at": "2026-12-02",
-        "source": "owner_reviewed:2026-12-02:davivienda-payment-orientation",
+        "reviewed_at": "2026-12-04",
+        "source": "owner_reviewed:2026-12-04:davivienda-payment-orientation",
         "text": (
             "Banco indicado por CBN: Davivienda; puntos informados en Santa Marta: "
             + " y ".join(BANK_LOCATIONS) + ". Horarios y direcciones no confirmados. "
-            "También tarjeta en Admisiones, " + ADMISSIONS_LOCATION + ". No Addi/Sistecrédito. "
+            "Efectivo sólo en banco; en Admisiones sólo tarjeta débito o crédito, " + ADMISSIONS_LOCATION + ". No Addi/Sistecrédito. "
             "El volante oficial contiene los datos de recaudo y se lleva a Davivienda para pagar. "
+            "Si se imprime, usar impresora láser. "
             "Canal específico de reporte del comprobante no confirmado. "
             "Tarifas técnicas por semestre; PRE-ICFES por curso; A1+A2 de Inglés en un semestre. "
             "Estos datos no confirman el pago de una persona."

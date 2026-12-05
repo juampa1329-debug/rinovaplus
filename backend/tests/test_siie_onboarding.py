@@ -525,12 +525,13 @@ def test_other_programs_do_not_start_preicfes_finance(memory):
     assert intake.enqueue(None, p.settings, p.event) is None
 
 
-@pytest.mark.parametrize("mode,body", [("CONTADO", "Todo de una"), ("CONTADO", "Contando"), ("FINANCIADO", "Elijo financiado")])
+@pytest.mark.parametrize("mode,body", [("CONTADO", "Todo de una"), ("CONTADO", "Contando"), ("FINANCIADO", "Elijo financiado"),
+                                      ("CONTADO", "Opción 1"), ("FINANCIADO", "2"), ("FINANCIADO", "Plan B")])
 def test_one_choice_assigns_and_returns_the_right_pdf_without_extra_confirmation(pilot, mode, body):  # noqa: F811
     p = pilot
     p.service.scope = {"flow_id": p.id, "public": {"auto_issue_on_choice": True}}
     p.service.data = {"incoming": p.choice}
-    p.service.automatic_voucher_choice = lambda: True
+    p.service.automatic_voucher_choice = lambda **kwargs: True
     if mode == "FINANCIADO":
         p.quote.update(mode=mode, amountCop=880000, installments=[
             {"concept": "ABONO INICIAL", "amountCop": 220000, "dueDate": "2026-12-16"},

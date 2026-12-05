@@ -397,7 +397,7 @@ def _dispatch_authorized(c, settings, job, payload):
             raise HTTPException(409, "gemini_reply_context_changed")
     if data.get("siie_document"):
         from app.institutional.siie_agent import authorize_dispatch
-        authorize_dispatch(c, settings, data, payload)
+        authorize_dispatch(c, settings, data, payload, part)
     else:
         voice_audio.authorize_dispatch(c, settings, data, payload, part)
 
@@ -877,6 +877,7 @@ class Worker:
                             generated = "Ese volante ya tiene un envío registrado en esta conversación. Revisaremos su estado antes de volver a enviarlo."
                         else:
                             data["siie_document"] = document
+                            data["siie_document_followups"] = outcome.get("followups", [])
                             generated = outcome["text"]
                     else:
                         generated = outcome["text"]
@@ -945,12 +946,14 @@ class Worker:
                 selected_profile=grounded.get("voice_profile_id", ""),
             ) if spoken and not data.get("siie_document") else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
-                parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp")) if audio else reply_delivery.plan(
-                    generated,
-                    delivery_options,
-                    data.get("channel", "whatsapp"),
-                    audio=bool(audio or data.get("siie_document")),
-                )
+                if data.get("siie_document"):
+                    parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),
+                        delivery_options, data.get("channel", "whatsapp"))
+                    generated = "\n\n".join(part["text"] for part in parts)
+                elif audio:
+                    parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp"))
+                else:
+                    parts = reply_delivery.plan(generated, delivery_options, data.get("channel", "whatsapp"))
             except HTTPException as error:
                 state, code = "failed", error.detail
         with transaction(settings, True, anonymous=True) as c, selection_reads(c):
@@ -1045,7 +1048,7 @@ class Worker:
                     )
                     media_id = (
                         siie_agent.attach(c, settings, item, data, reply_id, data["siie_document"])
-                        if data.get("siie_document") else
+                        if data.get("siie_document") and part.get("kind") == "document" else
                         voice_audio.attach(c, settings, item, data, reply_id, audio)
                         if audio and part.get("kind") == "audio"
                         else None

@@ -1,0 +1,54 @@
+{
+  "date_bogota": "2026-12-04",
+  "status": "native_existing_chat_webhook_financed_pdf_read_new_copy_pending_deployment",
+  "native_trial": {
+    "fresh_chat_before_test_registration": true,
+    "registration_submitted_once": true,
+    "webhook_received_bogota": "2026-12-04T19:29:16-05:00",
+    "identity_prompt_read_bogota": "2026-12-04T19:29:26-05:00",
+    "number_only_then_natural_document_type": true,
+    "payment_options_read_bogota": "2026-12-04T19:31:15-05:00",
+    "authentic_choice": "FINANCIADO",
+    "pdf_amount_cop": 220000,
+    "pdf_read_bogota": "2026-12-04T19:33:11-05:00",
+    "pdf_send_attempts": 1,
+    "pdf_attachments_visible": 1,
+    "manual_financial_buttons_used": false,
+    "human_payment_preview_messages_read": 3,
+    "human_options_preview_delivered": true,
+    "chat_restored_to_ai_after_previews": true,
+    "diagnostics_refresh_stale_until_reload": true
+  },
+  "new_copy": {
+    "fixed_numbers": {"1": "CONTADO", "2": "FINANCIADO"},
+    "number_alias_requires_accepted_numbered_prompt_same_epoch": true,
+    "date_and_amount_source": "current_siie_quote",
+    "document_group_parts_outside_test": 3,
+    "pdf_attachments_per_group": 1,
+    "cash_only_at_bank": true,
+    "site_debit_credit_only": true,
+    "laser_printing": true,
+    "test_bank_followups_disabled": true,
+    "native_numbered_choice_acceptance_verified": false
+  },
+  "validation": {
+    "backend_passed": 835,
+    "backend_skipped": 1,
+    "ruff_e9_f": true,
+    "guidance_context_failures_reproduced_with_tracked_baseline": 8,
+    "guidance_other_passed": 6,
+    "shared_policy_chars_current_previous": [1411, 1408],
+    "payment_policy_chars_current_previous": [2795, 2787],
+    "global_suite_green": false
+  },
+  "acceptance_unchanged": {"P25_operations": "22/32", "P25_closures": "2/8", "P26": "0/8"},
+  "controls": {
+    "test_pilots_remain_open_until_explicit_completion": true,
+    "production_siie_enabled": false,
+    "payment_gateway_enabled": false,
+    "payments_performed": 0,
+    "moodle_calls": 0,
+    "permanent_test_clock_policy_unchanged": true
+  },
+  "private_references": "ignored_local_protocol_only"
+}

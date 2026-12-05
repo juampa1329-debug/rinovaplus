@@ -606,7 +606,7 @@ class Worker:
             value = self.active(c)
             records.put(c, self.settings, "so", self.identity, value["metadata"], {**value["private"], **changes}, value)
 
-    def notify(self, phase, body, state, *, proof=False):
+    def notify(self, phase, body, state, *, proof=False, numbered_modes=None):
         """Persist one outbox intent atomically with its workflow checkpoint."""
         from app.institutional.channel_outbox import enqueue as queue
         from app.institutional.whatsapp_gemini import ORIGIN
@@ -644,6 +644,8 @@ class Worker:
             c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
             outputs[phase] = {"message": message, "queue": str(queued).lower(), "body": body,
                               "epoch": control["Epoch"], "anchor": anchor, "requires_proof": proof}
+            if numbered_modes:
+                outputs[phase]["numbered_modes"] = numbered_modes
             self.save(c, state, {"outputs": outputs,
                                 **({"challenge_key": phase} if state == "identity_requested" else {}),
                                 **({"ready_key": phase} if state == "ready" else {})})
@@ -815,27 +817,27 @@ class Worker:
                         {**value["metadata"], "automation_enabled": True, "automation_conversation": sender["conversationId"]},
                         {**value["private"], "agent_permission": grant}, value)
             db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
-        body = "Tu inscripción de PRE-ICFES está verificada. "
+        body = "✅ ¡Listo! Tu inscripción de PRE-ICFES está verificada."
         if private.get("proof", {}).get("document_type"):
-            body += ("Registré el tipo " + private["proof"]["document_type"] + " y corroboré el documento terminado en "
-                     + event["documento"][-4:] + ". ")
+            declared_type = private["proof"]["document_type"]
+            type_label = {"CC": "cédula de ciudadanía", "TI": "tarjeta de identidad",
+                          "CE": "cédula de extranjería"}.get(declared_type, declared_type.casefold())
+            body += ("\n🪪 Corroboramos tu documento terminado en " + event["documento"][-4:]
+                     + ". Tipo indicado: " + type_label + ".")
+        numbered_modes = None
         if work.get("assignment"):
-            body += "Tu plan ya está asignado. Para obtener su volante, escribe «Envíame mi volante»."
+            body += "\n\n📄 Tu plan ya está asignado. Puedes pedirme tu volante cuando lo necesites."
         else:
             options = work["plans"]["options"]
             if len({v["mode"] for v in options}) != len(options):
                 raise HTTPException(409, "siie_automation_plan_ambiguous")
-            body += "Estas son las opciones vigentes:\n"
-            for option in options:
-                label = "Contado" if option["mode"] == "CONTADO" else "Financiado"
-                def money(value):
-                    return format(value, ",").replace(",", ".") + " pesos"
-                installments = "; ".join(money(v["amountCop"]) + " · " + v["dueDate"] for v in option["installments"])
-                body += label + ": " + money(option["amountCop"]) + ". " + installments + ".\n"
-            body += "Responde «Elijo financiado» o «Pago de contado» y te enviaré el volante correspondiente."
+            from app.institutional.siie_agent import payment_options_message
+            body += "\n\nElige cómo prefieres pagar:\n\n" + payment_options_message(options, numbered=True)
+            body += "\n📄 Al elegir, te enviaré el PDF del pago único o del abono inicial, según tu plan."
+            numbered_modes = [v["mode"] for v in options]
         if test:
-            body = "SIIE Test: este es un ensayo y no debes realizar pagos.\n" + body
-        self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True)
+            body = "🧪 SIIE Test: este es un ensayo y no debes realizar pagos.\n\n" + body
+        self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
 
     def once(self):
         if not environments.configured():

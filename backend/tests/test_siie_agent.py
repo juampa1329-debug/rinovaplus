@@ -231,6 +231,85 @@ def test_explicit_financing_vocabulary(body):
     assert agent.explicit_mode(body, "FINANCIADO")
 
 
+@pytest.mark.parametrize("body,mode", [
+    ("1", "CONTADO"), ("Opción 1", "CONTADO"), ("Elijo la opción 1", "CONTADO"),
+    ("Plan A", "CONTADO"), ("2", "FINANCIADO"), ("opcion 2", "FINANCIADO"),
+    ("Prefiero el plan B", "FINANCIADO"), ("la segunda opción", "FINANCIADO"),
+])
+def test_numbered_choices_are_proposals_only_for_an_authorized_automatic_flow(body, mode):
+    assert agent.option_mode(body) == mode
+    current = {"public": {"auto_issue_on_choice": True}}
+    assert agent.forced_action(current, body, body) == (
+        "elegir_contado" if mode == "CONTADO" else "elegir_financiado")
+    assert agent.forced_action(None, body, body) is None
+    assert agent.forced_action({"public": {}}, body, body) is None
+    assert agent.forced_action(current, "[audio]", body) is None
+
+
+@pytest.mark.parametrize("body", [
+    "¿La opción 1?", "No quiero la opción 2", "1 o 2", "Si elijo 2", '"2"',
+    "La imagen dice 2", "Quiero 2 si hay descuento", "12", "2027", "2 cuotas", "a", "b",
+])
+def test_ambiguous_numbers_questions_and_quoted_options_do_not_select_a_plan(body):
+    assert agent.option_mode(body) is None
+
+
+def test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arrive_reversed():
+    options = [{"mode": "FINANCIADO", "amountCop": 880000, "installments": [
+        {"concept": "ABONO INICIAL", "amountCop": 220000, "dueDate": "2026-12-15"},
+        {"concept": "CUOTA 1", "amountCop": 220000, "dueDate": "2027-02-10"}]},
+        {"mode": "CONTADO", "amountCop": 800000, "installments": [
+            {"concept": "MATRICULA", "amountCop": 800000, "dueDate": "2026-12-15"}]}]
+    before = deepcopy(options)
+    text = agent.payment_options_message(options, numbered=True)
+    assert "1 · Pago de contado" in text and "2 · Plan financiado" in text
+    assert text.index("1 · Pago de contado") < text.index("2 · Plan financiado")
+    assert "$800.000 COP" in text and "$880.000 COP" in text
+    assert "Abono inicial: $220.000 COP" in text and "Cuota 1: $220.000 COP" in text
+    assert "15 de diciembre de 2026" in text and "10 de febrero de 2027" in text
+    assert "16 de diciembre" not in text and "«1»" in text and "«2»" in text
+    assert options == before
+
+
+@pytest.mark.parametrize("advertised,state,epoch,expected", [
+    (["CONTADO", "FINANCIADO"], "read", 4, True),
+    ([], "read", 4, False), (["CONTADO"], "read", 4, False),
+    (["CONTADO", "FINANCIADO"], "queued", 4, False),
+    (["CONTADO", "FINANCIADO"], "read", 3, False),
+])
+def test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch(
+    monkeypatch, advertised, state, epoch, expected
+):
+    from app.institutional import siie_records
+    scope = {"flow_id": str(uuid4()), "public": {"auto_issue_on_choice": True}}
+    data = {k: str(uuid4()) for k in ("incoming", "conversation", "integration", "identity")}
+    data["epoch"] = 4
+    settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    service = agent.AgentFinance(settings, scope, str(uuid4()), str(uuid4()), data, lambda: None)
+    monkeypatch.setattr(service, "tx", lambda *a: nullcontext(object()))
+    monkeypatch.setattr(service, "actor", lambda c: {})
+    monkeypatch.setattr(finance, "flow", lambda *a: {"private": {
+        "agent_permission": {"preparation_job": str(uuid4())}}})
+    monkeypatch.setattr(siie_records, "get", lambda *a: {"private": {
+        "ready_key": "ready-r0", "outputs": {"ready-r0": {
+            "queue": str(uuid4()), "epoch": epoch, "numbered_modes": advertised}}}})
+    seen = []
+    monkeypatch.setattr(agent.db, "one", lambda c, q, *p: seen.append(q) or {"State": state})
+    assert service.automatic_voucher_choice(option="FINANCIADO") is expected
+    if seen:
+        assert "NOT EXISTS" in seen[0] and "DATEADD(minute,30" in seen[0]
+        parse_sql(postgres_sql(seen[0], layout()["tables"]).replace("%s", "NULL"))
+
+
+def test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing(tool):
+    p = tool
+    p.service.scope["public"] = {"auto_issue_on_choice": True}
+    p.service.automatic_voucher_choice = lambda **kwargs: False
+    result = agent.invoke(p.service, "elegir_financiado", "2")
+    assert "opciones" in result["text"]
+    assert ("POST", "Plan.aspx") not in p.calls and ("POST", "Volante.aspx") not in p.calls
+
+
 def confirmation_fixture():
     from app.modules.agents.domain import digest
 
@@ -632,12 +711,12 @@ def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting
     assert len(inserted)==1 and copied["order_id"]==result["order"]["orderId"]
 
 
-@pytest.mark.parametrize("body,model_action,voice", [("Mi volante", "enviar_volante", False),
-    ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False),
-    ("Envíame el PDF de mi volante de contado", "ninguna", False),
-    ("[audio]", "ninguna", True)])
+@pytest.mark.parametrize("body,model_action,voice,followups", [("Mi volante", "enviar_volante", False, False),
+    ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False, False),
+    ("Envíame el PDF de mi volante de contado", "ninguna", False, False),
+    ("[audio]", "ninguna", True, False), ("Envíame el PDF", "ninguna", False, True)])
 def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch(
-    monkeypatch, body, model_action, voice,
+    monkeypatch, body, model_action, voice, followups,
 ):
     from app.institutional import channel_outbox
 
@@ -652,7 +731,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         "channel": "whatsapp",
     }
     state = {"revision": 1, "human": False, "finished": False}
-    statements, queued, recorded, actions, authorized = [], [], [], [], []
+    statements, queued, recorded, actions, authorized, attached = [], [], [], [], [], []
 
     class Cursor:
         rowcount = 1
@@ -762,13 +841,14 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         return {
             "pdf": b"fixture-pdf",
             "text": "Volante confirmado por SIIE. Prueba: no realizar pagos.",
+            "followups": ["Banco e impresión láser.", "Tarjetas sólo en sede."] if followups else [],
         }
 
     monkeypatch.setattr(agent, "invoke", invoke)
     monkeypatch.setattr(
         agent, "store_pdf", lambda *_: {"media_id": media, "flow_id": flow_id}
     )
-    monkeypatch.setattr(agent, "attach", lambda *_: media)
+    monkeypatch.setattr(agent, "attach", lambda *args: attached.append(args[4]) or media)
     monkeypatch.setattr(
         channel_outbox,
         "enqueue",
@@ -814,7 +894,15 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
     )
     assert worker.once()
     assert actions == [("enviar_siguiente_cuota" if agent.next_voucher_request(interpreted) else "enviar_volante", interpreted)]
-    assert len(queued) == 1 and queued[0][0]["mediaId"] == media
+    assert len(queued) == (3 if followups else 1) and queued[0][0]["mediaId"] == media
+    assert len(attached) == 1
+    assert all("mediaId" not in payload for payload, _ in queued[1:])
+    if followups:
+        assert [payload["body"] for payload, _ in queued[1:]] == ["Banco e impresión láser.", "Tarjetas sólo en sede."]
+        parts = recorded[-1]["response_parts"]
+        assert [p["kind"] for p in parts] == ["document", "text", "text"]
+        assert [p["index"] for p in parts] == [0, 1, 2] and all(p["total"] == 3 for p in parts)
+        assert "Tarjetas sólo en sede." in recorded[-1]["generated_text"]
     assert "confirmado por SIIE" in queued[0][0]["body"]
     assert recorded[-1]["siie_document"]["media_id"] == media
     assert recorded[-1]["contextBinding"] == "2"
@@ -840,3 +928,39 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
     with pytest.raises(HTTPException, match="control_or_history_changed"):
         whatsapp_gemini.dispatch_authorized(cursor, settings, job, payload)
     assert authorized == [True]
+
+
+@pytest.mark.parametrize("test", [True, False])
+def test_real_voucher_includes_reviewed_payment_followups_only_outside_test(tool, test):
+    from app.institutional.financial_guidance import CASH_MESSAGE, CARD_MESSAGE
+    p = tool
+    agent.invoke(p.service, "elegir_contado", "Contado")
+    if not test:
+        # Only render a synthetic confirmed result; no external production IO.
+        p.service.read = lambda _: {"assignment": p.assignment, "order": p.order,
+                                    "environment": {"base_url": "https://siieplus.online/SIIEWEBPLUS/"}}
+        p.service.pdf = lambda _: SimpleNamespace(body=p.pdf)
+    result = agent.deliver_voucher(p.service, p.id, p.service.read(p.id))
+    assert result["followups"] == ([] if test else [CASH_MESSAGE, CARD_MESSAGE])
+    assert ("no realices pagos" in result["text"]) is test
+    if not test:
+        assert "Davivienda" in CASH_MESSAGE and "impresora láser" in CASH_MESSAGE
+        assert "únicamente tarjetas débito o crédito" in CARD_MESSAGE
+
+
+@pytest.mark.parametrize("kind,media_ok,valid", [("document", True, True), (None, True, True),
+                                                  ("text", False, True), ("text", True, False),
+                                                  ("document", False, False)])
+def test_pdf_group_authorizes_text_followups_without_duplicating_the_attachment(monkeypatch, kind, media_ok, valid):
+    document = {"media_id": str(uuid4()), "flow_id": str(uuid4()), "order_id": str(uuid4()),
+                "version": "fixture-v", "hash": "fixture-sha"}
+    data = {"siie_document": document}
+    payload = {"mediaId": document["media_id"]} if media_ok else {}
+    monkeypatch.setattr(agent, "snapshot", lambda *a: {"flow_id": document["flow_id"]})
+    monkeypatch.setattr(finance, "flow", lambda *a: {"private": {"order": {
+        "orderId": document["order_id"], "pdf": {"version": document["version"], "sha256": document["hash"]}}}})
+    if valid:
+        agent.authorize_dispatch(None, None, data, payload, {"kind": kind})
+    else:
+        with pytest.raises(HTTPException, match="document_mismatch"):
+            agent.authorize_dispatch(None, None, data, payload, {"kind": kind})

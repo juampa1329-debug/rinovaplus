@@ -6,6 +6,8 @@ import json
 import conversation_continuity_graph as graph
 
 DOCUMENTS = (
+    "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
+    "artifacts/live/preicfes-payment-messages-20261204.json",
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
     "artifacts/live/preicfes-webhook-chat-start-20261204.json",
     "docs/adaptation/SIIE_TEMPORAL_POLICY_20261204.md",

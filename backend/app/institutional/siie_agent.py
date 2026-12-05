@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from datetime import date
 from uuid import UUID, uuid5
 
 from fastapi import HTTPException
@@ -223,6 +224,51 @@ def explicit_mode(body, mode):
     ) and not re.search(opposite, text)
 
 
+def option_mode(body):
+    """A short selection still needs its accepted, numbered quote before IO."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
+    found = re.fullmatch(
+        r"\s*(?:(?:elijo|prefiero|quiero|escojo)\s+)?(?:(?:la|el)\s+)?"
+        r"(?:(?:opcion|plan)\s+)?(1|2|a|b|primera|segunda)(?:\s+opcion)?[.!\s]*", text)
+    if not found:
+        return None
+    if found[1] in {"a", "b"} and not re.search(r"\b(?:plan|opcion)\s+", text):
+        return None
+    return "CONTADO" if found[1] in {"1", "a", "primera"} else "FINANCIADO"
+
+
+def payment_options_message(options, *, numbered=False):
+    """Present source amounts and dates without changing the financial quote."""
+    months = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+              "septiembre", "octubre", "noviembre", "diciembre")
+    def money(value):
+        return "$" + format(value, ",").replace(",", ".") + " COP"
+    def when(value):
+        day = date.fromisoformat(value)
+        return f"{day.day} de {months[day.month - 1]} de {day.year}"
+    blocks, answers = [], []
+    for mode, code, emoji, title in (("CONTADO", "1", "💳", "Pago de contado"),
+                                      ("FINANCIADO", "2", "🗓️", "Plan financiado")):
+        matches = [v for v in options if v["mode"] == mode]
+        if not matches:
+            continue
+        if len(matches) != 1:
+            raise HTTPException(409, "siie_automation_plan_ambiguous")
+        option = matches[0]
+        lines = [emoji + " " + (code + " · " if numbered else "") + title,
+                 "💰 Total: " + money(option["amountCop"])]
+        for installment in option["installments"]:
+            initial = ("ABONO" in installment["concept"].upper() or (
+                installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
+                and installment["dueDate"] == min(v["dueDate"] for v in option["installments"])))
+            label = "Pago único" if mode == "CONTADO" and len(option["installments"]) == 1 else (
+                "Abono inicial" if mode == "FINANCIADO" and initial else installment["concept"].capitalize())
+            lines.append("• " + label + ": " + money(installment["amountCop"]) + " — " + when(installment["dueDate"]))
+        blocks.append("\n".join(lines))
+        answers.append(("«" + code + "» o " if numbered else "") + ("«contado»" if mode == "CONTADO" else "«financiado»"))
+    return "\n\n".join(blocks) + "\n\n👉 Puedes responder " + "; ".join(answers) + "."
+
+
 def pdf_request(body):
     text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
     return bool(re.fullmatch(
@@ -277,7 +323,7 @@ def forced_action(current, original, interpreted, orientation=False):
         return "enviar_volante"
     if current.get("public", {}).get("auto_issue_on_choice") is True:
         for mode, action in (("CONTADO", "elegir_contado"), ("FINANCIADO", "elegir_financiado")):
-            if explicit_mode(original, mode):
+            if explicit_mode(original, mode) or option_mode(original) == mode:
                 return action
     return None
 
@@ -391,7 +437,7 @@ class AgentFinance(finance.Finance):
             self.actor(c)
         return super().request(kind, request, environment, **kwargs)
 
-    def automatic_voucher_choice(self):
+    def automatic_voucher_choice(self, *, option=None):
         if self.scope.get("public", {}).get("auto_issue_on_choice") is not True:
             return False
         with self.tx() as c:
@@ -401,6 +447,10 @@ class AgentFinance(finance.Finance):
             job = siie_records.get(c, self.settings, "so", private["agent_permission"]["preparation_job"])
             output = job["private"]["outputs"].get(job["private"].get("ready_key", "ready"))
             if not output:
+                return False
+            if output.get("epoch") != self.data["epoch"]:
+                return False
+            if option and option not in output.get("numbered_modes", []):
                 return False
             row = db.one(c, "SELECT j.State FROM crm_channels2.SendJob j JOIN crm.Message quoted ON quoted.MessageId=j.MessageId "
                          "JOIN crm.Message incoming ON incoming.MessageId=? WHERE j.InstitutionId=? AND j.QueueId=? "
@@ -493,29 +543,22 @@ def invoke(service, action, incoming):
         return deliver_voucher(service, identity, service.read(identity))
     if action == "consultar_planes":
         work = service.query(identity, "plans")
-        offers = []
-        for option in work["plans"]["options"]:
-            label = "Financiado" if option["mode"] == "FINANCIADO" else "De contado"
-            amounts = "; ".join(
-                f"{v['concept']}: {v['amountCop']:,} pesos el {v['dueDate']}".replace(
-                    ",", "."
-                )
-                for v in option["installments"]
-            )
-            offers.append(f"{label}: {amounts}.")
         return {
-            "text": "Estas son las opciones que SIIE confirmó para tu inscripción: "
-            + " ".join(offers)
-            + " ¿Prefieres contado o financiado?"
+            "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n\n"
+            + payment_options_message(work["plans"]["options"])
         }
     if action in {"elegir_financiado", "elegir_contado"}:
         mode = "FINANCIADO" if action == "elegir_financiado" else "CONTADO"
-        if not explicit_mode(incoming, mode):
+        numbered = option_mode(incoming) == mode
+        if not explicit_mode(incoming, mode) and not numbered:
             return {
                 "text": "Para asignar el plan necesito tu elección expresa: ¿prefieres contado o financiado?"
             }
         automatic_pdf = service.scope.get("public", {}).get("auto_issue_on_choice") is True
-        if automatic_pdf and not getattr(service, "automatic_voucher_choice", lambda: False)():
+        accepted = getattr(service, "automatic_voucher_choice", lambda **kw: False)
+        if numbered and (not automatic_pdf or not accepted(option=mode)):
+            return {"text": "Necesito confirmar tus opciones vigentes antes de interpretar ese número. ¿Prefieres contado o financiado?"}
+        if automatic_pdf and not numbered and not accepted():
             return {"text": "Primero debemos confirmar que recibiste las opciones vigentes de esta inscripción. ¿Quieres que las consultemos?"}
         assigned = work.get("assignment")
         if assigned:
@@ -610,16 +653,19 @@ def deliver_voucher(service, identity, work):
     label = "del pago completo de contado" if work["assignment"]["plan"]["mode"] == "CONTADO" else (
         "del abono inicial" if "ABONO" in installment["concept"].upper() or installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
         else "de " + installment["concept"] + ", con vencimiento el " + installment["dueDate"])
+    test = environment_name(work["environment"]) == "test"
+    from app.institutional.financial_guidance import CASH_MESSAGE, CARD_MESSAGE
     return {
-        "text": f"Te comparto el volante {order['idVolante']} "
+        "text": f"📄 Te comparto el volante {order['idVolante']} "
         + label + ", por "
         + f"{order['amountCop']:,}".replace(",", ".")
-        + " pesos. "
+        + " pesos.\n\n"
         + (
-            "Es una prueba de SIIE Test: no realices pagos."
-            if "test" in work["environment"]["base_url"].casefold()
-            else "Revisa la fecha y las instrucciones que aparecen en el PDF. Emitirlo no confirma un pago."
+            "🧪 Es una prueba de SIIE Test: no realices pagos."
+            if test
+            else "✅ Revisa la fecha y las instrucciones del PDF. Este volante no confirma un pago."
         ),
+        "followups": [] if test else [CASH_MESSAGE, CARD_MESSAGE],
         "pdf": pdf,
         "flow_id": identity,
         "order": order,
@@ -751,9 +797,11 @@ def attach(c, settings, item, data, message, document):
     return document["media_id"]
 
 
-def authorize_dispatch(c, settings, data, payload):
+def authorize_dispatch(c, settings, data, payload, part=None):
     document = data.get("siie_document", {})
-    if not document or payload.get("mediaId") != document.get("media_id"):
+    attachment = not part or part.get("kind") in {None, "document"}
+    if (not document or (attachment and payload.get("mediaId") != document.get("media_id"))
+            or (not attachment and payload.get("mediaId") is not None)):
         raise HTTPException(409, "siie_agent_document_mismatch")
     current = snapshot(c, settings, data)
     if not current or current["flow_id"] != document["flow_id"]:

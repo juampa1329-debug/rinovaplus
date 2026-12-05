@@ -111,6 +111,17 @@ def plan_voice(spoken, links, document, channel):
     return parts
 
 
+def plan_document(caption, followups, document, channel):
+    """One PDF caption, then complete text messages under the same ordered group."""
+    parts = [{**v, "kind": "document"} for v in plan(caption, document, channel, audio=True)]
+    for body in followups:
+        parts.extend({**v, "kind": "text"} for v in plan(body, document, channel, audio=True))
+    for index, part in enumerate(parts):
+        part.update(index=index, total=len(parts),
+                    delay_ms=document.get("typing_ms", 1500) + index * part["gap_ms"])
+    return parts
+
+
 def quote_reference(data, part):
     """Quote the oldest pending input once; the newest input still fences dispatch."""
     channel = data.get("channel", "whatsapp")

@@ -104,7 +104,8 @@ def test_general_and_specialist_prompts_inherit_reviewed_bank_and_same_procedure
     sources = reviewed_sources([])
     payment = next(v for v in sources if "pagos_y_tarifas_por_semestre" in v["title"])
     assert payment["id"]
-    assert "owner_reviewed:2026-12-02" in json.dumps(payment)
+    assert "owner_reviewed:2026-12-04" in json.dumps(payment)
+    assert "sólo tarjeta débito o crédito" in payment["text"] and "impresora láser" in payment["text"]
 
 
 @pytest.mark.parametrize("case", [

@@ -4,17 +4,26 @@ import re
 import unicodedata
 from urllib.parse import urlsplit
 
-VERSION = "cbn-payment-guidance-v1"
+VERSION = "cbn-payment-guidance-v2"
 BANK = "Davivienda"
 BANK_LOCATIONS = ("Centro Comercial Buenavista", "Centro Comercial Las Olas")
+CASH_MESSAGE = (
+    "🏦 PAGO EN EFECTIVO\n\nPuedes pagar en efectivo en Davivienda. En Santa Marta tienes puntos en los "
+    "centros comerciales Buenavista y Las Olas. Lleva tu volante, que ya contiene los datos de recaudo.\n\n"
+    "🖨️ Si vas a imprimir el volante, hazlo en una impresora láser."
+)
+CARD_MESSAGE = (
+    "💳 PAGO EN LA SEDE\n\nSi prefieres pagar en nuestra sede de la avenida del Libertador, "
+    "recibimos únicamente tarjetas débito o crédito.\n\nEl efectivo se recibe sólo en el banco. 😊"
+)
 MISSING_DETAILS = (
     "canal y procedimiento para reportar el comprobante",
 )
 POLICY = (
     "\nORIENTACIÓN FINANCIERA COMPARTIDA " + VERSION + ": en cualquier agente/etapa, dónde pagar, "
     "banco, volante y pospago son orientación: responde; no la derives sólo por mencionar pago. "
-    "El volante oficial contiene los datos de recaudo: llevarlo a Davivienda, sin pedir o "
-    "repetir cuenta/convenio/NIT. Si falta el propio volante, orientar a obtenerlo por el trámite vigente. "
+    "Volante oficial: efectivo sólo en Davivienda; en sede sólo tarjeta débito/crédito. "
+    "Impresión láser. El PDF trae el recaudo: no pedir cuenta/convenio/NIT. Si falta, obtenerlo por su trámite. "
     "Trámite verificado entorno=test: primero no pagar, sin instrucciones de consignación. "
     "Sin contexto verificado, advertencia Test condicional; no infieras entorno por configuración, "
     "número, cita o cliente. Conserva el volante existente. Comprobante/PDF no confirma pago ni "
@@ -90,6 +99,8 @@ def review_fallback(context):
         "Para un volante oficial, puedes hacer el pago en " + BANK + " llevando el volante, "
         "que ya contiene los datos necesarios. En Santa Marta están los puntos del Centro "
         "Comercial Buenavista y del Centro Comercial Las Olas; confirma su horario antes de ir.\n\n"
+        "El efectivo se recibe sólo en el banco. Si lo imprimes, usa una impresora láser. "
+        "En nuestra sede de la avenida del Libertador sólo recibimos tarjetas débito o crédito.\n\n"
         "Después del pago, conserva el comprobante. Tesorería debe verificar el pago antes "
         "de confirmarlo; tener el volante no significa que ya esté pagado."
     )
