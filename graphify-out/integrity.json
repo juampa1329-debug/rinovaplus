@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 2105,
+    "node_count": 2589,
     "unverified_node_count": 0,
-    "raw_edge_count": 5771,
+    "raw_edge_count": 6747,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 1109,
+    "dangling_endpoint_edges": 1231,
     "self_loop_edges": 2,
-    "valid_candidate_edges": 4662,
+    "valid_candidate_edges": 5516,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4644,
-    "directed_same_endpoint_collapsed_edges": 18,
-    "undirected_unique_endpoint_pairs": 4641,
-    "undirected_same_endpoint_collapsed_edges": 21,
-    "same_endpoint_group_count": 16,
+    "directed_unique_endpoint_pairs": 5494,
+    "directed_same_endpoint_collapsed_edges": 22,
+    "undirected_unique_endpoint_pairs": 5491,
+    "undirected_same_endpoint_collapsed_edges": 25,
+    "same_endpoint_group_count": 20,
     "relation_variant_groups": 5,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 11,
+    "source_location_variant_groups": 15,
     "context_variant_groups": 1,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2105,
-    "post_build_edge_count": 4643,
+    "post_build_node_count": 2589,
+    "post_build_edge_count": 5493,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -192,14 +192,15 @@
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 1109,
+    "excluded_dangling_edges": 1231,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 370,
-      "imports_from": 739
+      "imports": 423,
+      "imports_from": 791,
+      "calls": 17
     },
-    "duplicate_pair_groups": 16,
-    "compacted_parallel_edges": 18,
+    "duplicate_pair_groups": 20,
+    "compacted_parallel_edges": 22,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
@@ -1844,6 +1845,457 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "base64",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "binascii",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "hashlib",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "io",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "zipfile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "collections",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "pathlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "app_institutional_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_prospect_excel",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/prospect_excel.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "base64",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "io",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "zipfile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "openpyxl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "openpyxl_styles",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_prospect_excel",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_prospect_excel.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "frontend_src_shared_ui_field",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel",
+      "target": "frontend_src_shared_ui_selectfield",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectexcel_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectExcel.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_institution_drafts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_institution_drafts_usedraftguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_prospectimport_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ProspectImport.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_prospect_import",
       "target": "contextlib",
       "relation": "imports_from",
@@ -2604,7 +3056,7 @@
     },
     {
       "source": "backend_app_institutional_siie_webhook",
-      "target": "app_institutional_channel_ingress",
+      "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2615,7 +3067,7 @@
     },
     {
       "source": "backend_app_institutional_siie_webhook",
-      "target": "app_institutional_db",
+      "target": "app_institutional_channel_ingress",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2626,12 +3078,34 @@
     },
     {
       "source": "backend_app_institutional_siie_webhook",
-      "target": "app_institutional_store",
+      "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_webhook.py",
       "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "app_institutional_siie_preicfes_log",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2769,12 +3243,23 @@
     },
     {
       "source": "backend_app_institutional_channel_edits",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_edits.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_edits",
       "target": "cryptography_exceptions",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_edits.py",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2785,7 +3270,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_edits.py",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2796,7 +3281,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_edits.py",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -2807,7 +3292,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_edits.py",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3494,6 +3979,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_institution_channeloperations",
+      "target": "frontend_src_institution_whatsappcoexistence",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChannelOperations.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_channeloperations",
+      "target": "frontend_src_institution_whatsappcoexistence_whatsappcoexistence",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/ChannelOperations.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_institution_inboxpresentation",
       "target": "ref_react",
       "relation": "imports_from",
@@ -3622,6 +4129,61 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/InboxPresentation.tsx",
       "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/InboxPresentation.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent_inboxagent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/InboxPresentation.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/InboxPresentation.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent_agentattention",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/InboxPresentation.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_inboxpresentation",
+      "target": "frontend_src_institution_inboxagent_agentoption",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/InboxPresentation.tsx",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3809,6 +4371,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/whatsapp_gemini.py",
       "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "app_institutional_selection_reads",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4436,6 +5009,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/reply_recovery.py",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_reply_recovery",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/reply_recovery.py",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6497,6 +7081,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_institution_diagnosticsworkspace",
+      "target": "frontend_src_institution_priceaudit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/DiagnosticsWorkspace.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_diagnosticsworkspace",
+      "target": "frontend_src_institution_priceaudit_priceaudit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/DiagnosticsWorkspace.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_institution_conversationsalesmemory",
       "target": "ref_react",
       "relation": "imports_from",
@@ -6597,7 +7203,7 @@
     },
     {
       "source": "frontend_src_institution_api",
-      "target": "ref_react",
+      "target": "frontend_src_institution_p24measurement",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6608,12 +7214,56 @@
     },
     {
       "source": "frontend_src_institution_api",
+      "target": "frontend_src_institution_p24measurement_measurerequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/api.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_api",
+      "target": "frontend_src_institution_p24measurement",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/api.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_api",
+      "target": "frontend_src_institution_p24measurement_requestmeasurement",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/api.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_api",
       "target": "ref_react",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L10",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_api",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/api.tsx",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6624,7 +7274,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6635,7 +7285,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6646,7 +7296,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6657,7 +7307,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6668,7 +7318,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6679,7 +7329,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6690,7 +7340,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6701,7 +7351,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6712,7 +7362,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6723,7 +7373,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6734,7 +7384,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/api.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6894,7 +7544,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "uuid",
+      "target": "datetime",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6905,18 +7555,18 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "fastapi",
+      "target": "uuid",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L6",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "pydantic",
+      "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6927,12 +7577,12 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional",
+      "target": "pydantic",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L9",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6949,7 +7599,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_auth",
+      "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6960,7 +7610,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_models",
+      "target": "app_institutional_auth",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6971,7 +7621,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_policy",
+      "target": "app_institutional_models",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6982,12 +7632,34 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_store",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "app_institutional_siie_preicfes_log",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
       "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7059,7 +7731,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
-      "target": "uuid",
+      "target": "time",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7070,12 +7742,23 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
       "target": "httpx2",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7086,7 +7769,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7097,7 +7780,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7108,7 +7791,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes_client.py",
-      "source_location": "L15",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes_client",
+      "target": "app_institutional_siie_preicfes_log",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes_client.py",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7619,7 +8313,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "json",
       "relation": "imports",
       "context": "import",
@@ -7630,7 +8324,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "re",
       "relation": "imports",
       "context": "import",
@@ -7641,7 +8335,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "copy",
       "relation": "imports_from",
       "context": "import",
@@ -7652,7 +8346,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "datetime",
       "relation": "imports_from",
       "context": "import",
@@ -7663,7 +8357,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "typing",
       "relation": "imports_from",
       "context": "import",
@@ -7674,7 +8368,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
@@ -7685,7 +8379,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "pydantic",
       "relation": "imports_from",
       "context": "import",
@@ -7696,7 +8390,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
@@ -7707,7 +8401,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_siie_local",
+      "source": "backend_app_institutional_siie_local_py",
       "target": "app_institutional_models",
       "relation": "imports_from",
       "context": "import",
@@ -7795,6 +8489,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_institution_siiepreicfes",
+      "target": "frontend_src_institution_siieautomation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_siiepreicfes",
+      "target": "frontend_src_institution_siieautomation_siieautomation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/SiiePreicfes.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_institution_siiepreicfes_test",
       "target": "ref_testing_library_react",
       "relation": "imports_from",
@@ -7824,6 +8540,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
       "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_cbn_profile",
+      "target": "app_institutional_financial_guidance",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/cbn_profile.py",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8093,12 +8820,23 @@
     },
     {
       "source": "backend_app_institutional_broadcast_followup",
+      "target": "time",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_followup.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_followup",
       "target": "uuid",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_followup.py",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8109,7 +8847,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_followup.py",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8120,7 +8858,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_followup.py",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8131,7 +8869,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_followup.py",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8764,6 +9502,17 @@
     },
     {
       "source": "backend_app_institutional_campaign_runtime",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_runtime.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_runtime",
       "target": "datetime",
       "relation": "imports_from",
       "context": "import",
@@ -8906,7 +9655,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "json",
       "relation": "imports",
       "context": "import",
@@ -8917,7 +9666,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "copy",
       "relation": "imports_from",
       "context": "import",
@@ -8928,7 +9677,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "datetime",
       "relation": "imports_from",
       "context": "import",
@@ -8939,7 +9688,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "uuid",
       "relation": "imports_from",
       "context": "import",
@@ -8950,7 +9699,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
@@ -8961,7 +9710,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_campaign_closure",
+      "source": "backend_app_institutional_campaign_closure_py",
       "target": "app_institutional_db",
       "relation": "imports_from",
       "context": "import",
@@ -9588,7 +10337,18 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_intent",
+      "source": "backend_app_institutional_automatic_optout",
+      "target": "backend_app_institutional_contact_intent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/automatic_optout.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_contact_intent_py",
       "target": "unicodedata",
       "relation": "imports",
       "context": "import",
@@ -9599,7 +10359,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_contact_intent",
+      "source": "backend_app_institutional_contact_intent_py",
       "target": "re",
       "relation": "imports",
       "context": "import",
@@ -9654,7 +10414,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts",
+      "source": "backend_app_institutional_voice_transcripts_py",
       "target": "json",
       "relation": "imports",
       "context": "import",
@@ -9665,7 +10425,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts",
+      "source": "backend_app_institutional_voice_transcripts_py",
       "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
@@ -9676,7 +10436,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts",
+      "source": "backend_app_institutional_voice_transcripts_py",
       "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
@@ -9687,7 +10447,7 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_voice_transcripts",
+      "source": "backend_app_institutional_voice_transcripts_py",
       "target": "app_institutional_conversation_scope",
       "relation": "imports_from",
       "context": "import",
@@ -10243,7 +11003,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10254,7 +11014,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10265,7 +11025,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L4",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10276,7 +11036,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L4",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10287,7 +11047,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L5",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10298,7 +11058,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L5",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10309,7 +11069,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L5",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10320,7 +11080,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10331,7 +11091,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10342,7 +11102,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10353,7 +11113,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10364,7 +11124,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10375,7 +11135,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10386,7 +11146,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10397,7 +11157,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L18",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10408,7 +11168,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L18",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10419,7 +11179,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10430,7 +11190,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10441,7 +11201,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L20",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10452,7 +11212,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L20",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10463,7 +11223,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10474,7 +11234,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10485,7 +11245,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10496,7 +11256,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10507,7 +11267,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10518,7 +11278,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10529,7 +11289,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10540,7 +11300,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10551,7 +11311,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10562,7 +11322,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10573,7 +11333,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10584,7 +11344,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10595,7 +11355,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10606,7 +11366,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10617,7 +11377,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10628,7 +11388,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10639,7 +11399,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10650,7 +11410,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10661,7 +11421,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L41",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10672,7 +11432,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L41",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10683,7 +11443,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L41",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10694,7 +11454,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L42",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10705,7 +11465,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L42",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10716,7 +11476,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L42",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10727,7 +11487,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10738,7 +11498,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10749,7 +11509,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10760,7 +11520,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11019,12 +11779,89 @@
     },
     {
       "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_chatadreferral",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_chatadreferral_chatadreferral",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_siieidentification",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_siieidentification_siieidentification",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_contactdeletion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_contactdeletion_contactdeletion",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_contactdeletion_deletedcontacts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
       "target": "frontend_src_institution_commercialfollowup",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11035,7 +11872,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11046,7 +11883,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11057,7 +11894,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11068,7 +11905,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11079,7 +11916,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L17",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11090,7 +11927,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L17",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11101,7 +11938,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L18",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11112,7 +11949,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L18",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11123,7 +11960,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L19",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11134,7 +11971,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L19",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11145,7 +11982,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L20",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11156,7 +11993,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L20",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11167,7 +12004,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L21",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11178,7 +12015,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L21",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11189,7 +12026,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L22",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11200,7 +12037,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L22",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11211,7 +12048,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11222,7 +12059,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11233,7 +12070,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11244,7 +12081,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11255,7 +12092,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11266,7 +12103,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11277,7 +12114,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11288,7 +12125,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11299,7 +12136,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L27",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11310,7 +12147,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L27",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11321,7 +12158,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L27",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11332,7 +12169,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11343,7 +12180,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11354,7 +12191,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11365,7 +12202,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11376,7 +12213,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11387,7 +12224,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11398,7 +12235,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L33",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11409,7 +12246,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L33",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11420,7 +12257,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L34",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11431,7 +12268,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L34",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11442,7 +12279,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L35",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11453,7 +12290,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L35",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11464,7 +12301,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L35",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11475,7 +12312,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11486,7 +12323,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11497,7 +12334,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11508,7 +12345,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11519,7 +12356,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11530,7 +12367,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11541,7 +12378,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L40",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11552,7 +12389,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L40",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11563,7 +12400,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11574,29 +12411,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_prospectimport",
+      "target": "frontend_src_institution_siieapplicantreceipts",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_prospectimport_prospectimport",
+      "target": "frontend_src_institution_siieapplicantreceipts_siieapplicantreceipts",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11607,7 +12444,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11618,7 +12455,40 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent_agentattention",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_workspace",
+      "target": "frontend_src_institution_inboxagent_agentoption",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/Workspace.tsx",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11817,6 +12687,215 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/contactEditing.ts",
       "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_commercialprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_extractedprogram",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_financialplan",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_configured",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_campaigns_get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_issues",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_packed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_public",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_authority",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_transcripts",
+      "target": "backend_app_institutional_automatic_optout_receive",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11844,12 +12923,23 @@
     },
     {
       "source": "backend_tests_test_meta_history",
+      "target": "backend_app_institutional_contact_lifecycle",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_meta_history.py",
+      "source_location": "L156",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_meta_history",
       "target": "backend_app_institutional_sales_contact",
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L251",
+      "source_location": "L253",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12052,6 +13142,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_webhook",
+      "target": "backend_app_institutional_siie_temporal",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_webhook.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_storage_contention",
       "target": "backend_app_institutional_postgres_rehearsal",
       "relation": "imports_from",
@@ -12085,6 +13186,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_voice_transcripts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L456",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_siie_agent",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_gemini.py",
+      "source_location": "L498",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_reply_turns",
       "target": "backend_app_institutional_db",
       "relation": "imports_from",
@@ -12108,12 +13231,23 @@
     },
     {
       "source": "backend_tests_test_grounded_social_replies",
+      "target": "backend_app_institutional_financial_guidance",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_grounded_social_replies.py",
+      "source_location": "L251",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_grounded_social_replies",
       "target": "backend_app_modules_inbox_application_state",
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_grounded_social_replies.py",
-      "source_location": "L353",
+      "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12168,7 +13302,18 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L9",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_siie_environment_finance",
+      "target": "backend_app_institutional_siie_local",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_siie_environment_finance.py",
+      "source_location": "L603",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12206,13 +13351,24 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_siie_api",
+      "target": "backend_app_institutional_siie_temporal",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_api.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcast_followup",
       "target": "backend_app_institutional_db",
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_followup.py",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12402,6 +13558,193 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_configured",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_siie_environment_require",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_local",
+      "target": "backend_app_institutional_program_commercial_extractedprogram",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_local.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_document",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_next_allowed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_packed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_key",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_models_now",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_authority",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_issues",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_guard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaign_runtime_stop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_closure",
+      "target": "backend_app_institutional_campaigns_campaigns_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_closure.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_voice_transcripts",
+      "target": "backend_app_institutional_automatic_optout_receive",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/voice_transcripts.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
     }
   ],
   "excluded_self_loops": [
@@ -12423,7 +13766,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L30",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     }
@@ -12572,6 +13915,50 @@
       ]
     },
     {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_dispatch_authorized",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L330",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L335",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_gemini",
+      "target": "backend_app_institutional_whatsapp_gemini_reply_context",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L405",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/whatsapp_gemini.py",
+          "source_location": "L412",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "backend_tests_test_grounded_social_replies_test_message_worker_sends_generated_text_or_hands_off",
       "target": "backend_tests_test_grounded_social_replies_py_parametrize",
       "assertions": [
@@ -12662,6 +14049,30 @@
       ]
     },
     {
+      "source": "backend_tests_test_siie_environment_finance_test_order_and_reconciliation_preserve_only_exact_whole_amount",
+      "target": "backend_tests_test_siie_environment_finance_py_parametrize",
+      "assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L295",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_siie_environment_finance.py",
+          "source_location": "L296",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "frontend_src_shared_siieenvironment",
       "target": "frontend_src_shared_siieenvironment_siieenvironment",
       "assertions": [
@@ -12706,6 +14117,30 @@
       ]
     },
     {
+      "source": "frontend_src_institution_broadcastworkspace",
+      "target": "frontend_src_institution_importcampaigndraft",
+      "assertions": [
+        {
+          "relation": "imports_from",
+          "context": "import",
+          "confidence": "EXTRACTED",
+          "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
+          "source_location": "L2",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "imports_from",
+          "context": "import",
+          "confidence": "EXTRACTED",
+          "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
+          "source_location": "L6",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "frontend_src_institution_workspace",
       "target": "frontend_src_institution_inboxpresentation",
       "assertions": [
@@ -12714,7 +14149,7 @@
           "context": "import",
           "confidence": "EXTRACTED",
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L44",
+          "source_location": "L48",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -12723,7 +14158,7 @@
           "context": "import",
           "confidence": "EXTRACTED",
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L56",
+          "source_location": "L60",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -12739,7 +14174,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L771",
+          "source_location": "L817",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -12749,7 +14184,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L775",
+          "source_location": "L821",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -12765,7 +14200,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/diagnostics.py",
-          "source_location": "L45",
+          "source_location": "L47",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -12775,7 +14210,7 @@
           "confidence": "INFERRED",
           "confidence_score": 0.8,
           "source_file": "backend/app/institutional/diagnostics.py",
-          "source_location": "L78",
+          "source_location": "L80",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -12835,18 +14270,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 2105,
+    "node_count": 2589,
     "unverified_node_count": 0,
-    "raw_edge_count": 4642,
+    "raw_edge_count": 5492,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 4642,
+    "valid_candidate_edges": 5492,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 4642,
+    "directed_unique_endpoint_pairs": 5492,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 4639,
+    "undirected_unique_endpoint_pairs": 5489,
     "undirected_same_endpoint_collapsed_edges": 3,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -12854,8 +14289,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2105,
-    "post_build_edge_count": 4642,
+    "post_build_node_count": 2589,
+    "post_build_edge_count": 5492,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

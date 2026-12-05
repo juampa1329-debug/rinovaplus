@@ -1,0 +1,283 @@
+{
+  "captured_at_utc": "2026-12-02T17:55:01.381191+00:00",
+  "source_rows": 234,
+  "grouped_entries": 233,
+  "new_contacts": 106,
+  "retained": 127,
+  "possible_existing": 82,
+  "username_rows_held": 43,
+  "phone_review": 2,
+  "already_information_sent_new_excluded": 1,
+  "campaigns_activated": 16,
+  "preflight_eligible": 105,
+  "preflight_excluded": 0,
+  "recipients": 105,
+  "unique_phones": 105,
+  "unique_recipient_ids": 105,
+  "attempts": 9,
+  "max_attempts_per_recipient": 1,
+  "accepted": 8,
+  "delivered_including_read": 7,
+  "read": 0,
+  "attributed_replies": 0,
+  "states": {
+    "failed": 1,
+    "delivered": 7,
+    "sending": 1,
+    "prepared": 96
+  },
+  "errors": {
+    "whatsapp_recipient_unreachable": 1
+  },
+  "campaigns": [
+    {
+      "index": 1,
+      "name": "Excel 02Dic · PRE-ICFES · Información · Nuevos revisados",
+      "template": "cbn_preicfes_promocion_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "failed": 1
+      }
+    },
+    {
+      "index": 2,
+      "name": "Excel 02Dic · Seguimiento · Cocina Nacional E Internacional · Nuevos revisados",
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "recipients": 5,
+      "states": {
+        "delivered": 5
+      }
+    },
+    {
+      "index": 3,
+      "name": "Excel 02Dic · Seguimiento · Repostería Y Pastelería · Nuevos revisados",
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "recipients": 38,
+      "states": {
+        "delivered": 2,
+        "sending": 1,
+        "prepared": 35
+      }
+    },
+    {
+      "index": 4,
+      "name": "Excel 02Dic · Seguimiento · Barismo Y Bartender · Nuevos revisados",
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "recipients": 6,
+      "states": {
+        "prepared": 6
+      }
+    },
+    {
+      "index": 5,
+      "name": "Excel 02Dic · Seguimiento · Auxiliar En Enfermeria · Nuevos revisados",
+      "template": "cbn_retoma_enfermeria_juan_pablo_v1",
+      "recipients": 7,
+      "states": {
+        "prepared": 7
+      }
+    },
+    {
+      "index": 6,
+      "name": "Excel 02Dic · Seguimiento · Auxiliar En Servicios Farmaceuticos · Nuevos revisados",
+      "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+      "recipients": 3,
+      "states": {
+        "prepared": 3
+      }
+    },
+    {
+      "index": 7,
+      "name": "Excel 02Dic · Seguimiento · Mantenimiento Electronico Y Energias Renovables · Nuevos revisados",
+      "template": "cbn_retoma_electronica_juan_pablo_v1",
+      "recipients": 9,
+      "states": {
+        "prepared": 9
+      }
+    },
+    {
+      "index": 8,
+      "name": "Excel 02Dic · Seguimiento · Proeficiencia En Ingles · Nuevos revisados",
+      "template": "cbn_retoma_ingles_juan_pablo_v1",
+      "recipients": 3,
+      "states": {
+        "prepared": 3
+      }
+    },
+    {
+      "index": 9,
+      "name": "Excel 02Dic · Seguimiento · Atencion Integral A Primera Infancia / Preescolar · Nuevos revisados",
+      "template": "cbn_retoma_primera_infancia_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 10,
+      "name": "Excel 02Dic · Seguimiento · Desarrollo De Software Y Aplicaciones Moviles · Nuevos revisados",
+      "template": "cbn_retoma_software_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 11,
+      "name": "Excel 02Dic · Seguimiento · Auxiliar Administrativo En Salud · Nuevos revisados",
+      "template": "cbn_retoma_administrativo_salud_juan_pablo_v1",
+      "recipients": 2,
+      "states": {
+        "prepared": 2
+      }
+    },
+    {
+      "index": 12,
+      "name": "Excel 02Dic · Seguimiento · Logistica Portuaria Y Maritima · Nuevos revisados",
+      "template": "cbn_retoma_logistica_juan_pablo_v1",
+      "recipients": 3,
+      "states": {
+        "prepared": 3
+      }
+    },
+    {
+      "index": 13,
+      "name": "Excel 02Dic · Seguimiento · Agente De Ventas, Mercadeo Y Call Center · Nuevos revisados",
+      "template": "cbn_retoma_ventas_marketing_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 14,
+      "name": "Excel 02Dic · Seguimiento · Asistente Administrativo · Nuevos revisados",
+      "template": "cbn_retoma_administrativo_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 15,
+      "name": "Excel 02Dic · Seguimiento · Aduanas Y Procesos Logísticos Y Automatización · Nuevos revisados",
+      "template": "cbn_retoma_aduanas_juan_pablo_v1",
+      "recipients": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 16,
+      "name": "Excel 02Dic · Seguimiento · Oferta académica general · Nuevos revisados",
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "recipients": 23,
+      "states": {
+        "prepared": 23
+      }
+    }
+  ],
+  "source_sha256": "2ead6cedb81c9ca308404990c9ae3d8ccc23c3d859bd3a4c3bd9dd788f3b6fb0",
+  "classification": {
+    "file": "PREICFES (1).xlsx",
+    "sha256": "2ead6cedb81c9ca308404990c9ae3d8ccc23c3d859bd3a4c3bd9dd788f3b6fb0",
+    "source_rows": 234,
+    "sheets": {
+      "PRE-ICFES": 36,
+      "SEGUIMIENTO WP": 198
+    },
+    "grouped_entries": 233,
+    "repeated_rows_consolidated": 1,
+    "source_review_groups": 45,
+    "username_rows": 43,
+    "pre_info_sent_rows": 12,
+    "advanced_rows": 1,
+    "valid_unique_mobiles": 190,
+    "grouped_families": {
+      "preicfes": 36,
+      "barismo": 14,
+      "reposteria": 60,
+      "general": 47,
+      "farmaceuticos": 5,
+      "enfermeria": 10,
+      "electronica": 20,
+      "cocina": 10,
+      "logistica": 8,
+      "ingles": 8,
+      "contabilidad": 3,
+      "primera_infancia": 1,
+      "administrativo_salud": 5,
+      "software": 1,
+      "ventas_marketing": 1,
+      "administrativo": 2,
+      "aduanas": 3
+    },
+    "multiple_interest_groups": 0
+  },
+  "native_import": {
+    "native_counts": {
+      "review": 127,
+      "imported": 106
+    },
+    "review_reasons": {
+      "Posible contacto existente en CRM; conservar y revisar": 82,
+      "Teléfono inválido o varios teléfonos: revisar sin completar dígitos": 2,
+      "Usuario sin móvil verificable": 43
+    },
+    "new_by_family": {
+      "preicfes": 2,
+      "barismo": 6,
+      "general": 23,
+      "reposteria": 38,
+      "farmaceuticos": 3,
+      "electronica": 9,
+      "cocina": 5,
+      "enfermeria": 7,
+      "ingles": 3,
+      "primera_infancia": 1,
+      "software": 1,
+      "administrativo_salud": 2,
+      "logistica": 3,
+      "ventas_marketing": 1,
+      "administrativo": 1,
+      "aduanas": 1
+    },
+    "new_information_sent_held": 1,
+    "new_advanced_held": 0,
+    "new_campaign_candidates": 105,
+    "candidate_families": {
+      "preicfes": 1,
+      "barismo": 6,
+      "general": 23,
+      "reposteria": 38,
+      "farmaceuticos": 3,
+      "electronica": 9,
+      "cocina": 5,
+      "enfermeria": 7,
+      "ingles": 3,
+      "primera_infancia": 1,
+      "software": 1,
+      "administrativo_salud": 2,
+      "logistica": 3,
+      "ventas_marketing": 1,
+      "administrativo": 1,
+      "aduanas": 1
+    }
+  },
+  "enable": {
+    "processed": 105,
+    "enabled": 105,
+    "held": 0,
+    "expiry_browser": "2026-12-04T11:00"
+  },
+  "username_support": {
+    "source_declared_platform": "WhatsApp",
+    "raw_usernames": 43,
+    "source_has_verified_bsuid": false,
+    "send_to_raw_username": false,
+    "held": 43,
+    "documentation": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids"
+  },
+  "application_changes": false,
+  "academic_writes": false
+}

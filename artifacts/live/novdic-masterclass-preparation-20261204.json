@@ -1,0 +1,213 @@
+{
+  "captured_at_utc": "2026-12-04T13:44:36.607490+00:00",
+  "source_files": [
+    {
+      "file": "Preinscritos_Nov-Dic.xls",
+      "sha256": "e9904d817b687a3c8acf221093fc84d9150ba270ab8558699a4946ae021b243b"
+    },
+    {
+      "file": "Registro Masterclass.xlsx",
+      "sha256": "5c42d8402a01652b1f25c7db7ddaa751c63835b8988a7a07701687e8f0deb991"
+    }
+  ],
+  "source_analysis": {
+    "rows": 769,
+    "by_file": {
+      "Preinscritos_Nov-Dic.xls": 17,
+      "Registro Masterclass.xlsx": 752
+    },
+    "by_sheet": {
+      "Sheet1": 17,
+      "Barismo + Bartender": 181,
+      "Cocina Nacional E Internacional": 255,
+      "Reposteria y Pasteleria": 74,
+      "Centro de Idiomas": 54,
+      "Logistica Portuaria y Maritima": 72,
+      "Auxiliar en farmacia": 45,
+      "Asistente Administrativos": 71
+    },
+    "entries": 603,
+    "repeated_rows": 166,
+    "clear": 555,
+    "review": 48,
+    "reasons": {
+      "Nombres distintos con teléfono compartido: revisar identidad o acudiente": 12,
+      "Varios correos: confirmar ficha principal": 16,
+      "Correo ausente de validación segura o inválido": 16,
+      "Correo compartido por móviles distintos: revisar identidad": 24,
+      "Celular ausente, inválido o varios teléfonos: confirmar ruta": 7
+    },
+    "program_people": {
+      "CONTABILIDAD SISTEMATIZADA Y FINANZAS": 1,
+      "COCINA COLOMBIANA: SABOR, ESENCIA Y TRADICIÓN": 1,
+      "REPOSTERÍA Y PASTELERÍA": 75,
+      "COCINA NACIONAL E INTERNACIONAL": 195,
+      "ASISTENTE ADMINISTRATIVO": 73,
+      "MANTENIMIENTO ELECTRONICO Y ENERGIAS RENOVABLES": 2,
+      "AUXILIAR EN ENFERMERIA": 2,
+      "AUXILIAR EN SALUD ORAL": 2,
+      "NEGOCIOS DEL SECTOR GASTRONÓMICO Y CATERING": 1,
+      "MASTERCLASS  LOGISTICA": 1,
+      "BARISMO Y BARTENDER": 170,
+      "CENTRO DE IDIOMAS · idioma y nivel por confirmar": 54,
+      "LOGISTICA PORTUARIA Y MARITIMA": 71,
+      "AUXILIAR EN SERVICIOS FARMACEUTICOS": 45
+    },
+    "multi_interest": 70,
+    "policy": {
+      "Sí": 752
+    }
+  },
+  "native_preview": {
+    "ready": 341,
+    "possible_existing": 214,
+    "source_review": 48,
+    "total": 603
+  },
+  "native_import": {
+    "imported": 341,
+    "retained_outside_new_import": 262,
+    "ready_remaining": 0,
+    "unique_contact_ids": 341,
+    "unique_phones": 341,
+    "new_from_preinscritos": 12,
+    "new_from_masterclass": 329,
+    "existing_overwritten": 0
+  },
+  "campaigns": [
+    {
+      "number": 1,
+      "label": "Cocina",
+      "name": "Excel 04Dic · Nuevos · Cocina",
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 60,
+      "body2": ""
+    },
+    {
+      "number": 2,
+      "label": "Repostería",
+      "name": "Excel 04Dic · Nuevos · Repostería",
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 25,
+      "body2": ""
+    },
+    {
+      "number": 3,
+      "label": "Barismo y Bartender",
+      "name": "Excel 04Dic · Nuevos · Barismo y Bartender",
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 39,
+      "body2": ""
+    },
+    {
+      "number": 4,
+      "label": "Logística Portuaria y Marítima",
+      "name": "Excel 04Dic · Nuevos · Logística Portuaria y Marítima",
+      "template": "cbn_retoma_logistica_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 55,
+      "body2": ""
+    },
+    {
+      "number": 5,
+      "label": "Asistente Administrativo",
+      "name": "Excel 04Dic · Nuevos · Asistente Administrativo",
+      "template": "cbn_retoma_administrativo_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 66,
+      "body2": ""
+    },
+    {
+      "number": 6,
+      "label": "Servicios Farmacéuticos",
+      "name": "Excel 04Dic · Nuevos · Servicios Farmacéuticos",
+      "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 41,
+      "body2": ""
+    },
+    {
+      "number": 7,
+      "label": "Centro de Idiomas",
+      "name": "Excel 04Dic · Nuevos · Centro de Idiomas",
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 37,
+      "body2": "la formación del Centro de Idiomas de CBN"
+    },
+    {
+      "number": 8,
+      "label": "Electrónica y Energías Renovables",
+      "name": "Excel 04Dic · Nuevos · Electrónica y Energías Renovables",
+      "template": "cbn_retoma_electronica_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 2,
+      "body2": ""
+    },
+    {
+      "number": 9,
+      "label": "Enfermería",
+      "name": "Excel 04Dic · Nuevos · Enfermería",
+      "template": "cbn_retoma_enfermeria_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 2,
+      "body2": ""
+    },
+    {
+      "number": 10,
+      "label": "Salud Oral",
+      "name": "Excel 04Dic · Nuevos · Salud Oral",
+      "template": "cbn_retoma_salud_oral_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 1,
+      "body2": ""
+    },
+    {
+      "number": 11,
+      "label": "Negocios del Sector Gastronómico",
+      "name": "Excel 04Dic · Nuevos · Negocios del Sector Gastronómico",
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "template_status": "Aprobada por Meta",
+      "count": 1,
+      "body2": "Negocios del Sector Gastronómico y Catering"
+    },
+    {
+      "number": 12,
+      "label": "Masterclass de Logística",
+      "name": "Excel 04Dic · Nuevos · Masterclass de Logística",
+      "template": "cbn_bienvenida_cursos_interes_juan_pablo_v4",
+      "template_status": "Aprobada por Meta",
+      "count": 1,
+      "body2": "MASTERCLASS LOGISTICA"
+    },
+    {
+      "number": 13,
+      "label": "Intereses combinados",
+      "name": "Excel 04Dic · Nuevos · Intereses combinados",
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "template_status": "Borrador local, sin revisión de Meta",
+      "count": 11,
+      "body2": "custom.pre_programas"
+    }
+  ],
+  "campaign_state": "Borrador",
+  "campaigns_saved": 13,
+  "campaigns_activated": 0,
+  "messages_sent_by_this_task": 0,
+  "consents_granted_or_renewed": 0,
+  "template_submissions_to_meta": 0,
+  "combined_template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+  "combined_template_status": "Borrador local",
+  "single_program_people": 330,
+  "multi_program_people": 11,
+  "program_interest_pairs": 353,
+  "planned_messages": 341,
+  "application_changes": false,
+  "academic_writes": false,
+  "government_identifiers_in_derived_data": false,
+  "live_no_contact_global_audit": false,
+  "eligibility_note": "Planned audiences only. Revalidate current revocations, advances, human control, account routes, consent and duplicates before launch. No activation or recipient preparation in this task."
+}

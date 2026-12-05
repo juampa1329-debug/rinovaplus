@@ -1,0 +1,235 @@
+{
+  "source": {
+    "file": "Interesadas en la Escuela Gaira Gourmet.xlsx",
+    "sha256": "961ee9cb979d80095572543df78d53cdba83655bde29de9e0250e6530750dd21",
+    "source_rows": 45,
+    "valid_distinct_phones": 42,
+    "source_review": 3,
+    "missing_names_valid_phone": 3,
+    "program_counts": {
+      "negocios": 5,
+      "reposteria": 11,
+      "barismo": 12,
+      "cocina": 16,
+      "general": 1
+    },
+    "valid_program_counts": {
+      "negocios": 5,
+      "reposteria": 11,
+      "barismo": 11,
+      "cocina": 14,
+      "general": 1
+    },
+    "blank_program_rows": 0,
+    "username_entries": 0,
+    "source_has_dates_or_policy_column": false
+  },
+  "authorization": "Titular confirma WhatsApp · CBN, la cuenta de campañas anteriores, y ordena enviar de inmediato. Se activan sólo 27 nuevos claros anunciados; existentes/identidades y teléfonos dudosos permanecen en revisión.",
+  "file_discrepancy": "Archivo recibido tiene 45 filas, cero @usuarios y cero programas vacíos. Una fila declara sólo Gastronomía, tratada como interés general sin asignar carrera. Tres filas con teléfono válido no contienen nombres/apellidos.",
+  "native_import": {
+    "created": 27,
+    "retained": 18,
+    "ready": 0,
+    "possible_existing": 15,
+    "invalid_or_missing_phone": 3,
+    "existing_not_overwritten": true
+  },
+  "existing_read_only_review": {
+    "phone_queries": 15,
+    "single_profile_phone_results": 11,
+    "two_profile_phone_result": 1,
+    "no_phone_search_result": 3,
+    "single_profile_stages": {
+      "Seguimiento": 9,
+      "Calificación": 2
+    },
+    "single_profiles_no_optout_request_observed": 11,
+    "not_a_global_optout_audit": true,
+    "all15_retained_without_new_send": true
+  },
+  "enablement": {
+    "processed": 27,
+    "enabled": 27,
+    "retained_review": 0,
+    "expiry_control_value": "2026-12-04T11:00",
+    "source": "Declaración previa del titular sobre políticas y medios CBN y orden expresa de este listado/remitente. Excel sin fechas ni columna individual de consentimiento.",
+    "no_historical_renewal_or_revocation_override": true
+  },
+  "campaigns": {
+    "account": "WhatsApp · CBN",
+    "count": 7,
+    "eligible": 27,
+    "excluded_additional": 0,
+    "configuration_versions": 1,
+    "all_observed_running": true,
+    "generic_name_greeting_recipients": 3,
+    "salutation": "¿cómo estás? sólo para nombre ausente, sin enviar etiqueta interna WhatsApp/número.",
+    "templates": {
+      "cocina": "cbn_retoma_cocina_juan_pablo_v1",
+      "reposteria": "cbn_retoma_reposteria_juan_pablo_v1",
+      "barismo_bartender": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "negocios": "cbn_retoma_formacion_juan_pablo_v1",
+      "general": "cbn_beneficios_gastronomia_juan_pablo_v1"
+    },
+    "status": "Todas observadas Aprobadas por Meta / es / Marketing.",
+    "recipients_by_interest": {
+      "cocina": 8,
+      "reposteria": 7,
+      "barismo_bartender": 7,
+      "negocios": 4,
+      "general": 1
+    },
+    "sent_stage": "Seguimiento tras recibo confirmado, preservando cambios concurrentes de asesor.",
+    "daily_limit": 3000,
+    "minimum_interval_seconds": 30,
+    "no_optout_advance_human_or_dedupe_guard_relaxed": true
+  },
+  "general_copy": "Presentación de formación gastronómica de CBN/Escuela Gaira Gourmet, beca complementaria opcional, prácticas sujetas a requisitos/asignación y financiación vigente. Sin convertir interés genérico en una matrícula o carrera específica.",
+  "negocios_copy": "Plantilla genérica de formación con el nombre literal Negocios del Sector Gastronómico; no ofrece esa misma carrera como su propia beca adicional ni inventa condiciones académicas/precios.",
+  "general_form_correction": "body.1 estaba en Texto fijo vacío; validación HTML impidió guardar. Se configuró Primer nombre y se guardó/activó una sola campaña v1, sin replay de mutaciones.",
+  "native_cut": {
+    "cut": "initial",
+    "captured_at_utc": "2026-12-02T17:08:03.052209+00:00",
+    "imported": 27,
+    "possible_existing_retained": 15,
+    "invalid_phone_retained": 3,
+    "native_retained": 18,
+    "campaigns_activated": 7,
+    "preflight_eligible": 27,
+    "preflight_excluded": 0,
+    "recipients": 27,
+    "unique_phones": 27,
+    "unique_recipient_ids": 27,
+    "previous_known_campaign_overlap": 0,
+    "max_attempts_per_recipient": 1,
+    "attempts": 5,
+    "states": {
+      "read": 1,
+      "delivered": 4,
+      "prepared": 22
+    },
+    "accepted": 5,
+    "delivered_including_read": 5,
+    "read": 1,
+    "attributed_replies": 0,
+    "errors": {},
+    "campaigns": [
+      {
+        "index": 1,
+        "name": "Gaira Gourmet · Cocina Nacional e Internacional · Nuevos · 02Dic2026",
+        "template": "cbn_retoma_cocina_juan_pablo_v1",
+        "recipients": 8,
+        "generic_greeting": false,
+        "states": {
+          "read": 1,
+          "delivered": 4,
+          "prepared": 3
+        },
+        "accepted": 5,
+        "delivered_including_read": 5,
+        "read": 1,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 2,
+        "name": "Gaira Gourmet · Repostería y Pastelería · Nuevos · 02Dic2026",
+        "template": "cbn_retoma_reposteria_juan_pablo_v1",
+        "recipients": 6,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 6
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 3,
+        "name": "Gaira Gourmet · Repostería y Pastelería · Saludo general · 02Dic2026",
+        "template": "cbn_retoma_reposteria_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 1
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 4,
+        "name": "Gaira Gourmet · Barismo y Bartender · Nuevos · 02Dic2026",
+        "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+        "recipients": 5,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 5
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 5,
+        "name": "Gaira Gourmet · Barismo y Bartender · Saludo general · 02Dic2026",
+        "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+        "recipients": 2,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 2
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 6,
+        "name": "Gaira Gourmet · Negocios del Sector Gastronómico · Nuevos · 02Dic2026",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 4,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 4
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 7,
+        "name": "Gaira Gourmet · Información general de Gastronomía · Nuevos · 02Dic2026",
+        "template": "cbn_beneficios_gastronomia_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 1
+        },
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      }
+    ]
+  },
+  "limitations": [
+    "Activada no equivale a despacho finalizado.",
+    "Cortes secuenciales: recibos siguen avanzando.",
+    "Aceptado Meta no equivale a entregado.",
+    "No reintentar fallos o inciertos automáticamente."
+  ],
+  "privacy": "Filas, nombres, teléfonos, IDs, rutas, recibos y CSV sólo .local; evidencia pública y grafo agregados.",
+  "scope": "Sin código de aplicación ni redeploy. Sólo constructor offline amplía fecha/discovery de grafo al 02Dic. Cuatro pruebas de hashes pasan. Sin precios/fechas/plantillas/modelos/DDL/seeds/servicios/SIIEwrites nuevos. No suite completa verde afirmada.",
+  "acceptance_baselines": "P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9, P24=0/6 conservados."
+}

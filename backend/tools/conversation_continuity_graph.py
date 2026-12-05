@@ -24,7 +24,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "graphify-out"
 FRAGMENTS = ROOT / "docs/adaptation/fragments"
-FRAGMENT_GLOBS = ("continuity-2026112[78]*.json", "continuity-20261130*.json")
+FRAGMENT_GLOBS = (
+    "continuity-2026112[78]*.json",
+    "continuity-20261130*.json",
+    "continuity-2026120[1245]*.json",
+)
 CODE_SOURCES = (
     "backend/app/institutional/reply_delivery.py",
     "backend/app/institutional/meta_history.py",
@@ -42,6 +46,13 @@ CODE_SOURCES = (
     "frontend/src/test/socialDeliveryDiagnostics.test.tsx",
     "frontend/src/test/commentThreads.test.tsx",
     "backend/app/institutional/prospect_import.py",
+    "backend/app/institutional/prospect_excel.py",
+    "backend/tests/test_prospect_excel.py",
+    "frontend/src/institution/ProspectExcel.tsx",
+    "frontend/src/institution/ProspectExcel.test.tsx",
+    "frontend/src/institution/ProspectImport.tsx",
+    "frontend/src/institution/ProspectImport.test.tsx",
+    "frontend/src/institution/importCampaignDraft.ts",
     "backend/tests/test_prospect_import.py",
     "backend/app/institutional/continuity_pilot.py",
     "backend/tests/test_continuity_pilot.py",
@@ -146,8 +157,8 @@ CODE_SOURCES = (
     "frontend/src/institution/contactEditing.ts",
 )
 SNAPSHOT_NOTE = (
-    "Vista específica de continuidad compilada el 30 de noviembre de 2026. "
-    "Conserva los cortes históricos 24–28 y las fechas propias de nuevas fuentes; "
+    "Vista específica de continuidad compilada el 5 de diciembre de 2026. "
+    "Conserva los cortes históricos y las fechas propias de nuevas fuentes; "
     "el AST refleja el checkout al construir. No equivale por sí sola a una lectura "
     "productiva en vivo ni a un inventario completo del repositorio o sus conversaciones."
 )
@@ -450,7 +461,7 @@ def current_sources(semantic_sources: dict, fragments: list[str]) -> dict:
 
 def discover_document_scope() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix()
-                  for pattern in ("*2026112[45678].md", "*20261130.md")
+                  for pattern in ("*2026112[45678].md", "*20261130.md", "*2026120[1245].md")
                   for p in (ROOT / "docs/adaptation").glob(pattern))
 
 
@@ -528,7 +539,7 @@ def spanish_report(manifest: dict, analysis: dict) -> str:
               "SQL, HTTP, RinovaPlus ni Meta. Exporta JSON antes del HTML y del informe; "
               "respeta el bloqueo de reducción de Graphify y no usa force. `check` "
               "compara SHA-256 de fuentes, fragmentos, constructor y grafo; también "
-              "detecta documentos nuevos del ámbito fechado 24–28 de noviembre. Devuelve "
+              "detecta documentos nuevos de las fechas incluidas en el ámbito. Devuelve "
               "código 2 ante cambios, faltantes o nuevas fuentes aún no incluidas.", "",
               "Cada construcción también regenera `query-followup.json` y "
               "`query-followup.txt` mediante una consulta real de Graphify, limitada a "

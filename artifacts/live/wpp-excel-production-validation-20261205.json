@@ -1,0 +1,36 @@
+{
+  "states": {
+    "delivered": 31,
+    "sent": 4,
+    "failed": 2,
+    "read": 2,
+    "prepared": 129
+  },
+  "attempts": 39,
+  "accepted": 39,
+  "delivered": 33,
+  "read": 2,
+  "responded": 1,
+  "errors": {
+    "provider_delivery_failed": 2
+  },
+  "max_attempts": 1,
+  "audit_utc": "2026-12-05T18:02:12.929370+00:00",
+  "campaigns": 29,
+  "recipients": 168,
+  "generic_greetings": 32,
+  "backend_commit": "745a0afb61d8425f8f9e42bf8e746497d642ca72",
+  "backend_deployment": "alpavkcpmgurgdbnzbs59cdn",
+  "backend_finished": true,
+  "backend_healthy_utc": "2026-12-05T17:47:05Z",
+  "backend_rollout_complete_utc": "2026-12-05T17:47:12Z",
+  "frontend_final_commit": "fc92342c52defc0179133bb9dafe2664049cfb00",
+  "frontend_final_deployment": "pqhujlq59f0e3nly8n50ja1r",
+  "frontend_success_seconds": 46,
+  "native_excel_preview_imported": 168,
+  "native_excel_preview_review": 129,
+  "native_excel_preview_ready": 0,
+  "native_excel_preview_exact_receipt_match": true,
+  "no_second_import": true,
+  "no_manual_retries": true
+}

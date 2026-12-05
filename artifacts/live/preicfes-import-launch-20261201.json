@@ -1,0 +1,263 @@
+{
+  "source": {
+    "file": "PREICFES ALTA COMPETENCIA (1).xlsx",
+    "sha256": "9723a355bcecc7ff3a2997ec48420f114a3f113e4489455da540eca710a51850",
+    "source_rows": 106,
+    "grouped_entries": 104,
+    "repeated_rows_consolidated": 2,
+    "source_review_groups": 3,
+    "valid_mobile_numbers": 102,
+    "policy_yes_rows": 106,
+    "source_new_phone_numbers_vs_previous_preicfes": 22
+  },
+  "authorization": "Titular solicita importar sólo nuevos y enviar campaña PRE-ICFES con plantillas existentes. Exclusiones anteriores conservadas.",
+  "native_import": {
+    "created": 21,
+    "retained": 83,
+    "ready": 0,
+    "native_possible_existing": 80,
+    "source_flagged": 3
+  },
+  "review_resolution": {
+    "same_name_and_phone_two_emails_existing_crm_verified": 1,
+    "existing_matches_preserved_including_resolution": 81,
+    "invalid_phone_groups_remaining": 2,
+    "academic_identity_not_inferred": true
+  },
+  "enablement": {
+    "processed": 21,
+    "enabled": 21,
+    "review": 0,
+    "expiry_control_value": "2026-12-03T09:00",
+    "source": "Sí en Aceptó política de datos, fecha de formulario por fila; declaración previa y orden del titular para contacto WhatsApp.",
+    "no_historical_renewal_or_revocation_override": true
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Alta Competencia · Nuevos Excel · 01Dic2026",
+    "account": "WhatsApp · CBN",
+    "version": 1,
+    "template": "cbn_preicfes_promocion_juan_pablo_v1",
+    "template_status": "Aprobada por Meta",
+    "language": "es",
+    "category": "Marketing",
+    "variables": "body.1 Primer nombre",
+    "audience": "Exactamente los 21 IDs nuevos, Calificación/Seguimiento; sin existentes ni revisión.",
+    "preflight_eligible": 21,
+    "preflight_excluded": 0,
+    "sent_stage": "Seguimiento sólo tras recibo confirmado, conservando cambios concurrentes del asesor.",
+    "minimum_interval_seconds": 30,
+    "daily_limit": 3000,
+    "observed_panel_state": "Completada"
+  },
+  "approved_offer_observed": {
+    "base_cop": 1600000,
+    "discount_percent": 50,
+    "cash_cop": 800000,
+    "down_payment_cop": 220000,
+    "installments": 3,
+    "installment_cop": 220000,
+    "financed_total_cop": 880000,
+    "promotion_until": "2026-12-16",
+    "classes_start": "2027-02-13",
+    "hours": 120,
+    "benefits": "Presencial, simulacros, materiales, más de 5.000 preguntas y tutor IA24/7.",
+    "program_facts_not_changed": true
+  },
+  "initial_cut": {
+    "cut": "initial",
+    "captured_at_utc": "2026-12-01T14:32:13.510742+00:00",
+    "imported": 21,
+    "existing_matches": 81,
+    "remaining_invalid_phone_groups": 2,
+    "native_retained_groups": 83,
+    "source_rows": 106,
+    "source_groups": 104,
+    "consolidated_repeated_rows": 2,
+    "enabled": 21,
+    "enable_review": 0,
+    "campaigns_activated": 1,
+    "preflight_eligible": 21,
+    "preflight_excluded": 0,
+    "recipients": 21,
+    "unique_phones": 21,
+    "unique_recipient_ids": 21,
+    "max_attempts_per_recipient": 0,
+    "previous_campaign_overlap": 0,
+    "states": {
+      "prepared": 21
+    },
+    "attempts": 0,
+    "accepted": 0,
+    "delivered_including_read": 0,
+    "read": 0,
+    "attributed_replies": 0,
+    "errors": {}
+  },
+  "progress_cut": {
+    "cut": "progress",
+    "captured_at_utc": "2026-12-01T14:32:13.576741+00:00",
+    "imported": 21,
+    "existing_matches": 81,
+    "remaining_invalid_phone_groups": 2,
+    "native_retained_groups": 83,
+    "source_rows": 106,
+    "source_groups": 104,
+    "consolidated_repeated_rows": 2,
+    "enabled": 21,
+    "enable_review": 0,
+    "campaigns_activated": 1,
+    "preflight_eligible": 21,
+    "preflight_excluded": 0,
+    "recipients": 21,
+    "unique_phones": 21,
+    "unique_recipient_ids": 21,
+    "max_attempts_per_recipient": 1,
+    "previous_campaign_overlap": 0,
+    "states": {
+      "delivered": 2,
+      "failed": 1,
+      "accepted": 1,
+      "prepared": 17
+    },
+    "attempts": 4,
+    "accepted": 4,
+    "delivered_including_read": 2,
+    "read": 0,
+    "attributed_replies": 0,
+    "errors": {
+      "provider_delivery_failed": 1
+    }
+  },
+  "intermediate_cuts": {
+    "mid": {
+      "cut": "mid",
+      "captured_at_utc": "2026-12-01T14:34:32.520863+00:00",
+      "imported": 21,
+      "existing_matches": 81,
+      "remaining_invalid_phone_groups": 2,
+      "native_retained_groups": 83,
+      "source_rows": 106,
+      "source_groups": 104,
+      "consolidated_repeated_rows": 2,
+      "enabled": 21,
+      "enable_review": 0,
+      "campaigns_activated": 1,
+      "preflight_eligible": 21,
+      "preflight_excluded": 0,
+      "recipients": 21,
+      "unique_phones": 21,
+      "unique_recipient_ids": 21,
+      "max_attempts_per_recipient": 1,
+      "previous_campaign_overlap": 0,
+      "states": {
+        "delivered": 5,
+        "failed": 2,
+        "prepared": 14
+      },
+      "attempts": 7,
+      "accepted": 7,
+      "delivered_including_read": 5,
+      "read": 0,
+      "attributed_replies": 0,
+      "errors": {
+        "provider_delivery_failed": 2
+      }
+    },
+    "late": {
+      "cut": "late",
+      "captured_at_utc": "2026-12-01T14:38:22.695494+00:00",
+      "imported": 21,
+      "existing_matches": 81,
+      "remaining_invalid_phone_groups": 2,
+      "native_retained_groups": 83,
+      "source_rows": 106,
+      "source_groups": 104,
+      "consolidated_repeated_rows": 2,
+      "enabled": 21,
+      "enable_review": 0,
+      "campaigns_activated": 1,
+      "preflight_eligible": 21,
+      "preflight_excluded": 0,
+      "recipients": 21,
+      "unique_phones": 21,
+      "unique_recipient_ids": 21,
+      "max_attempts_per_recipient": 1,
+      "previous_campaign_overlap": 0,
+      "states": {
+        "read": 2,
+        "delivered": 6,
+        "failed": 3,
+        "sent": 3,
+        "prepared": 7
+      },
+      "attempts": 14,
+      "accepted": 14,
+      "delivered_including_read": 8,
+      "read": 2,
+      "attributed_replies": 1,
+      "errors": {
+        "provider_delivery_failed": 3
+      },
+      "audience_snapshot_crm_stage_counts": {
+        "Calificación": 21
+      }
+    }
+  },
+  "latest_cut": {
+    "cut": "final",
+    "captured_at_utc": "2026-12-01T14:44:09.273587+00:00",
+    "imported": 21,
+    "existing_matches": 81,
+    "remaining_invalid_phone_groups": 2,
+    "native_retained_groups": 83,
+    "source_rows": 106,
+    "source_groups": 104,
+    "consolidated_repeated_rows": 2,
+    "enabled": 21,
+    "enable_review": 0,
+    "campaigns_activated": 1,
+    "preflight_eligible": 21,
+    "preflight_excluded": 0,
+    "recipients": 21,
+    "unique_phones": 21,
+    "unique_recipient_ids": 21,
+    "max_attempts_per_recipient": 1,
+    "previous_campaign_overlap": 0,
+    "states": {
+      "read": 3,
+      "delivered": 12,
+      "failed": 3,
+      "sent": 3
+    },
+    "audience_snapshot_crm_stage_counts": {
+      "Calificación": 21
+    },
+    "attempts": 21,
+    "accepted": 21,
+    "delivered_including_read": 15,
+    "read": 3,
+    "attributed_replies": 3,
+    "errors": {
+      "provider_delivery_failed": 3
+    }
+  },
+  "crm_stage_observation": "Una ficha nueva de entrega confirmada fue buscada nativamente y figura Seguimiento. estado_crm del CSV es snapshot de audiencia, no censo actual de etapas.",
+  "privacy": "Fuente/filas/nombres/teléfonos/IDs/CSV sólo .local; documentos oficiales omitidos de la importación comercial.",
+  "verification": {
+    "native_receipts_and_csv_sets_exact": true,
+    "one_account_identity_per_imported_contact": true,
+    "previous_campaign_overlap": 0,
+    "graph_source_hash_tests_passed": 4,
+    "initial_test_setup_temp_permission_error_resolved_with_workspace_basetemp": true,
+    "no_full_application_suite_claimed": true
+  },
+  "scope": "Sin cambios de aplicación/precios/plantillas/modelos/DDL/seeds/servicios/SIIEwrites/reintentos manuales. Único ajuste de herramienta offline amplía fragmentos y descubrimiento documental al 01Dic2026; no requiere redeploy.",
+  "acceptance_baselines": "P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9, P24=0/6 conservados.",
+  "native_panel": {
+    "campaigns_total": 135,
+    "completed": 105,
+    "older_running_labels": 5,
+    "drafts": 25
+  },
+  "visual_report_observed": "Gráficos de alcance/entrega/lectura/respuesta visibles; sin inferir género, edad, ubicación, aperturas o clics."
+}

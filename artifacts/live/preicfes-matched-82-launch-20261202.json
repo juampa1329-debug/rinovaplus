@@ -1,0 +1,441 @@
+{
+  "captured_at_utc": "2026-12-02T18:58:59.424748+00:00",
+  "reviewed": 82,
+  "crm_unique_phone_matches": 42,
+  "no_crm_phone_and_no_cbn_route": 40,
+  "excluded_or_held": 36,
+  "exclusion_reasons": {
+    "exclude_information_sent_in_source": 10,
+    "exclude_siie_or_source_advance": 3,
+    "exclude_equivalent_delivered": 14,
+    "exclude_progress": 7,
+    "hold_identity_name_mismatch": 1,
+    "hold_closed": 1
+  },
+  "new_contacts_recovered": 40,
+  "existing_contacts_selected": 6,
+  "interest_fields_saved_and_requeried": 6,
+  "missing_name_generic_greeting": 35,
+  "named_source_internal_labels": 5,
+  "previous_placeholder_correction": {
+    "new_technical_label": true,
+    "prior_message_already_delivered": true,
+    "no_replay": true
+  },
+  "native_enable": {
+    "processed": 46,
+    "enabled": 46,
+    "held": 0,
+    "expiry_utc": "2026-12-04T16:00:00Z",
+    "three_pre_consent_individually_reconsulted": true
+  },
+  "campaigns_activated": 15,
+  "preflight_eligible": 46,
+  "preflight_excluded": 0,
+  "recipients": 46,
+  "unique_phones": 46,
+  "unique_recipient_ids": 46,
+  "previous105_overlap": 0,
+  "attempts": 7,
+  "max_attempts_per_recipient": 1,
+  "accepted": 7,
+  "delivered_including_read": 4,
+  "read": 0,
+  "attributed_replies": 0,
+  "states": {
+    "failed": 2,
+    "delivered": 4,
+    "accepted": 1,
+    "prepared": 39
+  },
+  "errors": {
+    "provider_delivery_failed": 2
+  },
+  "campaigns": [
+    {
+      "index": 1,
+      "name": "Excel 02Dic · Revisados 82 · PRE-ICFES · Personalizada",
+      "template": "cbn_preicfes_promocion_juan_pablo_v1",
+      "recipients": 3,
+      "generic_greeting": false,
+      "states": {
+        "failed": 2,
+        "delivered": 1
+      }
+    },
+    {
+      "index": 2,
+      "name": "Excel 02Dic · Revisados 82 · Cocina · Personalizada",
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": false,
+      "states": {
+        "delivered": 1
+      }
+    },
+    {
+      "index": 3,
+      "name": "Excel 02Dic · Revisados 82 · Cocina · Saludo general",
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "recipients": 2,
+      "generic_greeting": true,
+      "states": {
+        "delivered": 2
+      }
+    },
+    {
+      "index": 4,
+      "name": "Excel 02Dic · Revisados 82 · Repostería · Personalizada",
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "recipients": 3,
+      "generic_greeting": false,
+      "states": {
+        "accepted": 1,
+        "prepared": 2
+      }
+    },
+    {
+      "index": 5,
+      "name": "Excel 02Dic · Revisados 82 · Repostería · Saludo general",
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "recipients": 5,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 5
+      }
+    },
+    {
+      "index": 6,
+      "name": "Excel 02Dic · Revisados 82 · Barismo y Bartender · Personalizada",
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": false,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 7,
+      "name": "Excel 02Dic · Revisados 82 · Barismo y Bartender · Saludo general",
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "recipients": 3,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 3
+      }
+    },
+    {
+      "index": 8,
+      "name": "Excel 02Dic · Revisados 82 · Oferta académica general · Personalizada",
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "recipients": 2,
+      "generic_greeting": false,
+      "states": {
+        "prepared": 2
+      }
+    },
+    {
+      "index": 9,
+      "name": "Excel 02Dic · Revisados 82 · Oferta académica general · Saludo general",
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "recipients": 12,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 12
+      }
+    },
+    {
+      "index": 10,
+      "name": "Excel 02Dic · Revisados 82 · Servicios Farmacéuticos · Saludo general",
+      "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 11,
+      "name": "Excel 02Dic · Revisados 82 · Electrónica y Energías Renovables · Saludo general",
+      "template": "cbn_retoma_electronica_juan_pablo_v1",
+      "recipients": 8,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 8
+      }
+    },
+    {
+      "index": 12,
+      "name": "Excel 02Dic · Revisados 82 · Inglés A1 y A2 · Saludo general",
+      "template": "cbn_retoma_ingles_juan_pablo_v1",
+      "recipients": 2,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 2
+      }
+    },
+    {
+      "index": 13,
+      "name": "Excel 02Dic · Revisados 82 · Logística · Personalizada",
+      "template": "cbn_retoma_logistica_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": false,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 14,
+      "name": "Excel 02Dic · Revisados 82 · Logística · Saludo general",
+      "template": "cbn_retoma_logistica_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "index": 15,
+      "name": "Excel 02Dic · Revisados 82 · Administrativo en Salud · Saludo general",
+      "template": "cbn_retoma_administrativo_salud_juan_pablo_v1",
+      "recipients": 1,
+      "generic_greeting": true,
+      "states": {
+        "prepared": 1
+      }
+    }
+  ],
+  "source_sha256": "2ead6cedb81c9ca308404990c9ae3d8ccc23c3d859bd3a4c3bd9dd788f3b6fb0",
+  "first_cut": {
+    "captured_at_utc": "2026-12-02T18:56:00.565620+00:00",
+    "reviewed": 82,
+    "crm_unique_phone_matches": 42,
+    "no_crm_phone_and_no_cbn_route": 40,
+    "excluded_or_held": 36,
+    "exclusion_reasons": {
+      "exclude_information_sent_in_source": 10,
+      "exclude_siie_or_source_advance": 3,
+      "exclude_equivalent_delivered": 14,
+      "exclude_progress": 7,
+      "hold_identity_name_mismatch": 1,
+      "hold_closed": 1
+    },
+    "new_contacts_recovered": 40,
+    "existing_contacts_selected": 6,
+    "interest_fields_saved_and_requeried": 6,
+    "missing_name_generic_greeting": 35,
+    "named_source_internal_labels": 5,
+    "previous_placeholder_correction": {
+      "new_technical_label": true,
+      "prior_message_already_delivered": true,
+      "no_replay": true
+    },
+    "native_enable": {
+      "processed": 46,
+      "enabled": 46,
+      "held": 0,
+      "expiry_utc": "2026-12-04T16:00:00Z",
+      "three_pre_consent_individually_reconsulted": true
+    },
+    "campaigns_activated": 15,
+    "preflight_eligible": 46,
+    "preflight_excluded": 0,
+    "recipients": 46,
+    "unique_phones": 46,
+    "unique_recipient_ids": 46,
+    "previous105_overlap": 0,
+    "attempts": 1,
+    "max_attempts_per_recipient": 1,
+    "accepted": 1,
+    "delivered_including_read": 0,
+    "read": 0,
+    "attributed_replies": 0,
+    "states": {
+      "failed": 1,
+      "prepared": 45
+    },
+    "errors": {
+      "provider_delivery_failed": 1
+    },
+    "campaigns": [
+      {
+        "index": 1,
+        "name": "Excel 02Dic · Revisados 82 · PRE-ICFES · Personalizada",
+        "template": "cbn_preicfes_promocion_juan_pablo_v1",
+        "recipients": 3,
+        "generic_greeting": false,
+        "states": {
+          "failed": 1,
+          "prepared": 2
+        }
+      },
+      {
+        "index": 2,
+        "name": "Excel 02Dic · Revisados 82 · Cocina · Personalizada",
+        "template": "cbn_retoma_cocina_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 1
+        }
+      },
+      {
+        "index": 3,
+        "name": "Excel 02Dic · Revisados 82 · Cocina · Saludo general",
+        "template": "cbn_retoma_cocina_juan_pablo_v1",
+        "recipients": 2,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 2
+        }
+      },
+      {
+        "index": 4,
+        "name": "Excel 02Dic · Revisados 82 · Repostería · Personalizada",
+        "template": "cbn_retoma_reposteria_juan_pablo_v1",
+        "recipients": 3,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 3
+        }
+      },
+      {
+        "index": 5,
+        "name": "Excel 02Dic · Revisados 82 · Repostería · Saludo general",
+        "template": "cbn_retoma_reposteria_juan_pablo_v1",
+        "recipients": 5,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 5
+        }
+      },
+      {
+        "index": 6,
+        "name": "Excel 02Dic · Revisados 82 · Barismo y Bartender · Personalizada",
+        "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 1
+        }
+      },
+      {
+        "index": 7,
+        "name": "Excel 02Dic · Revisados 82 · Barismo y Bartender · Saludo general",
+        "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+        "recipients": 3,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 3
+        }
+      },
+      {
+        "index": 8,
+        "name": "Excel 02Dic · Revisados 82 · Oferta académica general · Personalizada",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 2,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 2
+        }
+      },
+      {
+        "index": 9,
+        "name": "Excel 02Dic · Revisados 82 · Oferta académica general · Saludo general",
+        "template": "cbn_retoma_formacion_juan_pablo_v1",
+        "recipients": 12,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 12
+        }
+      },
+      {
+        "index": 10,
+        "name": "Excel 02Dic · Revisados 82 · Servicios Farmacéuticos · Saludo general",
+        "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 1
+        }
+      },
+      {
+        "index": 11,
+        "name": "Excel 02Dic · Revisados 82 · Electrónica y Energías Renovables · Saludo general",
+        "template": "cbn_retoma_electronica_juan_pablo_v1",
+        "recipients": 8,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 8
+        }
+      },
+      {
+        "index": 12,
+        "name": "Excel 02Dic · Revisados 82 · Inglés A1 y A2 · Saludo general",
+        "template": "cbn_retoma_ingles_juan_pablo_v1",
+        "recipients": 2,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 2
+        }
+      },
+      {
+        "index": 13,
+        "name": "Excel 02Dic · Revisados 82 · Logística · Personalizada",
+        "template": "cbn_retoma_logistica_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": false,
+        "states": {
+          "prepared": 1
+        }
+      },
+      {
+        "index": 14,
+        "name": "Excel 02Dic · Revisados 82 · Logística · Saludo general",
+        "template": "cbn_retoma_logistica_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 1
+        }
+      },
+      {
+        "index": 15,
+        "name": "Excel 02Dic · Revisados 82 · Administrativo en Salud · Saludo general",
+        "template": "cbn_retoma_administrativo_salud_juan_pablo_v1",
+        "recipients": 1,
+        "generic_greeting": true,
+        "states": {
+          "prepared": 1
+        }
+      }
+    ]
+  },
+  "native_no_contact": {
+    "pages": [
+      25,
+      25,
+      25,
+      16
+    ],
+    "source_phone_matches": 0,
+    "scope": "Native visible list at cut, guarded again before send"
+  },
+  "recovery": {
+    "ready": 40,
+    "review": 0,
+    "imported": 40,
+    "missing_name_labels": 35,
+    "partial_name_labels": 5
+  },
+  "approvals": {
+    "scope_rejection_resolved_by_exact82_source_and_disjoint_ids": true,
+    "combined_auth_rejection_resolved_by_readiness_checks_and_no_code_modification": true,
+    "native_reauthentication_completed": true
+  },
+  "application_changes": false,
+  "academic_writes": false,
+  "previous_confirmed_failures_new_sends": 3,
+  "new_batch_additional_attempts": 0,
+  "historical_jobs_replayed": 0
+}

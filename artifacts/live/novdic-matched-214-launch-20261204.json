@@ -1,0 +1,293 @@
+{
+  "authorization": "Owner explicitly authorizes reviewing the exact 214 held matches and sending only requested programme information not previously received, preserving interests and excluding opt-outs, advances and duplicates.",
+  "account": "WhatsApp · CBN",
+  "cadence_max_24h": 3000,
+  "cadence_seconds": 30,
+  "no_manual_retries": true,
+  "no_test_messages": true,
+  "no_application_changes_or_redeploy": true,
+  "no_siie_payment_or_academic_mutations": true,
+  "consent_revocations_and_human_control_preserved": true,
+  "crm_stage_after_provider_confirmation": "Seguimiento; concurrent adviser changes preserved",
+  "cut_kind": "Sequential native CSV snapshots; not a simultaneous census or final delivery result",
+  "receipt_cut_utc": "2026-12-04T17:48:50Z",
+  "delivery_confirmed": 0,
+  "read_confirmed": 0,
+  "attributed_replies": 0,
+  "accepted_by_meta": 0,
+  "attempts": 0,
+  "max_attempts_per_recipient": 0,
+  "errors": 0,
+  "uncertain": 0,
+  "status": "Active, awaiting background dispatch behind the prior cohort; not yet sent at this cut",
+  "reviewed_source_entries": 214,
+  "prior_all_programmes_received": 83,
+  "profile_exclusions": 13,
+  "held_review": 26,
+  "selected_existing_contacts": 92,
+  "new_contacts_created": 0,
+  "existing_contact_ids_reused": 92,
+  "interests_and_source_notes_saved": 92,
+  "fresh_reopen_persistence_samples": 3,
+  "additional_placeholder_name_corrected_from_new_source": 1,
+  "placeholder_correction_did_not_add_audience_or_repeat_message": true,
+  "profile_audits_for_pending": 142,
+  "candidate_history_audits": 121,
+  "complete_native_history_pages": 115,
+  "unresolved_native_histories_held": 6,
+  "native_enable": {
+    "processed": 92,
+    "enabled": 92,
+    "review": 0
+  },
+  "consent_evidence": "All 92 selected entries originate in Registro Masterclass.xlsx with source policy Sí, plus prior owner policy declaration and current explicit sending order. No fabricated individual last-conversation dates.",
+  "expiry_entered_native_local_control": "2026-12-06T12:00",
+  "individual_utc_expiry_not_requeried": true,
+  "campaigns_activated": 11,
+  "recipients": 92,
+  "unique_phones": 92,
+  "unique_recipient_ids": 92,
+  "unique_primary_identity_ids": 92,
+  "exact_disjoint_audience_ids_and_csv_phones": true,
+  "prepared_before_activation": 92,
+  "preflight_eligible": 92,
+  "preflight_excluded": 0,
+  "receipt_states": {
+    "prepared": 92
+  },
+  "campaigns": [
+    {
+      "number": 1,
+      "name": "Excel 04Dic · Revisados 214 · Barismo y Cocina",
+      "programs": [
+        "BARISMO Y BARTENDER",
+        "COCINA NACIONAL E INTERNACIONAL"
+      ],
+      "recipients": 7,
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 7
+      }
+    },
+    {
+      "number": 2,
+      "name": "Excel 04Dic · Revisados 214 · Centro de Idiomas",
+      "programs": [
+        "CENTRO DE IDIOMAS · idioma y nivel por confirmar"
+      ],
+      "recipients": 5,
+      "template": "cbn_retoma_formacion_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 5
+      }
+    },
+    {
+      "number": 3,
+      "name": "Excel 04Dic · Revisados 214 · Barismo Cocina y Repostería",
+      "programs": [
+        "BARISMO Y BARTENDER",
+        "COCINA NACIONAL E INTERNACIONAL",
+        "REPOSTERÍA Y PASTELERÍA"
+      ],
+      "recipients": 5,
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 5
+      }
+    },
+    {
+      "number": 4,
+      "name": "Excel 04Dic · Revisados 214 · Barismo y Bartender",
+      "programs": [
+        "BARISMO Y BARTENDER"
+      ],
+      "recipients": 9,
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 9
+      }
+    },
+    {
+      "number": 5,
+      "name": "Excel 04Dic · Revisados 214 · Cocina y Repostería",
+      "programs": [
+        "COCINA NACIONAL E INTERNACIONAL",
+        "REPOSTERÍA Y PASTELERÍA"
+      ],
+      "recipients": 7,
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 7
+      }
+    },
+    {
+      "number": 6,
+      "name": "Excel 04Dic · Revisados 214 · Cocina",
+      "programs": [
+        "COCINA NACIONAL E INTERNACIONAL"
+      ],
+      "recipients": 49,
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 49
+      }
+    },
+    {
+      "number": 7,
+      "name": "Excel 04Dic · Revisados 214 · Cuatro intereses",
+      "programs": [
+        "BARISMO Y BARTENDER",
+        "COCINA NACIONAL E INTERNACIONAL",
+        "LOGISTICA PORTUARIA Y MARITIMA",
+        "REPOSTERÍA Y PASTELERÍA"
+      ],
+      "recipients": 1,
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 1
+      }
+    },
+    {
+      "number": 8,
+      "name": "Excel 04Dic · Revisados 214 · Repostería",
+      "programs": [
+        "REPOSTERÍA Y PASTELERÍA"
+      ],
+      "recipients": 5,
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 5
+      }
+    },
+    {
+      "number": 9,
+      "name": "Excel 04Dic · Revisados 214 · Logística",
+      "programs": [
+        "LOGISTICA PORTUARIA Y MARITIMA"
+      ],
+      "recipients": 2,
+      "template": "cbn_retoma_logistica_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 2
+      }
+    },
+    {
+      "number": 10,
+      "name": "Excel 04Dic · Revisados 214 · Servicios Farmacéuticos",
+      "programs": [
+        "AUXILIAR EN SERVICIOS FARMACEUTICOS"
+      ],
+      "recipients": 1,
+      "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 1
+      }
+    },
+    {
+      "number": 11,
+      "name": "Excel 04Dic · Revisados 214 · Asistente Administrativo",
+      "programs": [
+        "ASISTENTE ADMINISTRATIVO"
+      ],
+      "recipients": 1,
+      "template": "cbn_retoma_administrativo_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "version": 1,
+      "state_observed_after_activation": "En curso",
+      "receipt_states": {
+        "prepared": 1
+      }
+    }
+  ],
+  "review_reason_categories": {
+    "No existe ficha única por móvil": 8,
+    "Atención individual reciente del programa; no interrumpir con otra reactivación": 1,
+    "Envío previo del programa sin recibo de entrega; no repetir": 1,
+    "Historial CBN no verificable; no asumir ausencia de mensajes": 6,
+    "Preferencia posterior por francés; aclarar interés": 1,
+    "Solicita expresamente curso corto, no carrera": 1,
+    "Rechazó la oferta: No, gracias": 1,
+    "Solicitó atención personal de Juan Pablo sin resolución": 1,
+    "Control humano activo": 1,
+    "Aclara curso gratuito y condición profesional; oferta requiere revisión": 1,
+    "Atención personal solicitada; no reiniciar campaña": 2,
+    "Apellidos incompatibles entre fuente y CRM": 1,
+    "Declara cursar tercer semestre; excluir promoción": 1
+  },
+  "prior_cohort_observed_campaign_states": {
+    "Completada": 7,
+    "En curso": 6
+  },
+  "prior_six_active_csv_snapshot": {
+    "recipients": 54,
+    "states": {
+      "prepared": 50,
+      "delivered": 3,
+      "accepted": 1
+    },
+    "attempts": 4
+  },
+  "server_read_only_findings": {
+    "backend_running": true,
+    "production_commit_observed": "a37a3dd86bd35d56110f455fd18cac9dec71c120",
+    "eligible_job_timeout_sqlstate": "57014",
+    "eligible_job_statement_fingerprint": "779e846960d3",
+    "flow_discovery_retry_warning_observed": true,
+    "broadcasts_observed_continuing_in_native_diagnostics": true,
+    "total_stall_not_proven": true,
+    "cadence_current_reserved_observed": 323,
+    "no_cadence_reduction_or_queue_replay": true
+  }
+}

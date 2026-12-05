@@ -1,0 +1,1036 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "label": "Nov-Dic214 revisados,92existentes seleccionados; activado sinintentos alcorte04Dic17:48:50UTC - informe",
+      "file_type": "document",
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Nov-Dic y Masterclass: revisión de 214 coincidencias — 04 diciembre 2026\r\n\r\nEl titular autorizó enviar solamente información pendiente del programa solicitado, reutilizando fichas y conservando los intereses, sin bajas, avances ni mensajes duplicados. Se activaron once campañas para 92 contactos existentes; no se crearon fichas para estas coincidencias.\r\n\r\n## Decisión por persona\r\n\r\n- 83 ya recibieron toda la información solicitada: 72 comprobados con recibos históricos y once adicionales con el historial nativo actual.\r\n- 13 excluidos por ficha: seis avances comerciales, tres bajas, tres etapas de Inscripción/Matriculado y una etiqueta SIIEInscritoSinPromociones. Una etapa CRM no acredita por sí sola pago ni matrícula académica.\r\n- 26 retenidos para revisión: ocho sin ficha inequívoca por móvil, seis sin historial CBN verificable, uno con envío anterior sin entrega confirmada, uno con apellidos incompatibles y diez casos de atención personal, cambio de preferencia, rechazo, control humano o avance declarado en conversación. No se asume ausencia de mensajes cuando falta historial.\r\n- 92 aptos: información pendiente identificada por programa, 92 IDs existentes y 92 rutas principales únicas.\r\n\r\nSe consultaron las 142 fichas que aún tenían información pendiente y 121 historiales candidatos: 115 páginas completas sin páginas anteriores y seis no verificables retenidos. Un catálogo de carreras no se contó como explicación detallada; borradores descartados y «No enviado» no se contaron como entregas. Una masterclass no equivale a la información de su carrera técnica. Los mensajes Enviado sin recibo posterior no se repitieron.\r\n\r\n## Fichas y audiencia\r\n\r\nSe guardaron los intereses de las 92 fichas, añadiendo programas y procedencia sin borrar valores anteriores, fechas, importaciones, etapas o responsables. Tres fichas reabiertas confirmaron persistencia. Otra ficha, excluida del envío por haber recibido Barismo, tenía una etiqueta técnica que causó «Hola, WhatsApp»; se sustituyó por el nombre real del nuevo formulario, con nota y reconsulta, sin borrar ni repetir el mensaje histórico. No se afirma una corrección general de todas las etiquetas técnicas.\r\n\r\nSólo los 92 IDs fueron habilitados: recibo nativo 92 procesados / 92 habilitados / cero para revisión. Los 92 proceden de Registro Masterclass.xlsx con política Sí; se registró esa evidencia y la autorización expresa del titular. Vigencia introducida en control local: 06 diciembre a las 12:00; no se reconsultó la conversión UTC individual. No hubo renovación global ni sustitución de revocaciones.\r\n\r\n## Campañas activadas\r\n\r\n| Grupo | Personas |\r\n|---|---:|\r\n| Barismo y Cocina | 7 |\r\n| Centro de Idiomas | 5 |\r\n| Barismo Cocina y Repostería | 5 |\r\n| Barismo y Bartender | 9 |\r\n| Cocina y Repostería | 7 |\r\n| Cocina | 49 |\r\n| Cuatro intereses | 1 |\r\n| Repostería | 5 |\r\n| Logística | 2 |\r\n| Servicios Farmacéuticos | 1 |\r\n| Asistente Administrativo | 1 |\r\n\r\nCuenta WhatsApp · CBN; ocho plantillas respectivas aprobadas por Meta, es, Marketing, Juan Pablo. Para varias opciones se usa cbn_orientacion_varios_intereses_juan_pablo_v1, con texto fijo de los intereses **pendientes** del grupo; nunca todo el campo de origen. Idiomas mantiene idioma y nivel por confirmar. Once versiones 1; once preflight suman 92 elegibles y cero excluidos. Etapa tras recibo del proveedor: Seguimiento, conservando cambios concurrentes de asesor. Cadencia 3.000/24h y 30 segundos sin cambios.\r\n\r\nPrimero se prepararon sin envío y se exportaron once CSV: 92 teléfonos y RecipientIDs únicos, rutas/IDs exactos, variables resueltas y cero intentos. Después se activaron las once campañas. Las confirmaciones nativas usaron la contraseña guardada sin leerla; el segundo campo no contenía correo y se conservó. No se reactivó una operación mientras esperaba autenticación.\r\n\r\n## Corte de recibos y espera de cola\r\n\r\nOnce exportaciones secuenciales posteriores a activación, corte 04Dic 17:48:50 UTC: **92 preparados, cero intentos, cero aceptados por Meta, cero entregas, lecturas o respuestas atribuidas, cero errores o inciertos**. Las once estaban En curso. Este corte no acredita despacho completo ni entrega; no hubo reintentos manuales.\r\n\r\nEn el lote previo de 341 se observaron siete campañas Completadas y seis En curso. CSV de esas seis: 54 destinatarios, 50 preparados, tres entregados y uno aceptado. No es un nuevo censo de los 341. El diagnóstico nativo mostró envíos CBN continuando aproximadamente cada 30–40 segundos; la cola procesa destinatarios anteriores primero. El límite de cuenta seguía en 3.000/30s, con 323 reservas observadas.\r\n\r\nConsulta de Coolify sólo de lectura: backend a37a3dd Running; tiempos de espera 57014 en eligible_job, huella 779e846960d3 y aviso campaign_discovery_stage_retry_required. Es una degradación de descubrimiento de seguimientos; no prueba detención total de las campañas, pues hay envíos recientes confirmados. No se redujeron guardas, no se forzó la cola y no se cambió ni redesplegó aplicación para acelerar este lote.\r\n\r\nEvidencia pública agregada: artifacts/live/novdic-matched-214-launch-20261204.json. Auditoría nominal, teléfonos, IDs, historiales y CSV quedan sólo en .local. Grafo offline separado de memoria CRM; sin nuevas operaciones SIIE, pagos, modelos, precios, plantillas, DDL, semillas, correos o servicios. Aceptaciones históricas conservadas.\r\n",
+      "source_sha256": "a4947d821daaea3a8564139433663182b56b04b7412b2adfc2383b4f6cb4380b",
+      "source_bytes": 5481,
+      "lines_read_to_eof": 48
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "label": "Nov-Dic214 revisados,92existentes seleccionados; activado sinintentos alcorte04Dic17:48:50UTC - evidencia agregada",
+      "file_type": "document",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"authorization\": \"Owner explicitly authorizes reviewing the exact 214 held matches and sending only requested programme information not previously received, preserving interests and excluding opt-outs, advances and duplicates.\",\r\n  \"account\": \"WhatsApp · CBN\",\r\n  \"cadence_max_24h\": 3000,\r\n  \"cadence_seconds\": 30,\r\n  \"no_manual_retries\": true,\r\n  \"no_test_messages\": true,\r\n  \"no_application_changes_or_redeploy\": true,\r\n  \"no_siie_payment_or_academic_mutations\": true,\r\n  \"consent_revocations_and_human_control_preserved\": true,\r\n  \"crm_stage_after_provider_confirmation\": \"Seguimiento; concurrent adviser changes preserved\",\r\n  \"cut_kind\": \"Sequential native CSV snapshots; not a simultaneous census or final delivery result\",\r\n  \"receipt_cut_utc\": \"2026-12-04T17:48:50Z\",\r\n  \"delivery_confirmed\": 0,\r\n  \"read_confirmed\": 0,\r\n  \"attributed_replies\": 0,\r\n  \"accepted_by_meta\": 0,\r\n  \"attempts\": 0,\r\n  \"max_attempts_per_recipient\": 0,\r\n  \"errors\": 0,\r\n  \"uncertain\": 0,\r\n  \"status\": \"Active, awaiting background dispatch behind the prior cohort; not yet sent at this cut\",\r\n  \"reviewed_source_entries\": 214,\r\n  \"prior_all_programmes_received\": 83,\r\n  \"profile_exclusions\": 13,\r\n  \"held_review\": 26,\r\n  \"selected_existing_contacts\": 92,\r\n  \"new_contacts_created\": 0,\r\n  \"existing_contact_ids_reused\": 92,\r\n  \"interests_and_source_notes_saved\": 92,\r\n  \"fresh_reopen_persistence_samples\": 3,\r\n  \"additional_placeholder_name_corrected_from_new_source\": 1,\r\n  \"placeholder_correction_did_not_add_audience_or_repeat_message\": true,\r\n  \"profile_audits_for_pending\": 142,\r\n  \"candidate_history_audits\": 121,\r\n  \"complete_native_history_pages\": 115,\r\n  \"unresolved_native_histories_held\": 6,\r\n  \"native_enable\": {\r\n    \"processed\": 92,\r\n    \"enabled\": 92,\r\n    \"review\": 0\r\n  },\r\n  \"consent_evidence\": \"All 92 selected entries originate in Registro Masterclass.xlsx with source policy Sí, plus prior owner policy declaration and current explicit sending order. No fabricated individual last-conversation dates.\",\r\n  \"expiry_entered_native_local_control\": \"2026-12-06T12:00\",\r\n  \"individual_utc_expiry_not_requeried\": true,\r\n  \"campaigns_activated\": 11,\r\n  \"recipients\": 92,\r\n  \"unique_phones\": 92,\r\n  \"unique_recipient_ids\": 92,\r\n  \"unique_primary_identity_ids\": 92,\r\n  \"exact_disjoint_audience_ids_and_csv_phones\": true,\r\n  \"prepared_before_activation\": 92,\r\n  \"preflight_eligible\": 92,\r\n  \"preflight_excluded\": 0,\r\n  \"receipt_states\": {\r\n    \"prepared\": 92\r\n  },\r\n  \"campaigns\": [\r\n    {\r\n      \"number\": 1,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Barismo y Cocina\",\r\n      \"programs\": [\r\n        \"BARISMO Y BARTENDER\",\r\n        \"COCINA NACIONAL E INTERNACIONAL\"\r\n      ],\r\n      \"recipients\": 7,\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 7\r\n      }\r\n    },\r\n    {\r\n      \"number\": 2,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Centro de Idiomas\",\r\n      \"programs\": [\r\n        \"CENTRO DE IDIOMAS · idioma y nivel por confirmar\"\r\n      ],\r\n      \"recipients\": 5,\r\n      \"template\": \"cbn_retoma_formacion_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 5\r\n      }\r\n    },\r\n    {\r\n      \"number\": 3,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Barismo Cocina y Repostería\",\r\n      \"programs\": [\r\n        \"BARISMO Y BARTENDER\",\r\n        \"COCINA NACIONAL E INTERNACIONAL\",\r\n        \"REPOSTERÍA Y PASTELERÍA\"\r\n      ],\r\n      \"recipients\": 5,\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 5\r\n      }\r\n    },\r\n    {\r\n      \"number\": 4,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Barismo y Bartender\",\r\n      \"programs\": [\r\n        \"BARISMO Y BARTENDER\"\r\n      ],\r\n      \"recipients\": 9,\r\n      \"template\": \"cbn_retoma_barismo_bartender_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 9\r\n      }\r\n    },\r\n    {\r\n      \"number\": 5,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Cocina y Repostería\",\r\n      \"programs\": [\r\n        \"COCINA NACIONAL E INTERNACIONAL\",\r\n        \"REPOSTERÍA Y PASTELERÍA\"\r\n      ],\r\n      \"recipients\": 7,\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 7\r\n      }\r\n    },\r\n    {\r\n      \"number\": 6,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Cocina\",\r\n      \"programs\": [\r\n        \"COCINA NACIONAL E INTERNACIONAL\"\r\n      ],\r\n      \"recipients\": 49,\r\n      \"template\": \"cbn_retoma_cocina_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 49\r\n      }\r\n    },\r\n    {\r\n      \"number\": 7,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Cuatro intereses\",\r\n      \"programs\": [\r\n        \"BARISMO Y BARTENDER\",\r\n        \"COCINA NACIONAL E INTERNACIONAL\",\r\n        \"LOGISTICA PORTUARIA Y MARITIMA\",\r\n        \"REPOSTERÍA Y PASTELERÍA\"\r\n      ],\r\n      \"recipients\": 1,\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 1\r\n      }\r\n    },\r\n    {\r\n      \"number\": 8,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Repostería\",\r\n      \"programs\": [\r\n        \"REPOSTERÍA Y PASTELERÍA\"\r\n      ],\r\n      \"recipients\": 5,\r\n      \"template\": \"cbn_retoma_reposteria_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 5\r\n      }\r\n    },\r\n    {\r\n      \"number\": 9,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Logística\",\r\n      \"programs\": [\r\n        \"LOGISTICA PORTUARIA Y MARITIMA\"\r\n      ],\r\n      \"recipients\": 2,\r\n      \"template\": \"cbn_retoma_logistica_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 2\r\n      }\r\n    },\r\n    {\r\n      \"number\": 10,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Servicios Farmacéuticos\",\r\n      \"programs\": [\r\n        \"AUXILIAR EN SERVICIOS FARMACEUTICOS\"\r\n      ],\r\n      \"recipients\": 1,\r\n      \"template\": \"cbn_retoma_farmaceuticos_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 1\r\n      }\r\n    },\r\n    {\r\n      \"number\": 11,\r\n      \"name\": \"Excel 04Dic · Revisados 214 · Asistente Administrativo\",\r\n      \"programs\": [\r\n        \"ASISTENTE ADMINISTRATIVO\"\r\n      ],\r\n      \"recipients\": 1,\r\n      \"template\": \"cbn_retoma_administrativo_juan_pablo_v1\",\r\n      \"language\": \"es\",\r\n      \"category\": \"Marketing\",\r\n      \"meta_status\": \"Aprobada por Meta\",\r\n      \"version\": 1,\r\n      \"state_observed_after_activation\": \"En curso\",\r\n      \"receipt_states\": {\r\n        \"prepared\": 1\r\n      }\r\n    }\r\n  ],\r\n  \"review_reason_categories\": {\r\n    \"No existe ficha única por móvil\": 8,\r\n    \"Atención individual reciente del programa; no interrumpir con otra reactivación\": 1,\r\n    \"Envío previo del programa sin recibo de entrega; no repetir\": 1,\r\n    \"Historial CBN no verificable; no asumir ausencia de mensajes\": 6,\r\n    \"Preferencia posterior por francés; aclarar interés\": 1,\r\n    \"Solicita expresamente curso corto, no carrera\": 1,\r\n    \"Rechazó la oferta: No, gracias\": 1,\r\n    \"Solicitó atención personal de Juan Pablo sin resolución\": 1,\r\n    \"Control humano activo\": 1,\r\n    \"Aclara curso gratuito y condición profesional; oferta requiere revisión\": 1,\r\n    \"Atención personal solicitada; no reiniciar campaña\": 2,\r\n    \"Apellidos incompatibles entre fuente y CRM\": 1,\r\n    \"Declara cursar tercer semestre; excluir promoción\": 1\r\n  },\r\n  \"prior_cohort_observed_campaign_states\": {\r\n    \"Completada\": 7,\r\n    \"En curso\": 6\r\n  },\r\n  \"prior_six_active_csv_snapshot\": {\r\n    \"recipients\": 54,\r\n    \"states\": {\r\n      \"prepared\": 50,\r\n      \"delivered\": 3,\r\n      \"accepted\": 1\r\n    },\r\n    \"attempts\": 4\r\n  },\r\n  \"server_read_only_findings\": {\r\n    \"backend_running\": true,\r\n    \"production_commit_observed\": \"a37a3dd86bd35d56110f455fd18cac9dec71c120\",\r\n    \"eligible_job_timeout_sqlstate\": \"57014\",\r\n    \"eligible_job_statement_fingerprint\": \"779e846960d3\",\r\n    \"flow_discovery_retry_warning_observed\": true,\r\n    \"broadcasts_observed_continuing_in_native_diagnostics\": true,\r\n    \"total_stall_not_proven\": true,\r\n    \"cadence_current_reserved_observed\": 323,\r\n    \"no_cadence_reduction_or_queue_replay\": true\r\n  }\r\n}\r\n",
+      "source_sha256": "788586618f8490ca0748537f8f752f26095ff0b6472d3647aa1f9716f538ffbf",
+      "source_bytes": 9853,
+      "lines_read_to_eof": 293
+    },
+    {
+      "id": "docs_adaptation_preicfes_import_2_launch_20261204_documento",
+      "label": "PREICFES(2),23nuevos importados; activado sinintentos alcorte04Dic17:48:50UTC - informe",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# PRE-ICFES Alta Competencia (2): nuevos importados y campaña activa — 04 diciembre 2026\r\n\r\nEl titular autorizó incorporar sólo personas nuevas del archivo y enviar la plantilla PRE-ICFES existente. Archivo PREICFES ALTA COMPETENCIA (2).xlsx, SHA256 74a30ddbfe20410ebe5a4c7a0474aff31484cac2681029493885d25d349326a6: 135 filas, 132 entradas tras consolidar tres repeticiones, 129 móviles distintos sintácticamente válidos. Todas las filas tienen política Sí y Estado Pendiente. La hoja Inscritos y las fechas de registro no acreditan matrícula académica ni última conversación. No se importaron documentos oficiales.\r\n\r\n## Importación y selección\r\n\r\nRecibo nativo: 23 fichas nuevas importadas, 109 retenidas, cero listas restantes. Las retenidas son 105 posibles existentes y cuatro grupos con datos dudosos (tres de teléfonos inválidos/múltiples y uno de correos distintos); no se fusionaron ni sobrescribieron. Los 23 IDs, referencias y móviles fueron contrastados; rutas nativas principales únicas y selección exacta. Este lote no coincide con los 92 revisados de las 214 coincidencias ni con los 341 nuevos del lote anterior.\r\n\r\nHabilitación nativa limitada a los 23: 23 procesados / 23 habilitados / cero para revisión. Evidencia: política Sí del formulario, fechas de registro y orden actual del titular; sin revocaciones sustituidas ni renovación global. Vigencia introducida en control local 06Dic2026 10:00; conversión UTC individual no reconsultada.\r\n\r\n## Campaña\r\n\r\nPRE-ICFES · Alta Competencia · Nuevos Excel (2) · 04Dic2026, **En curso · versión 2**, WhatsApp · CBN. Plantilla cbn_preicfes_promocion_juan_pablo_v1, es, Marketing, aprobada por Meta, Juan Pablo y Primer nombre. Preflight exacto: 23 elegibles de 23, cero excluidos. Calificación/Seguimiento; etapa posterior a confirmación del proveedor Seguimiento, con cambios de asesor protegidos. Cadencia 3.000 por 24h y 30 segundos conservada.\r\n\r\nAl cargar la selección inicialmente faltó aplicar el archivo: el borrador v1 mostró una vista previa amplia. Se detectó antes de preparar o activar, se pulsó Aplicar selección de 23 contactos y se guardó v2. Únicamente v2 exacta fue preparada y activada. No hubo trabajos ni envíos del borrador amplio y no se creó otra campaña.\r\n\r\nSe conserva el texto existente: base $1.600.000, descuento del 50% a $800.000; financiación abono $220.000 más tres cuotas de $220.000, total $880.000; promoción hasta 16Dic2026 e inicio 13Feb2027; 120 horas, simulacros, materiales, más de 5.000 preguntas y tutor IA 24/7. No se cambiaron precios, fechas ni plantilla y no se envió prueba adicional.\r\n\r\n## Recibos y espera\r\n\r\nCorte nativo CSV posterior, 04Dic 17:48:50 UTC: **23 preparados, cero intentos, aceptaciones Meta, entregas, lecturas, respuestas atribuidas, errores o inciertos**. La campaña está activa pero aún no había enviado a Meta en este corte. El lote previo se despacha antes y el diagnóstico nativo confirma que CBN sigue enviando aproximadamente cada 30–40 segundos. No se forzó la cola ni se repitieron destinatarios para adelantarla. Los cortes iniciales se conservan por separado.\r\n\r\nEvidencia agregada: artifacts/live/preicfes-import-2-launch-20261204.json. Fuente, revisión, recibos e IDs nominales quedan sólo en .local/preicfes-import-20261204. Documentación en grafo offline separado de la memoria CRM. Sin cambios de aplicación o redespliegue por estas operaciones nativas; sin SIIE, DDL, semillas, servicios, modelos, pagos, correos ni nuevas aceptaciones.\r\n",
+      "source_sha256": "833d616645e4a5039fb08a600b66c7fe978617f425336665957ab266d6f4d2e5",
+      "source_bytes": 3549,
+      "lines_read_to_eof": 23
+    },
+    {
+      "id": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "label": "PREICFES(2),23nuevos importados; activado sinintentos alcorte04Dic17:48:50UTC - evidencia agregada",
+      "file_type": "document",
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"account\": \"WhatsApp · CBN\",\r\n  \"cadence_max_24h\": 3000,\r\n  \"cadence_seconds\": 30,\r\n  \"no_manual_retries\": true,\r\n  \"no_test_messages\": true,\r\n  \"no_application_changes_or_redeploy\": true,\r\n  \"no_siie_payment_or_academic_mutations\": true,\r\n  \"consent_revocations_and_human_control_preserved\": true,\r\n  \"crm_stage_after_provider_confirmation\": \"Seguimiento; concurrent adviser changes preserved\",\r\n  \"cut_kind\": \"Sequential native CSV snapshots; not a simultaneous census or final delivery result\",\r\n  \"receipt_cut_utc\": \"2026-12-04T17:48:50Z\",\r\n  \"delivery_confirmed\": 0,\r\n  \"read_confirmed\": 0,\r\n  \"attributed_replies\": 0,\r\n  \"accepted_by_meta\": 0,\r\n  \"attempts\": 0,\r\n  \"max_attempts_per_recipient\": 0,\r\n  \"errors\": 0,\r\n  \"uncertain\": 0,\r\n  \"status\": \"Active, awaiting background dispatch behind the prior cohort; not yet sent at this cut\",\r\n  \"authorization\": \"Owner asks to import only persons not already held in RinovaPlus from PREICFES ALTA COMPETENCIA (2).xlsx and send the existing PRE-ICFES template campaign.\",\r\n  \"file\": \"PREICFES ALTA COMPETENCIA (2).xlsx\",\r\n  \"sha256\": \"74a30ddbfe20410ebe5a4c7a0474aff31484cac2681029493885d25d349326a6\",\r\n  \"source_rows\": 135,\r\n  \"grouped_entries\": 132,\r\n  \"repeated_rows_consolidated\": 3,\r\n  \"valid_mobile_numbers\": 129,\r\n  \"source_policy_yes_rows\": 135,\r\n  \"all_source_status_pending_not_academic_enrollment\": true,\r\n  \"imported_new_contacts\": 23,\r\n  \"held_possible_existing\": 105,\r\n  \"held_source_uncertainties\": 4,\r\n  \"native_import\": {\r\n    \"imported\": 23,\r\n    \"review\": 109,\r\n    \"ready\": 0\r\n  },\r\n  \"native_enable\": {\r\n    \"processed\": 23,\r\n    \"enabled\": 23,\r\n    \"review\": 0\r\n  },\r\n  \"campaign\": \"PRE-ICFES · Alta Competencia · Nuevos Excel (2) · 04Dic2026\",\r\n  \"campaign_version\": 2,\r\n  \"campaign_state_observed\": \"En curso\",\r\n  \"template\": \"cbn_preicfes_promocion_juan_pablo_v1\",\r\n  \"template_language\": \"es\",\r\n  \"template_category\": \"Marketing\",\r\n  \"template_meta_status\": \"Aprobada por Meta\",\r\n  \"greeting\": \"Primer nombre\",\r\n  \"consent_evidence\": \"Policy Sí in all 135 source rows, source registration dates and current owner launch order; only 23 newly imported contact IDs enabled.\",\r\n  \"expiry_entered_native_local_control\": \"2026-12-06T10:00\",\r\n  \"individual_utc_expiry_not_requeried\": true,\r\n  \"recipients\": 23,\r\n  \"unique_phones\": 23,\r\n  \"unique_recipient_ids\": 23,\r\n  \"unique_primary_identity_ids\": 23,\r\n  \"preflight_eligible\": 23,\r\n  \"preflight_excluded\": 0,\r\n  \"receipt_states\": {\r\n    \"prepared\": 23\r\n  },\r\n  \"wide_draft_v1_preview_corrected_before_preparation_or_activation\": true,\r\n  \"draft_v1_no_jobs_no_sends\": true,\r\n  \"v2_exact_23_selection_applied\": true,\r\n  \"no_existing_profiles_overwritten\": true,\r\n  \"no_government_identifiers_imported\": true,\r\n  \"pricing_dates_template_not_changed\": true,\r\n  \"separate_from_matched214_and_prior341\": true\r\n}\r\n",
+      "source_sha256": "22ac5ef426f5e64c87bb066ae8402d18f54ce9b43a7a818b6f8cb407044253e7",
+      "source_bytes": 2837,
+      "lines_read_to_eof": 71
+    },
+    {
+      "id": "docs_adaptation_novdic_matched_214_launch_20261204_decision_214",
+      "label": "214revisados:83informacion recibida,13exclusiones deficha,26revision y92seleccionados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Decision por persona",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "reviewed": 214,
+      "all_information_received": 83,
+      "prior_receipt_verified": 72,
+      "current_native_history_verified": 11,
+      "profile_exclusions": 13,
+      "profile_exclusion_details": {
+        "commercial_advances": 6,
+        "optouts": 3,
+        "inscription_or_enrolled_crm_stage": 3,
+        "siie_enrolled_no_promotions_label": 1
+      },
+      "held_review": 26,
+      "selected_existing": 92,
+      "new_contacts_created": 0,
+      "rationale": "Enviar solo informacion pendiente deprograma; una etapa CRM no prueba pago omatricula academica."
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_auditoria_historial_acotada",
+      "label": "142fichas pendientes y121historias candidatas;115paginas completas y6noverificables retenidas",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.profile_audits_for_pending; $.candidate_history_audits; $.review_reason_categories",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "profile_audits": 142,
+      "candidate_history_audits": 121,
+      "complete_history_pages": 115,
+      "unverifiable_histories_held": 6,
+      "review_reason_categories": {
+        "No existe ficha única por móvil": 8,
+        "Atención individual reciente del programa; no interrumpir con otra reactivación": 1,
+        "Envío previo del programa sin recibo de entrega; no repetir": 1,
+        "Historial CBN no verificable; no asumir ausencia de mensajes": 6,
+        "Preferencia posterior por francés; aclarar interés": 1,
+        "Solicita expresamente curso corto, no carrera": 1,
+        "Rechazó la oferta: No, gracias": 1,
+        "Solicitó atención personal de Juan Pablo sin resolución": 1,
+        "Control humano activo": 1,
+        "Aclara curso gratuito y condición profesional; oferta requiere revisión": 1,
+        "Atención personal solicitada; no reiniciar campaña": 2,
+        "Apellidos incompatibles entre fuente y CRM": 1,
+        "Declara cursar tercer semestre; excluir promoción": 1
+      },
+      "catalog_is_detailed_program_information": false,
+      "discarded_drafts_or_not_sent_are_deliveries": false,
+      "masterclass_equals_technical_career": false,
+      "sent_without_receipt_repeated": false,
+      "rationale": "No inferir ausencia demensajes cuando falta historial; conservar atencionindividual,preferencias,rechazos,Humano,avances eidentidad incompatible."
+    },
+    {
+      "id": "docs_adaptation_novdic_matched_214_launch_20261204_intereses_preservados_92",
+      "label": "92fichas existentes conintereses yprocedencia añadidos sinborrar valores,etapas oresponsables",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Fichas y audiencia",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "saved": 92,
+      "persistence_reopen_samples": 3,
+      "prior_values_dates_imports_stages_responsibles_preserved": true,
+      "extra_excluded_label_corrected_from_real_source_name": 1,
+      "correction_adds_audience": false,
+      "historical_message_deleted_or_repeated": false,
+      "general_technical_label_fix_claimed": false,
+      "rationale": "Preservar historia dela ficha ycorregir soloel saludo tecnico observado sinreenviar informacion yarecibida."
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_habilitacion_92_exactos",
+      "label": "92IDs existentes y92rutas unicas habilitados92/92/0; controlexpiracion06Dic12local",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.native_enable; $.consent_evidence; $.expiry_entered_native_local_control",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "native_enable": {
+        "processed": 92,
+        "enabled": 92,
+        "review": 0
+      },
+      "exact_unique_ids": 92,
+      "unique_primary_routes": 92,
+      "unique_phones": 92,
+      "unique_recipient_ids": 92,
+      "consent_evidence": "All 92 selected entries originate in Registro Masterclass.xlsx with source policy Sí, plus prior owner policy declaration and current explicit sending order. No fabricated individual last-conversation dates.",
+      "expiry_entered_native_local_control": "2026-12-06T12:00",
+      "individual_utc_expiry_not_requeried": true,
+      "global_renewal": false,
+      "revocations_substituted": false,
+      "rationale": "Fuente politicasSi delos92Masterclass masdeclaracionprevia yordenactual; no inventar fechadeconversacion oUTC individual."
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "label": "11campanasv1 para92elegibles0excluidos; informacion pendiente porgrupo,nocampo origen completo",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.campaigns_activated; $.campaigns; informe Campanas activadas",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "campaigns_activated": 11,
+      "recipients": 92,
+      "preflight_eligible": 92,
+      "preflight_excluded": 0,
+      "exact_disjoint_audience_ids_and_csv_phones": true,
+      "campaigns": [
+        {
+          "number": 1,
+          "name": "Excel 04Dic · Revisados 214 · Barismo y Cocina",
+          "programs": [
+            "BARISMO Y BARTENDER",
+            "COCINA NACIONAL E INTERNACIONAL"
+          ],
+          "recipients": 7,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 7
+          }
+        },
+        {
+          "number": 2,
+          "name": "Excel 04Dic · Revisados 214 · Centro de Idiomas",
+          "programs": [
+            "CENTRO DE IDIOMAS · idioma y nivel por confirmar"
+          ],
+          "recipients": 5,
+          "template": "cbn_retoma_formacion_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 5
+          }
+        },
+        {
+          "number": 3,
+          "name": "Excel 04Dic · Revisados 214 · Barismo Cocina y Repostería",
+          "programs": [
+            "BARISMO Y BARTENDER",
+            "COCINA NACIONAL E INTERNACIONAL",
+            "REPOSTERÍA Y PASTELERÍA"
+          ],
+          "recipients": 5,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 5
+          }
+        },
+        {
+          "number": 4,
+          "name": "Excel 04Dic · Revisados 214 · Barismo y Bartender",
+          "programs": [
+            "BARISMO Y BARTENDER"
+          ],
+          "recipients": 9,
+          "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 9
+          }
+        },
+        {
+          "number": 5,
+          "name": "Excel 04Dic · Revisados 214 · Cocina y Repostería",
+          "programs": [
+            "COCINA NACIONAL E INTERNACIONAL",
+            "REPOSTERÍA Y PASTELERÍA"
+          ],
+          "recipients": 7,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 7
+          }
+        },
+        {
+          "number": 6,
+          "name": "Excel 04Dic · Revisados 214 · Cocina",
+          "programs": [
+            "COCINA NACIONAL E INTERNACIONAL"
+          ],
+          "recipients": 49,
+          "template": "cbn_retoma_cocina_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 49
+          }
+        },
+        {
+          "number": 7,
+          "name": "Excel 04Dic · Revisados 214 · Cuatro intereses",
+          "programs": [
+            "BARISMO Y BARTENDER",
+            "COCINA NACIONAL E INTERNACIONAL",
+            "LOGISTICA PORTUARIA Y MARITIMA",
+            "REPOSTERÍA Y PASTELERÍA"
+          ],
+          "recipients": 1,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 1
+          }
+        },
+        {
+          "number": 8,
+          "name": "Excel 04Dic · Revisados 214 · Repostería",
+          "programs": [
+            "REPOSTERÍA Y PASTELERÍA"
+          ],
+          "recipients": 5,
+          "template": "cbn_retoma_reposteria_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 5
+          }
+        },
+        {
+          "number": 9,
+          "name": "Excel 04Dic · Revisados 214 · Logística",
+          "programs": [
+            "LOGISTICA PORTUARIA Y MARITIMA"
+          ],
+          "recipients": 2,
+          "template": "cbn_retoma_logistica_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 2
+          }
+        },
+        {
+          "number": 10,
+          "name": "Excel 04Dic · Revisados 214 · Servicios Farmacéuticos",
+          "programs": [
+            "AUXILIAR EN SERVICIOS FARMACEUTICOS"
+          ],
+          "recipients": 1,
+          "template": "cbn_retoma_farmaceuticos_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 1
+          }
+        },
+        {
+          "number": 11,
+          "name": "Excel 04Dic · Revisados 214 · Asistente Administrativo",
+          "programs": [
+            "ASISTENTE ADMINISTRATIVO"
+          ],
+          "recipients": 1,
+          "template": "cbn_retoma_administrativo_juan_pablo_v1",
+          "language": "es",
+          "category": "Marketing",
+          "meta_status": "Aprobada por Meta",
+          "version": 1,
+          "state_observed_after_activation": "En curso",
+          "receipt_states": {
+            "prepared": 1
+          }
+        }
+      ],
+      "approved_distinct_templates": 8,
+      "account": "WhatsApp · CBN",
+      "language": "es",
+      "category": "Marketing",
+      "advisor": "Juan Pablo",
+      "multi_template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+      "multi_body2": "Texto fijo solo de los intereses pendientes del grupo",
+      "entire_source_interest_field_used": false,
+      "idiomas_language_and_level_unconfirmed": true,
+      "prepared_before_activation": 92,
+      "preparation_attempts": 0,
+      "rationale": "Una orientacionconjunta soloparaloque falta, sinrepetir programas recibidos; preparacion verificadaprevia aactivacion."
+    },
+    {
+      "id": "docs_adaptation_novdic_matched_214_launch_20261204_guardas_etapa_cadencia",
+      "label": "CuentaCBN3000/24h30s; Seguimiento trasrecibo proveedor ycambios deasesor protegidos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Campanas activadas; ## Corte de recibos y espera de cola",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "account": "WhatsApp CBN",
+      "cadence_max_24h": 3000,
+      "cadence_seconds": 30,
+      "stage_after_provider_confirmation": "Seguimiento",
+      "concurrent_adviser_changes_preserved": true,
+      "consent_revocations_human_control_preserved": true,
+      "saved_password_confirmed_without_reading": true,
+      "second_auth_field_unchanged": true,
+      "operation_not_reactivated_while_auth_pending": true,
+      "no_manual_retries": true,
+      "rationale": "Mantener guardas ycadencia yno repetir accion mientras esperaautenticacion."
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_corte_92_preparados",
+      "label": "04Dic17:48:50UTC:11Encurso,92prepared y0intentos/aceptados/entregas/lecturas/respuestas/errores/inciertos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.receipt_cut_utc; $.receipt_states; $.attempts; $.status",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "receipt_cut_utc": "2026-12-04T17:48:50Z",
+      "snapshot_kind": "Sequential native CSV snapshots; not a simultaneous census or final delivery result",
+      "status": "Active, awaiting background dispatch behind the prior cohort; not yet sent at this cut",
+      "receipt_states": {
+        "prepared": 92
+      },
+      "attempts": 0,
+      "max_attempts_per_recipient": 0,
+      "accepted_by_meta": 0,
+      "delivered": 0,
+      "read": 0,
+      "attributed_replies": 0,
+      "errors": 0,
+      "uncertain": 0,
+      "fully_dispatched": false,
+      "rationale": "Activacion no es despacho; corte CSVsecuencial,nocenso simultaneo ni entrega final."
+    },
+    {
+      "id": "artifacts_live_novdic_matched_214_launch_20261204_cola_y_diagnostico_acotado",
+      "label": "EnviosCBN continuan30-40s; loteanterior conserva50prepared, sinprueba deparada total",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.prior_cohort_observed_campaign_states; $.prior_six_active_csv_snapshot; $.server_read_only_findings",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "prior_cohort_observed_campaign_states": {
+        "Completada": 7,
+        "En curso": 6
+      },
+      "prior_six_active_csv_snapshot": {
+        "recipients": 54,
+        "states": {
+          "prepared": 50,
+          "delivered": 3,
+          "accepted": 1
+        },
+        "attempts": 4
+      },
+      "prior_snapshot_is_full341_census": false,
+      "server_read_only_findings": {
+        "backend_running": true,
+        "production_commit_observed": "a37a3dd86bd35d56110f455fd18cac9dec71c120",
+        "eligible_job_timeout_sqlstate": "57014",
+        "eligible_job_statement_fingerprint": "779e846960d3",
+        "flow_discovery_retry_warning_observed": true,
+        "broadcasts_observed_continuing_in_native_diagnostics": true,
+        "total_stall_not_proven": true,
+        "cadence_current_reserved_observed": 323,
+        "no_cadence_reduction_or_queue_replay": true
+      },
+      "observed_send_interval_seconds": "30-40",
+      "earlier_recipients_processed_first": true,
+      "eligible_job_timeout_is_total_halt_proof": false,
+      "no_queue_forcing_or_cadence_reduction": true,
+      "rationale": "57014eligible_job yretrydiscovery indican degradacion deldescubrimiento, no detencion total demostrada; diagnostico nativoconfirma enviosrecientes."
+    },
+    {
+      "id": "docs_adaptation_preicfes_import_2_launch_20261204_fuente_preicfes_dos",
+      "label": "PREICFES(2):135filas132grupos129moviles;23altas105posiblesexistentes4dudosos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Apertura; ## Importacion y seleccion",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "source_workbook_sha256": "74a30ddbfe20410ebe5a4c7a0474aff31484cac2681029493885d25d349326a6",
+      "source_rows": 135,
+      "grouped_entries": 132,
+      "repeated_rows_consolidated": 3,
+      "valid_distinct_mobiles": 129,
+      "source_policy_yes_rows": 135,
+      "all_source_pending": true,
+      "source_sheet_or_registration_dates_are_enrollment_or_last_conversation": false,
+      "government_identifiers_imported": false,
+      "rationale": "No convertir hojaInscritos oregistro enmatricula academica niultima conversacion; importar solonuevos.",
+      "source_workbook": "PREICFES ALTA COMPETENCIA (2).xlsx"
+    },
+    {
+      "id": "artifacts_live_preicfes_import_2_launch_20261204_importacion_23_y_retenciones",
+      "label": "23nuevas importadas109retenidas0listas; rutasexactas únicas ysincrucecon92o341previos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.native_import; $.held_possible_existing; $.held_source_uncertainties",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "native_import": {
+        "imported": 23,
+        "review": 109,
+        "ready": 0
+      },
+      "held_possible_existing": 105,
+      "held_source_uncertainties": 4,
+      "held_source_reasons": {
+        "invalid_or_multiple_phones": 3,
+        "different_emails": 1
+      },
+      "exact_unique_ids_references_phones": 23,
+      "unique_primary_identity_ids": 23,
+      "separate_from_matched214_and_prior341": true,
+      "existing_profiles_overwritten": false,
+      "identities_merged": false,
+      "rationale": "Conservar105posiblescoincidencias y4datosdudosos sinfusionar,sobrescribir oconvertir posiblesmatches enduplicadosconfirmados."
+    },
+    {
+      "id": "artifacts_live_preicfes_import_2_launch_20261204_habilitacion_preicfes_23",
+      "label": "Habilitacion solo23/23/0,politicaSi yordenactual; control06Dic10local sinUTC individual reconsultado",
+      "file_type": "concept",
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.native_enable; $.consent_evidence; $.expiry_entered_native_local_control",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "native_enable": {
+        "processed": 23,
+        "enabled": 23,
+        "review": 0
+      },
+      "consent_evidence": "Policy Sí in all 135 source rows, source registration dates and current owner launch order; only 23 newly imported contact IDs enabled.",
+      "expiry_entered_native_local_control": "2026-12-06T10:00",
+      "individual_utc_expiry_not_requeried": true,
+      "revocations_substituted": false,
+      "global_renewal": false,
+      "rationale": "Acotar autorizacion a23nuevosIDs,manteniendo fuente ylimites sinconsentimiento inferido para109retenidos."
+    },
+    {
+      "id": "docs_adaptation_preicfes_import_2_launch_20261204_seleccion_corregida_antes_preparar",
+      "label": "Borradorv1 amplio detectado antesdepreparar; aplicadaseleccion23 ysolov2exacta activada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "## Campana",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "wide_draft_v1_detected": true,
+      "exact_selection_applied": 23,
+      "saved_version": 2,
+      "v1_jobs": 0,
+      "v1_sends": 0,
+      "second_campaign_created": false,
+      "rationale": "Corregir archivo deseleccion noaplicado antesdecualquier preparacion oactivacion,evitando ampliar audiencia."
+    },
+    {
+      "id": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "label": "PREICFES(2)Encursov2:23elegibles0excluidos,plantillaexistenteMetaaprobada esMarketingJuanPablo",
+      "file_type": "concept",
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.campaign; $.campaign_version; $.template; $.preflight_eligible",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "campaign": "PRE-ICFES · Alta Competencia · Nuevos Excel (2) · 04Dic2026",
+      "campaign_version": 2,
+      "state_observed": "En curso",
+      "template": "cbn_preicfes_promocion_juan_pablo_v1",
+      "language": "es",
+      "category": "Marketing",
+      "meta_status": "Aprobada por Meta",
+      "greeting": "Primer nombre",
+      "account": "WhatsApp · CBN",
+      "preflight_eligible": 23,
+      "preflight_excluded": 0,
+      "pricing_dates_template_unchanged": true,
+      "offer_preserved": "1.6m a800k50%;financiado220kabono+3x220k=880k;hasta16Dic2026;inicio13Feb2027;120h,simulacros,materiales,mas5000preguntas,tutorIA24/7",
+      "additional_test_sent": false,
+      "rationale": "Usar plantillaexistente sinpreciosofechasnuevos,conaudienciaexacta ycadencia/guardasconservadas."
+    },
+    {
+      "id": "artifacts_live_preicfes_import_2_launch_20261204_corte_23_preparados",
+      "label": "04Dic17:48:50UTC:PREICFES(2)activa23prepared y0intentos oaceptaciones Meta",
+      "file_type": "concept",
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.receipt_cut_utc; $.receipt_states; $.status",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "receipt_cut_utc": "2026-12-04T17:48:50Z",
+      "cut_kind": "Sequential native CSV snapshots; not a simultaneous census or final delivery result",
+      "status": "Active, awaiting background dispatch behind the prior cohort; not yet sent at this cut",
+      "receipt_states": {
+        "prepared": 23
+      },
+      "attempts": 0,
+      "max_attempts_per_recipient": 0,
+      "accepted_by_meta": 0,
+      "delivered": 0,
+      "read": 0,
+      "attributed_replies": 0,
+      "errors": 0,
+      "uncertain": 0,
+      "fully_dispatched": false,
+      "prior_cohort_dispatches_first": true,
+      "no_queue_forcing_or_repeat": true,
+      "rationale": "Campanaactiva aunnoenviada aMetaenestecorte; mantener cortes anteriores sinatribuir entrega."
+    },
+    {
+      "id": "docs_adaptation_novdic_matched_214_launch_20261204_privacidad_y_alcance",
+      "label": "Agregados ygrafo separados dememoriaCRM;sinapp,redeploy,SIIE,pagos,precios,modelos oaceptaciones nuevas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Cierre deambos informes",
+      "source_url": null,
+      "captured_at": "2026-12-04T17:48:50Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "private_nominals_phones_ids_histories_csv": ".local (no leido)",
+      "application_changes": false,
+      "redeploy": false,
+      "siie_payment_academic_mutations": false,
+      "ddl_seeds_services_models_prices_templates_changed": false,
+      "emails": false,
+      "historical_acceptances_preserved": true,
+      "rationale": "Documentar limites deoperacionesnativas sinPII nioperaciones ajenas oafirmaciones deentregafinal."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Evidencia agregada referenciada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_preicfes_import_2_launch_20261204_documento",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Evidencia agregada referenciada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_matched_214_launch_20261204_decision_214",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Decision por persona",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_auditoria_historial_acotada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.profile_audits_for_pending; $.candidate_history_audits; $.review_reason_categories",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_matched_214_launch_20261204_intereses_preservados_92",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Fichas y audiencia",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_habilitacion_92_exactos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.native_enable; $.consent_evidence; $.expiry_entered_native_local_control",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.campaigns_activated; $.campaigns; informe Campanas activadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_matched_214_launch_20261204_guardas_etapa_cadencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "## Campanas activadas; ## Corte de recibos y espera de cola",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_corte_92_preparados",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.receipt_cut_utc; $.receipt_states; $.attempts; $.status",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_documento",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_cola_y_diagnostico_acotado",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "$.prior_cohort_observed_campaign_states; $.prior_six_active_csv_snapshot; $.server_read_only_findings",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_preicfes_import_2_launch_20261204_documento",
+      "target": "docs_adaptation_preicfes_import_2_launch_20261204_fuente_preicfes_dos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Apertura; ## Importacion y seleccion",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_importacion_23_y_retenciones",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.native_import; $.held_possible_existing; $.held_source_uncertainties",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_habilitacion_preicfes_23",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.native_enable; $.consent_evidence; $.expiry_entered_native_local_control",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_preicfes_import_2_launch_20261204_documento",
+      "target": "docs_adaptation_preicfes_import_2_launch_20261204_seleccion_corregida_antes_preparar",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "## Campana",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.campaign; $.campaign_version; $.template; $.preflight_eligible",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_documento",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_corte_23_preparados",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "$.receipt_cut_utc; $.receipt_states; $.status",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_matched_214_launch_20261204_privacidad_y_alcance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Cierre deambos informes",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_decision_214",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_auditoria_historial_acotada",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Contraste nativo para decidir informacion pendiente",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_auditoria_historial_acotada",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "Solo92historias aptas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_intereses_preservados_92",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Intereses previos conservados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_habilitacion_92_exactos",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "Habilitacion exacta antes activar",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_guardas_etapa_cadencia",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Guardas ycadencia conservadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_once_campanas_activadas",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_corte_92_preparados",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "CSVpostactivacion92prepared",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_cola_y_diagnostico_acotado",
+      "target": "artifacts_live_novdic_matched_214_launch_20261204_corte_92_preparados",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "Espera detras destinatarios previos",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_preicfes_import_2_launch_20261204_fuente_preicfes_dos",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_importacion_23_y_retenciones",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Recibo nativo23altas109retenidos",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_importacion_23_y_retenciones",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_habilitacion_preicfes_23",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "Habilitacion solo23nuevosIDs",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_habilitacion_preicfes_23",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "23elegibles conautorizacion acotada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_preicfes_import_2_launch_20261204_seleccion_corregida_antes_preparar",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md",
+      "source_location": "Solov2exacta preparada yactivada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_matched_214_launch_20261204_guardas_etapa_cadencia",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md",
+      "source_location": "Mismacuenta,cadencia yguardas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_preicfes_import_2_launch_20261204_campana_preicfes_v2",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_corte_23_preparados",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/preicfes-import-2-launch-20261204.json",
+      "source_location": "CSVpostactivacion23prepared",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_matched_214_launch_20261204_cola_y_diagnostico_acotado",
+      "target": "artifacts_live_preicfes_import_2_launch_20261204_corte_23_preparados",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-matched-214-launch-20261204.json",
+      "source_location": "Colaanteriorprioritaria yenviosCBN observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md": 48,
+    "artifacts/live/novdic-matched-214-launch-20261204.json": 293,
+    "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md": 23,
+    "artifacts/live/preicfes-import-2-launch-20261204.json": 71
+  },
+  "source_sha256": {
+    "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md": "a4947d821daaea3a8564139433663182b56b04b7412b2adfc2383b4f6cb4380b",
+    "artifacts/live/novdic-matched-214-launch-20261204.json": "788586618f8490ca0748537f8f752f26095ff0b6472d3647aa1f9716f538ffbf",
+    "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md": "833d616645e4a5039fb08a600b66c7fe978617f425336665957ab266d6f4d2e5",
+    "artifacts/live/preicfes-import-2-launch-20261204.json": "22ac5ef426f5e64c87bb066ae8402d18f54ce9b43a7a818b6f8cb407044253e7"
+  },
+  "source_bytes": {
+    "docs/adaptation/NOVDIC_MATCHED_214_LAUNCH_20261204.md": 5481,
+    "artifacts/live/novdic-matched-214-launch-20261204.json": 9853,
+    "docs/adaptation/PREICFES_IMPORT_2_LAUNCH_20261204.md": 3549,
+    "artifacts/live/preicfes-import-2-launch-20261204.json": 2837
+  }
+}

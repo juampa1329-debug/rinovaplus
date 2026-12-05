@@ -1,0 +1,1285 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "label": "Alta y campañas de los 22 revisados: cierre documentado 30/11/2026 14:43:27 Bogotá",
+      "file_type": "document",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Alta y campañas de los 22 revisados — 30/11/2026\n\nCorte secuencial de CSV nativos: **30/11/2026 14:43:27 Bogotá**. La evidencia agregada conserva los cortes anteriores; este corte supera sus cifras de entrega.\n\n**Los doce despachos nuevos están Completados**, verificados después de recargar el panel. Cero preparados, pendientes, enviando o inciertos en los doce CSV del cierre: 22 intentos y 22 aceptados. Estados finales al corte: 13 entregados incluyendo dos leídos, cuatro fallidos y cinco enviados aún sin recibo posterior. Una respuesta atribuida. Los cuatro fallos son dos provider_delivery_failed y dos whatsapp_recipient_unreachable; no hubo reintentos.\n\nPanel global: 134 campañas, 104 finalizadas, cinco anteriores con etiqueta En curso y 25 borradores. No se reactivaron ni reintentaron esas cinco anteriores. Una exportación por lotes agotó el tiempo del navegador después del décimo CSV: se recuperó la misma superficie, se descargaron sólo los dos restantes y la auditoría validó los doce archivos. No se repitió ninguna mutación ni envío.\n\n## Autorización, importación y exclusiones\n\nEl titular autorizó expresamente crear las 22 fichas recuperables y enviar la campaña correspondiente a cada programa, conservando los demás casos para revisión. Se volvió a contrastar el lote completo de 41 grupos antes del alta: 22 listos y 19 retenidos. La importación terminó con 22 importados, 19 en revisión y cero listos; no se sobrescribieron fichas existentes.\n\nLa habilitación nativa procesó únicamente los 22 IDs nuevos: 22 habilitados y cero retenidos adicionales. Se registró como fuente la declaración previa del titular sobre las políticas de los formularios y medios CBN, junto con su orden expresa para este lote. El Excel no contiene evidencia individual en una columna de consentimiento; no se atribuye tal dato al archivo. Vigencia introducida en el control del navegador: 02/12/2026 14:00, dentro del máximo nativo de dos días. No se renovaron permisos históricos ni se sustituyeron revocaciones.\n\n## Campañas autorizadas\n\nDoce campañas nuevas identificadas con «Revisados 22 · 30Nov», en WhatsApp · CBN. Listas disjuntas con los IDs exactos de las nuevas fichas; cada preflight coincidió con el número esperado, sumando 22 elegibles y cero excluidos adicionales. Las etapas permitidas son Calificación/Seguimiento y la etapa posterior es Seguimiento sólo tras recibo confirmado; un cambio concurrente del asesor se conserva. Una ficha de Cocina fue observada en Seguimiento después de la entrega, sin afirmar un censo de las 22 etapas.\n\nSe usaron plantillas retoma_* aprobadas por Meta, idioma es, Marketing y presentación de Juan Pablo. Primer nombre en body.1. Cocina Colombiana y Pasta usan formación con el nombre literal del curso en body.2; no se trasladaron beneficios de carreras técnicas a cursos cortos. Barismo/Bartender mantiene la oferta conjunta. Cadencia 3.000/24h y 30 segundos conservada; bajas, respuesta/avances protegidos, Humano, consentimiento vigente y deduplicación siguen revalidándose nativamente.\n\nCocina tuvo un borrador v1 guardado antes de aplicar la selección; se corrigió a v2 con sus tres IDs antes de preflight o activación. Cero destinatarios o envíos en v1. Las otras once campañas son v1. No se pausaron/reintentaron campañas para acelerar la cadencia ni se repitieron resultados inciertos.\n\n## Recibos observados\n\n22 destinatarios, 22 teléfonos y 22 RecipientIDs distintos, correspondencia exacta con las fichas nuevas y cero cruce con los 45 del lote anterior. Máximo 1 intento registrado por destinatario al corte; variables resueltas. 22 aceptados por Meta, 13 entregados incluyendo 2 leídos y 1 respuestas atribuidas. Estados excluyentes: {\"read\": 2, \"delivered\": 11, \"failed\": 4, \"sent\": 5}. Motivos observados: {\"provider_delivery_failed\": 2, \"whatsapp_recipient_unreachable\": 2}.\n\nbroadcast_cadence_wait en el corte inicial corresponde a aplazamiento por cadencia, no a fallo de entrega; se conserva el intervalo. Los fallos individuales del proveedor no se reintentan automáticamente por esta tarea. Aceptación no acredita entrega; las fechas son eventos autenticados observados y las respuestas requieren referencia al mensaje.\n\n| Programa | Destinatarios | Aceptados Meta | Entregados, incluidos leídos | Leídos | Respuestas atribuidas |\n|---|---:|---:|---:|---:|---:|\n| Cocina Nacional e Internacional | 3 | 3 | 3 | 1 | 1 |\n| Auxiliar en Enfermería | 3 | 3 | 2 | 0 | 0 |\n| Atención Integral a Primera Infancia / Preescolar | 3 | 3 | 2 | 0 | 0 |\n| Auxiliar en Salud Oral | 1 | 1 | 0 | 0 | 0 |\n| Inglés A1 y A2 | 1 | 1 | 1 | 1 | 0 |\n| Barismo y Bartender | 1 | 1 | 1 | 0 | 0 |\n| Cocina Colombiana: Sabor, Esencia Y Tradición | 1 | 1 | 1 | 0 | 0 |\n| Masterclass El Secreto De La Pasta Artesanal Italiana | 2 | 2 | 0 | 0 | 0 |\n| Auxiliar en Servicios Farmacéuticos | 2 | 2 | 0 | 0 | 0 |\n| Contabilidad Sistematizada y Finanzas | 2 | 2 | 0 | 0 | 0 |\n| Asistente Administrativo | 1 | 1 | 1 | 0 | 0 |\n| Logística Portuaria y Marítima | 2 | 2 | 2 | 0 | 0 |\n\n## Continuidad\n\nLos otros 19 grupos quedan sin nuevas fichas ni campañas en esta tarea, incluidos los siete con coincidencias por teléfono y la posible coincidencia por nombre. Los flujos anteriores conservan su configuración; no se reinscribió ni reintentó el histórico.\n\nSin cambios de código de aplicación ni redeploy necesario por configuración. Sin DDL, seeds, servicios, modelos, precios, nuevas plantillas Meta u operaciones SIIE. No se ejecutaron pruebas o mensajes manuales adicionales, correos o apagados. P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9 y P24 aceptación0/6 conservados.\n\nInforme y evidencia agregada se incorporan al grafo offline con fuentes completas EOF/SHA; los datos nominales, IDs y recibos permanecen sólo en .local. El grafo no es memoria CRM ni un MCP/hook automático.\n",
+      "source_sha256": "4b9d06c6d98c6c31ebf0931de493e14ed0d153ef3cbf6e3503ca914dc48f25a3"
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "label": "Evidencia agregada del lanzamiento de 22 revisados y sus cortes conservados",
+      "file_type": "document",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "JSON completo",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\n  \"authorization\": \"Orden expresa del titular para crear únicamente los 22 revisados y enviar la campaña de cada programa, sin duplicados, bajas o avances. Otros 19 conservados en revisión.\",\n  \"source_file\": \"Noviembre_Preinscritos.xls\",\n  \"source_sha256\": \"6dfc997daf4ea40b1dccf2eaf6078519584f2cfe0c8c9b925468f57f3f41d71a\",\n  \"native_import\": {\n    \"imported\": 22,\n    \"review\": 19,\n    \"ready\": 0,\n    \"overwritten_existing\": 0\n  },\n  \"native_enablement\": {\n    \"processed\": 22,\n    \"enabled\": 22,\n    \"retained_review\": 0,\n    \"expiry_control_value\": \"2026-12-02T14:00\",\n    \"source\": \"Declaración previa del titular sobre políticas de formularios/medios CBN; sin columna individual de consentimiento inventada en Excel.\",\n    \"existing_revocations_not_replaced\": true\n  },\n  \"campaign_configuration\": {\n    \"account\": \"WhatsApp · CBN\",\n    \"campaigns\": 12,\n    \"preflight_eligible\": 22,\n    \"preflight_excluded\": 0,\n    \"audience\": \"Listas exactas y disjuntas de IDs nuevos; etapas Calificación/Seguimiento.\",\n    \"sent_stage\": \"Seguimiento, sólo tras recibo confirmado y conservando cambios concurrentes del asesor.\",\n    \"daily_limit\": 3000,\n    \"minimum_interval_seconds\": 30,\n    \"meta_templates\": \"retoma_* / es / aprobadas nativamente; primer nombre; cursos con programa literal.\",\n    \"all_standard_guards_preserved\": true\n  },\n  \"native_stage_sample\": \"Una ficha nueva de Cocina observada en Seguimiento después de entrega; no afirmar censo de etapas de las 22.\",\n  \"initial_cut\": {\n    \"captured_at_utc\": \"2026-11-30T19:34:02.835698+00:00\",\n    \"cut\": \"initial\",\n    \"new_contacts_imported\": 22,\n    \"source_groups_retained_review\": 19,\n    \"account\": \"WhatsApp · CBN\",\n    \"campaigns_activated\": 12,\n    \"preflight_eligible\": 22,\n    \"preflight_excluded\": 0,\n    \"recipients\": 22,\n    \"distinct_phones\": 22,\n    \"distinct_recipient_ids\": 22,\n    \"max_attempts_per_recipient\": 1,\n    \"overlap_with_previous_45\": 0,\n    \"campaigns\": [\n      {\n        \"index\": 1,\n        \"program\": \"Cocina Nacional e Internacional\",\n        \"recipients\": 3,\n        \"states\": {\n          \"delivered\": 3\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 3,\n        \"read\": 0,\n        \"attributed_replies\": 1,\n        \"errors\": {}\n      },\n      {\n        \"index\": 2,\n        \"program\": \"Auxiliar en Enfermería\",\n        \"recipients\": 3,\n        \"states\": {\n          \"delivered\": 2,\n          \"queued\": 1\n        },\n        \"attempts\": 3,\n        \"accepted\": 2,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"broadcast_cadence_wait\": 1\n        }\n      },\n      {\n        \"index\": 3,\n        \"program\": \"Atención Integral a Primera Infancia / Preescolar\",\n        \"recipients\": 3,\n        \"states\": {\n          \"sending\": 1,\n          \"queued\": 1,\n          \"prepared\": 1\n        },\n        \"attempts\": 2,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 4,\n        \"program\": \"Auxiliar en Salud Oral\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 5,\n        \"program\": \"Inglés A1 y A2\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 6,\n        \"program\": \"Barismo y Bartender\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 7,\n        \"program\": \"Cocina Colombiana: Sabor, Esencia Y Tradición\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 8,\n        \"program\": \"Masterclass El Secreto De La Pasta Artesanal Italiana\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 9,\n        \"program\": \"Auxiliar en Servicios Farmacéuticos\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 10,\n        \"program\": \"Contabilidad Sistematizada y Finanzas\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 11,\n        \"program\": \"Asistente Administrativo\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 12,\n        \"program\": \"Logística Portuaria y Marítima\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      }\n    ],\n    \"states\": {\n      \"delivered\": 5,\n      \"queued\": 2,\n      \"sending\": 1,\n      \"prepared\": 14\n    },\n    \"attempts\": 8,\n    \"accepted\": 5,\n    \"delivered_including_read\": 5,\n    \"read\": 0,\n    \"attributed_replies\": 1,\n    \"errors\": {\n      \"broadcast_cadence_wait\": 1\n    }\n  },\n  \"mid_cut\": {\n    \"captured_at_utc\": \"2026-11-30T19:35:34.643169+00:00\",\n    \"cut\": \"mid\",\n    \"new_contacts_imported\": 22,\n    \"source_groups_retained_review\": 19,\n    \"account\": \"WhatsApp · CBN\",\n    \"campaigns_activated\": 12,\n    \"preflight_eligible\": 22,\n    \"preflight_excluded\": 0,\n    \"recipients\": 22,\n    \"distinct_phones\": 22,\n    \"distinct_recipient_ids\": 22,\n    \"max_attempts_per_recipient\": 1,\n    \"overlap_with_previous_45\": 0,\n    \"campaigns\": [\n      {\n        \"index\": 1,\n        \"program\": \"Cocina Nacional e Internacional\",\n        \"recipients\": 3,\n        \"states\": {\n          \"read\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 3,\n        \"read\": 1,\n        \"attributed_replies\": 1,\n        \"errors\": {}\n      },\n      {\n        \"index\": 2,\n        \"program\": \"Auxiliar en Enfermería\",\n        \"recipients\": 3,\n        \"states\": {\n          \"delivered\": 2,\n          \"failed\": 1\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"provider_delivery_failed\": 1\n        }\n      },\n      {\n        \"index\": 3,\n        \"program\": \"Atención Integral a Primera Infancia / Preescolar\",\n        \"recipients\": 3,\n        \"states\": {\n          \"sent\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 4,\n        \"program\": \"Auxiliar en Salud Oral\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 5,\n        \"program\": \"Inglés A1 y A2\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 6,\n        \"program\": \"Barismo y Bartender\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 7,\n        \"program\": \"Cocina Colombiana: Sabor, Esencia Y Tradición\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 8,\n        \"program\": \"Masterclass El Secreto De La Pasta Artesanal Italiana\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 9,\n        \"program\": \"Auxiliar en Servicios Farmacéuticos\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 10,\n        \"program\": \"Contabilidad Sistematizada y Finanzas\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 11,\n        \"program\": \"Asistente Administrativo\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 12,\n        \"program\": \"Logística Portuaria y Marítima\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      }\n    ],\n    \"states\": {\n      \"read\": 1,\n      \"delivered\": 6,\n      \"failed\": 1,\n      \"sent\": 1,\n      \"prepared\": 13\n    },\n    \"attempts\": 9,\n    \"accepted\": 9,\n    \"delivered_including_read\": 7,\n    \"read\": 1,\n    \"attributed_replies\": 1,\n    \"errors\": {\n      \"provider_delivery_failed\": 1\n    }\n  },\n  \"progress_cut\": {\n    \"captured_at_utc\": \"2026-11-30T19:40:01.079593+00:00\",\n    \"cut\": \"progress\",\n    \"new_contacts_imported\": 22,\n    \"source_groups_retained_review\": 19,\n    \"account\": \"WhatsApp · CBN\",\n    \"campaigns_activated\": 12,\n    \"preflight_eligible\": 22,\n    \"preflight_excluded\": 0,\n    \"recipients\": 22,\n    \"distinct_phones\": 22,\n    \"distinct_recipient_ids\": 22,\n    \"max_attempts_per_recipient\": 1,\n    \"overlap_with_previous_45\": 0,\n    \"campaigns\": [\n      {\n        \"index\": 1,\n        \"program\": \"Cocina Nacional e Internacional\",\n        \"recipients\": 3,\n        \"states\": {\n          \"read\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 3,\n        \"read\": 1,\n        \"attributed_replies\": 1,\n        \"errors\": {}\n      },\n      {\n        \"index\": 2,\n        \"program\": \"Auxiliar en Enfermería\",\n        \"recipients\": 3,\n        \"states\": {\n          \"delivered\": 2,\n          \"failed\": 1\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"provider_delivery_failed\": 1\n        }\n      },\n      {\n        \"index\": 3,\n        \"program\": \"Atención Integral a Primera Infancia / Preescolar\",\n        \"recipients\": 3,\n        \"states\": {\n          \"sent\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 4,\n        \"program\": \"Auxiliar en Salud Oral\",\n        \"recipients\": 1,\n        \"states\": {\n          \"failed\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"whatsapp_recipient_unreachable\": 1\n        }\n      },\n      {\n        \"index\": 5,\n        \"program\": \"Inglés A1 y A2\",\n        \"recipients\": 1,\n        \"states\": {\n          \"read\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 1,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 6,\n        \"program\": \"Barismo y Bartender\",\n        \"recipients\": 1,\n        \"states\": {\n          \"delivered\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 7,\n        \"program\": \"Cocina Colombiana: Sabor, Esencia Y Tradición\",\n        \"recipients\": 1,\n        \"states\": {\n          \"delivered\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 8,\n        \"program\": \"Masterclass El Secreto De La Pasta Artesanal Italiana\",\n        \"recipients\": 2,\n        \"states\": {\n          \"sent\": 2\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 9,\n        \"program\": \"Auxiliar en Servicios Farmacéuticos\",\n        \"recipients\": 2,\n        \"states\": {\n          \"failed\": 1,\n          \"accepted\": 1\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"whatsapp_recipient_unreachable\": 1\n        }\n      },\n      {\n        \"index\": 10,\n        \"program\": \"Contabilidad Sistematizada y Finanzas\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 11,\n        \"program\": \"Asistente Administrativo\",\n        \"recipients\": 1,\n        \"states\": {\n          \"prepared\": 1\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 12,\n        \"program\": \"Logística Portuaria y Marítima\",\n        \"recipients\": 2,\n        \"states\": {\n          \"prepared\": 2\n        },\n        \"attempts\": 0,\n        \"accepted\": 0,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      }\n    ],\n    \"states\": {\n      \"read\": 2,\n      \"delivered\": 8,\n      \"failed\": 3,\n      \"sent\": 3,\n      \"accepted\": 1,\n      \"prepared\": 5\n    },\n    \"attempts\": 17,\n    \"accepted\": 17,\n    \"delivered_including_read\": 10,\n    \"read\": 2,\n    \"attributed_replies\": 1,\n    \"errors\": {\n      \"provider_delivery_failed\": 1,\n      \"whatsapp_recipient_unreachable\": 2\n    }\n  },\n  \"latest_cut\": {\n    \"captured_at_utc\": \"2026-11-30T19:43:27.807302+00:00\",\n    \"cut\": \"final\",\n    \"new_contacts_imported\": 22,\n    \"source_groups_retained_review\": 19,\n    \"account\": \"WhatsApp · CBN\",\n    \"campaigns_activated\": 12,\n    \"preflight_eligible\": 22,\n    \"preflight_excluded\": 0,\n    \"recipients\": 22,\n    \"distinct_phones\": 22,\n    \"distinct_recipient_ids\": 22,\n    \"max_attempts_per_recipient\": 1,\n    \"overlap_with_previous_45\": 0,\n    \"campaigns\": [\n      {\n        \"index\": 1,\n        \"program\": \"Cocina Nacional e Internacional\",\n        \"recipients\": 3,\n        \"states\": {\n          \"read\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 3,\n        \"read\": 1,\n        \"attributed_replies\": 1,\n        \"errors\": {}\n      },\n      {\n        \"index\": 2,\n        \"program\": \"Auxiliar en Enfermería\",\n        \"recipients\": 3,\n        \"states\": {\n          \"delivered\": 2,\n          \"failed\": 1\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"provider_delivery_failed\": 1\n        }\n      },\n      {\n        \"index\": 3,\n        \"program\": \"Atención Integral a Primera Infancia / Preescolar\",\n        \"recipients\": 3,\n        \"states\": {\n          \"sent\": 1,\n          \"delivered\": 2\n        },\n        \"attempts\": 3,\n        \"accepted\": 3,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 4,\n        \"program\": \"Auxiliar en Salud Oral\",\n        \"recipients\": 1,\n        \"states\": {\n          \"failed\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"whatsapp_recipient_unreachable\": 1\n        }\n      },\n      {\n        \"index\": 5,\n        \"program\": \"Inglés A1 y A2\",\n        \"recipients\": 1,\n        \"states\": {\n          \"read\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 1,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 6,\n        \"program\": \"Barismo y Bartender\",\n        \"recipients\": 1,\n        \"states\": {\n          \"delivered\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 7,\n        \"program\": \"Cocina Colombiana: Sabor, Esencia Y Tradición\",\n        \"recipients\": 1,\n        \"states\": {\n          \"delivered\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 8,\n        \"program\": \"Masterclass El Secreto De La Pasta Artesanal Italiana\",\n        \"recipients\": 2,\n        \"states\": {\n          \"sent\": 2\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 9,\n        \"program\": \"Auxiliar en Servicios Farmacéuticos\",\n        \"recipients\": 2,\n        \"states\": {\n          \"failed\": 1,\n          \"sent\": 1\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"whatsapp_recipient_unreachable\": 1\n        }\n      },\n      {\n        \"index\": 10,\n        \"program\": \"Contabilidad Sistematizada y Finanzas\",\n        \"recipients\": 2,\n        \"states\": {\n          \"failed\": 1,\n          \"sent\": 1\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 0,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {\n          \"provider_delivery_failed\": 1\n        }\n      },\n      {\n        \"index\": 11,\n        \"program\": \"Asistente Administrativo\",\n        \"recipients\": 1,\n        \"states\": {\n          \"delivered\": 1\n        },\n        \"attempts\": 1,\n        \"accepted\": 1,\n        \"delivered_including_read\": 1,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      },\n      {\n        \"index\": 12,\n        \"program\": \"Logística Portuaria y Marítima\",\n        \"recipients\": 2,\n        \"states\": {\n          \"delivered\": 2\n        },\n        \"attempts\": 2,\n        \"accepted\": 2,\n        \"delivered_including_read\": 2,\n        \"read\": 0,\n        \"attributed_replies\": 0,\n        \"errors\": {}\n      }\n    ],\n    \"states\": {\n      \"read\": 2,\n      \"delivered\": 11,\n      \"failed\": 4,\n      \"sent\": 5\n    },\n    \"attempts\": 22,\n    \"accepted\": 22,\n    \"delivered_including_read\": 13,\n    \"read\": 2,\n    \"attributed_replies\": 1,\n    \"errors\": {\n      \"provider_delivery_failed\": 2,\n      \"whatsapp_recipient_unreachable\": 2\n    },\n    \"native_panel\": {\n      \"new_campaigns_completed\": 12,\n      \"new_campaigns_running\": 0,\n      \"all_campaigns\": 134,\n      \"all_completed\": 104,\n      \"older_running_labels\": 5,\n      \"drafts\": 25\n    }\n  },\n  \"limits\": [\n    \"Cortes secuenciales: recibos y panel pueden avanzar entre lecturas.\",\n    \"Meta aceptado no equivale a entregado.\",\n    \"Respuestas sólo atribuidas con referencia verificable al mensaje.\",\n    \"No reintentar fallos o resultados inciertos sin revisión.\"\n  ],\n  \"privacy\": \"Nombres, teléfonos, IDs, filas y CSV sólo en .local, sin nominales en Git/grafo.\",\n  \"no_application_changes\": true,\n  \"no_runtime_deploy_required\": true,\n  \"no_siie_writes\": true,\n  \"no_ddl_seeds_services_models_or_template_changes\": true,\n  \"acceptance_baselines\": \"P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9, P24 aceptación0/6 conservados.\"\n}\n",
+      "source_sha256": "0919a427325f4719945b137058d85635912323c4af89bfab286b09443177b011"
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_autorizacion_explicita",
+      "label": "Titular autoriza crear únicamente 22 recuperables y enviar campaña por programa",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "authorized_new_contacts": 22,
+      "other_groups_retained": 19,
+      "rationale": "La autorización expresa corresponde a este lote revisado, conservando los demás casos para revisión sin ampliar el histórico."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_recontraste_41",
+      "label": "Lote completo recontrastado: 22 Listos y 19 retenidos antes del alta",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "source_groups": 41,
+      "ready_before_import": 22,
+      "held_before_import": 19,
+      "rationale": "Volver a contrastar antes del alta permite conservar cambios y coincidencias del CRM."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_altas_confirmadas",
+      "label": "Importación final: 22 importados, 19 en revisión, cero Listos y cero sobrescritos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "imported": 22,
+      "retained": 19,
+      "ready_remaining": 0,
+      "overwritten_existing": 0
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_habilitacion_declarada",
+      "label": "22 destinos nuevos habilitados; fuente declarada del titular y vigencia 02/12 14:00",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "processed_new_ids": 22,
+      "enabled": 22,
+      "held_additional": 0,
+      "expiry_control_value": "2026-12-02T14:00",
+      "native_maximum_days": 2,
+      "individual_consent_column_in_excel": false,
+      "historical_permissions_renewed": false,
+      "revocations_replaced": false,
+      "rationale": "Se registra la declaración previa de políticas y la orden expresa, sin atribuir al Excel evidencia individual que no contiene ni sustituir revocaciones."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "label": "Doce campañas Revisados 22 · 30Nov con listas exactas y disjuntas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "account": "WhatsApp · CBN",
+      "campaign_count": 12,
+      "preflight_eligible": 22,
+      "preflight_excluded": 0,
+      "rationale": "El preflight de cada campaña coincide con su número esperado de nuevas fichas, sin destinatarios extra."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_plantillas_meta",
+      "label": "Meta retoma_* aprobadas: español, Marketing y presentación de Juan Pablo",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "body_1": "Primer nombre",
+      "course_body_2": "Nombre literal de Cocina Colombiana o Pasta",
+      "joint_barismo_bartender": true,
+      "technical_benefits_not_applied_to_short_courses": true
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_guardas_cadencia",
+      "label": "Consentimiento, bajas, respuesta, avances, Humano, cadencia y dedupe revalidados",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "daily_limit": 3000,
+      "minimum_interval_seconds": 30,
+      "selected_stages": [
+        "Calificación",
+        "Seguimiento"
+      ],
+      "prior_flows_reconfigured": false,
+      "rationale": "No pausar ni reintentar campañas para acelerar el intervalo ni repetir resultados inciertos."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_etapa_tras_recibo",
+      "label": "Seguimiento sólo tras recibo confirmado; muestra de una ficha de Cocina",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "stage_after_confirmed_receipt": "Seguimiento",
+      "stage_sample_count": 1,
+      "concurrent_advisor_changes_preserved": true,
+      "all_22_stage_census_claimed": false
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_borrador_cocina_sin_envios",
+      "label": "Cocina v1 corregida a v2 con tres IDs antes de preflight o activación",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "cocina_final_version": 2,
+      "cocina_recipients": 3,
+      "version_1_recipients": 0,
+      "version_1_sends": 0,
+      "other_campaigns_version": 1,
+      "rationale": "La selección se corrigió en el borrador antes de preparar o activar; no hubo un primer envío que repetir."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_identidad_y_dedupe",
+      "label": "22 destinatarios, teléfonos y RecipientIDs únicos; cero cruce con los 45 anteriores",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "recipients": 22,
+      "distinct_phones": 22,
+      "distinct_recipient_ids": 22,
+      "overlap_with_previous_45": 0,
+      "max_attempts_per_recipient": 1,
+      "variables_resolved": true,
+      "cohort": "reviewed_22",
+      "rationale": "Los conjuntos se contrastan exactamente con las fichas nuevas; los cortes de este lote no se confunden con el lote anterior de 45."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_cierre_despachos",
+      "label": "Los doce despachos están Completados y no tienen pendientes o inciertos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Cierre del corte 14:43:27; ## Recibos observados",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "new_completed": 12,
+      "new_running": 0,
+      "prepared": 0,
+      "queued": 0,
+      "sending": 0,
+      "uncertain": 0,
+      "cohort": "reviewed_22",
+      "rationale": "Completado describe despacho y no entrega total; pueden seguir llegando recibos de Meta."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "label": "Cierre: 22 intentos y aceptados; 13 entregados, 2 lecturas y 1 respuesta atribuida",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "cut_local_bogota": "30/11/2026 14:43:27",
+      "attempts": 22,
+      "accepted": 22,
+      "delivered_including_read": 13,
+      "read": 2,
+      "attributed_replies": 1,
+      "states": {
+        "read": 2,
+        "delivered": 11,
+        "failed": 4,
+        "sent": 5
+      },
+      "sent_without_later_receipt": 5,
+      "cohort": "reviewed_22",
+      "rationale": "Corte secuencial de CSV y panel; aceptación no acredita entrega y las respuestas requieren referencia verificable al mensaje."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_fallos_sin_reintento",
+      "label": "Cuatro fallos finales: dos del proveedor y dos no alcanzables; sin reintentos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "failed": 4,
+      "provider_delivery_failed": 2,
+      "whatsapp_recipient_unreachable": 2,
+      "retries": 0,
+      "rationale": "Los fallos individuales no se repiten automáticamente por esta tarea."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_cortes_previos_y_espera",
+      "label": "Cortes inicial, medio y de progreso conservados; cadence_wait no fue fallo",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "prior_cut_names": [
+        "initial_cut",
+        "mid_cut",
+        "progress_cut"
+      ],
+      "initial_cadence_wait": 1,
+      "final_cadence_wait": 0,
+      "rationale": "El cierre supera las cifras anteriores de entrega, conservando su procedencia; se mantiene el intervalo y no se duplica el intento."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_panel_global",
+      "label": "Panel recargado: 134 registros, 104 finalizados, cinco anteriores En curso y 25 borradores",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Panel global",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "total": 134,
+      "completed": 104,
+      "older_running_labels": 5,
+      "drafts": 25,
+      "old_campaigns_reactivated": false,
+      "old_campaigns_retried": false,
+      "rationale": "Las cinco etiquetas anteriores no se convierten en nuevos despachos de esta tarea."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_exportacion_recuperada",
+      "label": "Timeout de lectura tras diez CSV recuperado descargando sólo los dos restantes",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Panel global y recuperación de exportación",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "csv_count": 12,
+      "completed_before_timeout": 10,
+      "downloaded_after_recovery": 2,
+      "mutation_replay": false,
+      "send_replay": false,
+      "rationale": "La recuperación reutiliza la misma superficie y la auditoría valida los doce archivos sin repetir ninguna mutación."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_otros_19_intactos",
+      "label": "Otros 19 grupos siguen sin nuevas fichas o campañas; histórico intacto",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "held_groups": 19,
+      "includes_phone_matches": 7,
+      "name_only_possible_match_retained": true,
+      "prior_flow_configuration_unchanged": true,
+      "historical_reenrollment": false,
+      "historical_retry": false
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_sin_app_ni_deploy",
+      "label": "Operación de configuración sin código de aplicación o redeploy",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "application_changed": false,
+      "runtime_redeploy_needed": false,
+      "no_ddl_seeds_services_models_prices_templates": true,
+      "no_siie_writes": true,
+      "no_additional_manual_tests_or_messages": true,
+      "no_email_or_shutdown": true,
+      "rationale": "Las activaciones autorizadas no acreditan nuevas aceptaciones institucionales ni requieren alterar código o servicios."
+    },
+    {
+      "id": "docs_adaptation_november_reviewed_22_launch_20261130_privacidad_continuidad",
+      "label": "Grafo offline con fuentes completas EOF/SHA, sin datos nominales",
+      "file_type": "rationale",
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "private_data_read_for_extraction": false,
+      "nominal_data_in_fragment": false,
+      "graph_separate_from_crm_memory": true,
+      "automatic_mcp_or_hook": false,
+      "p22_technical": "3/5",
+      "p22_commercial": "0/5",
+      "p23": "0/9",
+      "p24_acceptance": "0/6",
+      "rationale": "Nombres, teléfonos, IDs y recibos permanecen privados; el grafo documenta fuentes agregadas y no es memoria CRM."
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_importacion_habilitacion",
+      "label": "Evidencia nativa de 22 altas y 22 habilitaciones acotadas",
+      "file_type": "concept",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.native_import; $.native_enablement",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "authorization": "Orden expresa del titular para crear únicamente los 22 revisados y enviar la campaña de cada programa, sin duplicados, bajas o avances. Otros 19 conservados en revisión.",
+      "native_import": {
+        "imported": 22,
+        "review": 19,
+        "ready": 0,
+        "overwritten_existing": 0
+      },
+      "native_enablement": {
+        "processed": 22,
+        "enabled": 22,
+        "retained_review": 0,
+        "expiry_control_value": "2026-12-02T14:00",
+        "source": "Declaración previa del titular sobre políticas de formularios/medios CBN; sin columna individual de consentimiento inventada en Excel.",
+        "existing_revocations_not_replaced": true
+      }
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_configuracion_y_muestra",
+      "label": "Evidencia de listas, etapas, Meta aprobada, cadencia y muestra de etapa",
+      "file_type": "concept",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.campaign_configuration; $.native_stage_sample",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "configuration": {
+        "account": "WhatsApp · CBN",
+        "campaigns": 12,
+        "preflight_eligible": 22,
+        "preflight_excluded": 0,
+        "audience": "Listas exactas y disjuntas de IDs nuevos; etapas Calificación/Seguimiento.",
+        "sent_stage": "Seguimiento, sólo tras recibo confirmado y conservando cambios concurrentes del asesor.",
+        "daily_limit": 3000,
+        "minimum_interval_seconds": 30,
+        "meta_templates": "retoma_* / es / aprobadas nativamente; primer nombre; cursos con programa literal.",
+        "all_standard_guards_preserved": true
+      },
+      "stage_sample": "Una ficha nueva de Cocina observada en Seguimiento después de entrega; no afirmar censo de etapas de las 22."
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_resultado_final",
+      "label": "Evidencia final de 22 aceptados, 13 entregados y cero pendientes/inciertos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.latest_cut",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "captured_at_utc": "2026-11-30T19:43:27.807302+00:00",
+      "cohort": "reviewed_22",
+      "attempts": 22,
+      "accepted": 22,
+      "delivered_including_read": 13,
+      "read": 2,
+      "replies": 1,
+      "states": {
+        "read": 2,
+        "delivered": 11,
+        "failed": 4,
+        "sent": 5
+      },
+      "errors": {
+        "provider_delivery_failed": 2,
+        "whatsapp_recipient_unreachable": 2
+      },
+      "recipients": 22,
+      "distinct_phones": 22,
+      "distinct_recipient_ids": 22,
+      "max_attempts": 1,
+      "overlap_with_previous_45": 0,
+      "campaigns": [
+        {
+          "index": 1,
+          "program": "Cocina Nacional e Internacional",
+          "recipients": 3,
+          "states": {
+            "read": 1,
+            "delivered": 2
+          },
+          "attempts": 3,
+          "accepted": 3,
+          "delivered_including_read": 3,
+          "read": 1,
+          "attributed_replies": 1,
+          "errors": {}
+        },
+        {
+          "index": 2,
+          "program": "Auxiliar en Enfermería",
+          "recipients": 3,
+          "states": {
+            "delivered": 2,
+            "failed": 1
+          },
+          "attempts": 3,
+          "accepted": 3,
+          "delivered_including_read": 2,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {
+            "provider_delivery_failed": 1
+          }
+        },
+        {
+          "index": 3,
+          "program": "Atención Integral a Primera Infancia / Preescolar",
+          "recipients": 3,
+          "states": {
+            "sent": 1,
+            "delivered": 2
+          },
+          "attempts": 3,
+          "accepted": 3,
+          "delivered_including_read": 2,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 4,
+          "program": "Auxiliar en Salud Oral",
+          "recipients": 1,
+          "states": {
+            "failed": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered_including_read": 0,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {
+            "whatsapp_recipient_unreachable": 1
+          }
+        },
+        {
+          "index": 5,
+          "program": "Inglés A1 y A2",
+          "recipients": 1,
+          "states": {
+            "read": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered_including_read": 1,
+          "read": 1,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 6,
+          "program": "Barismo y Bartender",
+          "recipients": 1,
+          "states": {
+            "delivered": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered_including_read": 1,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 7,
+          "program": "Cocina Colombiana: Sabor, Esencia Y Tradición",
+          "recipients": 1,
+          "states": {
+            "delivered": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered_including_read": 1,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 8,
+          "program": "Masterclass El Secreto De La Pasta Artesanal Italiana",
+          "recipients": 2,
+          "states": {
+            "sent": 2
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered_including_read": 0,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 9,
+          "program": "Auxiliar en Servicios Farmacéuticos",
+          "recipients": 2,
+          "states": {
+            "failed": 1,
+            "sent": 1
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered_including_read": 0,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {
+            "whatsapp_recipient_unreachable": 1
+          }
+        },
+        {
+          "index": 10,
+          "program": "Contabilidad Sistematizada y Finanzas",
+          "recipients": 2,
+          "states": {
+            "failed": 1,
+            "sent": 1
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered_including_read": 0,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {
+            "provider_delivery_failed": 1
+          }
+        },
+        {
+          "index": 11,
+          "program": "Asistente Administrativo",
+          "recipients": 1,
+          "states": {
+            "delivered": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered_including_read": 1,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        },
+        {
+          "index": 12,
+          "program": "Logística Portuaria y Marítima",
+          "recipients": 2,
+          "states": {
+            "delivered": 2
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered_including_read": 2,
+          "read": 0,
+          "attributed_replies": 0,
+          "errors": {}
+        }
+      ]
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_serie_cortes_preservados",
+      "label": "Evidencia de cortes previos preservados bajo el cierre final",
+      "file_type": "concept",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.initial_cut; $.mid_cut; $.progress_cut; $.latest_cut",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "prior_cuts": {
+        "initial_cut": {
+          "captured_at_utc": "2026-11-30T19:34:02.835698+00:00",
+          "states": {
+            "delivered": 5,
+            "queued": 2,
+            "sending": 1,
+            "prepared": 14
+          },
+          "attempts": 8,
+          "accepted": 5,
+          "delivered_including_read": 5,
+          "read": 0,
+          "attributed_replies": 1,
+          "errors": {
+            "broadcast_cadence_wait": 1
+          }
+        },
+        "mid_cut": {
+          "captured_at_utc": "2026-11-30T19:35:34.643169+00:00",
+          "states": {
+            "read": 1,
+            "delivered": 6,
+            "failed": 1,
+            "sent": 1,
+            "prepared": 13
+          },
+          "attempts": 9,
+          "accepted": 9,
+          "delivered_including_read": 7,
+          "read": 1,
+          "attributed_replies": 1,
+          "errors": {
+            "provider_delivery_failed": 1
+          }
+        },
+        "progress_cut": {
+          "captured_at_utc": "2026-11-30T19:40:01.079593+00:00",
+          "states": {
+            "read": 2,
+            "delivered": 8,
+            "failed": 3,
+            "sent": 3,
+            "accepted": 1,
+            "prepared": 5
+          },
+          "attempts": 17,
+          "accepted": 17,
+          "delivered_including_read": 10,
+          "read": 2,
+          "attributed_replies": 1,
+          "errors": {
+            "provider_delivery_failed": 1,
+            "whatsapp_recipient_unreachable": 2
+          }
+        }
+      },
+      "final_cut": "2026-11-30T19:43:27.807302+00:00",
+      "rationale": "Los cortes son observaciones sucesivas, no lotes distintos que deban sumarse ni replays de envío."
+    },
+    {
+      "id": "artifacts_live_november_reviewed_22_launch_20261130_panel_y_limites",
+      "label": "Evidencia del panel final y límites de este lanzamiento autorizado",
+      "file_type": "concept",
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.latest_cut.native_panel; $.limits; $.privacy",
+      "source_url": null,
+      "captured_at": "2026-11-30T19:43:27.807302+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "native_panel": {
+        "new_campaigns_completed": 12,
+        "new_campaigns_running": 0,
+        "all_campaigns": 134,
+        "all_completed": 104,
+        "older_running_labels": 5,
+        "drafts": 25
+      },
+      "limits": [
+        "Cortes secuenciales: recibos y panel pueden avanzar entre lecturas.",
+        "Meta aceptado no equivale a entregado.",
+        "Respuestas sólo atribuidas con referencia verificable al mensaje.",
+        "No reintentar fallos o resultados inciertos sin revisión."
+      ],
+      "privacy": "Nombres, teléfonos, IDs, filas y CSV sólo en .local, sin nominales en Git/grafo.",
+      "application_changed": false,
+      "runtime_redeploy_needed": false,
+      "no_siie_writes": true,
+      "acceptance_baselines": "P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9, P24 aceptación0/6 conservados."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Corte secuencial y continuidad de evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_autorizacion_explicita",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_recontraste_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_altas_confirmadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_habilitacion_declarada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_plantillas_meta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_guardas_cadencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_etapa_tras_recibo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_borrador_cocina_sin_envios",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_identidad_y_dedupe",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_cierre_despachos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Cierre del corte 14:43:27; ## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_fallos_sin_reintento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_cortes_previos_y_espera",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_panel_global",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Panel global",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_exportacion_recuperada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Panel global y recuperación de exportación",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_otros_19_intactos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_sin_app_ni_deploy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_documento",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_privacidad_continuidad",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_autorizacion_explicita",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_recontraste_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_recontraste_41",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_altas_confirmadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_altas_confirmadas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_habilitacion_declarada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Autorización, importación y exclusiones",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_habilitacion_declarada",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_plantillas_meta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_guardas_cadencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_etapa_tras_recibo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_borrador_cocina_sin_envios",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Campañas autorizadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_campanas_exactas",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_identidad_y_dedupe",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_cierre_despachos",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_fallos_sin_reintento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_cortes_previos_y_espera",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Corte secuencial y ## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_exportacion_recuperada",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_identidad_y_dedupe",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Recuperación de exportación y ## Recibos observados",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_panel_global",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_cierre_despachos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Panel global y cierre",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_otros_19_intactos",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_sin_app_ni_deploy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_sin_app_ni_deploy",
+      "target": "docs_adaptation_november_reviewed_22_launch_20261130_privacidad_continuidad",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "## Continuidad",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_importacion_habilitacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.native_import; $.native_enablement",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_habilitacion_declarada",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_importacion_habilitacion",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Datos explícitos del informe y su evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_configuracion_y_muestra",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.campaign_configuration; $.native_stage_sample",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_guardas_cadencia",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_configuracion_y_muestra",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Datos explícitos del informe y su evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_resultado_final",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.latest_cut",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_corte_final_entrega",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_resultado_final",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Datos explícitos del informe y su evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_serie_cortes_preservados",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.initial_cut; $.mid_cut; $.progress_cut; $.latest_cut",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_cortes_previos_y_espera",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_serie_cortes_preservados",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Datos explícitos del informe y su evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_november_reviewed_22_launch_20261130_documento",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_panel_y_limites",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/november-reviewed-22-launch-20261130.json",
+      "source_location": "$.latest_cut.native_panel; $.limits; $.privacy",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_november_reviewed_22_launch_20261130_panel_global",
+      "target": "artifacts_live_november_reviewed_22_launch_20261130_panel_y_limites",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md",
+      "source_location": "Datos explícitos del informe y su evidencia agregada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md": 50,
+    "artifacts/live/november-reviewed-22-launch-20261130.json": 886
+  },
+  "source_sha256": {
+    "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md": "4b9d06c6d98c6c31ebf0931de493e14ed0d153ef3cbf6e3503ca914dc48f25a3",
+    "artifacts/live/november-reviewed-22-launch-20261130.json": "0919a427325f4719945b137058d85635912323c4af89bfab286b09443177b011"
+  },
+  "source_bytes": {
+    "docs/adaptation/NOVEMBER_REVIEWED_22_LAUNCH_20261130.md": 5979,
+    "artifacts/live/november-reviewed-22-launch-20261130.json": 23070
+  }
+}

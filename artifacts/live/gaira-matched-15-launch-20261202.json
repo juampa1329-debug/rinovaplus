@@ -1,0 +1,79 @@
+{
+  "captured_at_utc": "2026-12-02T17:42:13.039241+00:00",
+  "reviewed": 15,
+  "existing_selected": 8,
+  "new_contacts_created": 0,
+  "same_information_previously_delivered_excluded": 3,
+  "identity_or_advance_held": 4,
+  "interest_fields_updated_and_requeried": 6,
+  "campaigns_completed": 3,
+  "preflight_eligible": 8,
+  "preflight_excluded": 0,
+  "unique_recipients": 8,
+  "unique_phones": 8,
+  "attempts": 8,
+  "max_attempts_per_recipient": 1,
+  "accepted": 8,
+  "delivered_including_read": 5,
+  "read": 1,
+  "attributed_replies": 2,
+  "states": {
+    "read": 1,
+    "failed": 2,
+    "delivered": 4,
+    "sent": 1
+  },
+  "errors": {
+    "provider_delivery_failed": 2
+  },
+  "new27_overlap": 0,
+  "campaigns": [
+    {
+      "program": "Cocina Nacional e Internacional",
+      "template": "cbn_retoma_cocina_juan_pablo_v1",
+      "recipients": 3,
+      "states": {
+        "read": 1,
+        "failed": 1,
+        "delivered": 1
+      }
+    },
+    {
+      "program": "Repostería y Pastelería",
+      "template": "cbn_retoma_reposteria_juan_pablo_v1",
+      "recipients": 2,
+      "states": {
+        "delivered": 1,
+        "failed": 1
+      }
+    },
+    {
+      "program": "Barismo y Bartender",
+      "template": "cbn_retoma_barismo_bartender_juan_pablo_v1",
+      "recipients": 3,
+      "states": {
+        "delivered": 2,
+        "sent": 1
+      }
+    }
+  ],
+  "scope": "Gaira matched fifteen, native CRM and broadcasts only",
+  "source_sha256": "961ee9cb979d80095572543df78d53cdba83655bde29de9e0250e6530750dd21",
+  "native_enable": {
+    "processed": 8,
+    "enabled": 8,
+    "held": 0,
+    "expiry_browser": "2026-12-04T11:00"
+  },
+  "guardrails": [
+    "NoContact",
+    "advanced stages",
+    "Human",
+    "current consent",
+    "canonical/account dedupe",
+    "no equivalent prior delivery",
+    "no uncertain replay"
+  ],
+  "application_changes": false,
+  "academic_writes": false
+}

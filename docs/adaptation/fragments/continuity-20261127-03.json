@@ -53,19 +53,6 @@
       "_origin": "semantic"
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_document",
-      "label": "Información pendiente por programa — 26 de noviembre de 2026",
-      "file_type": "document",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 1: # ",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "Informe fechado 26Nov2026 con cortes posteriores hasta 27Nov. Se conservan distinciones entre preparación, guardado, ensayo, publicación y pendiente; no es una nueva comprobación productiva de este agente.",
-      "_origin": "semantic"
-    },
-    {
       "id": "docs_adaptation_academic_brochure_20261126_brochure_authority",
       "label": "Folletos y aclaraciones expresas del titular",
       "file_type": "concept",
@@ -755,134 +742,104 @@
       "_origin": "semantic"
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_already_complete",
-      "label": "Precios actuales completos; recuperación es otro problema",
-      "file_type": "concept",
+      "id": "docs_adaptation_program_missing_information_20261126_document",
+      "label": "PROGRAM_MISSING_INFORMATION_20261126 - fuente completa reextraida; conserva sus cortes historicos",
+      "file_type": "document",
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 3: Se revisaron nativamente",
+      "source_location": "Documento completo",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "24activasde27tienencontado,financiaciónabono/cuotas/total/fechas,duración,jornada,modalidad,requisitos/contenidos. No falta reenviarpreciosInglés/Turismo/PRE;fallosderecuperación documentadosaparte.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "content": "> Actualización 2 de diciembre de 2026: días confirmados y guardados en las 27 fichas: lunes a viernes, excepto Repostería sábados, Inglés martes/jueves y PRE-ICFES con sus grupos actuales. Los faltantes históricos de días que aparecen más abajo quedan superados; horas concretas de grupo diurno y Repostería aún no confirmadas. Véase PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md.\r\n\r\n# Información pendiente por programa — 26 de noviembre de 2026\r\n\r\nSe revisaron nativamente 27 ofertas: **24 activas y 3 pausadas**. Las 24 activas tienen contado, financiación (abono, cuotas, total y fechas), duración, jornada, modalidad, requisitos y contenidos. **No falta reenviar los precios actuales de Inglés, Turismo ni PRE-ICFES.** Hubo fallos al recuperar esas fichas en determinados recorridos, que se documentan por separado.\r\n\r\n## Horarios y prácticas ya confirmados por el titular\r\n\r\nCarreras: diurna dentro de **7 a. m.–6 p. m.**, con clases distribuidas en esa franja; nocturna **6:30–9 p. m.** Generalmente el último semestre es nocturno por las prácticas. Más de **600 convenios** en el sector productivo y prácticas remuneradas. Quedan por precisar días/horas del grupo, duración, requisitos y asignación de las prácticas, sin inventar montos, empresas o contratación.\r\n\r\nLas prácticas son **meritorias**, para estudiantes aptos que cumplen requisitos. El titular reporta que **8 de cada 10 estudiantes aptos que realizan prácticas quedan trabajando**; no se suministró período estadístico y no es garantía individual. La remuneración respeta la normativa aplicable a cada modalidad. La Ley2466/2025 regula específicamente el contrato de aprendizaje; no se inventarán importes ni se equiparará cualquier práctica a ese contrato sin identificar su modalidad. Fuente legal de referencia: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260676 .\r\n\r\nInglés conserva martes/jueves 3–6 p. m. o 6–9 p. m. PRE conserva G1 sábado 7–12, G2 sábado 1–6, G3 domingo 7–12 e inicio **13 de febrero de 2027**. Repostería: prácticas sábado; teoría sábado o entre semana, horas concretas pendientes.\r\n\r\n## Datos que sí debe aportar Admisiones\r\n\r\n| Programas | Información específica pendiente |\r\n|---|---|\r\n| Asistente Administrativo; Contabilidad; Aduanas; Logística Portuaria; Preescolar; Auxiliar Administrativo en Salud; Enfermería; Salud Oral; Servicios Farmacéuticos; Software; Multimedia; Mantenimiento Electrónico; Turismo | Texto exacto del título/diploma que se otorga. |\r\n| Todas las carreras técnicas, incluidas Ventas, Cocina, Repostería y Barismo/Bartender | Documento o alcance concreto de la certificación por programa, entidad, vigencia y qué reconocimiento/ruta internacional permite. La afirmación institucional general está registrada; no equivale por sí sola a homologación automática en otro país. |\r\n| Todas las carreras técnicas | Calendario del grupo (días y horas), inicio 2027; condiciones específicas de prácticas: semestre, duración/horas, requisitos, asignación y modalidad de remuneración. Enfermería y Software ya tienen datos parciales: completar sólo lo que falte. |\r\n| Turismo, Aduanas, Logística Portuaria, Preescolar y Contabilidad | Distribución actualizada de materias en **tres semestres**. Se conservan los contenidos recibidos, sin inventar su redistribución. |\r\n| Programas que requieran uniforme | Valor y piezas incluidas. Los valores de semestre no incluyen uniforme; no hay importe confirmado. |\r\n| Inglés | Organización/duración y tarifas de B1, B2 y C1; condiciones y costo del examen Cambridge, si está incluido; ajuste 2027 del libro cuando se conozca. A1+A2 juntos en un semestre y sus tarifas están completos. |\r\n| PRE-ICFES | Confirmar si la nueva fecha **16Dic2026** también aplica al abono financiado: el descuento de contado ya vence el16, pero el plan recibido mantiene abono hasta el15. Indicar si se otorga constancia de asistencia y su texto. No falta precio, grupos, inicio, horas, material, tutor IA ni formulario. |\r\n| Portugués y Francés, sólo si están disponibles para inscripción | Confirmar oferta vigente y aportar ficha, duración, horarios, precios y condiciones. Aparecen en el folleto, pero no entre las 24 ofertas activas revisadas. |\r\n\r\n## Trabajo editorial que no exige reenviar datos\r\n\r\nLa presentación opcional está vacía en Asistente, Preescolar, Administrativo en Salud (dos jornadas), Salud Oral, Farmacéuticos, Multimedia y Mantenimiento: ocho ofertas/siete programas. Puede redactarse desde sus materias y beneficios documentados; no impide cotizar. Los campos vacíos de prácticas en Inglés y PRE, o de salida laboral en PRE, no son faltantes de una carrera técnica.\r\n\r\nLas tres ofertas pausadas (Asistente nocturno, Bartender separado y Repostería de fin de semana) permanecen pausadas conforme al folleto; no son ofertas nuevas pendientes de precio.\r\n\r\n## Reglas comerciales confirmadas\r\n\r\nNo Addi ni Sistecrédito. Pago en banco o con tarjeta en la oficina de Admisiones de Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta. No se suministró cuenta bancaria ni enlace de pago: no inventarlos. Carreras se cotizan por semestre, con revisión anual de Admisiones; no calcular toda la carrera multiplicando el semestre actual. PRE tiene precio de curso y A1+A2 corresponde a un semestre.\r\n\r\nTarifas y fechas completas ya revisadas: [auditoría de fichas](PROGRAM_FICHES_AUDIT_20261126.md).\r\n",
+      "source_sha256": "bc23d77bfcf4da2d35ef50c75fcfd956184660ead2a2c702f57df41fe998d9b7",
+      "source_bytes": 5507,
+      "lines_read_to_eof": 38
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_known_windows",
-      "label": "Franjas y prácticas conocidas con límites",
+      "id": "docs_adaptation_program_missing_information_20261126_dias_actualizados_y_horas_pendientes",
+      "label": "Actualizacion02Dic:27fichas con dias guardados; faltantes historicos de dias superados",
       "file_type": "concept",
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 7: Carreras: diurna",
+      "source_location": "Actualizacion inicial",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "Diurna7–18conclasesdistribuidas,nocturna18:30–21,últimosemestregeneralmentenocturnoporprácticas. >600convenios;8/10aptosquelashacenquedantrabajando:declaraciónsinperíodo ni garantía. Prácticasmeritorias/modalidadremuneraciónespecífica, no equiparartodasacontratoaprendizaje. El documento citaLey2466/2025como referencia,no nuevaopiniónlegal delagente.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "updated_fiches": 27,
+      "days": "Lunes a viernes excepto Reposteria sabados,Ingles martes/jueves yPREgrupos actuales",
+      "historical_missing_days_superseded": true,
+      "daytime_and_reposteria_group_hours_still_pending": true,
+      "reference": "PROGRAM_DAYS_PRICE_VERIFICATION_20261202.md",
+      "rationale": "Distinguir actualizacion posterior de la lista historica de informacion pendiente."
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_diplomas_certification",
-      "label": "Títulos y reconocimiento específico pendientes",
+      "id": "docs_adaptation_program_missing_information_20261126_oferta_y_horarios",
+      "label": "Revision historica27ofertas:24activas3pausadas; precios completos no requieren reenvio",
       "file_type": "concept",
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 17: Texto exacto del título",
+      "source_location": "Cabecera; Horarios y practicas",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "Títulosexactos:Asistente,Contabilidad,Aduanas,Logística,Preescolar,AdministrativoSalud,Enfermería,SaludOral,Farmacéuticos,Software,Multimedia,Mantenimiento,Turismo. TodaslastécnicasincluyendoVentas/Cocina/Repostería/Barismo:documento,entidad,vigenciayalcanceinternacional. Afirmacióngeneralnohomologaciónautomáticaextranjera.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "reviewed_offers": 27,
+      "active": 24,
+      "paused": 3,
+      "daytime_band": "07:00-18:00",
+      "night_band": "18:30-21:00",
+      "english": "Martes/jueves15-18o18-21",
+      "pre": "G1sabado07-12,G2sabado13-18,G3domingo07-12;inicio13Feb2027",
+      "reposteria_specific_hours_pending": true,
+      "rationale": "Separar fallos de recuperar fichas de datos comerciales ausentes; no inventar horarios exactos."
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_calendar_curriculum",
-      "label": "Calendarios, prácticas y cinco mallas por completar",
+      "id": "docs_adaptation_program_missing_information_20261126_practicas_condicionadas",
+      "label": "Practicas meritorias para aptos;mas600convenios y8de10reportado sin garantia individual",
       "file_type": "concept",
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 19: Calendario del grupo",
+      "source_location": "Horarios y practicas",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "Todaslastécnicas:días/horasgrupo,inicio2027,semestre/duración/requisitos/asignación/modalidadremuneraciónprácticas;Enfermería/Softwareparciales,completarsólofaltante. Turismo/Aduanas/Logística/Preescolar/Contabilidad:redistribuciónactual3semestres,noinventarla. Reposteríasábadohoraspendientes.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "owner_reported_agreements_over": 600,
+      "owner_reported_employment": "8/10aptos que realizan practicas",
+      "statistical_period_supplied": false,
+      "individual_guarantee": false,
+      "modality_and_remuneration_require_confirmation": true,
+      "legal_reference": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260676",
+      "rationale": "Fuente distingue aprendizaje deotraspracticas; no inventar montos,empresas,contratacion ohomologacion automatica."
     },
     {
-      "id": "docs_adaptation_program_missing_information_20261126_uniform",
-      "label": "Uniforme sólo donde corresponda sin precio confirmado",
+      "id": "docs_adaptation_program_missing_information_20261126_pendientes_y_reglas_de_cotizacion",
+      "label": "Titulos,certificacion,horas,condicionespracticas yfechasprecisas siguen acotados; cotizar semestre actual",
       "file_type": "concept",
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 21: Programas que requieran uniforme",
+      "source_location": "Datos que si debe aportar; Reglas comerciales",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "Faltan valor y piezas enprogramasqueexijanuniforme. Semestrenoincluyeuniforme,sinimporteconfirmado;nosuponerquetodosloexigen.",
-      "_origin": "semantic"
-    },
-    {
-      "id": "docs_adaptation_program_missing_information_20261126_english_languages",
-      "label": "Niveles superiores e idiomas no vigentes por confirmar",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 22: Organización/duración y tarifas",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "InglésB1/B2/C1organización/duración/tarifas,Cambridgecondiciones/costo/inclusión,ajuste2027libropendientes. A1+A2unsemestreytarifascompletos. Portugués/Francéssólosidisponiblesconfirmarofertavigente/ficha/duración/horarios/precios;folletonoes24ofertasactivas.",
-      "_origin": "semantic"
-    },
-    {
-      "id": "docs_adaptation_program_missing_information_20261126_pre_deadline",
-      "label": "PRE conserva abono del quince frente a promoción del dieciséis",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 23: Confirmar si la nueva fecha",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "Confirmar16Dic2026parafinanciación;contadovence16peroplanrecibidomantiene15. Constanciadeasistencia/textopendiente. Precio,grupos,inicio,horas,material,tutorIA,formularionofaltan.",
-      "_origin": "semantic"
-    },
-    {
-      "id": "docs_adaptation_program_missing_information_20261126_optional_editorial",
-      "label": "Presentaciones opcionales no impiden cotizar",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 28: La presentación opcional está vacía",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "8ofertas/7programas:Asistente,Preescolar,AdministrativoSalud2,SaludOral,Farmacéuticos,Multimedia,Mantenimiento. Redactablesdesdematerias/beneficiosdocumentados. PrácticasInglés/PREysalidalaboralPREnocamposfaltantestécnicos.",
-      "_origin": "semantic"
-    },
-    {
-      "id": "docs_adaptation_program_missing_information_20261126_paused",
-      "label": "Ofertas pausadas no son nuevas ofertas sin precio",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 30: Las tres ofertas pausadas",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "Asistentenocturno,Bartenderseparado yReposteríafinsemana conservanpausa conformefolleto;noofrecercomovigentes.",
-      "_origin": "semantic"
-    },
-    {
-      "id": "docs_adaptation_program_missing_information_20261126_payment_rules",
-      "label": "Pago presencial o banco sin enlaces inventados",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 34: No Addi ni Sistecrédito",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "NoAddi/Sistecrédito. Banco/tarjetaenAdmisionesAvenidaLibertador13-45frenteRegistraduríaSantaMarta. Sin cuentabancaria/enlaceconfirmado:noinventar. Carrerasporsemestreconrevisiónanual,no carreraenteramultiplicando tarifaactual;PREcurso yA1+A2semestre.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "pending": [
+        "Titulo exacto deprogramas indicados",
+        "Alcance certificacion porprograma",
+        "Horas concretas,practicas einicio2027",
+        "Redistribucion actualizada tressemestres",
+        "Uniforme solo dondecorresponda",
+        "InglesB1B2C1/Cambridge/libro2027",
+        "PREabono15frente16Dic/constancia",
+        "Portugues/Frances solo siestan vigentes"
+      ],
+      "career_total_by_multiplying_current_semester": false,
+      "addi_or_sistecredito": false,
+      "payment_account_or_link_invented": false,
+      "rationale": "No pedir otra vez precios disponibles ni multiplicar semestreactual por toda carrera; mantener pendientes especificos ydatos editoriales separados."
     }
   ],
   "edges": [
@@ -1470,116 +1427,6 @@
       "_origin": "semantic"
     },
     {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_already_complete",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 3: Se revisaron nativamente",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_known_windows",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 7: Carreras: diurna",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_diplomas_certification",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 17: Texto exacto del título",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_calendar_curriculum",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 19: Calendario del grupo",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_uniform",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 21: Programas que requieran uniforme",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_english_languages",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 22: Organización/duración y tarifas",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_pre_deadline",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 23: Confirmar si la nueva fecha",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_optional_editorial",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 28: La presentación opcional está vacía",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_paused",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 30: Las tres ofertas pausadas",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_missing_information_20261126_payment_rules",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 34: No Addi ni Sistecrédito",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
       "source": "docs_adaptation_inbox_queue_voices_dashboard_20261126_pages_fiches_published",
       "target": "docs_adaptation_academic_brochure_20261126_document",
       "relation": "references",
@@ -1598,17 +1445,6 @@
       "confidence_score": 1,
       "source_file": "docs/adaptation/INBOX_PRICES_COMMENTS_SCALE_20261126.md",
       "source_location": "Línea 44: Datos exactos pendientes",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_program_missing_information_20261126_document",
-      "target": "docs_adaptation_program_fiches_audit_20261126_document",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 36: Tarifas y fechas completas",
       "weight": 1,
       "_origin": "semantic"
     },
@@ -1657,25 +1493,47 @@
       "_origin": "semantic"
     },
     {
-      "source": "docs_adaptation_academic_brochure_20261126_paused_variants",
-      "target": "docs_adaptation_program_missing_information_20261126_paused",
+      "source": "docs_adaptation_program_missing_information_20261126_document",
+      "target": "docs_adaptation_program_missing_information_20261126_dias_actualizados_y_horas_pendientes",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "confidence_score": 1,
+      "confidence_score": 1.0,
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 30: Las tres ofertas pausadas",
-      "weight": 1,
+      "source_location": "Actualizacion inicial",
+      "weight": 1.0,
       "_origin": "semantic"
     },
     {
-      "source": "docs_adaptation_program_fiches_audit_20261126_scope_dates",
-      "target": "docs_adaptation_program_missing_information_20261126_pre_deadline",
+      "source": "docs_adaptation_program_missing_information_20261126_document",
+      "target": "docs_adaptation_program_missing_information_20261126_oferta_y_horarios",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "confidence_score": 1,
+      "confidence_score": 1.0,
       "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
-      "source_location": "Línea 23: Confirmar si la nueva fecha",
-      "weight": 1,
+      "source_location": "Cabecera; Horarios y practicas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_program_missing_information_20261126_document",
+      "target": "docs_adaptation_program_missing_information_20261126_practicas_condicionadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
+      "source_location": "Horarios y practicas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_program_missing_information_20261126_document",
+      "target": "docs_adaptation_program_missing_information_20261126_pendientes_y_reglas_de_cotizacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md",
+      "source_location": "Datos que si debe aportar; Reglas comerciales",
+      "weight": 1.0,
       "_origin": "semantic"
     }
   ],
@@ -1687,15 +1545,23 @@
     "docs/adaptation/INBOX_PRICES_COMMENTS_SCALE_20261126.md": 67,
     "docs/adaptation/INBOX_QUEUE_VOICES_DASHBOARD_20261126.md": 74,
     "docs/adaptation/PROGRAM_FICHES_AUDIT_20261126.md": 78,
-    "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md": 36
+    "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md": 38
   },
   "source_sha256": {
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": "66831629220f04fdb7dd744a990b5d45c4e7057ada0226c05c981d5549370449",
     "docs/adaptation/INBOX_PRICES_COMMENTS_SCALE_20261126.md": "b261b4f6fdacd7e07dcfbf871681c72a0e18bd1b15825220406e1acd41d1d29d",
     "docs/adaptation/INBOX_QUEUE_VOICES_DASHBOARD_20261126.md": "a5ab5eb4b191558c4945eab25dbd7314685ee438180bc4f0b1d3602f921e141b",
     "docs/adaptation/PROGRAM_FICHES_AUDIT_20261126.md": "b5c34497b64460f774d2344f8ab564ba5708cb8cdaed9ae00591dd148ae97ca1",
-    "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md": "956b7beda47cedaf2dad66c425101d93ee61147d5215e0cd1ffeb1e6884c50c6"
+    "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md": "bc23d77bfcf4da2d35ef50c75fcfd956184660ead2a2c702f57df41fe998d9b7"
   },
   "_origin": "semantic",
-  "extraction_note": "Cinco documentos del merge: lectura delegada completa hasta EOF; hashes verificados al normalizar. Solo renombrado de IDs para retirar platform26_ y rutas portables; sin cambiar afirmaciones. Tokens del host/subagentes no medidos."
+  "extraction_note": "Cinco documentos del merge: lectura delegada completa hasta EOF; hashes verificados al normalizar. Solo renombrado de IDs para retirar platform26_ y rutas portables; sin cambiar afirmaciones. Tokens del host/subagentes no medidos.",
+  "source_bytes": {
+    "docs/adaptation/PROGRAM_MISSING_INFORMATION_20261126.md": 5507
+  },
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  }
 }

@@ -1,0 +1,886 @@
+{
+  "authorization": "Orden expresa del titular para crear únicamente los 22 revisados y enviar la campaña de cada programa, sin duplicados, bajas o avances. Otros 19 conservados en revisión.",
+  "source_file": "Noviembre_Preinscritos.xls",
+  "source_sha256": "6dfc997daf4ea40b1dccf2eaf6078519584f2cfe0c8c9b925468f57f3f41d71a",
+  "native_import": {
+    "imported": 22,
+    "review": 19,
+    "ready": 0,
+    "overwritten_existing": 0
+  },
+  "native_enablement": {
+    "processed": 22,
+    "enabled": 22,
+    "retained_review": 0,
+    "expiry_control_value": "2026-12-02T14:00",
+    "source": "Declaración previa del titular sobre políticas de formularios/medios CBN; sin columna individual de consentimiento inventada en Excel.",
+    "existing_revocations_not_replaced": true
+  },
+  "campaign_configuration": {
+    "account": "WhatsApp · CBN",
+    "campaigns": 12,
+    "preflight_eligible": 22,
+    "preflight_excluded": 0,
+    "audience": "Listas exactas y disjuntas de IDs nuevos; etapas Calificación/Seguimiento.",
+    "sent_stage": "Seguimiento, sólo tras recibo confirmado y conservando cambios concurrentes del asesor.",
+    "daily_limit": 3000,
+    "minimum_interval_seconds": 30,
+    "meta_templates": "retoma_* / es / aprobadas nativamente; primer nombre; cursos con programa literal.",
+    "all_standard_guards_preserved": true
+  },
+  "native_stage_sample": "Una ficha nueva de Cocina observada en Seguimiento después de entrega; no afirmar censo de etapas de las 22.",
+  "initial_cut": {
+    "captured_at_utc": "2026-11-30T19:34:02.835698+00:00",
+    "cut": "initial",
+    "new_contacts_imported": 22,
+    "source_groups_retained_review": 19,
+    "account": "WhatsApp · CBN",
+    "campaigns_activated": 12,
+    "preflight_eligible": 22,
+    "preflight_excluded": 0,
+    "recipients": 22,
+    "distinct_phones": 22,
+    "distinct_recipient_ids": 22,
+    "max_attempts_per_recipient": 1,
+    "overlap_with_previous_45": 0,
+    "campaigns": [
+      {
+        "index": 1,
+        "program": "Cocina Nacional e Internacional",
+        "recipients": 3,
+        "states": {
+          "delivered": 3
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 3,
+        "read": 0,
+        "attributed_replies": 1,
+        "errors": {}
+      },
+      {
+        "index": 2,
+        "program": "Auxiliar en Enfermería",
+        "recipients": 3,
+        "states": {
+          "delivered": 2,
+          "queued": 1
+        },
+        "attempts": 3,
+        "accepted": 2,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "broadcast_cadence_wait": 1
+        }
+      },
+      {
+        "index": 3,
+        "program": "Atención Integral a Primera Infancia / Preescolar",
+        "recipients": 3,
+        "states": {
+          "sending": 1,
+          "queued": 1,
+          "prepared": 1
+        },
+        "attempts": 2,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 4,
+        "program": "Auxiliar en Salud Oral",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 5,
+        "program": "Inglés A1 y A2",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 6,
+        "program": "Barismo y Bartender",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 7,
+        "program": "Cocina Colombiana: Sabor, Esencia Y Tradición",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 8,
+        "program": "Masterclass El Secreto De La Pasta Artesanal Italiana",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 9,
+        "program": "Auxiliar en Servicios Farmacéuticos",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 10,
+        "program": "Contabilidad Sistematizada y Finanzas",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 11,
+        "program": "Asistente Administrativo",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 12,
+        "program": "Logística Portuaria y Marítima",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      }
+    ],
+    "states": {
+      "delivered": 5,
+      "queued": 2,
+      "sending": 1,
+      "prepared": 14
+    },
+    "attempts": 8,
+    "accepted": 5,
+    "delivered_including_read": 5,
+    "read": 0,
+    "attributed_replies": 1,
+    "errors": {
+      "broadcast_cadence_wait": 1
+    }
+  },
+  "mid_cut": {
+    "captured_at_utc": "2026-11-30T19:35:34.643169+00:00",
+    "cut": "mid",
+    "new_contacts_imported": 22,
+    "source_groups_retained_review": 19,
+    "account": "WhatsApp · CBN",
+    "campaigns_activated": 12,
+    "preflight_eligible": 22,
+    "preflight_excluded": 0,
+    "recipients": 22,
+    "distinct_phones": 22,
+    "distinct_recipient_ids": 22,
+    "max_attempts_per_recipient": 1,
+    "overlap_with_previous_45": 0,
+    "campaigns": [
+      {
+        "index": 1,
+        "program": "Cocina Nacional e Internacional",
+        "recipients": 3,
+        "states": {
+          "read": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 3,
+        "read": 1,
+        "attributed_replies": 1,
+        "errors": {}
+      },
+      {
+        "index": 2,
+        "program": "Auxiliar en Enfermería",
+        "recipients": 3,
+        "states": {
+          "delivered": 2,
+          "failed": 1
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        }
+      },
+      {
+        "index": 3,
+        "program": "Atención Integral a Primera Infancia / Preescolar",
+        "recipients": 3,
+        "states": {
+          "sent": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 4,
+        "program": "Auxiliar en Salud Oral",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 5,
+        "program": "Inglés A1 y A2",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 6,
+        "program": "Barismo y Bartender",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 7,
+        "program": "Cocina Colombiana: Sabor, Esencia Y Tradición",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 8,
+        "program": "Masterclass El Secreto De La Pasta Artesanal Italiana",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 9,
+        "program": "Auxiliar en Servicios Farmacéuticos",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 10,
+        "program": "Contabilidad Sistematizada y Finanzas",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 11,
+        "program": "Asistente Administrativo",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 12,
+        "program": "Logística Portuaria y Marítima",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      }
+    ],
+    "states": {
+      "read": 1,
+      "delivered": 6,
+      "failed": 1,
+      "sent": 1,
+      "prepared": 13
+    },
+    "attempts": 9,
+    "accepted": 9,
+    "delivered_including_read": 7,
+    "read": 1,
+    "attributed_replies": 1,
+    "errors": {
+      "provider_delivery_failed": 1
+    }
+  },
+  "progress_cut": {
+    "captured_at_utc": "2026-11-30T19:40:01.079593+00:00",
+    "cut": "progress",
+    "new_contacts_imported": 22,
+    "source_groups_retained_review": 19,
+    "account": "WhatsApp · CBN",
+    "campaigns_activated": 12,
+    "preflight_eligible": 22,
+    "preflight_excluded": 0,
+    "recipients": 22,
+    "distinct_phones": 22,
+    "distinct_recipient_ids": 22,
+    "max_attempts_per_recipient": 1,
+    "overlap_with_previous_45": 0,
+    "campaigns": [
+      {
+        "index": 1,
+        "program": "Cocina Nacional e Internacional",
+        "recipients": 3,
+        "states": {
+          "read": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 3,
+        "read": 1,
+        "attributed_replies": 1,
+        "errors": {}
+      },
+      {
+        "index": 2,
+        "program": "Auxiliar en Enfermería",
+        "recipients": 3,
+        "states": {
+          "delivered": 2,
+          "failed": 1
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        }
+      },
+      {
+        "index": 3,
+        "program": "Atención Integral a Primera Infancia / Preescolar",
+        "recipients": 3,
+        "states": {
+          "sent": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 4,
+        "program": "Auxiliar en Salud Oral",
+        "recipients": 1,
+        "states": {
+          "failed": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        }
+      },
+      {
+        "index": 5,
+        "program": "Inglés A1 y A2",
+        "recipients": 1,
+        "states": {
+          "read": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 1,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 6,
+        "program": "Barismo y Bartender",
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 7,
+        "program": "Cocina Colombiana: Sabor, Esencia Y Tradición",
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 8,
+        "program": "Masterclass El Secreto De La Pasta Artesanal Italiana",
+        "recipients": 2,
+        "states": {
+          "sent": 2
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 9,
+        "program": "Auxiliar en Servicios Farmacéuticos",
+        "recipients": 2,
+        "states": {
+          "failed": 1,
+          "accepted": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        }
+      },
+      {
+        "index": 10,
+        "program": "Contabilidad Sistematizada y Finanzas",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 11,
+        "program": "Asistente Administrativo",
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 12,
+        "program": "Logística Portuaria y Marítima",
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      }
+    ],
+    "states": {
+      "read": 2,
+      "delivered": 8,
+      "failed": 3,
+      "sent": 3,
+      "accepted": 1,
+      "prepared": 5
+    },
+    "attempts": 17,
+    "accepted": 17,
+    "delivered_including_read": 10,
+    "read": 2,
+    "attributed_replies": 1,
+    "errors": {
+      "provider_delivery_failed": 1,
+      "whatsapp_recipient_unreachable": 2
+    }
+  },
+  "latest_cut": {
+    "captured_at_utc": "2026-11-30T19:43:27.807302+00:00",
+    "cut": "final",
+    "new_contacts_imported": 22,
+    "source_groups_retained_review": 19,
+    "account": "WhatsApp · CBN",
+    "campaigns_activated": 12,
+    "preflight_eligible": 22,
+    "preflight_excluded": 0,
+    "recipients": 22,
+    "distinct_phones": 22,
+    "distinct_recipient_ids": 22,
+    "max_attempts_per_recipient": 1,
+    "overlap_with_previous_45": 0,
+    "campaigns": [
+      {
+        "index": 1,
+        "program": "Cocina Nacional e Internacional",
+        "recipients": 3,
+        "states": {
+          "read": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 3,
+        "read": 1,
+        "attributed_replies": 1,
+        "errors": {}
+      },
+      {
+        "index": 2,
+        "program": "Auxiliar en Enfermería",
+        "recipients": 3,
+        "states": {
+          "delivered": 2,
+          "failed": 1
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        }
+      },
+      {
+        "index": 3,
+        "program": "Atención Integral a Primera Infancia / Preescolar",
+        "recipients": 3,
+        "states": {
+          "sent": 1,
+          "delivered": 2
+        },
+        "attempts": 3,
+        "accepted": 3,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 4,
+        "program": "Auxiliar en Salud Oral",
+        "recipients": 1,
+        "states": {
+          "failed": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        }
+      },
+      {
+        "index": 5,
+        "program": "Inglés A1 y A2",
+        "recipients": 1,
+        "states": {
+          "read": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 1,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 6,
+        "program": "Barismo y Bartender",
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 7,
+        "program": "Cocina Colombiana: Sabor, Esencia Y Tradición",
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 8,
+        "program": "Masterclass El Secreto De La Pasta Artesanal Italiana",
+        "recipients": 2,
+        "states": {
+          "sent": 2
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 9,
+        "program": "Auxiliar en Servicios Farmacéuticos",
+        "recipients": 2,
+        "states": {
+          "failed": 1,
+          "sent": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "whatsapp_recipient_unreachable": 1
+        }
+      },
+      {
+        "index": 10,
+        "program": "Contabilidad Sistematizada y Finanzas",
+        "recipients": 2,
+        "states": {
+          "failed": 1,
+          "sent": 1
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 0,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {
+          "provider_delivery_failed": 1
+        }
+      },
+      {
+        "index": 11,
+        "program": "Asistente Administrativo",
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered_including_read": 1,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      },
+      {
+        "index": 12,
+        "program": "Logística Portuaria y Marítima",
+        "recipients": 2,
+        "states": {
+          "delivered": 2
+        },
+        "attempts": 2,
+        "accepted": 2,
+        "delivered_including_read": 2,
+        "read": 0,
+        "attributed_replies": 0,
+        "errors": {}
+      }
+    ],
+    "states": {
+      "read": 2,
+      "delivered": 11,
+      "failed": 4,
+      "sent": 5
+    },
+    "attempts": 22,
+    "accepted": 22,
+    "delivered_including_read": 13,
+    "read": 2,
+    "attributed_replies": 1,
+    "errors": {
+      "provider_delivery_failed": 2,
+      "whatsapp_recipient_unreachable": 2
+    },
+    "native_panel": {
+      "new_campaigns_completed": 12,
+      "new_campaigns_running": 0,
+      "all_campaigns": 134,
+      "all_completed": 104,
+      "older_running_labels": 5,
+      "drafts": 25
+    }
+  },
+  "limits": [
+    "Cortes secuenciales: recibos y panel pueden avanzar entre lecturas.",
+    "Meta aceptado no equivale a entregado.",
+    "Respuestas sólo atribuidas con referencia verificable al mensaje.",
+    "No reintentar fallos o resultados inciertos sin revisión."
+  ],
+  "privacy": "Nombres, teléfonos, IDs, filas y CSV sólo en .local, sin nominales en Git/grafo.",
+  "no_application_changes": true,
+  "no_runtime_deploy_required": true,
+  "no_siie_writes": true,
+  "no_ddl_seeds_services_models_or_template_changes": true,
+  "acceptance_baselines": "P13/P19/P21 iniciales, P22 técnico3/5 comercial0/5, P23=0/9, P24 aceptación0/6 conservados."
+}

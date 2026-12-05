@@ -1,0 +1,189 @@
+{
+  "snapshot_kind": "Sequential native CSV exports; not simultaneous or final",
+  "snapshot_started_at_utc": "2026-12-04T14:57:48.111019+00:00",
+  "snapshot_ended_at_utc": "2026-12-04T14:59:09.994026+00:00",
+  "authorization": "Titular confirms receipt and approves activation of the13 prepared campaigns for clear contacts, one message per person, excluding opt-outs, advances and duplicates; doubtful cases remain for review.",
+  "owner_test_receipt_confirmed_in_chat": true,
+  "account": "WhatsApp · CBN",
+  "campaigns_activated": 13,
+  "recipients": 341,
+  "unique_phones": 341,
+  "unique_recipient_ids": 341,
+  "disjoint_contact_ids_and_native_route_sets_exact": true,
+  "eligible_preflight": 341,
+  "excluded_preflight": 0,
+  "held_possible_existing_matches": 214,
+  "held_source_uncertainties": 48,
+  "native_enable_result": {
+    "processed": 341,
+    "enabled": 341,
+    "review": 0
+  },
+  "authorization_evidence": "329 new Masterclass rows with policy Sí;12 new Nov-Dic records backed by prior owner policy declaration and current explicit launch order. No invented individual consent column or contact date.",
+  "expiry_entered_in_native_control": "2026-12-06T08:00",
+  "expiry_note": "Native local datetime control; no individual UTC expiry requery captured in this task.",
+  "cadence_daily_max": 3000,
+  "cadence_seconds": 30,
+  "crm_stage_after_provider_confirmation": "Seguimiento; concurrent adviser changes protected",
+  "native_campaign_states_observed": {
+    "En curso": 12,
+    "Completada": 1
+  },
+  "campaigns": [
+    {
+      "number": 1,
+      "program": "Cocina",
+      "recipients": 60,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "delivered": 7,
+        "read": 1,
+        "sent": 1,
+        "sending": 1,
+        "prepared": 50
+      }
+    },
+    {
+      "number": 2,
+      "program": "Repostería",
+      "recipients": 25,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 25
+      }
+    },
+    {
+      "number": 3,
+      "program": "Barismo y Bartender",
+      "recipients": 39,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 39
+      }
+    },
+    {
+      "number": 4,
+      "program": "Logística Portuaria y Marítima",
+      "recipients": 55,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 55
+      }
+    },
+    {
+      "number": 5,
+      "program": "Asistente Administrativo",
+      "recipients": 66,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 66
+      }
+    },
+    {
+      "number": 6,
+      "program": "Servicios Farmacéuticos",
+      "recipients": 41,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 41
+      }
+    },
+    {
+      "number": 7,
+      "program": "Centro de Idiomas",
+      "recipients": 37,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 37
+      }
+    },
+    {
+      "number": 8,
+      "program": "Electrónica y Energías Renovables",
+      "recipients": 2,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 2
+      }
+    },
+    {
+      "number": 9,
+      "program": "Enfermería",
+      "recipients": 2,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 2
+      }
+    },
+    {
+      "number": 10,
+      "program": "Salud Oral",
+      "recipients": 1,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "number": 11,
+      "program": "Negocios del Sector Gastronómico",
+      "recipients": 1,
+      "observed_campaign_state": "En curso",
+      "version": 1,
+      "states": {
+        "prepared": 1
+      }
+    },
+    {
+      "number": 12,
+      "program": "Masterclass de Logística",
+      "recipients": 1,
+      "observed_campaign_state": "Completada",
+      "version": 1,
+      "states": {
+        "sent": 1
+      }
+    },
+    {
+      "number": 13,
+      "program": "Intereses combinados",
+      "recipients": 11,
+      "observed_campaign_state": "En curso",
+      "version": 2,
+      "states": {
+        "prepared": 11
+      }
+    }
+  ],
+  "recipient_states": {
+    "delivered": 7,
+    "read": 1,
+    "sent": 2,
+    "sending": 1,
+    "prepared": 330
+  },
+  "attempt_count": 11,
+  "max_attempts_per_recipient": 1,
+  "provider_accepted": 10,
+  "delivered_including_read": 8,
+  "read": 1,
+  "attributed_replies": 0,
+  "errors": {},
+  "uncertain": 0,
+  "manual_retries": 0,
+  "joint_campaign_template_pin_updated_to_current_approved_version": true,
+  "joint_template_text_and_audience_changed": false,
+  "report_read_timeout": "One Masterclass refresh timed out; displayed prior sent1 retained; subsequent native CSV export succeeded without repeating any send or activation.",
+  "application_changes": false,
+  "redeploy": false
+}

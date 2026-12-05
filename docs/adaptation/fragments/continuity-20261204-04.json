@@ -1,0 +1,572 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "label": "Trece campanas Nov-Dic yMasterclass activadas; instantanea inicial04Dic - informe",
+      "file_type": "document",
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Trece campañas Nov-Dic y Masterclass activadas\r\n\r\nEl 4 de diciembre de 2026 el titular confirma que recibió la prueba conjunta y se ve bien, y autoriza activar las13 campañas preparadas. Sólo se incluyen las341 fichas nuevas claras ya revisadas, con un mensaje por persona. Los214 posibles existentes y48 casos de datos/identidad dudosos permanecen retenidos; no se afirman214 duplicados confirmados ni se crean más fichas en esta operación.\r\n\r\nLas13 selecciones tienen341 IDs disjuntos,341 móviles únicos y referencias exactas de los recibos de importación. La habilitación nativa procesa341/341, habilita341 y retiene0; el archivo nativo de rutas contiene exactamente esos341 IDs y341 identidades distintas. No se carga ni renueva todo el CRM. Evidencia:329 fichas nuevas de Registro Masterclass con política Sí en origen;12 Nov-Dic con declaración previa del titular sobre políticas/formularios/medios CBN y su orden expresa actual. No se inventa columna individual ni fecha de conversación. Vigencia introducida2026-12-06T08:00 en el control local nativo; sin reconsulta UTC individual capturada. No se sustituyen bajas o revocaciones.\r\n\r\nCada campaña se revalida inmediatamente antes de activar:341 elegibles acumulados y0 excluidos adicionales. Cuenta WhatsApp · CBN, plantillas respectivas aprobadas/es/Marketing/Juan Pablo; conjunta11 en campaña exclusiva, conservando todos sus intereses. La conjunta requería revisar la versión aprobada actual: se reconoce en la interfaz y se guarda versión2, sin cambiar texto ni audiencia; pasa11/11 y0 excluidos. Las otras12 conservan versión1. Filtros Calificación/Seguimiento, guardas de autorización/Humano/bajas/avances/ruta/dedupe intactas. Etapa tras confirmación del proveedor: Seguimiento, con protección de cambios posteriores del asesor. Cadencia conservada3000/24h y30 segundos. Reautenticación nativa con contraseña guardada; segundo campo no contenía correo y se conserva, sin debilitar factores.\r\n\r\n| Programa | Destinatarios | Estado observado |\r\n|---|---:|---|\r\n| Cocina | 60 | En curso |\r\n| Repostería | 25 | En curso |\r\n| Barismo y Bartender | 39 | En curso |\r\n| Logística Portuaria y Marítima | 55 | En curso |\r\n| Asistente Administrativo | 66 | En curso |\r\n| Servicios Farmacéuticos | 41 | En curso |\r\n| Centro de Idiomas | 37 | En curso |\r\n| Electrónica y Energías Renovables | 2 | En curso |\r\n| Enfermería | 2 | En curso |\r\n| Salud Oral | 1 | En curso |\r\n| Negocios del Sector Gastronómico | 1 | En curso |\r\n| Masterclass de Logística | 1 | Completada |\r\n| Intereses combinados | 11 | En curso |\r\n\r\nLos13 CSV nativos se exportan secuencialmente entre 2026-12-04T14:57:48.111019+00:00 y 2026-12-04T14:59:09.994026+00:00. Conjuntos de teléfonos exactos por campaña y341 RecipientIDs únicos; máximo1 intento por destinatario. Corte inicial:11 intentos,10 aceptados por Meta,8 entregados incluyendo1 leído,0 respuestas atribuidas,1 envío en proceso,330 preparados,0 errores y0 inciertos. Los estados son7delivered/1read/2sent/1sending/330prepared. No es censo simultáneo ni cierre del despacho. La masterclass figura Completada con1sent, lo cual no acredita entrega. Los workers continúan con la cadencia indicada, sin reintentos manuales.\r\n\r\nUna consulta de actualización del informe Masterclass agotó tiempo; el dato previo1sent se conserva y la exportación CSV posterior funciona. No se repite activación, envío ni trabajo incierto. No se diagnostica bloqueo global del servidor a partir de una consulta fallida. Los gráficos usan recibos auténticos; apertura/visualización no se duplican y clics no están medidos.\r\n\r\nEvidencia agregada: artifacts/live/novdic-masterclass-launch-20261204.json. Rutas, nominales, IDs y13 CSV se guardan sólo en .local, con hashes privados. Informes previos conservados como cortes históricos. Sin cambios de aplicación/DDL/seeds/servicios/modelos/precios/SIIE, nuevas plantillas, correos o apagados. No requiere redeploy por configuración nativa. El grafo offline documenta el lanzamiento; no es memoria CRM ni evidencia de entrega final. Aceptaciones P13/P19/P21/P22técnico3/5comercial0/5/P23=0/9/P24=0/6 conservadas.\r\n\r\n<!-- EOF NOVDIC_MASTERCLASS_LAUNCH_20261204 -->\r\n",
+      "source_sha256": "a4417392dcb7eee80e6e06ab33b39b050fcf97a4f1043b6de748bee1bb520513",
+      "source_bytes": 4233,
+      "lines_read_to_eof": 31
+    },
+    {
+      "id": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "label": "Trece campanas Nov-Dic yMasterclass activadas; instantanea inicial04Dic - evidencia agregada",
+      "file_type": "document",
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "Documento completo; leido hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"snapshot_kind\": \"Sequential native CSV exports; not simultaneous or final\",\r\n  \"snapshot_started_at_utc\": \"2026-12-04T14:57:48.111019+00:00\",\r\n  \"snapshot_ended_at_utc\": \"2026-12-04T14:59:09.994026+00:00\",\r\n  \"authorization\": \"Titular confirms receipt and approves activation of the13 prepared campaigns for clear contacts, one message per person, excluding opt-outs, advances and duplicates; doubtful cases remain for review.\",\r\n  \"owner_test_receipt_confirmed_in_chat\": true,\r\n  \"account\": \"WhatsApp · CBN\",\r\n  \"campaigns_activated\": 13,\r\n  \"recipients\": 341,\r\n  \"unique_phones\": 341,\r\n  \"unique_recipient_ids\": 341,\r\n  \"disjoint_contact_ids_and_native_route_sets_exact\": true,\r\n  \"eligible_preflight\": 341,\r\n  \"excluded_preflight\": 0,\r\n  \"held_possible_existing_matches\": 214,\r\n  \"held_source_uncertainties\": 48,\r\n  \"native_enable_result\": {\r\n    \"processed\": 341,\r\n    \"enabled\": 341,\r\n    \"review\": 0\r\n  },\r\n  \"authorization_evidence\": \"329 new Masterclass rows with policy Sí;12 new Nov-Dic records backed by prior owner policy declaration and current explicit launch order. No invented individual consent column or contact date.\",\r\n  \"expiry_entered_in_native_control\": \"2026-12-06T08:00\",\r\n  \"expiry_note\": \"Native local datetime control; no individual UTC expiry requery captured in this task.\",\r\n  \"cadence_daily_max\": 3000,\r\n  \"cadence_seconds\": 30,\r\n  \"crm_stage_after_provider_confirmation\": \"Seguimiento; concurrent adviser changes protected\",\r\n  \"native_campaign_states_observed\": {\r\n    \"En curso\": 12,\r\n    \"Completada\": 1\r\n  },\r\n  \"campaigns\": [\r\n    {\r\n      \"number\": 1,\r\n      \"program\": \"Cocina\",\r\n      \"recipients\": 60,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"delivered\": 7,\r\n        \"read\": 1,\r\n        \"sent\": 1,\r\n        \"sending\": 1,\r\n        \"prepared\": 50\r\n      }\r\n    },\r\n    {\r\n      \"number\": 2,\r\n      \"program\": \"Repostería\",\r\n      \"recipients\": 25,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 25\r\n      }\r\n    },\r\n    {\r\n      \"number\": 3,\r\n      \"program\": \"Barismo y Bartender\",\r\n      \"recipients\": 39,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 39\r\n      }\r\n    },\r\n    {\r\n      \"number\": 4,\r\n      \"program\": \"Logística Portuaria y Marítima\",\r\n      \"recipients\": 55,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 55\r\n      }\r\n    },\r\n    {\r\n      \"number\": 5,\r\n      \"program\": \"Asistente Administrativo\",\r\n      \"recipients\": 66,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 66\r\n      }\r\n    },\r\n    {\r\n      \"number\": 6,\r\n      \"program\": \"Servicios Farmacéuticos\",\r\n      \"recipients\": 41,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 41\r\n      }\r\n    },\r\n    {\r\n      \"number\": 7,\r\n      \"program\": \"Centro de Idiomas\",\r\n      \"recipients\": 37,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 37\r\n      }\r\n    },\r\n    {\r\n      \"number\": 8,\r\n      \"program\": \"Electrónica y Energías Renovables\",\r\n      \"recipients\": 2,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 2\r\n      }\r\n    },\r\n    {\r\n      \"number\": 9,\r\n      \"program\": \"Enfermería\",\r\n      \"recipients\": 2,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 2\r\n      }\r\n    },\r\n    {\r\n      \"number\": 10,\r\n      \"program\": \"Salud Oral\",\r\n      \"recipients\": 1,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 1\r\n      }\r\n    },\r\n    {\r\n      \"number\": 11,\r\n      \"program\": \"Negocios del Sector Gastronómico\",\r\n      \"recipients\": 1,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"prepared\": 1\r\n      }\r\n    },\r\n    {\r\n      \"number\": 12,\r\n      \"program\": \"Masterclass de Logística\",\r\n      \"recipients\": 1,\r\n      \"observed_campaign_state\": \"Completada\",\r\n      \"version\": 1,\r\n      \"states\": {\r\n        \"sent\": 1\r\n      }\r\n    },\r\n    {\r\n      \"number\": 13,\r\n      \"program\": \"Intereses combinados\",\r\n      \"recipients\": 11,\r\n      \"observed_campaign_state\": \"En curso\",\r\n      \"version\": 2,\r\n      \"states\": {\r\n        \"prepared\": 11\r\n      }\r\n    }\r\n  ],\r\n  \"recipient_states\": {\r\n    \"delivered\": 7,\r\n    \"read\": 1,\r\n    \"sent\": 2,\r\n    \"sending\": 1,\r\n    \"prepared\": 330\r\n  },\r\n  \"attempt_count\": 11,\r\n  \"max_attempts_per_recipient\": 1,\r\n  \"provider_accepted\": 10,\r\n  \"delivered_including_read\": 8,\r\n  \"read\": 1,\r\n  \"attributed_replies\": 0,\r\n  \"errors\": {},\r\n  \"uncertain\": 0,\r\n  \"manual_retries\": 0,\r\n  \"joint_campaign_template_pin_updated_to_current_approved_version\": true,\r\n  \"joint_template_text_and_audience_changed\": false,\r\n  \"report_read_timeout\": \"One Masterclass refresh timed out; displayed prior sent1 retained; subsequent native CSV export succeeded without repeating any send or activation.\",\r\n  \"application_changes\": false,\r\n  \"redeploy\": false\r\n}\r\n",
+      "source_sha256": "e9fceb71b17102e7213d4c29f0364416557ff4c611ff5b0cead4a79b3dfba909",
+      "source_bytes": 5250,
+      "lines_read_to_eof": 189
+    },
+    {
+      "id": "docs_adaptation_novdic_masterclass_launch_20261204_autorizacion_y_exclusiones",
+      "label": "Titular confirma prueba recibida yautoriza13campanas solo para341claros;214posiblesCRM y48dudosos retenidos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo inicial",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "owner_test_receipt_confirmed": true,
+      "launch_authorized": true,
+      "activated_campaigns": 13,
+      "clear_new_contacts_only": 341,
+      "messages_per_person": 1,
+      "held_possible_existing": 214,
+      "held_source_uncertainties": 48,
+      "possible_existing_are_confirmed_duplicates": false,
+      "new_records_created_this_operation": 0,
+      "rationale": "El lanzamiento se limita a fichas claras ya revisadas sin extender alcance a coincidencias oidentidades dudosas."
+    },
+    {
+      "id": "artifacts_live_novdic_masterclass_launch_20261204_rutas_y_habilitacion_acotada",
+      "label": "341IDs disjuntos,341moviles y341identidades deruta exactos;341habilitados0retenidos",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.disjoint_contact_ids_and_native_route_sets_exact; $.native_enable_result",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "recipients": 341,
+      "unique_phones": 341,
+      "unique_recipient_ids": 341,
+      "disjoint_exact_contact_ids_routes": true,
+      "unique_native_route_identities": 341,
+      "native_enable_result": {
+        "processed": 341,
+        "enabled": 341,
+        "review": 0
+      },
+      "authorization_evidence": "329 new Masterclass rows with policy Sí;12 new Nov-Dic records backed by prior owner policy declaration and current explicit launch order. No invented individual consent column or contact date.",
+      "expiry_entered_in_native_control": "2026-12-06T08:00",
+      "expiry_note": "Native local datetime control; no individual UTC expiry requery captured in this task.",
+      "global_crm_renewal": false,
+      "revocations_or_optouts_redeemed": false,
+      "rationale": "Evidencia329Masterclass conpoliticaSi y12NovDic pordeclaracionprevia/ordenactual; no inventar columna individual,fechacontacto oUTC individual no consultado."
+    },
+    {
+      "id": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "label": "13activadas con341elegibles0excluidos; conjuntav2 reconoce plantilla aprobada sin cambiartexto oaudiencia",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.campaigns_activated; $.eligible_preflight; $.campaigns; $.joint_campaign_template_pin_updated_to_current_approved_version",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "campaigns_activated": 13,
+      "eligible_preflight": 341,
+      "excluded_preflight": 0,
+      "account": "WhatsApp · CBN",
+      "campaigns": [
+        {
+          "number": 1,
+          "program": "Cocina",
+          "recipients": 60,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "delivered": 7,
+            "read": 1,
+            "sent": 1,
+            "sending": 1,
+            "prepared": 50
+          }
+        },
+        {
+          "number": 2,
+          "program": "Repostería",
+          "recipients": 25,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 25
+          }
+        },
+        {
+          "number": 3,
+          "program": "Barismo y Bartender",
+          "recipients": 39,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 39
+          }
+        },
+        {
+          "number": 4,
+          "program": "Logística Portuaria y Marítima",
+          "recipients": 55,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 55
+          }
+        },
+        {
+          "number": 5,
+          "program": "Asistente Administrativo",
+          "recipients": 66,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 66
+          }
+        },
+        {
+          "number": 6,
+          "program": "Servicios Farmacéuticos",
+          "recipients": 41,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 41
+          }
+        },
+        {
+          "number": 7,
+          "program": "Centro de Idiomas",
+          "recipients": 37,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 37
+          }
+        },
+        {
+          "number": 8,
+          "program": "Electrónica y Energías Renovables",
+          "recipients": 2,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 2
+          }
+        },
+        {
+          "number": 9,
+          "program": "Enfermería",
+          "recipients": 2,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 2
+          }
+        },
+        {
+          "number": 10,
+          "program": "Salud Oral",
+          "recipients": 1,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 1
+          }
+        },
+        {
+          "number": 11,
+          "program": "Negocios del Sector Gastronómico",
+          "recipients": 1,
+          "observed_campaign_state": "En curso",
+          "version": 1,
+          "states": {
+            "prepared": 1
+          }
+        },
+        {
+          "number": 12,
+          "program": "Masterclass de Logística",
+          "recipients": 1,
+          "observed_campaign_state": "Completada",
+          "version": 1,
+          "states": {
+            "sent": 1
+          }
+        },
+        {
+          "number": 13,
+          "program": "Intereses combinados",
+          "recipients": 11,
+          "observed_campaign_state": "En curso",
+          "version": 2,
+          "states": {
+            "prepared": 11
+          }
+        }
+      ],
+      "joint_version": 2,
+      "joint_people": 11,
+      "joint_current_approved_pin_recognized": true,
+      "joint_text_or_audience_changed": false,
+      "other12_version": 1,
+      "native_campaign_states_observed": {
+        "En curso": 12,
+        "Completada": 1
+      },
+      "rationale": "Revalidar inmediatamente antesdeactivar yreconocer version aprobada actual enconjunta; no crear plantillas ni modificar intereses."
+    },
+    {
+      "id": "docs_adaptation_novdic_masterclass_launch_20261204_guardas_etapa_cadencia",
+      "label": "Guardas intactas,cadencia3000/24h30s ySeguimiento trasconfirmacion proveedor",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo revalidacion yactivacion",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "approved_templates": "Respectivas aprobadas/es/Marketing/Juan Pablo",
+      "filters": [
+        "Calificacion",
+        "Seguimiento"
+      ],
+      "guardrails": [
+        "autorizacion",
+        "Humano",
+        "bajas",
+        "avances",
+        "ruta",
+        "dedupe"
+      ],
+      "stage_after_provider_confirmation": "Seguimiento",
+      "concurrent_advisor_changes_protected": true,
+      "cadence_daily_max": 3000,
+      "cadence_seconds": 30,
+      "native_saved_password_reauthentication": true,
+      "second_auth_field_changed": false,
+      "authentication_factors_weakened": false,
+      "rationale": "Conservar exclusiones,limites yproteccion de cambios posteriores delasesor; segundo campo nativo conservado."
+    },
+    {
+      "id": "artifacts_live_novdic_masterclass_launch_20261204_instantanea_inicial_secuencial",
+      "label": "Instantanea inicial:11intentos10aceptados8entregados incl1leido,0respuestas,1sending330prepared y0errores",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.snapshot_started_at_utc; $.snapshot_ended_at_utc; $.recipient_states; $.provider_accepted",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "snapshot_kind": "Sequential native CSV exports; not simultaneous or final",
+      "snapshot_started_at_utc": "2026-12-04T14:57:48.111019+00:00",
+      "snapshot_ended_at_utc": "2026-12-04T14:59:09.994026+00:00",
+      "attempt_count": 11,
+      "max_attempts_per_recipient": 1,
+      "provider_accepted": 10,
+      "delivered_including_read": 8,
+      "read": 1,
+      "attributed_replies": 0,
+      "recipient_states": {
+        "delivered": 7,
+        "read": 1,
+        "sent": 2,
+        "sending": 1,
+        "prepared": 330
+      },
+      "errors": {},
+      "uncertain": 0,
+      "manual_retries": 0,
+      "fully_dispatched": false,
+      "workers_continue": true,
+      "rationale": "13CSV exportados secuencialmente no son censo simultaneo nicierre;330prepared y1sending conservan trabajo pendiente."
+    },
+    {
+      "id": "artifacts_live_novdic_masterclass_launch_20261204_timeout_de_lectura_sin_replay",
+      "label": "UnrefreshMasterclass agoto tiempo; conservado1sent previo yCSVposterior exitoso sin repetiractivacion oenvio",
+      "file_type": "concept",
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.report_read_timeout",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "report_read_timeout": "One Masterclass refresh timed out; displayed prior sent1 retained; subsequent native CSV export succeeded without repeating any send or activation.",
+      "previous_sent_retained": 1,
+      "subsequent_csv_export_succeeded": true,
+      "activation_replayed": false,
+      "send_or_uncertain_job_replayed": false,
+      "global_server_block_diagnosed": false,
+      "rationale": "Fallo deconsulta aislado no autoriza replay ni acredita bloqueo global delservidor."
+    },
+    {
+      "id": "docs_adaptation_novdic_masterclass_launch_20261204_limites_de_entrega_y_metricas",
+      "label": "MasterclassCompletada con1sent no acreditaentrega; aceptacion,entrega ylectura son distintas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafos deCSV yconsulta informe",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "masterclass_observed_state": "Completada",
+      "masterclass_recipient_state": "sent",
+      "masterclass_delivery_confirmed": false,
+      "not_final_dispatch": true,
+      "graphs_use_authentic_receipts": true,
+      "opens_visualizations_duplicated": false,
+      "clicks_measured": false,
+      "rationale": "No convertir etiquetaCompletada oestadoSent en entrega; no inventar clics,duplicar lecturas ni afirmar cierre del lote."
+    },
+    {
+      "id": "docs_adaptation_novdic_masterclass_launch_20261204_privacidad_y_alcance",
+      "label": "Agregados offline separados dememoriaCRM;sinapp,DDL,SIIE,modelos,precios o redeploy",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo final",
+      "source_url": null,
+      "captured_at": "2026-12-04T14:59:09.994026+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "nominals_routes_ids_csv_location": ".local (no leido)",
+      "previous_reports_preserved_as_historical": true,
+      "application_changes": false,
+      "ddl_seeds_services_models_prices_siie_changes": false,
+      "new_templates": false,
+      "emails_or_shutdowns": false,
+      "redeploy": false,
+      "graph_is_crm_memory": false,
+      "graph_is_final_delivery_evidence": false,
+      "acceptances_preserved": {
+        "P13": "initial",
+        "P19": "initial",
+        "P21": "initial",
+        "P22_technical": "3/5",
+        "P22_commercial": "0/5",
+        "P23": "0/9",
+        "P24": "0/6"
+      },
+      "rationale": "La operacion usa configuracion nativa autorizada; documentacion no sustituye recibos finales ni cambia aceptaciones historicas."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Evidencia agregada referenciada",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_masterclass_launch_20261204_autorizacion_y_exclusiones",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo inicial",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_rutas_y_habilitacion_acotada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.disjoint_contact_ids_and_native_route_sets_exact; $.native_enable_result",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.campaigns_activated; $.eligible_preflight; $.campaigns; $.joint_campaign_template_pin_updated_to_current_approved_version",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_masterclass_launch_20261204_guardas_etapa_cadencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo revalidacion yactivacion",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_instantanea_inicial_secuencial",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.snapshot_started_at_utc; $.snapshot_ended_at_utc; $.recipient_states; $.provider_accepted",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_documento",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_timeout_de_lectura_sin_replay",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "$.report_read_timeout",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_masterclass_launch_20261204_limites_de_entrega_y_metricas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafos deCSV yconsulta informe",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_documento",
+      "target": "docs_adaptation_novdic_masterclass_launch_20261204_privacidad_y_alcance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Parrafo final",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_autorizacion_y_exclusiones",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Orden actual para13campanas341claros",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_rutas_y_habilitacion_acotada",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "Habilitacion exacta antesdeactivar",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_guardas_etapa_cadencia",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Guardas ycadencia conservadas",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_campanas_y_conjunta_version_dos",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_instantanea_inicial_secuencial",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "Primeros CSVtrasactivacion",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_novdic_masterclass_launch_20261204_timeout_de_lectura_sin_replay",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_instantanea_inicial_secuencial",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "artifacts/live/novdic-masterclass-launch-20261204.json",
+      "source_location": "Exportacion posterior sinreplay",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_novdic_masterclass_launch_20261204_limites_de_entrega_y_metricas",
+      "target": "artifacts_live_novdic_masterclass_launch_20261204_instantanea_inicial_secuencial",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
+      "source_location": "Limites de interpretacion de instantanea",
+      "weight": 1.0,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md": 31,
+    "artifacts/live/novdic-masterclass-launch-20261204.json": 189
+  },
+  "source_sha256": {
+    "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md": "a4417392dcb7eee80e6e06ab33b39b050fcf97a4f1043b6de748bee1bb520513",
+    "artifacts/live/novdic-masterclass-launch-20261204.json": "e9fceb71b17102e7213d4c29f0364416557ff4c611ff5b0cead4a79b3dfba909"
+  },
+  "source_bytes": {
+    "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md": 4233,
+    "artifacts/live/novdic-masterclass-launch-20261204.json": 5250
+  }
+}
