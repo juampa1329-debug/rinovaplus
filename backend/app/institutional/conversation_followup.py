@@ -52,6 +52,7 @@ def signals(c, s, contact=None):
     # At most one latest authenticated input and one acknowledged output per
     # conversation; no scan of every message body and no model calls. Already
     # reviewed source messages and advanced cases are excluded before LIMIT.
+    after = "(mo.CreatedAt>mi.CreatedAt OR (mo.CreatedAt=mi.CreatedAt AND mo.Sequence>mi.Sequence))"
     values = db.rows(c,
         "SELECT TOP(24) p.ContactId,mi.MessageId AS IncomingId,mi.Body AS IncomingBody,mi.CreatedAt AS IncomingAt,"
         "mo.MessageId AS OutgoingId,mo.Body AS OutgoingBody,mo.CreatedAt AS OutgoingAt,mo.ReceiptState,mi.Sequence AS IncomingSequence,mo.Sequence AS OutgoingSequence,"
@@ -68,32 +69,42 @@ def signals(c, s, contact=None):
         "AND r.IdentityId=i.IdentityId AND r.ActorKind='external' "
         "WHERE m.ConversationId=i.ConversationId AND m.Direction='incoming' "
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage x WHERE x.InstitutionId=i.InstitutionId "
-        "AND x.MessageId=m.MessageId AND JSON_VALUE(x.Payload,'$.source')='wa_history_import') "
+        "AND x.MessageId=m.MessageId AND JSON_VALUE(x.Payload,'$.source') IN('wa_history_import','wa_history_in','wa_history_out')) "
         "ORDER BY m.Sequence DESC) mi "
-        "OUTER APPLY(SELECT TOP(1) m.MessageId,m.Body,m.CreatedAt,m.Sequence,q.State AS ReceiptState "
+        "OUTER APPLY(SELECT TOP(1) m.MessageId,m.Body,m.CreatedAt,m.Sequence,"
+        "CASE WHEN q.ExternalId IS NOT NULL THEN q.State ELSE 'accepted' END AS ReceiptState "
         "FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
         "AND r.InstitutionId=i.InstitutionId AND r.IdentityId=i.IdentityId "
-        "JOIN crm_channels2.SendJob q ON q.InstitutionId=r.InstitutionId AND q.QueueId=r.QueueId "
-        "WHERE m.ConversationId=i.ConversationId AND m.Direction='outgoing' AND q.ExternalId IS NOT NULL "
-        "AND q.State IN('accepted','sent','delivered','read') ORDER BY m.Sequence DESC) mo "
+        "LEFT JOIN crm_channels2.SendJob q ON q.InstitutionId=r.InstitutionId AND q.QueueId=r.QueueId "
+        "LEFT JOIN crm_channels2.ExternalMessage xm ON xm.InstitutionId=r.InstitutionId "
+        "AND xm.IntegrationId=r.IntegrationId AND xm.MessageId=m.MessageId "
+        "WHERE m.ConversationId=i.ConversationId AND m.Direction='outgoing' "
+        "AND ((q.ExternalId IS NOT NULL AND q.State IN('accepted','sent','delivered','read')) "
+        "OR (xm.ExternalId IS NOT NULL AND JSON_VALUE(xm.Payload,'$.meta_outgoing')='true' "
+        "AND JSON_VALUE(xm.Payload,'$.source') IN('meta_confirmed_outgoing','wa_app_echo','wa_history_out'))) "
+        "ORDER BY m.CreatedAt DESC,m.Sequence DESC) mo "
         "WHERE i.InstitutionId=? AND account.Channel='whatsapp' "
         + ("AND p.ContactId=? " if contact else "") +
         "AND p.Stage IN('Nuevo','Calificación','Seguimiento') "
         "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent')) "
         "AND mi.CreatedAt>=DATEADD(day,-30,SYSUTCDATETIME()) "
-        "AND ((mo.Sequence>mi.Sequence AND (mo.Body LIKE '%semestre%' OR mo.Body LIKE '%horas%' "
+        "AND ((" + after + " AND (mo.Body LIKE '%semestre%' OR mo.Body LIKE '%horas%' "
         "OR mo.Body LIKE '%cuota%' OR mo.Body LIKE '%abono%' OR mo.Body LIKE '%horario%' OR mo.Body LIKE '%financi%')) "
-        "OR ((mo.Sequence IS NULL OR mo.Sequence<mi.Sequence) AND (mi.Body LIKE '%informa%' OR mi.Body LIKE '%precio%' "
+        "OR ((mo.MessageId IS NULL OR NOT " + after + ") AND (mi.Body LIKE '%informa%' OR mi.Body LIKE '%precio%' "
         "OR mi.Body LIKE '%costo%' OR mi.Body LIKE '%cuanto%' OR mi.Body LIKE '%cuánto%' OR mi.Body LIKE '%horario%' "
         "OR mi.Body LIKE '%programa%' OR mi.Body LIKE '%curso%' OR mi.Body LIKE '%carrera%' OR mi.Body LIKE '%beca%'))) "
         "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.message_id')<>"
-        "CASE WHEN mo.Sequence>mi.Sequence THEN LOWER(CONVERT(varchar(36),mo.MessageId)) "
+        "CASE WHEN " + after + " THEN LOWER(CONVERT(varchar(36),mo.MessageId)) "
         "ELSE LOWER(CONVERT(varchar(36),mi.MessageId)) END) "
         "ORDER BY mi.CreatedAt DESC,i.IdentityId", db.institution(s), *((contact,) if contact else ()))
     result = []
     seen = set()
     for row in values:
-        answered = row.get("OutgoingSequence") is not None and row["OutgoingSequence"] > row["IncomingSequence"]
+        answered = row.get("OutgoingAt") is not None and (
+            row["OutgoingAt"] > row["IncomingAt"] or (
+                row["OutgoingAt"] == row["IncomingAt"] and row["OutgoingSequence"] > row["IncomingSequence"]
+            )
+        )
         state = classify(row["IncomingBody"], row.get("OutgoingBody"), answered)
         key = db.uid(str(row["ContactId"]))
         if not state or key in seen:

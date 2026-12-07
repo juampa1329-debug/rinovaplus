@@ -51,6 +51,11 @@ def test_conversation_query_is_bounded_native_and_requires_acknowledged_outgoing
     assert "TOP(24)" in sql and "ActorKind='external'" in sql
     assert "account.Channel='whatsapp'" in sql and "i.Channel" not in sql
     assert "q.ExternalId IS NOT NULL" in sql and "'accepted','sent','delivered','read'" in sql
+    assert "xm.ExternalId IS NOT NULL" in sql and "'$.meta_outgoing'" in sql
+    assert "'meta_confirmed_outgoing','wa_app_echo','wa_history_out'" in sql
+    assert "ORDER BY m.CreatedAt DESC,m.Sequence DESC" in sql
+    assert "mo.CreatedAt>mi.CreatedAt" in sql
+    assert "'wa_history_import','wa_history_in','wa_history_out'" in sql
     converted = postgres_sql(sql, layout()["tables"])
     assert "LATERAL" in converted.upper() and "LIMIT 24" in converted.upper()
     from pglast import parse_sql
@@ -87,3 +92,20 @@ def test_history_review_pages_identities_before_opening_any_message_history(monk
     parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
     with pytest.raises(ValueError, match="contact_required"):
         f.signals(None, None)
+
+
+@pytest.mark.parametrize("outgoing_later,expected", [(False, "information_requested"), (True, None)])
+def test_import_order_does_not_override_real_human_reply_time(monkeypatch, outgoing_later, expected):
+    from datetime import datetime, timedelta, timezone
+    from uuid import uuid4
+    incoming_at = datetime(2026, 12, 7, 12, tzinfo=timezone.utc)
+    contact = str(uuid4())
+    row = dict(ContactId=contact, IncomingId=str(uuid4()), IncomingBody="Quiero información",
+               IncomingAt=incoming_at, IncomingSequence=10, OutgoingId=str(uuid4()),
+               OutgoingBody="Un asesor ya atendió tu consulta por este chat.",
+               OutgoingAt=incoming_at+timedelta(minutes=1 if outgoing_later else -1),
+               OutgoingSequence=99, ReceiptState="accepted", ConversationId=str(uuid4()))
+    monkeypatch.setattr(f.db, "institution", lambda s: "institution")
+    monkeypatch.setattr(f.db, "rows", lambda *args: [row])
+    result = f.signals(None, None, contact)
+    assert (result[0]["state"] if result else None) == expected
