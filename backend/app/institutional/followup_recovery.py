@@ -243,16 +243,22 @@ def register(s, body):
         if prior is not None:
             return prior
         available = targets(c, s, scope.target)
-        values, duplicates = [], 0
+        values, duplicates, held = [], 0, []
         from app.institutional.campaigns import event, key
         existing = db.rows(c, "SELECT Document FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'fr-%' "
                            "AND JSON_VALUE(Document,'$.cohort')=?", db.institution(s),scope.cohort)
         if sum(len(json.loads(v["Document"])["items"]) for v in existing) + len(body.items) > 672:
             raise HTTPException(409,"recovery_cohort_limit")
         for chosen in body.items:
-            value, _, _ = plan(c, s, scope, chosen["identity_id"], available)
-            if not hmac.compare_digest(signature(s, value), chosen["signature"]):
-                raise HTTPException(409, "recovery_preview_changed")
+            try:
+                value, _, _ = plan(c, s, scope, chosen["identity_id"], available)
+                if not hmac.compare_digest(signature(s, value), chosen["signature"]):
+                    raise HTTPException(409, "recovery_preview_changed")
+            except HTTPException as exc:
+                if exc.status_code>=500:
+                    raise
+                held.append(dict(identity_id=chosen["identity_id"],reason=str(exc.detail)))
+                continue
             dedupe = key(PURPOSE, scope.cohort, scope.target, value["canonical_contact"])
             if db.one(c, "SELECT EventId FROM crm_campaign8.Event WHERE InstitutionId=? AND SourceKey=?", db.institution(s), dedupe):
                 duplicates += 1
@@ -263,12 +269,13 @@ def register(s, body):
         section = PREFIX + UUID(body.operation_id).hex
         document = dict(state="pending" if values else "complete", cohort=scope.cohort, target=scope.target,
                         expires=scope.expires.isoformat(), evidence=body.evidence, items=values, index=0, outcomes=[],
+                        registration_held=held,
                         approval=dict(ActorId=str(actor["UserId"]),ActorSessionId=str(actor["SessionId"]),ActorAuthVersion=actor["AuthVersion"]))
         c.execute("INSERT crm_access.Setting(InstitutionId,Section,Document,Revision,UpdatedAt,UpdatedBy) "
                   "VALUES(?,?,?,1,SYSUTCDATETIME(),?)", db.institution(s),section,json.dumps(document),actor["UserId"])
         c.execute("INSERT crm_access.SettingHistory(InstitutionId,Section,Revision,Document,RecordedAt,ActorId) "
                   "VALUES(?,?,1,?,SYSUTCDATETIME(),?)",db.institution(s),section,json.dumps(document),actor["UserId"])
-        result = dict(section=section, scheduled=len(values), duplicates=duplicates, consents_created=0, messages_created=0)
+        result = dict(section=section, scheduled=len(values), duplicates=duplicates, held=len(held), consents_created=0, messages_created=0)
         db.record_operation(c, s, actor["UserId"], body.operation_id, PURPOSE, scope.cohort, digest, result)
         db.audit(c, s, actor["UserId"], PURPOSE, scope.cohort, count=len(values), reason="owner_reviewed_expired_followup_recovery")
         return result
@@ -398,6 +405,9 @@ def install(app, s):
                 doc=json.loads(row["Document"])
                 result["scheduled"]+=len(doc["items"])
                 result["pending"]+=len(doc["items"])-doc["index"]
+                for item in doc.get("registration_held",[]):
+                    result["held"]+=1
+                    result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1
                 for item in doc["outcomes"]:
                     result[item["outcome"]]+=1
                     if item["reason"]:result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1

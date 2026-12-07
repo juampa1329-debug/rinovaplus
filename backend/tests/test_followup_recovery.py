@@ -114,7 +114,8 @@ def test_original_persisted_schedule_is_used_without_fabricating_contact_date(st
     with pytest.raises(HTTPException):f.closure_due(dict(Context="{}",StepIndex=step),[])
 
 
-def test_registration_is_idempotent_and_never_grants_or_dispatches(case,monkeypatch):
+@pytest.mark.parametrize("changed",[False,True])
+def test_registration_is_idempotent_and_never_grants_or_dispatches(case,monkeypatch,changed):
     cursor=Mock();cursor.rowcount=1
     monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
     monkeypatch.setattr(f,"authorize",lambda *a,**kw:dict(UserId="owner",SessionId="session",AuthVersion=1))
@@ -125,8 +126,13 @@ def test_registration_is_idempotent_and_never_grants_or_dispatches(case,monkeypa
     monkeypatch.setattr(f,"targets",lambda *_:[case.dst])
     body=f.Register(operation_id=str(uuid4()),target=case.target,cohort=case.scope.cohort,cutoff=case.scope.cutoff.isoformat(),
                     expires=case.scope.expires.isoformat(),evidence="Autorización del titular y políticas",items=[dict(identity_id=case.identity,signature="a"*64)],confirmed=True)
+    if changed:
+        body.items.append(dict(identity_id=str(uuid4()),signature="b"*64))
     result=f.register(None,body)
     assert result["scheduled"]==1 and result["consents_created"]==result["messages_created"]==0
+    assert result["held"]==int(changed)
+    document=json.loads(next(v.args[3] for v in cursor.execute.call_args_list if v.args[0].startswith("INSERT crm_access.Setting(")))
+    assert len(document["items"])==1 and len(document["registration_held"])==int(changed)
     assert all("Consent" not in v.args[0] and "Enrollment" not in v.args[0] for v in cursor.execute.call_args_list)
     for v in cursor.execute.call_args_list:case.validate(v.args[0],v.args[1:])
     previous=cursor.execute.call_count

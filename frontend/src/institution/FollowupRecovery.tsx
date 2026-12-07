@@ -35,6 +35,39 @@ type Status = {
   held: number;
   reasons: Record<string, number>;
 };
+const reasons: Record<string, string> = {
+  recovery_original_version_changed: "La secuencia original cambió de versión",
+  recovery_unique_execution_required:
+    "El último envío no corresponde a una única ejecución verificable",
+  recovery_original_context_changed:
+    "La ficha cambió desde el inicio del seguimiento",
+  recovery_closure_not_due: "Aún no cumple el plazo original del cierre",
+  recovery_progress_excluded:
+    "Tiene un avance o una respuesta positiva por revisar",
+  recovery_student_excluded: "Corresponde a un trámite de estudiante",
+  recovery_deleted_profile_excluded: "La ficha está retirada",
+  recovery_scope_changed:
+    "La ejecución cambió o queda fuera del corte revisado",
+  recovery_existing_execution: "Ya tiene otra ejecución abierta",
+  recovery_delivery_review_required:
+    "Hay un envío pendiente, incierto o sin recibo verificable",
+  recovery_closure_already_prepared:
+    "El cierre ya tiene una preparación o envío registrado",
+  recovery_expired_grant_required:
+    "No tiene una habilitación vencida recuperable o tiene una baja",
+  recovery_sibling_activity_review_required:
+    "Hay actividad posterior o atención en otra conversación vinculada",
+  recovery_unique_approved_flow_required:
+    "El programa requiere revisar su flujo Meta correspondiente",
+  recovery_original_schedule_required:
+    "No se pudo comprobar la fecha original del siguiente paso",
+  recovery_preview_changed: "La ficha cambió después de revisarla",
+  campaign_response_received: "La persona ya respondió",
+  human_control: "La conversación está en atención humana",
+  no_contact: "La persona pidió no recibir mensajes",
+};
+const reasonLabel = (reason: string) =>
+  reasons[reason] || "Requiere revisión individual";
 
 export function FollowupRecovery({
   target,
@@ -208,8 +241,8 @@ export function FollowupRecovery({
       </Button>
       <p role="status">
         Revisadas: {checked.length} · Aptas: {items.length} · Retenidas:{" "}
-        {Object.values(held).reduce((a, b) => a + b, 0)} · Registradas:{" "}
-        {registered.length}
+        {Object.values(held).reduce((a, b) => a + b, 0)} · Procesadas para
+        registro: {registered.length}
       </p>
       {!!items.length && (
         <>
@@ -304,7 +337,7 @@ export function FollowupRecovery({
           <summary>Motivos retenidos en la revisión</summary>
           {Object.entries(held).map(([reason, count]) => (
             <p key={reason}>
-              {reason}: {count}
+              {reasonLabel(reason)}: {count}
             </p>
           ))}
         </details>
@@ -321,7 +354,7 @@ export function FollowupRecovery({
           {status.held}. Reanudado no significa enviado ni entregado.
           {Object.entries(status.reasons).map(([reason, count]) => (
             <p key={reason}>
-              {reason}: {count}
+              {reasonLabel(reason)}: {count}
             </p>
           ))}
         </Notice>
