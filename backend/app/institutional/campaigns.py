@@ -498,6 +498,7 @@ def snapshot(p):
 
 
 def render_crm(doc, p, name):
+    from app.institutional.broadcast_variables import first_name
     source = dict(
         Name=p.get("Name", ""),
         CustomValues=p.get("CustomValues", "{}"),
@@ -509,7 +510,7 @@ def render_crm(doc, p, name):
     )
     values = {
         "customer_name": source["Name"],
-        "customer_first_name": source["Name"].split(" ")[0],
+        "customer_first_name": first_name(source["Name"]),
         "customer_email": json.loads(source["CustomValues"]).get("email", ""),
         "customer_city": source["City"],
         "customer_phone": source["Phone"],

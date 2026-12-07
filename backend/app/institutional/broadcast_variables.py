@@ -15,6 +15,16 @@ STANDARD = [
 ]
 
 
+def first_name(value):
+    """A route, placeholder or username is never a person's first name."""
+    from app.institutional.sales_contact import display_name
+    raw = str(value or "").strip()
+    name = display_name(raw)
+    if not name or raw.startswith("@") or any(ch.isdigit() for ch in raw):
+        return "¿cómo estás?"
+    return name.split()[0]
+
+
 def catalog(fields):
     return [
         {"token": key, "label": label, "source": key, "example": example}

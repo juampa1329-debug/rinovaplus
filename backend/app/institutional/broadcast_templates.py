@@ -327,13 +327,14 @@ def display_parts(definition, snapshot):
 
 
 def parameters(template, document, person, campaign_name, *, allowed_custom_fields=()):
+    from app.institutional.broadcast_variables import first_name
     definition = json.loads(template["Definition"])
     bindings = document.get("variables", {})
     used = set()
     body_preview = ""
     values = {
         "customer_name": person["Name"],
-        "customer_first_name": person["Name"].split(" ")[0],
+        "customer_first_name": first_name(person["Name"]),
         "customer_email": json.loads(person["CustomValues"]).get("email", ""),
         "customer_city": person["City"],
         "customer_phone": person["Phone"],

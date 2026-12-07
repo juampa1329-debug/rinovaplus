@@ -20,7 +20,10 @@ def test_review_is_paginated_institution_scoped_and_exposes_no_raw_payload(monke
         assert sql.count("?")==len(args)
         assert "e.InstitutionId=?" in sql and "identity_conflict" in sql
         assert args[-1]==25
-        parse_sql(postgres_sql(sql,layout()["tables"]).replace("%s","NULL"))
+        translated=postgres_sql(sql,layout()["tables"])
+        assert '(ProviderName COLLATE "default") ILIKE' in translated
+        assert '(DisplayName COLLATE "default") ILIKE' in translated
+        parse_sql(translated.replace("%s","NULL"))
         return [value]*26
     monkeypatch.setattr(review.db,"rows",read)
     monkeypatch.setattr(review.db,"institution",lambda _:"inst")

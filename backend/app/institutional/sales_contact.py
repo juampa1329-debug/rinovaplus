@@ -51,7 +51,7 @@ def contact(c, conversation):
 
 def display_name(value):
     name = " ".join("".join(ch for ch in str(value or "") if unicodedata.category(ch)[0] in {"L", "M"} or ch in " '-").split())[:100]
-    if not name or re.search(r"contacto|dm sender|facebook user|instagram user|usuario de|whatsapp|sin nombre", name, re.I):
+    if not any(ch.isalpha() for ch in name) or re.search(r"contacto|dm sender|facebook user|instagram user|usuario de|whatsapp|sin nombre|no tiene nombre", name, re.I):
         return None
     return name
 

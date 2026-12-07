@@ -45,6 +45,17 @@ def test_new_interest_preserves_existing_imported_program(monkeypatch):
     assert cursor.execute.call_args_list[0].args[1]=="Logística | Aduanas"
 
 
+@pytest.mark.parametrize("name",["NO TIENE NOMBRE","WhatsApp +573001234567","573001234567","@usuario","😜","..."])
+def test_campaign_greeting_uses_a_human_salutation_for_unnamed_routes(name):
+    from app.institutional.broadcast_variables import first_name
+    assert first_name(name)=="¿cómo estás?"
+
+
+def test_campaign_greeting_preserves_a_real_first_name():
+    from app.institutional.broadcast_variables import first_name
+    assert first_name("María Andrea 🌺")=="María"
+
+
 def test_name_projection_has_provenance_and_does_not_invalidate_its_own_context(monkeypatch):
     conversation, contact, incoming = [str(uuid4()) for _ in range(3)]
     person = {"ContactId":contact,"Name":"Contacto de WhatsApp","City":"","Schedule":"","Interests":""}

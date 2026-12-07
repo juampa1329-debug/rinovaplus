@@ -11,13 +11,14 @@ from app.institutional.store import transaction
 
 def listing(c, s, query="", offset=0):
     pattern = "%" + query.strip().lower().replace("[", "[[]").replace("%", "[%]").replace("_", "[_]") + "%"
-    values = db.rows(c, "SELECT e.EventId,e.IntegrationId,e.ApplicationId,e.Kind,e.Status,e.LastErrorCode,"
-                     "e.Payload,e.CreatedAt,e.RowVersion,i.DisplayName FROM crm_channels2.WebhookEvent e "
+    values = db.rows(c, "WITH base AS (SELECT e.EventId,e.IntegrationId,e.ApplicationId,e.Kind,e.Status,e.LastErrorCode,"
+                     "e.Payload,e.CreatedAt,e.RowVersion,i.DisplayName,JSON_VALUE(e.Payload,'$.contact_name') AS ProviderName "
+                     "FROM crm_channels2.WebhookEvent e "
                      "JOIN crm_channels2.Integration i ON i.InstitutionId=e.InstitutionId AND i.IntegrationId=e.IntegrationId "
                      "WHERE e.InstitutionId=? AND i.Channel='whatsapp' AND e.Status IN('quarantined','failed') "
-                     "AND e.LastErrorCode='provider_whatsapp_identity_conflict' "
-                     "AND (?='' OR LOWER(COALESCE(JSON_VALUE(e.Payload,'$.contact_name'),'')) LIKE ? "
-                     "OR LOWER(i.DisplayName) LIKE ?) ORDER BY e.CreatedAt DESC,e.EventId "
+                     "AND e.LastErrorCode='provider_whatsapp_identity_conflict') "
+                     "SELECT * FROM base WHERE (?='' OR ProviderName LIKE ? "
+                     "OR DisplayName LIKE ?) ORDER BY CreatedAt DESC,EventId "
                      "OFFSET ? ROWS FETCH NEXT 26 ROWS ONLY", db.institution(s), query.strip(), pattern, pattern, offset)
     result = []
     for row in values[:25]:
