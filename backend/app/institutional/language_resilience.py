@@ -264,6 +264,13 @@ def timeout_recovery_allowed(error, provider, body, saved):
                for content in body["contents"])
 
 
+def rejection_wait(error):
+    value = getattr(error, "retry_after", None)
+    if type(value) not in {int, float} or value < 0:
+        return None
+    return min(86401, math.ceil(value)) if math.isfinite(value) else 86401
+
+
 async def execute(primary, provider, model, body, saved, guard, reserve, trace, *, gateway=None):
     """One complete answer; tracing excludes prompt, secrets and customer data."""
     gateway = gateway or ProviderGateway(saved["keys"])
@@ -338,6 +345,7 @@ async def execute(primary, provider, model, body, saved, guard, reserve, trace, 
     except AiError as error:
         timeout_recovery = timeout_recovery_allowed(error, provider, body, saved)
         attempts.append({"provider": provider, "model": model, "state": "uncertain" if timeout_recovery else "failed", "code": error.code, "upstream_status": error.upstream_status, "role": "primary",
+                         "retry_after_seconds": rejection_wait(error),
                          **({"consumption_may_be_billed": True, "reservation_retained": True} if timeout_recovery else {})})
         preflight_rejected = error.code.startswith("language_backup_") and error.status == 409
         if not can_failover(error, credential_fallback=True) and not timeout_recovery and not preflight_rejected and not completed_invalid(error):
@@ -363,7 +371,8 @@ async def execute(primary, provider, model, body, saved, guard, reserve, trace, 
                     trace.update(provider=pair[0], model=pair[1], fallback_used=True)
                     return result
                 except AiError as error:
-                    attempt.update(state="failed", code=error.code, upstream_status=error.upstream_status)
+                    attempt.update(state="failed", code=error.code, upstream_status=error.upstream_status,
+                                   retry_after_seconds=rejection_wait(error))
                     # Catalog/capability checks have not performed inference.
                     if not (error.code.startswith("language_backup_") and error.status == 409) and not can_failover(error, credential_fallback=True) and not completed_invalid(error):
                         raise

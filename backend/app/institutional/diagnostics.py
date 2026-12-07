@@ -11,7 +11,7 @@ from app.institutional.store import transaction
 def projection(value):
     """Only explicitly selected telemetry crosses the administrative boundary."""
     data = json.loads(value or "{}")
-    trace = data.get("language_execution") or {}
+    trace = data.get("language_execution") or (data.get("language_retry_history") or [{}])[-1]
     from app.modules.channels.providers import safe_error_details
     from app.institutional.siie_preicfes_log import CODES
     social = data.get("social_decision") or {}
@@ -21,6 +21,9 @@ def projection(value):
             "social_intent": social.get("intent") if social.get("intent") in {"information", "support", "question", "complaint", "other"} else "",
             "social_delivery": social.get("delivery") if social.get("delivery") in {"private", "public", "review"} else "",
             "fallback_used": trace.get("fallback_used") is True,
+            "language_retry_count": min(2, max(0, data.get("language_retry_count", 0))) if type(data.get("language_retry_count", 0)) is int else 0,
+            "language_retry_wait_seconds": data.get("language_retry_wait_seconds") if type(data.get("language_retry_wait_seconds")) is int and 60 <= data["language_retry_wait_seconds"] <= 86400 else None,
+            "language_attention_task_created": isinstance(data.get("language_attention_task"), str) and len(data["language_attention_task"]) == 36,
             "context_changes": data.get("dispatch_context_changes", [])[:30],
             "context_replans": min(3, max(0, data.get("context_replans", 0))) if type(data.get("context_replans", 0)) is int else 0,
             "context_recovery_scheduled": isinstance(data.get("recovery_operation"), str) and len(data["recovery_operation"]) == 36,

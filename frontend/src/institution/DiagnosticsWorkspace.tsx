@@ -70,6 +70,9 @@ type Entry = {
   context_changes?: string[];
   context_replans?: number;
   context_recovery_scheduled?: boolean;
+  language_retry_count?: number;
+  language_retry_wait_seconds?: number | null;
+  language_attention_task_created?: boolean;
   uncertain_continuation_count?: number;
   uncertain_echo_parts_skipped?: number;
   own_projection_context_refreshed?: boolean;
@@ -356,6 +359,16 @@ export function DiagnosticsWorkspace() {
                       Se puso un nuevo turno en cola para reconstruir el
                       contexto. Su envío se verifica por separado.
                     </p>
+                  )}
+                  {!!item.language_retry_count && (
+                    <p>
+                      Recuperación de IA: {item.language_retry_count} de 2.
+                      {item.code === "language_retry_wait" && ` Próximo intento tras ${item.language_retry_wait_seconds} segundos, sujeto al estado actual del chat.`}
+                      {" "}No repite mensajes enviados ni operaciones de pago.
+                    </p>
+                  )}
+                  {item.language_attention_task_created && (
+                    <p>Se creó una tarea prioritaria para responder la consulta pendiente tras fallar la recuperación de IA.</p>
                   )}
                   {!!item.uncertain_continuation_count && (
                     <p>

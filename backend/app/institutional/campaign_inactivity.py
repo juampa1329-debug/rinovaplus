@@ -36,7 +36,7 @@ def program_clause():
 
 def project_program(c, s, doc, p):
     """Ephemeral routing projection; never writes a CRM/academic binding."""
-    if not campaign_origin(doc) or p.get("ProgramId") is not None or not p.get("Interests"):
+    if not doc.get("followup_only") or p.get("ProgramId") is not None or not p.get("Interests"):
         return
     from app.institutional.broadcast_audience import normalized
     declared = normalized(p["Interests"])
@@ -44,7 +44,7 @@ def project_program(c, s, doc, p):
     matching = [v for v in values if declared in {normalized(label) for label in labels(v)}]
     names = {normalized(v["Name"]) for v in matching}
     allowed = set(doc.get("entry_conditions", {}).get("program_ids", []))
-    chosen = [v for v in matching if v["ProgramId"] in allowed]
+    chosen = [v for v in matching if not allowed or v["ProgramId"] in allowed]
     if len(names) == 1 and chosen:
         p["ProgramId"] = min(v["ProgramId"] for v in chosen)
         p["Program"] = chosen[0]["Name"]
@@ -194,11 +194,13 @@ def frontier(c, s, doc, after=None):
     )
     for key, positive in (("program_ids", True), ("excluded_program_ids", False)):
         if conditions.get(key):
-            if positive and campaign_origin(doc):
+            if positive and doc.get("followup_only"):
                 sql += "AND " + program_clause()
                 args.extend(program_args(c, s, conditions[key]))
             else:
-                sql += "AND p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?)) "
+                sql += "AND " + ("(" if not positive and doc.get("followup_only") else "")
+                sql += "p.ProgramId " + ("IN" if positive else "NOT IN") + "(SELECT TRY_CONVERT(int,value) FROM OPENJSON(?))"
+                sql += " OR p.ProgramId IS NULL) " if not positive and doc.get("followup_only") else " "
                 args.append(json.dumps(conditions[key]))
     if campaign_origin(doc):
         # Do not spend one worker round per historical expired/handed-off job.

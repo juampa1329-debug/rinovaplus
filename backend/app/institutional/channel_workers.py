@@ -141,8 +141,9 @@ class Workers:
         from app.institutional.comment_automation import Worker as CommentWorker
         from app.institutional.whatsapp_gemini import Worker
         from app.institutional.phone_handoff import Worker as HandoffWorker
+        from app.institutional.reply_rate_recovery import Worker as RateRecoveryWorker
 
-        workers = (Worker(self.settings), CommentWorker(self.settings), HandoffWorker(self.settings))
+        workers = (Worker(self.settings), CommentWorker(self.settings), HandoffWorker(self.settings), RateRecoveryWorker(self.settings))
         while not self.stop_event.is_set():
             delay = 3
             for worker in workers:

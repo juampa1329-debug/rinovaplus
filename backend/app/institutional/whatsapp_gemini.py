@@ -899,7 +899,7 @@ class Worker:
                 finance_active = False
         except AiError as error:
             known_response = error.code in {"language_reply_truncated", "language_reply_incomplete",
-                "language_reply_invalid_contract", "language_backup_invalid_response"}
+                "language_reply_invalid_contract", "language_backup_invalid_response"} or error.upstream_status in {429, 503}
             state, code = ("uncertain" if error.status >= 500 and not known_response else "failed"), error.code
         except HTTPException as error:
             state, code = "abandoned", error.detail
@@ -958,6 +958,11 @@ class Worker:
                 state, code = "failed", error.detail
         with transaction(settings, True, anonymous=True) as c, selection_reads(c):
             if state != "confirmed":
+                from app.institutional.reply_rate_recovery import defer, attention
+                if not generated and not finance_active and defer(c, settings, operation, integration, data, lease=lease):
+                    return True
+                if code in {"provider_rate_limited", "provider_temporary_failure"}:
+                    attention(c, settings, operation, data)
                 if finish(c, settings, operation, state, code, data, lease):
                     from app.institutional.context_recovery import replan
 

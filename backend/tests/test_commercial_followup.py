@@ -20,7 +20,7 @@ from app.institutional.cbn_profile import PREICFES_REGISTRATION_URL, REGISTRATIO
         ("¿Cómo puedo pagar?", "payment_requested"),
         ("Compárteme los datos de pago", "payment_requested"),
         ("¿A qué cuenta consignar?", "payment_requested"),
-        ("Ya pagué", None),
+        ("Ya pagué", "payment_reported"),
         ("No quiero datos de pago", None),
         ("Que duración y formas de pago tiene cada programa?", None),
         ("Costos y métodos de pago?", None),
@@ -270,12 +270,12 @@ def test_incoming_opt_out_cancels_only_own_pending_tasks_without_new_messages(
     monkeypatch.setattr(contact_preference, "blocked", lambda *a: True)
     monkeypatch.setattr(f.db, "institution", lambda s: "institution")
     f.observe(C(), SimpleNamespace(postgres_deployment=True), contact)
-    assert len(queries) == len(f.CASES) + 1
+    assert len(queries) == len(f.CASES) + len(f.BASELINE) + 1
     assert all(
         "Status='pending'" in sql and sql.startswith("UPDATE crm_workspace.Task")
         for sql, args in queries
     )
-    assert len({args[1] for sql, args in queries}) == len(f.CASES) + 1
+    assert len({args[1] for sql, args in queries}) == len(f.CASES) + len(f.BASELINE) + 1
 
 
 def test_history_search_uses_portable_case_insensitive_collation(monkeypatch):

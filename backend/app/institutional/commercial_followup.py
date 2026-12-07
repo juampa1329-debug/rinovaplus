@@ -39,7 +39,16 @@ CASES = {
         "Compartir los medios oficiales de pago y verificar el siguiente paso con Admisiones",
     ),
 }
+CASES["payment_reported"] = (
+    "Pago informado · pendiente de verificación",
+    "Verificar el pago informado y responder la consulta con Admisiones",
+)
+BASELINE = {
+    "information_requested": ("Consulta recibida · pendiente de respuesta", "Responder la consulta recibida antes de enviar recordatorios"),
+    "information_sent": ("Información compartida · seguimiento de conversación", "Revisar respuesta e interés después de la información compartida"),
+}
 RANK = {key: i for i, key in enumerate(CASES, 1)}
+RANK.update(information_requested=-1, information_sent=0)
 ADVANCED = {
     "inscripcion",
     "matriculado",
@@ -52,6 +61,7 @@ POLICY = (
     "el formulario, pregunta por ese trámite y ofrece ayuda; "
     "si declara haberlo completado, pide "
     "verificación a Admisiones; si solicita datos de pago, acompaña ese trámite "
+    "y si declara haber pagado, registra sólo su declaración para verificarla; "
     "sin recordarle llenar el formulario. No reinicies una presentación "
     "o promoción general ni vuelvas a pedir "
     "datos ya aportados. Estos estados comerciales no "
@@ -94,6 +104,10 @@ def classification(text, direction, *, accepted=False, previous=""):
         r"\b(no|nunca|todavia no|aun no|no he)\b", value
     ):
         return None
+    if not any(ch in str(text) for ch in "?¿") and re.search(
+        r"\b(?:ya\s+(?:pague|abone|consigne|transferi)|he\s+(?:pagado|abonado|consignado|transferido))\b", value
+    ):
+        return "payment_reported"
     if re.search(
         r"\b(?:datos|cuenta|numero de cuenta|link|enlace)\b"
         r".{0,40}\b(?:pago|pagar|abonar|transferir|consignar)\b|"
@@ -205,10 +219,10 @@ def signals(c, s, contact=None):
         "aprovecharlo') "
         "OR m.Body LIKE '%inscri%' OR m.Body LIKE '%formulario%' "
         "OR m.Body LIKE '%me interesa%' OR m.Body "
-        "LIKE '%quiero estudiar%' OR m.Body LIKE '%pago%' "
+        "LIKE '%quiero estudiar%' OR m.Body LIKE '%pago%' OR m.Body LIKE '%pagu%' "
         "OR m.Body LIKE '%pagar%' OR m.Body LIKE '%cuenta%' "
         "OR m.Body LIKE '%abonar%' OR m.Body LIKE '%transferir%' "
-        "OR m.Body LIKE '%consignar%' OR m.Body LIKE '%llene%' "
+        "OR m.Body LIKE '%consign%' OR m.Body LIKE '%abone%' OR m.Body LIKE '%aboné%' OR m.Body LIKE '%transfer%' OR m.Body LIKE '%llene%' "
         "OR m.Body LIKE '%llené%' OR m.Body LIKE '%diligenci%' "
         "OR m.Body LIKE '%complet%' OR m.Body LIKE '%termine%' "
         "OR m.Body LIKE '%terminé%' OR m.Body LIKE '%envie%' "
@@ -291,7 +305,7 @@ def plan(c, s, contact, found):
     p = person(c, s, contact)
     saved, revision = read(c, s, contact)
     existing = saved.get("state")
-    if RANK.get(existing, 0) > RANK.get(found["state"], 0):
+    if RANK.get(existing, -2) > RANK.get(found["state"], 0):
         return None
     if saved.get("message_id") == found["message_id"]:
         return None
@@ -311,11 +325,11 @@ def plan(c, s, contact, found):
         "held": held,
         "no_contact": denied,
         "suppressed": suppressed,
-        "label": CASES.get(
+        "label": {**BASELINE, **CASES}.get(
             found["state"],
             ("Respuesta positiva por aclarar", "Revisar a qué respondió que sí"),
         )[0],
-        "next_action": CASES.get(
+        "next_action": {**BASELINE, **CASES}.get(
             found["state"], ("", "Revisar a qué respondió que sí")
         )[1],
         **found,
@@ -391,17 +405,20 @@ def commit(c, s, item, actor=None):
     from app.modules.crm_configuration.application.service import read_configuration
 
     config, _ = read_configuration(c, foundation=True)
-    valid_stage = any(v.active and v.label == "Seguimiento" for v in config.stages)
+    target_stage = "Calificación" if item["state"] == "information_requested" else "Seguimiento"
+    valid_stage = any(v.active and v.label == target_stage for v in config.stages)
     if (
         valid_stage
         and not item["held"]
         and not manual
+        and item["stage"] != target_stage
         and normalized(item["stage"]) in {"nuevo", "calificacion"}
     ):
         changed = (
             c.execute(
-                "UPDATE crm.Contact SET Stage='Seguimiento',UpdatedAt=SYSUTCDATETIME() "
+                "UPDATE crm.Contact SET Stage=?,UpdatedAt=SYSUTCDATETIME() "
                 "WHERE ContactId=? AND Stage=?",
+                target_stage,
                 contact,
                 item["stage"],
             ).rowcount
@@ -417,15 +434,18 @@ def commit(c, s, item, actor=None):
         c.execute(
             "INSERT crm_workspace.Task(TaskId,InstitutionId,Conversatio"
             "nId,UserId,Title,Status,Priority,DueAt) "
-            "VALUES(?,?,?,NULL,?,'pending','normal',?)",
+            "VALUES(?,?,?,NULL,?,'pending',?,?)",
             task,
             db.institution(s),
             item["conversation_id"],
             item["next_action"][:120],
-            datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=24),
+            "high" if item["state"] in {"payment_reported", "information_requested"} else "normal",
+            (datetime.fromisoformat(item["observed_at"].replace("Z", "+00:00")).replace(tzinfo=None)
+             + timedelta(hours=0 if item["state"] == "information_requested" else 8)) if item["state"] in BASELINE
+            else datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=0 if item["state"] == "payment_reported" else 24),
         )
-    for earlier in CASES:
-        if RANK[earlier] < RANK.get(item["state"], 0):
+    for earlier in {**BASELINE, **CASES}:
+        if not item["held"] and RANK[earlier] < RANK.get(item["state"], 0):
             c.execute(
                 "UPDATE crm_workspace.Task SET "
                 "Status='cancelled',UpdatedAt=SYSUTCDATETIME() "
@@ -453,7 +473,7 @@ def observe(c, s, contact):
     from app.institutional.siie_classification import blocked as registered
 
     if blocked(c, s, contact) or registered(c, s, contact):
-        for state in [*CASES, "review_positive"]:
+        for state in [*BASELINE, *CASES, "review_positive"]:
             c.execute(
                 "UPDATE crm_workspace.Task SET Status='cancelled',"
                 "UpdatedAt=SYSUTCDATETIME() WHERE InstitutionId=? "
@@ -463,6 +483,9 @@ def observe(c, s, contact):
             )
         return
     found = evidence(c, s, signals(c, s, contact)).get(db.uid(str(contact)))
+    if not found:
+        from app.institutional.conversation_followup import signals as conversation_signals
+        found = next(iter(conversation_signals(c, s, contact)), None)
     if found:
         item = plan(c, s, db.uid(str(contact)), found)
         if item and not item.get("suppressed", item["no_contact"]):
@@ -501,7 +524,7 @@ def exclusion(progress, stage, doc):
     explicit = doc.get("followup_only") and state in doc.get(
         "entry_conditions", {}
     ).get("followup_states", [])
-    if state in {*CASES, "review_positive"} and not explicit:
+    if state in {*CASES, "review_positive", "information_requested"} and not explicit:
         return "commercial_progress_requires_case_followup"
     if normalized(stage or "") in ADVANCED and not explicit:
         return "advanced_stage_no_reactivation"
@@ -541,6 +564,10 @@ def preview(s):
             plan(c, s, contact, found)
             for contact, found in evidence(c, s, signals(c, s)).items()
         ]
+        from app.institutional.conversation_followup import signals as conversation_signals
+        selected = {v["contact_id"] for v in proposals if v}
+        proposals.extend(plan(c, s, v["contact_id"], v) for v in conversation_signals(c, s)
+                         if v["contact_id"] not in selected)
         items = [{**v, "signature": signature(s, v)} for v in proposals if v]
         return {
             "items": items,
@@ -562,6 +589,9 @@ def apply(s, body):
             found = evidence(c, s, signals(c, s, chosen.contact_id)).get(
                 chosen.contact_id
             )
+            if not found:
+                from app.institutional.conversation_followup import signals as conversation_signals
+                found = next(iter(conversation_signals(c, s, chosen.contact_id)), None)
             item = plan(c, s, chosen.contact_id, found) if found else None
             if (
                 not item
