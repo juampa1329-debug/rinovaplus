@@ -6,7 +6,7 @@ const mock = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("./api", () => ({
   useInstitution: () => ({
     call: mock.call,
-    session: { actions: ["crm.read", "campaigns.read"] },
+    session: { actions: ["crm.read", "campaigns.manage"] },
   }),
 }));
 vi.mock("./Settings", () => ({

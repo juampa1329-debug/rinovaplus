@@ -66,7 +66,7 @@ function cell(value: string) {
 export function FollowupCensus() {
   const { session } = useInstitution();
   return session.actions.includes("crm.read") &&
-    session.actions.includes("campaigns.read") ? (
+    session.actions.includes("campaigns.manage") ? (
     <FollowupCensusContent />
   ) : null;
 }

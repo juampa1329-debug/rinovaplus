@@ -114,7 +114,7 @@ def page(s, target, cursor=None):
         cursor = db.uid(cursor)
     with transaction(s, False, permission="crm.read") as c:
         authorize(c, s, request_authority.get(), "crm.read")
-        authorize(c, s, request_authority.get(), "campaigns.read")
+        authorize(c, s, request_authority.get(), "campaigns.manage")
         selected_account = account(c, s, target)
         if selected_account["Channel"] != "whatsapp":
             raise HTTPException(422, "followup_whatsapp_target_required")
