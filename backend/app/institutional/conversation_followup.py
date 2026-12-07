@@ -23,7 +23,7 @@ def candidates(c, s, after=None):
         "WHERE i.InstitutionId=? AND a.Channel='whatsapp' "
         "AND i.LastIncomingAt>=DATEADD(day,-30,SYSUTCDATETIME()) "
         "AND p.Stage IN('Nuevo','Calificación','Seguimiento') "
-        "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent')) "
+        "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent','awaiting_reply')) "
         + ("AND i.IdentityId>? " if after else "") + "ORDER BY i.IdentityId",
         db.institution(s), *((db.uid(after),) if after else ()))
 
@@ -37,6 +37,8 @@ def classify(incoming, outgoing, answered):
             r"|\$\s*\d|\b\d[\d., ]{2,}\s*(?:pesos|cop)\b", text
         ):
             return "information_sent"
+        if str(outgoing or "").strip():
+            return "awaiting_reply"
     else:
         text = normalized(incoming or "")
         if re.search(r"\b(informacion|precio|costo|costos|cuanto|horarios?|beca)\b", text) or re.search(
@@ -86,10 +88,9 @@ def signals(c, s, contact=None):
         "WHERE i.InstitutionId=? AND account.Channel='whatsapp' "
         + ("AND p.ContactId=? " if contact else "") +
         "AND p.Stage IN('Nuevo','Calificación','Seguimiento') "
-        "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent')) "
+        "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent','awaiting_reply')) "
         "AND mi.CreatedAt>=DATEADD(day,-30,SYSUTCDATETIME()) "
-        "AND ((" + after + " AND (mo.Body LIKE '%semestre%' OR mo.Body LIKE '%horas%' "
-        "OR mo.Body LIKE '%cuota%' OR mo.Body LIKE '%abono%' OR mo.Body LIKE '%horario%' OR mo.Body LIKE '%financi%')) "
+        "AND ((" + after + ") "
         "OR ((mo.MessageId IS NULL OR NOT " + after + ") AND (mi.Body LIKE '%informa%' OR mi.Body LIKE '%precio%' "
         "OR mi.Body LIKE '%costo%' OR mi.Body LIKE '%cuanto%' OR mi.Body LIKE '%cuánto%' OR mi.Body LIKE '%horario%' "
         "OR mi.Body LIKE '%programa%' OR mi.Body LIKE '%curso%' OR mi.Body LIKE '%carrera%' OR mi.Body LIKE '%beca%'))) "

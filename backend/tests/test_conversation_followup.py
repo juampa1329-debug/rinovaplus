@@ -11,7 +11,7 @@ def test_unanswered_inquiry_requires_service_not_a_marketing_reminder(text):
 
 
 def test_greetings_and_unsent_information_do_not_become_followup_proof():
-    assert f.classify("Hola", "Hola, ¿cómo estás?", True) is None
+    assert f.classify("Hola", "Hola, ¿cómo estás?", True) == "awaiting_reply"
     assert f.classify("Hola", "El programa tiene tres semestres y financiación. " * 4, False) is None
     assert f.classify("Por favor, cuéntame brevemente qué consulta tienes o qué programa te gustaría estudiar, y con gusto te oriento.", None, False) is None
 
@@ -21,12 +21,22 @@ def test_actual_program_information_can_enter_general_followup_without_excel_ori
     assert commercial.exclusion({"state": "information_sent"}, "Seguimiento", {}) is None
 
 
+def test_declared_current_student_is_held_out_of_commercial_reconciliation(monkeypatch):
+    from app.institutional import contact_preference, siie_classification
+    monkeypatch.setattr(commercial,"person",lambda *a:{"Name":"Caso sintético","Stage":"Nuevo","Type":"Estudiante actual · trámite administrativo"})
+    monkeypatch.setattr(commercial,"read",lambda *a:({},0))
+    monkeypatch.setattr(contact_preference,"blocked",lambda *a:False)
+    monkeypatch.setattr(siie_classification,"blocked",lambda *a:False)
+    item=commercial.plan(None,None,"contact",{"state":"awaiting_reply","message_id":"acknowledged"})
+    assert item["suppressed"] and item["held"]
+
+
 @pytest.mark.parametrize("text", [
     "Retomando lo que conversamos. Elegir una formación merece información clara. ¿Qué te ayudaría más: conocer lo que aprenderías, revisar los horarios o mirar cómo empezar con el abono inicial?",
     "Hola, antes de cerrar tu seguimiento quería recordarte la opción de estudiar cocina. El plazo termina el 17 de diciembre de 2026. Podemos revisar la financiación directa y el abono inicial vigente.",
 ])
 def test_generic_reminders_are_not_evidence_of_program_information(text):
-    assert f.classify("Quiero información", text, True) is None
+    assert f.classify("Quiero información", text, True) == "awaiting_reply"
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -94,7 +104,7 @@ def test_history_review_pages_identities_before_opening_any_message_history(monk
         f.signals(None, None)
 
 
-@pytest.mark.parametrize("outgoing_later,expected", [(False, "information_requested"), (True, None)])
+@pytest.mark.parametrize("outgoing_later,expected", [(False, "information_requested"), (True, "awaiting_reply")])
 def test_import_order_does_not_override_real_human_reply_time(monkeypatch, outgoing_later, expected):
     from datetime import datetime, timedelta, timezone
     from uuid import uuid4

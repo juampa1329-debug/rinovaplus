@@ -46,9 +46,10 @@ CASES["payment_reported"] = (
 BASELINE = {
     "information_requested": ("Consulta recibida · pendiente de respuesta", "Responder la consulta recibida antes de enviar recordatorios"),
     "information_sent": ("Información compartida · seguimiento de conversación", "Revisar respuesta e interés después de la información compartida"),
+    "awaiting_reply": ("Conversación atendida · esperando respuesta", "Revisar el último intercambio antes del siguiente seguimiento de 8, 36 o 60 horas"),
 }
 RANK = {key: i for i, key in enumerate(CASES, 1)}
-RANK.update(information_requested=-1, information_sent=0)
+RANK.update(information_requested=-1, information_sent=0, awaiting_reply=0)
 ADVANCED = {
     "inscripcion",
     "matriculado",
@@ -176,7 +177,7 @@ def classification(text, direction, *, accepted=False, previous=""):
 def person(c, s, contact):
     row = db.one(
         c,
-        "SELECT p.ContactId,p.Name,p.Stage FROM crm.Contact p WHERE p.ContactId=? "
+        "SELECT p.ContactId,p.Name,p.Stage,p.Type FROM crm.Contact p WHERE p.ContactId=? "
         "AND EXISTS(SELECT 1 FROM crm_channels2.ExternalIdentity i "
         "LEFT JOIN crm_workspace.Merge g "
         "ON g.SourceContactId=i.ContactId AND g.Active=1 WHERE i.InstitutionId=? "
@@ -314,7 +315,9 @@ def plan(c, s, contact, found):
 
     denied = blocked(c, s, contact)
     suppressed = (
-        denied or normalized(p["Stage"]) == "matriculado" or registered(c, s, contact)
+        denied or normalized(p["Stage"]) in {"matriculado", "cerrado sin matricula"}
+        or any(term in normalized(p.get("Type") or "") for term in ("estudiante actual", "estudiante activo"))
+        or registered(c, s, contact)
     )
     held = found["state"] == "review_positive" or suppressed
     return {

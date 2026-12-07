@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Field, Notice, SelectField } from "../shared/ui";
 import { useInstitution } from "./api";
 import { useResource } from "./Settings";
+import { FollowupRoutes } from "./FollowupRoutes";
 
 type Item = {
   identity_id: string;
@@ -274,6 +275,7 @@ function FollowupCensusContent() {
           {label}: <strong>{count}</strong>
         </p>
       ))}
+      <FollowupRoutes target={target} routes={items} scanning={busy} />
       {items.length > 0 && (
         <>
           <Field
