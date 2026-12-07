@@ -5,6 +5,28 @@ import re
 from app.institutional import db
 from app.institutional.agent_catalog import normalized
 
+BATCH = 48
+
+
+def candidates(c, s, after=None):
+    # Page identities before opening message histories. Ordering by a stable
+    # UUID allows the review to progress even when a page has no clear case.
+    return db.rows(c,
+        "SELECT TOP(48) i.IdentityId,COALESCE(g.TargetContactId,i.ContactId) AS ContactId "
+        "FROM crm_channels2.ExternalIdentity i JOIN crm_channels2.Integration a "
+        "ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
+        "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.State<>'closed' "
+        "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+        "JOIN crm.Contact p ON p.ContactId=COALESCE(g.TargetContactId,i.ContactId) "
+        "LEFT JOIN crm_access.Setting cp ON cp.InstitutionId=i.InstitutionId "
+        "AND cp.Section=CONCAT('cp-',REPLACE(LOWER(CONVERT(varchar(36),p.ContactId)),'-','')) "
+        "WHERE i.InstitutionId=? AND a.Channel='whatsapp' "
+        "AND i.LastIncomingAt>=DATEADD(day,-30,SYSUTCDATETIME()) "
+        "AND p.Stage IN('Nuevo','Calificación','Seguimiento') "
+        "AND (cp.Document IS NULL OR JSON_VALUE(cp.Document,'$.state') IN('information_requested','information_sent')) "
+        + ("AND i.IdentityId>? " if after else "") + "ORDER BY i.IdentityId",
+        db.institution(s), *((db.uid(after),) if after else ()))
+
 
 def classify(incoming, outgoing, answered):
     if answered:
@@ -21,6 +43,8 @@ def classify(incoming, outgoing, answered):
 
 
 def signals(c, s, contact=None):
+    if contact is None:
+        raise ValueError("conversation_followup_contact_required")
     # At most one latest authenticated input and one acknowledged output per
     # conversation; no scan of every message body and no model calls. Already
     # reviewed source messages and advanced cases are excluded before LIMIT.

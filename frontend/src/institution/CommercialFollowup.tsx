@@ -16,7 +16,7 @@ type Item = {
   no_contact: boolean;
   suppressed?: boolean;
 };
-type Review = { items: Item[]; ready: number; review: number };
+type Review = { items: Item[]; ready: number; review: number; scanned?: number; next_cursor?: string | null };
 type Batch = {
   operation_id: string;
   items: { contact_id: string; signature: string }[];
@@ -40,12 +40,12 @@ export function CommercialFollowupReview({ changed }: { changed: () => void }) {
   }, []);
   useDraftGuard(busy || uncertain);
   if (!session.actions.includes("crm.write")) return null;
-  async function load() {
+  async function load(cursor?: string) {
     setBusy(true);
     setError("");
     try {
       const result = await call<Review>(
-        "workspace/commercial-followup/preview",
+        `workspace/commercial-followup/preview${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`,
       );
       if (alive.current) {
         setReview(result);
@@ -131,6 +131,7 @@ export function CommercialFollowupReview({ changed }: { changed: () => void }) {
             Casos claros: {review.ready} · Para revisión: {review.review} ·
             Registrados: {done.length}
           </p>
+          {review.scanned !== undefined && <p>Este lote consultó {review.scanned} rutas de conversación. Los casos y registros mostrados corresponden a esta revisión, no al total del CRM.</p>}
           <div
             className="table-wrap"
             style={{ maxHeight: "24rem", overflow: "auto" }}
@@ -194,6 +195,12 @@ export function CommercialFollowupReview({ changed }: { changed: () => void }) {
               ? "Continuar registro de seguimientos"
               : "Registrar seguimientos revisados"}
           </Button>
+          {review.next_cursor && (
+            <Button variant="secondary" disabled={busy || uncertain || review.items.filter((i) => !(i.suppressed ?? i.no_contact)).length > done.length}
+              onClick={() => void load(review.next_cursor!)}>
+              Revisar siguiente lote
+            </Button>
+          )}
         </>
       )}
       {busy && <p role="status">Procesando seguimientos…</p>}
@@ -205,6 +212,7 @@ export function CommercialFollowupReview({ changed }: { changed: () => void }) {
 export function CommercialFollowupCard({ id }: { id: string }) {
   const data = useResource<{
     progress: {
+      state?: string;
       label: string;
       next_action: string;
       receipt_state: string | null;
@@ -222,12 +230,12 @@ export function CommercialFollowupCard({ id }: { id: string }) {
       <strong>{p.label}</strong>
       <p>{p.next_action}</p>
       <p>
-        Excluido de reactivación general. Consulta su tarea en CRM → Tareas. La
+        {p.state === "information_sent" ? "Seguimiento de la información compartida. " : "Excluido de reactivación general. "}Consulta su tarea en CRM → Tareas. La
         inscripción y el pago se verifican por separado.
       </p>
       {p.receipt_state && (
         <small>
-          Formulario:{" "}
+          Mensaje de origen:{" "}
           {p.receipt_state === "accepted"
             ? "Aceptado por el canal"
             : p.receipt_state === "read"
