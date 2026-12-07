@@ -39,7 +39,9 @@ def classify(incoming, outgoing, answered):
             return "information_sent"
     else:
         text = normalized(incoming or "")
-        if re.search(r"\b(informacion|precio|costo|costos|cuanto|horario|programa|curso|carrera|beca)\b", text):
+        if re.search(r"\b(informacion|precio|costo|costos|cuanto|horarios?|beca)\b", text) or re.search(
+            r"\b(quiero|quisiera|necesito|me interesa|me gustaria|deseo)\b.{0,80}\b(programa|curso|carrera)\b", text
+        ):
             return "information_requested"
     return None
 

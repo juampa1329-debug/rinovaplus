@@ -13,6 +13,7 @@ def test_unanswered_inquiry_requires_service_not_a_marketing_reminder(text):
 def test_greetings_and_unsent_information_do_not_become_followup_proof():
     assert f.classify("Hola", "Hola, ¿cómo estás?", True) is None
     assert f.classify("Hola", "El programa tiene tres semestres y financiación. " * 4, False) is None
+    assert f.classify("Por favor, cuéntame brevemente qué consulta tienes o qué programa te gustaría estudiar, y con gusto te oriento.", None, False) is None
 
 
 def test_actual_program_information_can_enter_general_followup_without_excel_origin():
