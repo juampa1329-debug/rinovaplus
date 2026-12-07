@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 2699,
+    "node_count": 2984,
     "unverified_node_count": 0,
-    "raw_edge_count": 6971,
+    "raw_edge_count": 7860,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 1252,
+    "dangling_endpoint_edges": 1439,
     "self_loop_edges": 2,
-    "valid_candidate_edges": 5719,
+    "valid_candidate_edges": 6421,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 5697,
-    "directed_same_endpoint_collapsed_edges": 22,
-    "undirected_unique_endpoint_pairs": 5694,
-    "undirected_same_endpoint_collapsed_edges": 25,
-    "same_endpoint_group_count": 20,
+    "directed_unique_endpoint_pairs": 6394,
+    "directed_same_endpoint_collapsed_edges": 27,
+    "undirected_unique_endpoint_pairs": 6391,
+    "undirected_same_endpoint_collapsed_edges": 30,
+    "same_endpoint_group_count": 25,
     "relation_variant_groups": 5,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 15,
-    "context_variant_groups": 1,
+    "source_location_variant_groups": 20,
+    "context_variant_groups": 2,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2699,
-    "post_build_edge_count": 5696,
+    "post_build_node_count": 2984,
+    "post_build_edge_count": 6392,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -117,94 +117,1931 @@
         ]
       },
       {
-        "source": "backend_tests_test_meta_history",
-        "target": "backend_app_institutional_reply_delivery",
+        "source": "backend_app_institutional_followup_recovery",
+        "target": "backend_app_institutional_followup_recovery_register",
+        "edge_count": 2,
+        "relations": [
+          "contains"
+        ],
+        "source_files": [
+          "backend/app/institutional/followup_recovery.py"
+        ],
+        "source_locations": [
+          "L223",
+          "L245"
+        ],
+        "contexts": [
+          ""
+        ]
+      },
+      {
+        "source": "backend_app_institutional_followup_routes",
+        "target": "backend_app_institutional_followup_routes_review",
+        "edge_count": 2,
+        "relations": [
+          "contains"
+        ],
+        "source_files": [
+          "backend/app/institutional/followup_routes.py"
+        ],
+        "source_locations": [
+          "L105",
+          "L23"
+        ],
+        "contexts": [
+          ""
+        ]
+      },
+      {
+        "source": "backend_app_institutional_followup_routes",
+        "target": "backend_app_institutional_followup_routes_prepare",
+        "edge_count": 2,
+        "relations": [
+          "contains"
+        ],
+        "source_files": [
+          "backend/app/institutional/followup_routes.py"
+        ],
+        "source_locations": [
+          "L118",
+          "L91"
+        ],
+        "contexts": [
+          ""
+        ]
+      },
+      {
+        "source": "backend_tests_test_campaign_replacement",
+        "target": "backend_app_institutional_campaigns",
         "edge_count": 2,
         "relations": [
           "imports_from"
         ],
         "source_files": [
-          "backend/tests/test_meta_history.py"
+          "backend/tests/test_campaign_replacement.py"
         ],
         "source_locations": [
-          "L14",
-          "L90"
+          "L16",
+          "L261"
         ],
         "contexts": [
           "import",
           "submodule_import"
         ]
-      },
-      {
-        "source": "backend_tests_test_social_delivery_diagnostics_test_authentic_request_text_is_replyable_on_both_meta_channels_without_folder_grants",
-        "target": "backend_tests_test_social_delivery_diagnostics_py_parametrize",
-        "edge_count": 2,
-        "relations": [
-          "references"
-        ],
-        "source_files": [
-          "backend/tests/test_social_delivery_diagnostics.py"
-        ],
-        "source_locations": [
-          "L17",
-          "L18"
-        ],
-        "contexts": [
-          "decorator"
-        ]
-      },
-      {
-        "source": "frontend_src_institution_comments",
-        "target": "frontend_src_institution_api",
-        "edge_count": 2,
-        "relations": [
-          "imports_from"
-        ],
-        "source_files": [
-          "frontend/src/institution/Comments.tsx"
-        ],
-        "source_locations": [
-          "L5",
-          "L6"
-        ],
-        "contexts": [
-          "import"
-        ]
-      },
-      {
-        "source": "frontend_src_test_commentthreads_test",
-        "target": "frontend_src_institution_api",
-        "edge_count": 2,
-        "relations": [
-          "imports_from"
-        ],
-        "source_files": [
-          "frontend/src/test/commentThreads.test.tsx"
-        ],
-        "source_locations": [
-          "L10",
-          "L11"
-        ],
-        "contexts": [
-          "import"
-        ]
       }
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 1252,
+    "excluded_dangling_edges": 1439,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 428,
-      "imports_from": 807,
+      "imports": 470,
+      "imports_from": 952,
       "calls": 17
     },
-    "duplicate_pair_groups": 20,
-    "compacted_parallel_edges": 22,
+    "duplicate_pair_groups": 25,
+    "compacted_parallel_edges": 27,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
   "excluded_edges": [
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "hmac",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "app_institutional_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "unittest_mock",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_shared_ui_field",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_shared_ui_textarea",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_institution_drafts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery",
+      "target": "frontend_src_institution_drafts_usedraftguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuprecovery_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRecovery.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "app_institutional_agent_catalog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "hmac",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "app_institutional_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_sources",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_sources.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_sources",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_sources.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "app_institutional_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "app_institutional_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "unicodedata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "re",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "unicodedata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "unittest_mock",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "copy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "fastapi_testclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_identity_review",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_identity_review.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "unittest_mock",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_sales_contact",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_sales_contact.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_sales_contact",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_sales_contact.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_sales_contact",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_sales_contact.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_sales_contact",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_sales_contact.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_shared_ui_field",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_shared_ui_selectfield",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_institution_settings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus",
+      "target": "frontend_src_institution_settings_useresource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "frontend_src_institution_drafts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes",
+      "target": "frontend_src_institution_drafts_usedraftguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_shared_ui_field",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_institution_settings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview",
+      "target": "frontend_src_institution_settings_useresource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followupcensus_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupCensus.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_followuproutes_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/FollowupRoutes.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_identityreview_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/IdentityReview.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_institution_drafts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_institution_drafts_usedraftguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_institution_settings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup",
+      "target": "frontend_src_institution_settings_useresource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_commercialfollowup_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/CommercialFollowup.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_variables",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_variables.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "copy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "unittest_mock",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "pglast",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_reply_delivery",
       "target": "re",
@@ -3650,12 +5487,23 @@
     },
     {
       "source": "backend_tests_test_campaign_bounded_worker",
-      "target": "app_institutional_operations_policy",
+      "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "app_institutional_operations_policy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7742,8 +9590,8 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "typing",
-      "relation": "imports_from",
+      "target": "re",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
@@ -7753,7 +9601,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "datetime",
+      "target": "typing",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7764,7 +9612,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "uuid",
+      "target": "datetime",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7775,18 +9623,18 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "fastapi",
+      "target": "uuid",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L7",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "pydantic",
+      "target": "fastapi",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7797,12 +9645,12 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional",
+      "target": "pydantic",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L10",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7819,7 +9667,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_auth",
+      "target": "app_institutional",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7830,7 +9678,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_models",
+      "target": "app_institutional_auth",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7841,7 +9689,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_policy",
+      "target": "app_institutional_models",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7852,7 +9700,7 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
-      "target": "app_institutional_siie_preicfes_log",
+      "target": "app_institutional_policy",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7863,12 +9711,23 @@
     },
     {
       "source": "backend_app_institutional_siie_preicfes",
+      "target": "app_institutional_siie_preicfes_log",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/siie_preicfes.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_siie_preicfes",
       "target": "app_institutional_store",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11993,7 +13852,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L2",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12004,7 +13863,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L2",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12015,7 +13874,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12026,7 +13885,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12037,7 +13896,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12048,7 +13907,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12059,39 +13918,6 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_commercialfollowup",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_commercialfollowup_commercialfollowupreview",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_institution_workspace",
-      "target": "frontend_src_institution_commercialfollowup_commercialfollowupcard",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
@@ -12103,7 +13929,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12114,7 +13940,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12125,7 +13951,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12136,7 +13962,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12147,7 +13973,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12158,7 +13984,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12169,7 +13995,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12180,7 +14006,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12191,7 +14017,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12202,7 +14028,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12213,7 +14039,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12224,7 +14050,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12235,7 +14061,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12246,7 +14072,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12257,7 +14083,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12268,7 +14094,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12279,7 +14105,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12290,7 +14116,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12301,7 +14127,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12312,7 +14138,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12323,7 +14149,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12334,7 +14160,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12345,7 +14171,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L30",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12356,7 +14182,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L30",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12367,7 +14193,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L30",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12378,7 +14204,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12389,7 +14215,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12400,7 +14226,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12411,7 +14237,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12422,7 +14248,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L34",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12433,7 +14259,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L34",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12444,7 +14270,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12455,7 +14281,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12466,7 +14292,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12477,7 +14303,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12488,7 +14314,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L38",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12499,7 +14325,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L38",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12510,7 +14336,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L38",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12521,7 +14347,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L40",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12532,7 +14358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L40",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12543,7 +14369,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12554,7 +14380,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12565,7 +14391,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12576,7 +14402,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12587,7 +14413,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12598,7 +14424,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12609,7 +14435,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12620,7 +14446,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12631,7 +14457,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L46",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12642,7 +14468,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L46",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12653,7 +14479,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12664,7 +14490,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12675,7 +14501,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12686,7 +14512,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12697,7 +14523,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13109,6 +14935,237 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "backend_app_institutional_broadcast_templates",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_recovery.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "backend_app_institutional_broadcast_templates",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_recovery",
+      "target": "backend_app_institutional_channel_operations",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_recovery.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_census",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_census.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/followup_routes.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_campaign_sources",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/campaign_sources.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_identity_review",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/identity_review.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_whatsapp_identity_link",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/whatsapp_identity_link.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_sales_contact",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/sales_contact.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_census",
+      "target": "backend_app_institutional_channel_operations",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_census.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "backend_app_institutional_channel_operations",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_routes",
+      "target": "backend_app_institutional_siie_classification",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_routes.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_sources",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_sources.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_whatsapp_identity_link",
+      "target": "backend_app_institutional_siie_classification",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_whatsapp_identity_link.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "backend_app_institutional_campaign_chat",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L195",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "backend_app_institutional_siie_classification",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_replacement.py",
+      "source_location": "L318",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_meta_history",
       "target": "backend_app_institutional_db",
       "relation": "imports_from",
@@ -13138,17 +15195,6 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_meta_history.py",
       "source_location": "L156",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_tests_test_meta_history",
-      "target": "backend_app_institutional_sales_contact",
-      "relation": "imports_from",
-      "context": "submodule_import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/tests/test_meta_history.py",
-      "source_location": "L253",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13516,6 +15562,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_conversation_followup",
+      "target": "backend_app_institutional_siie_classification",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_conversation_followup.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_language_stages",
       "target": "backend_app_institutional_sales_context",
       "relation": "imports_from",
@@ -13533,7 +15590,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/siie_preicfes.py",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13544,7 +15601,7 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_siie_environment_finance.py",
-      "source_location": "L603",
+      "source_location": "L691",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13997,12 +16054,126 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
-      "source_location": "L33",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     }
   ],
   "duplicate_pairs": [
+    {
+      "source": "backend_app_institutional_followup_recovery",
+      "target": "backend_app_institutional_followup_recovery_register",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_recovery.py",
+          "source_location": "L223",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_recovery.py",
+          "source_location": "L245",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "backend_app_institutional_followup_routes_review",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_routes.py",
+          "source_location": "L23",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_routes.py",
+          "source_location": "L105",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_followup_routes",
+      "target": "backend_app_institutional_followup_routes_prepare",
+      "assertions": [
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_routes.py",
+          "source_location": "L91",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "contains",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/app/institutional/followup_routes.py",
+          "source_location": "L118",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement",
+      "target": "backend_app_institutional_campaigns",
+      "assertions": [
+        {
+          "relation": "imports_from",
+          "context": "import",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_campaign_replacement.py",
+          "source_location": "L16",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "imports_from",
+          "context": "submodule_import",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_campaign_replacement.py",
+          "source_location": "L261",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
+      "source": "backend_tests_test_campaign_replacement_test_unstarted_send_transfers_only_if_no_native_or_linked_work",
+      "target": "backend_tests_test_campaign_replacement_py_parametrize",
+      "assertions": [
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_campaign_replacement.py",
+          "source_location": "L192",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        },
+        {
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_campaign_replacement.py",
+          "source_location": "L193",
+          "weight": 1.0,
+          "context": "decorator",
+          "_origin": "ast"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_meta_history",
       "target": "backend_app_institutional_reply_delivery",
@@ -14333,7 +16504,7 @@
           "relation": "contains",
           "confidence": "EXTRACTED",
           "source_file": "backend/app/institutional/commercial_followup.py",
-          "source_location": "L548",
+          "source_location": "L551",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -14341,7 +16512,7 @@
           "relation": "contains",
           "confidence": "EXTRACTED",
           "source_file": "backend/app/institutional/commercial_followup.py",
-          "source_location": "L593",
+          "source_location": "L596",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -14380,7 +16551,7 @@
           "context": "import",
           "confidence": "EXTRACTED",
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L48",
+          "source_location": "L50",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -14389,7 +16560,7 @@
           "context": "import",
           "confidence": "EXTRACTED",
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L60",
+          "source_location": "L62",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -14501,18 +16672,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 2699,
+    "node_count": 2984,
     "unverified_node_count": 0,
-    "raw_edge_count": 5695,
+    "raw_edge_count": 6392,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 5695,
+    "valid_candidate_edges": 6392,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 5695,
+    "directed_unique_endpoint_pairs": 6392,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 5692,
+    "undirected_unique_endpoint_pairs": 6389,
     "undirected_same_endpoint_collapsed_edges": 3,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -14520,8 +16691,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 2699,
-    "post_build_edge_count": 5695,
+    "post_build_node_count": 2984,
+    "post_build_edge_count": 6391,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

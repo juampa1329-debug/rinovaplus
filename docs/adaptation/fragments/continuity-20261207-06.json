@@ -1,0 +1,509 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_followup_census_20261207_document",
+      "label": "Censo completo de cobertura WhatsApp — informe07Dic2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Censo completo de cobertura de seguimientos WhatsApp — 7 de diciembre de 2026\n\n## Alcance y evidencia\n\nOrden del titular: revisar todos los chats, actualizar sus seguimientos según los últimos mensajes y utilizar Meta desde CBN 311 para conversaciones de 0202 y 4060, conservando bajas, avances, atención humana y deduplicación. El titular posteriormente ratificó activar las campañas de seguimiento para cada grupo.\n\nEl censo nativo recorrió todas las páginas hasta `next_cursor=null`: **4.833 rutas de WhatsApp y 4.831 fichas CRM distintas**. Incluye rutas con historial de mensajes, no todas las fichas vacías del CRM. Son rutas y fichas, no personas únicas acreditadas por teléfono. La revisión fue secuencial; el último lote corresponde al **07/12/2026 a las 13:40:33 de Bogotá**. No es una instantánea simultánea de toda la institución.\n\nLa exportación nativa completa se conserva exclusivamente en `.local/followup-census-20261207/census.csv`; contiene información privada y no se incorpora a Git ni al grafo. Su hash y los conteos agregados están en `artifacts/live/followup-census-20261207.json`.\n\n## Clasificación al corte\n\n| Grupo | Rutas |\n|---|---:|\n| Esperando respuesta del contacto | 2.918 |\n| Nos corresponde responder | 139 |\n| Avance confirmado: seguimiento específico | 180 |\n| Seguimiento detenido: revisión de la ejecución anterior | 746 |\n| Atención humana pendiente | 159 |\n| Excluido de seguimiento comercial | 133 |\n| Sin intercambio verificable | 533 |\n| Secuencia terminada: no reiniciar | 12 |\n| Envío pendiente o incierto: revisar antes de repetir | 12 |\n| Trámite de estudiante declarado | 1 |\n\nUna entrada auténtica posterior a la última salida confirmada se clasifica como respuesta pendiente nuestra. Ausencia de respuesta no acredita lectura. Una secuencia terminada no equivale a una baja, y una habilitación vencida no equivale a una nueva revocación.\n\n## Remitente de destino CBN 311\n\nDe las 2.918 rutas esperando respuesta, **17** tenían ruta y habilitación presentes en el destino al consultar; esto no certifica elegibilidad final ni vigencia hasta el cierre de 60 horas. **2.522** tenían únicamente el bloqueo de habilitación del destino. Para los otros remitentes había **260** rutas faltantes sobre fichas existentes, **27** coincidencias con otra ficha y **92** casos sin teléfono verificable para cambiar de cuenta. Estos 2.918 casos son propuestas de clasificación, no mensajes enviados ni inscripciones acreditadas.\n\nEl censo no crea contactos, rutas, consentimientos, campañas ni mensajes. Antes de cualquier envío se deben volver a comprobar el contexto auténtico, el estado comercial, control humano, bajas, identidad, historial, consentimiento, cadencia y versiones aprobadas de Meta. Las coincidencias de otra ficha y los usuarios sin ruta numérica no se resuelven mediante nombres o números inventados.\n\n## Comprobaciones y límites\n\nSe corrigió el permiso inexistente `campaigns.read` por el permiso vigente `campaigns.manage`. La primera consulta de 24 rutas superó el tiempo de espera; los lotes se redujeron a cuatro y la consulta de enlaces de seguimientos se acotó al recibo correspondiente. El censo conservó sus páginas confirmadas y continuó hasta terminar, sin repetir escrituras.\n\nLa clasificación de conversaciones atendidas se amplió con `awaiting_reply`, sin confundir una respuesta breve con información académica completa. Los estudiantes actuales declarados quedan fuera de la reconciliación comercial. La preparación revisada de rutas reutiliza la misma ficha y conversación, exige evidencia actual y no registra consentimientos ni envía mensajes.\n\nEste informe documenta el censo terminado. Las activaciones posteriores y sus recibos corresponden a un informe separado; no deben inferirse a partir de estos conteos. Graphify es una vista documental offline y no constituye autoridad de entrega ni memoria comercial del CRM.\n",
+      "source_sha256": "5f7dce5befc0640e6328d6b896c75b59e9c13015c8e8905b19647bab1c5ec7c3",
+      "source_bytes": 3959,
+      "lines_read_to_eof": 40
+    },
+    {
+      "id": "artifacts_live_followup_census_20261207_document",
+      "label": "Censo completo de cobertura WhatsApp — evidencia agregada07Dic2026",
+      "file_type": "document",
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"observed_last_batch_bogota\": \"2026-12-07T13:40:33-05:00\",\r\n  \"sequential_review\": true,\r\n  \"routes\": 4833,\r\n  \"crm_contacts\": 4831,\r\n  \"scope\": \"all WhatsApp identities with CRM message history\",\r\n  \"classifications\": [\r\n    {\r\n      \"label\": \"Atención humana pendiente\",\r\n      \"count\": 159\r\n    },\r\n    {\r\n      \"label\": \"Esperando respuesta del contacto\",\r\n      \"count\": 2918\r\n    },\r\n    {\r\n      \"label\": \"Excluido de seguimiento comercial\",\r\n      \"count\": 133\r\n    },\r\n    {\r\n      \"label\": \"Nos corresponde responder\",\r\n      \"count\": 139\r\n    },\r\n    {\r\n      \"label\": \"Revisar envío pendiente o incierto\",\r\n      \"count\": 12\r\n    },\r\n    {\r\n      \"label\": \"Secuencia terminada · no reiniciar\",\r\n      \"count\": 12\r\n    },\r\n    {\r\n      \"label\": \"Seguimiento del avance confirmado\",\r\n      \"count\": 180\r\n    },\r\n    {\r\n      \"label\": \"Seguimiento detenido · requiere revisión\",\r\n      \"count\": 746\r\n    },\r\n    {\r\n      \"label\": \"Sin intercambio verificable\",\r\n      \"count\": 533\r\n    },\r\n    {\r\n      \"label\": \"Trámite de estudiante\",\r\n      \"count\": 1\r\n    }\r\n  ],\r\n  \"accounts\": [\r\n    {\r\n      \"label\": \"Admisiones CBN 2\",\r\n      \"count\": 560\r\n    },\r\n    {\r\n      \"label\": \"Whatsapp\",\r\n      \"count\": 3\r\n    },\r\n    {\r\n      \"label\": \"WhatsApp · CBN\",\r\n      \"count\": 4194\r\n    },\r\n    {\r\n      \"label\": \"WhatsApp · CBN 0202\",\r\n      \"count\": 75\r\n    },\r\n    {\r\n      \"label\": \"WhatsApp · Pruebas Meta\",\r\n      \"count\": 1\r\n    }\r\n  ],\r\n  \"destination_issues\": [\r\n    {\r\n      \"label\": \"\",\r\n      \"count\": 27\r\n    },\r\n    {\r\n      \"label\": \"El número coincide con otra ficha: revisar identidad | Falta habilitación vigente en la cuenta de destino\",\r\n      \"count\": 66\r\n    },\r\n    {\r\n      \"label\": \"Falta habilitación vigente en la cuenta de destino\",\r\n      \"count\": 4167\r\n    },\r\n    {\r\n      \"label\": \"Falta preparar la ruta del 311 sin duplicar la ficha | Falta habilitación vigente en la cuenta de destino\",\r\n      \"count\": 423\r\n    },\r\n    {\r\n      \"label\": \"Falta un número verificado para cambiar de cuenta | Falta habilitación vigente en la cuenta de destino\",\r\n      \"count\": 150\r\n    }\r\n  ],\r\n  \"waiting_for_reply\": 2918,\r\n  \"waiting_target_route_and_consent_present\": 17,\r\n  \"waiting_target_consent_required_only\": 2522,\r\n  \"waiting_cross_account_route_missing\": 260,\r\n  \"waiting_cross_account_identity_conflict\": 27,\r\n  \"waiting_cross_account_verified_phone_missing\": 92,\r\n  \"messages_sent_by_census\": 0,\r\n  \"consents_written_by_census\": 0,\r\n  \"contacts_created_by_census\": 0,\r\n  \"private_csv_sha256\": \"916c3c83a577bfc03951ed0e4e3558b21d69cd6c3b43a0869f35c6e379ff7664\"\r\n}\r\n",
+      "source_sha256": "2fc19179d989908c395e557ae79982e61139902055d1d71ba7f4efe913ec0bee",
+      "source_bytes": 2621,
+      "lines_read_to_eof": 103
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_alcance_completo_secuencial",
+      "label": "4.833 rutas y 4.831 fichas con historial, hasta cursor final",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 7: El censo nativo recorrió",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "routes": 4833,
+      "distinct_crm_profiles": 4831,
+      "scope": "WhatsApp routes with CRM message history",
+      "all_pages_read_to_next_cursor_null": true,
+      "sequential_review": true,
+      "last_batch_bogota": "2026-12-07T13:40:33-05:00",
+      "includes_all_empty_crm_profiles": false,
+      "atomic_institution_snapshot": false,
+      "unique_people_proven": false,
+      "rationale": "Completó páginas del alcance con historial,no censo de personas únicas por teléfono. Último lote13:40:33Bogotá no hace simultánea toda revisión."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_clasificacion_rutas",
+      "label": "Diez clasificaciones agregadas de rutas al corte",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 11: ## Clasificación al corte",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "classifications": [
+        {
+          "label": "Atención humana pendiente",
+          "count": 159
+        },
+        {
+          "label": "Esperando respuesta del contacto",
+          "count": 2918
+        },
+        {
+          "label": "Excluido de seguimiento comercial",
+          "count": 133
+        },
+        {
+          "label": "Nos corresponde responder",
+          "count": 139
+        },
+        {
+          "label": "Revisar envío pendiente o incierto",
+          "count": 12
+        },
+        {
+          "label": "Secuencia terminada · no reiniciar",
+          "count": 12
+        },
+        {
+          "label": "Seguimiento del avance confirmado",
+          "count": 180
+        },
+        {
+          "label": "Seguimiento detenido · requiere revisión",
+          "count": 746
+        },
+        {
+          "label": "Sin intercambio verificable",
+          "count": 533
+        },
+        {
+          "label": "Trámite de estudiante",
+          "count": 1
+        }
+      ],
+      "classification_unit": "routes",
+      "classification_counts_sum": 4833,
+      "counts_are_future_messages": false,
+      "rationale": "2918esperandocontacto;139debemosresponder;180avances;746detenidas;159Humano;133excluidas;533sinintercambio;12terminadas;12pendientes/inciertas;1trámiteestudiantil. Grupos de clasificación,no entregas/optouts certificados."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_semantica_sin_respuesta",
+      "label": "Entrada auténtica pendiente distinta de lectura, baja o revocación",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 26: Una entrada auténtica posterior",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "latest_real_inbound_after_last_confirmed_outgoing_requires_our_reply": true,
+      "no_reply_proves_read": false,
+      "completed_sequence_is_opt_out": false,
+      "expired_enablement_is_new_revocation": false,
+      "rationale": "Clasificar no crea recibo de lectura,solicitud de baja o nueva revocación. Conservar significado de evidencia y no repetir envíos inciertos."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_destino_311_esperando",
+      "label": "Bloqueos de destino dentro de 2.918 rutas esperando",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 30: De las 2.918 rutas esperando",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "waiting_routes": 2918,
+      "target_route_and_enablement_present_at_query": 17,
+      "present_certifies_final_eligibility_or_60h_validity": false,
+      "target_enablement_only_missing": 2522,
+      "cross_account_route_missing_on_existing_profile": 260,
+      "cross_account_other_profile_match": 27,
+      "cross_account_verified_phone_missing": 92,
+      "classification_proposals_not_sent_or_enrolled": true,
+      "rationale": "17conruta/habilitación son presencia al consultar,no elegibilidad final ni vigencia hasta60h. Coincidencias27 y92sinphone no se resuelven por nombre/números inventados."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_censo_solo_lectura",
+      "label": "Censo sin altas, rutas, consentimientos, campañas o mensajes",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 32: El censo no crea",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "contacts_created": 0,
+      "routes_created": 0,
+      "consents_written": 0,
+      "campaigns_created": 0,
+      "messages_sent": 0,
+      "required_before_send": [
+        "contexto auténtico",
+        "estado comercial",
+        "Humano",
+        "bajas",
+        "identidad",
+        "historial",
+        "consentimiento",
+        "cadencia",
+        "versiones Meta aprobadas"
+      ],
+      "rationale": "La ratificación del titular autoriza trabajo posterior,pero estos conteos no prueban activaciones/inscripciones/entregas. Guardas deben volver a verificarse."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_consulta_acotada",
+      "label": "Censo completado tras corregir permiso y reducir a cuatro rutas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 36: Se corrigió el permiso inexistente",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "invalid_permission": "campaigns.read",
+      "valid_permission": "campaigns.manage",
+      "initial_page_size_timed_out": 24,
+      "reduced_batch_size": 4,
+      "followup_link_query_scoped_to_receipt": true,
+      "confirmed_pages_preserved": true,
+      "writes_repeated": false,
+      "rationale": "Primeraconsulta24agotótiempo;continuó páginas confirmadas hasta terminar con lotes4. Recuperación de lectura no permiso para repetir escrituras."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_awaiting_reply_y_estudiante",
+      "label": "awaiting_reply no equivale a información completa; estudiante fuera de comercial",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 38: La clasificación de conversaciones atendidas",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "new_classification": "awaiting_reply",
+      "short_reply_is_full_academic_information": false,
+      "declared_current_students_excluded_from_commercial_reconciliation": true,
+      "route_preparation_reuses_profile_and_conversation": true,
+      "current_evidence_required": true,
+      "route_preparation_grants_consent_or_sends": false,
+      "rationale": "Preparación revisada reutiliza vínculos existentes,requiere evidencia actual yno registra permisos o mensajes."
+    },
+    {
+      "id": "docs_adaptation_followup_census_20261207_limite_grafo_y_lanzamiento",
+      "label": "Activaciones posteriores separadas del censo documental offline",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 40: Este informe documenta el censo terminado",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "census_complete": true,
+      "subsequent_activation_receipts_included": false,
+      "activation_inferred_from_counts": false,
+      "graph_is_offline_documentary": true,
+      "graph_is_delivery_authority": false,
+      "graph_is_crm_commercial_memory": false,
+      "private_csv_in_graph_or_git": false,
+      "rationale": "CSVcompleto privado no se lee/incorpora aquí. Graphify conserva agregados yfuentes;activaciones posteriores tienen informe separado."
+    },
+    {
+      "id": "artifacts_live_followup_census_20261207_cuentas_y_bloqueos_todos",
+      "label": "Desglose global por cuenta y motivos distinto del subconjunto esperando",
+      "file_type": "concept",
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Línea 49: \"accounts\"",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "accounts": [
+        {
+          "label": "Admisiones CBN 2",
+          "count": 560
+        },
+        {
+          "label": "Whatsapp",
+          "count": 3
+        },
+        {
+          "label": "WhatsApp · CBN",
+          "count": 4194
+        },
+        {
+          "label": "WhatsApp · CBN 0202",
+          "count": 75
+        },
+        {
+          "label": "WhatsApp · Pruebas Meta",
+          "count": 1
+        }
+      ],
+      "destination_issues_all_routes": [
+        {
+          "label": "",
+          "count": 27
+        },
+        {
+          "label": "El número coincide con otra ficha: revisar identidad | Falta habilitación vigente en la cuenta de destino",
+          "count": 66
+        },
+        {
+          "label": "Falta habilitación vigente en la cuenta de destino",
+          "count": 4167
+        },
+        {
+          "label": "Falta preparar la ruta del 311 sin duplicar la ficha | Falta habilitación vigente en la cuenta de destino",
+          "count": 423
+        },
+        {
+          "label": "Falta un número verificado para cambiar de cuenta | Falta habilitación vigente en la cuenta de destino",
+          "count": 150
+        }
+      ],
+      "all_route_denominator": 4833,
+      "waiting_subset_denominator": 2918,
+      "blank_destination_issue_label_count": 27,
+      "blank_label_interpreted_as_eligible": false,
+      "rationale": "Motivosdestinoglobales incluyen4167sin habilitación,423sinruta+habilitación,66otra ficha+habilitación,150sinphone+habilitación y27sinlabel. No sustituirlos por bloqueos del subconjunto2918."
+    },
+    {
+      "id": "artifacts_live_followup_census_20261207_evidencia_censo",
+      "label": "Evidencia del censo secuencial y cero mutaciones",
+      "file_type": "concept",
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Línea 93: \"waiting_for_reply\"",
+      "source_url": null,
+      "captured_at": "2026-12-07T13:40:33-05:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "observed_last_batch_bogota": "2026-12-07T13:40:33-05:00",
+      "routes": 4833,
+      "crm_profiles": 4831,
+      "waiting_for_reply": 2918,
+      "target_ready_presence": 17,
+      "target_enablement_only_missing": 2522,
+      "cross_account_route_missing": 260,
+      "cross_account_identity_conflict": 27,
+      "cross_account_phone_missing": 92,
+      "messages_sent_by_census": 0,
+      "consents_written_by_census": 0,
+      "contacts_created_by_census": 0,
+      "private_csv_sha256": "916c3c83a577bfc03951ed0e4e3558b21d69cd6c3b43a0869f35c6e379ff7664",
+      "private_csv_content_read_for_extraction": false,
+      "rationale": "HashCSVse conserva como integridad de exportaciónprivada,no su contenido. Sólo fuentes públicasagregadas completas extraídas."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_alcance_completo_secuencial",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 7: El censo nativo recorrió",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_clasificacion_rutas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 11: ## Clasificación al corte",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_semantica_sin_respuesta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 26: Una entrada auténtica posterior",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_destino_311_esperando",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 30: De las 2.918 rutas esperando",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_censo_solo_lectura",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 32: El censo no crea",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_consulta_acotada",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 36: Se corrigió el permiso inexistente",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_awaiting_reply_y_estudiante",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 38: La clasificación de conversaciones atendidas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "docs_adaptation_followup_census_20261207_limite_grafo_y_lanzamiento",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 40: Este informe documenta el censo terminado",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_followup_census_20261207_document",
+      "target": "artifacts_live_followup_census_20261207_cuentas_y_bloqueos_todos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Línea 49: \"accounts\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_followup_census_20261207_document",
+      "target": "artifacts_live_followup_census_20261207_evidencia_censo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Línea 93: \"waiting_for_reply\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_alcance_completo_secuencial",
+      "target": "docs_adaptation_followup_census_20261207_clasificacion_rutas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 11: ## Clasificación al corte",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Mismas4833rutas clasificadas;no sumar otra población."
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_destino_311_esperando",
+      "target": "docs_adaptation_followup_census_20261207_censo_solo_lectura",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 32: El censo no crea",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Propuestas de clasificación no equivalen a envíos o altas."
+    },
+    {
+      "source": "docs_adaptation_followup_census_20261207_document",
+      "target": "artifacts_live_followup_census_20261207_document",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CENSUS_20261207.md",
+      "source_location": "Línea 9: artifacts/live/followup-census-20261207.json",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_followup_census_20261207_evidencia_censo",
+      "target": "docs_adaptation_followup_census_20261207_destino_311_esperando",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-census-20261207.json",
+      "source_location": "Línea 93: \"waiting_for_reply\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Mismo subconjunto2918y bloqueosdestino;no duplicar su suma."
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/FOLLOWUP_CENSUS_20261207.md": 40,
+    "artifacts/live/followup-census-20261207.json": 103
+  },
+  "source_sha256": {
+    "docs/adaptation/FOLLOWUP_CENSUS_20261207.md": "5f7dce5befc0640e6328d6b896c75b59e9c13015c8e8905b19647bab1c5ec7c3",
+    "artifacts/live/followup-census-20261207.json": "2fc19179d989908c395e557ae79982e61139902055d1d71ba7f4efe913ec0bee"
+  },
+  "source_bytes": {
+    "docs/adaptation/FOLLOWUP_CENSUS_20261207.md": 3959,
+    "artifacts/live/followup-census-20261207.json": 2621
+  }
+}

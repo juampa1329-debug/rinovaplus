@@ -1,0 +1,57 @@
+{
+  "schema": "rinovaplus.followup-classification-routing.v1",
+  "date": "2026-12-07",
+  "census_cuts": [
+    {
+      "bogota": "13:40:33",
+      "routes": 4833,
+      "profiles": 4831
+    },
+    {
+      "bogota": "14:44:02",
+      "routes": 4843,
+      "profiles": 4840
+    },
+    {
+      "bogota": "15:32:28",
+      "routes": 5109,
+      "profiles": 4843
+    }
+  ],
+  "classification": {
+    "early_registered": 209,
+    "continuous_batches": 25,
+    "continuous_distinct_profiles": 829,
+    "actual_changes": 830,
+    "unique_people_sum_certified": false
+  },
+  "prepared_route_batches": [
+    263,
+    42
+  ],
+  "new_active_silence_flows": 4,
+  "new_active_meta_case_flows": 3,
+  "new_approved_case_templates": 3,
+  "normal_case_historical": {
+    "executions": 83,
+    "attempts": 82,
+    "delivered": 82,
+    "read": 41,
+    "attributed_responses": 2,
+    "individual_window_timestamps_audited": false
+  },
+  "authorized_recovery_candidates": 672,
+  "other_stopped_held": 74,
+  "authorized_expiry_bogota": "2026-12-17T23:59:00-05:00",
+  "recovery_outcome": "pending_fresh_review",
+  "recovery_grants_certified": 0,
+  "recovery_sends_certified": 0,
+  "guard_limits": {
+    "per_24h": 3000,
+    "spacing_seconds": 30,
+    "active_execution_cap": 500,
+    "quiet_bogota": "21:00-08:00"
+  },
+  "private_data_published": false,
+  "main_untouched": true
+}

@@ -1,0 +1,729 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_document",
+      "label": "Clasificación comercial y rutas de seguimiento — informe07Dic2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Clasificación comercial y rutas de seguimiento — 7 de diciembre de 2026\r\n\r\n## Alcance verificado\r\n\r\nEl titular ordenó revisar los chats, clasificar según los últimos mensajes, activar seguimientos por caso y utilizar CBN 311 para las conversaciones de 0202 y 4060. Se conservan bajas, atención humana, avances, estudiantes, resultados inciertos y deduplicación. No se acredita matrícula, pago ni consentimiento nuevo por el simple contenido de un chat.\r\n\r\nEl primer censo completo, documentado por separado, registró 4.833 rutas / 4.831 fichas al corte secuencial de las 13:40:33 Bogotá. Los cortes posteriores no son instantáneas simultáneas: 4.843 rutas / 4.840 fichas a las 14:44:02 y 5.109 rutas / 4.843 fichas a las 15:32:28. Preparar rutas sobre fichas existentes aumenta las rutas; no equivale a crear nuevas personas.\r\n\r\nEn el último corte: 2.931 rutas esperando respuesta, 746 detenidas, 180 con avance, 125 donde corresponde responder, 173 en atención humana, 133 excluidas, 796 sin intercambio verificable, 12 secuencias terminadas, 12 envíos por revisar y un trámite de estudiante. Son clasificaciones de rutas, no cantidades de destinatarios autorizados ni mensajes despachados.\r\n\r\n## Clasificación y rutas completadas\r\n\r\nLa clasificación comercial nativa procesó primero cinco lotes con 209 registros en total. Después, el recorrido continuo terminó 25 lotes: 829 fichas distintas procesadas y 830 cambios registrados. No se suman como personas únicas: las pasadas pueden solaparse y una ficha puede cambiar de caso al recibir actividad posterior. Los casos avanzados y los sí ambiguos quedan protegidos frente a reactivación general. Se distinguen consulta por responder, información compartida, esperando respuesta, interés confirmado, formulario enviado, formulario declarado completo y trámites de pago por verificar.\r\n\r\nSe prepararon dos lotes de rutas claras hacia el 311: 263 y 42 identidades de origen; cinco casos retenidos en cada revisión. Son rutas sobre los contactos y conversaciones originales: sin alta de fichas, copia de historias, fusiones o consentimiento automático. No se afirma que 305 sea un total auditado de teléfonos únicos. El segundo lote quedó comprobado como 42 preparadas de 42. La ruta sigue necesitando habilitación vigente para enviar.\r\n\r\n## Flujos activos comprobados\r\n\r\nSe activaron cuatro flujos nuevos de silencio con plantillas Meta desde CBN 311: conversaciones de Gastronomía con beca (v2), conversaciones de Logística/Aduanas/Turismo con beca (v2), conversaciones generales sin respuesta (v4) y campañas entregadas de otros programas/PRE-ICFES (v3). Cubren 8 horas, 36 horas y cierre de 60 horas, con el reloj de la última salida o entrega original. Los dos flujos anteriores con beca basados en campaña entregada permanecen activos en v6. El origen conversación y el origen campaña entregada se distinguen para evitar huecos de cobertura; las guardas de deduplicación siguen operando.\r\n\r\nEl cierre general Meta cbn_crm_cierre_60h_juan_pablo_v2/es/Marketing consta aprobado y cierra sin pregunta ni prometer beca. No incorpora la frase retirada por el titular sobre no recibir más recordatorios. No modifica precios, fechas de los programas o condiciones académicas.\r\n\r\nTres plantillas nuevas específicas constan aprobadas en Meta: cbn_avance_interes_confirmado_juan_pablo_v1, cbn_avance_formulario_enviado_juan_pablo_v1 y cbn_avance_formulario_verificar_juan_pablo_v1. Las tres usan Juan Pablo, primer nombre humano o saludo genérico y pie de baja. Sus tres flujos alternativos Meta v2 y sus tres activadores de inactividad de ocho horas v1 quedaron activos, con prioridad 200. Conservan el caso específico y admiten origen 0202/4060 con ruta inequívoca al 311. Los tres flujos normales anteriores v3 permanecen activos: el cerco por ficha canónica y caso impide duplicar normal y Meta.\r\n\r\nEl antiguo seguimiento general v7 y su activador quedaron pausados; dos resultados inciertos históricos se conservaron retenidos. El antiguo flujo normal 0202 está pausado y el antiguo 4060 sigue en borrador. No se repiten trabajos históricos ni se convierten estados inciertos en reintentos.\r\n\r\n## Métricas y límites de lo observado\r\n\r\nLos tres flujos normales específicos mostraron acumulados de todas sus versiones: interés confirmado 3 ejecuciones / 3 intentos / 3 entregados / 1 leído; formulario enviado 79 / 78 / 78 / 39 y dos respuestas atribuidas; formulario por verificar 1 / 1 / 1 / 1. Total: 83 ejecuciones, 82 intentos y entregas, 41 lecturas y dos respuestas atribuidas. No son 82 envíos nuevos de hoy, ni 82 personas únicas. El envío normal exige ventana de 24 horas; no se auditó individualmente la diferencia de timestamps de los 82 históricos.\r\n\r\nLos cuatro flujos nuevos de silencio mostraban cero ejecuciones e intentos en su primera lectura posterior a la activación. Estar activo no demuestra que una ficha detenida se haya recuperado. Se mantienen 3.000 por 24 horas, 30 segundos entre mensajes, tope de 500 ejecuciones abiertas y silencio de 21:00 a 08:00 Bogotá.\r\n\r\n## Recuperación autorizada por separado\r\n\r\nEntre las 746 rutas detenidas se identificaron 672 con motivo de habilitación vencida sin respuesta positiva ambigua. Otros cuatro combinaban ese motivo con respuesta positiva por aclarar y 70 tenían otros motivos o combinaciones. El titular autorizó renovar sólo los aptos de los 672 hasta el 17 de diciembre a las 23:59 Bogotá y recuperar exclusivamente el paso pendiente desde el 311. Esta autorización no habilita las demás rutas del censo.\r\n\r\nAl cierre de este informe la recuperación estaba en revisión, sin renovaciones ni envíos nuevos de ese lote. La primera consulta se detuvo por timeout PostgreSQL 57014 en el cruce de historias; no se trató como éxito. La corrección reemplaza ese cruce por una revisión acotada de las identidades vinculadas, sin suprimir exclusiones. El resultado de renovación, reanudación y despacho requiere evidencia posterior y se documentará por separado.\r\n\r\n## Código, comprobaciones y grafo\r\n\r\nLa clasificación continua y la deduplicación se publicaron en b017ae8d y 63872103; la recuperación revisada se añadió en 09d81434, se integraron cambios concurrentes sin tocar main en 116974d7 y se acotó la consulta en 8bc7d2b2 y 44c1e0eb. Las publicaciones usan push normal a las ramas de trabajo y despliegue. Se preservaron commits concurrentes del circuito SIIE, sin ejecutar operaciones académicas o financieras desde esta tarea.\r\n\r\nPasaron 210 pruebas backend enfocadas después de la primera fusión y siete pruebas frontend de censo/rutas/recuperación, TypeScript y build institucional. Una ejecución posterior de límites y recuperación pasó 72 pruebas tras actualizar sus dobles para la nueva tarea de mantenimiento; no se suman como pruebas únicas ni se afirma suite global verde. El build mantiene avisos previos de tamaño de chunks. La recarga de una vista fue rechazada por revisión automática ante un aviso de cambios pendientes; se preservó esa pestaña y se continuó en una vista nueva, sin descartar su estado.\r\n\r\nGraphify conserva este informe agregado y el AST del checkout, separado de la memoria comercial del CRM. Fuentes privadas, teléfonos, mensajes nominales e identificadores de destinatarios no se publican en el grafo. Los cortes históricos y las aceptaciones previas se conservan; una nueva configuración no acredita nuevas entregas.\r\n",
+      "source_sha256": "e7859870f6a4f528631b922ef554a7e20fac10eb8d9d8d424d89ae866ecaf5ee",
+      "source_bytes": 7485,
+      "lines_read_to_eof": 45
+    },
+    {
+      "id": "artifacts_live_followup_classification_routing_20261207_document",
+      "label": "Clasificación y rutas — evidencia agregada07Dic2026",
+      "file_type": "document",
+      "source_file": "artifacts/live/followup-classification-routing-20261207.json",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"schema\": \"rinovaplus.followup-classification-routing.v1\",\r\n  \"date\": \"2026-12-07\",\r\n  \"census_cuts\": [\r\n    {\r\n      \"bogota\": \"13:40:33\",\r\n      \"routes\": 4833,\r\n      \"profiles\": 4831\r\n    },\r\n    {\r\n      \"bogota\": \"14:44:02\",\r\n      \"routes\": 4843,\r\n      \"profiles\": 4840\r\n    },\r\n    {\r\n      \"bogota\": \"15:32:28\",\r\n      \"routes\": 5109,\r\n      \"profiles\": 4843\r\n    }\r\n  ],\r\n  \"classification\": {\r\n    \"early_registered\": 209,\r\n    \"continuous_batches\": 25,\r\n    \"continuous_distinct_profiles\": 829,\r\n    \"actual_changes\": 830,\r\n    \"unique_people_sum_certified\": false\r\n  },\r\n  \"prepared_route_batches\": [\r\n    263,\r\n    42\r\n  ],\r\n  \"new_active_silence_flows\": 4,\r\n  \"new_active_meta_case_flows\": 3,\r\n  \"new_approved_case_templates\": 3,\r\n  \"normal_case_historical\": {\r\n    \"executions\": 83,\r\n    \"attempts\": 82,\r\n    \"delivered\": 82,\r\n    \"read\": 41,\r\n    \"attributed_responses\": 2,\r\n    \"individual_window_timestamps_audited\": false\r\n  },\r\n  \"authorized_recovery_candidates\": 672,\r\n  \"other_stopped_held\": 74,\r\n  \"authorized_expiry_bogota\": \"2026-12-17T23:59:00-05:00\",\r\n  \"recovery_outcome\": \"pending_fresh_review\",\r\n  \"recovery_grants_certified\": 0,\r\n  \"recovery_sends_certified\": 0,\r\n  \"guard_limits\": {\r\n    \"per_24h\": 3000,\r\n    \"spacing_seconds\": 30,\r\n    \"active_execution_cap\": 500,\r\n    \"quiet_bogota\": \"21:00-08:00\"\r\n  },\r\n  \"private_data_published\": false,\r\n  \"main_untouched\": true\r\n}\r\n",
+      "source_sha256": "8cf1aaa014d6ed4c7ed136b41b7468dfc1b4a847e46aa0e977577089ce7810e9",
+      "source_bytes": 1413,
+      "lines_read_to_eof": 57
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_cortes_y_alcance",
+      "label": "Tres censos secuenciales distinguen rutas, fichas y personas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 7: El primer censo completo",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "census_cuts": [
+        {
+          "bogota": "13:40:33",
+          "routes": 4833,
+          "profiles": 4831
+        },
+        {
+          "bogota": "14:44:02",
+          "routes": 4843,
+          "profiles": 4840
+        },
+        {
+          "bogota": "15:32:28",
+          "routes": 5109,
+          "profiles": 4843
+        }
+      ],
+      "sequential_not_atomic": true,
+      "route_preparation_is_new_person_creation": false,
+      "source_accounts_routed_to": "CBN 311",
+      "preserved_exclusions": [
+        "bajas",
+        "Humano",
+        "avances",
+        "estudiantes",
+        "inciertos",
+        "deduplicación"
+      ],
+      "chat_alone_proves_enrollment_payment_or_consent": false,
+      "rationale": "Orden de clasificar y activar por caso no convierte conteos de ruta en destinatarios aptos. Nuevas rutas sobre fichas existentes no equivalen a nuevas personas."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_clasificaciones_ultimo_corte",
+      "label": "Último corte de 5.109 rutas, no mensajes autorizados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 9: En el último corte",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "cut_bogota": "2026-12-07T15:32:28-05:00",
+      "routes": 5109,
+      "profiles": 4843,
+      "classification_routes": {
+        "waiting_reply": 2931,
+        "stopped": 746,
+        "confirmed_progress": 180,
+        "our_reply_due": 125,
+        "human_pending": 173,
+        "excluded": 133,
+        "no_verifiable_exchange": 796,
+        "completed_no_restart": 12,
+        "pending_or_uncertain_send_review": 12,
+        "declared_student_procedure": 1
+      },
+      "counts_certify_recipients_or_dispatch": false
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_pasadas_clasificacion",
+      "label": "Clasificación continua: 829 fichas y 830 cambios sin sumar pasadas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 13: La clasificación comercial nativa",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "early_batches": 5,
+      "early_records": 209,
+      "continuous_batches": 25,
+      "continuous_distinct_profiles": 829,
+      "continuous_changes": 830,
+      "passes_may_overlap": true,
+      "unique_people_sum_certified": false,
+      "protected_advanced_or_ambiguous_positive_cases": true,
+      "rationale": "Una ficha puede cambiar de caso por actividad posterior. Se distinguen consulta, información, espera, interés, formularios y pago por verificar; no sumar209+829 como personas únicas."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_rutas_311_preparadas",
+      "label": "Dos lotes de rutas 263 y 42 sobre fichas existentes",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 15: Se prepararon dos lotes",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "prepared_origin_identity_batches": [
+        263,
+        42
+      ],
+      "held_each_review": [
+        5,
+        5
+      ],
+      "second_batch_prepared": 42,
+      "second_batch_total": 42,
+      "contacts_created": false,
+      "histories_copied": false,
+      "profiles_merged": false,
+      "consent_automatic": false,
+      "sum_305_proven_unique_phones": false,
+      "route_still_requires_current_enablement": true,
+      "rationale": "Preparar destino no renueva autorización ni habilita envío; conserva contactos y conversaciones originales."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_silencio_cuatro_activos",
+      "label": "Cuatro nuevos flujos de silencio activos desde 311",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 19: Se activaron cuatro flujos",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "new_active_silence_flows": [
+        {
+          "name": "Gastronomía con beca",
+          "origin": "conversation",
+          "version": 2
+        },
+        {
+          "name": "Logística/Aduanas/Turismo con beca",
+          "origin": "conversation",
+          "version": 2
+        },
+        {
+          "name": "General sin respuesta",
+          "origin": "conversation",
+          "version": 4
+        },
+        {
+          "name": "Otros programas/PRE-ICFES",
+          "origin": "delivered_campaign",
+          "version": 3
+        }
+      ],
+      "prior_delivered_scholarship_flows_preserved_active_version": 6,
+      "nominal_hours": [
+        8,
+        36,
+        60
+      ],
+      "clock": "last confirmed outgoing or original delivery by origin",
+      "canonical_dedupe_preserved": true,
+      "rationale": "Se distinguen conversación y campaña entregada para cubrir casos distintos sin doble seguimiento."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_cierre_general_aprobado",
+      "label": "Cierre general Meta aprobado sin pregunta ni promesa de beca",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 21: El cierre general Meta",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "template": "cbn_crm_cierre_60h_juan_pablo_v2",
+      "language": "es",
+      "category": "Marketing",
+      "approved": true,
+      "closure_question": false,
+      "scholarship_promise": false,
+      "owner_removed_sentence_included": false,
+      "prices_dates_or_academic_conditions_changed": false
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_casos_meta_activos",
+      "label": "Tres alternativas Meta por avance activas con prioridad doscientos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 23: Tres plantillas nuevas específicas",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "approved_templates": [
+        "cbn_avance_interes_confirmado_juan_pablo_v1",
+        "cbn_avance_formulario_enviado_juan_pablo_v1",
+        "cbn_avance_formulario_verificar_juan_pablo_v1"
+      ],
+      "advisor": "Juan Pablo",
+      "human_first_name_or_generic_greeting": true,
+      "optout_footer": true,
+      "active_meta_case_flows": 3,
+      "flow_version_each": 2,
+      "active_trigger_version_each": 1,
+      "idle_hours": 8,
+      "priority": 200,
+      "source_accounts_allowed_with_unambiguous_route": [
+        "0202",
+        "4060"
+      ],
+      "destination": "311",
+      "normal_case_flows_preserved_active_version": 3,
+      "canonical_profile_case_fence_prevents_normal_meta_duplicate": true
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_antiguos_pausados",
+      "label": "General anterior y 0202 pausados; inciertos conservados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 25: El antiguo seguimiento general",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "old_general_version": 7,
+      "old_general_flow_and_trigger_state": "paused",
+      "old_0202_normal_flow_state": "paused",
+      "old_4060_flow_state": "draft",
+      "historical_uncertain_outcomes_retained": 2,
+      "history_replayed": false,
+      "uncertainty_converted_to_retry": false
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_historico_82_no_nuevo",
+      "label": "82 entregas históricas específicas no son envíos nuevos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 29: Los tres flujos normales específicos",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "normal_case_historical": {
+        "interest_confirmed": {
+          "executions": 3,
+          "attempts": 3,
+          "delivered": 3,
+          "read": 1
+        },
+        "form_sent": {
+          "executions": 79,
+          "attempts": 78,
+          "delivered": 78,
+          "read": 39,
+          "attributed_responses": 2
+        },
+        "form_verify": {
+          "executions": 1,
+          "attempts": 1,
+          "delivered": 1,
+          "read": 1
+        }
+      },
+      "total_historical": {
+        "executions": 83,
+        "attempts": 82,
+        "delivered": 82,
+        "read": 41,
+        "attributed_responses": 2
+      },
+      "certified_as_new_today": false,
+      "certified_unique_people": false,
+      "normal_service_window_hours": 24,
+      "individual_window_timestamps_audited": false,
+      "rationale": "Todas las versiones incluidas; no demostrar ventana individual o nuevos despachos a partir del acumulado."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_nuevos_ceros_y_limites",
+      "label": "Primera lectura de cuatro nuevos con cero ejecución, sin recuperación probada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 31: Los cuatro flujos nuevos",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "silence_flows_first_post_activation_executions": 0,
+      "silence_flows_first_post_activation_attempts": 0,
+      "active_proves_stopped_profile_recovered": false,
+      "per_24h": 3000,
+      "spacing_seconds": 30,
+      "active_execution_cap": 500,
+      "quiet_bogota": "21:00–08:00",
+      "rationale": "Configuración activa no prueba despacho nuevo ni recuperación de detenidos."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_recuperacion_672_condicional",
+      "label": "Autorización sólo de aptos entre 672, pendiente de revisión y ejecución",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 35: Entre las 746 rutas detenidas",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "stopped_routes": 746,
+      "expired_without_ambiguous_positive": 672,
+      "expired_with_ambiguous_positive_held": 4,
+      "other_reasons_or_combinations_held": 70,
+      "total_other_held": 74,
+      "owner_authorized_only_apt_subset": true,
+      "requested_expiry_bogota": "2026-12-17T23:59:00-05:00",
+      "requested_recovery": "pending appropriate step only via311",
+      "all_census_routes_authorized": false,
+      "recovery_outcome": "pending_fresh_review",
+      "recovery_grants_certified": 0,
+      "recovery_sends_certified": 0,
+      "rationale": "672 es conjunto condicional de revisión, no lista final elegible ni renovada. No habilita demás rutas del censo."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_consulta_recuperacion_pendiente",
+      "label": "Timeout inicial no tratado como éxito; resultado posterior pendiente",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 37: La primera consulta se detuvo",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "initial_query_error": "57014",
+      "initial_query_crossed_histories": true,
+      "bounded_linked_identity_review_correction": true,
+      "exclusions_removed": false,
+      "renewal_resume_dispatch_result_certified": false,
+      "rationale": "Al cierre recuperación en revisión y sin renovación/envío de lote acreditado; necesita evidencia posterior separada."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_publicacion_pruebas_y_limites",
+      "label": "Publicación normal y pruebas enfocadas sin suite global",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 41: La clasificación continua y la deduplicación",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "published_commits": [
+        "b017ae8d",
+        "63872103",
+        "09d81434",
+        "116974d7",
+        "8bc7d2b2",
+        "44c1e0eb"
+      ],
+      "normal_push_work_and_deployment": true,
+      "main_changed": false,
+      "concurrent_siie_changes_preserved": true,
+      "academic_or_financial_operations_from_task": false,
+      "focused_backend_after_merge": 210,
+      "frontend_census_routes_recovery": 7,
+      "later_bounds_recovery_tests": 72,
+      "test_runs_proven_unique_or_additive": false,
+      "typescript_passed": true,
+      "institutional_build_passed": true,
+      "full_suite_green_claimed": false,
+      "chunk_warnings_preserved": true,
+      "pending_view_preserved_after_reload_review_rejection": true,
+      "rationale": "Dobles de prueba actualizados para mantenimiento nuevo sin sumar selecciones;vista con cambios pendientes preservada."
+    },
+    {
+      "id": "docs_adaptation_followup_classification_routing_20261207_grafo_y_cortes_conservados",
+      "label": "Grafo offline conserva historia sin acreditar entrega nueva",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 45: Graphify conserva",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "graph_is_crm_memory": false,
+      "private_sources_or_nominal_messages_or_phones_or_recipient_ids_published": false,
+      "historical_cuts_preserved": true,
+      "prior_acceptances_preserved": true,
+      "new_configuration_is_delivery_proof": false
+    },
+    {
+      "id": "artifacts_live_followup_classification_routing_20261207_agregados_con_estado_pendiente",
+      "label": "Evidencia conserva histórico82 y recuperación certificada cero",
+      "file_type": "concept",
+      "source_file": "artifacts/live/followup-classification-routing-20261207.json",
+      "source_location": "Línea 35: \"normal_case_historical\"",
+      "source_url": null,
+      "captured_at": "2026-12-07",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "census_cuts": [
+        {
+          "bogota": "13:40:33",
+          "routes": 4833,
+          "profiles": 4831
+        },
+        {
+          "bogota": "14:44:02",
+          "routes": 4843,
+          "profiles": 4840
+        },
+        {
+          "bogota": "15:32:28",
+          "routes": 5109,
+          "profiles": 4843
+        }
+      ],
+      "classification": {
+        "early_registered": 209,
+        "continuous_batches": 25,
+        "continuous_distinct_profiles": 829,
+        "actual_changes": 830,
+        "unique_people_sum_certified": false
+      },
+      "prepared_route_batches": [
+        263,
+        42
+      ],
+      "new_active_silence_flows": 4,
+      "new_active_meta_case_flows": 3,
+      "new_approved_case_templates": 3,
+      "normal_case_historical": {
+        "executions": 83,
+        "attempts": 82,
+        "delivered": 82,
+        "read": 41,
+        "attributed_responses": 2,
+        "individual_window_timestamps_audited": false
+      },
+      "authorized_recovery_candidates": 672,
+      "other_stopped_held": 74,
+      "authorized_expiry_bogota": "2026-12-17T23:59:00-05:00",
+      "recovery_outcome": "pending_fresh_review",
+      "recovery_grants_certified": 0,
+      "recovery_sends_certified": 0,
+      "guard_limits": {
+        "per_24h": 3000,
+        "spacing_seconds": 30,
+        "active_execution_cap": 500,
+        "quiet_bogota": "21:00-08:00"
+      },
+      "private_data_published": false,
+      "main_untouched": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_cortes_y_alcance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 7: El primer censo completo",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_clasificaciones_ultimo_corte",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 9: En el último corte",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_pasadas_clasificacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 13: La clasificación comercial nativa",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_rutas_311_preparadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 15: Se prepararon dos lotes",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_silencio_cuatro_activos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 19: Se activaron cuatro flujos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_cierre_general_aprobado",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 21: El cierre general Meta",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_casos_meta_activos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 23: Tres plantillas nuevas específicas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_antiguos_pausados",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 25: El antiguo seguimiento general",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_historico_82_no_nuevo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 29: Los tres flujos normales específicos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_nuevos_ceros_y_limites",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 31: Los cuatro flujos nuevos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_recuperacion_672_condicional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 35: Entre las 746 rutas detenidas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_consulta_recuperacion_pendiente",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 37: La primera consulta se detuvo",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_publicacion_pruebas_y_limites",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 41: La clasificación continua y la deduplicación",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_document",
+      "target": "docs_adaptation_followup_classification_routing_20261207_grafo_y_cortes_conservados",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 45: Graphify conserva",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_followup_classification_routing_20261207_document",
+      "target": "artifacts_live_followup_classification_routing_20261207_agregados_con_estado_pendiente",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-classification-routing-20261207.json",
+      "source_location": "Línea 35: \"normal_case_historical\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_silencio_cuatro_activos",
+      "target": "docs_adaptation_followup_classification_routing_20261207_nuevos_ceros_y_limites",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 31: Los cuatro flujos nuevos",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Primera lectura cero no se convierte en prueba de activación fallida o recuperación exitosa."
+    },
+    {
+      "source": "docs_adaptation_followup_classification_routing_20261207_recuperacion_672_condicional",
+      "target": "docs_adaptation_followup_classification_routing_20261207_consulta_recuperacion_pendiente",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md",
+      "source_location": "Línea 37: Al cierre de este informe la recuperación estaba en revisión",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Autorización condicional no equivale renovación/reanudación/envío ejecutados."
+    },
+    {
+      "source": "artifacts_live_followup_classification_routing_20261207_agregados_con_estado_pendiente",
+      "target": "docs_adaptation_followup_classification_routing_20261207_historico_82_no_nuevo",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-classification-routing-20261207.json",
+      "source_location": "Línea 35: \"normal_case_historical\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Mismo histórico82;no duplicar ni contarlo como nuevo."
+    },
+    {
+      "source": "artifacts_live_followup_classification_routing_20261207_agregados_con_estado_pendiente",
+      "target": "docs_adaptation_followup_classification_routing_20261207_recuperacion_672_condicional",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/followup-classification-routing-20261207.json",
+      "source_location": "Línea 46: \"recovery_outcome\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Conjunto672condicional yestado pendiente explícitos en ambas fuentes."
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md": 45,
+    "artifacts/live/followup-classification-routing-20261207.json": 57
+  },
+  "source_sha256": {
+    "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md": "e7859870f6a4f528631b922ef554a7e20fac10eb8d9d8d424d89ae866ecaf5ee",
+    "artifacts/live/followup-classification-routing-20261207.json": "8cf1aaa014d6ed4c7ed136b41b7468dfc1b4a847e46aa0e977577089ce7810e9"
+  },
+  "source_bytes": {
+    "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md": 7485,
+    "artifacts/live/followup-classification-routing-20261207.json": 1413
+  }
+}

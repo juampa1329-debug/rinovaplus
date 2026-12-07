@@ -1,0 +1,80 @@
+{
+  "schema": "rinovaplus.followup-recovery-launch.v1",
+  "date": "2026-12-07",
+  "sender": "CBN311",
+  "owner_authorized_candidates": 672,
+  "authorized_expiry_bogota": "2026-12-17T23:59:00-05:00",
+  "review_cutoff_utc": "2026-12-07T19:44:02Z",
+  "first_historical_review": {
+    "identities": 768,
+    "ready": 414,
+    "held": 354,
+    "held_reasons": {
+      "original_version_changed": 112,
+      "unique_execution_required": 78,
+      "original_context_changed": 129,
+      "closure_not_due": 17,
+      "progress_excluded": 14,
+      "scope_changed": 2,
+      "deleted": 1,
+      "response_received": 1
+    }
+  },
+  "second_review": {
+    "identities": 711,
+    "ready_additional": 17,
+    "held_including_already_scheduled": 694
+  },
+  "persistent_history_snapshot": {
+    "registered": 431,
+    "pending_revalidation": 156,
+    "resumed_closure": 275,
+    "resumed_36h": 0,
+    "held_revalidating": 0,
+    "cohorts": [
+      {
+        "registered": 414,
+        "pending": 144,
+        "resumed_closure": 270,
+        "resumed_36h": 0,
+        "held": 0
+      },
+      {
+        "registered": 17,
+        "pending": 12,
+        "resumed_closure": 5,
+        "resumed_36h": 0,
+        "held": 0
+      }
+    ]
+  },
+  "additional_milestones": {
+    "future_closures": 16,
+    "original_closure_range_bogota": [
+      "2026-12-08T00:51:41-05:00",
+      "2026-12-08T02:14:33-05:00"
+    ],
+    "first_permitted_bogota": "2026-12-08T08:00:00-05:00",
+    "late_36h": 1,
+    "late_36h_original_bogota": "2026-12-06T21:15:53-05:00",
+    "late_36h_original_closure_bogota": "2026-12-07T21:15:53-05:00"
+  },
+  "first_review_remaining_held": 337,
+  "registered_is_delivery": false,
+  "all_431_receipts_individually_audited": false,
+  "historical_normal_82_is_new_batch": false,
+  "unknown_registration_replayed_with_new_operation": false,
+  "history_after_session_expiry_verified": true,
+  "limits": {
+    "per_24h": 3000,
+    "spacing_seconds": 30,
+    "active_execution_cap": 500,
+    "quiet_bogota": "21:00-08:00"
+  },
+  "code_commit": "c4ecf6fc",
+  "deployment": "fryncfe19uww9nuwldqfctku",
+  "healthy_utc": "2026-12-07T22:11:02Z",
+  "rollout_utc": "2026-12-07T22:11:08Z",
+  "main_untouched": true,
+  "pii_published": false
+}

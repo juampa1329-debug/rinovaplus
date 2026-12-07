@@ -1,0 +1,20 @@
+{
+  "case": "C",
+  "date": "2026-12-07",
+  "incoming_local": "11:50:53 America/Bogota",
+  "cause": "provider_whatsapp_identity_conflict",
+  "linked_records": 2,
+  "link_reversible": true,
+  "incoming_events_reprocessed": 1,
+  "original_campaigns_replayed": 0,
+  "ai_reply_local": "14:23 America/Bogota",
+  "reply_blocks_delivered": 4,
+  "attempts_per_reply_block": 1,
+  "new_consents": 0,
+  "conflict_search_after_recovery": "no pending matches",
+  "health_utc": "2026-12-07T19:58:20Z",
+  "rollout_utc": "2026-12-07T19:58:27Z",
+  "report": "docs/adaptation/WHATSAPP_IDENTITY_RECOVERY_20261207.md",
+  "no_contact_or_academic_identity_overridden": false,
+  "nominal_data_included": false
+}

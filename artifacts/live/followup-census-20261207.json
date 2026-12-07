@@ -1,0 +1,103 @@
+{
+  "observed_last_batch_bogota": "2026-12-07T13:40:33-05:00",
+  "sequential_review": true,
+  "routes": 4833,
+  "crm_contacts": 4831,
+  "scope": "all WhatsApp identities with CRM message history",
+  "classifications": [
+    {
+      "label": "Atención humana pendiente",
+      "count": 159
+    },
+    {
+      "label": "Esperando respuesta del contacto",
+      "count": 2918
+    },
+    {
+      "label": "Excluido de seguimiento comercial",
+      "count": 133
+    },
+    {
+      "label": "Nos corresponde responder",
+      "count": 139
+    },
+    {
+      "label": "Revisar envío pendiente o incierto",
+      "count": 12
+    },
+    {
+      "label": "Secuencia terminada · no reiniciar",
+      "count": 12
+    },
+    {
+      "label": "Seguimiento del avance confirmado",
+      "count": 180
+    },
+    {
+      "label": "Seguimiento detenido · requiere revisión",
+      "count": 746
+    },
+    {
+      "label": "Sin intercambio verificable",
+      "count": 533
+    },
+    {
+      "label": "Trámite de estudiante",
+      "count": 1
+    }
+  ],
+  "accounts": [
+    {
+      "label": "Admisiones CBN 2",
+      "count": 560
+    },
+    {
+      "label": "Whatsapp",
+      "count": 3
+    },
+    {
+      "label": "WhatsApp · CBN",
+      "count": 4194
+    },
+    {
+      "label": "WhatsApp · CBN 0202",
+      "count": 75
+    },
+    {
+      "label": "WhatsApp · Pruebas Meta",
+      "count": 1
+    }
+  ],
+  "destination_issues": [
+    {
+      "label": "",
+      "count": 27
+    },
+    {
+      "label": "El número coincide con otra ficha: revisar identidad | Falta habilitación vigente en la cuenta de destino",
+      "count": 66
+    },
+    {
+      "label": "Falta habilitación vigente en la cuenta de destino",
+      "count": 4167
+    },
+    {
+      "label": "Falta preparar la ruta del 311 sin duplicar la ficha | Falta habilitación vigente en la cuenta de destino",
+      "count": 423
+    },
+    {
+      "label": "Falta un número verificado para cambiar de cuenta | Falta habilitación vigente en la cuenta de destino",
+      "count": 150
+    }
+  ],
+  "waiting_for_reply": 2918,
+  "waiting_target_route_and_consent_present": 17,
+  "waiting_target_consent_required_only": 2522,
+  "waiting_cross_account_route_missing": 260,
+  "waiting_cross_account_identity_conflict": 27,
+  "waiting_cross_account_verified_phone_missing": 92,
+  "messages_sent_by_census": 0,
+  "consents_written_by_census": 0,
+  "contacts_created_by_census": 0,
+  "private_csv_sha256": "916c3c83a577bfc03951ed0e4e3558b21d69cd6c3b43a0869f35c6e379ff7664"
+}

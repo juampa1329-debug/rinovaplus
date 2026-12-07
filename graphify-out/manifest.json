@@ -40,9 +40,9 @@
     "semantic_hash": "5d0e4ba23d70a594d0a4a5572bba4e84"
   },
   "backend/app/institutional/commercial_followup.py": {
-    "mtime": 1796656336.3972094,
-    "ast_hash": "ee02a83faff71c78abd7a9c528c0f5a3",
-    "semantic_hash": "ee02a83faff71c78abd7a9c528c0f5a3"
+    "mtime": 1796669002.018647,
+    "ast_hash": "c74c3210f38c372b418751f7413a76dc",
+    "semantic_hash": "c74c3210f38c372b418751f7413a76dc"
   },
   "backend/app/institutional/prospect_source_status.py": {
     "mtime": 1795712229.8621087,
@@ -55,9 +55,9 @@
     "semantic_hash": "4c73c015114da7d2cb9d48b76d3804c0"
   },
   "backend/app/institutional/campaign_runtime.py": {
-    "mtime": 1795885286.9026546,
-    "ast_hash": "c6637707b0cc362864aabd35e52fd2ce",
-    "semantic_hash": "c6637707b0cc362864aabd35e52fd2ce"
+    "mtime": 1796676638.1479795,
+    "ast_hash": "5ba39c4a49b495cd57be4143abbb2751",
+    "semantic_hash": "5ba39c4a49b495cd57be4143abbb2751"
   },
   "backend/app/institutional/campaign_delivery.py": {
     "mtime": 1795456400.8393705,
@@ -65,9 +65,9 @@
     "semantic_hash": "036df236651c157246a135fa9b57d57c"
   },
   "backend/app/institutional/campaigns.py": {
-    "mtime": 1795883857.9331236,
-    "ast_hash": "93e1142246e9b5006f7f929f055cfc45",
-    "semantic_hash": "93e1142246e9b5006f7f929f055cfc45"
+    "mtime": 1796673348.7977486,
+    "ast_hash": "c9f6e4cad9afb1c3d5adb27dcdc3d031",
+    "semantic_hash": "c9f6e4cad9afb1c3d5adb27dcdc3d031"
   },
   "backend/app/institutional/campaign_policy.py": {
     "mtime": 1795456400.840378,
@@ -75,9 +75,9 @@
     "semantic_hash": "b1a66b7497478f085512ec7411d77b3e"
   },
   "backend/app/institutional/channel_events.py": {
-    "mtime": 1796490919.3282506,
-    "ast_hash": "bf703b7b81028b3cdc6dc6a3f15e7dc6",
-    "semantic_hash": "bf703b7b81028b3cdc6dc6a3f15e7dc6"
+    "mtime": 1796672037.7141843,
+    "ast_hash": "0da51f8bd33764942296240fb752611f",
+    "semantic_hash": "0da51f8bd33764942296240fb752611f"
   },
   "frontend/src/institution/BroadcastWorkspace.tsx": {
     "mtime": 1796491588.0303316,
@@ -270,14 +270,14 @@
     "semantic_hash": "6dcf7ff2d3befeb17d8ff0b13c751538"
   },
   "frontend/src/institution/CampaignWorkspace.tsx": {
-    "mtime": 1795883001.8658783,
-    "ast_hash": "90e560990e3ec1263f56e0ff2a030b76",
-    "semantic_hash": "90e560990e3ec1263f56e0ff2a030b76"
+    "mtime": 1796680065.6933396,
+    "ast_hash": "5a79387c482a10fa4cb8ac7f91cf9606",
+    "semantic_hash": "5a79387c482a10fa4cb8ac7f91cf9606"
   },
   "frontend/src/institution/Workspace.tsx": {
-    "mtime": 1796492613.2702155,
-    "ast_hash": "ea2d65ccfbe1336927fba278dc9868a3",
-    "semantic_hash": "ea2d65ccfbe1336927fba278dc9868a3"
+    "mtime": 1796672037.7161834,
+    "ast_hash": "0b44392bed2608183f1a9edcf1e3a2f4",
+    "semantic_hash": "0b44392bed2608183f1a9edcf1e3a2f4"
   },
   "frontend/src/institution/NoContactList.tsx": {
     "mtime": 1795793570.0119197,
@@ -455,9 +455,9 @@
     "semantic_hash": "7e2803412a4c131352eeaa0d4bfb85c3"
   },
   "backend/app/institutional/siie_preicfes.py": {
-    "mtime": 1796490919.3432705,
-    "ast_hash": "bbcd44e365e8daee5fa5982fdd8b7416",
-    "semantic_hash": "bbcd44e365e8daee5fa5982fdd8b7416"
+    "mtime": 1796678913.9412937,
+    "ast_hash": "8073ba0bb945cb7f64313e309eb7ac67",
+    "semantic_hash": "8073ba0bb945cb7f64313e309eb7ac67"
   },
   "backend/app/institutional/siie_preicfes_client.py": {
     "mtime": 1796490919.3432705,
@@ -480,9 +480,9 @@
     "semantic_hash": "098abe83c7974e44a4d6b32ec5e5b4ab"
   },
   "frontend/src/institution/SiiePreicfes.tsx": {
-    "mtime": 1796490919.4187818,
-    "ast_hash": "3683c6a61b5fd9433bc9653972a60930",
-    "semantic_hash": "3683c6a61b5fd9433bc9653972a60930"
+    "mtime": 1796674823.28238,
+    "ast_hash": "79282f5a44e25cc868f7da795f27e8de",
+    "semantic_hash": "79282f5a44e25cc868f7da795f27e8de"
   },
   "frontend/src/shared/siieEnvironment.ts": {
     "mtime": 1795873873.49799,
@@ -515,14 +515,14 @@
     "semantic_hash": "83a6569631dcc8078de16d6b9c302ea4"
   },
   "backend/app/institutional/campaign_models.py": {
-    "mtime": 1795880190.1688597,
-    "ast_hash": "a1e447613c37e5ffe09bbd492359bcf7",
-    "semantic_hash": "a1e447613c37e5ffe09bbd492359bcf7"
+    "mtime": 1796667667.0864959,
+    "ast_hash": "c9e4453bcae73d208c5a924e71fe413f",
+    "semantic_hash": "c9e4453bcae73d208c5a924e71fe413f"
   },
   "backend/app/institutional/postgres_dialect.py": {
-    "mtime": 1796490919.3362508,
-    "ast_hash": "b80e15daa073736de4161a35c14061f7",
-    "semantic_hash": "b80e15daa073736de4161a35c14061f7"
+    "mtime": 1796676871.052811,
+    "ast_hash": "8adb48622a40cfb950ec36e40c7863a9",
+    "semantic_hash": "8adb48622a40cfb950ec36e40c7863a9"
   },
   "artifacts/live/scholarship-followup-activation-20261128.json": {
     "mtime": 1795877406.3404942,
@@ -550,7 +550,7 @@
     "semantic_hash": "c64f6607540f7d3df9f410e5badc4a5b"
   },
   "backend/app/institutional/whatsapp_aliases.py": {
-    "mtime": 1796490919.3472707,
+    "mtime": 1796671852.1598485,
     "ast_hash": "d73c5b54208d835ee54b4dbce263a5a6",
     "semantic_hash": "d73c5b54208d835ee54b4dbce263a5a6"
   },
@@ -615,9 +615,9 @@
     "semantic_hash": "52d1a153673f10998e08de6942dc9c44"
   },
   "backend/app/institutional/campaign_inactivity.py": {
-    "mtime": 1796655386.559649,
-    "ast_hash": "2226f78a1167ddd3cf2a13caf37c3d94",
-    "semantic_hash": "2226f78a1167ddd3cf2a13caf37c3d94"
+    "mtime": 1796680513.9724345,
+    "ast_hash": "3f1efc94cfbb3e6b04ed17b0f3f8e6ff",
+    "semantic_hash": "3f1efc94cfbb3e6b04ed17b0f3f8e6ff"
   },
   "artifacts/live/inbox-page-timeout-20261128.json": {
     "mtime": 1795881189.1181047,
@@ -680,9 +680,9 @@
     "semantic_hash": "eae08da4216c59dd966f1ae4a4e8c4a8"
   },
   "backend/tests/test_campaign_bounded_worker.py": {
-    "mtime": 1795885205.5638533,
-    "ast_hash": "35284f561562c5b3b539ec2093d7ffaf",
-    "semantic_hash": "35284f561562c5b3b539ec2093d7ffaf"
+    "mtime": 1796677424.7138796,
+    "ast_hash": "b5e8944b2df7ecb4477f420bae87a636",
+    "semantic_hash": "b5e8944b2df7ecb4477f420bae87a636"
   },
   "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md": {
     "mtime": 1795885505.9327261,
@@ -730,9 +730,9 @@
     "semantic_hash": "e3e7af1d2dcdd598b325df832943fe67"
   },
   "backend/tests/test_siie_environment_finance.py": {
-    "mtime": 1796490919.3668056,
-    "ast_hash": "52dab8c68bd012413f64b711e21bb8f3",
-    "semantic_hash": "52dab8c68bd012413f64b711e21bb8f3"
+    "mtime": 1796678913.9412937,
+    "ast_hash": "4a1a0b28dfd9b6776bd1c8fc047d5a23",
+    "semantic_hash": "4a1a0b28dfd9b6776bd1c8fc047d5a23"
   },
   "frontend/src/institution/SiiePreicfes.test.tsx": {
     "mtime": 1796490919.417782,
@@ -1160,9 +1160,9 @@
     "semantic_hash": "e1aee569f614b940b24abb19d84f348a"
   },
   "backend/app/institutional/api.py": {
-    "mtime": 1796490923.0337791,
-    "ast_hash": "211c1e98f99bd8ae3259b76241518552",
-    "semantic_hash": "211c1e98f99bd8ae3259b76241518552"
+    "mtime": 1796676637.62998,
+    "ast_hash": "1ccd1d9a7405908fe3765e4e0aa1f6e1",
+    "semantic_hash": "1ccd1d9a7405908fe3765e4e0aa1f6e1"
   },
   "backend/tests/test_uncertain_turn_continuation.py": {
     "mtime": 1796058641.7990196,
@@ -1520,14 +1520,14 @@
     "semantic_hash": "f345dea95f9f05e6982932e82eaddddb"
   },
   "backend/app/institutional/conversation_followup.py": {
-    "mtime": 1796658578.293275,
-    "ast_hash": "69c0a0157052a6718a4e6c8497eb57bb",
-    "semantic_hash": "69c0a0157052a6718a4e6c8497eb57bb"
+    "mtime": 1796669003.1166477,
+    "ast_hash": "5a960eee48fa86ebd043a0829da56d4e",
+    "semantic_hash": "5a960eee48fa86ebd043a0829da56d4e"
   },
   "backend/tests/test_conversation_followup.py": {
-    "mtime": 1796658604.7041836,
-    "ast_hash": "bed04e02947ced140baa2c67f2f4e1df",
-    "semantic_hash": "bed04e02947ced140baa2c67f2f4e1df"
+    "mtime": 1796669125.04923,
+    "ast_hash": "561a00a956d70db3ccbc36de9e554399",
+    "semantic_hash": "561a00a956d70db3ccbc36de9e554399"
   },
   "artifacts/live/inbound-reply-followup-fix-20261207.json": {
     "mtime": 1796663116.30459,
@@ -1573,5 +1573,175 @@
     "mtime": 1796665857.0786164,
     "ast_hash": "9c972b8f84d34347e7542432df1c75c0",
     "semantic_hash": "9c972b8f84d34347e7542432df1c75c0"
+  },
+  "backend/app/institutional/followup_census.py": {
+    "mtime": 1796668747.9434314,
+    "ast_hash": "2218dbec3b3d9220f0328216afba1db6",
+    "semantic_hash": "2218dbec3b3d9220f0328216afba1db6"
+  },
+  "backend/app/institutional/followup_routes.py": {
+    "mtime": 1796674643.0896194,
+    "ast_hash": "e670ea10d17b3e3bc9d3a81060a3525f",
+    "semantic_hash": "e670ea10d17b3e3bc9d3a81060a3525f"
+  },
+  "backend/app/institutional/campaign_sources.py": {
+    "mtime": 1796667897.132046,
+    "ast_hash": "e4e9529e2192caaeab8d5c135eca35d4",
+    "semantic_hash": "e4e9529e2192caaeab8d5c135eca35d4"
+  },
+  "backend/app/institutional/identity_review.py": {
+    "mtime": 1796673370.8926463,
+    "ast_hash": "7f1030f13ede18a95ee95f99df63d1a7",
+    "semantic_hash": "7f1030f13ede18a95ee95f99df63d1a7"
+  },
+  "backend/app/institutional/whatsapp_identity_link.py": {
+    "mtime": 1796671754.8023417,
+    "ast_hash": "61742c1b0e24504a4f0b35be46ea0447",
+    "semantic_hash": "61742c1b0e24504a4f0b35be46ea0447"
+  },
+  "backend/app/institutional/sales_contact.py": {
+    "mtime": 1796673346.5597491,
+    "ast_hash": "7c4bea94d200148ddcc3aac7f5bb469e",
+    "semantic_hash": "7c4bea94d200148ddcc3aac7f5bb469e"
+  },
+  "backend/tests/test_followup_census.py": {
+    "mtime": 1796666791.3148193,
+    "ast_hash": "a17f67a85bf524449ee6a3f43c6c4c87",
+    "semantic_hash": "a17f67a85bf524449ee6a3f43c6c4c87"
+  },
+  "backend/tests/test_followup_routes.py": {
+    "mtime": 1796674689.8351898,
+    "ast_hash": "895d60b7b014d503e2438a2d07fb8019",
+    "semantic_hash": "895d60b7b014d503e2438a2d07fb8019"
+  },
+  "backend/tests/test_campaign_sources.py": {
+    "mtime": 1796667921.476606,
+    "ast_hash": "ddad5148b0dd7ccf1a9b88b5d29ef0f5",
+    "semantic_hash": "ddad5148b0dd7ccf1a9b88b5d29ef0f5"
+  },
+  "backend/tests/test_identity_review.py": {
+    "mtime": 1796673345.446748,
+    "ast_hash": "d506b13b856ca6900b3eca274814e7f7",
+    "semantic_hash": "d506b13b856ca6900b3eca274814e7f7"
+  },
+  "backend/tests/test_whatsapp_identity_link.py": {
+    "mtime": 1796671816.0675347,
+    "ast_hash": "8bd3b3ba9c3835a278d1a7ae3816e35d",
+    "semantic_hash": "8bd3b3ba9c3835a278d1a7ae3816e35d"
+  },
+  "backend/tests/test_sales_contact.py": {
+    "mtime": 1796673351.0337481,
+    "ast_hash": "99ecb839ea29c6e786cdadd5fad236d3",
+    "semantic_hash": "99ecb839ea29c6e786cdadd5fad236d3"
+  },
+  "frontend/src/institution/FollowupCensus.tsx": {
+    "mtime": 1796676872.391812,
+    "ast_hash": "7143a57764b512b4b0d079723127b103",
+    "semantic_hash": "7143a57764b512b4b0d079723127b103"
+  },
+  "frontend/src/institution/FollowupRoutes.tsx": {
+    "mtime": 1796674665.7266703,
+    "ast_hash": "5c993ac2c5ebed7aa75fc60e396302ea",
+    "semantic_hash": "5c993ac2c5ebed7aa75fc60e396302ea"
+  },
+  "frontend/src/institution/IdentityReview.tsx": {
+    "mtime": 1796671868.4386723,
+    "ast_hash": "bca9ebd4a7cddd4419f89e77e80fb160",
+    "semantic_hash": "bca9ebd4a7cddd4419f89e77e80fb160"
+  },
+  "frontend/src/institution/FollowupCensus.test.tsx": {
+    "mtime": 1796676953.8456144,
+    "ast_hash": "d4084faa01e1114a924a06a57e37f71a",
+    "semantic_hash": "d4084faa01e1114a924a06a57e37f71a"
+  },
+  "frontend/src/institution/FollowupRoutes.test.tsx": {
+    "mtime": 1796669043.042243,
+    "ast_hash": "d40dc5594615a656640f5ad3a67ef989",
+    "semantic_hash": "d40dc5594615a656640f5ad3a67ef989"
+  },
+  "frontend/src/institution/IdentityReview.test.tsx": {
+    "mtime": 1796671868.45167,
+    "ast_hash": "fcd9dfc423176eecc28d1176b6c314d2",
+    "semantic_hash": "fcd9dfc423176eecc28d1176b6c314d2"
+  },
+  "frontend/src/institution/CommercialFollowup.tsx": {
+    "mtime": 1796673004.9774926,
+    "ast_hash": "b592a4060ca788fdee0f3d149f7a3b53",
+    "semantic_hash": "b592a4060ca788fdee0f3d149f7a3b53"
+  },
+  "frontend/src/institution/CommercialFollowup.test.tsx": {
+    "mtime": 1796672971.0310714,
+    "ast_hash": "ee528a5307c14c599dd8a02ddbec55e4",
+    "semantic_hash": "ee528a5307c14c599dd8a02ddbec55e4"
+  },
+  "backend/app/institutional/broadcast_variables.py": {
+    "mtime": 1796673347.6777477,
+    "ast_hash": "90c1f827e3cd5a7f432f2ee1e82f4b2f",
+    "semantic_hash": "90c1f827e3cd5a7f432f2ee1e82f4b2f"
+  },
+  "backend/tests/test_campaign_replacement.py": {
+    "mtime": 1796674648.838134,
+    "ast_hash": "75b5b638248da20d7e9debab53066b0d",
+    "semantic_hash": "75b5b638248da20d7e9debab53066b0d"
+  },
+  "artifacts/live/followup-census-20261207.json": {
+    "mtime": 1796670030.7217753,
+    "ast_hash": "fa210b6f3fda014b6b82e3d45105f91e",
+    "semantic_hash": "fa210b6f3fda014b6b82e3d45105f91e"
+  },
+  "artifacts/live/whatsapp-identity-recovery-20261207.json": {
+    "mtime": 1796675172.1600802,
+    "ast_hash": "abfedf5e2dabd8830f83e2abadb8dc78",
+    "semantic_hash": "abfedf5e2dabd8830f83e2abadb8dc78"
+  },
+  "docs/adaptation/FOLLOWUP_CENSUS_20261207.md": {
+    "mtime": 1796670031.8787744,
+    "ast_hash": "0916c81e9d8a8efcce8f4855a98fb32d",
+    "semantic_hash": "0916c81e9d8a8efcce8f4855a98fb32d"
+  },
+  "docs/adaptation/WHATSAPP_IDENTITY_RECOVERY_20261207.md": {
+    "mtime": 1796675171.027079,
+    "ast_hash": "e8be5817fa7380c2b826b29bcd8a0b41",
+    "semantic_hash": "e8be5817fa7380c2b826b29bcd8a0b41"
+  },
+  "backend/app/institutional/followup_recovery.py": {
+    "mtime": 1796681300.0603628,
+    "ast_hash": "8c972a1f916e9d425142668b14ac7893",
+    "semantic_hash": "8c972a1f916e9d425142668b14ac7893"
+  },
+  "backend/tests/test_followup_recovery.py": {
+    "mtime": 1796681325.4276495,
+    "ast_hash": "a6ca30a3d3f71e5d85ed837c013868d3",
+    "semantic_hash": "a6ca30a3d3f71e5d85ed837c013868d3"
+  },
+  "frontend/src/institution/FollowupRecovery.tsx": {
+    "mtime": 1796681326.2056482,
+    "ast_hash": "c1282ab0c5d285a77813cf40db8600dd",
+    "semantic_hash": "c1282ab0c5d285a77813cf40db8600dd"
+  },
+  "frontend/src/institution/FollowupRecovery.test.tsx": {
+    "mtime": 1796676922.3278913,
+    "ast_hash": "984f5bf7b1d03b9f1193466dd536841d",
+    "semantic_hash": "984f5bf7b1d03b9f1193466dd536841d"
+  },
+  "artifacts/live/followup-classification-routing-20261207.json": {
+    "mtime": 1796677948.1091628,
+    "ast_hash": "ca19d0e88b437034c68eb161ff87a954",
+    "semantic_hash": "ca19d0e88b437034c68eb161ff87a954"
+  },
+  "docs/adaptation/FOLLOWUP_CLASSIFICATION_ROUTING_20261207.md": {
+    "mtime": 1796677948.1091628,
+    "ast_hash": "7bedf39949a2cdb07cef1e3c90dee316",
+    "semantic_hash": "7bedf39949a2cdb07cef1e3c90dee316"
+  },
+  "artifacts/live/followup-recovery-launch-20261207.json": {
+    "mtime": 1796682074.9226923,
+    "ast_hash": "10f056b5f87310092c3a01c86b9c3256",
+    "semantic_hash": "10f056b5f87310092c3a01c86b9c3256"
+  },
+  "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md": {
+    "mtime": 1796682074.9226923,
+    "ast_hash": "f7fd43cd1d79b41569462ceadceffb93",
+    "semantic_hash": "f7fd43cd1d79b41569462ceadceffb93"
   }
 }

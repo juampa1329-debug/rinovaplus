@@ -3,125 +3,139 @@
 # Graph Report - .  (2026-12-07)
 
 ## Corpus Check
-- 315 files · ~159,392 words
+- 349 files · ~163,562 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2699 nodes · 5695 edges · 193 communities (183 shown, 10 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 472 edges (avg confidence: 0.79)
+- 2984 nodes · 6391 edges · 205 communities (195 shown, 10 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 519 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- providers.py
-- Diecisiete cierres cancelados por autorización
-- Respuestas entrantes, clasificación y límites
-- Espacio institucional
-- campaign runtime.py
 - test siie environment finance.py
-- SIIE AGENT AUTOMATION 20261201.md
-- comment automation.py
-- ValueError
+- providers.py
+- Espacio institucional
+- channel workspace.py
+- useInstitution()
 - Panel de mensajería masiva
+- campaign runtime.py
+- grounded replies.py
+- test comment private.py
+- rows()
 - Evidencia agregada de341altas y13borradores;04Dic08:44Bogota
 - whatsapp gemini.py
+- runtime()
+- api.tsx
+- ValueError
 - Avance comercial y exclusiones
-- Worker
 - Importación de noviembre y campañas
 - 16 campanas nuevas v1 activadas
-- .transaction()
-- program commercial.py
-- Eventos y recibos entrantes
-- rows()
-- useInstitution()
+- postgres sql()
+- test campaign replacement.py
 - P25: handoff por responsable, cortes
-- Gestión de campañas
-- Finance
+- Eventos y recibos entrantes
 - Gaira Gourmet: importación y lanzamiento
+- campaign inactivity.py
+- test language complexity.py
+- Preferencias y exclusiones
+- Panel de campañas y seguimiento
+- FollowupCensus.tsx
 - Alta y campañas de los
 - PRE-ICFES: nuevos del Excel y
-- test language complexity.py
-- Panel de campañas y seguimiento
-- InboxPresentation.tsx
 - Seguimientos con beca activados sin
+- program commercial.py
+- test uncertain turn continuation.py
+- prospect excel.py
+- .transaction()
 - domain.py
-- Guardado concurrente y baja expresa
 - Seguimiento con cierre a sesenta
 - PREICFES: 82 revisados, 46 destinatarios
 - Becas opcionales y valor de
 - Seguimientos con beca aprobados por
-- test continuity pilot.py
-- workspace.py
-- postgres sql()
-- test uncertain turn continuation.py
-- test comment private.py
-- Baja global y negociación con
-- Comments.tsx
-- campaign models.py
-- ProspectImport.tsx
-- Evidencia posterior de seguimiento —27Nov2026
-- Strict
-- test grounded social replies.py
-- siie webhook.py
-- Seguimientos con beca desde campañas
+- prospect import.py
+- test social delivery diagnostics.py
 - Seguimiento por tiempo y lista
+- language resilience.py
+- Seguimiento comercial
+- Baja global y negociación con
+- siie preicfes client.py
+- Guardado concurrente y baja expresa
+- campaign models.py
+- Evidencia posterior de seguimiento —27Nov2026
+- Respuestas entrantes, clasificación y límites
+- comment automation.py
+- Seguimientos con beca desde campañas
+- FollowupRoutes.tsx
 - 11campanasv1 para92elegibles0excluidos; informacion pendiente porgrupo,nocampo
-- HTTPException
+- Preferencias y exclusiones
+- test campaign sources.py
+- plan()
+- test reply turns.py
+- workspace.py
+- generation.py
+- SIIE AGENT AUTOMATION 20261201.md
+- DiagnosticsWorkspace.tsx
 - Tres seguimientos por avance activados
 - Formularios, orientación de pago y
 - Revisión de los 41 grupos
 - WPP RED STRIPE IMPORT LAUNCH
-- primary()
-- channel workspace.py
-- comment private.py
 - test reply rate recovery.py
 - Inbox: remarketing e identidad de
-- test reply turns.py
-- runtime()
+- Clasificación comercial y rutas de
+- test continuity pilot.py
+- test grounded social replies.py
+- Cursor
 - Precios recuperados, comentarios y escala
 - Seguimiento y preferencias
 - Evidencia final de seguimiento desde
 - PREICFES archivo3:18nuevas fichas ycampana encurso
 - Entrega y listas de seguimiento
 - Evidencia final de bloqueos y
+- Coexistencia de WhatsApp: implementación, operación
+- api.py
 - test meta history.py
 - siie api.py
+- siie webhook.py
 - Bloqueos del servidor y prioridad
 - Contrato y límites SIIE
 - Gaira: quince revisados y ocho
-- admissions prompt.py
-- generation.py
+- test simulation route.py
 - Continuidad del Inbox, voces y
 - Inbox: stickers, turnos pendientes y
 - Inbox: página acotada y recuperación
-- api.py
+- Recuperación de seguimientos detenidos —
 - Workers
-- grounded replies.py
-- channel recovery.py
-- Cursor
-- siie environment.py
+- Importación de prospectos
+- Strict
 - Auditoría integral de fichas y
-- DiagnosticsWorkspace.tsx
+- ProspectExcel.tsx
 - Evidencia agregada de baja global
 - Masterclass actualizado: ocho fichas y
 - Atención de dos chats y
-- model validator
-- diagnostics.py
+- Recuperación de identidad y respuesta
+- test conversation followup.py
 - Duraciones, jornadas y herencia de
 - # Instagram y privados desde
 - Importación del lote 2026
-- Workspace
-- execute()
-- siie preicfes.py
+- Censo completo de cobertura WhatsApp
+- Destinatarios y elegibilidad
+- HTTPException
+- broadcast followup.py
+- meta history.py
+- link exact person()
 - SIIE: diagnóstico mínimo de rechazos
+- Diecisiete cierres cancelados por autorización
 - Evidencia agregada de formularios, pago
 - ## P25 y P26: pruebas
 - # SIIE · Consulta del
-- Coexistencia de WhatsApp: implementación, operación
+- Registration
 - test siie validation diagnostics.py
 - AgentsPanel.tsx
 - Trece campanas Nov-Dic yMasterclass activadas;
 - Plantilla conjunta enviada a revision
 - Políticas de campañas
+- siie local.py
+- test followup routes.py
 - Motores por etapa
 - Una prueba manual aislada por
 - Campaña PRE-ICFES y destinos
@@ -129,12 +143,13 @@
 - Piloto y recepción SIIE
 - Diagnóstico de listas
 - Detalle de conversación
-- broadcast followup.py
 - Informe y consultas agregadas
 - Horarios y costes
+- Importación de prospectos
 - channel reactions.py
 - opted out()
-- skill policy.py
+- .event time()
+- voice transcripts.py
 - LanguageResilience.tsx
 - Respuesta y entrada al Inbox
 - Ediciones y remitentes
@@ -142,23 +157,20 @@
 - PRICES AGENT ATTENTION 20261204 -
 - Campañas por programa
 - Corte SIIE entorno y piloto
-- BroadcastProspectSetup.tsx
-- ConversationSalesMemory.tsx
-- Entrega y recibos
-- risk()
+- .valid()
 - Espera interna y continuidad
 - Recuperación de respuestas
 - PREICFES NEW SUPPORT RECOVERY 20261202
 - PROGRAM MISSING INFORMATION 20261126 -
-- MissingEdits
+- merge contact edit()
 - Preferencias y exclusiones
+- .valid()
 - CONTACT LIFECYCLE 20261202 - fuente
 - Política de abono inicial
 - Contención de almacenamiento
 - Intereses en clases abiertas
 - Preparación del receptor SIIE
 - Métricas de campañas
-- Métricas de seguimiento
 - PREICFES FINANCED RESTART 20261202 -
 - # P22 · Selección económica
 - # SIIE: financiación y diagnóstico
@@ -168,16 +180,16 @@
 - Evidencia agregada SIIE Test
 
 ## God Nodes (most connected - your core abstractions)
-1. `rows()` - 57 edges
-2. `useInstitution()` - 51 edges
-3. `Strict` - 42 edges
-4. `postgres_sql()` - 42 edges
-5. `key()` - 31 edges
-6. `Seguimiento por tiempo y lista No contactar —27Nov2026` - 29 edges
-7. `Baja global y negociación con beneficios verificados — 27Nov2026` - 29 edges
-8. `guard()` - 28 edges
-9. `Workspace` - 28 edges
-10. `useTask()` - 27 edges
+1. `rows()` - 63 edges
+2. `useInstitution()` - 62 edges
+3. `postgres_sql()` - 58 edges
+4. `Strict` - 47 edges
+5. `key()` - 34 edges
+6. `useTask()` - 33 edges
+7. `replace()` - 31 edges
+8. `Seguimiento por tiempo y lista No contactar —27Nov2026` - 29 edges
+9. `Baja global y negociación con beneficios verificados — 27Nov2026` - 29 edges
+10. `Workspace` - 28 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Estado general nativo versión cinco y traza de ajuste` --semantically_similar_to--> `Flujo y activador generales activos versión cinco`  [INFERRED] [semantically similar]
@@ -194,603 +206,651 @@
 ## Import Cycles
 - 2-file cycle: `frontend/src/institution/InboxPresentation.tsx -> frontend/src/institution/Workspace.tsx -> frontend/src/institution/InboxPresentation.tsx`
 
-## Communities (193 total, 10 thin omitted)
+## Communities (205 total, 10 thin omitted)
 
-### Community 0 - "providers.py"
+### Community 0 - "test siie environment finance.py"
 Cohesion: 0.05
-Nodes (75): actor_allowed(), ready(), record(), actor_allowed(), Dispatcher, increment_reservation(), mark_sending(), Single operational outbox, exact account ownership and uncertain-effect fencing. (+67 more)
+Nodes (69): approved_url(), current(), Environment, One runtime SIIE origin; durable work never migrates to another environment., request_context(), require(), accept_order(), Finance (+61 more)
 
-### Community 1 - "Diecisiete cierres cancelados por autorización"
+### Community 1 - "providers.py"
 Cohesion: 0.06
-Nodes (66): Diagnóstico conserva cero renovaciones, reanudaciones y mensajes, Evidencia confirma motivos de diecisiete sin ampliar muestra individual, Diecisiete cierres y vencimiento técnico — evidencia agregada07Dic2026, core_permission(), ConsentRestore, Audited correction of an initial clerical revocation; never grants sending., restore(), link() (+58 more)
+Nodes (69): actor_allowed(), record(), delivery_url(), Short-lived, queue-bound delivery URL for Instagram Login media retrieval., signature(), actor_allowed(), Dispatcher, increment_reservation() (+61 more)
 
-### Community 2 - "Respuestas entrantes, clasificación y límites"
+### Community 2 - "Espacio institucional"
 Cohesion: 0.05
-Nodes (66): Respuestas entrantes y seguimiento — evidencia agregada07Dic2026, Evidencia mantiene salud final y facturación pendientes, Evidencia de nueve registros y reconciliación incompleta, analytics(), configuration(), contact_details(), details(), gender() (+58 more)
+Nodes (63): operationFailure(), contactConflicts(), fields, rebaseReviewedContact(), ChannelLabel(), channels, ConversationRow(), genericSocialName() (+55 more)
 
-### Community 3 - "Espacio institucional"
-Cohesion: 0.08
-Nodes (39): contactConflicts(), fields, rebaseReviewedContact(), NoContactList(), foregroundPolling(), Activity(), AssigneePicker(), ContactEditor() (+31 more)
+### Community 3 - "channel workspace.py"
+Cohesion: 0.06
+Nodes (48): bindings(), first_name(), Explicit CRM fields for template composition; examples never query contacts., A route, placeholder or username is never a person's first name., _MissingEdits, Only negative lookups, scoped to one pure context preparation., followup_evidence(), followup_risk() (+40 more)
 
-### Community 4 - "campaign runtime.py"
-Cohesion: 0.17
-Nodes (31): check(), A bounded campaign producer using the existing C10 queue and dispatcher., Worker, absolute_wait(), entry_phase(), next_allowed(), now(), enable_delivered_campaign() (+23 more)
-
-### Community 5 - "test siie environment finance.py"
-Cohesion: 0.10
-Nodes (33): assigned(), parametrize, Synthetic HTTP and durable-intent tests; no real people, keys or SIIE writes., test_assignment_rejects_invalid_or_missing_payment_confirmation(), test_bad_pdf_never_downloads_and_does_not_confirm_payment(), test_direct_order_and_recovery_validator_reject_invalid_scope_or_voucher_id(), test_existing_assignment_reports_payment_not_evaluated(), test_existing_order_amount_accepts_exact_whole_json_numbers_without_rounding() (+25 more)
-
-### Community 6 - "SIIE AGENT AUTOMATION 20261201.md"
+### Community 4 - "useInstitution()"
 Cohesion: 0.09
-Nodes (32): Call, Context, Contract, Document, FieldSpec, messages, operationFailure(), request() (+24 more)
+Nodes (39): useInstitution(), useIntent(), useTask(), CadenceEditor(), ConsentEditor(), TemplateForm(), TemplatePanel(), Editor() (+31 more)
 
-### Community 7 - "comment automation.py"
+### Community 5 - "Panel de mensajería masiva"
+Cohesion: 0.07
+Nodes (35): BroadcastProspectSetup(), Bundle, Route, Binding, blank(), BroadcastWorkspace(), Cadence, Campaign (+27 more)
+
+### Community 6 - "campaign runtime.py"
+Cohesion: 0.16
+Nodes (30): entry_phase(), next_allowed(), now(), enroll(), guard(), observe_contact(), observe_identity(), prepare_native() (+22 more)
+
+### Community 7 - "grounded replies.py"
 Cohesion: 0.10
-Nodes (26): reconcile_receipts(), Only the P4 C10 event/outbound consumers run in this application., DraftGateway, Drafts, policy(), Human-requested drafts, explicit model/pricing policy and conservative budgets., reserve_budget(), active_engine() (+18 more)
+Nodes (31): advisor_entry(), entry_turn(), facts_for(), Small editorial review of public institutional sources; never a financial…, Same approved facts in context, returned metadata and citation validation., reviewed_sources(), context(), Bounded, versioned context shared by automatic and suggested social replies. (+23 more)
 
-### Community 8 - "ValueError"
-Cohesion: 0.10
-Nodes (24): model_validator, descriptor(), existing_order_contract(), FinanceContractError, future(), installments(), parameters(), plan_readiness() (+16 more)
+### Community 8 - "test comment private.py"
+Cohesion: 0.11
+Nodes (33): context(), eligible(), enabled(), image_part(), image_result(), incoming_source(), parse(), Contextual, single private replies. A comment author is never a DM recipient ID. (+25 more)
 
-### Community 9 - "Panel de mensajería masiva"
-Cohesion: 0.08
-Nodes (30): Binding, blank(), BroadcastWorkspace(), Cadence, Campaign, CampaignEditor(), CampaignReport(), Component (+22 more)
+### Community 9 - "rows()"
+Cohesion: 0.16
+Nodes (19): origin(), attempts_query(), retire(), Campaigns, candidates(), filters_for(), issues(), matches() (+11 more)
 
 ### Community 10 - "Evidencia agregada de341altas y13borradores;04Dic08:44Bogota"
 Cohesion: 0.13
 Nodes (35): 341nuevas fichas recontrastadas en9partes;341IDs,referencias ymoviles exactos, Asistente Administrativo: 66personas propuestas enBorrador, Barismo y Bartender: 39personas propuestas enBorrador, Centro de Idiomas: 37personas propuestas enBorrador, Cocina: 60personas propuestas enBorrador, Electrónica y Energías Renovables: 2personas propuestas enBorrador, Enfermería: 2personas propuestas enBorrador, Intereses combinados: 11personas propuestas enBorrador (+27 more)
 
 ### Community 11 - "whatsapp gemini.py"
-Cohesion: 0.12
-Nodes (28): context_reads(), Do not carry absent-edit results to a new turn or final revalidation., Replan stale, unattempted replies; never replay a channel side effect., replan(), for_turn(), Inspected, conversation-bound private images for a grounded reply., request_with_images(), backups() (+20 more)
+Cohesion: 0.11
+Nodes (30): context_reads(), Do not carry absent-edit results to a new turn or final revalidation., Replan stale, unattempted replies; never replay a channel side effect., replan(), for_turn(), Inspected, conversation-bound private images for a grounded reply., request_with_images(), backups() (+22 more)
 
-### Community 12 - "Avance comercial y exclusiones"
+### Community 12 - "runtime()"
+Cohesion: 0.11
+Nodes (26): Worker, no_recovery_queue(), fixture, test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction(), test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals(), test_non_transient_errors_are_not_suppressed(), test_pending_signal_revalidation_has_one_writer_transaction_per_signal(), test_recovery_timeout_keeps_dispatch_and_other_maintenance_independent() (+18 more)
+
+### Community 13 - "api.tsx"
+Cohesion: 0.08
+Nodes (30): Call, Context, Contract, Document, FieldSpec, messages, request(), send() (+22 more)
+
+### Community 14 - "ValueError"
+Cohesion: 0.09
+Nodes (11): Block, model_validator, Step, Template, model_validator, field_validator, model_validator, field_validator (+3 more)
+
+### Community 15 - "Avance comercial y exclusiones"
 Cohesion: 0.08
 Nodes (32): campaign-launch-2026-20261126, Evidencia26Nov:55activas y2461números únicos, Evidencia26Nov:36recibosentrega,1lectura,10fallos, Evidencia25Nov:61clasificados y61tareas, Evidencia25Nov:3flujos por caso siguenBorradorv1, commercial-progress-followup-20261125, Evidencia25Nov:no transición automática nueva acreditada, Cadencia autorizada 3000 por24horas y30segundos (+24 more)
 
-### Community 13 - "Worker"
-Cohesion: 0.09
-Nodes (22): Worker, enabled(), test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction(), test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals(), test_non_transient_errors_are_not_suppressed(), test_pending_signal_revalidation_has_one_writer_transaction_per_signal(), parametrize, Lock ownership, stale-read races, fair discovery and projection boundaries. (+14 more)
-
-### Community 14 - "Importación de noviembre y campañas"
+### Community 16 - "Importación de noviembre y campañas"
 Cohesion: 0.12
 Nodes (31): Las 16 campañas nativas por programa completaron el despacho, Configuración preservada y límites explícitos de este trabajo, Corte intermedio 12:05:06 conservado y superado por cierre 12:15:15, Evidencia agregada de importación y campañas de noviembre 2026, Evidencia de habilitación declarada sólo para las 45 altas, Inventario previo y panel final: 92 finalizadas, 5 anteriores En curso, 25 borradores, Evidencia nativa del origen y del resultado de importación, Evidencia de pruebas y despliegue de la reparación del importador (+23 more)
 
-### Community 15 - "16 campanas nuevas v1 activadas"
+### Community 17 - "16 campanas nuevas v1 activadas"
 Cohesion: 0.16
 Nodes (31): Excel 02Dic · PRE-ICFES · Información · Nuevos revisados: 1 destinatarios, Excel 02Dic · Seguimiento · Asistente Administrativo · Nuevos revisados: 1 destinatarios, Excel 02Dic · Seguimiento · Auxiliar Administrativo En Salud · Nuevos revisados: 2 destinatarios, Excel 02Dic · Seguimiento · Aduanas Y Procesos Logísticos Y Automatización · Nuevos revisados: 1 destinatarios, Excel 02Dic · Seguimiento · Barismo Y Bartender · Nuevos revisados: 6 destinatarios, Excel 02Dic · Seguimiento · Cocina Nacional E Internacional · Nuevos revisados: 5 destinatarios, Excel 02Dic · Seguimiento · Mantenimiento Electronico Y Energias Renovables · Nuevos revisados: 9 destinatarios, Excel 02Dic · Seguimiento · Auxiliar En Enfermeria · Nuevos revisados: 7 destinatarios (+23 more)
 
-### Community 16 - ".transaction()"
+### Community 18 - "postgres sql()"
+Cohesion: 0.11
+Nodes (26): layout(), date_column(), evidence_array(), joined_update(), json_cast(), json_scalar(), postgres_sql(), Compatibility for legacy statements used by the PostgreSQL rehearsal flows. (+18 more)
+
+### Community 19 - "test campaign replacement.py"
 Cohesion: 0.14
-Nodes (10): Keep unanswered campaign outreach in campaigns until a real inbound exists., remarketing_view(), active_user(), members(), page_changed(), read_contact(), revision(), sla_join() (+2 more)
+Nodes (27): Conditions, Trigger, enable_delivered_campaign(), Reviewed, atomic handover from a general silence journey to a program journey., Preview only the approval this recent, explicit operation will persist., Reviewed change of an unused program flow; never retire or replay old work., replace(), reviewed() (+19 more)
 
-### Community 17 - "program commercial.py"
-Cohesion: 0.10
-Nodes (25): CommercialProfile, ExtractedProgram, FinancialInstallment, FinancialPlan, import_program(), ImportUrl, field_validator, model_validator (+17 more)
-
-### Community 18 - "Eventos y recibos entrantes"
-Cohesion: 0.16
-Nodes (24): observe(), project(), Attributable incoming edits. Keep originals and never replay old provider IO., recovered_provider(), reference(), targets(), bounded_provider(), create_contact() (+16 more)
-
-### Community 19 - "rows()"
-Cohesion: 0.20
-Nodes (13): retire(), Campaigns, candidates(), filters_for(), issues(), next_message_name(), public(), Read the frozen version, including the send following an active wait. (+5 more)
-
-### Community 20 - "useInstitution()"
-Cohesion: 0.15
-Nodes (26): useInstitution(), useIntent(), useTask(), CadenceEditor(), ConsentEditor(), TemplateForm(), TemplatePanel(), Editor() (+18 more)
-
-### Community 21 - "P25: handoff por responsable, cortes"
+### Community 20 - "P25: handoff por responsable, cortes"
 Cohesion: 0.12
 Nodes (28): CorridaP25Dec1:3writesregistrados,1formulario,1vinculo,1alta;0asignaciones/ordenes/WhatsApp/pagos/Moodle, Matriz P25:32operaciones,22conobservacion,0aceptadas porfila;2/8criterios yreensayoGET posterior, Matriz32filas actuales comocorte estructurado;estatus seinterpretanconactualizacionesdelosinformes, 408backend33UI25recuperacionlecturas y11multipart aisladas, nosuiteglobalverde, Reensayo2Dic23:36UTC:4GET0POST,paymentpaid yPDFexistente validado sinconciliarPOSTrechazado, Alcorte2Dic01:04UTC:escriturasOFF,recepcionON,pasarelaOFF,pilotoHumano;0nuevosgrants, 22/32conalgun caso nativo no equivalen afilas aceptadas;0/32aceptadas y2/8criterios, P25:29rutas32operaciones deSIIE Test; Moodle ypagos reales excluidos (+20 more)
 
-### Community 22 - "Gestión de campañas"
-Cohesion: 0.16
-Nodes (25): anchor(), campaign_origin(), catalog_programs(), delivery_sql(), eligible_job(), frontier(), labels(), needs_inbound() (+17 more)
+### Community 21 - "Eventos y recibos entrantes"
+Cohesion: 0.17
+Nodes (22): observe(), project(), Attributable incoming edits. Keep originals and never replay old provider IO., recovered_provider(), reference(), targets(), bounded_provider(), delivery() (+14 more)
 
-### Community 23 - "Finance"
-Cohesion: 0.25
-Nodes (10): accept_order(), Finance, flow(), live(), payload(), One reviewed registration/chat grant, never a provider-wide permission., Read saved outcomes without a source request or POST replay., Query a rejected original order; never repeat its POST or change plans. (+2 more)
-
-### Community 24 - "Gaira Gourmet: importación y lanzamiento"
+### Community 22 - "Gaira Gourmet: importación y lanzamiento"
 Cohesion: 0.14
 Nodes (27): Evidencia de límites, privacidad y alcance exclusivamente offline del ajuste documental, Evidencia de siete campañas v1 activas, Meta aprobada y controles de audiencia, Evidencia de oferta general/Negocios y corrección HTML previa al guardado, Evidencia agregada del lanzamiento Gaira Gourmet y sus límites, Evidencia del archivo recibido, 27 altas y revisión de las posibles coincidencias, Evidencia de la orden de remitente/envío inmediato y habilitación sólo de 27 nuevos, Evidencia inicial de cinco entregas y 22 preparados; no despacho completado, Importación: 27 altas, 15 posibles coincidencias retenidas y tres teléfonos inválidos/ausentes (+19 more)
 
-### Community 25 - "Alta y campañas de los"
+### Community 23 - "campaign inactivity.py"
+Cohesion: 0.15
+Nodes (25): anchor(), campaign_origin(), catalog_programs(), delivery_sql(), eligible_job(), frontier(), labels(), needs_inbound() (+17 more)
+
+### Community 24 - "test language complexity.py"
+Cohesion: 0.20
+Nodes (24): snapshot(), choose(), for_turn(), turn_plan(), LanguageResilience, policy(), parametrize, test_both_models_use_approved_backup_directly_without_paid_commercial_detour() (+16 more)
+
+### Community 25 - "Preferencias y exclusiones"
+Cohesion: 0.17
+Nodes (24): read(), blocked(), classify(), latest(), moment(), page(), Read-only, keyset-paged WhatsApp follow-up coverage review., Classify actual turns; a new incoming message always beats a reminder. (+16 more)
+
+### Community 26 - "Panel de campañas y seguimiento"
+Cohesion: 0.09
+Nodes (24): variableKeys(), Binding, blank(), CampaignWorkspace(), Doc, emptyFilters(), Executions(), Filters (+16 more)
+
+### Community 27 - "FollowupCensus.tsx"
+Cohesion: 0.09
+Nodes (20): FollowupCensus(), FollowupCensusContent(), Item, Page, reasons, stamp(), mock, person (+12 more)
+
+### Community 28 - "Alta y campañas de los"
 Cohesion: 0.14
 Nodes (26): Evidencia de listas, etapas, Meta aprobada, cadencia y muestra de etapa, Evidencia agregada del lanzamiento de 22 revisados y sus cortes conservados, Evidencia nativa de 22 altas y 22 habilitaciones acotadas, Evidencia del panel final y límites de este lanzamiento autorizado, Evidencia final de 22 aceptados, 13 entregados y cero pendientes/inciertos, Evidencia de cortes previos preservados bajo el cierre final, Importación final: 22 importados, 19 en revisión, cero Listos y cero sobrescritos, Titular autoriza crear únicamente 22 recuperables y enviar campaña por programa (+18 more)
 
-### Community 26 - "PRE-ICFES: nuevos del Excel y"
+### Community 29 - "PRE-ICFES: nuevos del Excel y"
 Cohesion: 0.14
 Nodes (26): Evidencia agregada de importación y campaña PRE-ICFES del 01/12/2026, Evidencia de habilitación 21/21 y campaña Meta PRE-ICFES aprobada, Evidencia de oferta aprobada observada, sin cambiar ficha de programa, Evidencia de origen, 21 altas, 81 coincidencias y dos teléfonos inválidos, Evidencia final de 21 aceptados, 15 entregados, tres lecturas/respuestas y tres fallos, Evidencia de cortes previos preservados, sin sumarlos como campañas distintas, Evidencia de pruebas, límites offline y panel de campaña Completada, 21 IDs nuevos y 21 elegibles, cero excluidos adicionales; guardas de envío intactas (+18 more)
-
-### Community 27 - "test language complexity.py"
-Cohesion: 0.20
-Nodes (24): snapshot(), choose(), for_turn(), LanguageResilience, policy(), parametrize, test_both_models_use_approved_backup_directly_without_paid_commercial_detour(), test_complexity_requires_two_models_but_no_stage_list_and_trial_accepts_4000() (+16 more)
-
-### Community 28 - "Panel de campañas y seguimiento"
-Cohesion: 0.09
-Nodes (23): variableKeys(), Binding, blank(), CampaignWorkspace(), Doc, emptyFilters(), Executions(), Kind (+15 more)
-
-### Community 29 - "InboxPresentation.tsx"
-Cohesion: 0.10
-Nodes (23): ChannelLabel(), channels, ConversationRow(), genericSocialName(), InboxContactProfile(), inboxDisplayName(), InboxFilters, InboxIdle() (+15 more)
 
 ### Community 30 - "Seguimientos con beca activados sin"
 Cohesion: 0.11
 Nodes (25): Fecha final persistida y calendario no garantizado, Evidencia agregada de activación exclusiva de seguimientos con beca, Guardas canónicas y límite quinientas abiertas, Incidentes no ocultos tras activación, Publicación8af3679 recuperada con historial concurrente intacto, Nuevo corte reemplaza sólo preparación previa, Validación y límites no amplían aceptaciones, Estados activos y misma población preservada en dos acciones (+17 more)
 
-### Community 31 - "domain.py"
-Cohesion: 0.13
-Nodes (23): ActionDecision, ActionWrite, AgentWrite, AssignmentWrite, chain_for(), ContextWrite, effective_configuration(), Mutation (+15 more)
-
-### Community 32 - "Guardado concurrente y baja expresa"
+### Community 31 - "program commercial.py"
 Cohesion: 0.11
-Nodes (23): Three-way CRM edits: only the operator's changed fields, under writer lock., 75 comprobaciones backend focalizadas pasan, Publicación preserva contribuciones de seguimiento, Backend saludable y frontend publicado, Borrador y base sobreviven lecturas y navegación, Evidencia: concurrency, Evidencia: deployments, Evidencia agregada del guardado y baja —27Nov2026 (+15 more)
+Nodes (20): agent_facts(), CommercialProfile, ExtractedProgram, FinancialInstallment, FinancialPlan, import_program(), ImportUrl, payment_timing() (+12 more)
 
-### Community 33 - "Seguimiento con cierre a sesenta"
+### Community 32 - "test uncertain turn continuation.py"
+Cohesion: 0.12
+Nodes (22): continuation_text(), Bound unanswered DM batches to real receipts, without a second model or DDL., Drop exact whole-part echoes before both speech synthesis and text queueing., A partially sent group does not cover its input; keep it for replanning. Scope…, A fresh authenticated input may continue past a terminal unknown send. Never…, require_settled(), snapshot(), uncertain_context() (+14 more)
+
+### Community 33 - "prospect excel.py"
+Cohesion: 0.20
+Nodes (22): contact_details(), Current CRM and declared request, separate from preparation-time charts., ExcelFile, ExcelMapping, inspect(), install(), is_red(), mapped() (+14 more)
+
+### Community 34 - ".transaction()"
+Cohesion: 0.16
+Nodes (6): Keep unanswered campaign outreach in campaigns until a real inbound exists., remarketing_view(), active_user(), revision(), sla_join(), Workspace
+
+### Community 35 - "domain.py"
+Cohesion: 0.14
+Nodes (22): ActionDecision, ActionWrite, AgentWrite, AssignmentWrite, chain_for(), ContextWrite, effective_configuration(), Mutation (+14 more)
+
+### Community 36 - "Seguimiento con cierre a sesenta"
 Cohesion: 0.11
 Nodes (23): Alcance autorizado: revisión Meta y cero activación de campañas, Despliegue y pruebas del corte final, Evidencia de cierre a sesenta horas y tres Meta de beneficios, Tres borradores sin destinatarios preparados, activaciones o pruebas, Estado general nativo versión cinco y traza de ajuste, Guardas, avanzados y cadencia conservados, Catálogo de tres beneficios con estado APPROVED, Tres plantillas de beneficios aprobadas por Meta (+15 more)
 
-### Community 34 - "PREICFES: 82 revisados, 46 destinatarios"
+### Community 37 - "PREICFES: 82 revisados, 46 destinatarios"
 Cohesion: 0.17
 Nodes (23): 46seleccionados:40nuevos y6existentes; IDs,telefonos yRecipientIDs unicos, 15campanas nuevas v1 para46elegibles,0excluidos adicionales; observadas Encurso, PREICFES: 82 revisados, 46 destinatarios activados; cortes iniciales 02Dic2026 evidencia agregada, 36fuera:10origen ya enviado,14equivalentes entregados,3SIIE/origen,7avances,1cierre,1identidad, 46procesados46habilitados0retenidos; expiracion04Dic16:00UTC y3PREreconsultados, Marcador del lote105 ya entregado con saludo incorrecto: solo etiqueta y nota corregidas, sin repetir mensaje, No contactar: cuatro paginas25/25/25/16, cero coincidencias con los82numeros, Primer corte13:56Bogota:1intento1aceptado1fallo provider45prepared (+15 more)
 
-### Community 35 - "Becas opcionales y valor de"
+### Community 38 - "Becas opcionales y valor de"
 Cohesion: 0.12
 Nodes (23): Evidencia agregada de valor de programas y borradores —27Nov2026, Tres registros CRM persisten como borradores sin envíos, Límites declarados por el titular para ROI e investigación, Estilo central versión ocho y hechos citables publicados, Referencias de seguimientos activos conservadas, Cero resultados institucionales no prueba inexistencia de convenios, Validación y despliegue final sin efecto generativo nuevo, Cuerpos aprobados conservan beneficios y límites previos (+15 more)
 
-### Community 36 - "Seguimientos con beca aprobados por"
+### Community 39 - "Seguimientos con beca aprobados por"
 Cohesion: 0.12
 Nodes (23): Catálogo Meta: tres aprobadas con cuatro, cuatro y tres variables, Alcance expreso excluye activar o enviar, Calendario nominal y revisión previa de convocatoria, Evidencia agregada de borradores de seguimiento con beca, Dos flujos y activadores permanecen en borrador, Sin cambios de aplicación, SIIE o plazas académicas, Vínculos y variables corregidos sin nuevos envíos, Autorización de revisar tres textos y preparar sin enviar (+15 more)
 
-### Community 37 - "test continuity pilot.py"
-Cohesion: 0.15
-Nodes (20): enqueue(), Action, create(), finish(), fixture(), phone(), Explicit, single-chat fixture for a live continuity pilot; never provider IO., review() (+12 more)
+### Community 40 - "prospect import.py"
+Cohesion: 0.20
+Nodes (21): core_permission(), Batch, custom_values(), decision(), entry_hash(), phone(), Prepare, process() (+13 more)
 
-### Community 38 - "workspace.py"
+### Community 41 - "test social delivery diagnostics.py"
 Cohesion: 0.13
-Nodes (16): merge_contact_edit(), Unrelated activity is harmless; concurrent edits to the same value conflict.…, Command, ContactWrite, ControlWrite, ConversationRead, ConversationWrite, ManualWrite (+8 more)
+Nodes (20): install(), install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), install(), Only fixed numeric HTTP/Graph codes; never error text or response bodies. (+12 more)
 
-### Community 39 - "postgres sql()"
-Cohesion: 0.14
-Nodes (18): date_column(), evidence_array(), joined_update(), json_cast(), json_scalar(), postgres_sql(), Compatibility for legacy statements used by the PostgreSQL rehearsal flows., rewrite_subqueries() (+10 more)
-
-### Community 40 - "test uncertain turn continuation.py"
+### Community 42 - "Seguimiento por tiempo y lista"
 Cohesion: 0.12
-Nodes (21): continuation_text(), Bound unanswered DM batches to real receipts, without a second model or DDL., Drop exact whole-part echoes before both speech synthesis and text queueing., Retire only provably unattempted older bot parts after the quiet window. The…, A fresh authenticated input may continue past a terminal unknown send. Never…, require_settled(), supersede_queued(), uncertain_context() (+13 more)
+Nodes (21): Read authenticated replies once for the selected flow, across all attempts., Flujo general existente activo en versión tres, Activador de inactividad activo en versión tres, Cierre respetuoso con Juan Pablo y opción de baja, Seguimiento por tiempo y lista No contactar —27Nov2026, Tres flujos por avance permanecen en borrador tras rechazo automático, Ejecuciones filtradas por mensaje y versión, Despliegue y resultado final de métricas requieren evidencia aparte (+13 more)
 
-### Community 41 - "test comment private.py"
-Cohesion: 0.22
-Nodes (20): eligible(), parse(), save_policy(), generated(), grounding(), original(), parametrize, test_comment_policy_saves_only_comment_fields_with_recent_authority_and_revision() (+12 more)
+### Community 43 - "language resilience.py"
+Cohesion: 0.13
+Nodes (17): DraftGateway, Drafts, Human-requested drafts, explicit model/pricing policy and conservative budgets., reserve_budget(), assert_snapshot(), compatible(), execute(), is_transcription() (+9 more)
 
-### Community 42 - "Baja global y negociación con"
+### Community 44 - "Seguimiento comercial"
+Cohesion: 0.19
+Nodes (18): Apply, classification(), commit(), evidence(), Item, observe(), person(), plan() (+10 more)
+
+### Community 45 - "Baja global y negociación con"
 Cohesion: 0.09
 Nodes (21): Explicit contact requests shared by campaigns and reply scheduling., Baja entrante y exclusiones · Las solicitudes automáticas llevan prueba de origen y no inventan un operador, Baja entrante y exclusiones · backend/app/institutional/voice_transcripts.py aplica la misma regla después de guardar una transcri, Baja entrante y exclusiones · La recuperación histórica recorre sólo eventos opt_out de entrada autenticada atribuibles a un mensa, Baja entrante y exclusiones · Cuando no quedan esos eventos, la misma recuperación busca una conversación abierta de una persona q, Baja entrante y exclusiones · El alcance entre canales requiere identidades vinculadas a la misma ficha, Becas y conversación comercial · Lectura nativa de siete ofertas pertinentes: Cocina nocturna, Repostería, Barismo/Bartender, Turismo, Becas y conversación comercial · Se identificó otra omisión: la proyección de hechos para financiación/objeciones retiraba presentati (+13 more)
 
-### Community 43 - "Comments.tsx"
-Cohesion: 0.12
-Nodes (18): Session, Setting, Comment, CommentAI(), CommentPost(), Comments(), labels, PostMedia() (+10 more)
+### Community 46 - "siie preicfes client.py"
+Cohesion: 0.18
+Nodes (19): descriptor(), existing_order_contract(), FinanceContractError, future(), installments(), parameters(), plan_readiness(), PlanConfigurationRequired (+11 more)
 
-### Community 44 - "campaign models.py"
+### Community 47 - "Guardado concurrente y baja expresa"
+Cohesion: 0.12
+Nodes (22): 75 comprobaciones backend focalizadas pasan, Publicación preserva contribuciones de seguimiento, Backend saludable y frontend publicado, Borrador y base sobreviven lecturas y navegación, Evidencia: concurrency, Evidencia: deployments, Evidencia agregada del guardado y baja —27Nov2026, Evidencia: limitations (+14 more)
+
+### Community 48 - "campaign models.py"
 Cohesion: 0.17
 Nodes (16): install(), Institutional P8 routes; no legacy campaign router or second sender., Shorten the general silence closure without replaying completed steps., shorten(), target(), version(), waiting_due(), install() (+8 more)
 
-### Community 45 - "ProspectImport.tsx"
-Cohesion: 0.12
-Nodes (18): prepareImportedCampaign(), aliases, Inspection, normalize(), ProspectBundle, ProspectEntry, ProspectExcel(), Row (+10 more)
-
-### Community 46 - "Evidencia posterior de seguimiento —27Nov2026"
+### Community 49 - "Evidencia posterior de seguimiento —27Nov2026"
 Cohesion: 0.16
 Nodes (20): Sustitución temporal acotada al estado avanzado anterior, Rechazo automático de activación adicional conservado, Tres recorridos avanzados en borrador versión dos, Estado de biblioteca de las tres plantillas de avance, Borradores evitan duplicar espera de ocho horas, Cierre de veintiún días aprobado por Meta, Sin nuevas aceptaciones, autorizaciones artificiales o replay, Pruebas focalizadas pasan con ocho fallos heredados (+12 more)
 
-### Community 47 - "Strict"
-Cohesion: 0.11
-Nodes (17): AB, Segment, Trigger, Recovery, Pricing, Prepare, ExistingOrderReview, Command (+9 more)
+### Community 50 - "Respuestas entrantes, clasificación y límites"
+Cohesion: 0.13
+Nodes (20): Respuestas entrantes y seguimiento — evidencia agregada07Dic2026, Evidencia mantiene salud final y facturación pendientes, Evidencia de nueve registros y reconciliación incompleta, Métricas de todas las versiones, no personas únicas, Cadencia local y permisos conservados sin forzar cierres, Seguimientos: segundo corte y límites operativos — informe07Dic2026, Segundo censo: siete activos y trece listas sin abiertas, Rechazo Meta de facturación distinto de indisponibilidad del modelo (+12 more)
 
-### Community 48 - "test grounded social replies.py"
+### Community 51 - "comment automation.py"
 Cohesion: 0.18
-Nodes (18): parse(), agent_facts(), payment_timing(), Describe a complete future financing schedule, never a general grace period., parametrize, result(), test_composed_global_prompt_is_not_duplicated_in_private_reply(), test_generated_array_is_a_contract_failure_not_an_unknown_result() (+10 more)
+Nodes (15): reconcile_receipts(), enqueue(), Only the P4 C10 event/outbound consumers run in this application., policy(), active_engine(), authorize_send(), available(), comment_context() (+7 more)
 
-### Community 49 - "siie webhook.py"
-Cohesion: 0.19
-Nodes (15): install(), catalogs(), install(), Reviewed registration commands; durable intent precedes every SIIE write., auth_mode(), config(), credentials_configured(), Ingress (+7 more)
-
-### Community 50 - "Seguimientos con beca desde campañas"
+### Community 52 - "Seguimientos con beca desde campañas"
 Cohesion: 0.14
 Nodes (20): Hitos absolutos de ocho, treinta y seis y sesenta horas, Entrega original probada por trabajo y webhook autenticados, Doce pendientes, ocho señales y capacidad quinientas, Recarga limpia verificada sin eludir rechazo, Dedupe canónico entre general y especial sin replay histórico, Integración concurrente y fragmentos históricos conservados, Interés declarado resuelto temporalmente contra catálogo activo, Descubrimiento acotado a veinticuatro y cursor reutilizado (+12 more)
 
-### Community 51 - "Seguimiento por tiempo y lista"
-Cohesion: 0.13
-Nodes (20): Flujo general existente activo en versión tres, Activador de inactividad activo en versión tres, Cierre respetuoso con Juan Pablo y opción de baja, Seguimiento por tiempo y lista No contactar —27Nov2026, Tres flujos por avance permanecen en borrador tras rechazo automático, Ejecuciones filtradas por mensaje y versión, Despliegue y resultado final de métricas requieren evidencia aparte, Graphify reproducible y fechado sin actualización automática (+12 more)
+### Community 53 - "FollowupRoutes.tsx"
+Cohesion: 0.11
+Nodes (15): ApiError, Batch, CommercialFollowupCard(), CommercialFollowupReview(), Item, Review, mock, person (+7 more)
 
-### Community 52 - "11campanasv1 para92elegibles0excluidos; informacion pendiente porgrupo,nocampo"
+### Community 54 - "11campanasv1 para92elegibles0excluidos; informacion pendiente porgrupo,nocampo"
 Cohesion: 0.18
 Nodes (19): 142fichas pendientes y121historias candidatas;115paginas completas y6noverificables retenidas, EnviosCBN continuan30-40s; loteanterior conserva50prepared, sinprueba deparada total, 04Dic17:48:50UTC:11Encurso,92prepared y0intentos/aceptados/entregas/lecturas/respuestas/errores/inciertos, Nov-Dic214 revisados,92existentes seleccionados; activado sinintentos alcorte04Dic17:48:50UTC - evidencia agregada, 92IDs existentes y92rutas unicas habilitados92/92/0; controlexpiracion06Dic12local, 11campanasv1 para92elegibles0excluidos; informacion pendiente porgrupo,nocampo origen completo, PREICFES(2)Encursov2:23elegibles0excluidos,plantillaexistenteMetaaprobada esMarketingJuanPablo, 04Dic17:48:50UTC:PREICFES(2)activa23prepared y0intentos oaceptaciones Meta (+11 more)
 
-### Community 53 - "HTTPException"
-Cohesion: 0.19
-Nodes (10): get(), own(), Registration, person_ref(), parse(), pending_input(), A bounded transcription step before program routing; original audio stays…, Oldest unread voice in the unanswered group, bound to the latest intent. A… (+2 more)
+### Community 55 - "Preferencias y exclusiones"
+Cohesion: 0.20
+Nodes (12): Immediate canonical suppression from attributable customer input, without LLM…, receive(), supported(), apply_no_contact(), no_contact_list(), Canonical no-contact status and explicit operator-confirmed opt-out., A live list over persisted requests; never writes a tag or grants consent., Apply one request to all verified canonical identities, never guessed matches.… (+4 more)
 
-### Community 54 - "Tres seguimientos por avance activados"
+### Community 56 - "test campaign sources.py"
+Cohesion: 0.17
+Nodes (17): absolute_wait(), Flow, accounts(), Reviewed source-account routing to a pre-existing WhatsApp follow-up route., resolve(), test_case_flow_prevents_duplicate_normal_and_meta_enrollments(), test_cross_flow_enrollment_fence_prevents_new_work(), fixture() (+9 more)
+
+### Community 57 - "plan()"
+Cohesion: 0.18
+Nodes (17): closure_due(), install(), plan(), Use original receipt anchor or a persisted wait; never date an invented chat., runtime_links(), stamp(), parametrize, Expired recovery preserves history, current exclusions and the serialized… (+9 more)
+
+### Community 58 - "test reply turns.py"
+Cohesion: 0.19
+Nodes (17): request_body(), generate(), Retire only provably unattempted older bot parts after the quiet window. The…, supersede_queued(), Worker, fixture(), parametrize, response() (+9 more)
+
+### Community 59 - "workspace.py"
+Cohesion: 0.16
+Nodes (17): Command, ContactWrite, ControlWrite, ConversationRead, ConversationWrite, ManualWrite, MergeWrite, MessageWrite (+9 more)
+
+### Community 60 - "generation.py"
+Cohesion: 0.13
+Nodes (13): complete(), provider_options(), Reuse configured model catalogs and the provider gateway without discovery., Use explicit primary/fallback routes; uncertain POSTs are never repeated., Read metadata only; never call load_models or a provider endpoint., require_provider(), simulation_schema(), can_failover() (+5 more)
+
+### Community 61 - "SIIE AGENT AUTOMATION 20261201.md"
+Cohesion: 0.16
+Nodes (15): requestPayload(), ChoiceMessage, ExistingOrder, Flow, Installment, money(), Option, SavedOperation (+7 more)
+
+### Community 62 - "DiagnosticsWorkspace.tsx"
+Cohesion: 0.14
+Nodes (11): ContinuityPilot(), State, DiagnosticsWorkspace(), Entry, sections, stateLabels, details, explainInboxError() (+3 more)
+
+### Community 63 - "Tres seguimientos por avance activados"
 Cohesion: 0.16
 Nodes (18): Evidencia agregada de activación de tres seguimientos —27Nov2026, Sin inscripción manual, reintento incierto o entrega nueva acreditada, Flujos nativos: tres activos con un paso y espera interna cero, Exclusión No contactar en alcance canónico y ventana real, Estados activos y lista de bajas observados sin alerta, Plantillas nativas: tres activas y dos activaciones nuevas, Activadores nativos: tres activos con prioridad por avance, Operación de configuración sin código ni nuevas aceptaciones (+10 more)
 
-### Community 55 - "Formularios, orientación de pago y"
+### Community 64 - "Formularios, orientación de pago y"
 Cohesion: 0.15
 Nodes (18): Detalle humano final y crecimiento posterior separados de la migración, Configuración y muestra productiva posteriores al ajuste, Acción nativa acotada con autorización reciente, revisión y CAS, Sin verificación de pago, campaña nueva o ampliación de permisos, Dos formularios claros registrados y un caso protegido retenido, Migración sólo de esperas compatibles y versiones inmutables, Formularios, orientación de pago y cierre a siete días —27Nov2026, Formulario enviado y declaración de diligenciamiento con evidencias distintas (+10 more)
 
-### Community 56 - "Revisión de los 41 grupos"
+### Community 65 - "Revisión de los 41 grupos"
 Cohesion: 0.21
 Nodes (18): Evidencia de cero altas, cambios de consentimiento, activaciones y mensajes manuales, Evidencia nativa: 22 Listos, 19 en revisión y cero importados, Evidencia de 35 consultas de bajas y 22 de identidad, sin coincidencias, Evidencia agregada de revisión de 41 grupos de noviembre, Evidencia de límites de autorización, identidad y privacidad, 22 candidatos sin rutas coincidentes en búsqueda de destinatarios WhatsApp · CBN, 35 móviles válidos consultados en No contactar; cero coincidencias observadas, 22 con teléfono y programa claros quedaron Listos para posible alta CRM (+10 more)
 
-### Community 57 - "WPP RED STRIPE IMPORT LAUNCH"
+### Community 66 - "WPP RED STRIPE IMPORT LAUNCH"
 Cohesion: 0.14
 Nodes (18): Backend healthy17:47:05UTC yrollout17:47:12; frontend finalfc92342cSuccess46s, Importador Excel: validacion productiva y segundo corte secuencial - evidencia agregada, Segundo corte18:02:12UTC:39aceptados33entregados incl2leidos1respuesta2fallos y129prepared, 05Dic17:42:38UTC:1intento1aceptado1entregado,0lecturas/respuestas/errores y167prepared, wpp-red-stripe-import-launch-20261205 - fuente completa reextraida; conserva sus cortes historicos, Importador Excel: validacion productiva y segundo corte secuencial - informe, Listado230total25draft23actuales182finalizadas; nuevo lote18actuales11concluidas, sin100%entrega, Excel real: hojaWP203-502,297entradas y168importados129revision0listos;recibo exacto (+10 more)
 
-### Community 58 - "primary()"
-Cohesion: 0.21
-Nodes (15): Immediate canonical suppression from attributable customer input, without LLM…, receive(), supported(), apply_no_contact(), blocked(), blocked_contacts(), no_contact_list(), Canonical no-contact status and explicit operator-confirmed opt-out. (+7 more)
-
-### Community 59 - "channel workspace.py"
-Cohesion: 0.24
-Nodes (16): P4 transport extension of the accepted P3 human workspace., concrete_goal(), context(), current_facts(), graph(), qualification(), Durable, conversation-bound commercial observations with quoted provenance., A reference to a remembered goal is not a new statement of that goal. (+8 more)
-
-### Community 60 - "comment private.py"
-Cohesion: 0.12
-Nodes (15): context(), enabled(), image_part(), image_result(), incoming_source(), Contextual, single private replies. A comment author is never a DM recipient ID., One actual Meta thumbnail; no arbitrary hosts, credentials or redirects., Match the recipient returned by Meta, never the public comment author's ID. (+7 more)
-
-### Community 61 - "test reply rate recovery.py"
+### Community 67 - "test reply rate recovery.py"
 Cohesion: 0.24
 Nodes (14): defer(), eligible(), Bounded recovery of rejected text inference; never retry a channel send., Revisit only recent, explicitly rejected inference with no channel job., Worker, data(), parametrize, setup() (+6 more)
 
-### Community 62 - "Inbox: remarketing e identidad de"
+### Community 68 - "Inbox: remarketing e identidad de"
 Cohesion: 0.11
 Nodes (18): Inbox: remarketing e identidad de WhatsApp — 28 de noviembre de 2026, Evidencia agregada de INBOX_REMARKETING_IDENTITIES, Se usó «Identidad y unificación reversible» del CRM: selección de la ficha principal, confirmación explícita, autenticac, 5190f42 extiende la resolución sólo a personas ya vinculadas con un Merge activo del CRM. La consulta sigue limitada a l, La recuperación nativa conserva firma, recibo cifrado, digest, normalizador, cuenta/ruta, revisión y deduplicación origi, Se reprocesó una sola entrada auténtica: el «Hola» del28Nov10:01:39 pasó al hilo original de la campaña y apareció en el, La bitácora permitió además identificar el saludo original del27Nov20:15:47 con el mismo conflicto. Se conserva sin repr, Nueva vista rápida «Remarketing» y filtros «Remarketing · sin respuesta» / «Remarketing · todas». Se basan en mensajes s (+10 more)
 
-### Community 63 - "test reply turns.py"
+### Community 69 - "Clasificación comercial y rutas de"
+Cohesion: 0.14
+Nodes (17): Evidencia conserva histórico82 y recuperación certificada cero, Clasificación y rutas — evidencia agregada07Dic2026, General anterior y 0202 pausados; inciertos conservados, Tres alternativas Meta por avance activas con prioridad doscientos, Cierre general Meta aprobado sin pregunta ni promesa de beca, Último corte de 5.109 rutas, no mensajes autorizados, Timeout inicial no tratado como éxito; resultado posterior pendiente, Tres censos secuenciales distinguen rutas, fichas y personas (+9 more)
+
+### Community 70 - "test continuity pilot.py"
+Cohesion: 0.20
+Nodes (15): Action, create(), finish(), fixture(), phone(), Explicit, single-chat fixture for a live continuity pilot; never provider IO., review(), target() (+7 more)
+
+### Community 71 - "test grounded social replies.py"
 Cohesion: 0.22
-Nodes (15): A partially sent group does not cover its input; keep it for replanning. Scope…, snapshot(), Worker, fixture(), parametrize, response(), test_openrouter_keeps_strict_turn_decisions_including_wait_in_one_request(), test_pending_batch_keeps_old_question_quotes_first_and_binds_every_query_to_owner() (+7 more)
+Nodes (15): parse(), parametrize, result(), test_composed_global_prompt_is_not_duplicated_in_private_reply(), test_context_uses_saved_prompts_history_and_reviewed_programs_without_private_public_memory(), test_generated_array_is_a_contract_failure_not_an_unknown_result(), test_generated_public_reply_must_match_the_confirmed_operation(), test_generated_replies_are_not_limited_to_greetings() (+7 more)
 
-### Community 64 - "runtime()"
-Cohesion: 0.29
-Nodes (14): digest(), SimulationRequest, apply(), prepare(), An explicit model trial never edits the published agent or grants permissions., parametrize, request(), runtime() (+6 more)
+### Community 72 - "Cursor"
+Cohesion: 0.16
+Nodes (6): Cursor, fixture, state(), test_human_control_only_allows_explicit_reviewed_drafts(), test_meta_native_reply_does_not_silence_gemini_but_crm_send_does(), test_local_catalog_mapping_checks_full_environment_and_parses_pg()
 
-### Community 65 - "Precios recuperados, comentarios y escala"
+### Community 73 - "Precios recuperados, comentarios y escala"
 Cohesion: 0.12
 Nodes (17): Aceptación canónica e iniciales conservadas, Acuse público automático con privado aceptado durable, Precios recuperados, comentarios y escala del Dashboard — 26Nov2026, Recuperación acotada de lectura del Inbox, Grafo de desarrollo separado de memoria privada, Publicación comprobada con límites y fallos heredados, Ensayo real de Cocina validado sin envío ni CRM, Ensayo institucional y contrato manual acotados (+9 more)
 
-### Community 66 - "Seguimiento y preferencias"
+### Community 74 - "Seguimiento y preferencias"
 Cohesion: 0.17
 Nodes (16): crm-followups-20261124, Evidencia24Nov:flujoyactivador activosv2, Evidencia24Nov:NoContactcanónico verificado, Evidencia24Nov:22de24hilos conrecibos, Flujo y activador Activo v2 al24Nov, Recorrido8h,36h,60h y21d desde salida de referencia, CRM FOLLOWUPS 20261124, Sólo seguimiento de personas que ya conversaron (+8 more)
 
-### Community 67 - "Evidencia final de seguimiento desde"
+### Community 75 - "Evidencia final de seguimiento desde"
 Cohesion: 0.19
 Nodes (16): Dos especiales seis y activadores cuatro persistidos, Alcance entregado sin conversación previa autorizado, Activación autorizada produjo registros automáticos, Exploración y trabajo acotados sin censo global, Ramas e historia de fragmentos preservadas, ef74513 fija sólo programa verificado en campaña derivada, Evidencia final de seguimiento desde campañas entregadas —28Nov2026, Tres entregas automáticas verificadas en corte secuencial final (+8 more)
 
-### Community 68 - "PREICFES archivo3:18nuevas fichas ycampana encurso"
+### Community 76 - "PREICFES archivo3:18nuevas fichas ycampana encurso"
 Cohesion: 0.20
 Nodes (16): 12listas de6flujos activos:LogBeca0/0/2,GastroBeca0/0/15,General0/0/0 y3avances0, Conteos de12listas abiertas en6flujos: corte07Dic2026 - evidencia agregada, Silencio21-08Bogota todoslosdias;primerhorario previsto08Dic08h sujetoaguardas ycola, Vencimientos08Dic madrugada:Log01:07:29/01:38:09 yGastro00:51:41-02:14:33, CampanaPRE(3)v1 activadaEncurso,plantillaMetaaprobada esMarketingJuanPablo, SegundoCSV07Dic14:15:41UTC:11aceptados9entregados incl2leidos2respuestas1fallo7prepared, PREICFES archivo3:18nuevas fichas ycampana encurso - evidencia agregada, Solo18IDs nuevos/rutasCBN habilitados18/18/0; control09Dic08local sin reconsultaUTCindividual (+8 more)
 
-### Community 69 - "Entrega y listas de seguimiento"
+### Community 77 - "Entrega y listas de seguimiento"
 Cohesion: 0.17
 Nodes (16): Una vista de audiencia falló sin verificar elegibilidad, Filtros actuales no atómicos y versiones activas, Evidencia agregada de entrega y listas de seguimiento, Métricas de todas las versiones y semántica de eventos, Incidentes recientes y actividad concurrente sin exclusividad causal, Lectura productiva sin intervención o prueba de facturación, Avanzados y suma de mensajes de las seis filas, Entrega y listas de seguimiento —28Nov2026 10:23 Bogotá (+8 more)
 
-### Community 70 - "Evidencia final de bloqueos y"
+### Community 78 - "Evidencia final de bloqueos y"
 Cohesion: 0.19
 Nodes (16): Corte posterior registra dieciséis y quince entregas, Corrección autorizada preserva exclusiones y evita duplicados, Corte secuencial anterior con fallo individual ya existente, Muestra posterior con cero bloqueos y diecisiete lecturas lentas, Base materializada de mensajes antes de recibos, Huellas de proyección y bloqueo institucional sin alterar tiempos, Evidencia final de bloqueos y prioridad de seguimientos —28Nov2026, Etapas independientes ante quinientos tres sin repetir efectos (+8 more)
 
-### Community 71 - "test meta history.py"
+### Community 79 - "Coexistencia de WhatsApp: implementación, operación"
+Cohesion: 0.17
+Nodes (11): Coexistencia de WhatsApp: evidencia agregada, identity_review(), Recovery preserves receipts and unknown effects; it never blindly resends., Recoveries, Recovery, install(), listing(), CRM view of quarantined identity conflicts, never a source of new messages. (+3 more)
+
+### Community 80 - "api.py"
+Cohesion: 0.23
+Nodes (15): application(), create_app(), Institutional HTTP boundary. No owner-preview cookie, startup DDL or provider…, general_instructions(), recommended_delivery(), install(), lifespan(), install() (+7 more)
+
+### Community 81 - "test meta history.py"
 Cohesion: 0.22
 Nodes (15): confirmed_meta_echo(), diagnose_meta_echoes(), Recognize a redundant projection only by the provider's accepted ID. An echo…, Bounded flags for a scoped admin read, never source text or identifiers. This…, echo_race_database(), parametrize, test_early_echo_only_stops_being_a_new_turn_after_matching_acceptance_commits(), test_echo_deduplication_never_guesses_across_scope_content_direction_or_receipts() (+7 more)
 
-### Community 72 - "siie api.py"
+### Community 82 - "siie api.py"
 Cohesion: 0.28
 Nodes (15): configured(), credential(), _fresh(), install(), _invalid(), normalize(), parameters(), period_binding() (+7 more)
 
-### Community 73 - "Bloqueos del servidor y prioridad"
+### Community 83 - "siie webhook.py"
+Cohesion: 0.23
+Nodes (12): install(), auth_mode(), config(), credentials_configured(), Ingress, invalid_fields(), SIIE -> CRM ingress: signed minimal snapshots, no messages or enrollment claims., Log only schema-owned paths and fixed codes after signature verification.… (+4 more)
+
+### Community 84 - "Bloqueos del servidor y prioridad"
 Cohesion: 0.19
 Nodes (16): Corrección de bloqueos autorizada sin alterar exclusiones, Materializar mensajes solicitados antes de recibos auténticos, Historia, aceptaciones y límites de sistemas conservados, Bloqueos del servidor y prioridad de seguimientos —28Nov2026, advance_due atiende vencida primero con guardas completas, Un activador por vuelta y cursor separado por versión, Contratos de pruebas y ruta pglast corregidos, Etapas independientes ante fallos transitorios sin replay (+8 more)
 
-### Community 74 - "Contrato y límites SIIE"
+### Community 85 - "Contrato y límites SIIE"
 Cohesion: 0.14
 Nodes (16): Continuidad parcial sólo con aceptación acreditada, Identidad más reciente y ventana real del canal, Imágenes entrantes inspeccionadas y ligadas al hilo, Continuidad del contexto y mensajes con imágenes, Lecturas PostgreSQL REPEATABLE READ READ ONLY, Reconstrucción de turno sobre entrada autenticada vigente, Cambios reales de contexto siguen invalidando salida, Inbox · Descarte tras guardar el interés del cliente (+8 more)
 
-### Community 75 - "Gaira: quince revisados y ocho"
+### Community 86 - "Gaira: quince revisados y ocho"
 Cohesion: 0.27
 Nodes (15): Barismo y Bartender: 3 destinatarios; plantilla aprobada respectiva, Cocina Nacional e Internacional: 3 destinatarios; plantilla aprobada respectiva, Repostería y Pastelería: 2 destinatarios; plantilla aprobada respectiva, Cierre secuencial: 8 aceptados, 5 entregados incluyendo 1 leido y 2 respuestas atribuidas, Gaira: quince revisados y ocho fichas; cierre 02Dic 12:42:13 Bogota - evidencia agregada, Guardas de bajas, avances, Humano, consentimiento y dedupe preservadas, Configuracion nativa; sin app, DDL, servicios, modelos, precios, plantillas, SIIE o redeploy, 3 campanas nuevas: Cocina 3, Reposteria 2 y Barismo/Bartender 3 (+7 more)
 
-### Community 76 - "admissions prompt.py"
-Cohesion: 0.21
-Nodes (12): facts_for(), Small editorial review of public institutional sources; never a financial…, Same approved facts in context, returned metadata and citation validation., reviewed_sources(), instructions(), AdmissionsPolicy, AdmissionsReply, assemble_prompt() (+4 more)
+### Community 87 - "test simulation route.py"
+Cohesion: 0.30
+Nodes (12): SimulationRequest, apply(), prepare(), An explicit model trial never edits the published agent or grants permissions., parametrize, request(), test_skill_focus_is_a_closed_manual_selection_not_a_custom_prompt_or_path(), test_trial_can_omit_unsupported_temperature_without_changing_the_saved_profile() (+4 more)
 
-### Community 77 - "generation.py"
-Cohesion: 0.17
-Nodes (10): complete(), provider_options(), Reuse configured model catalogs and the provider gateway without discovery., Use explicit primary/fallback routes; uncertain POSTs are never repeated., Read metadata only; never call load_models or a provider endpoint., require_provider(), simulation_schema(), OpenRouterClient (+2 more)
-
-### Community 78 - "Continuidad del Inbox, voces y"
+### Community 88 - "Continuidad del Inbox, voces y"
 Cohesion: 0.13
 Nodes (15): Gráfica fija con escala adaptativa publicada, Tres adquisiciones acotadas sin repetir cuerpo, Destinatario e inactividad con revalidación exacta, Contención y envíos inciertos conservados, Continuidad del Inbox, voces y gráfica — 26 de noviembre de 2026, Publicación final sin respuesta automática posterior acreditada, Checkpoint humano permite continuar entradas posteriores, Supervisor cada treinta minutos sólo propuesto (+7 more)
 
-### Community 79 - "Inbox: stickers, turnos pendientes y"
+### Community 89 - "Inbox: stickers, turnos pendientes y"
 Cohesion: 0.13
 Nodes (15): Inbox: stickers, turnos pendientes y derivaciones a Humano — 28 de noviembre de 2026, Evidencia agregada de INBOX_STICKER_HANDOFF_RECOVERY, Un tercer contacto fue buscado inicialmente en dos cuentas antiguas y por el usuario social aportado. Ninguna de esas le, `backend/app/institutional/channel_events.py` admite stickers con identificador auténtico en la cola existente. El regis, `backend/app/institutional/whatsapp_gemini.py` aplaza tres segundos una operación que espera audio o imagen. Permanece p, `backend/app/institutional/grounded_replies.py` aclara que una consulta de contenido, una objeción o trabajar todo el dí, Cuando la decisión realmente sea revisar, la misma transacción que confirma el turno y cambia a Humano crea una tarea de, La primera conversación recibió dos orientaciones nuevas, ambas Entregadas: plan financiero contrastado con la ficha aca (+7 more)
 
-### Community 80 - "Inbox: página acotada y recuperación"
+### Community 90 - "Inbox: página acotada y recuperación"
 Cohesion: 0.13
 Nodes (15): Inbox: página acotada y recuperación de fallos de lectura — 28 de noviembre de 2026, Evidencia agregada de INBOX_PAGE_TIMEOUT, En PostgreSQL, sólo para Inbox, `workspace.listing` materializa primero los identificadores filtrados y ordenados de la , La lectura continúa en la transacción autorizada READ ONLY/REPEATABLE READ existente. No se añade caché compartida, índi, El coordinador del frontend admite respuestas502/503/504 `server_temporarily_unavailable` exclusivamente para el GET exa, Si esa ronda aún falla, el polling de la misma búsqueda espera5,10,20y30segundos, con máximo30, en vez de iniciar otra r, 190 pruebas backend seleccionadas pasan, incluyendo diez pruebas de la frontera/paginación/permisos, SQL PostgreSQL pars, 26 pruebas frontend seleccionadas pasan; incluyen502/503/504sinJSON, coalescencia, consulta exacta, no recuperación de o (+7 more)
 
-### Community 81 - "api.py"
-Cohesion: 0.26
-Nodes (13): application(), create_app(), Institutional HTTP boundary. No owner-preview cookie, startup DDL or provider…, general_instructions(), recommended_delivery(), install(), lifespan(), install() (+5 more)
+### Community 91 - "Recuperación de seguimientos detenidos —"
+Cohesion: 0.18
+Nodes (14): Recuperación registrada y revalidación — evidencia agregada07Dic2026, Evidencia confirma 414 más 17 y estado de revalidación, Renovar sólo aptos del grupo autorizado hasta diecisiete de diciembre, Recuperación de seguimientos detenidos — informe07Dic2026, Grafo conserva estado pendiente anterior como histórico, Timeout inicial y recibo interrumpido recuperados consultando misma operación, Una traza interna de cierre no acredita todos los recibos de Meta, Dieciséis cierres futuros y una recuperación tardía de treinta y seis horas (+6 more)
 
-### Community 82 - "Workers"
+### Community 92 - "Workers"
 Cohesion: 0.18
 Nodes (4): Drain old authenticated opt-outs one at a time; one idle scan per minute., Reconciler, maintenance(), Workers
 
-### Community 83 - "grounded replies.py"
-Cohesion: 0.24
-Nodes (12): advisor_entry(), entry_turn(), context(), Bounded, versioned context shared by automatic and suggested social replies., redact(), pending_bot_history(), can_wait(), Conservative closure permission, not semantic deduplication of questions. (+4 more)
+### Community 93 - "Importación de prospectos"
+Cohesion: 0.23
+Nodes (11): link(), ProspectSetup, model_validator, Explicit outbound WhatsApp onboarding for reviewed imported CRM prospects., review_all(), reviewed_contact(), setup(), normalize() (+3 more)
 
-### Community 84 - "channel recovery.py"
-Cohesion: 0.24
-Nodes (9): identity_review(), Recovery preserves receipts and unknown effects; it never blindly resends., Recoveries, context_keys(), matches(), Resolve authenticated aliases within an identical or explicitly reviewed person., An active operator merge is authority; phone/name similarity never is.…, reviewed_person() (+1 more)
+### Community 94 - "Strict"
+Cohesion: 0.18
+Nodes (13): AB, Segment, Pricing, AgentPermission, Command, ExistingOrderReview, Command, Configuration (+5 more)
 
-### Community 85 - "Cursor"
-Cohesion: 0.21
-Nodes (3): Cursor, test_meta_native_reply_does_not_silence_gemini_but_crm_send_does(), test_local_catalog_mapping_checks_full_environment_and_parses_pg()
-
-### Community 86 - "siie environment.py"
-Cohesion: 0.22
-Nodes (10): approved_url(), current(), Environment, One runtime SIIE origin; durable work never migrates to another environment., request_context(), require(), env(), fixture (+2 more)
-
-### Community 87 - "Auditoría integral de fichas y"
+### Community 95 - "Auditoría integral de fichas y"
 Cohesion: 0.16
 Nodes (14): Horarios parciales y contenidos conservados, Alias revisados sin asignar jornada ni matrícula, Descarte autorizado de borrador sin eludir revisión, Nueve abonos mayores corregidos y releídos, Auditoría integral de fichas y nombres de búsqueda — 26Nov2026, Editor con diagnóstico seguro y normalización booleana, Tarifas de Salud, Gastronomía y PRE, Veintisiete fichas nativas auditadas (+6 more)
 
-### Community 88 - "DiagnosticsWorkspace.tsx"
-Cohesion: 0.19
-Nodes (7): ContinuityPilot(), State, DiagnosticsWorkspace(), Entry, sections, stateLabels, mock
+### Community 96 - "ProspectExcel.tsx"
+Cohesion: 0.18
+Nodes (12): aliases, Inspection, normalize(), ProspectBundle, ProspectEntry, ProspectExcel(), Row, Sheet (+4 more)
 
-### Community 89 - "Evidencia agregada de baja global"
+### Community 97 - "Evidencia agregada de baja global"
 Cohesion: 0.14
 Nodes (14): Evidencia: academic_audit, Evidencia: automatic_optout, Evidencia: commits, Evidencia: date, Evidencia: deployments, Evidencia agregada de baja global y negociación, Evidencia: institution_dna, Evidencia: native_verification (+6 more)
 
-### Community 90 - "Masterclass actualizado: ocho fichas y"
+### Community 98 - "Masterclass actualizado: ocho fichas y"
 Cohesion: 0.23
 Nodes (13): Evidencia de incremento y contraste conserva 27 para revisión, Masterclass actualizado: ocho fichas y campaña de Logística — evidencia agregada, Evidencia del corte de ocho destinos sin reintento, Ocho altas y 27 posibles coincidencias retenidas, Sólo nuevos de la actualización autorizados para envío, Una campaña de Logística versión uno activada una vez, Ocho intentos, cuatro entregados y un fallo individual al corte, 752 filas intactas y 35 añadidas exclusivamente en Logística (+5 more)
 
-### Community 91 - "Atención de dos chats y"
+### Community 99 - "Atención de dos chats y"
 Cohesion: 0.21
 Nodes (13): Respuestas individuales y cobertura pendiente — evidencia agregada07Dic2026, Evidencia separa entrega individual, audio leído y ampliación sin ejecutar, Caso B: audio transcrito derivado a Humano para trámite documental, Caso B: una toma de audio leída y confirmación textual leída, Censo y seguimiento entre cuentas mediante 311 no implementados, Origen delivered_campaign y exclusión general dejan posible brecha, Caso A: una campaña individual y una entrega sin replay, Caso A quedó esperando tras expiración de operación (+5 more)
 
-### Community 92 - "model validator"
-Cohesion: 0.15
-Nodes (7): Block, Conditions, Flow, model_validator, Step, Template, Filters
+### Community 100 - "Recuperación de identidad y respuesta"
+Cohesion: 0.19
+Nodes (13): Evidencia anónima del caso C: dos registros y cuatro entregas, Caso C: recuperación de identidad — evidencia agregada07Dic2026, Recuperación de identidad y respuesta de campaña — informe07Dic2026, Prevención exige coincidencia exacta autenticada, no nombres parecidos, Caso C: botón real recibido, retenido por conflicto de identidad, Un evento recuperado y cuatro bloques IA entregados sin replay, Logística y masterclass guardadas sin copiar historiales o identidad académica, Botón no reemplaza programa y saludo no usa etiquetas técnicas (+5 more)
 
-### Community 93 - "diagnostics.py"
-Cohesion: 0.21
-Nodes (12): install(), install(), projection(), Read-only operational timeline. No prompt, credentials, payload or customer…, Only explicitly selected telemetry crosses the administrative boundary., read(), install(), test_api_requires_recent_channel_authority_and_is_idempotent() (+4 more)
+### Community 101 - "test conversation followup.py"
+Cohesion: 0.27
+Nodes (11): exclusion(), classify(), Conversation evidence for phone arrivals, independent of Excel imports., parametrize, test_actual_program_information_can_enter_general_followup_without_excel_origin(), test_declared_current_student_is_held_out_of_commercial_reconciliation(), test_generic_reminders_are_not_evidence_of_program_information(), test_greetings_and_unsent_information_do_not_become_followup_proof() (+3 more)
 
-### Community 94 - "Duraciones, jornadas y herencia de"
+### Community 102 - "Duraciones, jornadas y herencia de"
 Cohesion: 0.15
 Nodes (13): Duraciones y jornadas académicas confirmadas, Disponibilidad preservada y páginas vigentes preparadas, Folletos y aclaraciones expresas del titular, Duraciones, jornadas y herencia de modelos — 26Nov2026, Herencia del motor y necesidad comercial, A1 y A2 juntos; idiomas adicionales y TIC sin completar, Pendientes reales y presentación de Multimedia rechazada, Veinte fichas actualizadas con importes conservados (+5 more)
 
-### Community 95 - "# Instagram y privados desde"
+### Community 103 - "# Instagram y privados desde"
 Cohesion: 0.26
 Nodes (13): Primeraparteautoaceptada,otrascanceladas;ecoredundante soloporIDbinarioycontextoexacto,noportexto, FBEnfermeria recibidoperoSonnetdecidioreview;privadoyacusemanualesaceptados ycontrolIArestaurado, ComentarioIGSaludOral genuino:autoprivado1yacusepublico1aceptados,privadoLeido, SegundoDMconcitafalla;autoIGomitecitavisualantesPOST preservando preguntaspedientesyfrontera, Ensayo18:20sigueincompleto:1parteautoaceptada,2canceladas;enlacefaltantemanualnuevoaceptado, Decisioncanalversionadacomercioconprograma→privado;sinevidencia/rechazo→revision, Diagnosticochat23:35:26UTC sampled9/provider2/accepted2,coincidenciascontexto0, Pruebasfocalizadas/publicaciones conservadas;no suitecompleta niaceptacion funcional universal (+5 more)
 
-### Community 96 - "Importación del lote 2026"
+### Community 104 - "Importación del lote 2026"
 Cohesion: 0.17
 Nodes (12): Evidenciainicial26Nov:55borradores yMeta5/14, crm-import-2026-20261126, Evidenciainicial26Nov:2620fichasnuevas, CRM IMPORT 2026 20261126, 55campañasBorradorv2 antes del lanzamiento, 2026xls:2620fichas nuevas de3992filas, 550posibles coincidencias CRM, Corte inicial Meta5aprobadas14en revisión (+4 more)
 
-### Community 97 - "Workspace"
-Cohesion: 0.20
-Nodes (6): followup_evidence(), followup_risk(), Read-only fallback for a routed chat without a current assessment., social_avatar_url(), Workspace, Parent
-
-### Community 98 - "execute()"
-Cohesion: 0.17
-Nodes (11): execute(), Only pure, completed-local text attempts; never replay a channel/tool POST., One complete answer; tracing excludes prompt, secrets and customer data., rejection_wait(), timeout_recovery_allowed(), can_failover(), LanguageRoute, BaseModel (+3 more)
-
-### Community 99 - "siie preicfes.py"
+### Community 105 - "Censo completo de cobertura WhatsApp"
 Cohesion: 0.21
-Nodes (10): AgentPermission, Command, next_installment(), order_amount_matches(), Operator-reviewed Pre-ICFES journey with encrypted environment-bound intents., A prior paid voucher must not prevent GET reconciliation of its successor., reviewable_successor(), sender() (+2 more)
+Nodes (12): Desglose global por cuenta y motivos distinto del subconjunto esperando, Censo completo de cobertura WhatsApp — evidencia agregada07Dic2026, Evidencia del censo secuencial y cero mutaciones, 4.833 rutas y 4.831 fichas con historial, hasta cursor final, awaiting_reply no equivale a información completa; estudiante fuera de comercial, Censo sin altas, rutas, consentimientos, campañas o mensajes, Diez clasificaciones agregadas de rutas al corte, Censo completado tras corregir permiso y reducir a cuatro rutas (+4 more)
 
-### Community 100 - "SIIE: diagnóstico mínimo de rechazos"
+### Community 106 - "Destinatarios y elegibilidad"
+Cohesion: 0.29
+Nodes (11): analytics(), configuration(), details(), gender(), incoming_bucket(), matches(), normalized(), Declared CRM segmentation and preparation-time campaign statistics. No… (+3 more)
+
+### Community 107 - "HTTPException"
+Cohesion: 0.23
+Nodes (9): check(), A bounded campaign producer using the existing C10 queue and dispatcher., ready(), Worker, fence(), get(), case(), fixture (+1 more)
+
+### Community 108 - "broadcast followup.py"
+Cohesion: 0.21
+Nodes (9): configured_stages(), PreinscritosReconciler, Move CRM stage only after a real Meta sent/delivered/read receipt., Reconcile approved broadcast deliveries without producing another send., received_preinscritos(), blocked_contacts(), One canonical suppression set for broadcast preview and dispatch., Shared authority for audience exclusion and already-recorded closure. (+1 more)
+
+### Community 109 - "meta history.py"
+Cohesion: 0.27
+Nodes (11): create_contact(), stage(), generic_social_name(), created_at(), echo(), install(), private_accepted(), project() (+3 more)
+
+### Community 110 - "link exact person()"
+Cohesion: 0.29
+Nodes (10): context_keys(), Resolve authenticated aliases within an identical or explicitly reviewed person., An active operator merge is authority; phone/name similarity never is.…, reviewed_person(), select(), full_name(), link_exact_person(), phone() (+2 more)
+
+### Community 111 - "SIIE: diagnóstico mínimo de rechazos"
 Cohesion: 0.17
 Nodes (12): SIIE: diagnóstico mínimo de rechazos del webhook — 28 de noviembre de 2026, Evidencia mínima del diagnóstico de validación SIIE, 8eb7c22 añade `siie_webhook_invalid_field field=<ruta> code=<código>` únicamente después de verificar la firma de la pet, Las rutas proceden exclusivamente de los nombres estáticos de Event/Person y del índice válido0–17 de `documentos`. Nomb, JSON malformado, claves duplicadas y constantes no finitas se diagnostican como `$` / `invalid_json`. Las referencias ad, 108 pruebas focalizadas pasan, incluidas14nuevas del diagnóstico: rutas exactas, índices de lista, tipos, referencia nul, Los cambios productivos concurrentes de seguimientos y contención se incorporaron por fast-forward hasta25681d5 antes de, Despliegue de8eb7c22 verificado: backend `x2oghhfgs3956ynyvhrjhwhu`, saludable 2026-11-28T17:22:13Z, rollout completo 20 (+4 more)
 
-### Community 101 - "Evidencia agregada de formularios, pago"
+### Community 112 - "Diecisiete cierres cancelados por autorización"
+Cohesion: 0.24
+Nodes (11): Diagnóstico conserva cero renovaciones, reanudaciones y mensajes, Evidencia confirma motivos de diecisiete sin ampliar muestra individual, Diecisiete cierres y vencimiento técnico — evidencia agregada07Dic2026, Diagnóstico con siete activadores activos, sin recuperar o enviar, Dos cierres de Logística y quince de Gastronomía cancelados, Máximo técnico de cuarenta y ocho horas no cubre cierre sesenta más cola, Diecisiete cierres cancelados por autorización técnica vencida — informe07Dic2026, Contención observada separada de causa nativa de los diecisiete (+3 more)
+
+### Community 113 - "Evidencia agregada de formularios, pago"
 Cohesion: 0.20
 Nodes (11): Límites públicos del ajuste y clasificación, Clasificación autenticada distingue pago concreto y pregunta general, Cierre vigente de siete días sustituye duración final anterior, Despliegue final bc2dade comprobado antes de la acción, Evidencia agregada de formularios, pago y cierre de siete días, Validación focalizada sin afirmar suite completa verde, Esperas incrementales producen objetivos temporales, Pauta elegida por el titular: ocho, treinta y seis, sesenta horas y veintiún días (+3 more)
 
-### Community 102 - "## P25 y P26: pruebas"
+### Community 114 - "## P25 y P26: pruebas"
 Cohesion: 0.25
 Nodes (11): {, # P22 · Costo y calidad con el contexto completo · 28 de noviembre de 2026, Cierre pilotoTest: escriturasOFF,recepcionON,chatHumano,pasarelaOFF ypagos0, Corte historico28Nov: volanteHTTP422 pendiente yrevisionSIIE aplazada30Nov, Inscripcion noesmatricula,pago,acceso niMoodle; documentosprivados yconsentimiento delapersona, P25 yP26 preparados como planes separados deProduccion; cortes iniciales0/32 y0/8, Corte Test previo: planfinanciado HTTP200 pero PDF esperaafirmacion autentica nueva, Corte posterior: IA emitePDF HTTP200 yLeido;titular confirma recepcion sinSLA universal (+3 more)
 
-### Community 103 - "# SIIE · Consulta del"
+### Community 115 - "# SIIE · Consulta del"
 Cohesion: 0.27
 Nodes (11): {, Nueva corrida local todoHTTP200 primerintento,40eventosRinova14SIIE,PDF554530bytes;preparaDesarrollo, e6b4865 consultaemision rechazada porGET sinrepetirPOST niasignar plan, CorridasSIIE propias yvolante externo no concilian laemision original niacreditanPDF delpiloto, GETrechazadoamountCop secompatibiliza enteroexacto;SIGUEbloqueoconversationId/context_mismatch, Logs financieros de vocabulario fijo concilianrequest_id sinrespuestas,PII,credenciales odocumentos, # SIIE · Consulta del volante original después del rechazo · 30 de noviembre de 2026, EnsayoBAUlocal recuperaevento original al tercerintento yvalidaPDF554327bytes,sinMeta nipagos (+3 more)
 
-### Community 104 - "Coexistencia de WhatsApp: implementación, operación"
-Cohesion: 0.27
-Nodes (10): Coexistencia de WhatsApp: evidencia agregada, generic_social_name(), created_at(), echo(), install(), private_accepted(), project(), Project confirmed Meta outgoing messages without sending or opening a reply… (+2 more)
+### Community 116 - "Registration"
+Cohesion: 0.33
+Nodes (4): catalogs(), own(), Registration, person_ref()
 
-### Community 105 - "test siie validation diagnostics.py"
+### Community 117 - "test siie validation diagnostics.py"
 Cohesion: 0.38
 Nodes (10): payload(), parametrize, Only bounded schema paths/codes may leave signed webhook validation., signed(), test_duplicate_json_keys_are_not_projected_or_logged(), test_error_volume_is_bounded_without_logging_unknown_property_names(), test_future_time_is_value_error_without_logging_the_time(), test_personal_paths_are_allowlisted_and_unknown_names_never_leak() (+2 more)
 
-### Community 106 - "AgentsPanel.tsx"
+### Community 118 - "AgentsPanel.tsx"
 Cohesion: 0.25
 Nodes (9): AgentsPanel(), emptyAgent(), emptyStage(), Event, lineList(), Review, Simulation, Supervision (+1 more)
 
-### Community 107 - "Trece campanas Nov-Dic yMasterclass activadas;"
+### Community 119 - "Trece campanas Nov-Dic yMasterclass activadas;"
 Cohesion: 0.33
 Nodes (10): 13activadas con341elegibles0excluidos; conjuntav2 reconoce plantilla aprobada sin cambiartexto oaudiencia, Trece campanas Nov-Dic yMasterclass activadas; instantanea inicial04Dic - evidencia agregada, Instantanea inicial:11intentos10aceptados8entregados incl1leido,0respuestas,1sending330prepared y0errores, 341IDs disjuntos,341moviles y341identidades deruta exactos;341habilitados0retenidos, UnrefreshMasterclass agoto tiempo; conservado1sent previo yCSVposterior exitoso sin repetiractivacion oenvio, Titular confirma prueba recibida yautoriza13campanas solo para341claros;214posiblesCRM y48dudosos retenidos, Trece campanas Nov-Dic yMasterclass activadas; instantanea inicial04Dic - informe, Guardas intactas,cadencia3000/24h30s ySeguimiento trasconfirmacion proveedor (+2 more)
 
-### Community 108 - "Plantilla conjunta enviada a revision"
+### Community 120 - "Plantilla conjunta enviada a revision"
 Cohesion: 0.33
 Nodes (10): Plantilla conjunta enviada a revision Meta; campanas sin activar - evidencia agregada, 341personas propuestas:330unprograma y11multiinteres,un mensaje por persona, Resultados en las13: Sin destinatarios preparados;0activaciones,trabajos,mensajes,consentimientos o CRMwrites, Una solicitud nativa: misma plantilla/texto esMarketingCBN pasa a En revision de Meta, no aprobada, 13campanas reabiertas Borradorv1, misma cuenta,cantidades,selecciones y filtros, Titular aprueba mensaje conjunto y autoriza solo revision Meta, manteniendo campanas sin envios, Informes anteriores preservados como cortes historicos; esta actualizacion documenta cambio posterior, Plantilla conjunta enviada a revision Meta; campanas sin activar - informe (+2 more)
 
-### Community 109 - "Políticas de campañas"
+### Community 121 - "Políticas de campañas"
 Cohesion: 0.29
 Nodes (7): history_digest(), parent_digest(), partition(), principal(), Closed P8 authority on a native copy; historical profiles stay unchanged., release(), verify()
 
-### Community 110 - "Motores por etapa"
+### Community 122 - "siie local.py"
+Cohesion: 0.29
+Nodes (9): local_source(), mapped_programs(), merge_reviewed(), Reviewed local SIIE copies. Missing fields stay missing; manual edits survive…, Three-way merge, including plan/instalment keys. Never overwrite manual edits., A numeric SIIE ID alone never identifies a local program across environments., reviewed_draft(), save_source() (+1 more)
+
+### Community 123 - "test followup routes.py"
+Cohesion: 0.24
+Nodes (7): fixture, parametrize, Sender preparation cannot create consent, profiles, messages or merged people., setup(), test_case_followup_can_prepare_same_profile_route_without_becoming_general(), test_review_uses_current_source_and_rejects_protected_cases(), test_two_source_accounts_never_create_two_target_routes_for_one_phone()
+
+### Community 124 - "Motores por etapa"
 Cohesion: 0.22
 Nodes (10): Atención social y cupos por cuenta, Motores activos y atención de comentarios, Motores de IA activos · corte 25Nov, Piloto nota de voz e imagen · tres partes Leídas, Recuperación social sin replay, P22 sin aceptación comercial nueva · corte 25Nov, Herencia de agentes conservando memoria y permisos, Motor de agentes por etapa y margen de salida (+2 more)
 
-### Community 111 - "Una prueba manual aislada por"
+### Community 125 - "Una prueba manual aislada por"
 Cohesion: 0.39
 Nodes (9): UnaPOST aceptada con unwamid en593ms; entrega,lectura yrecepcion deltitular no confirmadas, Catalogo CRM sincronizado Aprobada por Meta; Manager Activa calidad pendiente, 13campanas04Dic siguenBorrador,341prospectos propuestos y0envios; plantilla conjunta ahora aprobada, Destinatario titular terminado5144 verificado por prueba Cocina26Nov Leida y mismo chatCBN; Humano conservado, Plantilla conjunta aprobada y prueba unica al titular - evidencia agregada, Plantilla conjunta aprobada y prueba unica al titular - informe, Orden del titular: consultar aprobacion y una prueba a su WhatsApp antes de activar campanas, Solo evidencia agregada sin secretos; historicos conservados y sinapp,deploy,SIIE,precios omodelos (+1 more)
 
-### Community 112 - "Campaña PRE-ICFES y destinos"
+### Community 126 - "Campaña PRE-ICFES y destinos"
 Cohesion: 0.22
 Nodes (9): preicfes-campaign-launch-20261125, Evidencia25Nov:PREICFES100fichas,102destinos, EvidenciainicialPREICFESsinentregatotal, Rutas alternas exactas con consentimiento por identidad, CadenciaPREICFES1000por24h30s en corte25Nov, PREICFEScorteinicial:1entrega y97preparados principales, PREICFES CAMPAIGN LAUNCH 20261125, PREICFES100principales+2alternativos activados25Nov (+1 more)
 
-### Community 113 - "project()"
+### Community 127 - "project()"
 Cohesion: 0.31
 Nodes (8): get(), put(), Private SIIE drafts/receipts on the existing institutional settings store. Only…, recent(), section(), phone(), project(), A document-bound link is authority; a shared phone alone never is.
 
-### Community 114 - "Piloto y recepción SIIE"
+### Community 128 - "Piloto y recepción SIIE"
 Cohesion: 0.22
 Nodes (9): Catálogos resueltos no acreditan emisor ni pagos, Catálogos nativos R7 consultados · corte25Nov, Valores e IDs nativos sin inventar ni fusionar, P23 · Catálogos R7 de inscripción, Firma válida con reloj emisor adelantado, sin ampliar300s, Ensayo público PRE-ICFES y recepción firmada, Piloto parcial no acepta P23 ni acredita volante, Primera recepción SIIE real confirmada ·25Nov19:17Bogotá (+1 more)
 
-### Community 115 - "Diagnóstico de listas"
+### Community 129 - "Diagnóstico de listas"
 Cohesion: 0.22
 Nodes (9): P24 diagnóstico de listas: implementación0%, aceptación0/6, P24 — Diagnóstico de listas de conversaciones, mensajes y contactos, Propuestas de listado, historial y adjuntos pendientes, Optimizar conserva autorización, límites e idempotencia, Diagnóstico de voz: cupo y duración son causas separadas, Espera configurada60s distinta de cola y generación, P24 — Inicio, carga del Inbox y capacidad de atención, Línea base representativa y carga institucional pendientes (+1 more)
 
-### Community 116 - "Detalle de conversación"
+### Community 130 - "Detalle de conversación"
 Cohesion: 0.36
 Nodes (7): contextual_entry(), enrich(), origin(), A signed reply to accepted campaign outreach can start a commercial AI turn., The verified button also applies to confirmed or manually assigned agents., Provider button titles are customer text, never executable payloads., whatsapp_reply_text()
 
-### Community 117 - "broadcast followup.py"
-Cohesion: 0.32
-Nodes (5): configured_stages(), PreinscritosReconciler, Move CRM stage only after a real Meta sent/delivered/read receipt., Reconcile approved broadcast deliveries without producing another send., received_preinscritos()
-
-### Community 118 - "Informe y consultas agregadas"
+### Community 131 - "Informe y consultas agregadas"
 Cohesion: 0.25
 Nodes (8): Diseño de acceso integrado sin perder contratos, Revisión de logos y acceso institucional, Comprobación de acceso local y productiva, Respuesta atribuida exige context.id exacto, Informe de campañas: consulta agotada y revisión de diseño, Informe de campañas con agregación por cuenta, Consulta agregada419–435ms · muestra 25Nov, Recepción SIIE habilitada sin eventos · corte previo
 
-### Community 119 - "Horarios y costes"
+### Community 132 - "Horarios y costes"
 Cohesion: 0.25
 Nodes (8): Aclarar plan de estudios versus costo deestudiar, 27fichas y51planes auditados, Botón nativoverificado recupera interés de campaña, PROGRAM HOURS AND COST SCOPE 20261124, InglésA1+A2enunsolo semestre, 24fichas con jornada definidarecargada, Horariospendientes yfallos noresueltos universalmente, PREICFESG1sábado7–12,G2sábado13–18,G3domingo7–12
 
-### Community 120 - "channel reactions.py"
+### Community 133 - "Importación de prospectos"
+Cohesion: 0.33
+Nodes (5): ConsentRestore, Audited correction of an initial clerical revocation; never grants sending., restore(), prior_opt_out(), Review
+
+### Community 134 - "channel reactions.py"
 Cohesion: 0.48
 Nodes (6): presentation(), project(), Read-only reaction context, including verified legacy receipts. Never replay., Old normalizers omitted reaction fields; inspect only authenticated raw bytes., recovered_provider(), reference()
 
-### Community 121 - "opted out()"
+### Community 135 - "opted out()"
 Cohesion: 0.33
 Nodes (5): opted_out(), Input, missing(), Explicit recovery of inputs with no AI operation, not replay of provider IO., Recover
 
-### Community 122 - "skill policy.py"
-Cohesion: 0.38
-Nodes (6): from_messages(), prompt_trace(), Server-owned turn policy for customer-facing AI, independent of the provider.…, Transmit guide IDs and one fingerprint; retain full provenance in the audit., Trace from the server-built evidence envelope, never an LLM claim., resource_fingerprint()
+### Community 136 - ".event time()"
+Cohesion: 0.33
+Nodes (4): Event, Person, field_validator, ValidationInfo
 
-### Community 123 - "LanguageResilience.tsx"
+### Community 137 - "voice transcripts.py"
+Cohesion: 0.29
+Nodes (5): parse(), pending_input(), A bounded transcription step before program routing; original audio stays…, Oldest unread voice in the unanswered group, bound to the latest intent. A…, save()
+
+### Community 138 - "LanguageResilience.tsx"
 Cohesion: 0.33
 Nodes (4): engineOptions, LanguagePolicy, LanguageResilience(), Route
 
-### Community 124 - "Respuesta y entrada al Inbox"
+### Community 139 - "Respuesta y entrada al Inbox"
 Cohesion: 0.33
 Nodes (6): Botón comercial Hablar con Juan Pablo, Ficha vigente prevalece sobre precio histórico de campaña, CAMPAIGN ADVISOR ENTRY 20261124, Contexto autenticado de campaña, Entrada real incorpora conversación al Inbox, Inicio comercial publicado b3e68e2
 
-### Community 125 - "Ediciones y remitentes"
+### Community 140 - "Ediciones y remitentes"
 Cohesion: 0.33
 Nodes (6): Vista previa usa autor real de salida, INBOX EDITS SENDERS PREICFES 20261125, Ediciones verificadas conservan original inmutable, Nueva edición automática endtoend pendiente, Especialista PREICFESv2 con37skills ymemoria, Duración de voz120s ycuota5porhilo
 
-### Community 126 - "Prospectos y promoción PRE-ICFES"
+### Community 141 - "Prospectos y promoción PRE-ICFES"
 Cohesion: 0.33
 Nodes (6): Fechas de solicitud ausentes conservadas vacías, PREICFES PROSPECTS 20261125, PREICFESBorradorv1 yMetaenrevisión en corte previo, SolicitudesPREICFES:100fichas y1revisión, 5grupos ambiguos iniciales, Promoción PREICFES también con financiación
 
-### Community 127 - "PRICES AGENT ATTENTION 20261204 -"
+### Community 142 - "PRICES AGENT ATTENTION 20261204 -"
 Cohesion: 0.33
 Nodes (6): Asignar agente manual exige contexto,motivo,revision; filtro eindicador usan procedencia aceptada, Corte final03Dic16h-04Dic09:30:72entradas27revision;8aclaraciones humanas entregadas, Turismo incluye IngleshastaB1 confirmado; comparacion preserva todoslosprogramas explicitos, PRICES_AGENT_ATTENTION_20261204 - fuente completa reextraida; conserva sus cortes historicos, Recuperacion revisada entrada08:45 generaPDFcuota2de3por220000,Leido09:49:13/unintento, Simulacion real Flash devuelve2programas; limites de pruebas ypublicacion documentados
 
-### Community 128 - "Campañas por programa"
+### Community 143 - "Campañas por programa"
 Cohesion: 0.33
 Nodes (6): Corte17campañas:57entregas incluidas6lecturas, PROGRAM CAMPAIGNS 20261124, Refresco decatálogo GETpara campañas largas, 17campañasactivadas con704números únicos24Nov, Detallehumano deenvío conserva mensaje yestadoactual, 18borradoresNoenviar para213casos
 
-### Community 129 - "Corte SIIE entorno y piloto"
+### Community 144 - "Corte SIIE entorno y piloto"
 Cohesion: 0.33
 Nodes (6): Corte SIIE entorno y piloto financiero, Panel de pruebas, Contrato implementado y límites, Aceptación real pendiente, Comprobación nativa final, Entorno y credenciales
 
-### Community 130 - "BroadcastProspectSetup.tsx"
-Cohesion: 0.33
-Nodes (4): ApiError, BroadcastProspectSetup(), Bundle, Route
-
-### Community 131 - "ConversationSalesMemory.tsx"
-Cohesion: 0.33
-Nodes (5): ConversationSalesMemory(), Fact, labels, Memory, SalesMemory()
-
-### Community 132 - "Entrega y recibos"
-Cohesion: 0.60
-Nodes (4): delivery_url(), origin(), Short-lived, queue-bound delivery URL for Instagram Login media retrieval., signature()
-
-### Community 133 - "risk()"
-Cohesion: 0.40
-Nodes (4): A recorded rule result is usable only for the same current inputs and day., risk(), risk_conversations(), risk_projection()
-
-### Community 134 - "Espera interna y continuidad"
+### Community 146 - "Espera interna y continuidad"
 Cohesion: 0.50
 Nodes (5): Cobertura de turnos exige todas las partes aceptadas, Diagnóstico SQL sin parámetros ni cuerpos privados, Espera de almacenamiento previa al efecto externo, Inbox: espera interna, continuidad y fechas confirmadas — 25Nov2026, PRE-ICFES revisión7 · corte 25Nov
 
-### Community 135 - "Recuperación de respuestas"
+### Community 147 - "Recuperación de respuestas"
 Cohesion: 0.40
 Nodes (5): Recuperación de atención y contexto del Inbox — 25 de noviembre de 2026, LímiteHTTP600 por minuto y usuario, Orientaciones nuevas y controles IA restaurados, Reacciones citadas y transcripción ya guardada, Recuperación breve por truncamiento y respaldos aprobados
 
-### Community 136 - "PREICFES NEW SUPPORT RECOVERY 20261202"
+### Community 148 - "PREICFES NEW SUPPORT RECOVERY 20261202"
 Cohesion: 0.40
 Nodes (5): c31cfbca: identidadautentica,eleccionQuierodecontado,3operacionesHTTP200 yPDF800000Leido/unintento, Testwrites/politicaOFF,recepcionON,pasarelaOFF,Humano; P2522/32y2/8,P260/8, Auditoriaenabled invalida yMessageRoute.ConversationId inexistente corregidos; recuperacion nativaacotada, PREICFES_NEW_SUPPORT_RECOVERY_20261202 - fuente completa reextraida; conserva sus cortes historicos, UnformularioTest/unrecibo; webhook14:47:52desafia identidad;Humano requiere reanudacionexplicitarevisada
 
-### Community 137 - "PROGRAM MISSING INFORMATION 20261126 -"
+### Community 149 - "PROGRAM MISSING INFORMATION 20261126 -"
 Cohesion: 0.40
 Nodes (5): Actualizacion02Dic:27fichas con dias guardados; faltantes historicos de dias superados, PROGRAM_MISSING_INFORMATION_20261126 - fuente completa reextraida; conserva sus cortes historicos, Revision historica27ofertas:24activas3pausadas; precios completos no requieren reenvio, Titulos,certificacion,horas,condicionespracticas yfechasprecisas siguen acotados; cotizar semestre actual, Practicas meritorias para aptos;mas600convenios y8de10reportado sin garantia individual
 
-### Community 140 - "CONTACT LIFECYCLE 20261202 - fuente"
+### Community 150 - "merge contact edit()"
+Cohesion: 0.50
+Nodes (3): merge_contact_edit(), Three-way CRM edits: only the operator's changed fields, under writer lock., Unrelated activity is harmless; concurrent edits to the same value conflict.…
+
+### Community 153 - "CONTACT LIFECYCLE 20261202 - fuente"
 Cohesion: 0.50
 Nodes (4): CONTACT_LIFECYCLE_20261202 - fuente completa reextraida; conserva sus cortes historicos, Entradas02Dic14:18y15:37 crean conversaciones distintas,memoryvacia; contado yfinanciado sinreusarfinanzas, Eliminar recuperablemente exige revisionfirmada,reautenticacionposterior,owner/admin; baja prevalece, 551backend9UI y28nuevoscasos; publicaciona0cbbb5 ydosretiros/unarestauracion nativos
 
-### Community 141 - "Política de abono inicial"
+### Community 154 - "Política de abono inicial"
 Cohesion: 0.50
 Nodes (4): HIGHER INITIAL PAYMENT POLICY 20261124, Menor abono vigente para presentación inicial, Puede adelantar inscripción mientras revisan financiación, Abono distinto exige revisión de Tesorería
 
-### Community 142 - "Contención de almacenamiento"
+### Community 155 - "Contención de almacenamiento"
 Cohesion: 0.50
 Nodes (4): Cinco cargas nativas satisfactorias · corte24Nov, GET agrupado recuperable, sin repetir mutaciones, Inbox: contención de almacenamiento · 24 de noviembre de 2026, Seguimientos liberan bloqueo entre contactos y etapas
 
-### Community 143 - "Intereses en clases abiertas"
+### Community 156 - "Intereses en clases abiertas"
 Cohesion: 0.50
 Nodes (4): MASTERCLASS INTERESTS 20261124, Elección explícita del contacto prevalece, Propuesta de programas relacionados con masterclasses, Revisión por grupos y lotesde10
 
-### Community 144 - "Preparación del receptor SIIE"
+### Community 157 - "Preparación del receptor SIIE"
 Cohesion: 0.67
 Nodes (4): P23 · Preparación de RinovaPlus para el webhook SIIE, P23 preparación no acepta fase ni emite pagos, P23 preparación y configuración guardada separada, Vínculo SIIE exige revisión de snapshot vigente
 
-### Community 147 - "PREICFES FINANCED RESTART 20261202 -"
+### Community 159 - "PREICFES FINANCED RESTART 20261202 -"
 Cohesion: 0.67
 Nodes (3): Mismoruntimec31cfbca;Testwrites/politicaOFF,Humano,ProduccionOFF; fechas/cita/P26pendientes, PREICFES_FINANCED_RESTART_20261202 - fuente completa reextraida; conserva sus cortes historicos, NuevochatTest webhook15:39:26,documento15:40,financiadoautentico yPDFabono220000Leido15:41:49
 
 ## Knowledge Gaps
-- **518 isolated node(s):** `PostPreview`, `Comment`, `labels`, `session`, `first` (+513 more)
+- **577 isolated node(s):** `Route`, `Item`, `Scope`, `Registration`, `Status` (+572 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `guard()` connect `campaign runtime.py` to `rows()`, `HTTPException`, `Gestión de campañas`?**
+- **Why does `Respuestas entrantes, clasificación y límites — informe07Dic2026` connect `Respuestas entrantes, clasificación y límites` to `test reply rate recovery.py`, `Seguimiento comercial`, `test conversation followup.py`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `Worker` connect `Worker` to `campaign runtime.py`, `Gestión de campañas`?**
+- **Why does `guard()` connect `campaign runtime.py` to `rows()`, `HTTPException`, `test campaign replacement.py`, `campaign inactivity.py`, `test campaign sources.py`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
-- **Why does `reasons()` connect `Gestión de campañas` to `Diecisiete cierres cancelados por autorización`, `Respuestas entrantes, clasificación y límites`, `campaign runtime.py`, `rows()`, `primary()`?**
+- **Why does `render_instructions()` connect `domain.py` to `test campaign replacement.py`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
-- **What connects `PostPreview`, `Comment`, `labels` to the rest of the system?**
-  _518 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Are the 5 inferred relationships involving `postgres_sql()` (e.g. with `date_column()` and `evidence_array()`) actually correct?**
+  _`postgres_sql()` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `Route`, `Item`, `Scope` to the rest of the system?**
+  _577 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `test siie environment finance.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05277262420119563 - nodes in this community are weakly interconnected._
 - **Should `providers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0515406162464986 - nodes in this community are weakly interconnected._
-- **Should `Diecisiete cierres cancelados por autorización` be split into smaller, more focused modules?**
-  _Cohesion score 0.0590990990990991 - nodes in this community are weakly interconnected._
-- **Should `Respuestas entrantes, clasificación y límites` be split into smaller, more focused modules?**
-  _Cohesion score 0.0517503805175038 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05627705627705628 - nodes in this community are weakly interconnected._
