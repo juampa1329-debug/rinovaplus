@@ -104,6 +104,10 @@ def plan(c, s, scope, identity, flows):
     if len(linked) != 1:
         raise HTTPException(409, "recovery_unique_execution_required")
     run = linked[0]
+    if db.one(c,"SELECT TOP(1) EventId FROM crm_campaign8.Event WHERE InstitutionId=? AND EnrollmentId=? "
+              "AND Kind='recovery_scheduled' AND JSON_VALUE(Document,'$.cohort')<>?",
+              db.institution(s),run["EnrollmentId"],scope.cohort):
+        raise HTTPException(409,"recovery_already_scheduled")
     if run["State"] != "cancelled" or run["LastReason"] != "marketing_consent_required" or stamp(run["UpdatedAt"]) > scope.cutoff:
         raise HTTPException(409, "recovery_scope_changed")
     if run["StepIndex"] not in range(5):

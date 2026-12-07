@@ -52,6 +52,7 @@ const reasons: Record<string, string> = {
   recovery_scope_changed:
     "La ejecución cambió o queda fuera del corte revisado",
   recovery_existing_execution: "Ya tiene otra ejecución abierta",
+  recovery_already_scheduled: "La recuperación ya está registrada en otro lote",
   recovery_delivery_review_required:
     "Hay un envío pendiente, incierto o sin recibo verificable",
   recovery_closure_already_prepared:

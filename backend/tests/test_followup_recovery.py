@@ -90,6 +90,16 @@ def test_candidate_scope_query_is_bounded_read_only_and_ported(case,monkeypatch)
     cursor.execute.assert_not_called()
 
 
+def test_another_recovery_cohort_cannot_schedule_the_same_execution_again(case,monkeypatch):
+    read=f.db.one
+    def query(c,sql,*args):
+        result=read(c,sql,*args)
+        return {"EventId":str(uuid4())} if "Kind='recovery_scheduled'" in sql else result
+    monkeypatch.setattr(f.db,"one",query)
+    with pytest.raises(HTTPException,match="recovery_already_scheduled"):
+        f.plan(None,None,case.scope,case.identity,[case.dst])
+
+
 @pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","unapproved","another_flow","no_route","deleted"])
 def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))
