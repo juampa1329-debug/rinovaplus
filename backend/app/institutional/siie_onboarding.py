@@ -950,7 +950,7 @@ def queue_reviewed_case(c, settings, body, actor):
         raise HTTPException(409, "siie_finance_registration_mismatch")
     sender = finance.sender(c, settings, db.uid(body.conversation_id))
     registered_phone = phone((event.get("persona") or {}).get("celular", ""))
-    if not registered_phone or phone(sender["waId"]) != registered_phone:
+    if not re.fullmatch(r"\+[1-9][0-9]{7,14}", registered_phone) or phone(sender["waId"]) != registered_phone:
         raise HTTPException(409, "siie_finance_sender_changed")
     chat(c, settings, sender)
     identity = stable("reviewed-case", body.environment["fingerprint"], event_id)
