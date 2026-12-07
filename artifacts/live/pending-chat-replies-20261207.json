@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "timezone": "America/Bogota",
+  "source": "authenticated_native_rinovaplus_ui",
+  "case_a": {
+    "root_code": "operation_lease_expired",
+    "unanswered_customer_inquiry": true,
+    "single_contact_consent_renewal": "explicitly_authorized_after_initial_review_rejection",
+    "consent_expires_utc": "2026-12-09T15:00:00Z",
+    "template": "cbn_barismo_bartender_2027_juan_pablo_v4",
+    "prepared": 1,
+    "eligible": 1,
+    "excluded": 0,
+    "attempts": 1,
+    "delivered": 1,
+    "read": 0,
+    "attributed_replies": 0,
+    "replayed_uncertain_operation": false
+  },
+  "case_b": {
+    "root_outcome": "gemini_handoff",
+    "transcript_present": true,
+    "student_status": "declared_only",
+    "request": "official_second_semester_cost_document_2027",
+    "tts_generations": 1,
+    "audio_seconds": 26.4,
+    "audio_send_attempts": 1,
+    "audio_read": true,
+    "subsequent_customer_reply": true,
+    "text_acknowledgement_read": true,
+    "official_document_issued": false,
+    "document_task_due_local": "2026-12-07T14:00:00",
+    "reply_task_completed": true,
+    "profiles_merged": false,
+    "academic_identity_linked": false
+  },
+  "full_followup_census_complete": false,
+  "cross_account_311_followup_implemented": false,
+  "global_consent_renewal": false,
+  "application_changes_this_unit": false,
+  "redeploy_this_unit": false,
+  "graph_scope": "offline_continuity_only"
+}

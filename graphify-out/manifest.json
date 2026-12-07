@@ -1553,5 +1553,25 @@
     "mtime": 1796658131.967417,
     "ast_hash": "30d67bd89152f91bca7bdd38d232ae3b",
     "semantic_hash": "30d67bd89152f91bca7bdd38d232ae3b"
+  },
+  "artifacts/live/followup-expired-17-diagnosis-20261207.json": {
+    "mtime": 1796664043.9255397,
+    "ast_hash": "4f4a016a58cdb80cadf8a52b6ee23877",
+    "semantic_hash": "4f4a016a58cdb80cadf8a52b6ee23877"
+  },
+  "docs/adaptation/FOLLOWUP_EXPIRED_17_DIAGNOSIS_20261207.md": {
+    "mtime": 1796664012.3932455,
+    "ast_hash": "8ec607df72b6a0b2068cff7fcb4a839f",
+    "semantic_hash": "8ec607df72b6a0b2068cff7fcb4a839f"
+  },
+  "artifacts/live/pending-chat-replies-20261207.json": {
+    "mtime": 1796665839.757473,
+    "ast_hash": "3369984711b484fd070900c0e40bccd4",
+    "semantic_hash": "3369984711b484fd070900c0e40bccd4"
+  },
+  "docs/adaptation/PENDING_CHAT_REPLIES_20261207.md": {
+    "mtime": 1796665857.0786164,
+    "ast_hash": "9c972b8f84d34347e7542432df1c75c0",
+    "semantic_hash": "9c972b8f84d34347e7542432df1c75c0"
   }
 }

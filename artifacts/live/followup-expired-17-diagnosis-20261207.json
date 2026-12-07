@@ -1,0 +1,49 @@
+{
+  "date_bogota": "2026-12-07",
+  "operation": "read_only_diagnosis",
+  "active_triggers_observed": 7,
+  "logistics_closures": {
+    "count": 2,
+    "due_date_bogota": "2026-12-08",
+    "due_times": ["01:07:29", "01:38:09"],
+    "all_cancelled_reason": "marketing_consent_required",
+    "native_reason_label": "Sin consentimiento vigente",
+    "sample_stop_bogota": "2026-12-07T10:01:40"
+  },
+  "gastronomy_closures": {
+    "count": 15,
+    "due_date_bogota": "2026-12-08",
+    "due_range": ["00:51:41", "02:14:33"],
+    "all_cancelled_reason": "marketing_consent_required",
+    "native_reason_label": "Sin consentimiento vigente",
+    "sample_stop_bogota": "2026-12-07T10:00:52"
+  },
+  "total_closures_with_previously_observed_dates": 17,
+  "sample_consent": {
+    "stored_state": "granted",
+    "expires_at_utc": "2026-12-07T15:00:00Z",
+    "individual_expiry_requeried": 1,
+    "other_individual_expiry_dates_not_certified": 16
+  },
+  "configuration": {
+    "batch_maximum_validity_hours": 48,
+    "followup_hours": [8, 36, 60],
+    "quiet_hours_bogota": ["21:00", "08:00"],
+    "validity_covers_entire_sequence": false,
+    "repair_proposal_executed": false
+  },
+  "production": {
+    "commit": "e4fe2099",
+    "deployment": "gyxqar2xvcjvgrevxuawaoot",
+    "state": "Finished",
+    "healthy_utc": "2026-12-07T15:52:02Z",
+    "rollout_complete_utc": "2026-12-07T15:52:09Z",
+    "redeploy_repeated": false
+  },
+  "mutations": {
+    "consents_renewed": 0,
+    "runs_resumed_or_reenrolled": 0,
+    "messages_sent": 0,
+    "application_changes": 0
+  }
+}

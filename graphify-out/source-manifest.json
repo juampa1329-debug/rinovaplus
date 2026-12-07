@@ -77,6 +77,11 @@
       "lines": 26,
       "kind": "semantic"
     },
+    "artifacts/live/followup-expired-17-diagnosis-20261207.json": {
+      "sha256": "a792c46a86543509f2845cfeb8d9f5ae79bd840d91211b05f33723949a73b6b6",
+      "lines": 49,
+      "kind": "semantic"
+    },
     "artifacts/live/followup-lock-contention-20261128.json": {
       "sha256": "8f41c1798dbc163d34eeeecaf5f5491f9e30749775ef8ea85ad098fa65eecd65",
       "lines": 96,
@@ -195,6 +200,11 @@
     "artifacts/live/p24-transaction-cold-warm-20261204.json": {
       "sha256": "3d99a43b0db71c0cbacff8a9d7654ce6ba9c3b0583f64228fb1bd29e67d78b3e",
       "lines": 1608,
+      "kind": "semantic"
+    },
+    "artifacts/live/pending-chat-replies-20261207.json": {
+      "sha256": "48989840179bc111b97d380abf6663cea5c2c0b1da2421ad6fed434e1a0e0ecf",
+      "lines": 43,
       "kind": "semantic"
     },
     "artifacts/live/preicfes-automatic-preparation-20261202.json": {
@@ -957,6 +967,11 @@
       "lines": 51,
       "kind": "semantic"
     },
+    "docs/adaptation/FOLLOWUP_EXPIRED_17_DIAGNOSIS_20261207.md": {
+      "sha256": "674f6c6964aa6dd1c6ea9371f7fb74628582184f8ef529c9d635eaffc466d8d6",
+      "lines": 33,
+      "kind": "semantic"
+    },
     "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md": {
       "sha256": "2fa555f9a7e76456853f5fa2358677bf4a51ee626a4d373cb13549277e3d61e8",
       "lines": 37,
@@ -1195,6 +1210,11 @@
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": {
       "sha256": "fb934b1106cae413919fc4cbf2f3043d6db7e4ed0d785a329c3a0ac1f2bce121",
       "lines": 46,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PENDING_CHAT_REPLIES_20261207.md": {
+      "sha256": "3cda5f7c48904f37571d46760e9f53b654fbd914d5ce4ec28b8ef04664179e23",
+      "lines": 37,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md": {
@@ -1672,6 +1692,16 @@
       "lines": 525,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261207-04.json": {
+      "sha256": "e5e590c6a22f33f87dff750566ecdd4a76597331faacd094893f64e5466a2286",
+      "lines": 439,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261207-05.json": {
+      "sha256": "c0d90c8023d925f6f0be897f1edcb7f94761fa7168dea9bb9079093c9879e3d8",
+      "lines": 522,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -1855,6 +1885,7 @@
     "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md",
     "docs/adaptation/FOLLOWUP_COUNTS_20261207.md",
     "docs/adaptation/FOLLOWUP_DELIVERY_AUDIT_20261128.md",
+    "docs/adaptation/FOLLOWUP_EXPIRED_17_DIAGNOSIS_20261207.md",
     "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md",
     "docs/adaptation/FOLLOWUP_OPERATOR_CHECK_20261207.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
@@ -1897,6 +1928,7 @@
     "docs/adaptation/P24_PERFORMANCE_STATUS_20261204.md",
     "docs/adaptation/P24_REMAINING_SOAK_20261204.md",
     "docs/adaptation/P24_TRANSACTION_COLD_WARM_20261204.md",
+    "docs/adaptation/PENDING_CHAT_REPLIES_20261207.md",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -1993,19 +2025,21 @@
     "docs/adaptation/fragments/continuity-20261205-graph-reconciliation.json",
     "docs/adaptation/fragments/continuity-20261207-01.json",
     "docs/adaptation/fragments/continuity-20261207-02.json",
-    "docs/adaptation/fragments/continuity-20261207-03.json"
+    "docs/adaptation/fragments/continuity-20261207-03.json",
+    "docs/adaptation/fragments/continuity-20261207-04.json",
+    "docs/adaptation/fragments/continuity-20261207-05.json"
   ],
   "counts": {
-    "semantic_sources": 182,
+    "semantic_sources": 186,
     "code_sources": 129,
-    "semantic_nodes": 1111,
-    "semantic_edges": 1468,
+    "semantic_nodes": 1135,
+    "semantic_edges": 1497,
     "ast_nodes": 1564,
     "ast_edges": 5426,
-    "literal_code_references": 47,
-    "raw_edges": 6941,
-    "nodes": 2675,
-    "edges": 5665,
+    "literal_code_references": 48,
+    "raw_edges": 6971,
+    "nodes": 2699,
+    "edges": 5695,
     "communities": 193
   },
   "integrity_counts": {
@@ -2021,7 +2055,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "39dfd1d1d358cf39999fb397d58e036d0db390baac3a45828962bbe4bc4a416a",
+  "input_fingerprint": "07e9d828f8c1e0de7b8b86301ab5a76df8a1211ea181504df9e6cfe6c14683e8",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_meta_history",
@@ -2312,12 +2346,12 @@
       ]
     }
   ],
-  "graph_sha256": "0acdbf61cd7796661958f475370c23774f232953d955e164874bbecf17c17a61",
+  "graph_sha256": "59a3e1b1540ba77160e9a938e29ea849dd7c1895cf0eaf188a964c2be314ded9",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "29317e98bc7a33de350b60cacf1c39110404712162c86d0acedeb741ac9821f2"
+  "query_sha256": "97e983a200bac7e584e64c6cf9e014b92eec990a6ab00c0e53f204febfd2749b"
 }
