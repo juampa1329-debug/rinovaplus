@@ -7,6 +7,7 @@ type Policy = {
   environment: SiieEnvironment;
   revision: number;
   enabled: boolean;
+  initial_vouchers?: boolean;
 };
 type Job = { id: string; state: string; event_id?: string; code?: string };
 const prefix = "siie-registration/preicfes/automation";
@@ -36,6 +37,7 @@ export function SiieAutomation({
   const task = useTask();
   const [policy, setPolicy] = useState<Policy | null>(null);
   const [enabled, setEnabled] = useState(false);
+  const [initialVouchers, setInitialVouchers] = useState(false);
   const [reviewed, setReviewed] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [registration, setRegistration] = useState("");
@@ -62,6 +64,7 @@ export function SiieAutomation({
     ]);
     setPolicy(value);
     setEnabled(value.enabled);
+    setInitialVouchers(value.initial_vouchers === true);
     setReviewed(false);
     setJobs(list.items);
   };
@@ -161,15 +164,40 @@ export function SiieAutomation({
             Origen: {policy.environment.base_url} · Política guardada:{" "}
             {policy.enabled ? "Habilitada" : "Desactivada"}
           </p>
+          {production && (
+            <p>
+              Emisión automática del primer volante:{" "}
+              {policy.initial_vouchers ? "Habilitada" : "Desactivada"}
+            </p>
+          )}
           <label>
             <input
               type="checkbox"
               checked={enabled}
               disabled={!permitted || !current || task.busy}
-              onChange={(e) => setEnabled(e.target.checked)}
+              onChange={(e) => {
+                setEnabled(e.target.checked);
+                if (!e.target.checked) setInitialVouchers(false);
+                setReviewed(false);
+              }}
             />{" "}
             Preparar automáticamente las inscripciones nuevas de PRE-ICFES
           </label>
+          {production && (
+            <label>
+              <input
+                type="checkbox"
+                checked={enabled && initialVouchers}
+                disabled={!permitted || !current || !enabled || task.busy}
+                onChange={(e) => {
+                  setInitialVouchers(e.target.checked);
+                  setReviewed(false);
+                }}
+              />{" "}
+              Emitir el primer volante de PRE-ICFES en Producción según la
+              elección verificada por WhatsApp
+            </label>
+          )}
           <label>
             <input
               type="checkbox"
@@ -177,9 +205,8 @@ export function SiieAutomation({
               disabled={!permitted || !current || task.busy}
               onChange={(e) => setReviewed(e.target.checked)}
             />{" "}
-            He revisado el entorno y autorizo este alcance. Identidad, Humano,
-            No contactar y el interruptor de escrituras siguen siendo
-            obligatorios.
+            He revisado el entorno y autorizo este alcance. Se respetan la
+            verificación de identidad, el modo Humano y No contactar.
           </label>
           <Button
             disabled={
@@ -187,7 +214,8 @@ export function SiieAutomation({
               !current ||
               !reviewed ||
               task.busy ||
-              enabled === policy.enabled
+              (enabled === policy.enabled &&
+                initialVouchers === (policy.initial_vouchers === true))
             }
             onClick={() =>
               void task.run(async () => {
@@ -196,6 +224,9 @@ export function SiieAutomation({
                   environment,
                   enabled,
                   reviewed: true,
+                  ...(production
+                    ? { initial_vouchers: enabled && initialVouchers }
+                    : {}),
                 });
                 await refresh();
               })

@@ -450,10 +450,10 @@ class AgentFinance(finance.Finance):
         identity = private.get("scoped_job")
         if not identity:
             return None
-        from app.institutional.siie_onboarding import require_job_authority
+        from app.institutional.siie_onboarding import require_job_authority, scoped_job
 
         job = finance.records.get(c, self.settings, "so", identity)
-        if not job or not job["private"].get("case_review"):
+        if not job or not scoped_job(job["private"]):
             raise HTTPException(409, "siie_case_permission_required")
         require_job_authority(c, self.settings, job["private"])
         return identity, job["private"]

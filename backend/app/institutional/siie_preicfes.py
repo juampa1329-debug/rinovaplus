@@ -150,8 +150,8 @@ def initial_installment(plan):
 
 def scoped_installment(plan, approved):
     initial = initial_installment(plan)
-    if (plan.get("mode") != "FINANCIADO" or not initial
-            or initial["amountCop"] != approved["amount_cop"]):
+    if (not initial or approved and (plan.get("mode") != approved.get("mode", "FINANCIADO")
+            or initial["amountCop"] != approved["amount_cop"])):
         raise HTTPException(409, "siie_case_plan_mismatch")
     return initial
 
@@ -379,6 +379,11 @@ class Finance:
             if sender(c,self.settings,body.conversation_id) != proof:
                 raise HTTPException(409,"siie_finance_sender_changed")
             scoped = self.scoped_job(c)
+            if scoped and scoped[1].get("initial_vouchers"):
+                from app.institutional.siie_onboarding import preicfes
+
+                if not preicfes(registered.get("programName", "")):
+                    raise HTTPException(409, "siie_finance_registration_mismatch")
             old = records.get(c,self.settings,"sf",identity)
             if old and old["private"].get("scoped_job") != (scoped and scoped[0]):
                 raise HTTPException(409, "siie_case_permission_required")
@@ -447,14 +452,16 @@ class Finance:
                 raise HTTPException(409,"siie_finance_reconciliation_required")
             scoped = private.get("scoped_job")
             approval = None
+            authorized_quote = None
             if scoped:
                 job = self.scoped_job(c)
                 if (not job or scoped != job[0]
                         or any(job[1].get(field) != private[field] for field in ("event_id", "environment", "sender"))
                         or job[1].get("flow_id") != identity):
                     raise HTTPException(409, "siie_case_permission_required")
-                approval = job[1]["case_review"]
-                if (approval["registration_id"] != private["ids"]["idInscripcion"]
+                approval = job[1].get("case_review")
+                if (not (approval or job[1].get("initial_vouchers"))
+                        or approval and approval["registration_id"] != private["ids"]["idInscripcion"]
                         or kind == "assign" and private.get("assignment")
                         or kind == "order" and (private.get("order") or body.choice_message_id)):
                     raise HTTPException(409, "siie_case_permission_required")
@@ -470,8 +477,9 @@ class Finance:
                             (body.plan_id,body.mode,body.quote_revision_id)),None)
                 if not chosen or not body.choice_message_id:
                     raise HTTPException(409,"siie_finance_explicit_choice_required")
-                if approval:
-                    scoped_installment(chosen, approval)
+                if scoped:
+                    initial = scoped_installment(chosen, approval)
+                    authorized_quote = {"mode": chosen["mode"], "amount_cop": initial["amountCop"]}
                 source.future(chosen["expiresAtUtc"])
                 message=db.one(c,"SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
                     "WHERE r.InstitutionId=? AND r.IdentityId=? AND m.ConversationId=? AND m.MessageId=? "
@@ -482,8 +490,10 @@ class Finance:
                 request.update(planId=body.plan_id,mode=body.mode,quoteRevisionId=body.quote_revision_id)
             elif kind=="order":
                 assigned=private.get("assignment",{})
-                if approval and scoped_installment(assigned.get("plan", {}), approval)["installmentId"] != body.installment_id:
-                    raise HTTPException(409, "siie_case_plan_mismatch")
+                if scoped:
+                    quote = private.get("scoped_initial_quote") or approval
+                    if not quote or scoped_installment(assigned.get("plan", {}), quote)["installmentId"] != body.installment_id:
+                        raise HTTPException(409, "siie_case_plan_mismatch")
                 if not any(v["installmentId"]==body.installment_id for v in assigned.get("plan",{}).get("installments",[])):
                     raise HTTPException(409,"siie_finance_assignment_required")
                 if body.choice_message_id:
@@ -513,7 +523,8 @@ class Finance:
                 {"digest":digest,"flow_id":identity,"environment":private["environment"],"kind":kind,"payload":request,"result":result,
                  **({"source_message_id": db.uid(body.choice_message_id)} if kind == "order" and body.choice_message_id else {})})
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":"pending_review"},
-                {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),"pending":operation},value)
+                {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),
+                 **({"scoped_initial_quote": authorized_quote} if authorized_quote else {}), "pending":operation},value)
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
         finance_event(kind, "intent_saved", request_id=operation, state=result["state"], code=result["code"])
         result=self.request(kind,request,private["environment"])

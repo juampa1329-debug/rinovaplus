@@ -423,6 +423,36 @@ def test_scoped_case_only_assigns_approved_financing_and_issues_one_initial_vouc
     assert [name for method, name in p.calls if method == "POST"] == ["Conversacion.aspx", "Plan.aspx", "Volante.aspx"]
 
 
+@pytest.mark.parametrize("mode,amount", [("CONTADO", 800000), ("FINANCIADO", 220000)])
+def test_production_policy_only_uses_the_chosen_initial_amount_with_general_writes_off(pilot, monkeypatch, mode, amount):
+    p = pilot
+    private = p.store[("sf", p.id)]["private"]
+    job_id = str(uuid4())
+    private["scoped_job"] = job_id
+    job = {**{key: private[key] for key in ("environment", "event_id", "sender")},
+           "flow_id": p.id, "initial_vouchers": True}
+    monkeypatch.setattr(p.service, "scoped_job", lambda _: (job_id, job))
+    p.fail["writes"] = False
+    parts = [{"concept": "CONTADO", "amountCop": amount, "dueDate": "2027-02-10"}] if mode == "CONTADO" else [
+        {"concept": "ABONO", "amountCop": amount, "dueDate": "2027-02-10"},
+        {"concept": "CUOTA", "amountCop": 660000, "dueDate": "2027-03-10"},
+    ]
+    p.quote.update(mode=mode, amountCop=sum(item["amountCop"] for item in parts), installments=parts)
+    p.assignment["plan"].update(mode=mode, installments=[{**part, "installmentId": 401 + i} for i, part in enumerate(parts)])
+    p.order["amountCop"] = amount
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    p.command("assign", mode=mode, plan_id=201, quote_revision_id="a" * 64, choice_message_id=p.choice)
+    local_assignment = p.store[("sf", p.id)]["private"]["assignment"]
+    local_assignment["plan"]["installments"][0]["amountCop"] += 1
+    with pytest.raises(HTTPException, match="siie_case_plan_mismatch"):
+        p.command("order", installment_id=401)
+    local_assignment["plan"]["installments"][0]["amountCop"] = amount
+    p.command("order", installment_id=401)
+    assert p.service.pdf(p.id).body == p.pdf
+    assert [name for method, name in p.calls if method == "POST"] == ["Conversacion.aspx", "Plan.aspx", "Volante.aspx"]
+
+
 def test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers(pilot):
     p=pilot;p.fail['assign']=True;body,result=assigned(p)
     assert result['state']=='uncertain' and p.service.read(p.id)['pending']==body.operation_id
