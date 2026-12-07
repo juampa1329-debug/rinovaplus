@@ -135,6 +135,13 @@ def test_not_yet_due_followups_keep_the_original_next_milestone(case,step):
         assert "recovery_step" not in value and "recovery_due" not in value
 
 
+def test_recovered_late_36h_message_does_not_reset_the_original_60h_deadline():
+    deadline=datetime(2026,12,8,2,15)
+    run=dict(Context=json.dumps({"recovery_original_closure_at":deadline.isoformat()}))
+    assert campaign_inactivity.absolute_wait(run,3)==deadline
+    assert campaign_inactivity.absolute_wait(run,1) is None
+
+
 @pytest.mark.parametrize("changed",[False,True])
 def test_registration_is_idempotent_and_never_grants_or_dispatches(case,monkeypatch,changed):
     cursor=Mock();cursor.rowcount=1

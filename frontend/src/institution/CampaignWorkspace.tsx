@@ -218,6 +218,8 @@ const labels: Record<string, string> = {
   execution_completed: "Seguimiento completado",
   native_chat: "Mensaje en cola",
   execution_stopped: "Seguimiento detenido",
+  recovery_scheduled: "Recuperación revisada registrada",
+  expired_followup_recovered: "Seguimiento reanudado con habilitación renovada",
   trigger_checked: "Activador evaluado",
   execution_reviewed: "Ejecución revisada",
   catalog_refreshed: "Catálogo actualizado",
@@ -2005,7 +2007,7 @@ function Executions({
       </div>
       {!metrics.value && <ResourceState error={metrics.error} />}
       <p className="campaign-hint">
-        El acumulado incluye todas las versiones del flujo; una persona puede tener más de una ejecución histórica.
+          El acumulado incluye todas las versiones del flujo; una persona puede tener más de una ejecución histórica.
         Las respuestas sólo se atribuyen si el proveedor referencia el mensaje
         de la misma cuenta y persona. No se infieren matrículas ni conversiones.
       </p>
@@ -2136,11 +2138,14 @@ function Executions({
                         "closure_hours",
                         "old_version",
                         "new_version",
+                        "next_step",
+                        "previous_step",
+                        "due",
                       ].includes(k),
                     )
                     .map(
                       ([k, value]) =>
-                        `${({ state: "Estado", reason: "Motivo", variant: "Variante", step_index: "Paso", version: "Versión", retry: "Reintento", part_index: "Bloque", attempt: "Intento", closure_days: "Cierre (días)", closure_hours: "Cierre (horas)", old_version: "Versión anterior", new_version: "Versión actual" } as Record<string, string>)[k]}: ${k === "step_index" && typeof value === "number" ? value + 1 : typeof value === "string" ? label(value) : String(value)}`,
+                        `${({ state: "Estado", reason: "Motivo", variant: "Variante", step_index: "Paso", version: "Versión", retry: "Reintento", part_index: "Bloque", attempt: "Intento", closure_days: "Cierre (días)", closure_hours: "Cierre (horas)", old_version: "Versión anterior", new_version: "Versión actual", next_step: "Paso siguiente", previous_step: "Paso anterior", due: "Próxima fecha (Bogotá)" } as Record<string, string>)[k]}: ${["step_index", "next_step", "previous_step"].includes(k) && typeof value === "number" ? value + 1 : k === "due" && typeof value === "string" ? new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : value + "Z").toLocaleString("es-CO", { timeZone: "America/Bogota" }) : typeof value === "string" ? label(value) : String(value)}`,
                     )
                     .join(" · ")}
                 </p>

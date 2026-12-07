@@ -261,6 +261,9 @@ def entry_phase(observed_at, moment=None):
 
 def absolute_wait(run, step_index):
     context = json.loads(run["Context"])
+    if step_index == 3 and context.get("recovery_original_closure_at"):
+        from datetime import datetime
+        return datetime.fromisoformat(context["recovery_original_closure_at"])
     anchor_at = context.get("source_delivered_at") or context.get("source_outgoing_at")
     if anchor_at and step_index in (1, 3):
         from datetime import datetime
