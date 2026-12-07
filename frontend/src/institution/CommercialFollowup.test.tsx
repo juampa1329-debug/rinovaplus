@@ -94,4 +94,43 @@ describe("Seguimiento según avance", () => {
     const calls = mock.call.mock.calls.filter(([p]) => p.endsWith("apply"));
     expect(calls[0][2]).toEqual(calls[1][2]);
   });
+  it("classifies every page with reviewed signatures and skips protected cases", async () => {
+    mock.call.mockImplementation(async (path: string) => {
+      if (path.endsWith("preview"))
+        return {
+          ...review,
+          next_cursor: "next",
+          scanned: 48,
+          items: [
+            person,
+            { ...person, contact_id: "protected", suppressed: true },
+          ],
+        };
+      if (path.includes("preview?cursor=next"))
+        return {
+          ...review,
+          items: [{ ...person, contact_id: "second", signature: "signed-2" }],
+          next_cursor: null,
+        };
+      return { updated: 1 };
+    });
+    render(<CommercialFollowupReview changed={vi.fn()} />);
+    fireEvent.click(screen.getByText("Revisar interés y formularios"));
+    await screen.findByText(
+      "Casos claros: 1 · Para revisión: 0 · Registrados: 0",
+    );
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByText("Clasificar todos los lotes restantes"));
+    await screen.findByText(
+      /Lotes terminados: 2 · Fichas procesadas: 2 · Cambios nuevos: 2 · Clasificación terminada/,
+    );
+    const writes = mock.call.mock.calls.filter(([p]) => p.endsWith("apply"));
+    expect(writes.map((v) => v[2].items)).toEqual([
+      [{ contact_id: "contact", signature: "signed" }],
+      [{ contact_id: "second", signature: "signed-2" }],
+    ]);
+    expect(
+      mock.call.mock.calls.some(([p]) => /consent|messages|activate/.test(p)),
+    ).toBe(false);
+  });
 });
