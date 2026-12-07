@@ -1,0 +1,43 @@
+{
+  "cut": "current",
+  "recipients": 18,
+  "states": {
+    "delivered": 7,
+    "read": 2,
+    "failed": 1,
+    "accepted": 1,
+    "prepared": 7
+  },
+  "attempts": 11,
+  "accepted": 11,
+  "delivered": 9,
+  "read": 2,
+  "responded": 2,
+  "errors": {
+    "whatsapp_recipient_unreachable": 1
+  },
+  "audit_utc": "2026-12-07T14:15:41.441941+00:00",
+  "source_file": "PREICFES ALTA COMPETENCIA (3).xlsx",
+  "source_sha256": "42133d767de85c1fd8eb5bc741ce3d197e9cae64f115e16247a61b0433f3c0e0",
+  "source_rows": 154,
+  "entries": 151,
+  "imported": 18,
+  "review": 133,
+  "possible_existing": 129,
+  "invalid_phones": 3,
+  "email_conflict": 1,
+  "source_policy_all_yes": true,
+  "enabled": 18,
+  "primary_routes_unique": 18,
+  "campaign": "PRE-ICFES · Alta Competencia · Nuevos Excel (3) · 07Dic2026",
+  "campaign_version": 1,
+  "campaign_state": "En curso",
+  "template": "cbn_preicfes_promocion_juan_pablo_v1",
+  "template_status": "APPROVED",
+  "language": "es",
+  "category": "Marketing",
+  "expiry_entered_local": "2026-12-09T08:00",
+  "individual_utc_expiry_not_requeried": true,
+  "manual_retries": 0,
+  "no_application_changes": true
+}

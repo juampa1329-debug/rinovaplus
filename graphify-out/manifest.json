@@ -1488,5 +1488,25 @@
     "mtime": 1796490919.3908062,
     "ast_hash": "f744eb3008a50340abbce00fc5e2c7ce",
     "semantic_hash": "f744eb3008a50340abbce00fc5e2c7ce"
+  },
+  "artifacts/live/followup-counts-20261207.json": {
+    "mtime": 1796653200.74263,
+    "ast_hash": "74d01f4783669a0d739e0713c90b24e6",
+    "semantic_hash": "74d01f4783669a0d739e0713c90b24e6"
+  },
+  "artifacts/live/preicfes-import-3-launch-20261207.json": {
+    "mtime": 1796653200.7436292,
+    "ast_hash": "ae277f27cd6d429d2041e2c2a2e176b7",
+    "semantic_hash": "ae277f27cd6d429d2041e2c2a2e176b7"
+  },
+  "docs/adaptation/FOLLOWUP_COUNTS_20261207.md": {
+    "mtime": 1796653015.8011236,
+    "ast_hash": "7b72bf794b21262582a88cacb15a1245",
+    "semantic_hash": "7b72bf794b21262582a88cacb15a1245"
+  },
+  "docs/adaptation/PREICFES_IMPORT_3_LAUNCH_20261207.md": {
+    "mtime": 1796653014.721123,
+    "ast_hash": "51ea360814c22b91e34840a9614599d0",
+    "semantic_hash": "51ea360814c22b91e34840a9614599d0"
   }
 }

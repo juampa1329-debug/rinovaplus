@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "open_message_lists": 12,
+  "flows": [
+    {
+      "flow": "Beca Logística/Aduanas/Turismo",
+      "version": 6,
+      "h8": 0,
+      "h36": 0,
+      "h60": 2,
+      "due_local": [
+        "2026-12-08T01:07:29",
+        "2026-12-08T01:38:09"
+      ]
+    },
+    {
+      "flow": "Beca Gastronomía",
+      "version": 6,
+      "h8": 0,
+      "h36": 0,
+      "h60": 15,
+      "due_min_local": "2026-12-08T00:51:41",
+      "due_max_local": "2026-12-08T02:14:33"
+    },
+    {
+      "flow": "General consultivo",
+      "version": 7,
+      "h8": 0,
+      "h36": 0,
+      "h60": 0
+    },
+    {
+      "flow": "Formulario por verificar",
+      "version": 3,
+      "h8": 0
+    },
+    {
+      "flow": "Formulario enviado",
+      "version": 3,
+      "h8": 0
+    },
+    {
+      "flow": "Interés confirmado",
+      "version": 3,
+      "h8": 0
+    }
+  ],
+  "all_filtered_rows_read": true,
+  "no_remaining_pages": true,
+  "quiet_hours": {
+    "start": "21:00",
+    "end": "08:00",
+    "timezone": "America/Bogota",
+    "all_days": true
+  },
+  "first_permitted_projection_local": "2026-12-08T08:00",
+  "future_individual_authorization_not_certified": true,
+  "global_unique_people_not_certified": true,
+  "no_followup_mutations": true
+}
