@@ -260,6 +260,21 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False,
         -doc["cooldown_minutes"],
     ):
         return {"identity_id": identity, "enrolled": False, "reason": "campaign_other_silence_followup"}
+    case_states = doc.get("entry_conditions", {}).get("followup_states", [])
+    if case_states and one(
+        c, "SELECT TOP(1) e.EnrollmentId FROM crm_campaign8.Enrollment e "
+        "JOIN crm_campaign8.Record f ON f.InstitutionId=e.InstitutionId AND f.RecordId=e.FlowId "
+        "WHERE e.InstitutionId=? AND e.CanonicalContactId=? AND e.FlowId<>? "
+        + account_fence + "AND JSON_VALUE(f.Document,'$.followup_only')='true' AND ("
+        + " OR ".join("JSON_VALUE(f.Document,'$.entry_conditions.followup_states[" + str(n)
+                      + "]') IN(SELECT value FROM OPENJSON(?))" for n in range(4))
+        + ") AND (e.State IN('waiting','queued','paused','uncertain') "
+        "OR e.CreatedAt>DATEADD(minute,?,SYSUTCDATETIME()))",
+        institution(s), p["CanonicalContactId"], record["RecordId"],
+        json.dumps(accounts(doc)) if doc.get("source_integration_ids") else doc["integration_id"],
+        *[json.dumps(case_states)] * 4, -doc["cooldown_minutes"],
+    ):
+        return {"identity_id":identity,"enrolled":False,"reason":"campaign_other_case_followup"}
     if active:
         return {
             "identity_id": identity,

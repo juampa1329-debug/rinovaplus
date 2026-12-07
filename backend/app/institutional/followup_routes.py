@@ -58,7 +58,10 @@ def review(c, s, target, identity):
                  outgoing_sequence=outgoing["Sequence"] if outgoing else 0,
                  pending_delivery=bool(pending), progress=progress)
     group, _ = classify(value, datetime.now(timezone.utc))
-    if group != "awaiting_reply" or not incoming or not outgoing:
+    permitted = group == "awaiting_reply" or (group == "progress_followup" and progress.get("state") in {
+        "interest_confirmed", "form_sent", "form_reported_complete"
+    })
+    if not permitted or not incoming or not outgoing:
         return None
     target_route = db.one(c, "SELECT IdentityId,ContactId FROM crm_channels2.ExternalIdentity "
                           "WHERE InstitutionId=? AND IntegrationId=? AND ExternalId=?",

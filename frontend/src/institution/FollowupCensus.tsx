@@ -25,7 +25,7 @@ type Item = {
     reason: string | null;
     due_at: string;
   } | null;
-  progress: { label?: string; next_action?: string };
+  progress: { state?: string; label?: string; next_action?: string };
   milestone: { hours: number; due_at: string } | null;
   target_reasons: string[];
   target_ready: boolean;

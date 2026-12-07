@@ -366,3 +366,31 @@ def test_cross_flow_enrollment_fence_prevents_new_work(monkeypatch):
     for sql in captured:
         from app.institutional.operations_policy import layout as all_layout
         parse_sql(postgres_sql(sql, all_layout()["tables"]).replace("%s", "NULL"))
+
+
+def test_case_flow_prevents_duplicate_normal_and_meta_enrollments(monkeypatch):
+    doc=Flow(integration_id=uuid4(),followup_only=True,entry_conditions={"followup_states":["form_sent"]},
+             quiet_hours={"enabled":True},steps=[{"kind":"wait","wait_minutes":1}]).model_dump(mode="json")
+    record=dict(RecordId=str(uuid4()),Kind="flow",State="active",Document=json.dumps(doc))
+    p=dict(CanonicalContactId=str(uuid4()))
+    monkeypatch.setattr(runtime,"institution",lambda _:"inst")
+    monkeypatch.setattr(runtime,"authority",lambda *_:None)
+    monkeypatch.setattr(runtime,"person",lambda *_:p)
+    monkeypatch.setattr(runtime,"reasons",lambda *_:[])
+    queries=[]
+    def read(c,sql,*args):
+        queries.append(sql)
+        assert sql.count("?")==len(args)
+        from app.institutional.operations_policy import layout as all_layout
+        translated=postgres_sql(sql,all_layout()["tables"])
+        parse_sql(translated.replace("%s","NULL"))
+        if "e.FlowId<>?" in sql:
+            assert "followup_states[0]" in sql and "followup_states[3]" in sql
+            assert "uncertain" in sql and json.loads(args[4])==["form_sent"]
+            return {"EnrollmentId":str(uuid4())}
+        return None
+    monkeypatch.setattr(runtime,"one",read)
+    cursor=Mock()
+    result=runtime.enroll(cursor,None,record,str(uuid4()),"event")
+    assert result["reason"]=="campaign_other_case_followup"
+    cursor.execute.assert_not_called()

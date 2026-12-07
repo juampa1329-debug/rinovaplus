@@ -45,7 +45,7 @@ def test_review_uses_current_source_and_rejects_protected_cases(setup,monkeypatc
     if reason=="student":monkeypatch.setattr(routes.db,"one",lambda *a:{"Type":"Estudiante actual"})
     if reason=="optout":monkeypatch.setattr(contact_preference,"blocked",lambda *_:True)
     if reason=="revoked":monkeypatch.setattr(broadcasts,"consent",lambda *_:{"State":"revoked"})
-    if reason=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))
+    if reason=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"payment_reported"},1))
     if reason=="username":p["ExternalId"]="@someone"
     if reason=="exists":monkeypatch.setattr(routes.db,"one",lambda *a:{"IdentityId":str(uuid4())} if "ExternalIdentity" in a[1] else {"Type":"Preinscrito"})
     if reason in {"reply_pending","uncertain"}:
@@ -76,6 +76,14 @@ def test_preparation_is_same_contact_and_does_not_enable_sending(setup,monkeypat
     routes.db.replay=lambda *a:("digest",result)
     assert routes.prepare(SimpleNamespace(),body)==result
     assert cursor.execute.call_count==1
+
+
+@pytest.mark.parametrize("state",["interest_confirmed","form_sent","form_reported_complete"])
+def test_case_followup_can_prepare_same_profile_route_without_becoming_general(setup,monkeypatch,state):
+    target,identity,_=setup
+    monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":state},1))
+    value=routes.review(None,None,target,identity)
+    assert value and value["progress"]["state"]==state
 
 
 def test_changed_review_aborts_before_any_route_write(setup,monkeypatch):
