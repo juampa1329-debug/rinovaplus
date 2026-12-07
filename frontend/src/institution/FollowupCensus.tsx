@@ -3,6 +3,7 @@ import { Button, Field, Notice, SelectField } from "../shared/ui";
 import { useInstitution } from "./api";
 import { useResource } from "./Settings";
 import { FollowupRoutes } from "./FollowupRoutes";
+import { FollowupRecovery } from "./FollowupRecovery";
 
 type Item = {
   identity_id: string;
@@ -275,6 +276,12 @@ function FollowupCensusContent() {
           {label}: <strong>{count}</strong>
         </p>
       ))}
+      <FollowupRecovery
+        target={target}
+        routes={items}
+        cutoff={cut}
+        complete={complete}
+      />
       <FollowupRoutes target={target} routes={items} scanning={busy} />
       {items.length > 0 && (
         <>

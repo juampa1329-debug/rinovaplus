@@ -1094,7 +1094,8 @@ class Worker:
         # Dispatch guards still execute under the serialized writer. Discovery
         # and periodic review cannot postpone this already-due work.
         worked = self.advance_due()
-        for maintenance in (self.review_pending, self.maintenance):
+        from app.institutional.followup_recovery import process_one
+        for maintenance in (lambda: process_one(self.settings), self.review_pending, self.maintenance):
             try:
                 worked = bool(maintenance()) or worked
             except HTTPException as error:

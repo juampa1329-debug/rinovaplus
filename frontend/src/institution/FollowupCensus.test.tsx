@@ -17,6 +17,7 @@ vi.mock("./Settings", () => ({
   }),
 }));
 vi.mock("./FollowupRoutes", () => ({ FollowupRoutes: () => null }));
+vi.mock("./FollowupRecovery", () => ({ FollowupRecovery: () => null }));
 const person = {
   identity_id: "route-1",
   contact_id: "person-1",

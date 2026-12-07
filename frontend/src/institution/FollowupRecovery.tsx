@@ -1,0 +1,293 @@
+import { useRef, useState } from "react";
+import { Button, Field, TextArea, Notice } from "../shared/ui";
+import { ApiError, useInstitution, useTask } from "./api";
+import { useDraftGuard } from "./drafts";
+
+type Route = {
+  identity_id: string;
+  group: string;
+  progress: { state?: string };
+  followup_history?: { reason: string | null } | null;
+};
+type Item = {
+  identity_id: string;
+  signature: string;
+  name: string;
+  flow: string;
+  message: string;
+};
+type Scope = {
+  target: string;
+  cohort: string;
+  cutoff: string;
+  expires: string;
+};
+type Registration = Scope & {
+  operation_id: string;
+  evidence: string;
+  items: { identity_id: string; signature: string }[];
+  confirmed: true;
+};
+type Status = {
+  scheduled: number;
+  pending: number;
+  resumed_closure: number;
+  held: number;
+  reasons: Record<string, number>;
+};
+
+export function FollowupRecovery({
+  target,
+  routes,
+  cutoff,
+  complete,
+}: {
+  target: string;
+  routes: Route[];
+  cutoff: string;
+  complete: boolean;
+}) {
+  const { call, session } = useInstitution();
+  const task = useTask();
+  const scope = useRef<Scope | null>(null);
+  const pending = useRef<Registration | null>(null);
+  const [expires, setExpires] = useState("");
+  const [evidence, setEvidence] = useState("");
+  const [items, setItems] = useState<Item[]>([]);
+  const [held, setHeld] = useState<Record<string, number>>({});
+  const [checked, setChecked] = useState<string[]>([]);
+  const [registered, setRegistered] = useState<string[]>([]);
+  const [confirmed, setConfirmed] = useState(false);
+  const [uncertain, setUncertain] = useState(false);
+  const [status, setStatus] = useState<Status | null>(null);
+  useDraftGuard(task.busy || uncertain);
+  const candidates = routes.filter(
+    (r) =>
+      r.group === "followup_blocked" &&
+      r.followup_history?.reason === "marketing_consent_required" &&
+      (!r.progress.state ||
+        [
+          "information_requested",
+          "information_sent",
+          "awaiting_reply",
+        ].includes(r.progress.state)),
+  );
+  if (
+    !complete ||
+    !candidates.length ||
+    !["crm.write", "campaigns.manage", "inbox.write"].every((p) =>
+      session.actions.includes(p),
+    )
+  )
+    return null;
+  const refresh = async () => {
+    if (scope.current)
+      setStatus(
+        await call<Status>(
+          `workspace/followup-recovery/status?cohort=${scope.current.cohort}`,
+        ),
+      );
+  };
+  return (
+    <details className="panel">
+      <summary>
+        Recuperar seguimientos detenidos por habilitación vencida
+      </summary>
+      <p>
+        Revisa las {candidates.length} rutas candidatas de este censo. Sólo se
+        recupera el cierre pendiente ya vencido desde la cuenta seleccionada. No
+        reinicia los mensajes de 8 y 36 horas. Respuestas, bajas, avances,
+        atención humana e identidades dudosas se retienen.
+      </p>
+      <Field
+        label="Habilitar hasta (hora de Bogotá)"
+        id="recovery-expiry"
+        type="datetime-local"
+        value={expires}
+        disabled={task.busy || checked.length > 0 || uncertain}
+        onChange={(e) => setExpires(e.target.value)}
+      />
+      <TextArea
+        label="Evidencia y autorización del titular"
+        id="recovery-evidence"
+        value={evidence}
+        disabled={task.busy || uncertain || registered.length > 0}
+        onChange={(e) => setEvidence(e.target.value)}
+        maxLength={1000}
+      />
+      <Button
+        disabled={
+          task.busy ||
+          uncertain ||
+          !expires ||
+          candidates.every((r) => checked.includes(r.identity_id))
+        }
+        onClick={() =>
+          void task.run(async () => {
+            if (!scope.current)
+              scope.current = {
+                target,
+                cohort: crypto.randomUUID(),
+                cutoff,
+                expires: new Date(`${expires}:00-05:00`).toISOString(),
+              };
+            const reviewed = [...items],
+              inspected = new Set(checked),
+              retained = { ...held };
+            const remaining = candidates.filter(
+              (r) => !inspected.has(r.identity_id),
+            );
+            for (let n = 0; n < remaining.length; n += 4) {
+              const batch = remaining.slice(n, n + 4);
+              const result = await call<{
+                items: Item[];
+                held: Record<string, number>;
+                read_only: boolean;
+              }>("workspace/followup-recovery/preview", "POST", {
+                ...scope.current,
+                identities: batch.map((r) => r.identity_id),
+              });
+              if (!result.read_only)
+                throw new Error(
+                  "La revisión no devolvió el contrato esperado.",
+                );
+              reviewed.push(...result.items);
+              Object.entries(result.held).forEach(
+                ([reason, count]) =>
+                  (retained[reason] = (retained[reason] || 0) + count),
+              );
+              batch.forEach((r) => inspected.add(r.identity_id));
+              setItems([...reviewed]);
+              setHeld({ ...retained });
+              setChecked([...inspected]);
+            }
+          }, "Revisión terminada, sin renovar ni enviar todavía.")
+        }
+      >
+        Revisar recuperación pendiente
+      </Button>
+      <p role="status">
+        Revisadas: {checked.length} · Aptas: {items.length} · Retenidas:{" "}
+        {Object.values(held).reduce((a, b) => a + b, 0)} · Registradas:{" "}
+        {registered.length}
+      </p>
+      {!!items.length && (
+        <>
+          <div style={{ maxHeight: "20rem", overflow: "auto" }}>
+            {items.map((i) => (
+              <details key={i.identity_id}>
+                <summary>
+                  {i.name} · {i.flow}
+                </summary>
+                <p style={{ whiteSpace: "pre-wrap" }}>{i.message}</p>
+              </details>
+            ))}
+          </div>
+          <label>
+            <input
+              type="checkbox"
+              checked={confirmed}
+              disabled={task.busy}
+              onChange={(e) => setConfirmed(e.target.checked)}
+            />
+            Renovar únicamente los aptos revisados y recuperar su cierre
+            pendiente, sin repetir mensajes.
+          </label>
+          <Button
+            disabled={
+              task.busy ||
+              !confirmed ||
+              evidence.trim().length < 10 ||
+              candidates.some((r) => !checked.includes(r.identity_id)) ||
+              items.every((i) => registered.includes(i.identity_id))
+            }
+            onClick={() =>
+              void task.run(async () => {
+                const done = new Set(registered);
+                const remaining = items.filter((i) => !done.has(i.identity_id));
+                for (let n = 0; n < remaining.length; n += 4) {
+                  if (!pending.current)
+                    pending.current = {
+                      ...scope.current!,
+                      operation_id: crypto.randomUUID(),
+                      evidence,
+                      confirmed: true,
+                      items: remaining
+                        .slice(n, n + 4)
+                        .map(({ identity_id, signature }) => ({
+                          identity_id,
+                          signature,
+                        })),
+                    };
+                  const batch = pending.current;
+                  setUncertain(true);
+                  try {
+                    await call(
+                      "workspace/followup-recovery/register",
+                      "POST",
+                      batch,
+                    );
+                  } catch (error) {
+                    if (error instanceof ApiError && error.status === 409) {
+                      pending.current = null;
+                      setUncertain(false);
+                      setItems((previous) =>
+                        previous.filter((i) => done.has(i.identity_id)),
+                      );
+                      setChecked([...done]);
+                      setHeld({});
+                      setConfirmed(false);
+                      throw new Error(
+                        "Cambió una ficha del lote. Su recuperación no se registró; los lotes anteriores se conservan.",
+                        { cause: error },
+                      );
+                    }
+                    throw error;
+                  }
+                  batch.items.forEach((i) => done.add(i.identity_id));
+                  pending.current = null;
+                  setUncertain(false);
+                  setRegistered([...done]);
+                }
+                await refresh();
+              }, "Recuperaciones registradas. El servidor revalida cada ficha antes de renovar y reanudar.")
+            }
+          >
+            {uncertain
+              ? "Consultar y continuar el mismo registro"
+              : "Registrar recuperaciones revisadas"}
+          </Button>
+        </>
+      )}
+      {!!Object.keys(held).length && (
+        <details>
+          <summary>Motivos retenidos en la revisión</summary>
+          {Object.entries(held).map(([reason, count]) => (
+            <p key={reason}>
+              {reason}: {count}
+            </p>
+          ))}
+        </details>
+      )}
+      {!!registered.length && (
+        <Button disabled={task.busy} onClick={() => void task.run(refresh)}>
+          Actualizar recuperación del servidor
+        </Button>
+      )}
+      {status && (
+        <Notice>
+          Registradas: {status.scheduled} · En cola: {status.pending} · Cierres
+          reanudados: {status.resumed_closure} · Retenidas al revalidar:{" "}
+          {status.held}. Reanudado no significa enviado ni entregado.
+          {Object.entries(status.reasons).map(([reason, count]) => (
+            <p key={reason}>
+              {reason}: {count}
+            </p>
+          ))}
+        </Notice>
+      )}
+      {task.error && <Notice error>{task.error}</Notice>}
+      {task.success && <Notice>{task.success}</Notice>}
+    </details>
+  );
+}
