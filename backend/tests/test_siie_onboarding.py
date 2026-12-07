@@ -494,6 +494,41 @@ def test_previous_event_requires_explicit_adoption_and_never_crosses_known_envir
         intake.enqueue(None, p.settings, p.event, adopt=True)
 
 
+def test_production_initial_vouchers_queue_only_confirmed_preicfes_receipts(memory, monkeypatch):
+    p = memory
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.example.test/SIIEWEBPLUS/")
+    environment = intake.environments.current().document()
+    key = ("sp", intake.policy_id(environment))
+    p.values[key] = {"revision": 3, "metadata": {}, "private": {
+        "enabled": True, "environment": environment, "initial_vouchers": True}}
+    receipt = p.values[("se", p.event)]["private"]
+    with pytest.raises(HTTPException, match="siie_automation_event_environment_mismatch"):
+        intake.enqueue(None, p.settings, p.event, adopt=True)
+    receipt.pop("received_environment", None)
+    with pytest.raises(HTTPException, match="siie_automation_event_environment_mismatch"):
+        intake.enqueue(None, p.settings, p.event, adopt=True)
+    receipt["received_environment"] = environment
+    receipt["event"]["event_type"] = "pre_registration.created"
+    assert intake.enqueue(None, p.settings, p.event) is None
+    receipt["event"]["event_type"] = "registration.created"
+    receipt["event"]["programa"] = "COCINA"
+    assert intake.enqueue(None, p.settings, p.event) is None
+    receipt["event"]["programa"] = "PRE-ICFES"
+    receipt["event"]["idInscripcion"] = 123
+    job = intake.enqueue(None, p.settings, p.event)
+    assert intake.enqueue(None, p.settings, p.event) == job
+    second = str(uuid4())
+    p.values[("se", second)] = deepcopy(p.values[("se", p.event)])
+    assert intake.enqueue(None, p.settings, second) == job
+    private = p.values[("so", job)]["private"]
+    assert private["event_id"] == p.event
+    assert private["initial_vouchers"] is True
+    intake.require_job_authority(None, p.settings, private)
+    p.values[key]["private"]["initial_vouchers"] = False
+    with pytest.raises(HTTPException, match="siie_automation_policy_disabled"):
+        intake.require_job_authority(None, p.settings, private)
+
+
 def test_test_policy_does_not_enable_production(memory, monkeypatch):
     p = memory
     test_id = intake.policy_id(p.environment)

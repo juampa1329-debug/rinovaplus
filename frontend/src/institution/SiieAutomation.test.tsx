@@ -160,6 +160,57 @@ it("requires environment-bound reviewed policy and leaves old events untouched",
   ).toHaveLength(0);
 });
 
+it("requires a second explicit choice to authorize production initial vouchers", async () => {
+  const production = {
+    base_url: "https://siie.example.test/SIIEWEBPLUS/",
+    fingerprint: "b".repeat(64),
+  };
+  let policy = {
+    environment: production,
+    revision: 0,
+    enabled: false,
+    initial_vouchers: false,
+  };
+  mock.call.mockImplementation(async (path, method, body) => {
+    if (method === "POST") policy = { ...policy, ...body, revision: 1 };
+    return path.endsWith("/policy") ? policy : { items: [] };
+  });
+  render(<SiieAutomation environment={production} event="" />);
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Consultar automatización y pendientes",
+    }),
+  );
+  const save = await screen.findByRole("button", {
+    name: "Guardar política de automatización",
+  });
+  const issue = screen.getByLabelText(/Emitir el primer volante de PRE-ICFES/);
+  expect(issue).toBeDisabled();
+  fireEvent.click(
+    screen.getByLabelText(/Preparar automáticamente las inscripciones nuevas/),
+  );
+  fireEvent.click(issue);
+  expect(save).toBeDisabled();
+  fireEvent.click(
+    screen.getByLabelText(/He revisado el entorno y autorizo este alcance/),
+  );
+  fireEvent.click(save);
+  await screen.findByText(/Emisión automática del primer volante: Habilitada/);
+  expect(mock.call.mock.calls.filter((args) => args[1] === "POST")).toEqual([
+    [
+      `${prefix}/policy`,
+      "POST",
+      {
+        revision: 0,
+        environment: production,
+        enabled: true,
+        reviewed: true,
+        initial_vouchers: true,
+      },
+    ],
+  ]);
+});
+
 it("cannot save or adopt when the loaded policy belongs to a different environment", async () => {
   mock.call.mockImplementation(async (path) =>
     path.endsWith("/policy")

@@ -89,7 +89,21 @@ def require_job_authority(c, settings, private):
         if not proof_valid(c, settings, private):
             raise HTTPException(409, "siie_automation_identity_required")
         return
-    require_policy(c, settings, private["environment"], private["policy_revision"])
+    saved = require_policy(c, settings, private["environment"], private["policy_revision"])
+    if private.get("initial_vouchers") and not saved["private"].get("initial_vouchers"):
+        raise HTTPException(409, "siie_automation_policy_disabled")
+
+
+def scoped_job(private):
+    return bool(private.get("case_review") or private.get("initial_vouchers"))
+
+
+def registration_job(settings, environment, event_id, event, initial_vouchers):
+    if initial_vouchers:
+        # A producer can deliver a second UUID for the same native enrollment.
+        # Keep the first financial journey even when the receipt itself is new.
+        return stable("initial-voucher", db.institution(settings), environment["fingerprint"], str(event["idInscripcion"]))
+    return stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
 
 
 def enqueue(c, settings, event_id, *, adopt=False):
@@ -109,16 +123,18 @@ def enqueue(c, settings, event_id, *, adopt=False):
     if event["event_type"] != "registration.created" or not preicfes(event.get("programa", "")):
         return None
     origin = receipt["private"].get("received_environment")
-    if origin != environment and not (adopt and origin is None):
+    initial_vouchers = bool(saved["private"].get("initial_vouchers"))
+    if origin != environment and not (adopt and origin is None and not initial_vouchers):
         raise HTTPException(409, "siie_automation_event_environment_mismatch")
-    identity = stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
+    identity = registration_job(settings, environment, event_id, event, initial_vouchers)
     old = records.get(c, settings, "so", identity)
     if not old:
         records.put(c, settings, "so", identity,
                     {"state": "pending", "environment_fingerprint": environment["fingerprint"], "event_id": db.uid(event_id)},
                     {"event_id": db.uid(event_id), "environment": environment,
-                     "policy_revision": saved["revision"], "outputs": {}, "attempts": 0})
-    elif adopt and old["metadata"]["state"] == "review_required":
+                     "policy_revision": saved["revision"], "initial_vouchers": initial_vouchers,
+                     "outputs": {}, "attempts": 0})
+    elif adopt and old["private"]["event_id"] == db.uid(event_id) and old["metadata"]["state"] == "review_required":
         private = {**old["private"], "policy_revision": saved["revision"], "attempts": 0}
         if (old["metadata"].get("code") in {
                 "siie_automation_human_or_closed", "siie_automation_history_changed"}
@@ -284,6 +300,9 @@ def receipt_for_route(c, settings, item, linked, environment):
                    "AND IntegrationId=? AND IdentityId=? AND ConversationId=?",
                    db.institution(settings), item["IntegrationId"], linked["IdentityId"], linked["ConversationId"])
     raw = str(route["ExternalId"]) if route else ""
+    if raw:
+        raw = finance.verified_wa_id(c, settings, linked["IdentityId"], item["IntegrationId"],
+                                     linked["ConversationId"], raw)
     if not re.fullmatch(r"\+?[0-9]{7,15}", raw):
         return None
     number = phone(raw)
@@ -371,10 +390,13 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     identity = stable("recovery", db.institution(settings), environment["fingerprint"], event_id, sender["conversationId"])
     if records.get(c, settings, "so", identity):
         return False  # No automatic renewal of a completed/revoked or ambiguous case.
-    standard = stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
+    initial_vouchers = bool(saved["private"].get("initial_vouchers"))
+    standard = registration_job(settings, environment, event_id, event, initial_vouchers)
     previous = records.get(c, settings, "so", standard)
     if previous:
         old = previous["private"]
+        if initial_vouchers and old["event_id"] != db.uid(event_id):
+            return False
         waiting = (previous["metadata"]["state"] in set(WAITING.values()) or
                    previous["metadata"]["state"] == "review_required" and previous["metadata"].get("code") in {
                        "siie_automation_recipient_ambiguous", "siie_automation_channel_window_closed"})
@@ -389,6 +411,8 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
                         {**{k: v for k, v in previous["metadata"].items() if k not in {"lease", "code"}},
                          "state": "pending", "conversation": sender["conversationId"]}, updated, previous)
             return True
+        if initial_vouchers:
+            return False  # One reviewed financial journey per native registration.
     if not declared and not requested:
         return False  # A greeting cannot adopt old, revoked, ambiguous or already attempted work.
     if previous and previous["metadata"].get("state") != "review_required":
@@ -397,11 +421,12 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
                 or not old_sender.get("conversationId") or old_sender["conversationId"] == sender["conversationId"]):
             return False
     private = {"event_id": db.uid(event_id), "environment": environment, "policy_revision": saved["revision"],
+               "initial_vouchers": initial_vouchers,
                "sender": sender, "outputs": {}, "attempts": 0,
                "recovery": {"basis": basis, "source_message": db.uid(message)}}
     if declared:
         private["pending_number"] = {"number": declared, "message": db.uid(message)}
-    records.put(c, settings, "so", identity,
+    records.put(c, settings, "so", standard if initial_vouchers else identity,
                 {"state": "pending", "environment_fingerprint": environment["fingerprint"],
                  "event_id": db.uid(event_id), "conversation": sender["conversationId"]}, private)
     return True
@@ -519,7 +544,7 @@ def check_grant(c, settings, private):
                 or not proof_valid(c, settings, job["private"])):
             raise HTTPException(409, "siie_automation_identity_required")
         if private.get("scoped_job"):
-            if private["scoped_job"] != grant["preparation_job"] or not job["private"].get("case_review"):
+            if private["scoped_job"] != grant["preparation_job"] or not scoped_job(job["private"]):
                 raise HTTPException(409, "siie_case_permission_required")
             require_job_authority(c, settings, job["private"])
 
@@ -593,7 +618,7 @@ class PreparationFinance(finance.Finance):
 
     def scoped_job(self, c):
         private = self.worker.active(c)["private"]
-        return (self.worker.identity, private) if private.get("case_review") else None
+        return (self.worker.identity, private) if scoped_job(private) else None
 
     def contact_linked(self, c, receipt, sender):
         private = self.worker.active(c)["private"]
@@ -686,6 +711,7 @@ class Worker:
             if not value or value["metadata"].get("lease") != self.lease:
                 return
             sender = value["private"].get("sender")
+            notify_sender = sender and (not value["private"].get("initial_vouchers") or value["private"].get("proof"))
             if sender:
                 task = stable(self.identity, "review")
                 c.execute("INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
@@ -696,7 +722,7 @@ class Worker:
             records.put(c, self.settings, "so", self.identity, {**value["metadata"], "code": code}, value["private"], value)
             db.audit(c, self.settings, None, "siie.automation.review", self.identity)
         try:
-            if sender:
+            if notify_sender:
                 self.notify("review", "Tu trámite de PRE-ICFES está en revisión. Admisiones debe confirmar el estado antes de continuar con el volante.", "review_required")
                 return
         except HTTPException:
@@ -786,7 +812,8 @@ class Worker:
                 self.active(c)
                 chat(c, self.settings, sender)
             registered = finance.source.request("registration", {k: event[k] for k in finance.source.IDS}, private["environment"])["data"]
-            if (any(registered.get(k) != event[k] for k in finance.source.IDS)
+            if (private.get("initial_vouchers") and not preicfes(registered.get("programName", ""))
+                    or any(registered.get(k) != event[k] for k in finance.source.IDS)
                     or registered["documento"].upper() != event["documento"].upper()
                     or phone(registered["celular"]) != phone(event["persona"]["celular"] if private.get("recovery") else sender["waId"])):
                 raise HTTPException(409, "siie_finance_registration_mismatch")
@@ -918,6 +945,7 @@ class Configuration(Strict):
     environment: dict
     enabled: bool
     reviewed: bool
+    initial_vouchers: bool = False
 
 
 class Adopt(Strict):
@@ -1069,13 +1097,16 @@ def install(app, settings):
             authorize(c, settings, request_authority.get(), "crm.read")
             value = policy(c, settings, environment)
             return {"environment": environment, "revision": value["revision"] if value else 0,
-                    "enabled": bool(value and value["private"].get("enabled")), "version": VERSION}
+                    "enabled": bool(value and value["private"].get("enabled")),
+                    "initial_vouchers": bool(value and value["private"].get("initial_vouchers")), "version": VERSION}
 
     @app.post(prefix + "/policy")
     def save_policy(body: Configuration):
         if not body.reviewed:
             raise HTTPException(422, "siie_review_required")
         environments.require(body.environment)
+        if body.initial_vouchers and (not body.enabled or environment_name(body.environment) != "produccion"):
+            raise HTTPException(409, "siie_automation_environment_unknown")
         identity = policy_id(body.environment)
         with transaction(settings, True, permission="settings.webhooks.write") as c:
             actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
@@ -1083,10 +1114,10 @@ def install(app, settings):
             if body.revision != (value["revision"] if value else 0):
                 raise HTTPException(409, "revision_conflict")
             records.put(c, settings, "sp", identity, {"enabled": body.enabled},
-                        {"environment": body.environment, "enabled": body.enabled,
+                        {"environment": body.environment, "enabled": body.enabled, "initial_vouchers": body.initial_vouchers,
                          "authorized_by": str(actor["UserId"])}, value)
             db.audit(c, settings, actor["UserId"], "siie.automation.policy", identity,
-                     reason="enabled" if body.enabled else "disabled")
+                     reason="production_initial_vouchers" if body.initial_vouchers else "enabled" if body.enabled else "disabled")
         return read_policy()
 
     @app.post(prefix + "/events")
