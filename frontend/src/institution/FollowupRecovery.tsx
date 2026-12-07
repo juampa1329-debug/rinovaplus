@@ -60,8 +60,10 @@ export function FollowupRecovery({
   const [confirmed, setConfirmed] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
+  const [loaded, setLoaded] = useState<Route[] | null>(null);
+  const [cohortCutoff, setCohortCutoff] = useState(cutoff);
   useDraftGuard(task.busy || uncertain);
-  const candidates = routes.filter(
+  const candidates = (loaded || routes).filter(
     (r) =>
       r.group === "followup_blocked" &&
       r.followup_history?.reason === "marketing_consent_required" &&
@@ -73,8 +75,7 @@ export function FollowupRecovery({
         ].includes(r.progress.state)),
   );
   if (
-    !complete ||
-    !candidates.length ||
+    !target ||
     !["crm.write", "campaigns.manage", "inbox.write"].every((p) =>
       session.actions.includes(p),
     )
@@ -99,6 +100,45 @@ export function FollowupRecovery({
         reinicia los mensajes de 8 y 36 horas. Respuestas, bajas, avances,
         atención humana e identidades dudosas se retienen.
       </p>
+      {!complete && (
+        <>
+          <Field
+            id="recovery-cutoff"
+            label="Fecha límite del censo (UTC)"
+            value={cohortCutoff}
+            disabled={task.busy || loaded !== null}
+            onChange={(e) => setCohortCutoff(e.target.value)}
+            placeholder="2026-12-07T19:44:02Z"
+          />
+          <Button
+            disabled={task.busy || !cohortCutoff || loaded !== null}
+            onClick={() =>
+              void task.run(async () => {
+                const result = await call<{
+                  identities: string[];
+                  read_only: boolean;
+                }>(
+                  `workspace/followup-recovery/candidates?target=${encodeURIComponent(target)}&cutoff=${encodeURIComponent(cohortCutoff)}`,
+                );
+                if (!result.read_only)
+                  throw new Error(
+                    "La consulta no devolvió el contrato esperado.",
+                  );
+                setLoaded(
+                  result.identities.map((identity_id) => ({
+                    identity_id,
+                    group: "followup_blocked",
+                    progress: {},
+                    followup_history: { reason: "marketing_consent_required" },
+                  })),
+                );
+              })
+            }
+          >
+            Consultar sólo ejecuciones detenidas
+          </Button>
+        </>
+      )}
       <Field
         label="Habilitar hasta (hora de Bogotá)"
         id="recovery-expiry"
@@ -128,7 +168,7 @@ export function FollowupRecovery({
               scope.current = {
                 target,
                 cohort: crypto.randomUUID(),
-                cutoff,
+                cutoff: cutoff || cohortCutoff,
                 expires: new Date(`${expires}:00-05:00`).toISOString(),
               };
             const reviewed = [...items],

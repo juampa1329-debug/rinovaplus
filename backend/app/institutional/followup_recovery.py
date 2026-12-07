@@ -342,6 +342,22 @@ def process_one(s):
 
 
 def install(app, s):
+    @app.get("/api/institution/workspace/followup-recovery/candidates")
+    def candidates(target:str,cutoff:str):
+        target,cutoff=db.uid(target),stamp(cutoff)
+        if cutoff>now() or cutoff<now()-timedelta(days=14):
+            raise HTTPException(422,"recovery_cutoff_invalid")
+        with transaction(s,False,permission="crm.read") as c:
+            authorize(c,s,request_authority.get(),"crm.read")
+            authorize(c,s,request_authority.get(),"campaigns.manage")
+            selected=db.rows(c,"SELECT TOP(1001) i.IdentityId FROM crm_channels2.ExternalIdentity i "
+                            "WHERE i.InstitutionId=? AND i.IntegrationId=? AND EXISTS(SELECT 1 FROM crm_campaign8.Enrollment e "
+                            "WHERE e.InstitutionId=i.InstitutionId AND e.IdentityId=i.IdentityId AND e.State='cancelled' "
+                            "AND e.LastReason='marketing_consent_required' AND e.UpdatedAt<=?) ORDER BY i.IdentityId",
+                            db.institution(s),target,cutoff)
+            if len(selected)>1000:raise HTTPException(413,"recovery_candidate_scope_limit")
+            return dict(identities=[db.uid(str(v["IdentityId"])) for v in selected],read_only=True)
+
     @app.post("/api/institution/workspace/followup-recovery/preview")
     def preview(body:Review):
         scope = Scope(body.target,body.cutoff,body.expires,body.cohort)

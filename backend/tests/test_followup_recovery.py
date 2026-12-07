@@ -76,6 +76,20 @@ def test_review_is_read_only_and_parses_deployed_sql(case):
     assert value["original_closure_due"]==(case.moment-timedelta(hours=36)).isoformat()
 
 
+def test_candidate_scope_query_is_bounded_read_only_and_ported(case,monkeypatch):
+    from fastapi import FastAPI
+    app=FastAPI()
+    f.install(app,None)
+    endpoint=next(r.endpoint for r in app.routes if getattr(r,"path","").endswith("/candidates"))
+    cursor=Mock()
+    monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
+    monkeypatch.setattr(f,"authorize",Mock())
+    result=endpoint(case.target,case.scope.cutoff.isoformat())
+    assert result==dict(identities=[],read_only=True)
+    assert any("TOP(1001)" in sql and "i.IntegrationId=?" in sql for sql in case.queries)
+    cursor.execute.assert_not_called()
+
+
 @pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","not_due","unapproved","another_flow","no_route"])
 def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))
