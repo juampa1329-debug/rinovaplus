@@ -90,6 +90,25 @@ def test_candidate_scope_query_is_bounded_read_only_and_ported(case,monkeypatch)
     cursor.execute.assert_not_called()
 
 
+def test_history_survives_browser_state_loss_without_returning_recipient_data(case,monkeypatch):
+    from fastapi import FastAPI
+    app=FastAPI();f.install(app,None)
+    endpoint=next(r.endpoint for r in app.routes if getattr(r,"path","").endswith("/history"))
+    document=dict(cohort=case.scope.cohort,expires=case.scope.expires.isoformat(),items=[{"identity_id":case.identity}],
+                  index=1,outcomes=[dict(outcome="resumed_closure",reason=None)])
+    def rows(c,sql,*args):
+        case.validate(sql,args)
+        return [dict(Document=json.dumps(document),UpdatedAt=case.moment,CreatedAt=case.moment)]
+    monkeypatch.setattr(f.db,"rows",rows)
+    cursor=Mock()
+    monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
+    monkeypatch.setattr(f,"authorize",Mock())
+    result=endpoint(case.target)
+    assert result["read_only"] and result["items"][0]["scheduled"]==1
+    assert result["items"][0]["resumed_closure"]==1 and case.identity not in json.dumps(result)
+    cursor.execute.assert_not_called()
+
+
 def test_another_recovery_cohort_cannot_schedule_the_same_execution_again(case,monkeypatch):
     read=f.db.one
     def query(c,sql,*args):

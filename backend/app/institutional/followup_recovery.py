@@ -364,7 +364,42 @@ def process_one(s):
         return True
 
 
+def totals(documents):
+    result=dict(scheduled=0,pending=0,resumed_closure=0,resumed_36h=0,held=0,reasons={})
+    for doc in documents:
+        result["scheduled"]+=len(doc["items"])
+        result["pending"]+=len(doc["items"])-doc["index"]
+        for item in doc.get("registration_held",[]):
+            result["held"]+=1
+            result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1
+        for item in doc["outcomes"]:
+            result[item["outcome"]]+=1
+            if item["reason"]:result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1
+    return result
+
+
 def install(app, s):
+    @app.get("/api/institution/workspace/followup-recovery/history")
+    def history(target:str):
+        target=db.uid(target)
+        with transaction(s,False,permission="crm.read") as c:
+            authorize(c,s,request_authority.get(),"crm.read")
+            authorize(c,s,request_authority.get(),"campaigns.manage")
+            values=db.rows(c,"SELECT TOP(1001) v.Document,v.UpdatedAt,h.RecordedAt AS CreatedAt FROM crm_access.Setting v "
+                           "JOIN crm_access.SettingHistory h ON h.InstitutionId=v.InstitutionId AND h.Section=v.Section AND h.Revision=1 "
+                           "WHERE v.InstitutionId=? AND v.Section LIKE 'fr-%' AND JSON_VALUE(v.Document,'$.target')=? "
+                           "ORDER BY v.UpdatedAt DESC,v.Section",db.institution(s),target)
+            if len(values)>1000:raise HTTPException(413,"recovery_history_scope_limit")
+            groups={}
+            for row in values:
+                doc=json.loads(row["Document"])
+                group=groups.setdefault(doc["cohort"],dict(documents=[],created=row["CreatedAt"],updated=row["UpdatedAt"]))
+                group["documents"].append(doc)
+                group["created"]=min(group["created"],row["CreatedAt"])
+                group["updated"]=max(group["updated"],row["UpdatedAt"])
+            return dict(read_only=True,items=[dict(cohort=cohort,created_at=db.utc(g["created"]),updated_at=db.utc(g["updated"]),
+                           expires_at=db.utc(stamp(g["documents"][0]["expires"])),**totals(g["documents"]))
+                           for cohort,g in sorted(groups.items(),key=lambda item:item[1]["created"],reverse=True)])
     @app.get("/api/institution/workspace/followup-recovery/candidates")
     def candidates(target:str,cutoff:str):
         target,cutoff=db.uid(target),stamp(cutoff)
@@ -411,15 +446,4 @@ def install(app, s):
             authorize(c,s,request_authority.get(),"campaigns.manage")
             values=db.rows(c,"SELECT Document FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'fr-%' "
                            "AND JSON_VALUE(Document,'$.cohort')=?",db.institution(s),cohort)
-            result=dict(scheduled=0,pending=0,resumed_closure=0,resumed_36h=0,held=0,reasons={})
-            for row in values:
-                doc=json.loads(row["Document"])
-                result["scheduled"]+=len(doc["items"])
-                result["pending"]+=len(doc["items"])-doc["index"]
-                for item in doc.get("registration_held",[]):
-                    result["held"]+=1
-                    result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1
-                for item in doc["outcomes"]:
-                    result[item["outcome"]]+=1
-                    if item["reason"]:result["reasons"][item["reason"]]=result["reasons"].get(item["reason"],0)+1
-            return result
+            return totals(json.loads(row["Document"]) for row in values)

@@ -101,6 +101,9 @@ export function FollowupRecovery({
   const [status, setStatus] = useState<Status | null>(null);
   const [loaded, setLoaded] = useState<Route[] | null>(null);
   const [cohortCutoff, setCohortCutoff] = useState(cutoff);
+  const [history, setHistory] = useState<
+    (Status & { cohort: string; created_at: string; expires_at: string })[]
+  >([]);
   useDraftGuard(task.busy || uncertain);
   const candidates = (loaded || routes).filter(
     (r) =>
@@ -133,6 +136,51 @@ export function FollowupRecovery({
       <summary>
         Recuperar seguimientos detenidos por habilitación vencida
       </summary>
+      <Button
+        disabled={task.busy || uncertain}
+        onClick={() =>
+          void task.run(async () => {
+            const result = await call<{
+              read_only: boolean;
+              items: typeof history;
+            }>(
+              `workspace/followup-recovery/history?target=${encodeURIComponent(target)}`,
+            );
+            if (!result.read_only)
+              throw new Error("La consulta no devolvió el contrato esperado.");
+            setHistory(result.items);
+          }, "Recuperaciones guardadas consultadas, sin modificar la cola.")
+        }
+      >
+        Consultar recuperaciones registradas
+      </Button>
+      {history.map((h) => (
+        <section className="panel" key={h.cohort}>
+          <h4>
+            Recuperación del{" "}
+            {new Date(h.created_at).toLocaleString("es-CO", {
+              timeZone: "America/Bogota",
+            })}
+          </h4>
+          <p>
+            Registradas: {h.scheduled} · En cola: {h.pending} · Cierres
+            reanudados: {h.resumed_closure} · Seguimientos de 36 horas
+            reanudados: {h.resumed_36h || 0} · Retenidas: {h.held}
+          </p>
+          <p>
+            Habilitación hasta{" "}
+            {new Date(h.expires_at).toLocaleString("es-CO", {
+              timeZone: "America/Bogota",
+            })}
+            . Reanudado no significa enviado ni entregado.
+          </p>
+          {Object.entries(h.reasons).map(([reason, count]) => (
+            <p key={reason}>
+              {reasonLabel(reason)}: {count}
+            </p>
+          ))}
+        </section>
+      ))}
       <p>
         Revisa las {candidates.length} rutas candidatas de este censo. Recupera
         el siguiente paso pendiente con su fecha original; si ya pasaron 60
@@ -368,11 +416,12 @@ export function FollowupRecovery({
       {status && (
         <Notice>
           Registradas: {status.scheduled} · En cola: {status.pending} · Cierres
-          reanudados: {status.resumed_closure} · {" "}
+          reanudados: {status.resumed_closure} ·{" "}
           {status.resumed_36h
             ? `Seguimientos de 36 horas reanudados: ${status.resumed_36h} · `
             : ""}
-          Retenidas al revalidar: {status.held}. Reanudado no significa enviado ni entregado.
+          Retenidas al revalidar: {status.held}. Reanudado no significa enviado
+          ni entregado.
           {Object.entries(status.reasons).map(([reason, count]) => (
             <p key={reason}>
               {reasonLabel(reason)}: {count}
