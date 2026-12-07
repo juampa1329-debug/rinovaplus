@@ -1,5 +1,6 @@
 import { ContactPreference } from "./ContactPreference";
 import { FollowupCensus } from "./FollowupCensus";
+import { IdentityReview } from "./IdentityReview";
 import { ChatAdReferral } from "./ChatAdReferral";
 import { SiieIdentification } from "./SiieIdentification";
 import { NoContactList } from "./NoContactList";
@@ -860,9 +861,15 @@ function WorkspaceView({
           >
             No contactar
           </Button>
+          {session.actions.includes("inbox.read") && <Button variant="quiet"
+            onClick={() => setTab("identity-review")} aria-pressed={tab === "identity-review"}>
+            Revisión de identidades
+          </Button>}
         </nav>
       )}
-      {tab === "no-contact" && page === "clients" ? (
+      {tab === "identity-review" && page === "clients" ? (
+        <IdentityReview />
+      ) : tab === "no-contact" && page === "clients" ? (
         <NoContactList />
       ) : tab === "tasks" && page === "clients" ? (
         <TaskList

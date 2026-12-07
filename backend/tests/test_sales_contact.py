@@ -26,6 +26,25 @@ def test_name_sanitizing_does_not_turn_placeholders_or_numbers_into_a_person():
     assert contacts.display_name("DM sender") is None
 
 
+@pytest.mark.parametrize("value",["Conocer el programa","Ver plan de pagos","No recibir mensajes"])
+def test_campaign_button_labels_are_not_program_interests(value):
+    assert contacts.declared_value({"field":"interests","quote":value,"value":value},{"Body":value}) is None
+
+
+def test_new_interest_preserves_existing_imported_program(monkeypatch):
+    from unittest.mock import Mock
+    person={"ContactId":str(uuid4()),"Name":"Persona","City":"","Schedule":"","Interests":"Logística"}
+    monkeypatch.setattr(contacts,"contact",lambda *_:person)
+    monkeypatch.setattr(contacts,"read",lambda *_:({"fields":{}},1))
+    monkeypatch.setattr(contacts,"save",Mock())
+    monkeypatch.setattr(contacts.db,"audit",Mock())
+    cursor=Mock(rowcount=1)
+    result=contacts.project(cursor,None,{"conversation":str(uuid4())},
+        [{"field":"interests","declared_value":"Aduanas","source_message_id":str(uuid4()),"origin":"customer_quote"}],{"Sequence":7})
+    assert result[0]["state"]=="updated"
+    assert cursor.execute.call_args_list[0].args[1]=="Logística | Aduanas"
+
+
 def test_name_projection_has_provenance_and_does_not_invalidate_its_own_context(monkeypatch):
     conversation, contact, incoming = [str(uuid4()) for _ in range(3)]
     person = {"ContactId":contact,"Name":"Contacto de WhatsApp","City":"","Schedule":"","Interests":""}

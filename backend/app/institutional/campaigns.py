@@ -857,6 +857,7 @@ class Campaigns:
                     for other in rows(c, "SELECT TOP(501) * FROM crm_campaign8.Record WHERE InstitutionId=? AND Kind='flow' AND State='active'", institution(self.settings)):
                         other_doc = json.loads(other["Document"])
                         if (silence(other_doc) and other_doc["integration_id"] == activation_doc["integration_id"]
+                                and other_doc.get("followup_origin", "conversation") == activation_doc.get("followup_origin", "conversation")
                                 and not other_doc.get("entry_conditions", {}).get("program_ids")
                                 and programs - set(other_doc.get("entry_conditions", {}).get("excluded_program_ids", []))):
                             raise HTTPException(409, "campaign_exclusive_followup_required")

@@ -613,6 +613,8 @@ def create_app(
             install_followup_census(app, settings)
             from app.institutional.followup_routes import install as install_followup_routes
             install_followup_routes(app, settings)
+            from app.institutional.identity_review import install as install_identity_review
+            install_identity_review(app, settings)
 
     if getattr(settings, "ticket", {}).get("version") in {
         "cbn-institutional-agents-p5-v1",

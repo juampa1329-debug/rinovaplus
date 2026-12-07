@@ -77,6 +77,10 @@ def declared_value(item, incoming, previous_reply=""):
     value = value.strip()
     if not 2 <= len(value.encode("utf-16-le")) // 2 <= FIELDS[field][1] or value not in quote or quote not in incoming["Body"] or any(ord(ch) < 32 for ch in value):
         return None
+    if field == "interests" and value.casefold().strip(" .!¡?¿") in {
+        "conocer el programa", "ver plan de pagos", "no recibir mensajes", "más información", "mas informacion"
+    }:
+        return None
     if field == "name":
         explicit = re.search(r"(?:me llamo|mi nombre es|ll[aá]mame|puedes decirme|prefiero que me llames)\s+" + re.escape(value) + r"(?:\b|$)", incoming["Body"], re.I)
         asked = re.search(r"c[oó]mo te llamas|tu nombre|con qui[eé]n tengo el gusto", previous_reply, re.I)
@@ -109,6 +113,12 @@ def project(c, settings, data, observations, incoming):
         if manual or legacy_manual and current:
             outcomes.append({"field": field, "state": "manual_preserved", "source_message_id": item["source_message_id"]})
             continue
+        if field == "interests" and current:
+            existing = [part.strip() for part in current.split(" | ")]
+            value = current if value.casefold() in {part.casefold() for part in existing} else current + " | " + value
+            if len(value.encode("utf-16-le")) // 2 > FIELDS[field][1]:
+                outcomes.append({"field":field,"state":"existing_interests_preserved","source_message_id":item["source_message_id"]})
+                continue
         if value != current:
             c.execute(f"UPDATE crm.Contact SET {column}=? WHERE ContactId=? AND COALESCE({column},'')=?", value, person["ContactId"], current)
             if c.rowcount != 1:

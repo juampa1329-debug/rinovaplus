@@ -479,8 +479,12 @@ def incoming(c, settings, item, effect):
     phone = author if item["Channel"] == "whatsapp" and author.isascii() and author.isdigit() else ""
     if user_id and not retired:
         from app.institutional.whatsapp_aliases import matches, select
+        from app.institutional.whatsapp_identity_link import link_exact_person
 
-        linked = select(matches(c, inst, integration, effect), linked, author)
+        aliases = matches(c, inst, integration, effect)
+        if link_exact_person(c, settings, aliases, effect):
+            aliases = matches(c, inst, integration, effect)
+        linked = select(aliases, linked, author)
     first_contact = linked is None
     contact_name = effect.get("contact_name") if item["Channel"] == "whatsapp" else None
     if first_contact:

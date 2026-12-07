@@ -632,6 +632,7 @@ function Editor({
     !!doc.entry_conditions?.program_ids?.length && records.some(f => f.id !== id && f.kind === "flow" && f.state === "active" &&
       f.document.followup_only && !f.document.entry_conditions?.followup_states?.length &&
       f.document.integration_id === doc.integration_id && !f.document.entry_conditions?.program_ids?.length &&
+      (f.document.followup_origin || "conversation") === (doc.followup_origin || "conversation") &&
       doc.entry_conditions!.program_ids!.some(p => !f.document.entry_conditions?.excluded_program_ids?.includes(p)));
   const update = (v: Partial<Doc>) => {
     const next = { ...doc, ...v };

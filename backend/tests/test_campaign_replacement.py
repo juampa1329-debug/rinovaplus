@@ -292,6 +292,28 @@ def test_plain_activation_cannot_bypass_general_exclusion(case, monkeypatch):
     case.c.execute.assert_not_called()
 
 
+def test_campaign_receipt_origin_is_distinct_but_still_requires_preflight(case, monkeypatch):
+    from contextlib import contextmanager
+    from app.institutional import campaigns
+    @contextmanager
+    def tx(*args, **kwargs):
+        yield case.c, case.actor
+    doc=json.loads(case.target["Document"])
+    doc["followup_origin"]="delivered_campaign"
+    case.target["Document"]=json.dumps(doc)
+    service=campaigns.Campaigns(None)
+    monkeypatch.setattr(service,"tx",tx)
+    monkeypatch.setattr(campaigns,"replay",lambda *a:("digest",None))
+    monkeypatch.setattr(campaigns,"get",lambda *a:case.target)
+    monkeypatch.setattr(campaigns,"rows",lambda *a:[case.source])
+    monkeypatch.setattr(campaigns,"one",lambda *a:None)
+    monkeypatch.setattr(campaigns,"institution",lambda *a:"inst")
+    monkeypatch.setattr(campaigns,"authorize",Mock())
+    with pytest.raises(HTTPException,match="campaign_preflight_required"):
+        service.action(None,case.target["RecordId"],"activate",case.body)
+    case.c.execute.assert_not_called()
+
+
 def test_expiry_is_checked_at_send_eligibility_without_changing_consent(case, monkeypatch):
     from app.institutional import campaigns, prospect_source_status, siie_classification, contact_preference
     from app.institutional.campaign_models import scheduled
