@@ -31,8 +31,10 @@ def candidates(c, s, after=None):
 def classify(incoming, outgoing, answered):
     if answered:
         text = normalized(outgoing or "")
-        if len(text) >= 100 and re.search(r"\b(programa|curso|formacion|carrera|pre.?icfes|semestre)\b", text) and re.search(
-            r"\b(semestres?|horas|duracion|financiacion|abono|cuotas?|horarios?|inversion|pesos)\b|\$\s*\d", text
+        if len(text) >= 100 and re.search(r"\b(programa|curso|formacion|carrera|pre.?icfes|semestres?)\b", text) and re.search(
+            r"\b(?:\d+|un|uno|dos|tres|cuatro|cinco|seis|ocho|doce)\s*(?:semestres?|meses|horas|diplomas?|titulos?)\b"
+            r"|\b(?:abono|cuota|inversion|contado|financiado|precio|costo)\b.{0,70}\d[\d., ]{2,}"
+            r"|\$\s*\d|\b\d[\d., ]{2,}\s*(?:pesos|cop)\b", text
         ):
             return "information_sent"
     else:

@@ -20,6 +20,14 @@ def test_actual_program_information_can_enter_general_followup_without_excel_ori
     assert commercial.exclusion({"state": "information_sent"}, "Seguimiento", {}) is None
 
 
+@pytest.mark.parametrize("text", [
+    "Retomando lo que conversamos. Elegir una formación merece información clara. ¿Qué te ayudaría más: conocer lo que aprenderías, revisar los horarios o mirar cómo empezar con el abono inicial?",
+    "Hola, antes de cerrar tu seguimiento quería recordarte la opción de estudiar cocina. El plazo termina el 17 de diciembre de 2026. Podemos revisar la financiación directa y el abono inicial vigente.",
+])
+def test_generic_reminders_are_not_evidence_of_program_information(text):
+    assert f.classify("Quiero información", text, True) is None
+
+
 @pytest.mark.parametrize("text,expected", [
     ("Para avisarles de que ya pagué la primera cuota", "payment_reported"),
     ("He pagado el abono", "payment_reported"), ("No he pagado", None),
