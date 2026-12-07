@@ -1,5 +1,6 @@
 """Operator-reviewed Pre-ICFES journey with encrypted environment-bound intents."""
 
+import re
 from typing import Literal
 from datetime import datetime, timezone, timedelta
 from uuid import NAMESPACE_URL, uuid5
@@ -54,6 +55,31 @@ def actor(c, settings):
     return authorize(c, settings, request_authority.get(), "crm.write")
 
 
+def verified_wa_id(c, settings, identity, account, conversation, external_id):
+    from app.modules.channels.providers import whatsapp_user_id
+
+    if not whatsapp_user_id(external_id):
+        return external_id
+    # Use only a phone supplied with this exact Meta identity on a live inbound
+    # event. CRM phone fields, imported history and webhook form data are not
+    # proof of which WhatsApp account sent the declaration.
+    evidence = db.rows(c, "SELECT TOP(2) DISTINCT JSON_VALUE(x.Payload,'$.whatsappPhone') AS Phone "
+                        "FROM crm_channels2.MessageRoute r JOIN crm.Message m ON m.MessageId=r.MessageId "
+                        "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+                        "AND x.IntegrationId=r.IntegrationId AND x.MessageId=r.MessageId "
+                        "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+                        "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+                        "AND JSON_VALUE(x.Payload,'$.whatsappUserId')=? "
+                        "AND JSON_VALUE(x.Payload,'$.whatsappPhone') IS NOT NULL "
+                        "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out')",
+                        db.institution(settings), account, identity, conversation, external_id)
+    if len(evidence) == 1:
+        number = evidence[0]["Phone"]
+        if isinstance(number, str) and re.fullmatch(r"[1-9][0-9]{7,14}", number):
+            return number
+    return external_id
+
+
 def sender(c, settings, conversation):
     rows = db.rows(c, "SELECT TOP(2) i.IdentityId,i.IntegrationId,i.ExternalId,i.ContactId "
         "FROM crm_channels2.ExternalIdentity i JOIN crm_channels2.Integration a "
@@ -69,9 +95,11 @@ def sender(c, settings, conversation):
         raise HTTPException(409, "siie_finance_verified_sender_required")
     row = rows[0]
     from app.institutional.workspace import primary
-    return {"identity_id": db.uid(str(row["IdentityId"])), "contact_id": primary(c,str(row["ContactId"])),
-            "waId": str(row["ExternalId"]), "channelAccountId": db.uid(str(row["IntegrationId"])),
-            "conversationId": db.uid(conversation)}
+    identity, account = db.uid(str(row["IdentityId"])), db.uid(str(row["IntegrationId"]))
+    conversation = db.uid(conversation)
+    return {"identity_id": identity, "contact_id": primary(c,str(row["ContactId"])),
+            "waId": verified_wa_id(c, settings, identity, account, conversation, str(row["ExternalId"])),
+            "channelAccountId": account, "conversationId": conversation}
 
 
 def flow(c, settings, identity):

@@ -638,6 +638,25 @@ def test_sender_sql_is_bound_to_real_incoming_route_and_unique_identity(env,monk
     with pytest.raises(HTTPException,match='siie_finance_verified_sender_required'):journey.sender(None,settings,str(uuid4()))
 
 
+@pytest.mark.parametrize("phones,expected", [
+    (["573010000001"], "573010000001"),
+    ([], "CO.FixtureAlias"),
+    (["573010000001", "573010000002"], "CO.FixtureAlias"),
+    (["invalid"], "CO.FixtureAlias"),
+])
+def test_finance_resolves_only_unambiguous_live_meta_phone_of_same_chat(monkeypatch, phones, expected):
+    institution, identity, account, conversation = (str(uuid4()) for _ in range(4))
+    def rows(c, sql, *args):
+        assert args == (institution, account, identity, conversation, "CO.FixtureAlias")
+        assert "m.Direction='incoming'" in sql and "r.ActorKind='external'" in sql
+        assert "$.whatsappUserId" in sql and "wa_history_in" in sql
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        return [{"Phone": phone} for phone in phones]
+    monkeypatch.setattr(journey.db, "rows", rows)
+    settings = SimpleNamespace(ticket={"context": [[1, institution]]})
+    assert journey.verified_wa_id(None, settings, identity, account, conversation, "CO.FixtureAlias") == expected
+
+
 def test_local_catalog_mapping_checks_full_environment_and_parses_pg(env,monkeypatch):
     from app.institutional import siie_local
     class Cursor:
