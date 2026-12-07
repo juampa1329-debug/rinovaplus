@@ -62,6 +62,8 @@ type Doc = {
   filters?: Filters;
   description?: string;
   integration_id?: string;
+  source_integration_ids?: string[];
+  followup_clock?: "relative" | "last_outgoing";
   objective?: string;
   followup_only?: boolean;
   followup_origin?: "conversation" | "delivered_campaign";
@@ -1094,7 +1096,7 @@ function Editor({
                     label: `${v.name} · ${label(v.verified_status)}`,
                   })),
               ]}
-              onChange={(e) => update({ integration_id: e.target.value })}
+              onChange={(e) => update({ integration_id: e.target.value, source_integration_ids: [] })}
             />
             <TextArea
               id="flow-objective"
@@ -1114,6 +1116,19 @@ function Editor({
             {doc.followup_only && <Notice>{doc.followup_origin === "delivered_campaign"
               ? "Exige entrega confirmada de una campaña del programa, consentimiento vigente y ausencia de respuesta posterior. No exige conversación previa. Usa plantillas Meta aprobadas; respeta bajas, avances, atención humana, horario de silencio y vencimiento. Los tiempos se calculan desde la entrega original; las etapas ya vencidas no se envían juntas."
               : "Requiere una entrada real del contacto, modo IA y horario de silencio activo. La atención solicitada permite la plantilla CRM sólo durante 24 horas desde la última entrada real; el remarketing posterior conserva el consentimiento vigente. Una respuesta, baja o intervención humana detiene el flujo. Fuera de la ventana del canal se necesita una plantilla Meta aprobada para WhatsApp."}</Notice>}
+            {doc.followup_only && doc.followup_origin !== "delivered_campaign" && <>
+              <SelectField id="flow-followup-clock" label="Cómo calcular los plazos" value={doc.followup_clock || "relative"}
+                options={[{value:"relative",label:"Esperas entre pasos"},{value:"last_outgoing",label:"8, 36 y 60 horas desde la última salida confirmada"}]}
+                onChange={e => update({followup_clock:e.target.value as "relative" | "last_outgoing"})} />
+              {doc.channel === "whatsapp" && (doc.contact_basis || "marketing") === "marketing" && <fieldset>
+                <legend>Conversaciones de otras cuentas para seguir desde esta cuenta</legend>
+                <Notice>Usa exclusivamente plantillas Meta de la cuenta de destino. Requiere un teléfono verificado, la misma ficha y una ruta ya existente en destino con autorización vigente. No crea fichas, no copia chats ni autoriza envíos por sí solo.</Notice>
+                {options.accounts.filter(v => v.channel === "whatsapp" && v.id !== doc.integration_id).map(v => <label key={v.id}>
+                  <input type="checkbox" checked={(doc.source_integration_ids || []).includes(v.id)}
+                    onChange={e => update({source_integration_ids:e.target.checked ? [...(doc.source_integration_ids || []),v.id] : (doc.source_integration_ids || []).filter(x => x !== v.id)})} />{v.name}
+                </label>)}
+              </fieldset>}
+            </>}
             <SelectField
               id="flow-segment"
               label="Segmento guardado"

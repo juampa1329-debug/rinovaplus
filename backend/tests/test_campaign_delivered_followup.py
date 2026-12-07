@@ -230,4 +230,4 @@ def test_native_broadcast_uses_verified_declared_program_without_mutating_approv
     assert step == original
     assert campaigns.send_document(doc,step,"A")["variables"]["body.2"]["source"] == "program"
     doc["followup_origin"] = "conversation"
-    assert campaigns.send_document(doc,step,"A",person=projected)["variables"]["body.2"]["source"] == "program"
+    assert campaigns.send_document(doc,step,"A",person=projected)["variables"]["body.2"] == {"source":"literal","value":"Cocina"}

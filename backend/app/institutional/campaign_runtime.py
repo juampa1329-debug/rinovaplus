@@ -132,10 +132,13 @@ def guard(c, s, run, *, for_send=False, ignore_state=False, reviewed_actor=None)
             or trigger["CurrentVersion"] != run["TriggerVersion"]
         ):
             raise HTTPException(409, "campaign_trigger_changed")
-    p = person(c, s, str(run["IdentityId"]))
+    context = json.loads(run["Context"])
+    from app.institutional.campaign_sources import resolve as source_person, guard as source_guard
+    p = (source_person(c, s, doc, str(run["IdentityId"]), source_identity=context["source_identity_id"])
+         if context.get("source_identity_id") else person(c, s, str(run["IdentityId"])))
+    source_guard(c, s, p, context)
     from app.institutional.campaign_inactivity import project_program
     project_program(c, s, doc, p)
-    context = json.loads(run["Context"])
     if context.get("source_campaign_queue_id"):
         p["SourceCampaignQueueId"] = context["source_campaign_queue_id"]
     current = snapshot(p)
@@ -184,12 +187,27 @@ def fence(c, s, campaign_id):
     guard(c, s, run, for_send=True)
 
 
-def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False, source_queue_id=None):
+def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False, source_queue_id=None, source_identity_id=None):
     if record["Kind"] not in {"campaign", "flow"} or record["State"] != "active":
         raise HTTPException(409, "campaign_active_flow_required")
     doc = json.loads(record["Document"])
     authority(c, s, record)
-    p = person(c, s, identity)
+    from app.institutional.campaign_sources import resolve as source_person, context as source_context
+    p = (source_person(c, s, doc, identity, source_identity=source_identity_id)
+         if source_identity_id or doc.get("source_integration_ids") else person(c, s, identity))
+    identity = str(p.get("IdentityId", identity))
+    if p.get("SourceIdentityId") and not source_queue_id:
+        return {"identity_id": identity, "enrolled": False, "reason": "campaign_source_evidence_required"}
+    from app.institutional.campaign_sources import guard as source_guard, observed
+    source_frozen = source_context(p)
+    if p.get("SourceIdentityId"):
+        source_frozen["source_outgoing_queue_id"] = str(source_queue_id)
+        source_guard(c, s, p, source_frozen)
+    conversation_origin = None
+    if doc.get("followup_clock") == "last_outgoing":
+        conversation_origin = observed(c, s, p, source_queue_id) if source_queue_id else None
+        if not conversation_origin:
+            return {"identity_id": identity, "enrolled": False, "reason": "campaign_source_evidence_required"}
     from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase, project_program
     project_program(c, s, doc, p)
     origin = None
@@ -225,16 +243,20 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False,
     )
     from app.institutional.campaign_replacement import silence
 
+    from app.institutional.campaign_sources import accounts
+    account_fence = ("AND JSON_VALUE(f.Document,'$.integration_id') IN(SELECT value FROM OPENJSON(?)) "
+                     if doc.get("source_integration_ids") else "AND JSON_VALUE(f.Document,'$.integration_id')=? ")
     if silence(doc) and one(
         c, "SELECT TOP(1) e.EnrollmentId FROM crm_campaign8.Enrollment e "
         "JOIN crm_campaign8.Record f ON f.InstitutionId=e.InstitutionId AND f.RecordId=e.FlowId "
         "WHERE e.InstitutionId=? AND e.CanonicalContactId=? AND e.FlowId<>? "
-        "AND JSON_VALUE(f.Document,'$.integration_id')=? "
+        + account_fence +
         "AND JSON_VALUE(f.Document,'$.followup_only')='true' "
         "AND JSON_VALUE(f.Document,'$.exit_on_response')='true' "
         "AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL "
         "AND (e.State IN('waiting','queued','paused','uncertain') OR e.CreatedAt>DATEADD(minute,?,SYSUTCDATETIME()))",
-        institution(s), p["CanonicalContactId"], record["RecordId"], doc["integration_id"],
+        institution(s), p["CanonicalContactId"], record["RecordId"],
+        json.dumps(accounts(doc)) if doc.get("source_integration_ids") else doc["integration_id"],
         -doc["cooldown_minutes"],
     ):
         return {"identity_id": identity, "enrolled": False, "reason": "campaign_other_silence_followup"}
@@ -277,7 +299,11 @@ def enroll(c, s, record, identity, entry_key, *, trigger=None, controlled=False,
     id = str(uuid4())
     due = max(now(), scheduled(doc["scheduled_local"], doc["timezone"]) or now())
     due = next_allowed(due, doc["quiet_hours"])
-    initial_step, context = 0, snapshot(p)
+    initial_step, context = 0, {**snapshot(p), **source_frozen}
+    if conversation_origin:
+        initial_step, due = entry_phase(conversation_origin["ObservedAt"])
+        due = next_allowed(max(due, scheduled(doc["scheduled_local"], doc["timezone"]) or due), doc["quiet_hours"])
+        context["source_outgoing_at"] = conversation_origin["ObservedAt"].isoformat()
     if origin:
         initial_step, due = entry_phase(origin["ObservedAt"])
         due = next_allowed(max(due, scheduled(doc["scheduled_local"], doc["timezone"]) or due), doc["quiet_hours"])
@@ -799,7 +825,10 @@ class Worker:
                 try:
                     authority(c, self.settings, trigger)
                     flow = get(c, self.settings, doc["flow_id"])
-                    p = person(c, self.settings, value["identity_id"])
+                    from app.institutional.campaign_sources import resolve as source_person
+                    p = (source_person(c, self.settings, json.loads(flow["Document"]), value["identity_id"],
+                                       source_identity=value["source_identity_id"])
+                         if value.get("source_identity_id") else person(c, self.settings, value["identity_id"]))
                     from app.institutional.campaign_inactivity import project_program
                     project_program(c, self.settings, json.loads(flow["Document"]), p)
                     if flow["CurrentVersion"] != doc["flow_version"]:
@@ -831,6 +860,7 @@ class Worker:
                                 trigger=trigger,
                                 controlled=self.controlled,
                                 source_queue_id=value.get("inactivity_queue_id"),
+                                source_identity_id=value.get("source_identity_id"),
                             )
                 except HTTPException as error:
                     result = {"enrolled": False, "reason": str(error.detail)}
@@ -917,7 +947,14 @@ class Worker:
                     self.inactivity_after[cursor_key] = (job["CreatedAt"], str(job["QueueId"]))
                     discovered.append((str(trigger["RecordId"]), str(job["QueueId"])))
                     continue
-                p = person(c, self.settings, uid(str(job["IdentityId"])))
+                from app.institutional.campaign_sources import resolve as source_person
+                try:
+                    p = (source_person(c, self.settings, flowdoc, uid(str(job["IdentityId"])))
+                         if flowdoc.get("source_integration_ids") else person(c, self.settings, uid(str(job["IdentityId"]))))
+                except HTTPException as error:
+                    if error.status_code >= 500:
+                        raise
+                    continue
                 from app.institutional.campaign_inactivity import project_program
                 project_program(c, self.settings, flowdoc, p)
                 # Match the actual target before emitting a signal for it;
@@ -928,7 +965,8 @@ class Worker:
                 if denied:
                     continue
                 event(c, self.settings, "signal", {
-                    "type": "inactivity", "identity_id": uid(str(job["IdentityId"])),
+                    "type": "inactivity", "identity_id": uid(str(p["IdentityId"])) if p.get("SourceIdentityId") else uid(str(job["IdentityId"])),
+                    **({"source_identity_id": p["SourceIdentityId"]} if p.get("SourceIdentityId") else {}),
                     "context": snapshot(p), "text": p["IncomingText"],
                     "inactivity_queue_id": uid(str(job["QueueId"])),
                     "trigger_version": trigger["CurrentVersion"],
@@ -1097,16 +1135,17 @@ class Worker:
             if not step:
                 from app.institutional.campaign_inactivity import campaign_origin, entry_phase
                 context = json.loads(run["Context"])
-                if campaign_origin(doc) and definition["kind"] == "send" and context.get("source_delivered_at"):
+                clock_anchor = context.get("source_delivered_at") or context.get("source_outgoing_at")
+                if (campaign_origin(doc) or doc.get("followup_clock") == "last_outgoing") and definition["kind"] == "send" and clock_anchor:
                     from datetime import datetime
-                    current_index, current_due = entry_phase(datetime.fromisoformat(context["source_delivered_at"]))
+                    current_index, current_due = entry_phase(datetime.fromisoformat(clock_anchor))
                     if current_index > run["StepIndex"]:
                         c.execute("UPDATE crm_campaign8.Enrollment SET StepIndex=?,DueAt=?,UpdatedAt=SYSUTCDATETIME() "
                                   "WHERE InstitutionId=? AND EnrollmentId=? AND State='waiting' AND StepIndex=?",
                                   current_index, next_allowed(current_due, doc["quiet_hours"]), institution(self.settings),
                                   run["EnrollmentId"], run["StepIndex"])
                         event(c, self.settings, "followup_milestones_skipped", dict(previous_step=run["StepIndex"],
-                              next_step=current_index, reason="elapsed_since_original_delivery"),
+                              next_step=current_index, reason="elapsed_since_original_delivery" if campaign_origin(doc) else "elapsed_since_last_outgoing"),
                               record=str(record["RecordId"]), enrollment=str(run["EnrollmentId"]))
                         return True
                 id = str(uuid4())

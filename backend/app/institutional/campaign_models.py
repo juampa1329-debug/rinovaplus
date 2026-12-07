@@ -193,6 +193,8 @@ class Flow(Strict):
     contact_basis: Literal["marketing", "customer_request"] = "marketing"
     channel: Literal["whatsapp", "instagram", "messenger", "tiktok"] = "whatsapp"
     integration_id: JsonUUID
+    source_integration_ids: list[JsonUUID] = Field(default_factory=list, max_length=5)
+    followup_clock: Literal["relative", "last_outgoing"] = "relative"
     objective: str = Field(default="", max_length=1000)
     description: str = Field(default="", max_length=1000)
     segment_id: JsonUUID | None = None
@@ -217,6 +219,20 @@ class Flow(Strict):
             raise ValueError("timezone_invalid") from e
         scheduled(self.scheduled_local, self.timezone)
         scheduled(self.expires_local, self.timezone)
+        if self.followup_clock == "last_outgoing" and (
+            not self.followup_only or self.followup_origin != "conversation"
+            or [x.kind for x in self.steps] != ["send", "wait", "send", "wait", "send"]
+            or [self.steps[i].wait_minutes for i in (1, 3)] != [1680, 1440]
+        ):
+            raise ValueError("last_outgoing_requires_8_36_60_followup")
+        if self.source_integration_ids and (
+            len(set(self.source_integration_ids)) != len(self.source_integration_ids)
+            or self.integration_id in self.source_integration_ids
+            or self.channel != "whatsapp" or not self.followup_only
+            or self.followup_origin != "conversation" or self.contact_basis != "marketing"
+            or any(x.kind == "send" and (not x.meta_template_id or x.crm_template_id) for x in self.steps)
+        ):
+            raise ValueError("cross_account_requires_reviewed_Meta_conversation_followup")
         if self.followup_only and (not self.exit_on_response or not self.quiet_hours.enabled):
             raise ValueError("followup_requires_quiet_hours_and_exit_on_response")
         if self.contact_basis == "customer_request" and not self.followup_only:

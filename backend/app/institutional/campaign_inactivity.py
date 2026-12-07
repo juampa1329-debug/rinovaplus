@@ -112,6 +112,8 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
     if len(ids) > BATCH:
         raise ValueError("campaign_inactivity_batch_limit")
     from app.institutional.campaign_replacement import silence
+    from app.institutional.campaign_sources import account_scope, account_match_sql
+    account_sql, account_arg = account_scope(doc)
 
     statuses = "'delivered','read'" if campaign_origin(doc) else "'sent','delivered','read'"
     postgres = getattr(s, "postgres_profile", False)
@@ -126,7 +128,8 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
     observed = "observed.ObservedAt" if postgres else "MIN(receipt.CreatedAt)"
     query = (
         "WITH base AS " + ("MATERIALIZED " if postgres else "") + "("
-        "SELECT q.* FROM crm_channels2.SendJob q WHERE q.InstitutionId=? AND q.IntegrationId=? "
+        "SELECT q.* FROM crm_channels2.SendJob q WHERE q.InstitutionId=? "
+        "AND " + account_sql +
         "AND q.QueueId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))) "
         + (",observed AS MATERIALIZED (SELECT q.QueueId,MIN(receipt.CreatedAt) AS ObservedAt FROM base q "
            + receipt_join + "GROUP BY q.QueueId) " if postgres else "")
@@ -156,7 +159,7 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
         "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Event e WHERE e.InstitutionId=q.InstitutionId AND e.Kind='signal' AND (e.RecordId=? "
         + ("OR EXISTS(SELECT 1 FROM crm_campaign8.Record t JOIN crm_campaign8.Record f ON f.InstitutionId=t.InstitutionId "
            "AND LOWER(CONVERT(varchar(36),f.RecordId))=JSON_VALUE(t.Document,'$.flow_id') WHERE t.InstitutionId=e.InstitutionId "
-           "AND t.RecordId=e.RecordId AND t.Kind='trigger' AND JSON_VALUE(f.Document,'$.integration_id')=LOWER(CONVERT(varchar(36),q.IntegrationId)) "
+           "AND t.RecordId=e.RecordId AND t.Kind='trigger' AND " + account_match_sql() + " "
            "AND JSON_VALUE(f.Document,'$.followup_only')='true' AND JSON_VALUE(f.Document,'$.exit_on_response')='true' "
            "AND JSON_VALUE(f.Document,'$.entry_conditions.followup_states[0]') IS NULL) " if silence(doc) else "")
         + ") AND JSON_VALUE(e.Document,'$.inactivity_queue_id')=LOWER(CONVERT(varchar(36),q.QueueId))) "
@@ -164,16 +167,19 @@ def eligible_job(c, s, doc, trigger, ids, *, identity=None):
         + observed + "<=DATEADD(minute,?,SYSUTCDATETIME()) "
         "AND (i.LastIncomingAt IS NULL OR i.LastIncomingAt<=" + observed + ") ORDER BY q.CreatedAt,q.QueueId OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY"
     )
-    return one(c, query, institution(s), doc["integration_id"], json.dumps([str(x) for x in ids]),
+    return one(c, query, institution(s), account_arg, json.dumps([str(x) for x in ids]),
                -trigger["idle_minutes"], *((identity,) if identity else ()), trigger["RecordId"], -trigger["idle_minutes"])
 
 
 def frontier(c, s, doc, after=None):
     """Keyset scan; wrap to revisit late receipts. Cursor carries no authority."""
     conditions = doc.get("entry_conditions", {})
-    args = [institution(s), doc["integration_id"]]
+    from app.institutional.campaign_sources import account_scope
+    account_sql, account_arg = account_scope(doc)
+    args = [institution(s), account_arg]
     postgres = bool(getattr(s, "postgres_profile", False) and after)
-    scope = "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.State IN('sent','delivered','read') "
+    scope = ("WHERE q.InstitutionId=? AND " + account_sql +
+             "AND q.State IN('sent','delivered','read') ")
     keyset = "AND (q.CreatedAt>? OR (q.CreatedAt=? AND q.QueueId>?)) " if after else ""
     # Only cursor pages had this measured regression; keep the first-page plan.
     # Preserve every qualifying candidate (no early TOP), without repeating the
@@ -255,8 +261,9 @@ def entry_phase(observed_at, moment=None):
 
 def absolute_wait(run, step_index):
     context = json.loads(run["Context"])
-    if context.get("source_delivered_at") and step_index in (1, 3):
+    anchor_at = context.get("source_delivered_at") or context.get("source_outgoing_at")
+    if anchor_at and step_index in (1, 3):
         from datetime import datetime
-        stamp = datetime.fromisoformat(context["source_delivered_at"])
+        stamp = datetime.fromisoformat(anchor_at)
         return stamp + timedelta(hours=36 if step_index == 1 else 60)
     return None

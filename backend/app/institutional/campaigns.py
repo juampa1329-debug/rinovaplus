@@ -294,8 +294,7 @@ def reasons(c, s, doc, p):
 def send_document(doc, step, variant, *, person=None):
     b = variant == "B" and doc["ab_test"]["enabled"]
     variables = {key: dict(value) for key, value in (step["variant_b_variables"] if b else step["variables"]).items()}
-    from app.institutional.campaign_inactivity import campaign_origin
-    if campaign_origin(doc) and person and person.get("DeclaredFollowupProgram") and person.get("Program"):
+    if doc.get("followup_only") and person and person.get("DeclaredFollowupProgram") and person.get("Program"):
         # The broadcast renderer reads the unbound academic CRM fields again.
         # Freeze only the reviewed routing projection; the parent flow fence
         # revalidates the declaration and source delivery immediately at send.
@@ -348,6 +347,9 @@ def issues(c, s, record, *, controlled=False):
     try:
         filters_for(c, s, doc)
         item = account(c, s, doc["integration_id"])
+        for source_id in doc.get("source_integration_ids", []):
+            if account(c, s, source_id)["Channel"] != "whatsapp":
+                found.append("campaign_source_requires_WhatsApp")
         if (
             item["RequestedStatus"] != "connected"
             or item["VerifiedStatus"] != "verified"
@@ -443,8 +445,8 @@ def candidates(c, s, record, *, controlled=False, offset=0, limit=5001):
         for name, column in (("program_ids", "p.ProgramId"), ("excluded_program_ids", "p.ProgramId"),
                              ("contact_ids", "p.ContactId"), ("stages", "p.Stage"), ("cities", "p.City")):
             if filters.get(name):
-                from app.institutional.campaign_inactivity import campaign_origin, program_clause, program_args
-                if name == "program_ids" and campaign_origin(doc):
+                from app.institutional.campaign_inactivity import program_clause, program_args
+                if name == "program_ids" and doc.get("followup_only"):
                     clauses.append(program_clause())
                     args.extend(program_args(c, s, filters[name]))
                     continue

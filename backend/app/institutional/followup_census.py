@@ -11,7 +11,7 @@ from app.institutional.auth import authorize
 from app.institutional.policy import request_authority
 from app.institutional.store import transaction
 
-BATCH = 24
+BATCH = 4
 LABELS = {
     "excluded": "Excluido de seguimiento comercial",
     "human": "Atención humana pendiente",
@@ -119,7 +119,7 @@ def page(s, target, cursor=None):
         if selected_account["Channel"] != "whatsapp":
             raise HTTPException(422, "followup_whatsapp_target_required")
         selected = db.rows(c,
-            "SELECT TOP(24) i.IdentityId,a.DisplayName AS AccountName FROM crm_channels2.ExternalIdentity i "
+            f"SELECT TOP({BATCH}) i.IdentityId,a.DisplayName AS AccountName FROM crm_channels2.ExternalIdentity i "
             "JOIN crm_channels2.Integration a ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
             "WHERE i.InstitutionId=? AND a.Channel='whatsapp' "
             "AND EXISTS(SELECT 1 FROM crm.Message history WHERE history.ConversationId=i.ConversationId) "
@@ -154,13 +154,13 @@ def page(s, target, cursor=None):
             history = db.one(c,
                 "SELECT TOP(1) e.State,e.DueAt,e.LastReason,st.StepIndex FROM crm_campaign8.Enrollment e "
                 "JOIN crm_campaign8.Step st ON st.InstitutionId=e.InstitutionId AND st.EnrollmentId=e.EnrollmentId "
-                "WHERE e.InstitutionId=? AND (EXISTS(SELECT 1 FROM crm_broadcast7.Recipient r "
+                "WHERE e.InstitutionId=? AND (st.NativeCampaignId IN(SELECT r.CampaignId FROM crm_broadcast7.Recipient r "
                 "JOIN crm_broadcast7.Attempt a ON a.InstitutionId=r.InstitutionId AND a.RecipientId=r.RecipientId "
-                "WHERE r.InstitutionId=st.InstitutionId AND r.CampaignId=st.NativeCampaignId AND a.QueueId=?) "
-                "OR EXISTS(SELECT 1 FROM crm_campaign8.Event link WHERE link.InstitutionId=st.InstitutionId "
-                "AND link.StepId=st.StepId AND link.Kind='native_chat' AND JSON_VALUE(link.Document,'$.queue_id')=?)) "
-                "ORDER BY e.CreatedAt DESC,e.EnrollmentId", db.institution(s), outgoing["QueueId"],
-                db.uid(str(outgoing["QueueId"]))) if outgoing and outgoing.get("QueueId") else None
+                "WHERE r.InstitutionId=? AND a.QueueId=?) "
+                "OR st.StepId IN(SELECT link.StepId FROM crm_campaign8.Event link WHERE link.InstitutionId=? "
+                "AND link.Kind='native_chat' AND JSON_VALUE(link.Document,'$.queue_id')=?)) "
+                "ORDER BY e.CreatedAt DESC,e.EnrollmentId", db.institution(s), db.institution(s), outgoing["QueueId"],
+                db.institution(s), db.uid(str(outgoing["QueueId"]))) if outgoing and outgoing.get("QueueId") else None
             value["followup_history"] = ({"state": history["State"], "step": history["StepIndex"],
                 "reason": history["LastReason"], "due_at": moment(history["DueAt"]).isoformat()} if history else None)
             group, milestone = classify(value, current)
