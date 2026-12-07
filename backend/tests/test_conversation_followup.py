@@ -60,3 +60,21 @@ def test_inbound_followup_resolves_only_unique_declared_program_without_academic
     ambiguous = {"ProgramId": None, "Interests": "Cocina | Logística"}
     inactivity.project_program(None, None, {"followup_only": True}, ambiguous)
     assert ambiguous["ProgramId"] is None
+
+
+def test_history_review_pages_identities_before_opening_any_message_history(monkeypatch):
+    from uuid import uuid4
+    from pglast import parse_sql
+    from app.institutional.campaign_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+    seen = []
+    monkeypatch.setattr(f.db, "institution", lambda s: "institution")
+    monkeypatch.setattr(f.db, "rows", lambda c, sql, *a: seen.append((sql, a)) or [])
+    cursor = str(uuid4())
+    f.candidates(None, None, cursor)
+    sql, args = seen[0]
+    assert args == ("institution", cursor)
+    assert "TOP(48)" in sql and "i.IdentityId>?" in sql and "crm.Message" not in sql
+    parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+    with pytest.raises(ValueError, match="contact_required"):
+        f.signals(None, None)

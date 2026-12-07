@@ -557,22 +557,36 @@ class Apply(Strict):
         return self
 
 
-def preview(s):
+def preview(s, cursor=None):
     with transaction(s, False, permission="crm.read") as c:
         authorize(c, s, request_authority.get(), "crm.read")
         proposals = [
             plan(c, s, contact, found)
             for contact, found in evidence(c, s, signals(c, s)).items()
-        ]
-        from app.institutional.conversation_followup import signals as conversation_signals
+        ] if not cursor else []
+        from app.institutional.conversation_followup import signals as conversation_signals, candidates, BATCH
         selected = {v["contact_id"] for v in proposals if v}
-        proposals.extend(plan(c, s, v["contact_id"], v) for v in conversation_signals(c, s)
-                         if v["contact_id"] not in selected)
+        batch = candidates(c, s, cursor)
+        seen = set(selected)
+        for candidate in batch:
+            contact = db.uid(str(candidate["ContactId"]))
+            if contact in seen:
+                continue
+            seen.add(contact)
+            # Progress beats a generic conversation projection, including a
+            # payment statement not yet recorded by an older worker.
+            found = evidence(c, s, signals(c, s, contact)).get(contact)
+            if not found:
+                found = next(iter(conversation_signals(c, s, contact)), None)
+            if found:
+                proposals.append(plan(c, s, contact, found))
         items = [{**v, "signature": signature(s, v)} for v in proposals if v]
         return {
             "items": items,
             "ready": sum(not v["held"] for v in items),
             "review": sum(v["held"] for v in items),
+            "scanned": len(batch),
+            "next_cursor": db.uid(str(batch[-1]["IdentityId"])) if len(batch) == BATCH else None,
         }
 
 
@@ -609,8 +623,8 @@ def apply(s, body):
 
 def install(app, s):
     @app.get("/api/institution/workspace/commercial-followup/preview")
-    def review():
-        return preview(s)
+    def review(cursor: str | None = None):
+        return preview(s, db.uid(cursor) if cursor else None)
 
     @app.post("/api/institution/workspace/commercial-followup/apply")
     def update(body: Apply):
