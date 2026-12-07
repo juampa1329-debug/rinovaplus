@@ -1,4 +1,5 @@
 import { ContactPreference } from "./ContactPreference";
+import { FollowupCensus } from "./FollowupCensus";
 import { ChatAdReferral } from "./ChatAdReferral";
 import { SiieIdentification } from "./SiieIdentification";
 import { NoContactList } from "./NoContactList";
@@ -880,7 +881,7 @@ function WorkspaceView({
           {page === "clients" && !siieProspects && <ProspectImport changed={changed} />}
           {page === "clients" && !siieProspects && <DeletedContacts changed={changed} />}
           {page === "clients" && !siieProspects && <MasterclassInterests changed={changed} />}
-          {page === "clients" && !siieProspects && <CommercialFollowupReview changed={changed} />}
+          {page === "clients" && !siieProspects && <><FollowupCensus /><CommercialFollowupReview changed={changed} /></>}
           {!inbox && (
             <section
               className="panel p3-filters"

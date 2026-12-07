@@ -609,6 +609,8 @@ def create_app(
             install_masterclass_interests(app, settings)
             from app.institutional.commercial_followup import install as install_commercial_followup
             install_commercial_followup(app, settings)
+            from app.institutional.followup_census import install as install_followup_census
+            install_followup_census(app, settings)
 
     if getattr(settings, "ticket", {}).get("version") in {
         "cbn-institutional-agents-p5-v1",
