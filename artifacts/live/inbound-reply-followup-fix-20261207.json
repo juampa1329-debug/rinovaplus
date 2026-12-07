@@ -1,0 +1,78 @@
+{
+  "date_bogota": "2026-12-07",
+  "diagnosis": {
+    "4060": "whatsapp_billing_issue / Meta 131042 observed; exact payment configuration unverified",
+    "0202": "OpenRouter primary temporary failure and fallback rate limitation observed",
+    "meta_10000_tier_for_311_verified": false,
+    "payment_method_added": false,
+    "financial_transaction_performed": false,
+    "meta_billing_panel": "redirect loop",
+    "inbound_nighttime_gate_found": false
+  },
+  "inference_recovery": {
+    "same_operation": true,
+    "maximum_retries": 2,
+    "base_delay_seconds": [60, 180],
+    "retry_after_maximum_seconds": 86400,
+    "existing_channel_job_prevents_retry": true,
+    "human_attention_task_after_exhaustion": true,
+    "uncertain_channel_send_replayed": false
+  },
+  "crm_review": {
+    "form_cases_registered_before_extension": 2,
+    "additional_distinct_profiles_registered": 7,
+    "additional_states": {
+      "payment_reported": 1,
+      "information_sent": 4,
+      "information_requested": 2
+    },
+    "native_batches_reached": 6,
+    "global_reconciliation_complete": false,
+    "after_human_reply_fix": "Second-pass first page: 0 clear/2 suppressed; second page: 1 information_sent proposal, not applied before browser disconnected",
+    "single_service_reply_observed_delivered": true,
+    "human_control_preserved": true,
+    "payment_or_enrollment_verified": false
+  },
+  "flows": {
+    "0202_8h_flow": "active v1",
+    "0202_480min_inactivity_trigger": "active v1",
+    "0202_cadence": {"daily": 100, "seconds": 30},
+    "0202_executions_at_cut": 0,
+    "4060_8h_flow": "draft v1 pending Meta billing verification",
+    "4060_trigger_created": false,
+    "311_historical_flows_reconfigured": false,
+    "311_cadence": {"daily": 3000, "seconds": 30},
+    "historic_consent_renewed_globally": false,
+    "new_native_census_active_flows": 7,
+    "new_native_census_message_lists": 13,
+    "new_native_census_open_rows": 0,
+    "previous_17_runs_individually_reconciled": false
+  },
+  "validation": {
+    "initial_targeted_backend_passed": 200,
+    "final_conversation_progress_recovery_coexistence_history_passed": 151,
+    "frontend_commercial_followup_passed": 4,
+    "typescript_passed": true,
+    "workspace_build_passed": true,
+    "full_suite_claimed_green": false
+  },
+  "publication": {
+    "work_branch": "codex/preinscritos-segmentacion",
+    "deployment_branch": "deploy/coolify-rinovaplus",
+    "last_code_commit": "e4fe2099",
+    "last_confirmed_healthy_commit": "cc2cbced",
+    "last_confirmed_healthy_utc": "2026-12-07T15:39:09Z",
+    "last_confirmed_rollout_utc": "2026-12-07T15:39:16Z",
+    "final_deployment": "gyxqar2xvcjvgrevxuawaoot",
+    "final_deployment_health_confirmation": "pending; browser disconnected",
+    "force_push": false,
+    "main_changed": false,
+    "concurrent_knowledge_change_preserved": true
+  },
+  "remaining": [
+    "Reconnect RinovaPlus browser",
+    "Confirm final deployment health and frontend webhook status",
+    "Continue native CRM review; apply only revalidated evidence",
+    "Verify exact Meta billing condition for 4060 and actual portfolio messaging tier"
+  ]
+}

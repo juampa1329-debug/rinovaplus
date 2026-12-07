@@ -1,0 +1,44 @@
+{
+  "sha256": "f28be797a589642c1146f84fdafd0cfecd02d7bf4055e1861073ee6180d5866e",
+  "total_rows": 787,
+  "unchanged_rows": 752,
+  "delta_rows": 35,
+  "old_rows_not_matched": 0,
+  "by_sheet": {
+    "Logistica Portuaria y Maritima": 35
+  },
+  "groups": 35,
+  "source_review": 0,
+  "policy": {
+    "Sí": 35
+  },
+  "states": {
+    "read": 1,
+    "sent": 3,
+    "delivered": 3,
+    "failed": 1
+  },
+  "multi_interest": 0,
+  "phones_in_prior": 3,
+  "imported": 8,
+  "crm_review": 27,
+  "enabled": 8,
+  "routes": 8,
+  "preflight_eligible": 8,
+  "preflight_excluded": 0,
+  "campaign": "Masterclass 07Dic · Nuevos · Logística",
+  "version": 1,
+  "template": "cbn_retoma_logistica_juan_pablo_v1",
+  "attempts": 8,
+  "accepted": 8,
+  "delivered": 4,
+  "read": 1,
+  "attributed_responses": 1,
+  "errors": {
+    "provider_delivery_failed": 1
+  },
+  "maximum_attempts": 1,
+  "uncertain": 0,
+  "cut_utc": "2026-12-07T15:40:41Z",
+  "individual_utc_expiry_not_requeried": true
+}
