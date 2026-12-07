@@ -90,7 +90,7 @@ def test_candidate_scope_query_is_bounded_read_only_and_ported(case,monkeypatch)
     cursor.execute.assert_not_called()
 
 
-@pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","not_due","unapproved","another_flow","no_route"])
+@pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","not_due","unapproved","another_flow","no_route","deleted"])
 def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))
     if protection=="revoked":case.grant["State"]="revoked"
@@ -103,6 +103,7 @@ def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="unapproved":monkeypatch.setattr(meta,"latest",lambda *_:dict(ProviderStatus="PENDING",Paused=False,Origin="provider"))
     if protection=="another_flow":monkeypatch.setattr(campaigns,"reasons",lambda *_:["marketing_consent_required","no_contact"])
     if protection=="no_route":case.p["IntegrationId"]=str(uuid4())
+    if protection=="deleted":case.p["CustomValues"]='{"_rinovaDeleted":true}'
     with pytest.raises(HTTPException):f.plan(None,None,case.scope,case.identity,[case.dst])
 
 

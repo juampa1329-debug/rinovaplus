@@ -9,8 +9,28 @@ from fastapi import HTTPException
 from pglast import parse_sql
 
 from app.institutional import campaign_runtime as runtime, campaigns, campaign_inactivity as frontier
+from app.institutional import followup_recovery
 from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
+
+
+@pytest.fixture(autouse=True)
+def no_recovery_queue(monkeypatch):
+    monkeypatch.setattr(followup_recovery,"process_one",Mock(return_value=False))
+
+
+def test_recovery_timeout_keeps_dispatch_and_other_maintenance_independent(monkeypatch):
+    order=[]
+    worker=runtime.Worker(SimpleNamespace())
+    worker.advance_due=Mock(side_effect=lambda:order.append("dispatch") or True)
+    worker.review_pending=Mock(side_effect=lambda:order.append("review"))
+    worker.maintenance=Mock(side_effect=lambda:order.append("discover"))
+    def fail(_):
+        order.append("recovery")
+        raise HTTPException(503,"general_storage_unavailable")
+    monkeypatch.setattr(followup_recovery,"process_one",fail)
+    assert worker.once() is True
+    assert order==["dispatch","recovery","review","discover"]
 
 
 def test_discovery_timeout_does_not_prevent_a_separate_due_work_transaction(monkeypatch):

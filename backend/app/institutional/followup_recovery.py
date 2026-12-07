@@ -74,6 +74,8 @@ def plan(c, s, scope, identity, flows):
     from app.institutional.followup_census import latest
 
     p = person(c, s, identity)
+    if json.loads(p.get("CustomValues") or "{}").get("_rinovaDeleted") is True:
+        raise HTTPException(409,"recovery_deleted_profile_excluded")
     if db.uid(str(p["IntegrationId"])) != scope.target:
         raise HTTPException(409, "recovery_original_sender_required")
     channel = account(c, s, scope.target)
@@ -124,20 +126,24 @@ def plan(c, s, scope, identity, flows):
             or stamp(previous["ExpiresAt"]) > now() or prior_opt_out(c, s, identity)):
         raise HTTPException(409, "recovery_expired_grant_required")
     # Any sibling's response, manual control, closure, or newer output is protective.
-    sibling = db.one(c, "SELECT TOP(1) i.IdentityId FROM crm_channels2.ExternalIdentity i "
+    siblings = db.rows(c, "SELECT TOP(9) i.IdentityId,i.ConversationId,v.ControlMode,v.State FROM crm_channels2.ExternalIdentity i "
                      "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
                      "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ContactId=i.ContactId "
-                     "WHERE i.InstitutionId=? AND COALESCE(g.TargetContactId,i.ContactId)=? AND "
-                     "(v.ControlMode='human' OR v.State='closed' OR EXISTS(SELECT 1 FROM crm_channels2.MessageRoute r "
-                     "JOIN crm.Message m ON m.MessageId=r.MessageId WHERE r.InstitutionId=i.InstitutionId AND r.IdentityId=i.IdentityId "
-                     "AND ((r.ActorKind='external' AND m.Direction='incoming' AND m.CreatedAt>?) "
-                     "OR (i.IdentityId<>? AND m.Direction='outgoing' AND m.CreatedAt>?)) "
-                     "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage x WHERE x.InstitutionId=r.InstitutionId "
-                     "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
-                     "AND JSON_VALUE(x.Payload,'$.source') IN('wa_history_import','wa_history_in','wa_history_out'))))",
-                     db.institution(s), p["CanonicalContactId"], run["CreatedAt"], identity, outgoing["CreatedAt"])
-    if sibling:
+                     "WHERE i.InstitutionId=? AND COALESCE(g.TargetContactId,i.ContactId)=? ORDER BY i.IdentityId",
+                     db.institution(s), p["CanonicalContactId"])
+    if len(siblings)>8:
+        raise HTTPException(409,"recovery_identity_group_review_required")
+    if incoming and incoming["CreatedAt"]>run["CreatedAt"]:
         raise HTTPException(409, "recovery_sibling_activity_review_required")
+    for sibling in siblings:
+        if sibling["ControlMode"]=="human" or sibling["State"]=="closed":
+            raise HTTPException(409,"recovery_sibling_activity_review_required")
+        if db.uid(str(sibling["IdentityId"]))==identity:
+            continue
+        other_in,other_out,other_pending=latest(c,s,str(sibling["IdentityId"]),sibling["ConversationId"])
+        if (other_pending or (other_in and other_in["CreatedAt"]>run["CreatedAt"])
+                or (other_out and other_out["CreatedAt"]>outgoing["CreatedAt"])):
+            raise HTTPException(409,"recovery_sibling_activity_review_required")
     if db.one(c, "SELECT TOP(1) EnrollmentId FROM crm_campaign8.Enrollment WHERE InstitutionId=? "
               "AND CanonicalContactId=? AND State IN('waiting','queued','paused','uncertain')",
               db.institution(s), p["CanonicalContactId"]):
