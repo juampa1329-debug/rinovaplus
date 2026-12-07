@@ -32,6 +32,65 @@ it("does not enable, adopt, issue or even query on mounting", () => {
   ).not.toBeInTheDocument();
 });
 
+it("reviews one exact production case without saving a general policy", async () => {
+  const production = {
+    base_url: "https://siie.example.test/SIIEWEBPLUS/",
+    fingerprint: "b".repeat(64),
+  };
+  mock.call.mockImplementation(async (path) =>
+    path.endsWith("/policy")
+      ? { environment: production, revision: 0, enabled: false }
+      : { items: [] },
+  );
+  const { rerender } = render(
+    <SiieAutomation
+      environment={production}
+      event="original-event"
+      conversation="fixture-chat"
+    />,
+  );
+  fireEvent.click(screen.getByText("Autorizar sólo un abono financiado"));
+  const prepare = screen.getByRole("button", {
+    name: "Preparar sólo esta inscripción",
+  });
+  fireEvent.change(screen.getByLabelText("Inscripción en SIIE"), {
+    target: { value: "400" },
+  });
+  fireEvent.change(screen.getByLabelText("Abono exacto en pesos"), {
+    target: { value: "220000" },
+  });
+  expect(prepare).toBeDisabled();
+  const approval = screen.getByLabelText(
+    "Confirmo la revisión de identidad y autorizo este único trámite.",
+  );
+  fireEvent.click(approval);
+  rerender(
+    <SiieAutomation
+      environment={production}
+      event="reviewed-event"
+      conversation="fixture-chat"
+    />,
+  );
+  expect(prepare).toBeDisabled();
+  fireEvent.click(approval);
+  fireEvent.click(prepare);
+  await screen.findByText(/Política guardada: Desactivada/);
+  expect(mock.call.mock.calls.filter((args) => args[1] === "POST")).toEqual([
+    [
+      `${prefix}/case-review`,
+      "POST",
+      {
+        event_id: "reviewed-event",
+        conversation_id: "fixture-chat",
+        environment: production,
+        registration_id: 400,
+        amount_cop: 220000,
+        reviewed: true,
+      },
+    ],
+  ]);
+});
+
 it("shows a normal waiting state before the new WhatsApp chat, without enabling or adopting anything", async () => {
   mock.call.mockImplementation(async (path) =>
     path.endsWith("/policy")

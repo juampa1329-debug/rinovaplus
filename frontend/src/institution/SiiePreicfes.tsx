@@ -226,7 +226,11 @@ export function SiiePreicfes({
           onChange={(e) => setResume(e.target.value)}
         />
       </div>
-      <SiieAutomation environment={environment} event={event} />
+      <SiieAutomation
+        environment={environment}
+        event={event}
+        conversation={conversation}
+      />
       <label>
         <input
           type="checkbox"

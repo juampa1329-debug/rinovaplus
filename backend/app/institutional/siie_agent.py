@@ -54,15 +54,19 @@ GUIDANCE = (
 
 
 def granted_flows(c, settings, conversation):
+    # A dormant Test grant must not shadow the verified Production chat.
+    current = environments.current() if environments.configured() else None
+    environment_filter = " AND JSON_VALUE(Document,'$.metadata.environment_fingerprint')=?" if current else ""
     return [
         str(UUID(v["Section"][3:]))
         for v in db.rows(
             c,
             "SELECT TOP(2) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'sf:%' "
             "AND JSON_VALUE(Document,'$.metadata.automation_conversation')=? "
-            "AND JSON_VALUE(Document,'$.metadata.automation_enabled')='true' ORDER BY Section",
+            "AND JSON_VALUE(Document,'$.metadata.automation_enabled')='true'" + environment_filter + " ORDER BY Section",
             db.institution(settings),
             db.uid(conversation),
+            *((current.fingerprint,) if current else ()),
         )
     ]
 
@@ -94,6 +98,8 @@ def snapshot(c, settings, data):
         check_preparation_policy(c, settings, private)
     except HTTPException as error:
         if error.detail in {"siie_automation_policy_disabled", "siie_automation_identity_required"}:
+            return None
+        if private.get("scoped_job") and error.detail in {"siie_finance_expired", "siie_case_permission_required"}:
             return None
         raise
     if any(
@@ -439,6 +445,19 @@ class AgentFinance(finance.Finance):
             self.actor(c)
         return super().request(kind, request, environment, **kwargs)
 
+    def scoped_job(self, c):
+        private = finance.flow(c, self.settings, self.scope["flow_id"])["private"]
+        identity = private.get("scoped_job")
+        if not identity:
+            return None
+        from app.institutional.siie_onboarding import require_job_authority
+
+        job = finance.records.get(c, self.settings, "so", identity)
+        if not job or not job["private"].get("case_review"):
+            raise HTTPException(409, "siie_case_permission_required")
+        require_job_authority(c, self.settings, job["private"])
+        return identity, job["private"]
+
     def automatic_voucher_choice(self, *, option=None):
         if self.scope.get("public", {}).get("auto_issue_on_choice") is not True:
             return False
@@ -614,18 +633,7 @@ def deliver_voucher(service, identity, work):
             "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."
         }
     if not work.get("order"):
-        installments = work["assignment"]["plan"]["installments"]
-        mode = work["assignment"]["plan"]["mode"]
-        if mode == "CONTADO":
-            first = installments[0] if len(installments) == 1 else None
-        else:
-            initial = [v for v in installments if "ABONO" in str(v.get("concept", "")).upper()]
-            if not initial:
-                # SIIE also names the initial financed installment MATRICULA.
-                # Its concept and earliest due date must identify one item.
-                initial = [v for v in installments if str(v.get("concept", "")).upper() in {"MATRICULA", "MATRÍCULA"}
-                           and v["dueDate"] == min(i["dueDate"] for i in installments)]
-            first = initial[0] if len(initial) == 1 else None
+        first = finance.initial_installment(work["assignment"]["plan"])
         if not first:
             raise HTTPException(409, "siie_finance_assignment_required")
         operation = str(
