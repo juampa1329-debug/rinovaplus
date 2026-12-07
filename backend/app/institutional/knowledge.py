@@ -177,8 +177,8 @@ def scope(c, settings, snapshot, conversation):
 def rebuild(c, key, version, snapshot, state, *, review=True):
     c.execute(
         (
-            "DELETE t FROM crm_ai.KnowledgeTerm t JOIN crm_ai.Knowledge"
-            "Chunk x ON x.ChunkId=t.ChunkId WHERE x.DocumentId=?"
+            "DELETE FROM crm_ai.KnowledgeTerm WHERE ChunkId IN "
+            "(SELECT ChunkId FROM crm_ai.KnowledgeChunk WHERE DocumentId=?)"
         ),
         key,
     )
