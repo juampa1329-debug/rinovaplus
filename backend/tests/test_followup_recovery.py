@@ -90,7 +90,7 @@ def test_candidate_scope_query_is_bounded_read_only_and_ported(case,monkeypatch)
     cursor.execute.assert_not_called()
 
 
-@pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","not_due","unapproved","another_flow","no_route","deleted"])
+@pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","unapproved","another_flow","no_route","deleted"])
 def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))
     if protection=="revoked":case.grant["State"]="revoked"
@@ -99,7 +99,6 @@ def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="old_version":case.old["CurrentVersion"]=2
     if protection=="context":case.p["ControlEpoch"]=3
     if protection=="step_finished":case.run["StepIndex"]=5
-    if protection=="not_due":case.run["Context"]=json.dumps(dict(campaigns.snapshot(case.p),source_outgoing_at=case.moment.isoformat()))
     if protection=="unapproved":monkeypatch.setattr(meta,"latest",lambda *_:dict(ProviderStatus="PENDING",Paused=False,Origin="provider"))
     if protection=="another_flow":monkeypatch.setattr(campaigns,"reasons",lambda *_:["marketing_consent_required","no_contact"])
     if protection=="no_route":case.p["IntegrationId"]=str(uuid4())
@@ -112,6 +111,18 @@ def test_original_persisted_schedule_is_used_without_fabricating_contact_date(st
     due=datetime(2026,12,5)
     assert f.closure_due(dict(Context="{}",StepIndex=step),[{"StepIndex":step,"DueAt":due}])==due+timedelta(hours=hours)
     with pytest.raises(HTTPException):f.closure_due(dict(Context="{}",StepIndex=step),[])
+
+
+@pytest.mark.parametrize("step",[1,2,3,4])
+def test_not_yet_due_followups_keep_the_original_next_milestone(case,step):
+    case.run["StepIndex"]=step
+    case.run["Context"]=json.dumps(dict(campaigns.snapshot(case.p),source_outgoing_at=case.moment.isoformat()))
+    value,_,_=f.plan(None,None,case.scope,case.identity,[case.dst])
+    assert value["original_closure_due"]==(case.moment+timedelta(hours=60)).isoformat()
+    if step<3:
+        assert value["recovery_step"]==2 and value["recovery_due"]==(case.moment+timedelta(hours=36)).isoformat()
+    else:
+        assert "recovery_step" not in value and "recovery_due" not in value
 
 
 @pytest.mark.parametrize("changed",[False,True])
@@ -173,5 +184,5 @@ def test_worker_capacity_fresh_review_and_atomic_renewal(case,monkeypatch,capaci
         assert ("ROLLBACK TRANSACTION recovery_item" in queries)==(changed or guard_failure)
         if not changed:
             migration=next(v for v in cursor.execute.call_args_list if v.args[0].startswith("UPDATE crm_campaign8.Enrollment"))
-            assert "StepIndex=4" in migration.args[0] and migration.args[7]==case.run_id
-            assert json.loads(migration.args[5])["incoming_count"]==frozen["context"]["incoming_count"]
+            assert "StepIndex=?" in migration.args[0] and migration.args[4]==4 and migration.args[8]==case.run_id
+            assert json.loads(migration.args[6])["incoming_count"]==frozen["context"]["incoming_count"]

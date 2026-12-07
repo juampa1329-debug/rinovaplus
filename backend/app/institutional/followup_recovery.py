@@ -119,8 +119,11 @@ def plan(c, s, scope, identity, flows):
     if closing and (closing.get("NativeCampaignId") or runtime_links(c, s, closing)):
         raise HTTPException(409, "recovery_closure_already_prepared")
     due = closure_due(run, steps)
-    if due > now():
-        raise HTTPException(409, "recovery_closure_not_due")
+    next_index = 4 if due <= now() or run["StepIndex"] >= 3 else 2
+    pending_due = due if next_index == 4 else due - timedelta(hours=24)
+    pending_step = next((v for v in steps if v["StepIndex"] == next_index), None)
+    if pending_step and (pending_step.get("NativeCampaignId") or runtime_links(c,s,pending_step)):
+        raise HTTPException(409,"recovery_pending_step_already_prepared")
     previous = consent(c, s, identity)
     if (not previous or previous["State"] != "granted" or not previous["ExpiresAt"]
             or stamp(previous["ExpiresAt"]) > now() or prior_opt_out(c, s, identity)):
@@ -167,13 +170,13 @@ def plan(c, s, scope, identity, flows):
         raise HTTPException(409, "recovery_unique_approved_flow_required")
     target, doc, p = choices[0]
     candidate = dict(run, FlowId=target["RecordId"], VersionNo=target["CurrentVersion"], FlowEpoch=target["Epoch"],
-                     TriggerId=None, TriggerVersion=None, State="waiting", StepIndex=4)
+                     TriggerId=None, TriggerVersion=None, State="waiting", StepIndex=next_index)
     try:
         runtime.guard(c, s, candidate)
     except HTTPException as exc:
         if exc.detail != "marketing_consent_required":
             raise
-    selected = send_document(doc, doc["steps"][4], run["Variant"], person=p)
+    selected = send_document(doc, doc["steps"][next_index], run["Variant"], person=p)
     template = meta.latest(c, s, selected["template_id"])
     if template["ProviderStatus"] != "APPROVED" or template["Paused"] or template["Origin"] != "provider":
         raise HTTPException(409, "recovery_approved_template_required")
@@ -187,6 +190,8 @@ def plan(c, s, scope, identity, flows):
                  grant_id=db.uid(str(previous["ConsentId"])), grant_version=previous["VersionNo"],
                  target_flow=db.uid(str(target["RecordId"])), target_version=target["CurrentVersion"], target_epoch=target["Epoch"],
                  target_revision=target["Revision"], original_closure_due=due.isoformat(), message=preview)
+    if next_index!=4:
+        value.update(recovery_step=next_index,recovery_due=pending_due.isoformat())
     return value, p["Name"], target["Name"]
 
 
@@ -316,23 +321,24 @@ def process_one(s):
                       document["evidence"],scope.expires,actor["UserId"],consent_id)
             doc = json.loads(db.one(c,"SELECT Document FROM crm_campaign8.Record WHERE InstitutionId=? AND RecordId=?",
                                    db.institution(s),frozen["target_flow"])["Document"])
-            due = next_allowed(max(now(),stamp(frozen["original_closure_due"])),doc["quiet_hours"])
+            next_index=frozen.get("recovery_step",4)
+            due = next_allowed(max(now(),stamp(frozen.get("recovery_due",frozen["original_closure_due"]))),doc["quiet_hours"])
             context = dict(frozen["context"],recovery_original_closure_at=frozen["original_closure_due"],
                            recovery_source_flow=frozen["source_flow"],recovery_cohort=scope.cohort)
             c.execute("UPDATE crm_campaign8.Enrollment SET FlowId=?,VersionNo=?,FlowEpoch=?,TriggerId=NULL,TriggerVersion=NULL,"
-                      "State='waiting',StepIndex=4,DueAt=?,Context=?,LastReason=NULL,UpdatedAt=SYSUTCDATETIME() "
+                      "State='waiting',StepIndex=?,DueAt=?,Context=?,LastReason=NULL,UpdatedAt=SYSUTCDATETIME() "
                       "WHERE InstitutionId=? AND EnrollmentId=? AND State='cancelled' AND LastReason='marketing_consent_required' "
                       "AND FlowId=? AND VersionNo=? AND FlowEpoch=? AND StepIndex=?",
-                      frozen["target_flow"],frozen["target_version"],frozen["target_epoch"],due,json.dumps(context),db.institution(s),
+                      frozen["target_flow"],frozen["target_version"],frozen["target_epoch"],next_index,due,json.dumps(context),db.institution(s),
                       frozen["enrollment_id"],frozen["source_flow"],frozen["source_version"],frozen["source_epoch"],frozen["source_step"])
             if c.rowcount != 1:
                 raise HTTPException(409,"recovery_execution_changed")
             c.execute("UPDATE crm_campaign8.Step SET State='waiting',DueAt=?,LastReason=NULL WHERE InstitutionId=? "
-                      "AND EnrollmentId=? AND StepIndex=4 AND NativeCampaignId IS NULL",due,db.institution(s),frozen["enrollment_id"])
+                      "AND EnrollmentId=? AND StepIndex=? AND NativeCampaignId IS NULL",due,db.institution(s),frozen["enrollment_id"],next_index)
             live = db.one(c,"SELECT * FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND EnrollmentId=?",db.institution(s),frozen["enrollment_id"])
             runtime.guard(c,s,live)
-            outcome = "resumed_closure"
-            event(c,s,"expired_followup_recovered",dict(cohort=scope.cohort,previous_step=frozen["source_step"],next_step=4,
+            outcome = "resumed_closure" if next_index==4 else "resumed_36h"
+            event(c,s,"expired_followup_recovered",dict(cohort=scope.cohort,previous_step=frozen["source_step"],next_step=next_index,
                   original_closure_due=frozen["original_closure_due"],due=due.isoformat(),consent_version=frozen["grant_version"]+1),
                   record=frozen["target_flow"],enrollment=frozen["enrollment_id"],actor=actor["UserId"],
                   source=key(PURPOSE,"resumed",frozen["enrollment_id"],scope.cohort))
@@ -382,7 +388,8 @@ def install(app, s):
             for identity in body.identities:
                 try:
                     value,name,flow=plan(c,s,scope,identity,flows)
-                    ready.append(dict(identity_id=identity,signature=signature(s,value),name=name,flow=flow,message=value["message"]))
+                    ready.append(dict(identity_id=identity,signature=signature(s,value),name=name,flow=flow,message=value["message"],
+                                      step=value.get("recovery_step",4),due_at=value.get("recovery_due",value["original_closure_due"])+"Z"))
                 except HTTPException as exc:
                     if exc.status_code>=500:raise
                     held[str(exc.detail)]=held.get(str(exc.detail),0)+1
@@ -400,7 +407,7 @@ def install(app, s):
             authorize(c,s,request_authority.get(),"campaigns.manage")
             values=db.rows(c,"SELECT Document FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'fr-%' "
                            "AND JSON_VALUE(Document,'$.cohort')=?",db.institution(s),cohort)
-            result=dict(scheduled=0,pending=0,resumed_closure=0,held=0,reasons={})
+            result=dict(scheduled=0,pending=0,resumed_closure=0,resumed_36h=0,held=0,reasons={})
             for row in values:
                 doc=json.loads(row["Document"])
                 result["scheduled"]+=len(doc["items"])

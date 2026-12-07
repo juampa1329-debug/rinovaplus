@@ -15,6 +15,8 @@ type Item = {
   name: string;
   flow: string;
   message: string;
+  step?: number;
+  due_at?: string;
 };
 type Scope = {
   target: string;
@@ -32,6 +34,7 @@ type Status = {
   scheduled: number;
   pending: number;
   resumed_closure: number;
+  resumed_36h?: number;
   held: number;
   reasons: Record<string, number>;
 };
@@ -53,6 +56,8 @@ const reasons: Record<string, string> = {
     "Hay un envío pendiente, incierto o sin recibo verificable",
   recovery_closure_already_prepared:
     "El cierre ya tiene una preparación o envío registrado",
+  recovery_pending_step_already_prepared:
+    "El siguiente paso ya tiene una preparación o envío registrado",
   recovery_expired_grant_required:
     "No tiene una habilitación vencida recuperable o tiene una baja",
   recovery_sibling_activity_review_required:
@@ -128,10 +133,11 @@ export function FollowupRecovery({
         Recuperar seguimientos detenidos por habilitación vencida
       </summary>
       <p>
-        Revisa las {candidates.length} rutas candidatas de este censo. Sólo se
-        recupera el cierre pendiente ya vencido desde la cuenta seleccionada. No
-        reinicia los mensajes de 8 y 36 horas. Respuestas, bajas, avances,
-        atención humana e identidades dudosas se retienen.
+        Revisa las {candidates.length} rutas candidatas de este censo. Recupera
+        el siguiente paso pendiente con su fecha original; si ya pasaron 60
+        horas, continúa en el cierre. No repite el mensaje de 8 horas ni pasos
+        ya preparados. Respuestas, bajas, avances, atención humana e identidades
+        dudosas se retienen.
       </p>
       {!complete && (
         <>
@@ -252,6 +258,17 @@ export function FollowupRecovery({
                 <summary>
                   {i.name} · {i.flow}
                 </summary>
+                {i.due_at && (
+                  <p>
+                    {i.step === 2
+                      ? "Seguimiento de 36 horas"
+                      : "Cierre de 60 horas"}{" "}
+                    ·{" "}
+                    {new Date(i.due_at).toLocaleString("es-CO", {
+                      timeZone: "America/Bogota",
+                    })}
+                  </p>
+                )}
                 <p style={{ whiteSpace: "pre-wrap" }}>{i.message}</p>
               </details>
             ))}
@@ -263,7 +280,7 @@ export function FollowupRecovery({
               disabled={task.busy}
               onChange={(e) => setConfirmed(e.target.checked)}
             />
-            Renovar únicamente los aptos revisados y recuperar su cierre
+            Renovar únicamente los aptos revisados y recuperar su seguimiento
             pendiente, sin repetir mensajes.
           </label>
           <Button
@@ -350,8 +367,11 @@ export function FollowupRecovery({
       {status && (
         <Notice>
           Registradas: {status.scheduled} · En cola: {status.pending} · Cierres
-          reanudados: {status.resumed_closure} · Retenidas al revalidar:{" "}
-          {status.held}. Reanudado no significa enviado ni entregado.
+          reanudados: {status.resumed_closure} · {" "}
+          {status.resumed_36h
+            ? `Seguimientos de 36 horas reanudados: ${status.resumed_36h} · `
+            : ""}
+          Retenidas al revalidar: {status.held}. Reanudado no significa enviado ni entregado.
           {Object.entries(status.reasons).map(([reason, count]) => (
             <p key={reason}>
               {reasonLabel(reason)}: {count}
