@@ -384,6 +384,45 @@ def test_full_registration_binding_choice_assignment_order_and_verified_pdf(pilo
     assert len(p.calls)==7
 
 
+def test_scoped_case_only_assigns_approved_financing_and_issues_one_initial_voucher(pilot, monkeypatch):
+    p = pilot
+    private = p.store[("sf", p.id)]["private"]
+    approved = {"registration_id": private["ids"]["idInscripcion"], "amount_cop": 220000}
+    job_id = str(uuid4())
+    job = {**{key: private[key] for key in ("environment", "event_id", "sender")},
+           "flow_id": p.id, "case_review": approved}
+    p.fail["writes"] = False
+    with pytest.raises(HTTPException, match="siie_registration_writes_disabled"):
+        p.command("binding")
+    private["scoped_job"] = job_id
+    with pytest.raises(HTTPException, match="siie_case_permission_required"):
+        p.command("binding")
+    monkeypatch.setattr(p.service, "scoped_job", lambda _: (job_id, job))
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    choice = {"plan_id": 201, "quote_revision_id": "a" * 64, "choice_message_id": p.choice}
+    with pytest.raises(HTTPException, match="siie_case_plan_mismatch"):
+        p.command("assign", mode="CONTADO", **choice)
+    p.quote.update(mode="FINANCIADO", amountCop=880000, installments=[
+        {"concept": "ABONO", "amountCop": 220000, "dueDate": "2027-02-10"},
+        {"concept": "CUOTA", "amountCop": 660000, "dueDate": "2027-03-10"},
+    ])
+    p.assignment["plan"].update(mode="FINANCIADO", installments=[
+        {**part, "installmentId": 401 + index} for index, part in enumerate(p.quote["installments"])
+    ])
+    p.order["amountCop"] = 220000
+    monkeypatch.setattr(journey.db, "one", lambda *_: {"Body": "Elijo financiado"})
+    p.service.query(p.id, "plans")
+    p.command("assign", mode="FINANCIADO", **choice)
+    with pytest.raises(HTTPException, match="siie_case_plan_mismatch"):
+        p.command("order", installment_id=402)
+    p.command("order", installment_id=401)
+    with pytest.raises(HTTPException, match="siie_case_permission_required"):
+        p.command("order", installment_id=401)
+    assert p.service.pdf(p.id).body == p.pdf
+    assert [name for method, name in p.calls if method == "POST"] == ["Conversacion.aspx", "Plan.aspx", "Volante.aspx"]
+
+
 def test_timeout_preserves_intent_no_post_replay_and_operation_lookup_recovers(pilot):
     p=pilot;p.fail['assign']=True;body,result=assigned(p)
     assert result['state']=='uncertain' and p.service.read(p.id)['pending']==body.operation_id

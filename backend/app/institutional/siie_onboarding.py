@@ -8,6 +8,7 @@ Jobs, identity proofs and grants are encrypted in the existing SIIE record store
 import hmac
 import re
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from fastapi import HTTPException
@@ -44,6 +45,7 @@ REVIEW_CODES = frozenset({
     "siie_finance_pending_reconciliation", "siie_finance_operation_not_found",
     "siie_finance_configuration_required", "siie_environment_changed",
     "contact_opted_out", "account_paused_or_unverified", "siie_automation_paused",
+    "siie_case_plan_mismatch", "siie_case_permission_required",
 })
 
 
@@ -78,6 +80,16 @@ def require_policy(c, settings, environment, revision=None):
             or revision is not None and value["revision"] != revision):
         raise HTTPException(409, "siie_automation_policy_disabled")
     return value
+
+
+def require_job_authority(c, settings, private):
+    if approval := private.get("case_review"):
+        environments.require(private["environment"])
+        finance.source.future(approval["expires_at"])
+        if not proof_valid(c, settings, private):
+            raise HTTPException(409, "siie_automation_identity_required")
+        return
+    require_policy(c, settings, private["environment"], private["policy_revision"])
 
 
 def enqueue(c, settings, event_id, *, adopt=False):
@@ -498,13 +510,18 @@ def capture(c, settings, item, linked, message):
 
 def check_grant(c, settings, private):
     grant = private.get("agent_permission", {})
-    if "preparation_policy" in grant:
+    if "preparation_policy" in grant and not private.get("scoped_job"):
         require_policy(c, settings, private["environment"], grant["preparation_policy"])
+    if "preparation_job" in grant:
         job = records.get(c, settings, "so", grant["preparation_job"])
         if (not job or job["private"].get("sender") != private["sender"]
                 or job["private"].get("flow_id") != grant.get("flow_id")
                 or not proof_valid(c, settings, job["private"])):
             raise HTTPException(409, "siie_automation_identity_required")
+        if private.get("scoped_job"):
+            if private["scoped_job"] != grant["preparation_job"] or not job["private"].get("case_review"):
+                raise HTTPException(409, "siie_case_permission_required")
+            require_job_authority(c, settings, job["private"])
 
 
 def save_identification(c, settings, contact, private, event):
@@ -516,10 +533,19 @@ def save_identification(c, settings, contact, private, event):
         "type_status": "declared", "number_status": "matched_siie",
     }
     old = value["private"].get("identification")
+    changes = {"identification": identification}
     if old and any(old.get(k) != identification[k] for k in ("type", "number")):
-        raise HTTPException(409, "siie_contact_link_changed")
+        review = private.get("case_review", {})
+        if old != review.get("previous_identification"):
+            raise HTTPException(409, "siie_contact_link_changed")
+        changes["identification_review"] = {
+            "previous": old, "previous_event": review["previous_event"],
+            "event_id": private["event_id"], "source_message": private["proof"]["message"],
+            "authorized_by": review["authorized_by"],
+        }
+        db.audit(c, settings, review["authorized_by"], "siie.identification.reviewed", contact, reason="test_to_production")
     records.put(c, settings, "sg", contact, value["metadata"],
-                {**value["private"], "identification": identification}, value)
+                {**value["private"], **changes}, value)
 
 
 def authorize_dispatch(c, settings, job, payload):
@@ -528,7 +554,7 @@ def authorize_dispatch(c, settings, job, payload):
     if not value:
         raise HTTPException(409, "siie_automation_intent_required")
     private = value["private"]
-    require_policy(c, settings, private["environment"], private["policy_revision"])
+    require_job_authority(c, settings, private)
     _, control, _ = chat(c, settings, private["sender"])
     selected = next((v for v in private["outputs"].values() if v["message"] == str(job["MessageId"]).lower()), None)
     if (not selected or str(job["QueueId"]).lower() != selected["queue"]
@@ -565,6 +591,10 @@ class PreparationFinance(finance.Finance):
             self.actor(c)
         return super().request(kind, values, environment, **kwargs)
 
+    def scoped_job(self, c):
+        private = self.worker.active(c)["private"]
+        return (self.worker.identity, private) if private.get("case_review") else None
+
     def contact_linked(self, c, receipt, sender):
         private = self.worker.active(c)["private"]
         if super().contact_linked(c, receipt, sender):
@@ -590,7 +620,7 @@ class Worker:
         value = records.get(c, self.settings, "so", self.identity)
         if not value or value["metadata"].get("lease") != self.lease or value["metadata"]["state"] != "running":
             raise HTTPException(409, "siie_automation_claim_changed")
-        require_policy(c, self.settings, value["private"]["environment"], value["private"]["policy_revision"])
+        require_job_authority(c, self.settings, value["private"])
         return value
 
     def save(self, c, state, changes=None):
@@ -803,6 +833,11 @@ class Worker:
             raise HTTPException(409, "siie_finance_expired")
         if not work.get("assignment"):
             work = service.query(work["id"], "plans")
+        if approval := private.get("case_review"):
+            options = [v for v in work.get("plans", {}).get("options", []) if v["mode"] == "FINANCIADO"]
+            if work.get("assignment") or len(options) != 1:
+                raise HTTPException(409, "siie_case_plan_mismatch")
+            finance.scoped_installment(options[0], approval)
         from app.institutional.siie_agent import granted_flows
         with self.tx(True) as c:
             current = self.active(c)
@@ -811,7 +846,7 @@ class Worker:
                 raise HTTPException(409, "siie_agent_registration_ambiguous")
             value = finance.flow(c, self.settings, work["id"])
             grant = {"enabled": True, "sender": sender, "environment": private["environment"],
-                     "preparation_policy": current["private"]["policy_revision"],
+                     "preparation_policy": current["private"].get("policy_revision"),
                      "preparation_job": self.identity, "flow_id": work["id"], "auto_issue_on_choice": True}
             records.put(c, self.settings, "sf", work["id"],
                         {**value["metadata"], "automation_enabled": True, "automation_conversation": sender["conversationId"]},
@@ -889,6 +924,78 @@ class Adopt(Strict):
     event_id: str
     environment: dict
     reviewed: bool
+
+
+class CaseReview(Adopt):
+    conversation_id: str
+    registration_id: int = Field(ge=1, le=2147483647)
+    amount_cop: int = Field(ge=1, le=2147483647)
+
+
+def queue_reviewed_case(c, settings, body, actor):
+    from app.institutional.siie_webhook import phone
+
+    if not body.reviewed or environment_name(body.environment) != "produccion":
+        raise HTTPException(409, "siie_case_permission_required")
+    environments.require(body.environment)
+    event_id = db.uid(body.event_id)
+    receipt = records.get(c, settings, "se", event_id)
+    if not receipt:
+        raise HTTPException(404, "siie_draft_not_found")
+    event = receipt["private"]["event"]
+    origin = receipt["private"].get("received_environment")
+    if (event["event_type"] != "registration.created" or not preicfes(event.get("programa", ""))
+            or event.get("idInscripcion") != body.registration_id
+            or origin not in (None, body.environment)):
+        raise HTTPException(409, "siie_finance_registration_mismatch")
+    sender = finance.sender(c, settings, db.uid(body.conversation_id))
+    registered_phone = phone((event.get("persona") or {}).get("celular", ""))
+    if not registered_phone or phone(sender["waId"]) != registered_phone:
+        raise HTTPException(409, "siie_finance_sender_changed")
+    chat(c, settings, sender)
+    identity = stable("reviewed-case", body.environment["fingerprint"], event_id)
+    previous = records.get(c, settings, "so", identity)
+    if previous:
+        saved = previous["private"]
+        if saved["sender"] != sender or saved["case_review"]["amount_cop"] != body.amount_cop:
+            raise HTTPException(409, "siie_case_permission_required")
+        return {"id": identity, "state": previous["metadata"]["state"]}
+    declarations = db.rows(c, "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
+                          "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                          "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+                          "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
+                          "WHERE r.InstitutionId=? AND r.IdentityId=? AND r.IntegrationId=? "
+                          "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+                          "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+                          "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+                          "ORDER BY m.Sequence DESC", db.institution(settings), sender["identity_id"],
+                          sender["channelAccountId"], sender["conversationId"])
+    matched = next(((row, identity_input(row["Body"])) for row in declarations if identity_input(row["Body"])), None)
+    if not matched or matched[1]["number"] != event["documento"].upper():
+        raise HTTPException(409, "siie_automation_identity_required")
+    row, declared = matched
+    case = {"authorized_by": str(actor), "registration_id": body.registration_id, "amount_cop": body.amount_cop,
+            "expires_at": (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()}
+    contact = records.get(c, settings, "sg", sender["contact_id"])
+    old = contact["private"].get("identification") if contact else None
+    if old and any(old.get(k) != declared[k] for k in ("type", "number")):
+        prior_id = contact["private"].get("event_id")
+        prior = records.get(c, settings, "se", prior_id) if prior_id else None
+        if (not prior or environment_name(prior["private"].get("received_environment") or {}) != "test"
+                or prior["private"]["event"].get("documento", "").upper() != old["number"]):
+            raise HTTPException(409, "siie_contact_link_changed")
+        case.update(previous_identification=old, previous_event=prior_id)
+    message = db.uid(str(row["MessageId"]))
+    proof = {"message": message, "document_type": declared["type"],
+             "digest": db.bound_hash(settings, {"document": declared, "event": event_id, "sender": sender}, VERSION).hex()}
+    records.put(c, settings, "so", identity,
+                {"state": "pending", "environment_fingerprint": body.environment["fingerprint"],
+                 "event_id": event_id, "conversation": sender["conversationId"]},
+                {"event_id": event_id, "environment": body.environment, "sender": sender,
+                 "proof": proof, "recovery": {"basis": "phone", "source_message": message},
+                 "case_review": case, "outputs": {}, "attempts": 0})
+    db.audit(c, settings, str(actor), "siie.automation.case_review", identity, reason="initial_financed_voucher")
+    return {"id": identity, "state": "pending"}
 
 
 class IdentificationEdit(Strict):
@@ -1003,3 +1110,9 @@ def install(app, settings):
             result = records.recent(c, settings, "so")
             public = {"id", "state", "event_id", "code", "conversation", "updated_at", "revision"}
             return {**result, "items": [{k: v for k, v in row.items() if k in public} for row in result["items"]]}
+
+    @app.post(prefix + "/case-review")
+    def review_case(body: CaseReview):
+        with transaction(settings, True, permission="settings.webhooks.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            return queue_reviewed_case(c, settings, body, actor["UserId"])

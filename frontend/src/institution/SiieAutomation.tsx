@@ -26,9 +26,11 @@ const labels: Record<string, string> = {
 export function SiieAutomation({
   environment,
   event,
+  conversation = "",
 }: {
   environment?: SiieEnvironment | null;
   event: string;
+  conversation?: string;
 }) {
   const { call, session } = useInstitution();
   const task = useTask();
@@ -36,6 +38,19 @@ export function SiieAutomation({
   const [enabled, setEnabled] = useState(false);
   const [reviewed, setReviewed] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [registration, setRegistration] = useState("");
+  const [amount, setAmount] = useState("");
+  const [reviewedCase, setReviewedCase] = useState<string | null>(null);
+  const caseKey = JSON.stringify([
+    environment?.fingerprint,
+    event,
+    conversation,
+    registration,
+    amount,
+  ]);
+  const production =
+    environment &&
+    new URL(environment.base_url).pathname.toLowerCase() === "/siiewebplus/";
   const permitted = session.actions.includes("settings.webhooks.write");
   const current =
     !!environment &&
@@ -71,6 +86,75 @@ export function SiieAutomation({
       >
         Consultar automatización y pendientes
       </Button>
+      {production && permitted && (
+        <details>
+          <summary>Autorizar sólo un abono financiado</summary>
+          <p>
+            Usa el recibo y el chat indicados arriba. RinovaPlus cotejará la
+            declaración reciente del documento, el remitente y la inscripción de
+            Producción. Si la ficha conserva un documento verificado de Test,
+            registrará su sustitución en auditoría. El permiso dura dos horas y
+            cubre el vínculo, el plan financiado elegido por WhatsApp y un
+            volante por el importe aprobado.
+          </p>
+          <label>
+            Inscripción en SIIE
+            <input
+              type="number"
+              min="1"
+              step="1"
+              value={registration}
+              onChange={(e) => setRegistration(e.target.value)}
+            />
+          </label>
+          <label>
+            Abono exacto en pesos
+            <input
+              type="number"
+              min="1"
+              step="1"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+            />
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={reviewedCase === caseKey}
+              onChange={(e) =>
+                setReviewedCase(e.target.checked ? caseKey : null)
+              }
+            />{" "}
+            Confirmo la revisión de identidad y autorizo este único trámite.
+          </label>
+          <Button
+            disabled={
+              task.busy ||
+              reviewedCase !== caseKey ||
+              !event.trim() ||
+              !conversation.trim() ||
+              !/^[1-9]\d*$/.test(registration) ||
+              !/^[1-9]\d*$/.test(amount)
+            }
+            onClick={() =>
+              void task.run(async () => {
+                await call(`${prefix}/case-review`, "POST", {
+                  event_id: event.trim(),
+                  conversation_id: conversation.trim(),
+                  environment,
+                  registration_id: Number(registration),
+                  amount_cop: Number(amount),
+                  reviewed: true,
+                });
+                setReviewedCase(null);
+                await refresh();
+              })
+            }
+          >
+            Preparar sólo esta inscripción
+          </Button>
+        </details>
+      )}
       {policy && (
         <>
           <p>

@@ -95,6 +95,55 @@ def test_manual_identification_is_one_encrypted_declared_value_and_cannot_replac
     assert intake.edit_identification(None, p.settings, contact, intake.IdentificationEdit(revision=1, type="TI", number="1234567890"))["identification"]["number_status"] == "matched_siie"
 
 
+@pytest.mark.parametrize("blocked", [None, "test_receipt", "other_phone", "uncorroborated_document", "not_reviewed"])
+def test_reviewed_case_requires_one_production_receipt_and_preserves_old_proof(memory, monkeypatch, blocked):
+    p = memory
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.example.test/SIIEWEBPLUS/")
+    production = intake.environments.current().document()
+    old_policy = deepcopy(p.values[("sp", intake.policy_id(p.environment))])
+    contact, message, prior, actor = (str(uuid4()) for _ in range(4))
+    sender = {"conversationId": str(uuid4()), "identity_id": str(uuid4()),
+              "channelAccountId": str(uuid4()), "contact_id": contact,
+              "waId": "573010000002" if blocked == "other_phone" else "573010000001"}
+    declaration = "CC OTHER123" if blocked == "uncorroborated_document" else "CC PROD123"
+    receipt = p.values[("se", p.event)]["private"]
+    receipt.pop("received_environment", None)
+    receipt["event"].update(documento="PROD123", idInscripcion=400,
+                            persona={"celular": "3010000001"})
+    if blocked == "test_receipt":
+        receipt["received_environment"] = p.environment
+    old = {"type": "CC", "number": "FIXTURE123", "type_status": "declared", "number_status": "matched_siie"}
+    p.values[("se", prior)] = {"private": {"received_environment": p.environment, "event": {"documento": "FIXTURE123"}}}
+    p.values[("sg", contact)] = {"revision": 1, "metadata": {}, "private": {"event_id": prior, "identification": old}}
+    monkeypatch.setattr(intake.finance, "sender", lambda *_: sender)
+    monkeypatch.setattr(intake, "chat", lambda *_: None)
+    monkeypatch.setattr(intake.db, "institution", lambda *_: "fixture")
+    monkeypatch.setattr(intake.db, "rows", lambda *_: [{"MessageId": message, "Body": declaration}])
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *_: b"synthetic-proof")
+    audits = []
+    monkeypatch.setattr(intake.db, "audit", lambda c, settings, user, action, ref, **meta: audits.append((user, action, ref, meta)))
+    body = intake.CaseReview(event_id=p.event, conversation_id=sender["conversationId"],
+                             environment=production, reviewed=blocked != "not_reviewed", registration_id=400, amount_cop=220000)
+    if blocked:
+        with pytest.raises(HTTPException):
+            intake.queue_reviewed_case(None, p.settings, body, actor)
+        assert not audits and not any(kind == "so" for kind, _ in p.values)
+        return
+    result = intake.queue_reviewed_case(None, p.settings, body, actor)
+    assert intake.queue_reviewed_case(None, p.settings, body, actor) == result
+    assert p.values[("sg", contact)]["private"]["identification"] == old
+    assert len(audits) == 1 and not any(kind in {"sf", "sx"} for kind, _ in p.values)
+    assert p.values[("sp", intake.policy_id(p.environment))] == old_policy
+    assert ("sp", intake.policy_id(production)) not in p.values
+    job = p.values[("so", result["id"])]["private"]
+    intake.save_identification(None, p.settings, contact, job, receipt["event"])
+    saved = p.values[("sg", contact)]["private"]
+    assert saved["identification"]["number"] == "PROD123"
+    assert saved["identification_review"]["previous"] == old
+    assert saved["identification_review"]["source_message"] == message
+    assert audits[-1][:3] == (actor, "siie.identification.reviewed", contact)
+
+
 @pytest.mark.parametrize("kind,number", [("CC", ""), ("", "123456789"), ("OTRO", "123456789"), ("CC", "[imagen]")])
 def test_invalid_crm_identification_never_writes_a_record(memory, kind, number):
     p = memory
