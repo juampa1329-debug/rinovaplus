@@ -98,6 +98,9 @@ const reasons: Record<string, string> = {
   campaign_response_received: "La persona ya respondió",
   human_control: "La conversación está en atención humana",
   no_contact: "La persona pidió no recibir mensajes",
+  broadcast_cadence_wait: "Espera de la cadencia de envío configurada",
+  provider_delivery_failed: "Meta informó un fallo de entrega",
+  whatsapp_recipient_unreachable: "El destinatario no está disponible en WhatsApp",
 };
 const reasonLabel = (reason: string) =>
   reasons[reason] || "Requiere revisión individual";
@@ -237,6 +240,10 @@ export function FollowupRecovery({
               <tr>
                 <td>Personas que respondieron al mensaje</td>
                 <td>{delivery.replied}</td>
+              </tr>
+              <tr>
+                <td>Conversaciones detenidas por una respuesta posterior</td>
+                <td>{delivery.errors.campaign_response_received || 0}</td>
               </tr>
               <tr>
                 <td>Personas con un nuevo envío aceptado</td>

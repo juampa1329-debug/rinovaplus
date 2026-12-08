@@ -67,6 +67,24 @@ def test_known_unsent_cadence_wait_reuses_one_reservation_and_counts_quota(monke
     assert c.increments == 1
 
 
+@pytest.mark.parametrize("postgres", [True, False])
+def test_unsent_reservation_can_cross_utc_midnight_before_today_has_a_bucket(monkeypatch, postgres):
+    c, job, previous, _, settings = harness(monkeypatch)
+    settings.postgres_profile = postgres
+    execute = c.execute
+    def foreign_key_checked(sql, *params):
+        if sql.startswith("UPDATE crm_channels2.QuotaReservation"):
+            # Models FK_C11_63: the new UTC day's parent must already exist.
+            if not c.increments:
+                raise RuntimeError("23503: reservation references absent current-day bucket")
+        return execute(sql, *params)
+    c.execute = foreign_key_checked
+    monkeypatch.setattr(outbox, "increment_reservation", lambda *_: setattr(c, "increments", c.increments + 1))
+    assert outbox.reserve(c, settings, job) == previous["ReservationId"]
+    assert c.increments == 1 and previous["Status"] == "reserved"
+    assert not any(sql.startswith("INSERT crm_channels2.QuotaReservation") for sql in c.writes)
+
+
 @pytest.mark.parametrize("status", ["reserved", "committed", "uncertain"])
 def test_effectful_or_inflight_reservations_are_never_reused(monkeypatch, status):
     c, job, _, _, settings = harness(monkeypatch, status=status)

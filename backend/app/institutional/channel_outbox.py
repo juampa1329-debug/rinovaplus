@@ -465,8 +465,6 @@ def reserve(c, settings, job):
 
     prior = preflight_reservation(c, settings, job)
     identity = prior or str(uuid4())
-    if prior:
-        restore(c, settings, prior)
     if getattr(settings, "postgres_profile", False):
         c.native(
             """INSERT INTO rinovaplus_crm.crmcanalinstitucionalcuota
@@ -480,6 +478,10 @@ def reserve(c, settings, job):
     else:
         increment_reservation(c, inst, job["IntegrationId"])
     if prior:
+        # The reservation references the day's bucket. Across UTC midnight the
+        # new bucket must exist before moving a proven unsent reservation to it.
+        # Both writes remain in the dispatcher's transaction and roll back together.
+        restore(c, settings, prior)
         return identity
     c.execute(
         (
