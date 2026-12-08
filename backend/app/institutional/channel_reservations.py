@@ -57,11 +57,11 @@ def preflight_reservation(c, settings, job):
     return uid(str(previous["ReservationId"]))
 
 
-def restore(c, settings, reservation):
+def restore(c, settings, reservation, day):
     if c.execute(
         "UPDATE crm_channels2.QuotaReservation SET Status='reserved',"
-        "DayUtc=CONVERT(date,SYSUTCDATETIME()),UpdatedAt=SYSUTCDATETIME() "
+        "DayUtc=?,UpdatedAt=SYSUTCDATETIME() "
         "WHERE InstitutionId=? AND ReservationId=? AND Status='released'",
-        institution(settings), reservation,
+        day, institution(settings), reservation,
     ).rowcount != 1:
         raise HTTPException(409, "outbound_reservation_review_required")

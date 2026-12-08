@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -10,9 +11,10 @@ from app.institutional import channel_reservations as quota
 
 def harness(monkeypatch, *, status="released", total=0, **changes):
     integration, operation, reservation = [str(uuid4()) for _ in range(3)]
+    quota_day = date(2026, 12, 8)
     previous = {
         "ReservationId": reservation, "IntegrationId": integration,
-        "Status": status, "Action": "outbound", "Units": 1,
+        "Status": status, "Action": "outbound", "Units": 1, "DayUtc": quota_day - timedelta(days=1),
     }
     job = {
         "IntegrationId": integration, "OperationId": operation, "State": "queued",
@@ -26,20 +28,31 @@ def harness(monkeypatch, *, status="released", total=0, **changes):
             self.writes = []
             self.increments = 0
             self.rowcount = 0
+            self.days = set()
+            self.result = None
+            self.quota_day = quota_day
 
         def execute(self, sql, *params):
+            if sql == "SELECT CONVERT(date,SYSUTCDATETIME())":
+                self.result = self.quota_day
+            if sql.startswith("SELECT ISNULL(SUM(Reserved+Committed)"):
+                assert params[-1] == quota_day
+                self.result = total
             if sql.startswith("UPDATE crm_channels2.QuotaReservation"):
+                assert params[0] in self.days  # The foreign key needs today's parent bucket first.
                 self.rowcount = int(previous["Status"] == "released")
                 if self.rowcount:
                     previous["Status"] = "reserved"
+                    previous["DayUtc"] = params[0]
             if sql.startswith(("UPDATE", "INSERT")):
                 self.writes.append(sql)
             return self
 
         def fetchval(self):
-            return total
+            return self.result
 
         def native(self, sql, *params):
+            self.days.add(params[2])
             self.increments += 1
             return self
 
@@ -55,12 +68,12 @@ def harness(monkeypatch, *, status="released", total=0, **changes):
     return c, job, previous, provider, SimpleNamespace(postgres_profile=True)
 
 
-def test_known_unsent_cadence_wait_reuses_one_reservation_and_counts_quota(monkeypatch):
+def test_known_unsent_cadence_wait_reuses_one_reservation_after_creating_new_day_bucket(monkeypatch):
     c, job, previous, _, settings = harness(monkeypatch)
     assert outbox.reserve(c, settings, job) == previous["ReservationId"]
     assert previous["Status"] == "reserved" and c.increments == 1
     assert len(c.writes) == 1
-    assert "DayUtc=CONVERT(date,SYSUTCDATETIME())" in c.writes[0]
+    assert previous["DayUtc"] == c.quota_day
     assert not any(sql.startswith("INSERT") for sql in c.writes)
     with pytest.raises(HTTPException):
         outbox.reserve(c, settings, job)
