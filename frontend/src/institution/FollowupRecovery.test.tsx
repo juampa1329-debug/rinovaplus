@@ -50,6 +50,62 @@ const status = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it("queries delivery for only the displayed saved cohorts without registering anything", async () => {
+  mock.call
+    .mockResolvedValueOnce({
+      read_only: true,
+      items: [
+        {
+          ...status,
+          cohort: "cohort-a",
+          created_at: "2026-12-07T21:32:07Z",
+          expires_at: "2026-12-18T04:59:00Z",
+        },
+      ],
+    })
+    .mockResolvedValueOnce({
+      read_only: true,
+      observed_at: "2026-12-07T23:00:00Z",
+      registered: 431,
+      revalidation_pending: 0,
+      held: 0,
+      accepted: 200,
+      delivered: 180,
+      read: 25,
+      replied: 4,
+      accepted_contacts: 200,
+      failed: 2,
+      uncertain: 0,
+      queued_jobs: 3,
+      without_acceptance: {
+        scheduled_future: 16,
+        dispatch_queue: 213,
+        failed: 2,
+      },
+      execution_states: {},
+      errors: { provider_delivery_failed: 2 },
+      next_due_at: null,
+    });
+  render(
+    <FollowupRecovery target="311" cutoff="" complete={false} routes={[]} />,
+  );
+  fireEvent.click(
+    screen.getByText(
+      "Recuperar seguimientos detenidos por habilitación vencida",
+    ),
+  );
+  fireEvent.click(screen.getByText("Consultar recuperaciones registradas"));
+  fireEvent.click(await screen.findByText("Consultar entregas de estos lotes"));
+  await screen.findByRole("region", { name: "Entregas de las recuperaciones" });
+  expect(
+    screen.getByText(/Excluye los mensajes anteriores/),
+  ).toBeInTheDocument();
+  expect(mock.call.mock.calls[1]).toEqual([
+    "workspace/followup-recovery/delivery?target=311&cohorts=cohort-a",
+  ]);
+  expect(mock.call.mock.calls.every((args) => args.length === 1)).toBe(true);
+});
+
 async function review() {
   fireEvent.click(
     screen.getByText(

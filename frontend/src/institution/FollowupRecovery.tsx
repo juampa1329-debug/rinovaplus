@@ -38,6 +38,33 @@ type Status = {
   held: number;
   reasons: Record<string, number>;
 };
+type DeliveryReport = {
+  read_only: boolean;
+  observed_at: string;
+  registered: number;
+  revalidation_pending: number;
+  held: number;
+  accepted: number;
+  delivered: number;
+  read: number;
+  replied: number;
+  accepted_contacts: number;
+  failed: number;
+  uncertain: number;
+  queued_jobs: number;
+  without_acceptance: Record<string, number>;
+  execution_states: Record<string, number>;
+  errors: Record<string, number>;
+  next_due_at: string | null;
+};
+const waitingLabels: Record<string, string> = {
+  scheduled_future: "Esperando su fecha u horario permitido",
+  dispatch_queue: "En cola de despacho",
+  excluded_after_recovery: "Excluidas después de recuperar",
+  failed: "Fallaron sin aceptación de Meta",
+  uncertain: "Envío incierto: requiere revisión",
+  missing_execution: "Ejecución no encontrada: requiere revisión",
+};
 const reasons: Record<string, string> = {
   recovery_original_version_changed: "La secuencia original cambió de versión",
   recovery_unique_execution_required:
@@ -104,6 +131,8 @@ export function FollowupRecovery({
   const [history, setHistory] = useState<
     (Status & { cohort: string; created_at: string; expires_at: string })[]
   >([]);
+  const [historyTarget, setHistoryTarget] = useState("");
+  const [delivery, setDelivery] = useState<DeliveryReport | null>(null);
   useDraftGuard(task.busy || uncertain);
   const candidates = (loaded || routes).filter(
     (r) =>
@@ -149,12 +178,130 @@ export function FollowupRecovery({
             if (!result.read_only)
               throw new Error("La consulta no devolvió el contrato esperado.");
             setHistory(result.items);
+            setHistoryTarget(target);
+            setDelivery(null);
           }, "Recuperaciones guardadas consultadas, sin modificar la cola.")
         }
       >
         Consultar recuperaciones registradas
       </Button>
-      {history.map((h) => (
+      {historyTarget === target && history.length > 0 && (
+        <Button
+          disabled={task.busy || history.length > 20}
+          onClick={() =>
+            void task.run(async () => {
+              const result = await call<DeliveryReport>(
+                `workspace/followup-recovery/delivery?target=${encodeURIComponent(target)}&cohorts=${encodeURIComponent(history.map((h) => h.cohort).join(","))}`,
+              );
+              if (!result.read_only)
+                throw new Error(
+                  "La consulta no devolvió el contrato esperado.",
+                );
+              setDelivery(result);
+            }, "Entregas consultadas sin modificar seguimientos ni reenviar mensajes.")
+          }
+        >
+          Consultar entregas de estos lotes
+        </Button>
+      )}
+      {historyTarget === target && delivery && (
+        <section className="panel" aria-label="Entregas de las recuperaciones">
+          <h4>Mensajes nuevos de estas recuperaciones</h4>
+          <p>
+            Corte:{" "}
+            {new Date(delivery.observed_at).toLocaleString("es-CO", {
+              timeZone: "America/Bogota",
+            })}{" "}
+            · {delivery.registered} recuperaciones.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Resultado</th>
+                <th>Cantidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Enviados y aceptados por Meta</td>
+                <td>{delivery.accepted}</td>
+              </tr>
+              <tr>
+                <td>Entregados (incluye leídos)</td>
+                <td>{delivery.delivered}</td>
+              </tr>
+              <tr>
+                <td>Leídos</td>
+                <td>{delivery.read}</td>
+              </tr>
+              <tr>
+                <td>Personas que respondieron al mensaje</td>
+                <td>{delivery.replied}</td>
+              </tr>
+              <tr>
+                <td>Personas con un nuevo envío aceptado</td>
+                <td>{delivery.accepted_contacts}</td>
+              </tr>
+              <tr>
+                <td>Fallos de envío o entrega</td>
+                <td>{delivery.failed}</td>
+              </tr>
+              <tr>
+                <td>Envíos inciertos</td>
+                <td>{delivery.uncertain}</td>
+              </tr>
+              <tr>
+                <td>Trabajos en cola de envío</td>
+                <td>{delivery.queued_jobs}</td>
+              </tr>
+              <tr>
+                <td>Pendientes de revalidación</td>
+                <td>{delivery.revalidation_pending}</td>
+              </tr>
+              <tr>
+                <td>Retenidas al recuperar</td>
+                <td>{delivery.held}</td>
+              </tr>
+              {Object.entries(delivery.without_acceptance).map(
+                ([key, count]) => (
+                  <tr key={key}>
+                    <td>
+                      {waitingLabels[key] || key} · sin nuevo envío aceptado
+                    </td>
+                    <td>{count}</td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+          <p>
+            Excluye los mensajes anteriores a la recuperación. Las respuestas
+            requieren una referencia comprobada al mensaje; no se infieren de
+            cualquier conversación posterior.
+          </p>
+          {delivery.next_due_at && (
+            <p>
+              Próxima fecha registrada:{" "}
+              {new Date(delivery.next_due_at).toLocaleString("es-CO", {
+                timeZone: "America/Bogota",
+              })}
+              . Una fecha vencida indica cola pendiente, sujeta a las
+              exclusiones y cadencia.
+            </p>
+          )}
+          <h5>Alertas actuales por ejecución</h5>
+          {Object.keys(delivery.errors).length ? (
+            Object.entries(delivery.errors).map(([code, count]) => (
+              <p key={code}>
+                {reasonLabel(code)}: {count} · Código: {code}
+              </p>
+            ))
+          ) : (
+            <p>Sin errores registrados en estas recuperaciones al corte.</p>
+          )}
+        </section>
+      )}
+      {(historyTarget === target ? history : []).map((h) => (
         <section className="panel" key={h.cohort}>
           <h4>
             Recuperación del{" "}

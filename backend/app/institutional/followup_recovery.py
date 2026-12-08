@@ -379,6 +379,17 @@ def totals(documents):
 
 
 def install(app, s):
+    @app.get("/api/institution/workspace/followup-recovery/delivery")
+    def delivery(target:str,cohorts:str):
+        from app.institutional.followup_recovery_report import report
+        target=db.uid(target)
+        selected=list(dict.fromkeys(db.uid(value) for value in cohorts.split(",")))
+        if not 1<=len(selected)<=20:raise HTTPException(422,"recovery_report_cohort_limit")
+        with transaction(s,False,permission="crm.read") as c:
+            authorize(c,s,request_authority.get(),"crm.read")
+            authorize(c,s,request_authority.get(),"campaigns.manage")
+            return report(c,s,target,selected)
+
     @app.get("/api/institution/workspace/followup-recovery/history")
     def history(target:str):
         target=db.uid(target)
