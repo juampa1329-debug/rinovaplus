@@ -255,9 +255,9 @@
     "semantic_hash": "45593aae4528c3ec522e74a5cc077af8"
   },
   "backend/app/institutional/campaign_metrics.py": {
-    "mtime": 1795795117.3401878,
-    "ast_hash": "1a9a113afcfa0107da5f4cebc3b1b27a",
-    "semantic_hash": "1a9a113afcfa0107da5f4cebc3b1b27a"
+    "mtime": 1796687934.395104,
+    "ast_hash": "e4b3b29500da691c413f58d094c93bc6",
+    "semantic_hash": "e4b3b29500da691c413f58d094c93bc6"
   },
   "backend/app/institutional/contact_preference.py": {
     "mtime": 1796490919.3322506,
@@ -1070,9 +1070,9 @@
     "semantic_hash": "346f1e9afe371383b16bad3c187ffdc7"
   },
   "backend/app/institutional/channel_outbox.py": {
-    "mtime": 1796490919.3292508,
-    "ast_hash": "6c7705f6671cb0bb88d5e98c2cbfe00d",
-    "semantic_hash": "6c7705f6671cb0bb88d5e98c2cbfe00d"
+    "mtime": 1796689388.9003701,
+    "ast_hash": "9efd3af091dce6f2e6d62c54e83e8833",
+    "semantic_hash": "9efd3af091dce6f2e6d62c54e83e8833"
   },
   "backend/app/institutional/comment_private.py": {
     "mtime": 1796490919.331251,
@@ -1705,9 +1705,9 @@
     "semantic_hash": "e8be5817fa7380c2b826b29bcd8a0b41"
   },
   "backend/app/institutional/followup_recovery.py": {
-    "mtime": 1796681300.0603628,
-    "ast_hash": "8c972a1f916e9d425142668b14ac7893",
-    "semantic_hash": "8c972a1f916e9d425142668b14ac7893"
+    "mtime": 1796687935.8271055,
+    "ast_hash": "a7434dc2af7e5accbfa3ad0f0de492b7",
+    "semantic_hash": "a7434dc2af7e5accbfa3ad0f0de492b7"
   },
   "backend/tests/test_followup_recovery.py": {
     "mtime": 1796681325.4276495,
@@ -1715,14 +1715,14 @@
     "semantic_hash": "a6ca30a3d3f71e5d85ed837c013868d3"
   },
   "frontend/src/institution/FollowupRecovery.tsx": {
-    "mtime": 1796681326.2056482,
-    "ast_hash": "c1282ab0c5d285a77813cf40db8600dd",
-    "semantic_hash": "c1282ab0c5d285a77813cf40db8600dd"
+    "mtime": 1796689306.5943203,
+    "ast_hash": "5f1e64dbb12a2b6e595a06708fdb8bd6",
+    "semantic_hash": "5f1e64dbb12a2b6e595a06708fdb8bd6"
   },
   "frontend/src/institution/FollowupRecovery.test.tsx": {
-    "mtime": 1796676922.3278913,
-    "ast_hash": "984f5bf7b1d03b9f1193466dd536841d",
-    "semantic_hash": "984f5bf7b1d03b9f1193466dd536841d"
+    "mtime": 1796688095.8535497,
+    "ast_hash": "044238677a4bd6bed34e9e765b6f3289",
+    "semantic_hash": "044238677a4bd6bed34e9e765b6f3289"
   },
   "artifacts/live/followup-classification-routing-20261207.json": {
     "mtime": 1796677948.1091628,
@@ -1743,5 +1743,35 @@
     "mtime": 1796682074.9226923,
     "ast_hash": "f7fd43cd1d79b41569462ceadceffb93",
     "semantic_hash": "f7fd43cd1d79b41569462ceadceffb93"
+  },
+  "backend/app/institutional/channel_reservations.py": {
+    "mtime": 1796689372.8522384,
+    "ast_hash": "4c8d61d2a084e9143845c4a39358506f",
+    "semantic_hash": "4c8d61d2a084e9143845c4a39358506f"
+  },
+  "backend/tests/test_channel_preflight_reservations.py": {
+    "mtime": 1796689389.4473693,
+    "ast_hash": "4788477f890be3a708349c7559472ce6",
+    "semantic_hash": "4788477f890be3a708349c7559472ce6"
+  },
+  "backend/app/institutional/followup_recovery_report.py": {
+    "mtime": 1796688095.0705497,
+    "ast_hash": "59877861ceae881f249fa0d4fefd32be",
+    "semantic_hash": "59877861ceae881f249fa0d4fefd32be"
+  },
+  "backend/tests/test_followup_recovery_report.py": {
+    "mtime": 1796688025.8501766,
+    "ast_hash": "e3af97f5fbd61d339f7290b6eebcb193",
+    "semantic_hash": "e3af97f5fbd61d339f7290b6eebcb193"
+  },
+  "artifacts/live/followup-recovery-delivery-20261207.json": {
+    "mtime": 1796689551.6046143,
+    "ast_hash": "04b1786bef2fad8d8ee58734c2492dff",
+    "semantic_hash": "04b1786bef2fad8d8ee58734c2492dff"
+  },
+  "docs/adaptation/FOLLOWUP_RECOVERY_DELIVERY_20261207.md": {
+    "mtime": 1796689551.1116128,
+    "ast_hash": "a65d341ecc99a6403baea0dd6580c626",
+    "semantic_hash": "a65d341ecc99a6403baea0dd6580c626"
   }
 }

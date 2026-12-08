@@ -1,3 +1,16 @@
+<!-- RECOVERY_DELIVERY_20261207_BEGIN -->
+## Recibos de las 431 recuperaciones y bloqueo UTC corregido — 07Dic2026
+
+Corte nativo7Dic19:21:22Bogotá/8Dic00:21:22UTC:431 registradas,0revalidaciónpendiente,430cierres+1de36h reanudados,0held. Mensajes NUEVOS:240aceptados/216entregadosincl30leídos/0respuestasconreferenciaexacta;3conversacionesdetenidasporrespuesta posterior,NO3respuestasatribuiblesal cierre. 175contactossinaceptaciónencola+16esperandofecha/horario;240+175+16=431.156trabajosmaterializadossonsubunidad,nosumarotra vez.12fallosincluidosenaceptados(11provider_delivery_failed+1whatsapp_recipient_unreachable),0inciertos.1no_contact excluida,3responseguard,156cadence_wait por30s NOerrorfatal. Primer corte19:04:44233aceptados209entregados26leídos182cola16horario se conserva histórico.
+
+Nuevo GETdelivery sólolectura porcuenta/cohortes/institución,permisoscrm.read+campaigns.manage;usaítemscongelados/paso4o2+4 yfiltraStepIDs paraexcluirenvíoshistóricosretenidosenmismasEnrollment.432pasosposiblespara431recuperacionesporun36+cierre. Ningúnregister/renovación/activación/reenvíomanual deesta consulta. BotónConsultarentregasdeestoslotesenCRMrecuperación. No sumar métricasacumuladasdelflow.
+
+Bloqueo real23503restore:61/worker_retry porFK_C11_63:Reservation movidadíaUTCantescrearQuotaBucketpadre. Corregidoorden y díaúnico fijadopara presupuesto/cupo/reserva dentrotransacción;filtrosdeefectoincierto/aceptado/lease/optout preservados. Correcciónconcurrentef4a32afc integradadb2b2384 sinforce;backendappidénticobytesf4almerge. Coolify221fg2gtllyqig3mnvvzclom f4healthy8Dic00:21:03UTC/rollout00:21:13=7Dic19:21Bogotá. Despliegueprevio7epphusbxrhdnpsulr66hv3t8cfallóhealth/rollback,NOdeclararexitoso. Muestrareciente100líneashasta00:21:28UTCsin23503/restoreretry/failed_statement/storage_error,NOgarantíafutura. Yaavanzó233→240aceptados. Noredeployduplicadoporbackendidénticoyahealthy.
+
+Informes FOLLOWUP_RECOVERY_DELIVERY_20261207 yartefactoagregado,fragmento10/grafooffline separadoCRM,sinPII.200backendfocales+3frontend/TypeScript/ESLint/RuffF-E9/build pasan,nosuiteglobal. Mainintacta;sinDDL/límites/precios/modelos/SIIEaccionesniapagadospilotos;seconservancambiosconcurrentesPREICFES. Documentosanterioresinmutablesysnapshotsnoreemplazados.
+Graphify10 verificado build/check:3031nodos6312aristas196fuentessemánticas159código;fingerprint1e03c42efd436da877a5f17ef9354d3caea905d04a7e490df0547fcfe6f2fc3f. CoberturaEOF43+49líneas/13nodos15aristasnuevos,sinreescribirfuentesanteriores.
+<!-- RECOVERY_DELIVERY_20261207_END -->
+
 <!-- RECOVERY_20261207_CURRENT_BEGIN -->
 ## Censo, clasificación y recuperación activa — 07Dic2026
 

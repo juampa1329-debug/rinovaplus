@@ -97,6 +97,11 @@
       "lines": 96,
       "kind": "semantic"
     },
+    "artifacts/live/followup-recovery-delivery-20261207.json": {
+      "sha256": "32a54945693fd5df5c5faecd16e8fa15e999fa25aca496a38d699c9a43701a18",
+      "lines": 49,
+      "kind": "semantic"
+    },
     "artifacts/live/followup-recovery-launch-20261207.json": {
       "sha256": "aa016cc406b7118c167022c3ee594ccd6de1b27bc09add9cf9eeb9f2f152bcea",
       "lines": 80,
@@ -468,8 +473,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_metrics.py": {
-      "sha256": "6017513a2ca8e5b0f126ff35bbaf70fda5408cfb920a0a4637bee541fe3e122d",
-      "lines": 59,
+      "sha256": "4e53c2cf9c1ed68931eaf22d8ca12f863fedc1ce8c287a89e27b55296ff5e0f6",
+      "lines": 64,
       "kind": "code"
     },
     "backend/app/institutional/campaign_models.py": {
@@ -518,8 +523,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_outbox.py": {
-      "sha256": "555c38f2937922bfb45c1dbd298ae567985415d1461dcf1c91359889683a2179",
-      "lines": 974,
+      "sha256": "371a0793396df8e18c16cd2c5ac3570db291789b1c7ca4c919d6d3353e7835d4",
+      "lines": 952,
       "kind": "code"
     },
     "backend/app/institutional/channel_reactions.py": {
@@ -530,6 +535,11 @@
     "backend/app/institutional/channel_recovery.py": {
       "sha256": "0abdb8163ee8baeefc68dd1954af7616082b83219bdd0c238c496eaa880f86c4",
       "lines": 434,
+      "kind": "code"
+    },
+    "backend/app/institutional/channel_reservations.py": {
+      "sha256": "d63e430eccc57cc53faea17f1f291d312ff2b45bc174ae067c3eda9e67b487cb",
+      "lines": 67,
       "kind": "code"
     },
     "backend/app/institutional/channel_workers.py": {
@@ -603,8 +613,13 @@
       "kind": "code"
     },
     "backend/app/institutional/followup_recovery.py": {
-      "sha256": "110329a226676d4f45e0e4c2378a4476816ff40e51ab35e26119e4b56cdc22f3",
-      "lines": 449,
+      "sha256": "b18430a4a4492d9dee787397c66ffd74d0d614899f3059b1819d357bae4ec60f",
+      "lines": 460,
+      "kind": "code"
+    },
+    "backend/app/institutional/followup_recovery_report.py": {
+      "sha256": "5766dc435a1629629d6886b4eada79cffaa98405b51fb64e7a7b1e1000909bdb",
+      "lines": 117,
       "kind": "code"
     },
     "backend/app/institutional/followup_routes.py": {
@@ -827,6 +842,11 @@
       "lines": 121,
       "kind": "code"
     },
+    "backend/tests/test_channel_preflight_reservations.py": {
+      "sha256": "48651593481cfaba272e1389ed1d089f2f17090b057891131623f179764f6142",
+      "lines": 159,
+      "kind": "code"
+    },
     "backend/tests/test_comment_private.py": {
       "sha256": "03b6c61833cba10734c9c757eedef241e8790f7f43f0be47fce9ee070acfdc4b",
       "lines": 559,
@@ -860,6 +880,11 @@
     "backend/tests/test_followup_recovery.py": {
       "sha256": "114464c2eea5a7f5c73de84ada4411fbe22754820859c8f27df5de55c67ca3ef",
       "lines": 224,
+      "kind": "code"
+    },
+    "backend/tests/test_followup_recovery_report.py": {
+      "sha256": "b8822f5847d49c50112fa31012f3336f88f5b15002e5fba8154d2b7cb7abdc87",
+      "lines": 82,
       "kind": "code"
     },
     "backend/tests/test_followup_routes.py": {
@@ -963,8 +988,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "26282a788980d88f2627aa8db92c5b4cf2a41001292dacb0cc259c4f6fa40fd6",
-      "lines": 781,
+      "sha256": "f404ac7e1b3875431535c6568eee13432212fe3645743f24e8bc839c7ab700fc",
+      "lines": 785,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1090,6 +1115,11 @@
     "docs/adaptation/FOLLOWUP_OPERATOR_CHECK_20261207.md": {
       "sha256": "f6f5ed9803fdb4e9f89a74f035350bea7f156b2aec87a422a803d7db0ca6ea2e",
       "lines": 37,
+      "kind": "semantic"
+    },
+    "docs/adaptation/FOLLOWUP_RECOVERY_DELIVERY_20261207.md": {
+      "sha256": "aa5930262483a3325b3f972b62352129915e6f60581ffb76697b9b353fa8d83f",
+      "lines": 43,
       "kind": "semantic"
     },
     "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md": {
@@ -1842,6 +1872,11 @@
       "lines": 615,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261207-10.json": {
+      "sha256": "e43aa6cf1d1f1eaffa31ed53010b99bbba97210321e57bc42a4f8f1f838f5ef9",
+      "lines": 520,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -1908,13 +1943,13 @@
       "kind": "code"
     },
     "frontend/src/institution/FollowupRecovery.test.tsx": {
-      "sha256": "c2ee7cb93c937650ed85b83e2b3a2f03deac76cd1df16f85357e306dfbf66573",
-      "lines": 132,
+      "sha256": "19bf0251908f3ce9a24fbf83f5389fa65c6bfb07fc1103df2349c796382d3875",
+      "lines": 188,
       "kind": "code"
     },
     "frontend/src/institution/FollowupRecovery.tsx": {
-      "sha256": "d356c82f142b6c1738e0ff2466a8b696009a6850e8319e70fd694928d7c93647",
-      "lines": 436,
+      "sha256": "f17891835d70c7d1916b0d7031d9aa3c5c1b18c32a050cb07b45b84fa928b307",
+      "lines": 590,
       "kind": "code"
     },
     "frontend/src/institution/FollowupRoutes.test.tsx": {
@@ -2080,6 +2115,7 @@
     "docs/adaptation/FOLLOWUP_EXPIRED_17_DIAGNOSIS_20261207.md",
     "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md",
     "docs/adaptation/FOLLOWUP_OPERATOR_CHECK_20261207.md",
+    "docs/adaptation/FOLLOWUP_RECOVERY_DELIVERY_20261207.md",
     "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md",
@@ -2225,27 +2261,28 @@
     "docs/adaptation/fragments/continuity-20261207-06.json",
     "docs/adaptation/fragments/continuity-20261207-07.json",
     "docs/adaptation/fragments/continuity-20261207-08.json",
-    "docs/adaptation/fragments/continuity-20261207-09.json"
+    "docs/adaptation/fragments/continuity-20261207-09.json",
+    "docs/adaptation/fragments/continuity-20261207-10.json"
   ],
   "counts": {
-    "semantic_sources": 194,
-    "code_sources": 155,
-    "semantic_nodes": 1191,
-    "semantic_edges": 1561,
-    "ast_nodes": 1793,
-    "ast_edges": 6251,
+    "semantic_sources": 196,
+    "code_sources": 159,
+    "semantic_nodes": 1204,
+    "semantic_edges": 1576,
+    "ast_nodes": 1827,
+    "ast_edges": 6180,
     "literal_code_references": 48,
-    "raw_edges": 7860,
-    "nodes": 2984,
-    "edges": 6391,
-    "communities": 205
+    "raw_edges": 7804,
+    "nodes": 3031,
+    "edges": 6312,
+    "communities": 199
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1439,
+    "excluded_dangling_edges": 1462,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 470,
-      "imports_from": 952,
+      "imports_from": 971,
+      "imports": 474,
       "calls": 17
     },
     "duplicate_pair_groups": 25,
@@ -2253,7 +2290,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "6be61df11dddab25a93278708e17c848c8d0cc8eca86d973876a2f9b565130cd",
+  "input_fingerprint": "1e03c42efd436da877a5f17ef9354d3caea905d04a7e490df0547fcfe6f2fc3f",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_recovery",
@@ -2614,12 +2651,12 @@
       ]
     }
   ],
-  "graph_sha256": "88b4303291f02181259001ba82c9b0ece36a2895ac5adbd40a78436a488c44f4",
+  "graph_sha256": "e0e8903f672cdcad0709e3d30840dd673d414f8ed97f6dfc9f8c75a17e7c5b29",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "17c93acecba3646699ba43a45c9a2f419b0c244f3919fcf2f9531de35586e7fb"
+  "query_sha256": "5e3218d136ca146fa200b5d385cffede47d4f66d23d510c46228b832fc034476"
 }
