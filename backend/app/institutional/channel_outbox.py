@@ -425,15 +425,12 @@ def reserve(c, settings, job):
     limit = setting(c, settings, "budgets")["document"]["daily_messages"]
     if limit <= 0:
         raise HTTPException(429, "outbound_budget_disabled")
+    day = c.execute("SELECT CONVERT(date,SYSUTCDATETIME())").fetchval()
     total = c.execute(
-        (
-            "SELECT ISNULL(SUM(Reserved+Committed),"
-            "0) FROM crm_channels2.QuotaBucket WHER"
-            "E InstitutionId=? AND DayUtc=CONVERT(d"
-            "ate,SYSUTCDATETIME()) AND Action='outb"
-            "ound'"
-        ),
+        "SELECT ISNULL(SUM(Reserved+Committed),0) FROM crm_channels2.QuotaBucket "
+        "WHERE InstitutionId=? AND DayUtc=? AND Action='outbound'",
         inst,
+        day,
     ).fetchval()
     if total >= limit:
         raise HTTPException(429, "outbound_budget_exhausted")
@@ -449,15 +446,11 @@ def reserve(c, settings, job):
     )
     if policy:
         own = c.execute(
-            (
-                "SELECT ISNULL(SUM(Reserved+Committed),"
-                "0) FROM crm_channels2.QuotaBucket WHER"
-                "E InstitutionId=? AND IntegrationId=? "
-                "AND DayUtc=CONVERT(date,SYSUTCDATETIME"
-                "()) AND Action='outbound'"
-            ),
+            "SELECT ISNULL(SUM(Reserved+Committed),0) FROM crm_channels2.QuotaBucket "
+            "WHERE InstitutionId=? AND IntegrationId=? AND DayUtc=? AND Action='outbound'",
             inst,
             job["IntegrationId"],
+            day,
         ).fetchval()
         if policy["DailyOutboundQuota"] <= 0 or own >= policy["DailyOutboundQuota"]:
             raise HTTPException(429, "tiktok_daily_outbound_quota")
@@ -469,66 +462,49 @@ def reserve(c, settings, job):
         c.native(
             """INSERT INTO rinovaplus_crm.crmcanalinstitucionalcuota
                   AS bucket (institutionid,integrationid,dayutc,action,reserved,committed,updatedat)
-               VALUES(%s,%s,(statement_timestamp() AT TIME ZONE 'UTC')::date,
-                      'outbound',1,0,statement_timestamp() AT TIME ZONE 'UTC')
+               VALUES(%s,%s,%s,'outbound',1,0,statement_timestamp() AT TIME ZONE 'UTC')
                ON CONFLICT (institutionid,integrationid,dayutc,action)
                DO UPDATE SET reserved=bucket.reserved+1,updatedat=excluded.updatedat""",
-            inst, job["IntegrationId"],
+            inst, job["IntegrationId"], day,
         )
     else:
-        increment_reservation(c, inst, job["IntegrationId"])
+        increment_reservation(c, inst, job["IntegrationId"], day)
     if prior:
-        # The reservation references the day's bucket. Across UTC midnight the
-        # new bucket must exist before moving a proven unsent reservation to it.
-        # Both writes remain in the dispatcher's transaction and roll back together.
-        restore(c, settings, prior)
+        # The child reservation can reference the new day only after its bucket exists.
+        restore(c, settings, prior, day)
         return identity
     c.execute(
-        (
-            "INSERT crm_channels2.QuotaReservation("
-            "InstitutionId,ReservationId,Integratio"
-            "nId,OperationId,DayUtc,Action,Units,St"
-            "atus,CreatedAt,UpdatedAt) VALUES(?,?,?"
-            ",?,CONVERT(date,SYSUTCDATETIME()),'out"
-            "bound',1,'reserved',SYSUTCDATETIME(),S"
-            "YSUTCDATETIME())"
-        ),
+        "INSERT crm_channels2.QuotaReservation(InstitutionId,ReservationId,IntegrationId,"
+        "OperationId,DayUtc,Action,Units,Status,CreatedAt,UpdatedAt) "
+        "VALUES(?,?,?,?,?,'outbound',1,'reserved',SYSUTCDATETIME(),SYSUTCDATETIME())",
         inst,
         identity,
         job["IntegrationId"],
         job["OperationId"],
+        day,
     )
     return identity
 
 
-def increment_reservation(c, institution, integration):
+def increment_reservation(c, institution, integration, day):
     c.execute(
-        (
-            "IF NOT EXISTS(SELECT 1 FROM crm_channe"
-            "ls2.QuotaBucket WHERE InstitutionId=? "
-            "AND IntegrationId=? AND DayUtc=CONVERT"
-            "(date,SYSUTCDATETIME()) AND Action='ou"
-            "tbound') INSERT crm_channels2.QuotaBuc"
-            "ket(InstitutionId,IntegrationId,DayUtc"
-            ",Action,Reserved,Committed,UpdatedAt) "
-            "VALUES(?,?,CONVERT(date,SYSUTCDATETIME"
-            "()),'outbound',0,0,SYSUTCDATETIME())"
-        ),
+        "IF NOT EXISTS(SELECT 1 FROM crm_channels2.QuotaBucket "
+        "WHERE InstitutionId=? AND IntegrationId=? AND DayUtc=? AND Action='outbound') "
+        "INSERT crm_channels2.QuotaBucket(InstitutionId,IntegrationId,DayUtc,Action,"
+        "Reserved,Committed,UpdatedAt) VALUES(?,?,?,'outbound',0,0,SYSUTCDATETIME())",
         institution,
         integration,
+        day,
         institution,
         integration,
+        day,
     )
     c.execute(
-        (
-            "UPDATE crm_channels2.QuotaBucket SET R"
-            "eserved=Reserved+1,UpdatedAt=SYSUTCDAT"
-            "ETIME() WHERE InstitutionId=? AND Inte"
-            "grationId=? AND DayUtc=CONVERT(date,SY"
-            "SUTCDATETIME()) AND Action='outbound'"
-        ),
+        "UPDATE crm_channels2.QuotaBucket SET Reserved=Reserved+1,UpdatedAt=SYSUTCDATETIME() "
+        "WHERE InstitutionId=? AND IntegrationId=? AND DayUtc=? AND Action='outbound'",
         institution,
         integration,
+        day,
     )
 
 
