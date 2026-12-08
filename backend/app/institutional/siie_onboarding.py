@@ -33,6 +33,7 @@ CHALLENGE = (
 )
 ACCEPTED = {"accepted", "sent", "delivered", "read"}
 WAITING = {"siie_automation_waiting_chat": "waiting_chat",
+           "siie_finance_verified_sender_required": "waiting_chat",
            "siie_automation_channel_window_closed": "waiting_message"}
 REVIEW_CODES = frozenset({
     "siie_automation_identity_required", "siie_automation_recipient_ambiguous",
@@ -92,6 +93,10 @@ def require_job_authority(c, settings, private):
     saved = require_policy(c, settings, private["environment"], private["policy_revision"])
     if private.get("initial_vouchers") and not saved["private"].get("initial_vouchers"):
         raise HTTPException(409, "siie_automation_policy_disabled")
+    if review := private.get("legacy_review"):
+        receipt = records.get(c, settings, "se", private["event_id"])
+        if not receipt or not reviewed_legacy_source(receipt, saved, private["environment"], review):
+            raise HTTPException(409, "siie_finance_registration_mismatch")
 
 
 def scoped_job(private):
@@ -106,7 +111,15 @@ def registration_job(settings, environment, event_id, event, initial_vouchers):
     return stable("event", db.institution(settings), environment["fingerprint"], db.uid(event_id))
 
 
-def enqueue(c, settings, event_id, *, adopt=False):
+def reviewed_legacy_source(receipt, saved, environment, review):
+    return bool(review and receipt["private"].get("received_environment") is None
+                and environment_name(environment) == "produccion"
+                and saved["private"].get("initial_vouchers")
+                and review["policy_revision"] == saved["revision"]
+                and receipt["private"].get("digest") == review["receipt_digest"])
+
+
+def enqueue(c, settings, event_id, *, adopt=False, legacy_review=None):
     """Local transaction only. No HTTP, message, grant or financial operation."""
     if not environments.configured():
         return None
@@ -124,7 +137,8 @@ def enqueue(c, settings, event_id, *, adopt=False):
         return None
     origin = receipt["private"].get("received_environment")
     initial_vouchers = bool(saved["private"].get("initial_vouchers"))
-    if origin != environment and not (adopt and origin is None and not initial_vouchers):
+    reviewed = adopt and reviewed_legacy_source(receipt, saved, environment, legacy_review)
+    if origin != environment and not (reviewed or adopt and origin is None and not initial_vouchers):
         raise HTTPException(409, "siie_automation_event_environment_mismatch")
     identity = registration_job(settings, environment, event_id, event, initial_vouchers)
     old = records.get(c, settings, "so", identity)
@@ -133,9 +147,11 @@ def enqueue(c, settings, event_id, *, adopt=False):
                     {"state": "pending", "environment_fingerprint": environment["fingerprint"], "event_id": db.uid(event_id)},
                     {"event_id": db.uid(event_id), "environment": environment,
                      "policy_revision": saved["revision"], "initial_vouchers": initial_vouchers,
-                     "outputs": {}, "attempts": 0})
+                     "outputs": {}, "attempts": 0,
+                     **({"legacy_review": legacy_review} if reviewed else {})})
     elif adopt and old["private"]["event_id"] == db.uid(event_id) and old["metadata"]["state"] == "review_required":
-        private = {**old["private"], "policy_revision": saved["revision"], "attempts": 0}
+        private = {**old["private"], "policy_revision": saved["revision"], "attempts": 0,
+                   **({"legacy_review": legacy_review} if reviewed else {})}
         if (old["metadata"].get("code") in {
                 "siie_automation_human_or_closed", "siie_automation_history_changed"}
                 and private.get("challenge_key") and not private.get("proof")
@@ -287,6 +303,22 @@ def recovery_receiver(c, settings, private):
     return event, sender
 
 
+def receipt_in_scope(c, settings, receipt, environment):
+    origin = receipt["private"].get("received_environment")
+    if origin is not None:
+        return origin == environment
+    event = receipt["private"]["event"]
+    if (environment_name(environment) != "produccion" or event.get("event_type") != "registration.created"
+            or not preicfes(event.get("programa", "")) or not event.get("idInscripcion")):
+        return False
+    saved = policy(c, settings, environment)
+    if not saved or not saved["private"].get("initial_vouchers"):
+        return False
+    job = records.get(c, settings, "so", registration_job(settings, environment, event["event_id"], event, True))
+    return bool(job and job["private"].get("event_id") == event["event_id"]
+                and reviewed_legacy_source(receipt, saved, environment, job["private"].get("legacy_review")))
+
+
 def receipt_for_route(c, settings, item, linked, environment):
     """One current registration by authenticated phone; no identity proof or grant.
 
@@ -319,7 +351,7 @@ def receipt_for_route(c, settings, item, linked, environment):
     receipt = records.get(c, settings, "se", event_id) if event_id else None
     event = receipt["private"].get("event", {}) if receipt else {}
     person = event.get("persona") or {}
-    if (not receipt or receipt["private"].get("received_environment") != environment
+    if (not receipt or not receipt_in_scope(c, settings, receipt, environment)
             or event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
             or not isinstance(person, dict) or phone(person.get("celular", "")) != number):
         return None
@@ -382,7 +414,7 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     event = receipt["private"]["event"]
     event_id = event["event_id"]
     if (event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
-            or receipt["private"].get("received_environment") != environment
+            or not receipt_in_scope(c, settings, receipt, environment)
             or not isinstance(event.get("documento"), str) or not event["documento"]
             or not isinstance(event.get("persona"), dict) or not isinstance(event["persona"].get("celular"), str)
             or declared and event["documento"].upper() != declared):
@@ -954,6 +986,32 @@ class Adopt(Strict):
     reviewed: bool
 
 
+def historic_receipt(c, settings, environment, event_id):
+    saved = require_policy(c, settings, environment)
+    value = records.get(c, settings, "se", event_id)
+    if (not value or value["private"].get("received_environment") is not None
+            or not saved["private"].get("initial_vouchers")):
+        return None, None
+    event = value["private"]["event"]
+    if (event["event_type"] != "registration.created" or not preicfes(event.get("programa", ""))
+            or not value["private"].get("digest") or not all(event.get(k) for k in finance.source.IDS)):
+        raise HTTPException(409, "siie_automation_registration_required")
+    return event, {"policy_revision": saved["revision"], "receipt_digest": value["private"]["digest"]}
+
+
+def corroborate_historic_receipt(event, environment):
+    from app.institutional.siie_webhook import phone
+
+    ids = {key: event[key] for key in finance.source.IDS}
+    result = finance.source.request("registration", ids, environment)["data"]
+    registered_phone = phone(event["persona"]["celular"])
+    if (not preicfes(result.get("programName", "")) or any(result.get(k) != v for k, v in ids.items())
+            or result["documento"].upper() != event["documento"].upper()
+            or not re.fullmatch(r"\+[1-9][0-9]{7,14}", registered_phone)
+            or phone(result["celular"]) != registered_phone):
+        raise HTTPException(409, "siie_finance_registration_mismatch")
+
+
 class CaseReview(Adopt):
     conversation_id: str
     registration_id: int = Field(ge=1, le=2147483647)
@@ -1125,13 +1183,20 @@ def install(app, settings):
         if not body.reviewed:
             raise HTTPException(422, "siie_review_required")
         environments.require(body.environment)
+        event_id = db.uid(body.event_id)
+        with transaction(settings, permission="settings.webhooks.write") as c:
+            authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            event, legacy_review = historic_receipt(c, settings, body.environment, event_id)
+        if event:
+            corroborate_historic_receipt(event, body.environment)
         with transaction(settings, True, permission="settings.webhooks.write") as c:
             actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
             require_policy(c, settings, body.environment)
-            identity = enqueue(c, settings, db.uid(body.event_id), adopt=True)
+            identity = enqueue(c, settings, event_id, adopt=True, legacy_review=legacy_review)
             if not identity:
                 raise HTTPException(409, "siie_automation_registration_required")
-            db.audit(c, settings, actor["UserId"], "siie.automation.adopt", identity)
+            db.audit(c, settings, actor["UserId"], "siie.automation.adopt", identity,
+                     **({"reason": "production_receipt_corroborated"} if legacy_review else {}))
             return {"id": identity, "state": records.get(c, settings, "so", identity)["metadata"]["state"]}
 
     @app.get(prefix + "/events")

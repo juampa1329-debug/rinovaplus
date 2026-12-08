@@ -193,10 +193,25 @@ def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepar
     ("review_required", "siie_automation_recipient_ambiguous"),
     ("review_required", "siie_automation_channel_window_closed"),
 ])
-def test_first_message_resumes_same_unstarted_webhook_without_magic_words(recovery_case, monkeypatch, state, code):
+@pytest.mark.parametrize("legacy_reviewed", [False, True])
+def test_first_message_resumes_same_unstarted_webhook_without_magic_words(
+    recovery_case, monkeypatch, state, code, legacy_reviewed,
+):
     p = recovery_case
     p.incoming["Body"] = "Ya terminé el formulario"
-    identity = intake.enqueue(None, p.settings, p.event)
+    review = None
+    if legacy_reviewed:
+        monkeypatch.setenv("SIIE_BASE_URL", "https://siie.example.test/SIIEWEBPLUS/")
+        p.environment = intake.environments.current().document()
+        p.values[("sp", intake.policy_id(p.environment))] = {"revision": 2, "private": {
+            "enabled": True, "environment": p.environment, "initial_vouchers": True,
+        }}
+        source = p.values[("se", p.event)]["private"]
+        source["event"]["idInscripcion"] = 123
+        source.pop("received_environment")
+        source["digest"] = "a" * 64
+        review = {"policy_revision": 2, "receipt_digest": source["digest"]}
+    identity = intake.enqueue(None, p.settings, p.event, adopt=legacy_reviewed, legacy_review=review)
     job = p.values[("so", identity)]
     job["metadata"].update(state=state, **({"code": code} if code else {}))
     before_receipt = deepcopy(p.values[("se", p.event)])
@@ -839,6 +854,59 @@ def test_policy_save_uses_real_audit_contract(memory, monkeypatch, enabled):
     audit = [params for sql, params in writes if "crm_access.Audit" in sql]
     assert len(audit) == 1 and audit[0][2] == "siie.automation.policy"
     assert json.loads(audit[0][-1]) == {"reason": "enabled" if enabled else "disabled"}
+
+
+def test_reviewed_historic_production_receipt_preserves_provenance_and_deduplicates(memory, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    p = memory
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siie.example.test/SIIEWEBPLUS/")
+    environment = intake.environments.current().document()
+    p.values[("sp", intake.policy_id(environment))] = {"revision": 2, "metadata": {}, "private": {
+        "enabled": True, "environment": environment, "initial_vouchers": True,
+    }}
+    receipt = p.values[("se", p.event)]
+    ids = dict(zip(intake.finance.source.IDS, (19, 29, 39, 49)))
+    event = {**receipt["private"]["event"], **ids, "event_id": p.event, "documento": "123456789",
+             "persona": {"celular": "3000000000"}}
+    receipt["private"] = {"event": event, "digest": "a" * 64}
+    upstream = {**ids, "programName": "PRE-ICFES", "documento": event["documento"], "celular": "+573000000001"}
+    calls = []
+
+    def request(kind, args, selected_environment):
+        calls.append((kind, args, selected_environment))
+        assert kind == "registration"
+        return {"data": upstream}
+
+    monkeypatch.setattr(intake.finance.source, "request", request)
+    monkeypatch.setattr(intake, "transaction", lambda *a, **kw: nullcontext(None))
+    monkeypatch.setattr(intake, "authorize", lambda *a, **kw: {"UserId": str(uuid4())})
+    monkeypatch.setattr(intake.db, "audit", lambda *a, **kw: None)
+    app = FastAPI()
+    intake.finance.install(app, p.settings)
+    client = TestClient(app)
+    path = intake.finance.PREFIX + "/automation/events"
+    body = {"event_id": p.event, "environment": environment, "reviewed": True}
+    assert not intake.receipt_in_scope(None, p.settings, receipt, environment)
+    assert client.post(path, json=body).status_code == 409
+    assert not any(k == "so" for k, _ in p.values)
+    upstream["celular"] = "3000000000"
+    first = client.post(path, json=body)
+    assert first.status_code == 200
+    assert client.post(path, json=body).json() == first.json()
+    assert calls == [("registration", ids, environment)] * 3
+    assert "received_environment" not in receipt["private"]
+    assert intake.receipt_in_scope(None, p.settings, receipt, environment)
+    job = p.values[("so", first.json()["id"])]
+    assert job["private"]["outputs"] == {}
+    assert not job["private"].get("proof")
+    assert not any(k in {"sf", "sx"} for k, _ in p.values)
+    intake.require_job_authority(None, p.settings, job["private"])
+    receipt["private"]["digest"] = "b" * 64
+    assert not intake.receipt_in_scope(None, p.settings, receipt, environment)
+    with pytest.raises(HTTPException, match="siie_finance_registration_mismatch"):
+        intake.require_job_authority(None, p.settings, job["private"])
 
 
 def test_all_literal_sql_added_by_preparation_parses_in_postgres():
