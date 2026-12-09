@@ -6,6 +6,7 @@ bindings; the existing dispatcher rechecks its durable authority on every send.
 """
 
 import json
+import re
 import time
 from datetime import timedelta
 from uuid import UUID, uuid5
@@ -210,6 +211,7 @@ def link_review(c, s, ref, body, actor, source):
         person_ref=pid,
         source=source,
         program_id=program["program_id"] if program else 0,
+        crm_program_name=program["name"] if program else "",
         permission_reviewed_at=db.utc(now()),
         reviewed_by=actor["UserId"],
     )
@@ -571,11 +573,24 @@ def source_applicant(data):
 
 
 def matched_program(c, s, source):
-    matches = [
-        v
-        for v in programs(c, s)
-        if normalize(v["name"]) == normalize(source["program"])
-    ]
+    def equivalent(left, right):
+        a, b = normalize(left), normalize(right)
+        if a == b:
+            return True
+        # Native forms offer G1/G2/G3 separately; the CRM has one PRE-ICFES
+        # program. A masterclass mentioning an area is never its full course.
+        if re.match(r"^pre[ -]*icfes\b", a) and re.match(r"^pre[ -]*icfes\b", b):
+            return True
+        words_a, words_b = re.findall(r"[a-z0-9]+", a), re.findall(r"[a-z0-9]+", b)
+        if words_a in (["barismo"], ["bartender"]) and words_b == [
+            "barismo",
+            "y",
+            "bartender",
+        ]:
+            return True
+        return [v for v in words_a if v != "y"] == [v for v in words_b if v != "y"]
+
+    matches = [v for v in programs(c, s) if equivalent(source["program"], v["name"])]
     if len(matches) > 1 and source.get("schedule"):
         matches = [
             v
@@ -722,6 +737,7 @@ def project(c, s, ref, link, source):
         person_ref=pid,
         source=source,
         program_id=program["program_id"] if program else 0,
+        crm_program_name=program["name"] if program else "",
     )
     records.put(
         c,
@@ -768,8 +784,9 @@ def prepare_reply(c, s, ref, link, saved):
     ].get("0")
     if not fid:
         raise HTTPException(409, "siie_applicant_program_template_required")
+    response_program = normalize(p.get("crm_program_name") or p["source"]["program"])
     program_hash = db.bound_hash(
-        s, normalize(p["source"]["program"]), VERSION + ":initial-program"
+        s, response_program, VERSION + ":initial-program"
     ).hex()
     group = members(c, contact)
     if len(group) > 1000:
@@ -813,7 +830,7 @@ def prepare_reply(c, s, ref, link, saved):
         raise HTTPException(409, "prospect_revoked_consent_review_required")
     # One initial journey per canonical person/program, independent of event ID,
     # applicant ID, form or policy version. Never renew expired historic grants.
-    key = identity(s, "initial", contact, normalize(p["source"]["program"]))
+    key = identity(s, "initial", contact, response_program)
     existing = db.one(
         c,
         "SELECT EnrollmentId FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND EntryKey=?",

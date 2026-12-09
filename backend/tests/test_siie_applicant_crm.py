@@ -566,3 +566,64 @@ def test_changed_form_phone_cannot_send_to_the_old_crm_destination(settings, loc
         database.execute("SELECT Phone FROM crm.Contact").fetchone()[0]
         == "+573000000001"
     )
+
+
+@pytest.mark.parametrize(
+    "native,expected",
+    [
+        ("PRE ICFES SABADO G1", 27),
+        ("PRE-ICFES SABADO G2", 27),
+        ("BARISMO", 24),
+        ("BARTENDER", 24),
+        ("ADUANAS, PROCESOS LOGISTICOS Y AUTOMATIZACION", 26),
+        ("MASTERCLASS BARISMO", None),
+        ("MASTERCLASS PRE ICFES", None),
+    ],
+)
+def test_native_program_names_resolve_without_confusing_masterclasses(
+    settings, local, native, expected
+):
+    _, c, _, _, catalog = local
+    catalog[:] = [
+        {
+            "program_id": 27,
+            "name": "PRE-ICFES CBN · Alta Competencia",
+            "schedule": "Sábados",
+        },
+        {
+            "program_id": 24,
+            "name": "BARISMO Y BARTENDER",
+            "schedule": "DIURNA Y NOCTURNA",
+        },
+        {
+            "program_id": 26,
+            "name": "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN",
+            "schedule": "NOCTURNA",
+        },
+    ]
+    value = crm.matched_program(c, settings, {"program": native, "schedule": ""})
+    assert (value["program_id"] if value else None) == expected
+
+
+def test_two_native_barismo_bartender_forms_share_one_combined_welcome(settings, local):
+    database, c, source, approved, catalog = local
+    catalog[:] = [
+        {"program_id": 24, "name": "BARISMO Y BARTENDER", "schedule": "DIURNA"}
+    ]
+    for i, label in enumerate(["BARISMO", "BARTENDER"], 1):
+        ref, link = save(
+            c, settings, incoming(i, Id_DocAspirante="SYNTHETIC1", Celular="3000000001")
+        )
+        crm.project(c, settings, ref, link, {**source, "program": label})
+        crm.prepare_reply(
+            c, settings, ref, records.get(c, settings, "al", ref), approved
+        )
+    assert database.execute("SELECT COUNT(*) FROM crm.Contact").fetchone()[0] == 1
+    assert (
+        database.execute("SELECT COUNT(*) FROM crm_campaign8.Enrollment").fetchone()[0]
+        == 1
+    )
+    assert (
+        database.execute("SELECT Interests FROM crm.Contact").fetchone()[0]
+        == "BARISMO | BARTENDER"
+    )
