@@ -528,7 +528,8 @@ def test_handoff_notice_checks_the_new_human_epoch_and_whether_staff_replied(mon
     context = {"Body": "Necesito la ayuda de un asesor", "Epoch": 10}
 
     def read(_c, sql, *params):
-        assert params[1:] == (integration, identity, conversation, incoming, "human", notice)
+        assert params[1:] == (integration, identity, conversation, incoming, notice)
+        assert "v.ControlMode='human'" in sql
         assert "other.Direction='outgoing'" in sql and "other.Sequence>m.Sequence" in sql
         assert "m.CreatedAt>=DATEADD(hour,-24" in sql
         parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))

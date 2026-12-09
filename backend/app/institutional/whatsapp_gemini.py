@@ -206,7 +206,8 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         "WHERE historicalSource.InstitutionId=i.InstitutionId AND historicalSource.IntegrationId=i.IntegrationId "
         "AND historicalSource.MessageId=m.MessageId "
         "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out')) "
-        "AND v.ControlMode=? AND v.State<>'closed' "
+        + ("AND v.ControlMode='human' " if handoff_notice else "AND v.ControlMode='ai' ")
+        + "AND v.State<>'closed' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
         "AND NOT EXISTS(SELECT 1 FROM crm.Message other "
         "WHERE other.ConversationId=v.ConversationId "
@@ -229,7 +230,6 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         data["identity"],
         data["conversation"],
         data["incoming"],
-        "human" if handoff_notice else "ai",
         *reply_ids,
     )
     if not context or context["Epoch"] != data.get("epoch", 0) + bool(handoff_notice):
