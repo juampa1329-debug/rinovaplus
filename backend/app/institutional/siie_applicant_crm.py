@@ -24,6 +24,12 @@ from app.institutional.store import transaction
 
 VERSION = "siie-applicant-intake-v1"
 PATH = "/api/institution/siie-registration/applicant-webhook/automation"
+GENERAL_TEMPLATES = frozenset(
+    {
+        "cbn_informacion_programas_20261117",
+        "cbn_orientacion_varios_intereses_juan_pablo_v1",
+    }
+)
 
 
 def identity(s, *parts):
@@ -91,7 +97,7 @@ def preset_source(c, s, key):
 
     if key.startswith("template:"):
         template = latest(c, s, str(UUID(key.removeprefix("template:"))))
-        if template["Name"] != "cbn_informacion_programas_20261117":
+        if template["Name"] not in GENERAL_TEMPLATES:
             raise HTTPException(409, "siie_applicant_binding_changed")
         return {
             "IntegrationId": template["IntegrationId"],
@@ -176,7 +182,7 @@ def presets(c, s):
 
     for t in catalog(c, s):
         if (
-            t["Name"] == "cbn_informacion_programas_20261117"
+            t["Name"] in GENERAL_TEMPLATES
             and t["ProviderStatus"] == "APPROVED"
             and not t["Paused"]
             and t["Origin"] == "provider"
