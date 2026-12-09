@@ -152,6 +152,11 @@ def link_review(c, s, ref, body, actor, source):
     ):
         raise HTTPException(409, "siie_applicant_person_binding_conflict")
     current = read_contact(c, contact)
+    supplied_phone = phone(link["private"]["data"].get("Celular") or "") or phone(
+        link["private"]["data"].get("Telefono") or ""
+    )
+    if not supplied_phone or phone(current["phone"]) != supplied_phone:
+        raise HTTPException(409, "siie_applicant_source_phone_changed")
     classification = records.get(c, s, "sg", contact)
     identification = (
         classification["private"].get("identification", {}) if classification else {}
@@ -744,6 +749,18 @@ def prepare_reply(c, s, ref, link, saved):
     if p.get("reply_enrollment"):
         return
     contact = primary(c, p["contact_id"])
+    native_phone = phone(p["data"].get("Celular") or "") or phone(
+        p["data"].get("Telefono") or ""
+    )
+    current_phone = db.one(
+        c, "SELECT Phone FROM crm.Contact WHERE ContactId=?", contact
+    )
+    if (
+        not native_phone
+        or not current_phone
+        or phone(current_phone["Phone"]) != native_phone
+    ):
+        raise HTTPException(409, "siie_applicant_source_phone_changed")
     if blocked(c, s, contact):
         raise HTTPException(409, "contact_opted_out")
     fid = saved["private"]["flows"].get(str(p.get("program_id"))) or saved["private"][

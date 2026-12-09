@@ -539,3 +539,25 @@ def test_confirmed_link_reuses_contact_without_overwriting_name_or_repeating_rep
     stale = body.model_copy(update={"operation_id": uuid4()})
     with pytest.raises(HTTPException, match="revision_conflict"):
         crm.link_review(c, settings, ref2, stale, {"UserId": str(uuid4())}, source)
+
+
+def test_changed_form_phone_cannot_send_to_the_old_crm_destination(settings, local):
+    database, c, source, approved, _ = local
+    ref, link = save(c, settings, incoming())
+    crm.project(c, settings, ref, link, source)
+    second, other = save(
+        c, settings, incoming(2, Id_DocAspirante="SYNTHETIC1", Celular="3000000002")
+    )
+    crm.project(c, settings, second, other, source)
+    with pytest.raises(HTTPException, match="siie_applicant_source_phone_changed"):
+        crm.prepare_reply(
+            c, settings, second, records.get(c, settings, "al", second), approved
+        )
+    assert (
+        database.execute("SELECT COUNT(*) FROM crm_campaign8.Enrollment").fetchone()[0]
+        == 0
+    )
+    assert (
+        database.execute("SELECT Phone FROM crm.Contact").fetchone()[0]
+        == "+573000000001"
+    )
