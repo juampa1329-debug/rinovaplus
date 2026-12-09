@@ -227,8 +227,13 @@ details.human_control_changed = [
 ];
 details.gemini_handoff = [
   "La IA derivó la consulta a atención humana",
-  "Este turno no envió una respuesta al contacto. En ese momento la conversación pasó a Humano; la derivación por sí sola no acredita una respuesta posterior.",
+  "La conversación pasó a Humano. Consulta los recibos del hilo para saber si el contacto recibió un aviso o una respuesta.",
   "Revisa el último mensaje y responde desde el Inbox. Consulta las tareas del CRM; no repitas mensajes ya entregados.",
+];
+details.gemini_whatsapp_handoff_obsolete = [
+  "El aviso de derivación ya no corresponde",
+  "La atención humana ya avanzó, cambió el control del chat o se cerró la ventana de respuesta.",
+  "Consulta el hilo para ver el estado actual.",
 ];
 details.gemini_whatsapp_previous_part_not_sent = [
   "Se detuvo el resto de la respuesta",

@@ -46,7 +46,9 @@ def candidates(c, s, conversation=None, *, service=False, message_ids=()):
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
         + ("" if service else "AND m.Body='Hablar con Juan Pablo' ")
         +
-        "AND NOT EXISTS(SELECT 1 FROM crm.Message newer WHERE newer.ConversationId=m.ConversationId AND newer.Sequence>m.Sequence) "
+        "AND NOT EXISTS(SELECT 1 FROM crm.Message newer WHERE newer.ConversationId=m.ConversationId AND newer.Sequence>m.Sequence "
+        "AND (newer.Direction<>'outgoing' OR LOWER(CONVERT(varchar(36),newer.MessageId))<>"
+        "COALESCE(JSON_VALUE(op.ResultMetadata,'$.handoff_notice'),''))) "
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ProviderOperation newer WHERE newer.InstitutionId=r.InstitutionId "
         "AND newer.OperationId<>op.OperationId AND JSON_VALUE(newer.ResultMetadata,'$.incoming')=LOWER(CONVERT(varchar(36),m.MessageId))) "
         + ("AND m.ConversationId=? " if conversation else "")
