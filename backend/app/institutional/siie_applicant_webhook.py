@@ -300,5 +300,15 @@ def install(app, settings):
             return {
                 **link["metadata"],
                 **link["private"],
+                "revision": link["revision"],
+                "candidates": [
+                    {"contact_id": str(v["ContactId"]), "name": v["Name"]}
+                    for v in siie_applicant_crm.candidates(
+                        c, settings, link["private"]["data"]
+                    )
+                ]
+                if link["metadata"].get("code")
+                == "siie_applicant_existing_contact_review"
+                else [],
                 "data": without_empty_values(link["private"]["data"]),
             }

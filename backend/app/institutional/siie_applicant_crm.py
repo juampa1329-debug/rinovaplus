@@ -86,6 +86,162 @@ class Configuration(Command):
     bindings: list[Binding] = Field(default_factory=list, max_length=100)
 
 
+class LinkReview(Command):
+    contact_id: str
+    reviewed: bool = False
+
+
+def candidates(c, s, data):
+    number = phone(data.get("Celular") or "") or phone(data.get("Telefono") or "")
+    if not number:
+        return []
+    return db.rows(
+        c,
+        "SELECT TOP(6) p.ContactId,p.Name FROM crm.Contact p WHERE "
+        "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(p.Phone COLLATE Latin1_General_100_BIN2,"
+        "'+',''),' ',''),'-',''),'(',''),')','') IN(?,?) OR EXISTS(SELECT 1 FROM "
+        "crm_channels2.ExternalIdentity x WHERE x.ContactId=p.ContactId AND "
+        "x.InstitutionId=? AND x.ExternalId=?)",
+        number[1:],
+        number[3:],
+        db.institution(s),
+        number[1:],
+    )
+
+
+def link_review(c, s, ref, body, actor, source):
+    from app.institutional.workspace import primary, read_contact
+    from app.modules.crm_configuration.application.service import (
+        read_configuration,
+        validate_contact,
+    )
+    from app.institutional.siie_classification import mark
+    from app.sql_workspace import Contact
+
+    if not body.reviewed:
+        raise HTTPException(422, "siie_applicant_identity_review_required")
+    digest, replay = db.replay(
+        c,
+        s,
+        actor["UserId"],
+        str(body.operation_id),
+        "siie.applicant_intake.link",
+        ref,
+        body.model_dump(mode="json"),
+    )
+    if replay:
+        return replay
+    saved = approved_policy(c, s)
+    link = records.get(c, s, "al", ref)
+    if not link or link["revision"] != body.revision:
+        raise HTTPException(409, "revision_conflict")
+    contact = primary(c, db.uid(body.contact_id))
+    if contact not in {
+        primary(c, str(v["ContactId"]))
+        for v in candidates(c, s, link["private"]["data"])
+    }:
+        raise HTTPException(409, "siie_applicant_candidate_changed")
+    p = dict(link["private"])
+    pid = person_id(s, p["data"])
+    old = records.get(c, s, "ap", pid)
+    if (
+        old
+        and primary(c, old["private"]["contact_id"]) != contact
+        or p.get("contact_id")
+        and primary(c, p["contact_id"]) != contact
+    ):
+        raise HTTPException(409, "siie_applicant_person_binding_conflict")
+    current = read_contact(c, contact)
+    classification = records.get(c, s, "sg", contact)
+    identification = (
+        classification["private"].get("identification", {}) if classification else {}
+    )
+    if (
+        identification.get("number_status") == "matched_siie"
+        and identification.get("number") != p["data"]["Id_DocAspirante"]
+    ):
+        raise HTTPException(409, "siie_applicant_document_binding_conflict")
+    custom = dict(current["customValues"])
+    values = [
+        v.strip()
+        for v in custom.get("pre_programas", current["interests"]).split("|")
+        if v.strip()
+    ]
+    if normalize(source["program"]) not in {normalize(v) for v in values}:
+        values.append(source["program"])
+    combined = " | ".join(values)
+    if len(combined) > 300:
+        raise HTTPException(409, "siie_applicant_interests_review_required")
+    config, _ = read_configuration(c, foundation=True)
+    active = {v.key for v in config.fields if v.active}
+    additions = {
+        "pre_programas": combined,
+        "pre_import_ref": custom.get("pre_import_ref") or "SIIE-" + UUID(pid).hex,
+        "pre_canal": custom.get("pre_canal") or "SIIE",
+        "pre_origen": custom.get("pre_origen") or "SIIE · Formulario · Webhook",
+    }
+    custom.update({k: v for k, v in additions.items() if k in active})
+    proposed = Contact(
+        **{
+            **current,
+            "type": current["type"] or "Preinscrito",
+            "interests": combined,
+            "customValues": custom,
+        }
+    )
+    validate_contact(c, proposed, current, foundation=True)
+    c.execute(
+        "UPDATE crm.Contact SET Type=?,Interests=?,CustomValues=? WHERE ContactId=?",
+        proposed.type,
+        combined,
+        json.dumps(custom, ensure_ascii=False),
+        contact,
+    )
+    if not old:
+        records.put(c, s, "ap", pid, {}, {"contact_id": contact})
+    program = matched_program(c, s, source)
+    p.update(
+        contact_id=contact,
+        person_ref=pid,
+        source=source,
+        program_id=program["program_id"] if program else 0,
+        permission_reviewed_at=db.utc(now()),
+        reviewed_by=actor["UserId"],
+    )
+    mark(c, s, contact, False, link["metadata"]["event_id"])
+    meta = {k: v for k, v in link["metadata"].items() if k not in {"code", "retry_at"}}
+    records.put(
+        c,
+        s,
+        "al",
+        ref,
+        {**meta, "crm_state": "linked", "intake_state": "pending"},
+        p,
+        link,
+    )
+    c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
+    result = {"linked": True, "contact_id": contact}
+    db.record_operation(
+        c,
+        s,
+        actor["UserId"],
+        str(body.operation_id),
+        "siie.applicant_intake.link",
+        ref,
+        digest,
+        result,
+    )
+    db.audit(
+        c,
+        s,
+        actor["UserId"],
+        "siie.applicant_intake.linked",
+        ref,
+        policy_revision=saved["revision"],
+    )
+    return result
+
+
 def programs(c, s):
     from app.institutional.agent_catalog import Catalog
 
@@ -582,11 +738,12 @@ def prepare_reply(c, s, ref, link, saved):
     from app.institutional.broadcasts import consent
     from app.institutional.campaign_runtime import enroll
     from app.institutional.contact_preference import blocked
+    from app.institutional.workspace import members, primary
 
     p = dict(link["private"])
     if p.get("reply_enrollment"):
         return
-    contact = p["contact_id"]
+    contact = primary(c, p["contact_id"])
     if blocked(c, s, contact):
         raise HTTPException(409, "contact_opted_out")
     fid = saved["private"]["flows"].get(str(p.get("program_id"))) or saved["private"][
@@ -594,6 +751,43 @@ def prepare_reply(c, s, ref, link, saved):
     ].get("0")
     if not fid:
         raise HTTPException(409, "siie_applicant_program_template_required")
+    program_hash = db.bound_hash(
+        s, normalize(p["source"]["program"]), VERSION + ":initial-program"
+    ).hex()
+    group = members(c, contact)
+    if len(group) > 1000:
+        raise HTTPException(409, "siie_applicant_identity_scope_review")
+    prior_receipt = db.one(
+        c,
+        "SELECT TOP(1) Section FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE 'al:%' "
+        "AND JSON_VALUE(Document,'$.metadata.reply_program_hash')=? AND "
+        "JSON_VALUE(Document,'$.metadata.reply_state')='enrolled' AND "
+        "JSON_VALUE(Document,'$.metadata.reply_contact') IN("
+        + ",".join("?" for _ in group)
+        + ")",
+        db.institution(s),
+        program_hash,
+        *group,
+    )
+    if prior_receipt:
+        previous_link = records.get(c, s, "al", str(UUID(prior_receipt["Section"][3:])))
+        p["reply_enrollment"] = previous_link["private"]["reply_enrollment"]
+        records.put(
+            c,
+            s,
+            "al",
+            ref,
+            {
+                **link["metadata"],
+                "intake_state": "completed",
+                "reply_state": "enrolled",
+                "reply_contact": contact,
+                "reply_program_hash": program_hash,
+            },
+            p,
+            link,
+        )
+        return
     flow = campaigns.get(c, s, fid)
     doc = json.loads(flow["Document"])
     iid = route(c, s, doc["integration_id"], contact, "all")
@@ -602,7 +796,7 @@ def prepare_reply(c, s, ref, link, saved):
         raise HTTPException(409, "prospect_revoked_consent_review_required")
     # One initial journey per canonical person/program, independent of event ID,
     # applicant ID, form or policy version. Never renew expired historic grants.
-    key = identity(s, "initial", p["person_ref"], normalize(p["source"]["program"]))
+    key = identity(s, "initial", contact, normalize(p["source"]["program"]))
     existing = db.one(
         c,
         "SELECT EnrollmentId FROM crm_campaign8.Enrollment WHERE InstitutionId=? AND EntryKey=?",
@@ -644,7 +838,13 @@ def prepare_reply(c, s, ref, link, saved):
         s,
         "al",
         ref,
-        {**link["metadata"], "intake_state": "completed", "reply_state": "enrolled"},
+        {
+            **link["metadata"],
+            "intake_state": "completed",
+            "reply_state": "enrolled",
+            "reply_contact": contact,
+            "reply_program_hash": program_hash,
+        },
         p,
         link,
     )
@@ -753,3 +953,28 @@ def install(app, settings):
             for permission in ("crm.write", "inbox.write", "campaigns.manage"):
                 authorize(c, settings, auth, permission)
             return configure(c, settings, body, actor)
+
+    @app.post(
+        "/api/institution/siie-registration/applicant-webhook/{applicant_id}/link"
+    )
+    def link_existing(applicant_id: int, body: LinkReview):
+        from app.institutional.siie_applicant_webhook import (
+            applicant_ref,
+            active_environment,
+        )
+
+        if active_environment() != "production" or not 1 <= applicant_id <= 2147483647:
+            raise HTTPException(404, "siie_applicant_webhook_record_not_found")
+        ref = applicant_ref(settings, applicant_id, "production")
+        with transaction(settings, permission="crm.write") as c:
+            authorize(c, settings, request_authority.get(), "crm.write", recent=True)
+            old = records.get(c, settings, "al", ref)
+            if not old:
+                raise HTTPException(404, "siie_applicant_webhook_record_not_found")
+            data = old["private"]["data"]
+        source = source_applicant(data)
+        with transaction(settings, True, permission="crm.write") as c:
+            actor = authorize(
+                c, settings, request_authority.get(), "crm.write", recent=True
+            )
+            return link_review(c, settings, ref, body, actor, source)

@@ -96,17 +96,23 @@ def local(settings, projection_db, monkeypatch):
     monkeypatch.setattr(crm, "source_applicant", lambda *a: dict(source))
 
     def read_contact(c, contact):
-        row = db.one(
-            c,
-            "SELECT Name,Interests,CustomValues FROM crm.Contact WHERE ContactId=?",
-            contact,
-        )
+        row = db.one(c, "SELECT * FROM crm.Contact WHERE ContactId=?", contact)
         if not row:
             raise HTTPException(404, "client_not_found")
         custom = json.loads(row["CustomValues"])
         if custom.get("_rinovaDeleted"):
             raise HTTPException(410, "contact_deleted")
         return {
+            "id": contact,
+            "phone": row["Phone"],
+            "city": row["City"],
+            "programId": row["ProgramId"],
+            "program": row["Program"],
+            "schedule": row["Schedule"],
+            "stage": row["Stage"],
+            "tags": row["Tags"],
+            "notes": row["Notes"],
+            "type": row["Type"],
             "name": row["Name"],
             "interests": row["Interests"],
             "customValues": custom,
@@ -134,12 +140,13 @@ def local(settings, projection_db, monkeypatch):
 
     monkeypatch.setattr(campaign_runtime, "enroll", enroll)
     approved = {
+        "revision": 1,
         "private": {
             "enabled": True,
             "flows": {"1": flow["RecordId"], "0": flow["RecordId"]},
             "evidence": "Declaración sintética del permiso de formulario",
             "actor": {"ActorId": str(uuid4())},
-        }
+        },
     }
     monkeypatch.setattr(crm, "approved_policy", lambda *a: approved)
 
@@ -491,3 +498,44 @@ def test_general_template_uses_form_interests_without_changing_primary_program()
     assert result["variables"]["body.2"]["value"] == "MASTERCLASS SINTETICA"
     assert doc["steps"][0]["variables"]["body.2"]["source"] == "program"
     assert person["Program"] == "PROGRAMA PRINCIPAL"
+
+
+def test_confirmed_link_reuses_contact_without_overwriting_name_or_repeating_reply(
+    settings, local, monkeypatch
+):
+    from app.institutional import db
+
+    database, c, source, approved, _ = local
+    ref, link = save(c, settings, incoming())
+    contact = crm.project(c, settings, ref, link, source)
+    crm.prepare_reply(c, settings, ref, records.get(c, settings, "al", ref), approved)
+    database.execute("UPDATE crm.Contact SET Name='NOMBRE HUMANO REVISADO'")
+    ref2, link2 = save(c, settings, incoming(2, Celular="3000000001"))
+    monkeypatch.setattr(db, "replay", lambda *a: ("digest", None))
+    monkeypatch.setattr(db, "record_operation", lambda *a: None)
+    body = crm.LinkReview(
+        operation_id=str(uuid4()),
+        revision=link2["revision"],
+        reason="Identidad confirmada por el titular",
+        contact_id=contact,
+        reviewed=True,
+    )
+    assert (
+        crm.link_review(c, settings, ref2, body, {"UserId": str(uuid4())}, source)[
+            "contact_id"
+        ]
+        == contact
+    )
+    crm.prepare_reply(c, settings, ref2, records.get(c, settings, "al", ref2), approved)
+    assert database.execute("SELECT COUNT(*) FROM crm.Contact").fetchone()[0] == 1
+    assert (
+        database.execute("SELECT COUNT(*) FROM crm_campaign8.Enrollment").fetchone()[0]
+        == 1
+    )
+    assert (
+        database.execute("SELECT Name FROM crm.Contact").fetchone()[0]
+        == "NOMBRE HUMANO REVISADO"
+    )
+    stale = body.model_copy(update={"operation_id": uuid4()})
+    with pytest.raises(HTTPException, match="revision_conflict"):
+        crm.link_review(c, settings, ref2, stale, {"UserId": str(uuid4())}, source)
