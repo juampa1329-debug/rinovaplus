@@ -50,7 +50,10 @@ export function SiieApplicantAutomation() {
         ]),
       ),
     );
-    setAccount(value.accounts[0]?.id || "");
+    const savedAccount = value.presets.find(
+      (preset) => preset.id === value.bindings[0]?.campaign_id,
+    )?.integration_id;
+    setAccount(savedAccount || value.accounts[0]?.id || "");
     setReviewed(false);
   };
   const save = async (enabled: boolean) => {

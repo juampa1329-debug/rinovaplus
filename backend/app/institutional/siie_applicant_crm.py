@@ -242,7 +242,7 @@ def link_review(c, s, ref, body, actor, source):
         actor["UserId"],
         "siie.applicant_intake.linked",
         ref,
-        policy_revision=saved["revision"],
+        revision=saved["revision"],
     )
     return result
 

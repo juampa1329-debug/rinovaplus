@@ -123,3 +123,22 @@ it("does not expose activation without all four permissions", () => {
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
   expect(mock.call).not.toHaveBeenCalled();
 });
+
+it("shows the saved sending account when another account sorts first", async () => {
+  mock.call.mockResolvedValue({
+    ...policy,
+    enabled: true,
+    accounts: [{ id: "other", name: "Otra cuenta" }, ...policy.accounts],
+    bindings: [{ program_id: 1, campaign_id: "preset" }],
+  });
+  render(<SiieApplicantAutomation />);
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Configurar fichas y respuesta automática",
+    }),
+  );
+  await screen.findByText("Proceso automático activo.");
+  expect(
+    screen.getByRole("combobox", { name: /Cuenta para responder/ }),
+  ).toHaveValue("account");
+});

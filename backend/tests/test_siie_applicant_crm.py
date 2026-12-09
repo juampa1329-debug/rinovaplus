@@ -11,6 +11,7 @@ from fastapi import HTTPException
 
 from app.institutional import siie_applicant_crm as crm
 from app.institutional import siie_records as records
+from app.institutional.db import audit as audit_contract
 import test_siie_registration as fixtures
 
 settings = fixtures.settings
@@ -513,6 +514,10 @@ def test_confirmed_link_reuses_contact_without_overwriting_name_or_repeating_rep
     ref2, link2 = save(c, settings, incoming(2, Celular="3000000001"))
     monkeypatch.setattr(db, "replay", lambda *a: ("digest", None))
     monkeypatch.setattr(db, "record_operation", lambda *a: None)
+    database.execute(
+        "CREATE TABLE crm_access.Audit(InstitutionId TEXT,ActorId TEXT,Action TEXT,ResourceRef TEXT,Outcome TEXT,Metadata TEXT)"
+    )
+    monkeypatch.setattr(db, "audit", audit_contract)
     body = crm.LinkReview(
         operation_id=str(uuid4()),
         revision=link2["revision"],
