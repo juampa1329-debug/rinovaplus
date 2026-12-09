@@ -1,3 +1,11 @@
+## Webhook de aspirantes habilitado en producción — 2026-12-09
+
+Orden explícita: habilitar /hooks/siie/aspirantes/v1 para producción, conservar URL/token/vacíos/ACK y consultar cinco recibos antes de recuperación por SIIE. Código a633691: environment production exacto, origen SIIEWEBPLUS; Test conserva test/historial. Namespace por ambiente para aspirante y evento; compatibilidad Test histórica ligada a vínculo Test probado. Lista filtra ambiente en SQL antes de paginar y UI identifica el ambiente. Token dedicado existente intacto, sin valores exportados. PrimerApellido null/vacío y ACK200 received/duplicate/event_id/idAspirante conservados. No DDL/core/SIIE altas/reenvío real/otras configuraciones.
+
+77 backend focalizadas,12 frontend,TypeScript,ESLint focal,Ruff/build pasan; no suite global. Backend dctfll4c11pos546tjunfkvo Success5m49s y frontend 6beameuc3mg8xa1cdgbpqmsu Success1m18s; salud240s conservada. Corte09:48:52Bogotá/hora servidor:403 sin token y422 token+cuerpo vacío, sin test_only. Durante rollout404antiguo→422nuevo conservado/reensayado trasSuccess. Hashes de dos módulos desplegados iguales a fuentes probadas. Cinco IDs solicitados:0recibosProducción/0Test; paginaciónPGscoped0. Nominales privados.local/siie-applicant-production-20261209; no implica ausencia en otras integraciones/tablas. SIIE recuperará eventos existentes sin repetir altas; ACK real de recuperación aún no observado.
+
+Propietario confirma asesor/estado de once solicitudes legacy NO grabados. Acceptance de RecibirPreinscripcion no acreditó campos adicionales; este webhook NO los corrige. Asesor/responsable requiere contrato nativo SIIE; seguimiento usa IDs/autorCRM separados. Continuidad: docs/adaptation/SIIE_APPLICANT_PRODUCTION_20261209.md, tasks/siie-applicant-production-20261209.json y graphify-out/siie-applicant-production-20261209/graph.json. Roadmap/grafos históricos/aceptaciones intactos. Worktree/repo aislado por referencia interna de captura dañada en repo original, sin repararla ni tocar cambios de otros chats. Bytes históricos de este AGENTS conservados pese a su UTF-8 inválido preexistente.
+
 <!-- RECOVERY_DELIVERY_20261207_BEGIN -->
 ## Recibos de las 431 recuperaciones y bloqueo UTC corregido — 07Dic2026
 

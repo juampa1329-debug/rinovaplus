@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "scope": "Environment-scoped SIIE applicant webhook",
+  "kind": "static-scoped-source-graph",
+  "code_commit": "a633691553df3c18302fead92c9c2261324dda44",
+  "runtime_acceptance_claimed": false,
+  "nodes": [
+    {
+      "id": "backend/app/institutional/siie_applicant_webhook.py",
+      "sha256_lf": "f9df59366b32cd0d1df60467614f1cab0ab7777337e1461046c932f18b805a99"
+    },
+    {
+      "id": "backend/app/institutional/siie_records.py",
+      "sha256_lf": "c20d42fd0a5cbf10ac4259baeea98115b7f1a6ad8280e666617f85bfd1ea9b45"
+    },
+    {
+      "id": "backend/tests/test_siie_registration.py",
+      "sha256_lf": "8d8a1ddb7ca93d788b571cae98879fd0525bae2549c108ccd6e2934bbf3426cf"
+    },
+    {
+      "id": "frontend/src/institution/SiieApplicantReceipts.tsx",
+      "sha256_lf": "0c66cea05040ff54d4b53f7a5d183d3bcc8953b8b2a0706a37131b26a6bf515e"
+    },
+    {
+      "id": "frontend/src/institution/SiieRegistration.test.tsx",
+      "sha256_lf": "9541b4e2908bce65ae04a69b346569fd90e47960a06e6e2944d36d62606c2f05"
+    }
+  ],
+  "edges": [
+    {
+      "from": "backend/app/institutional/siie_applicant_webhook.py",
+      "to": "backend/app/institutional/siie_records.py",
+      "relation": "stores_environment_scoped_receipts"
+    },
+    {
+      "from": "backend/tests/test_siie_registration.py",
+      "to": "backend/app/institutional/siie_applicant_webhook.py",
+      "relation": "tests_auth_ack_dedupe_legacy_and_environment_isolation"
+    },
+    {
+      "from": "backend/tests/test_siie_registration.py",
+      "to": "backend/app/institutional/siie_records.py",
+      "relation": "tests_scope_before_pagination"
+    },
+    {
+      "from": "frontend/src/institution/SiieApplicantReceipts.tsx",
+      "to": "backend/app/institutional/siie_applicant_webhook.py",
+      "relation": "reads_current_environment_receipts"
+    },
+    {
+      "from": "frontend/src/institution/SiieRegistration.test.tsx",
+      "to": "frontend/src/institution/SiieApplicantReceipts.tsx",
+      "relation": "tests_test_and_production_views"
+    }
+  ]
+}
