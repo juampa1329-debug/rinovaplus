@@ -1,3 +1,7 @@
+## Formularios SIIE: fichas y campañas activas — 2026-12-09
+
+Código productivo 637d05c, despliegue bfqkwzybofeqqkvvcre7j0fw Success y readiness PostgreSQL ready, verificados 17:49:45 UTC. Política activa revisión2: 24 opciones de programa con plantilla específica y una orientación general; consumidor existente cada30s, lote máximo5, cola y límites compartidos. Cinco fichas afectadas: cuatro nuevas con cuatro mensajes delivered de un intento y una ficha existente reutilizada por confirmación humana, con consulta information_requested pendiente de atención específica; no afirmar quinto mensaje ni seguimiento programado. No reenviar los cuatro mensajes generales previos al configurar las campañas específicas. Dedupe por evento, aspirante y persona canónica/programa; teléfono del formulario verificado antes de enviar. Mantener bajas, Humano, consentimiento48h sin renovación automática y casos ambiguos en revisión. Sin DDL ni escrituras/altas SIIE. Dos errores de auditoría del vínculo sin efectos parciales corregidos en6495811; 191backend focales/17frontend/tipos/lint/build general e institucional aprobados. Documento y recibo agregado SIIE_APPLICANT_CRM_INTAKE_20261209, grafo nuevo estático separado de aceptación productiva. General93,62%; P0–P3 100%; P4 82,29%; P5–P6 100%; P7 82,29%; P8 95%; P9 93,75%; P10 95%; P11 72,50%; P12 auxiliar0% fuera del denominador.
+
 <!-- RECOVERY_DELIVERY_20261207_BEGIN -->
 ## Recibos de las 431 recuperaciones y bloqueo UTC corregido — 07Dic2026
 

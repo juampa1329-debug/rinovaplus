@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "scope": "siie-applicant-crm-intake",
+  "kind": "static_dependency_evidence_not_runtime_acceptance",
+  "sources": [
+    {
+      "path": "backend/app/institutional/siie_applicant_crm.py",
+      "sha256_lf": "6cfc00a95fa48a434b77a685de8179d960782d341f383cce2d2824fa1caf7091",
+      "lines": 1014
+    },
+    {
+      "path": "backend/app/institutional/siie_applicant_webhook.py",
+      "sha256_lf": "f540ca87322cf84fd71e6f0a5c14d78b2db1fc34077620d83f13d3a2fa02dbbb",
+      "lines": 314
+    },
+    {
+      "path": "backend/app/institutional/siie_records.py",
+      "sha256_lf": "e15d08d6bc3f0d55e477ff2d2acb946a30c23e1283ac44e8f749e749bb74cb89",
+      "lines": 133
+    },
+    {
+      "path": "backend/app/institutional/channel_workers.py",
+      "sha256_lf": "13b449aff1f5a39bd4d50dff70c7673b9db004d8deaef5285fca43d552131b39",
+      "lines": 285
+    },
+    {
+      "path": "backend/app/institutional/campaign_runtime.py",
+      "sha256_lf": "c9681cc429be20f9ec56c91e56a2bf5d7bee36267ba28f6b79ac76779d6bbe11",
+      "lines": 1355
+    },
+    {
+      "path": "backend/app/institutional/campaigns.py",
+      "sha256_lf": "9f77675e04289097a78fb5892229b2866fff14ab46c01a710145f14d2975ab4b",
+      "lines": 1296
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantAutomation.tsx",
+      "sha256_lf": "b969cd2938c0ca21b4d2ca8e76f0cfccd7bce72de76456af3a3eb0197675f163",
+      "lines": 214
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantReceipts.tsx",
+      "sha256_lf": "56c501e96bbf353d03b7600a7913993770c0f537f77c19381825be07ae001a13",
+      "lines": 269
+    },
+    {
+      "path": "backend/tests/test_siie_applicant_crm.py",
+      "sha256_lf": "beb1d74705d3b5fdf365ee6aff3063a2a47dc5619095f7805893e9f42ac425d0",
+      "lines": 629
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantAutomation.test.tsx",
+      "sha256_lf": "3d78bb2ad4dc63c4b81603d45e80bfda66847b55cdae160686dc5b3b2534372b",
+      "lines": 144
+    },
+    {
+      "path": "docs/adaptation/SIIE_APPLICANT_CRM_INTAKE_20261209.md",
+      "sha256_lf": "c02f4ba582718d1af1f5c3a813ca283e16da59b9b00a94c234bbfbac75341e12",
+      "lines": 50
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantReceipts.test.tsx",
+      "sha256_lf": "efdcd72d4697a00796a5e9ccd069ce82d88f8ca988a0c917df28435bb38f4090",
+      "lines": 76
+    },
+    {
+      "path": "artifacts/siie-applicant-crm-intake-20261209/validation.json",
+      "sha256_lf": "a346238956b2d4d4a7b7df7672beaa5a3776abd8796d20c8438c61519a3100e8",
+      "lines": 52
+    }
+  ],
+  "edges": [
+    {
+      "to": "encrypted_applicant_receipt",
+      "relation": "receives",
+      "from": "native_applicant_webhook"
+    },
+    {
+      "to": "applicant_crm_worker",
+      "relation": "scans_30_seconds",
+      "from": "existing_channel_worker"
+    },
+    {
+      "to": "siie_applicant_read_api",
+      "relation": "read_only_enrichment",
+      "from": "applicant_crm_worker"
+    },
+    {
+      "to": "crm_contact",
+      "relation": "deduplicated_projection",
+      "from": "applicant_crm_worker"
+    },
+    {
+      "to": "existing_campaign_runtime",
+      "relation": "one_initial_per_person_program",
+      "from": "applicant_crm_worker"
+    },
+    {
+      "to": "existing_dispatcher",
+      "relation": "preserves_send_guards",
+      "from": "existing_campaign_runtime"
+    },
+    {
+      "to": "recent_authorized_policy",
+      "relation": "explicit_review",
+      "from": "activation_ui"
+    },
+    {
+      "from": "review_link_ui",
+      "relation": "recent_authority_cas_phone_check_preserves_identity",
+      "to": "existing_crm_contact"
+    },
+    {
+      "from": "native_program_names",
+      "relation": "bounded_exact_aliases_with_schedule",
+      "to": "specific_campaign_binding"
+    },
+    {
+      "from": "canonical_person_and_program",
+      "relation": "deduplicates_combined_barismo_bartender_welcome",
+      "to": "existing_campaign_runtime"
+    }
+  ]
+}

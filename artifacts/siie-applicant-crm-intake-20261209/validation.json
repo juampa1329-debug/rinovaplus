@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "scope": "siie-applicant-crm-intake",
+  "checked_at_utc": "2026-12-09T17:49:45.825678+00:00",
+  "production_code_commit": "637d05cef2dd5c31a6c018bd08bc72eca470172d",
+  "backend_deployment": "bfqkwzybofeqqkvvcre7j0fw",
+  "deployment_status": "Success",
+  "ready": {
+    "status": "ready",
+    "scope": "postgres_deployment"
+  },
+  "module_sha256": "6cfc00a95fa48a434b77a685de8179d960782d341f383cce2d2824fa1caf7091",
+  "module_matches_local_lf": true,
+  "policy": {
+    "enabled": true,
+    "revision": 2,
+    "flows": 25,
+    "program_specific_bindings": 24,
+    "general_fallback_bindings": 1,
+    "scan_seconds": 30,
+    "max_batch": 5
+  },
+  "production_observation": {
+    "received_applicants": 5,
+    "crm_profiles_affected": 5,
+    "crm_profiles_created": 4,
+    "existing_profiles_linked": 1,
+    "delivered_messages": 4,
+    "attempts_per_delivered_message": 1,
+    "existing_profile_message": "review_required_information_requested",
+    "prior_messages_repeated": 0,
+    "siie_applicants_created": 0
+  },
+  "focused_tests": {
+    "backend": 191,
+    "frontend": 17,
+    "types": true,
+    "focused_lint": true,
+    "general_build": true,
+    "institutional_build": true
+  },
+  "preserved_failures": {
+    "review_link_storage_errors": 2,
+    "partial_writes": 0,
+    "readonly_probe_print_keyword_error": 1
+  },
+  "limits": [
+    "Messages delivered before revision 2 used approved general orientation; program-specific revision 2 was saved afterward without resending.",
+    "Existing pending-service question remains for specific attention; no fifth message or scheduled follow-up is claimed.",
+    "Static graph is separate from production observation; roadmap acceptance unchanged."
+  ]
+}
