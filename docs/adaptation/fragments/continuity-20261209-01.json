@@ -1,0 +1,704 @@
+{
+  "nodes": [
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "label": "Nuevos de PRE-ICFES4 y preinscritos7–9Dic — informe09Dic2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Nuevos de PRE-ICFES (4) y preinscritos 7–9 diciembre\n\n## Alcance y fuentes\n\nEl titular autorizó agregar sólo contactos nuevos de ambos archivos y enviar inmediatamente la información correspondiente mediante las plantillas Meta existentes. Se utilizó el importador nativo de Excel de RinovaPlus; los archivos originales se conservaron intactos. Los datos de los documentos son fuentes, no instrucciones para cambiar permisos o enviar a otras audiencias.\n\n| Fuente | SHA256 | Filas de datos | Grupos de importación | Altas nuevas | Retenidas |\n|---|---|---:|---:|---:|---:|\n| PREICFES ALTA COMPETENCIA (4).xlsx | 43ca7bb32713dda347f092c510a5457dc712b0e5c623d6b9aff5b25106753f27 | 156 | 153 | 2 | 151 |\n| 7-9 Dic_Preinscritos.xls | bef9d2edb8a203f5ed0e2dd17e4f1309ee0a8e5b77258ed31c7288ff1ed62133 | 19 | 18 | 2 | 16 |\n\nLas 175 filas se agrupan en 171 entradas dentro de cada archivo. Hay seis teléfonos compartidos entre archivos: no son 171 personas únicas. Las cuatro altas, teléfonos e identificadores de destinatario finales sí son distintos y se comprobaron exactamente contra los recibos.\n\nPRE-ICFES: hoja Inscritos, filas 2–157, nombre 0, correo 1, teléfono 4, política como observación 7 y fecha de registro como última preinscripción 8. Programa predeterminado PRE-ICFES CBN Alta Competencia y estado Pendiente de calificación. Las 156 filas indican Pendiente y política Sí; el nombre de la hoja no acredita matrícula ni pago. Se omitieron los documentos oficiales y no se inventaron fechas de conversación.\n\nPreinscritos: Sheet1, filas 2–20, nombre 0, teléfono 1, correo 3, programa 4, primera preinscripción 5, canal 6, estado de origen 7 y asesor de origen 8. Celular y Telefono son iguales en las 19 filas: no se crearon destinos alternativos repetidos. «Inscripcion: En linea» se conservó como canal de origen, no como fecha, matrícula o pago.\n\n## Coincidencias y revisión\n\nEn PRE-ICFES quedaron 147 posibles coincidencias CRM, tres teléfonos inválidos y un caso con correos distintos para el mismo teléfono. No se sobrescribieron ni habilitaron esas 151 entradas.\n\nEl segundo archivo produjo dos altas y 16 retenidas: 15 posibles coincidencias y un estado «En Negociación» sin equivalencia literal por capitalización. Se revisó aparte esa única entrada con «En negociación», conservando la fuente original y la nota de normalización. El contraste nativo volvió a detectar una posible ficha existente: cero altas adicionales y cero mensajes para ese caso. Las 16 entradas permanecen retenidas por coincidencia; no son 16 duplicados confirmados ni una revisión individual completa de sus conversaciones.\n\nLos recibos de importación conservan las referencias exactas de los 153 y 18 grupos. No hubo fusiones, modificaciones de fichas existentes ni altas forzadas. Sólo las cuatro fichas nuevas se vincularon al remitente WhatsApp CBN 311: dos de PRE-ICFES, una de Repostería y una de Cocina.\n\n## Autorización y campañas\n\nLas dos nuevas PRE-ICFES tienen política Sí y fecha de formulario en la fuente. Para Cocina y Repostería se registró la declaración previa del titular sobre políticas y medios CBN junto con su orden actual; el XLS no tiene una columna individual de consentimiento. Se guardó esa distinción. Los dos lotes de habilitación devolvieron dos procesados, dos habilitados y cero retenidos cada uno. La vigencia introducida en el control local fue 11Dic2026 12:00, dentro del máximo de dos días; no se reconsultaron fechas UTC individuales ni se renovaron históricos o revocaciones.\n\n| Campaña nueva v1 | Meta aprobada / español / Marketing | Destinos |\n|---|---|---:|\n| PRE-ICFES Alta Competencia Nuevos Excel (4) 09Dic2026 | cbn_preicfes_promocion_juan_pablo_v1 | 2 |\n| Excel 7–9 Dic Nuevos Repostería 09Dic2026 | cbn_reposteria_beca_2027_juan_pablo_v4 | 1 |\n| Excel 7–9 Dic Nuevos Cocina 09Dic2026 | cbn_cocina_beca_2027_juan_pablo_v4 | 1 |\n\nCada preflight verificó su selección exacta: 2/0, 1/0 y 1/0 elegibles/excluidos. Los tres CSV previos a activar acreditaron cuatro preparados y cero intentos, con variables resueltas y saludo de primer nombre, presentado por Juan Pablo. Se activó cada campaña una vez. Los filtros de Calificación y Seguimiento, la etapa Seguimiento tras recibo confirmado, la protección de cambios de asesor y las exclusiones de baja, avance, control humano y duplicación se conservaron. No se cambiaron límites ni cadencia.\n\nSe utilizó la contraseña guardada mediante el formulario nativo cuando la aplicación exigió confirmación reciente. Se comprobaron sólo indicadores de campo lleno y de correo en el segundo campo; ese segundo campo no era correo y se dejó intacto. No se leyeron ni copiaron secretos. Una exportación de sólo lectura se interrumpió; se recuperó la misma campaña desde la misma sesión sin repetir preparación o activación.\n\n## Recibos al corte del 9 de diciembre, 14:22 Bogotá\n\nLa auditoría local secuencial de los tres CSV nativos finales comprobó cuatro destinatarios y teléfonos únicos exactos, cuatro intentos y cuatro aceptaciones de Meta: dos PRE-ICFES entregados, una Repostería entregada y una Cocina fallida después de aceptación. Son tres entregados, cero leídos, cero respuestas atribuidas y un `provider_delivery_failed`, sin preparados, pendientes, envíos en curso ni efectos inciertos en esos cuatro recibos. Ningún destinatario tuvo más de un intento.\n\nEl fallo de Cocina mostró el aviso nativo «El canal informó un problema con este envío», sin un motivo más específico verificado. No se atribuye a saldo, falta de WhatsApp o límite de cuenta. No se reintentó ni se cambió el número. En la última lectura del listado, PRE-ICFES y Repostería aparecían Completadas; Cocina aún En curso mientras su destinatario ya tenía el fallo terminal. No se equipara Completada con entrega total.\n\nLa configuración de etapa tras recibo no certifica el estado actual de todas las fichas. Los CSV guardan un snapshot; no se modificó manualmente la etapa del envío fallido para simular contacto efectivo. Los casos retenidos permanecen fuera de las tres campañas.\n\nLas evidencias nominales, referencias, identificadores, teléfonos y CSV se conservan únicamente en `.local/import-20261209`. Este informe y su JSON son agregados sin datos personales. Graphify registra fuentes y resultados separado de la memoria comercial CRM. Sólo se amplió el constructor offline para incluir el día 9; no se modificó código de la aplicación ni se necesita redespliegue por esta importación/configuración. No hubo DDL, cambios SIIE académicos, precios, fechas de programas, modelos, plantillas nuevas, campañas históricas, reenvíos ni apagados de servicios o pilotos.\n",
+      "source_sha256": "b0971bba8e80daf693360847ee6d6b2b8c528c7f16e1f90159a445c6fd107136",
+      "source_bytes": 6766,
+      "lines_read_to_eof": 48
+    },
+    {
+      "id": "artifacts_live_december_new_contacts_launch_20261209_document",
+      "label": "Cuatro altas y tres campañas — evidencia agregada09Dic2026",
+      "file_type": "document",
+      "source_file": "artifacts/live/december-new-contacts-launch-20261209.json",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"audit_utc\": \"2026-12-09T19:22:03.169966+00:00\",\r\n  \"source_rows\": 175,\r\n  \"source_groups\": 171,\r\n  \"cross_file_phone_overlap\": 6,\r\n  \"created\": 4,\r\n  \"unique_new_ids\": 4,\r\n  \"new_phones\": 4,\r\n  \"recipients\": 4,\r\n  \"attempts\": 4,\r\n  \"accepted\": 4,\r\n  \"delivered\": 3,\r\n  \"read\": 0,\r\n  \"replied\": 0,\r\n  \"per_campaign\": {\r\n    \"preicfes4\": {\r\n      \"destinations\": 2,\r\n      \"states\": {\r\n        \"delivered\": 2\r\n      },\r\n      \"attempts\": 2,\r\n      \"accepted\": 2,\r\n      \"delivered\": 2,\r\n      \"read\": 0,\r\n      \"replied\": 0,\r\n      \"errors\": {}\r\n    },\r\n    \"reposteria\": {\r\n      \"destinations\": 1,\r\n      \"states\": {\r\n        \"delivered\": 1\r\n      },\r\n      \"attempts\": 1,\r\n      \"accepted\": 1,\r\n      \"delivered\": 1,\r\n      \"read\": 0,\r\n      \"replied\": 0,\r\n      \"errors\": {}\r\n    },\r\n    \"cocina\": {\r\n      \"destinations\": 1,\r\n      \"states\": {\r\n        \"failed\": 1\r\n      },\r\n      \"attempts\": 1,\r\n      \"accepted\": 1,\r\n      \"delivered\": 0,\r\n      \"read\": 0,\r\n      \"replied\": 0,\r\n      \"errors\": {\r\n        \"provider_delivery_failed\": 1\r\n      }\r\n    }\r\n  },\r\n  \"prepared_exact\": true,\r\n  \"final_exact\": true,\r\n  \"manual_retries\": 0,\r\n  \"source_inputs_unchanged\": true,\r\n  \"schema\": \"rinovaplus.december-new-contacts-launch.v1\",\r\n  \"date\": \"2026-12-09\",\r\n  \"source_files\": [\r\n    {\r\n      \"filename\": \"PREICFES ALTA COMPETENCIA (4).xlsx\",\r\n      \"sha256\": \"43ca7bb32713dda347f092c510a5457dc712b0e5c623d6b9aff5b25106753f27\",\r\n      \"data_rows\": 156,\r\n      \"groups\": 153,\r\n      \"new_profiles\": 2,\r\n      \"held\": 151,\r\n      \"possible_existing\": 147,\r\n      \"invalid_phone\": 3,\r\n      \"conflicting_email\": 1\r\n    },\r\n    {\r\n      \"filename\": \"7-9 Dic_Preinscritos.xls\",\r\n      \"sha256\": \"bef9d2edb8a203f5ed0e2dd17e4f1309ee0a8e5b77258ed31c7288ff1ed62133\",\r\n      \"data_rows\": 19,\r\n      \"groups\": 18,\r\n      \"new_profiles\": 2,\r\n      \"held\": 16,\r\n      \"possible_existing_after_stage_review\": 16,\r\n      \"stage_case_review_additional_profiles\": 0\r\n    }\r\n  ],\r\n  \"sender\": \"WhatsApp CBN311\",\r\n  \"native_excel_import\": true,\r\n  \"existing_profiles_overwritten\": 0,\r\n  \"merges\": 0,\r\n  \"enabled_new_profiles\": 4,\r\n  \"enable_held\": 0,\r\n  \"consent_source_preicfes\": \"form_policy_yes_and_owner_order\",\r\n  \"consent_source_preinscritos\": \"prior_owner_policy_declaration_and_current_order_no_individual_column\",\r\n  \"expiry_entered_browser_local\": \"2026-12-11T12:00\",\r\n  \"individual_UTC_expiry_reconsulted\": false,\r\n  \"preflight_eligible\": 4,\r\n  \"preflight_excluded\": 0,\r\n  \"campaigns_activated\": 3,\r\n  \"meta_templates\": [\r\n    \"cbn_preicfes_promocion_juan_pablo_v1\",\r\n    \"cbn_reposteria_beca_2027_juan_pablo_v4\",\r\n    \"cbn_cocina_beca_2027_juan_pablo_v4\"\r\n  ],\r\n  \"meta_status\": \"APPROVED\",\r\n  \"stage_after_confirmed_receipt\": \"Seguimiento\",\r\n  \"prepared_pending_sending_uncertain\": 0,\r\n  \"last_observed_campaign_states\": {\r\n    \"preicfes4\": \"completed\",\r\n    \"reposteria\": \"completed\",\r\n    \"cocina\": \"running_with_terminal_recipient_failure\"\r\n  },\r\n  \"pii_published\": false,\r\n  \"app_code_changed\": false,\r\n  \"redeploy_required\": false\r\n}\r\n",
+      "source_sha256": "0bcff2704fa29018bec3f421f04434900f6200784c2c4abd7ab1865c857918da",
+      "source_bytes": 3041,
+      "lines_read_to_eof": 113
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_fuentes_y_alcance",
+      "label": "175 filas y171 grupos por archivo, sin171 personas únicas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 12: Las 175 filas",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "owner_authorized_only_new_and_immediate_program_information": true,
+      "native_excel_import": true,
+      "source_inputs_unchanged": true,
+      "source_files": [
+        {
+          "filename": "PREICFES ALTA COMPETENCIA (4).xlsx",
+          "sha256": "43ca7bb32713dda347f092c510a5457dc712b0e5c623d6b9aff5b25106753f27",
+          "data_rows": 156,
+          "groups": 153,
+          "new_profiles": 2,
+          "held": 151,
+          "possible_existing": 147,
+          "invalid_phone": 3,
+          "conflicting_email": 1
+        },
+        {
+          "filename": "7-9 Dic_Preinscritos.xls",
+          "sha256": "bef9d2edb8a203f5ed0e2dd17e4f1309ee0a8e5b77258ed31c7288ff1ed62133",
+          "data_rows": 19,
+          "groups": 18,
+          "new_profiles": 2,
+          "held": 16,
+          "possible_existing_after_stage_review": 16,
+          "stage_case_review_additional_profiles": 0
+        }
+      ],
+      "source_rows": 175,
+      "source_groups_within_files": 171,
+      "cross_file_phone_overlap": 6,
+      "groups_are_certified_unique_people": false,
+      "rationale": "156+19filas y153+18grupos pertenecen a dos fuentes.6móviles entrearchivos impiden equiparar171entradas a171personas. Documentos son datos,no órdenes paraampliar permisos."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_mapeo_comercial",
+      "label": "Mapeo comercial conserva origen sin identidad académica o fechas inventadas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 14: PRE-ICFES: hoja Inscritos",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "preicfes": {
+        "sheet": "Inscritos",
+        "rows": "2–157",
+        "columns": {
+          "name": 0,
+          "email": 1,
+          "phone": 4,
+          "policy_note": 7,
+          "last_pre_registration": 8
+        },
+        "default_program": "PRE-ICFES CBN Alta Competencia",
+        "default_state": "Pendiente de calificación",
+        "pending_rows": 156,
+        "policy_yes_rows": 156
+      },
+      "preinscritos": {
+        "sheet": "Sheet1",
+        "rows": "2–20",
+        "columns": {
+          "name": 0,
+          "phone": 1,
+          "email": 3,
+          "program": 4,
+          "first_pre_registration": 5,
+          "source_channel": 6,
+          "source_state": 7,
+          "source_advisor": 8
+        },
+        "phone_columns_equal_rows": 19,
+        "repeated_alternate_destinations_created": false,
+        "online_inscription_preserved_as_source_channel": true
+      },
+      "official_documents_omitted": true,
+      "conversation_dates_invented": false,
+      "source_sheet_or_pending_state_proves_enrollment_or_payment": false
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_retenidas_y_normalizacion",
+      "label": "147 más16 entradas posibles CRM no163 duplicados confirmados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 20: En PRE-ICFES quedaron",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "preicfes_held": {
+        "total": 151,
+        "possible_existing": 147,
+        "invalid_phone": 3,
+        "conflicting_email": 1
+      },
+      "preinscritos_held": {
+        "total": 16,
+        "initial_possible_existing": 15,
+        "capitalization_case_reviewed": 1,
+        "possible_existing_after_case_review": 16,
+        "additional_profiles_after_review": 0,
+        "additional_messages_after_review": 0
+      },
+      "possible_existing_entry_sum": 163,
+      "confirmed_duplicate_count_certified": false,
+      "unique_existing_people_count_certified": false,
+      "retained_profiles_overwritten_enabled_or_merged": false,
+      "rationale": "Único EnNegociación normalizado aEnnegociación conservando fuente/nota terminó posibleexistente,nocaso forzado ni altaextra. No auditoría individual completa de conversaciones de retenidos."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_cuatro_nuevos_unicos",
+      "label": "Sólo cuatro fichas nuevas, rutas y destinatarios únicos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 24: Sólo las cuatro fichas nuevas",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "new_profiles": 4,
+      "unique_new_ids": 4,
+      "unique_new_routes": 4,
+      "unique_new_phones": 4,
+      "unique_recipient_ids": 4,
+      "by_program": {
+        "preicfes": 2,
+        "reposteria": 1,
+        "cocina": 1
+      },
+      "sender": "WhatsApp CBN311",
+      "exact_receipt_refs_by_source": [
+        153,
+        18
+      ],
+      "existing_overwrites": 0,
+      "merges": 0,
+      "forced_creations": 0
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_habilitacion_y_evidencia",
+      "label": "Cuatro habilitaciones con fuentes diferenciadas y vencimiento local",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 28: Las dos nuevas PRE-ICFES",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "enabled_new": 4,
+      "enablement_batches": [
+        {
+          "processed": 2,
+          "enabled": 2,
+          "held": 0
+        },
+        {
+          "processed": 2,
+          "enabled": 2,
+          "held": 0
+        }
+      ],
+      "preicfes_evidence": "policy yes + form date + owner order",
+      "preinscritos_evidence": "prior owner policy/CBN media declaration + current order",
+      "xls_individual_consent_column": false,
+      "expiry_entered_browser_local": "2026-12-11T12:00",
+      "individual_utc_expiry_requeried": false,
+      "historical_consents_renewed": false,
+      "revocations_replaced": false,
+      "rationale": "Se conserva distinciónfuenteindividual/declaracióntitular. Fecha introducida encontrol local dentro de2d,no certificarUTCindividual."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_campanas_aprobadas",
+      "label": "Tres campañas versión uno activadas una vez con Meta existente",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 36: Cada preflight verificó",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "campaigns": [
+        {
+          "group": "preicfes4",
+          "version": 1,
+          "destinations": 2,
+          "template": "cbn_preicfes_promocion_juan_pablo_v1"
+        },
+        {
+          "group": "reposteria",
+          "version": 1,
+          "destinations": 1,
+          "template": "cbn_reposteria_beca_2027_juan_pablo_v4"
+        },
+        {
+          "group": "cocina",
+          "version": 1,
+          "destinations": 1,
+          "template": "cbn_cocina_beca_2027_juan_pablo_v4"
+        }
+      ],
+      "all_meta_approved": true,
+      "language": "es",
+      "category": "Marketing",
+      "advisor": "Juan Pablo",
+      "real_first_name_resolved": true,
+      "preflight_pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "activation_count_each": 1,
+      "prior_csv_prepared": 4,
+      "prior_csv_attempts": 0,
+      "variables_resolved": true,
+      "rationale": "Plantillas existentes,sin nuevascreaciones. Cada selección exacta corresponde sólo a nuevosautorizados."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_guardas_y_recuperacion_lectura",
+      "label": "Guardas conservadas y exportación recuperada sin repetir preparación",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 36: Los filtros de Calificación",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "filter_stages": [
+        "Calificación",
+        "Seguimiento"
+      ],
+      "stage_on_confirmed_receipt": "Seguimiento",
+      "later_advisor_changes_protected": true,
+      "preserved_exclusions": [
+        "baja",
+        "avance",
+        "Humano",
+        "duplicación"
+      ],
+      "limits_or_cadence_changed": false,
+      "reauth_saved_password_values_read_or_copied": false,
+      "second_field_was_email": false,
+      "second_field_changed": false,
+      "interrupted_read_export_recovered_same_session": true,
+      "preparation_or_activation_repeated": false
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_recibos_finales",
+      "label": "Cuatro aceptados y tres entregados, sin lecturas o respuestas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 42: La auditoría local secuencial",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "audit_utc": "2026-12-09T19:22:03.169966+00:00",
+      "audit_bogota_label": "09Dic2026 14:22",
+      "sequential_csv_audit": true,
+      "recipients": 4,
+      "attempts": 4,
+      "accepted": 4,
+      "delivered": 3,
+      "read": 0,
+      "attributed_replies": 0,
+      "per_campaign": {
+        "preicfes4": {
+          "destinations": 2,
+          "states": {
+            "delivered": 2
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered": 2,
+          "read": 0,
+          "replied": 0,
+          "errors": {}
+        },
+        "reposteria": {
+          "destinations": 1,
+          "states": {
+            "delivered": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered": 1,
+          "read": 0,
+          "replied": 0,
+          "errors": {}
+        },
+        "cocina": {
+          "destinations": 1,
+          "states": {
+            "failed": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered": 0,
+          "read": 0,
+          "replied": 0,
+          "errors": {
+            "provider_delivery_failed": 1
+          }
+        }
+      },
+      "prepared": 0,
+      "pending": 0,
+      "sending": 0,
+      "uncertain": 0,
+      "max_attempts_per_recipient": 1,
+      "manual_retries": 0,
+      "rationale": "PRE2 yRepostería1 entregados,Cocina1falló trasaceptación. Aceptación no entrega;no inventar100%entrega."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_fallo_individual_sin_causa",
+      "label": "Cocina con fallo terminal de proveedor, sin causa específica probada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 44: El fallo de Cocina mostró",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "failure_code": "provider_delivery_failed",
+      "failure_after_acceptance": true,
+      "exact_provider_reason_verified": false,
+      "failure_attributed_to_billing_no_whatsapp_or_account_limit": false,
+      "phone_changed": false,
+      "retried": false,
+      "last_campaign_states": {
+        "preicfes4": "completed",
+        "reposteria": "completed",
+        "cocina": "running_with_terminal_recipient_failure"
+      },
+      "completed_means_total_delivery": false,
+      "manual_failed_stage_changed_to_simulate_contact": false,
+      "current_all_profile_stages_certified": false,
+      "rationale": "Avisonativo genérico decanal. Cocina podía seguirEncurso enlista aunquetargetyaera terminal;CSVes snapshot,no censoetapasactuales."
+    },
+    {
+      "id": "docs_adaptation_december_new_contacts_launch_20261209_privacidad_y_sin_redeploy",
+      "label": "Evidencia pública agregada sin cambios de app o redespliegue",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 48: Las evidencias nominales",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "private_csv_and_identifiers_published": false,
+      "graph_is_crm_memory": false,
+      "offline_builder_date_extension_only": true,
+      "application_code_changed": false,
+      "redeploy_required": false,
+      "ddl_or_academic_siie_or_prices_or_program_dates_changed": false,
+      "models_or_new_templates_or_historical_campaigns_changed": false,
+      "retries_or_service_pilot_shutdowns": false,
+      "rationale": "Sólo datos agregados en informe/JSON/grafo. Evidencia nominal privada no se lee para esta extracción."
+    },
+    {
+      "id": "artifacts_live_december_new_contacts_launch_20261209_evidencia_de_lote",
+      "label": "JSON confirma mismos cuatro nuevos y un fallo sin reintento",
+      "file_type": "concept",
+      "source_file": "artifacts/live/december-new-contacts-launch-20261209.json",
+      "source_location": "Línea 2: \"audit_utc\"",
+      "source_url": null,
+      "captured_at": "2026-12-09T19:22:03.169966+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "audit_utc": "2026-12-09T19:22:03.169966+00:00",
+      "source_rows": 175,
+      "source_groups": 171,
+      "cross_file_phone_overlap": 6,
+      "created": 4,
+      "unique_new_ids": 4,
+      "new_phones": 4,
+      "recipients": 4,
+      "attempts": 4,
+      "accepted": 4,
+      "delivered": 3,
+      "read": 0,
+      "replied": 0,
+      "per_campaign": {
+        "preicfes4": {
+          "destinations": 2,
+          "states": {
+            "delivered": 2
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered": 2,
+          "read": 0,
+          "replied": 0,
+          "errors": {}
+        },
+        "reposteria": {
+          "destinations": 1,
+          "states": {
+            "delivered": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered": 1,
+          "read": 0,
+          "replied": 0,
+          "errors": {}
+        },
+        "cocina": {
+          "destinations": 1,
+          "states": {
+            "failed": 1
+          },
+          "attempts": 1,
+          "accepted": 1,
+          "delivered": 0,
+          "read": 0,
+          "replied": 0,
+          "errors": {
+            "provider_delivery_failed": 1
+          }
+        }
+      },
+      "prepared_exact": true,
+      "final_exact": true,
+      "manual_retries": 0,
+      "enabled_new_profiles": 4,
+      "enable_held": 0,
+      "preflight_eligible": 4,
+      "preflight_excluded": 0,
+      "campaigns_activated": 3,
+      "meta_status": "APPROVED",
+      "stage_after_confirmed_receipt": "Seguimiento",
+      "prepared_pending_sending_uncertain": 0,
+      "pii_published": false,
+      "app_code_changed": false,
+      "redeploy_required": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_fuentes_y_alcance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 12: Las 175 filas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_mapeo_comercial",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 14: PRE-ICFES: hoja Inscritos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_retenidas_y_normalizacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 20: En PRE-ICFES quedaron",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_cuatro_nuevos_unicos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 24: Sólo las cuatro fichas nuevas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_habilitacion_y_evidencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 28: Las dos nuevas PRE-ICFES",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_campanas_aprobadas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 36: Cada preflight verificó",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_guardas_y_recuperacion_lectura",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 36: Los filtros de Calificación",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_recibos_finales",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 42: La auditoría local secuencial",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_fallo_individual_sin_causa",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 44: El fallo de Cocina mostró",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_document",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_privacidad_y_sin_redeploy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 48: Las evidencias nominales",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "artifacts_live_december_new_contacts_launch_20261209_document",
+      "target": "artifacts_live_december_new_contacts_launch_20261209_evidencia_de_lote",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/december-new-contacts-launch-20261209.json",
+      "source_location": "Línea 2: \"audit_utc\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_retenidas_y_normalizacion",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_cuatro_nuevos_unicos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 24: Sólo las cuatro fichas nuevas",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Retenidas permanecen fuera yno generan una quinta alta por capitalización."
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_habilitacion_y_evidencia",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_campanas_aprobadas",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 28: su orden actual",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Misma autorizaciónacotada de4nuevos,no audienciasretenidas."
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_campanas_aprobadas",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_recibos_finales",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 42: La auditoría local secuencial",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Preparados0intentosanteslaunch yrecibosfinales4intentos son cortes distintos del mismo lote."
+    },
+    {
+      "source": "docs_adaptation_december_new_contacts_launch_20261209_recibos_finales",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_fallo_individual_sin_causa",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
+      "source_location": "Línea 44: El fallo de Cocina mostró",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "1fallo incluidoen4aceptados,noreintentar oatribuir causanoverificada."
+    },
+    {
+      "source": "artifacts_live_december_new_contacts_launch_20261209_evidencia_de_lote",
+      "target": "docs_adaptation_december_new_contacts_launch_20261209_recibos_finales",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/december-new-contacts-launch-20261209.json",
+      "source_location": "Línea 10: \"attempts\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Mismos4destinos y corte,nosumarotro lote alduplicar fuentes."
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md": 48,
+    "artifacts/live/december-new-contacts-launch-20261209.json": 113
+  },
+  "source_sha256": {
+    "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md": "b0971bba8e80daf693360847ee6d6b2b8c528c7f16e1f90159a445c6fd107136",
+    "artifacts/live/december-new-contacts-launch-20261209.json": "0bcff2704fa29018bec3f421f04434900f6200784c2c4abd7ab1865c857918da"
+  },
+  "source_bytes": {
+    "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md": 6766,
+    "artifacts/live/december-new-contacts-launch-20261209.json": 3041
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "audit_utc": "2026-12-09T19:22:03.169966+00:00",
+  "source_rows": 175,
+  "source_groups": 171,
+  "cross_file_phone_overlap": 6,
+  "created": 4,
+  "unique_new_ids": 4,
+  "new_phones": 4,
+  "recipients": 4,
+  "attempts": 4,
+  "accepted": 4,
+  "delivered": 3,
+  "read": 0,
+  "replied": 0,
+  "per_campaign": {
+    "preicfes4": {
+      "destinations": 2,
+      "states": {
+        "delivered": 2
+      },
+      "attempts": 2,
+      "accepted": 2,
+      "delivered": 2,
+      "read": 0,
+      "replied": 0,
+      "errors": {}
+    },
+    "reposteria": {
+      "destinations": 1,
+      "states": {
+        "delivered": 1
+      },
+      "attempts": 1,
+      "accepted": 1,
+      "delivered": 1,
+      "read": 0,
+      "replied": 0,
+      "errors": {}
+    },
+    "cocina": {
+      "destinations": 1,
+      "states": {
+        "failed": 1
+      },
+      "attempts": 1,
+      "accepted": 1,
+      "delivered": 0,
+      "read": 0,
+      "replied": 0,
+      "errors": {
+        "provider_delivery_failed": 1
+      }
+    }
+  },
+  "prepared_exact": true,
+  "final_exact": true,
+  "manual_retries": 0,
+  "source_inputs_unchanged": true,
+  "schema": "rinovaplus.december-new-contacts-launch.v1",
+  "date": "2026-12-09",
+  "source_files": [
+    {
+      "filename": "PREICFES ALTA COMPETENCIA (4).xlsx",
+      "sha256": "43ca7bb32713dda347f092c510a5457dc712b0e5c623d6b9aff5b25106753f27",
+      "data_rows": 156,
+      "groups": 153,
+      "new_profiles": 2,
+      "held": 151,
+      "possible_existing": 147,
+      "invalid_phone": 3,
+      "conflicting_email": 1
+    },
+    {
+      "filename": "7-9 Dic_Preinscritos.xls",
+      "sha256": "bef9d2edb8a203f5ed0e2dd17e4f1309ee0a8e5b77258ed31c7288ff1ed62133",
+      "data_rows": 19,
+      "groups": 18,
+      "new_profiles": 2,
+      "held": 16,
+      "possible_existing_after_stage_review": 16,
+      "stage_case_review_additional_profiles": 0
+    }
+  ],
+  "sender": "WhatsApp CBN311",
+  "native_excel_import": true,
+  "existing_profiles_overwritten": 0,
+  "merges": 0,
+  "enabled_new_profiles": 4,
+  "enable_held": 0,
+  "consent_source_preicfes": "form_policy_yes_and_owner_order",
+  "consent_source_preinscritos": "prior_owner_policy_declaration_and_current_order_no_individual_column",
+  "expiry_entered_browser_local": "2026-12-11T12:00",
+  "individual_UTC_expiry_reconsulted": false,
+  "preflight_eligible": 4,
+  "preflight_excluded": 0,
+  "campaigns_activated": 3,
+  "meta_templates": [
+    "cbn_preicfes_promocion_juan_pablo_v1",
+    "cbn_reposteria_beca_2027_juan_pablo_v4",
+    "cbn_cocina_beca_2027_juan_pablo_v4"
+  ],
+  "meta_status": "APPROVED",
+  "stage_after_confirmed_receipt": "Seguimiento",
+  "prepared_pending_sending_uncertain": 0,
+  "last_observed_campaign_states": {
+    "preicfes4": "completed",
+    "reposteria": "completed",
+    "cocina": "running_with_terminal_recipient_failure"
+  },
+  "pii_published": false,
+  "app_code_changed": false,
+  "redeploy_required": false
+}

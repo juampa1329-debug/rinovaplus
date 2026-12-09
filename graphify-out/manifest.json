@@ -1773,5 +1773,15 @@
     "mtime": 1796689551.1116128,
     "ast_hash": "a65d341ecc99a6403baea0dd6580c626",
     "semantic_hash": "a65d341ecc99a6403baea0dd6580c626"
+  },
+  "artifacts/live/december-new-contacts-launch-20261209.json": {
+    "mtime": 1796844221.1034448,
+    "ast_hash": "b1fbc0b9e4fcf5db400b9c3c2239ae7b",
+    "semantic_hash": "b1fbc0b9e4fcf5db400b9c3c2239ae7b"
+  },
+  "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md": {
+    "mtime": 1796844220.315445,
+    "ast_hash": "d08b07e0ff575d4d5294f3553be16ceb",
+    "semantic_hash": "d08b07e0ff575d4d5294f3553be16ceb"
   }
 }

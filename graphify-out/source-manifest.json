@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot_note": "Vista específica de continuidad compilada el 7 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
+  "snapshot_note": "Vista específica de continuidad compilada el 9 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
   "sources": {
     "artifacts/live/advanced-followup-activation-20261127.json": {
       "sha256": "0918f19e82d4657ab56e21a44cdb3c9357106d478574c7c2c03477f4a719658c",
@@ -45,6 +45,11 @@
     "artifacts/live/crm-import-november-20261130.json": {
       "sha256": "e731ee78ef8d7bf278dbce3418f2cf93cf1474ff51092751e9b8b19f35875f7e",
       "lines": 578,
+      "kind": "semantic"
+    },
+    "artifacts/live/december-new-contacts-launch-20261209.json": {
+      "sha256": "0bcff2704fa29018bec3f421f04434900f6200784c2c4abd7ab1865c857918da",
+      "lines": 113,
       "kind": "semantic"
     },
     "artifacts/live/delivered-scholarship-followup-20261128.json": {
@@ -988,7 +993,7 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "f404ac7e1b3875431535c6568eee13432212fe3645743f24e8bc839c7ab700fc",
+      "sha256": "4d37965e925ac91505cce1b52a8b13dbdd4eee42ae22ea6931275f32a0d296c7",
       "lines": 785,
       "kind": "build_input"
     },
@@ -1065,6 +1070,11 @@
     "docs/adaptation/CRM_IMPORT_NOVEMBER_20261130.md": {
       "sha256": "1a005b4326e9a1bfa871de17566ac5bd10b19beb65ec99c2f51b15b269fdc6c7",
       "lines": 157,
+      "kind": "semantic"
+    },
+    "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md": {
+      "sha256": "b0971bba8e80daf693360847ee6d6b2b8c528c7f16e1f90159a445c6fd107136",
+      "lines": 48,
       "kind": "semantic"
     },
     "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md": {
@@ -1877,6 +1887,11 @@
       "lines": 520,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261209-01.json": {
+      "sha256": "01914d68637cfffee8830ac02b86e126c671d7feac8630c0ed3e98fef41b1a13",
+      "lines": 704,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -2105,6 +2120,7 @@
     "docs/adaptation/CRM_FOLLOWUPS_20261124.md",
     "docs/adaptation/CRM_IMPORT_2026_20261126.md",
     "docs/adaptation/CRM_IMPORT_NOVEMBER_20261130.md",
+    "docs/adaptation/DECEMBER_NEW_CONTACTS_LAUNCH_20261209.md",
     "docs/adaptation/DELIVERED_SCHOLARSHIP_FOLLOWUP_20261128.md",
     "docs/adaptation/FINANCIAL_ORIENTATION_20261202.md",
     "docs/adaptation/FOLLOWUP_60H_META_BENEFITS_20261127.md",
@@ -2262,20 +2278,21 @@
     "docs/adaptation/fragments/continuity-20261207-07.json",
     "docs/adaptation/fragments/continuity-20261207-08.json",
     "docs/adaptation/fragments/continuity-20261207-09.json",
-    "docs/adaptation/fragments/continuity-20261207-10.json"
+    "docs/adaptation/fragments/continuity-20261207-10.json",
+    "docs/adaptation/fragments/continuity-20261209-01.json"
   ],
   "counts": {
-    "semantic_sources": 196,
+    "semantic_sources": 198,
     "code_sources": 159,
-    "semantic_nodes": 1204,
-    "semantic_edges": 1576,
+    "semantic_nodes": 1217,
+    "semantic_edges": 1592,
     "ast_nodes": 1827,
     "ast_edges": 6180,
     "literal_code_references": 48,
-    "raw_edges": 7804,
-    "nodes": 3031,
-    "edges": 6312,
-    "communities": 199
+    "raw_edges": 7820,
+    "nodes": 3044,
+    "edges": 6328,
+    "communities": 194
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1462,
@@ -2290,7 +2307,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "1e03c42efd436da877a5f17ef9354d3caea905d04a7e490df0547fcfe6f2fc3f",
+  "input_fingerprint": "42afed98bb6af70be028a688f1d27e96ec405e163ee755e396e65a0da75bd77e",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_recovery",
@@ -2651,12 +2668,12 @@
       ]
     }
   ],
-  "graph_sha256": "e0e8903f672cdcad0709e3d30840dd673d414f8ed97f6dfc9f8c75a17e7c5b29",
+  "graph_sha256": "63caae6a1fa6b940e75c9eec9d15f87d98e15f5b941a3701c8ae81ee1bed0afa",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "5e3218d136ca146fa200b5d385cffede47d4f66d23d510c46228b832fc034476"
+  "query_sha256": "8f6154c93cf3c48e63311215cc7af2d3c17c8cb0dc0b0b4b513a3dc4da6cfc15"
 }
