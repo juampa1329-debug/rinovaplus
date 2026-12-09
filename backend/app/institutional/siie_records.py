@@ -27,6 +27,8 @@ def section(kind, identity):
         "su",
         "al",
         "ar",
+        "ac",
+        "ap",
         "ct",
         "cr",
         "hp",

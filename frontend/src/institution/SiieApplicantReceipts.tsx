@@ -1,12 +1,17 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { Button, Notice } from "../shared/ui";
 import { useInstitution, useTask } from "./api";
+import { SiieApplicantAutomation } from "./SiieApplicantAutomation";
 
 type Row = {
   applicant_id: number;
   period_id: number;
   offer_id: number;
   event_id: string;
+  crm_state?: string;
+  intake_state?: string;
+  reply_state?: string;
+  code?: string;
 };
 type Page = {
   active: boolean;
@@ -86,6 +91,7 @@ export function SiieApplicantReceipts({
         </Button>
       </header>
       {task.notices}
+      <SiieApplicantAutomation />
       {page && !(page.active ?? page.test_active) && (
         <Notice>
           Configura un entorno de SIIE compatible para consultar los recibos.
@@ -137,6 +143,25 @@ export function SiieApplicantReceipts({
                   Período {row.period_id} · Oferta {row.offer_id}
                 </span>
                 <small>Evento {row.event_id}</small>
+                {row.crm_state && (
+                  <small>
+                    Ficha:{" "}
+                    {row.crm_state === "created"
+                      ? "Creada o vinculada"
+                      : row.crm_state}
+                  </small>
+                )}
+                {row.intake_state && (
+                  <small>
+                    Respuesta:{" "}
+                    {row.intake_state === "completed"
+                      ? "Preparada en campañas"
+                      : row.intake_state === "review_required"
+                        ? "Requiere revisión"
+                        : "Pendiente"}
+                  </small>
+                )}
+                {row.code && <small>{row.code}</small>}
               </Button>
             ))}
             {!page.items.length && (

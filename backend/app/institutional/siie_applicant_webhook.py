@@ -220,6 +220,10 @@ def store(settings, event):
 
 
 def install(app, settings):
+    from app.institutional import siie_applicant_crm
+
+    siie_applicant_crm.install(app, settings)
+
     @app.post(PATH, include_in_schema=False)
     async def receive(request: Request):
         environment = active_environment()
