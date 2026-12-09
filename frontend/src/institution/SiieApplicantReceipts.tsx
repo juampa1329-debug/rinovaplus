@@ -9,6 +9,8 @@ type Row = {
   event_id: string;
 };
 type Page = {
+  active: boolean;
+  environment: "test" | "production" | null;
   test_active: boolean;
   token_configured: boolean;
   items: Row[];
@@ -35,7 +37,11 @@ const labels = {
   Interna: "Origen interno en SIIE",
 };
 
-export function SiieApplicantReceipts({ autoLoad = false }: { autoLoad?: boolean }) {
+export function SiieApplicantReceipts({
+  autoLoad = false,
+}: {
+  autoLoad?: boolean;
+}) {
   const { call, session } = useInstitution();
   const task = useTask();
   const [page, setPage] = useState<Page | null>(null);
@@ -65,22 +71,31 @@ export function SiieApplicantReceipts({ autoLoad = false }: { autoLoad?: boolean
       setDetail(await call<Detail>(`${base}/${id}`));
     }, "");
   return (
-    <section aria-label="Recepción de aspirantes de SIIE Test">
+    <section aria-label="Recepción de aspirantes de SIIE">
       <header className="siie-registration-heading">
-        <h4>Aspirantes recibidos · SIIE Test</h4>
+        <h4>
+          Aspirantes recibidos · SIIE
+          {page?.environment === "production"
+            ? " Producción"
+            : page?.test_active
+              ? " Test"
+              : ""}
+        </h4>
         <Button variant="quiet" disabled={task.busy} onClick={() => read(0)}>
           Consultar aspirantes recibidos
         </Button>
       </header>
       {task.notices}
-      {page && !page.test_active && (
-        <Notice>Disponible con el entorno de SIIE Test.</Notice>
+      {page && !(page.active ?? page.test_active) && (
+        <Notice>
+          Configura un entorno de SIIE compatible para consultar los recibos.
+        </Notice>
       )}
-      {page?.test_active && (
+      {page && (page.active ?? page.test_active) && (
         <>
           <Notice>
             {page.token_configured
-              ? "Recepción habilitada en Test."
+              ? `Recepción habilitada en ${page?.environment === "production" ? "Producción" : "Test"}.`
               : "Falta configurar el token del webhook de aspirantes."}
           </Notice>
           <form

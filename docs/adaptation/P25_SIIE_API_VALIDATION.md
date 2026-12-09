@@ -117,7 +117,9 @@ En **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período c
 
 El 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta ficticia en PRE-ICFES G1, período 2027-A. La búsqueda de SIIE devolvió la misma ficha con historial vacío. El seguimiento `54499` obtuvo HTTP 201 y revisión 1. La actualización cambió la observación y la fecha de contacto sobre el mismo ID con HTTP 200 y revisión 2. Al volver a consultar el historial figuraba una sola fila, con `CRMRINOVAPLUS` y el asesor por separado. El reintento byte a byte, el plazo de espera, el conflicto con una operación pendiente y el bloqueo fuera de Test se comprobaron con un simulador local. No se ejercitaron todos los negativos de la guía contra el proveedor. La prueba no creó una matrícula, un volante ni un pago.
 
-### Webhook de aspirantes en Test
+### Webhook de aspirantes en Test y producción
+
+El [contrato de producción del 9 de diciembre](SIIE_APPLICANT_PRODUCTION_20261209.md) amplía este receptor con `environment: "production"`, aislamiento de eventos/aspirantes y consulta por ambiente. La ruta y el token dedicado se conservan. Las notas siguientes describen el ensayo original de Test; no usar `environment: "test"` para recuperar aspirantes de producción. La habilitación de recepción no corrige el asesor/estado de altas legacy ni autoriza recrearlas.
 
 **Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda únicamente el valor, con Build time desactivado, y vuelve a desplegar el backend. Este receptor acepta de 29 a 512 caracteres de letras ASCII, números, guion o guion bajo y compara el secreto exacto. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.
 

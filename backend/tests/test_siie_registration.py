@@ -16,9 +16,9 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from app.institutional import siie_forms as forms
 from app.institutional import siie_applicant_webhook as intake
 from app.institutional import siie_followups as followups
+from app.institutional import siie_forms as forms
 from app.institutional import siie_records as records
 from app.institutional import siie_registration as registration
 from app.institutional import siie_registration_client as client
@@ -181,7 +181,6 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
     assert client.post(intake.PATH, headers=headers, content=b"{}").status_code == 415
     assert client.post(intake.PATH, headers={**headers, "Content-Type": "application/json"}, content=b" " * 16385).status_code == 413
     for invalid in (
-        {**event, "environment": "production"},
         {**event, "event_type": "registration.created"},
         {**event, "occurred_at": "2026-12-05T10:00:00"},
         {**event, "data": {**event["data"], "NombreAspirante": ""}},
@@ -192,6 +191,7 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
     ):
         assert client.post(intake.PATH, headers=headers, json=invalid).status_code == 422
     assert "PRIVATE" not in caplog.text and not rows
+    assert client.post(intake.PATH, headers=headers, json={**event, "environment": "production"}).status_code == 409
 
     # Simulate a commit-path failure and require the same event to be recoverable.
     def failing_audit(*args, **kwargs):
@@ -212,7 +212,7 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
     assert again.status_code == 200 and len([kind for kind, _ in rows if kind == "al"]) == 1
 
     found = client.get(intake.API, params={"applicant_id": 451}).json()["items"]
-    assert found == [{"applicant_id": 451, "offer_id": 123, "period_id": 129, "event_id": event["event_id"]}]
+    assert found == [{"environment": "test", "applicant_id": 451, "offer_id": 123, "period_id": 129, "event_id": event["event_id"]}]
     stored = {**event["data"], "PrimerApellido": None, "Celular": None, "Mail": None}
     link_key = ("al", intake.applicant_ref(settings, 451))
     assert rows[link_key]["private"]["data"] == stored
@@ -232,9 +232,101 @@ def test_applicant_test_webhook_auth_validation_durable_identity_and_readback(se
     assert core_permission(intake.API, "GET") == ("crm.read", "admissions")
     assert core_permission(intake.API + "/451", "GET") == ("crm.write", "admissions")
     monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWEBPLUS/")
-    assert client.post(intake.PATH, headers=headers, json=event).status_code == 404
+    assert client.post(intake.PATH, headers=headers, json=event).status_code == 409
     assert client.get(intake.API + "/451").status_code == 404
     assert client.get(intake.API, params={"applicant_id": 451}).json()["items"] == []
+
+
+def test_applicant_production_namespaces_receipts_and_preserves_legacy_test_replay(settings, memory, monkeypatch):
+    journal, _, _ = memory
+    monkeypatch.setattr(intake, "transaction", registration.transaction)
+    monkeypatch.setattr(intake, "audit", lambda *a, **kw: None)
+    monkeypatch.setenv("SIIE_API_HOSTS", "siieplus.online")
+    monkeypatch.setenv(intake.TOKEN_ENV, "a" * 38)
+    app = FastAPI()
+    intake.install(app, settings)
+    local = TestClient(app, headers={"Authorization": "Bearer " + "a" * 38})
+    payload = {
+        "schema_version": "siie-aspirantes-v1", "event_type": "applicant.created",
+        "environment": "test", "event_id": str(uuid4()),
+        "occurred_at": "2026-12-09T10:00:00-05:00",
+        "data": {"Id_Aspirante": 451, "Id_DocAspirante": "0000000451", "TipoId": 1,
+                 "NombreAspirante": "SYNTHETIC", "PrimerApellido": "", "SegundoApellido": "",
+                 "Telefono": None, "Celular": "", "Mail": None, "Id_PrgOfrecido": 123,
+                 "Cnfrmdo": "", "Id_Periodo": 129, "Interna": None},
+    }
+    monkeypatch.setenv("SIIE_BASE_URL", intake.TEST_BASE)
+    assert local.post(intake.PATH, json=payload).json()["duplicate"] is False
+    parsed = intake.parse(json.dumps(payload).encode())
+    # Reproduce historical storage without migrating or rewriting its digest.
+    receipt = journal.pop(("ar", intake.receipt_ref(settings, parsed)))
+    journal["ar", payload["event_id"]] = receipt
+    link = journal["al", intake.applicant_ref(settings, 451)]
+    link["metadata"].pop("environment")
+    assert local.post(intake.PATH, json=payload).json()["duplicate"] is True
+    changed = {**payload, "data": {**payload["data"], "Id_Aspirante": 452}}
+    assert local.post(intake.PATH, json=changed).status_code == 409
+
+    production = {**payload, "environment": "production"}
+    monkeypatch.setenv("SIIE_BASE_URL", intake.PRODUCTION_BASE)
+    accepted = local.post(intake.PATH, json=production)
+    assert accepted.status_code == 200 and accepted.json() == {
+        "received": True, "duplicate": False, "event_id": payload["event_id"], "idAspirante": 451}
+    assert local.post(intake.PATH, json=production).json()["duplicate"] is True
+    assert local.post(intake.PATH, json=payload).status_code == 409
+    assert len([key for key in journal if key[0] == "al"]) == 2
+    assert len([key for key in journal if key[0] == "ar"]) == 2
+    page = local.get(intake.API, params={"applicant_id": 451}).json()
+    assert page["active"] and page["environment"] == "production" and not page["test_active"]
+    assert page["items"][0]["environment"] == "production"
+    assert local.get(intake.API + "/451").json()["data"]["PrimerApellido"] is None
+    same_person = {**production, "event_id": str(uuid4())}
+    assert local.post(intake.PATH, json=same_person).status_code == 200
+    assert len([key for key in journal if key[0] == "al"]) == 2
+    conflict = {**same_person, "data": {**same_person["data"], "PrimerApellido": "OTHER"}}
+    assert local.post(intake.PATH, json=conflict).status_code == 409
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/unsupported/")
+    assert local.post(intake.PATH, json=production).status_code == 404
+
+
+def test_applicant_recent_filters_environment_before_sql_pagination(settings):
+    from app.institutional.postgres_dialect import postgres_sql
+
+    connection = sqlite3.connect(":memory:")
+    connection.row_factory = sqlite3.Row
+    connection.execute("ATTACH ':memory:' AS crm_access")
+    connection.execute("CREATE TABLE crm_access.Setting (InstitutionId TEXT, Section TEXT, Document TEXT, Revision INT, UpdatedAt TEXT)")
+    for index in range(32):
+        metadata = {"applicant_id": index, **({"environment": "production"} if index < 30 else {})}
+        connection.execute("INSERT INTO crm_access.Setting VALUES (?,?,?,?,?)", (
+            INSTITUTION, "al:" + uuid4().hex, json.dumps({"metadata": metadata}), 1,
+            f"2026-12-09T10:00:{index:02d}Z"))
+
+    class Cursor:
+        description = None
+
+        def execute(self, sql, *parameters):
+            # Execute the same predicate/order on SQLite; only adapt its paging syntax.
+            sql = sql.replace("JSON_VALUE", "json_extract").replace("OFFSET ? ROWS FETCH NEXT 26 ROWS ONLY", "LIMIT 26 OFFSET ?")
+            self.cursor = connection.execute(sql, parameters)
+            self.description = self.cursor.description
+            return self
+
+        def fetchall(self):
+            from datetime import datetime
+            return [(*row[:3], datetime.fromisoformat(row[3])) for row in self.cursor.fetchall()]
+
+    cursor = Cursor()
+    production = records.recent(cursor, settings, "al", environment="production")
+    assert len(production["items"]) == 25 and production["has_more"]
+    assert all(row["environment"] == "production" for row in production["items"])
+    assert len(records.recent(cursor, settings, "al", offset=25, environment="production")["items"]) == 5
+    test = records.recent(cursor, settings, "al", environment="test")
+    assert len(test["items"]) == 2 and not test["has_more"]
+    # The deployed PostgreSQL adapter must support the same JSON predicate.
+    translated = postgres_sql("SELECT Section FROM crm_access.Setting WHERE COALESCE(JSON_VALUE(Document,'$.metadata.environment'),'test')=?", {"crm_access.Setting": "rinovaplus_crm.crm_access_setting"})
+    assert "JSON_VALUE" not in translated
+    connection.close()
 
 
 def test_followup_retry_preserves_receipt_scope_and_updates_one_record(settings, memory, monkeypatch):
@@ -927,7 +1019,9 @@ def test_registration_routes_have_admissions_crm_and_config_has_recent_admin_bou
 @pytest.fixture
 def projection_db(settings, monkeypatch):
     import re
+
     from pglast import parse_sql
+
     from app.institutional.operations_policy import layout
     from app.institutional.postgres_dialect import postgres_sql
     from app.modules.crm_configuration.application import service as crm
@@ -1459,8 +1553,8 @@ def test_siie_pre_registration_is_available_in_existing_reviewed_prospect_workfl
 
 
 def test_under_sixteen_requires_review_except_preicfes_and_never_invents_catalog_ids():
-    from zoneinfo import ZoneInfo
     from datetime import date
+    from zoneinfo import ZoneInfo
 
     value, choices = complete_form()
     today = datetime.now(ZoneInfo("America/Bogota")).date()
@@ -1500,6 +1594,7 @@ def test_crm_and_inbox_queries_parse_with_origin_filters_and_exact_parameter_ord
     settings, monkeypatch, area, origin, state
 ):
     from pglast import parse_sql
+
     from app.institutional import workspace
     from app.institutional.operations_policy import layout
     from app.institutional.postgres_dialect import postgres_sql

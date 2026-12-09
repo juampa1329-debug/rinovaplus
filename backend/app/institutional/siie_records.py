@@ -13,7 +13,24 @@ from app.institutional.db import institution, key, one
 
 
 def section(kind, identity):
-    if kind not in {"sd", "sw", "se", "sl", "sg", "sf", "sx", "sp", "so", "sa", "su", "al", "ar", "ct", "cr", "hp"}:
+    if kind not in {
+        "sd",
+        "sw",
+        "se",
+        "sl",
+        "sg",
+        "sf",
+        "sx",
+        "sp",
+        "so",
+        "sa",
+        "su",
+        "al",
+        "ar",
+        "ct",
+        "cr",
+        "hp",
+    }:
         raise ValueError("invalid_siie_record_kind")
     return kind + ":" + UUID(str(identity)).hex
 
@@ -78,18 +95,27 @@ def put(c, settings, kind, identity, metadata, private, previous=None):
     return previous["revision"] + 1
 
 
-def recent(c, settings, kind, *, offset=0):
+def recent(c, settings, kind, *, offset=0, environment=None):
     # Section is <=40 bytes in the installed schema; prefix is not user input.
     if kind not in {"sd", "sw", "se", "sf", "sx", "so", "al", "ct"}:
         raise ValueError("invalid_siie_record_kind")
     from app.institutional.db import rows, utc
 
+    scope = ""
+    parameters = [institution(settings), kind + ":%"]
+    if environment is not None:
+        if kind != "al" or environment not in {"test", "production"}:
+            raise ValueError("invalid_siie_record_environment")
+        scope = " AND COALESCE(JSON_VALUE(Document,'$.metadata.environment'),'test')=?"
+        parameters.append(environment)
+    parameters.append(offset)
+
     values = rows(
         c,
-        "SELECT Section,Document,Revision,UpdatedAt FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE ? ORDER BY UpdatedAt DESC,Section OFFSET ? ROWS FETCH NEXT 26 ROWS ONLY",
-        institution(settings),
-        kind + ":%",
-        offset,
+        "SELECT Section,Document,Revision,UpdatedAt FROM crm_access.Setting WHERE InstitutionId=? AND Section LIKE ?"
+        + scope
+        + " ORDER BY UpdatedAt DESC,Section OFFSET ? ROWS FETCH NEXT 26 ROWS ONLY",
+        *parameters,
     )
     return {
         "items": [
