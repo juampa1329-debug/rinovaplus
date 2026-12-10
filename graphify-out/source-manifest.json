@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot_note": "Vista específica de continuidad compilada el 9 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
+  "snapshot_note": "Vista específica de continuidad compilada el 10 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
   "sources": {
     "artifacts/live/advanced-followup-activation-20261127.json": {
       "sha256": "0918f19e82d4657ab56e21a44cdb3c9357106d478574c7c2c03477f4a719658c",
@@ -155,6 +155,11 @@
     "artifacts/live/inbox-sticker-handoff-recovery-20261128.json": {
       "sha256": "6e9544e71818fe4dd0394f9f618033fe24f884f94844046688bdd818629f94fa",
       "lines": 112,
+      "kind": "semantic"
+    },
+    "artifacts/live/masterclass-preicfes-launch-20261210.json": {
+      "sha256": "00761d4850d7ff97bedfdd649463db0dab600a673c5ed305ad1f7ebbf6a8e931",
+      "lines": 181,
       "kind": "semantic"
     },
     "artifacts/live/masterclass-updated-launch-20261207.json": {
@@ -993,8 +998,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "4d37965e925ac91505cce1b52a8b13dbdd4eee42ae22ea6931275f32a0d296c7",
-      "lines": 785,
+      "sha256": "5d523a31eb09fd86022b688f7ea11aa1a941d449af3c0856e21c03306d0a685c",
+      "lines": 786,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1235,6 +1240,11 @@
     "docs/adaptation/MASTERCLASS_INTERESTS_20261124.md": {
       "sha256": "28da10a3070be9c58d59e20ac3064045ae863ed20c9c49e47ad314988b749ba3",
       "lines": 11,
+      "kind": "semantic"
+    },
+    "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md": {
+      "sha256": "3d2a440818a4753e9da2504034da419d40dd7e52f1289ec005bee275392fe61c",
+      "lines": 52,
       "kind": "semantic"
     },
     "docs/adaptation/MASTERCLASS_UPDATED_LAUNCH_20261207.md": {
@@ -1892,6 +1902,11 @@
       "lines": 704,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261210-01.json": {
+      "sha256": "b0a5f13fe50da5ed96f56e883fee4a536a561b6cb273dd1dfead45e01ee71328",
+      "lines": 711,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -2152,6 +2167,7 @@
     "docs/adaptation/INBOX_STICKER_HANDOFF_RECOVERY_20261128.md",
     "docs/adaptation/INBOX_STORAGE_CONTENTION_20261124.md",
     "docs/adaptation/MASTERCLASS_INTERESTS_20261124.md",
+    "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
     "docs/adaptation/MASTERCLASS_UPDATED_LAUNCH_20261207.md",
     "docs/adaptation/NOVDIC_MASTERCLASS_LAUNCH_20261204.md",
     "docs/adaptation/NOVDIC_MASTERCLASS_MESSAGES_20261204.md",
@@ -2279,20 +2295,21 @@
     "docs/adaptation/fragments/continuity-20261207-08.json",
     "docs/adaptation/fragments/continuity-20261207-09.json",
     "docs/adaptation/fragments/continuity-20261207-10.json",
-    "docs/adaptation/fragments/continuity-20261209-01.json"
+    "docs/adaptation/fragments/continuity-20261209-01.json",
+    "docs/adaptation/fragments/continuity-20261210-01.json"
   ],
   "counts": {
-    "semantic_sources": 198,
+    "semantic_sources": 200,
     "code_sources": 159,
-    "semantic_nodes": 1217,
-    "semantic_edges": 1592,
+    "semantic_nodes": 1230,
+    "semantic_edges": 1608,
     "ast_nodes": 1827,
     "ast_edges": 6180,
     "literal_code_references": 48,
-    "raw_edges": 7820,
-    "nodes": 3044,
-    "edges": 6328,
-    "communities": 194
+    "raw_edges": 7836,
+    "nodes": 3057,
+    "edges": 6344,
+    "communities": 200
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1462,
@@ -2307,7 +2324,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "42afed98bb6af70be028a688f1d27e96ec405e163ee755e396e65a0da75bd77e",
+  "input_fingerprint": "7d26139329e87e616837d2812ed48b07c6484f5a6a63b1f27110e81874dba3fb",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_recovery",
@@ -2668,12 +2685,12 @@
       ]
     }
   ],
-  "graph_sha256": "63caae6a1fa6b940e75c9eec9d15f87d98e15f5b941a3701c8ae81ee1bed0afa",
+  "graph_sha256": "082818c25e82bdf19c638a265a5ce9a472d7c72e4761753c497f99c45e6b3966",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "8f6154c93cf3c48e63311215cc7af2d3c17c8cb0dc0b0b4b513a3dc4da6cfc15"
+  "query_sha256": "d8051844380c3176ba1c58447e5f153a2bcdbe2b40656375012e5285fa7854bb"
 }

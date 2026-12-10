@@ -1783,5 +1783,15 @@
     "mtime": 1796844220.315445,
     "ast_hash": "d08b07e0ff575d4d5294f3553be16ceb",
     "semantic_hash": "d08b07e0ff575d4d5294f3553be16ceb"
+  },
+  "artifacts/live/masterclass-preicfes-launch-20261210.json": {
+    "mtime": 1796922998.2163508,
+    "ast_hash": "f3ae7704041eeb43496a108b49d8dbc2",
+    "semantic_hash": "f3ae7704041eeb43496a108b49d8dbc2"
+  },
+  "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md": {
+    "mtime": 1796923048.7858279,
+    "ast_hash": "ff8936c69722e13b8cf8991a40bc5650",
+    "semantic_hash": "ff8936c69722e13b8cf8991a40bc5650"
   }
 }

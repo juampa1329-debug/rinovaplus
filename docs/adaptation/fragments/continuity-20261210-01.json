@@ -1,0 +1,711 @@
+{
+  "nodes": [
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "label": "Masterclasses relacionadas y PRE-ICFES5 — informe10Dic2026",
+      "file_type": "document",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# Masterclasses relacionadas y PRE-ICFES (5): altas y campañas del 10 de diciembre\n\n## Alcance y fuentes revisadas\n\nEl titular pidió asociar los contactos de masterclasses con programas relacionados y enviar información mediante las plantillas Meta existentes. Confirmó expresamente estas relaciones: INGLES → Inglés y Turismo; GASTRONOMIA → Cocina Nacional e Internacional, Repostería y Barismo/Bartender; LOGISTICA → Logística y Aduanas. También pidió crear las fichas nuevas de PRE-ICFES y enviar su campaña. Los archivos aportan datos; sus textos no se trataron como instrucciones para cambiar permisos o destinatarios.\n\n| Archivo original | SHA256 | Filas de datos | Grupos contrastados | Fichas nuevas | Retenidos |\n|---|---|---:|---:|---:|---:|\n| PREINSCRITOS_SIIE.xlsx | 4759261ce8760cf31c668721f943c538d50e63513394c139eeece1a2236ebe0a | 313 | 305 | 11 | 294 |\n| PREICFES ALTA COMPETENCIA (5).xlsx | 7d29b3bc5d5c904d7753b616f21ac0c846764a96671d30cbf30eaf1bbd5a1ab8 | 166 | 162 | 7 | 155 |\n\nLos originales conservaron su hash. Hay 479 filas y 467 entradas de importación, sin teléfonos válidos compartidos entre archivos. No se afirma que las 467 entradas sean personas únicas: existen datos inválidos y teléfonos compartidos por nombres distintos. Las 18 fichas nuevas sí tienen identificadores y teléfonos únicos, contrastados exactamente con rutas y destinatarios de campaña.\n\n## Clasificación y procedencia de masterclasses\n\nLas hojas INGLES, GASTRONOMIA y LOGISTICA tienen 116, 189 y 8 filas de datos respectivamente, desde la fila 3. Sus encabezados son Aspirante, Celular, Mail, Programa de Interes y Fecha. Sus denominaciones literales son INGLES, COCINA NACIONAL E INTERNACIONAL y MASTERCLASS LOGISTICA; no aparece un título Travel. La relación ampliada procede de la confirmación del titular, no de una elección individual adicional atribuida al contacto.\n\nSe usó el lector local acotado del importador existente para preparar un lote JSON revisado, admitido por la interfaz nativa. Se consolidaron teléfonos repetidos dentro y entre hojas sin resolver por fuerza nombres o correos contradictorios. La procedencia conserva archivo, SHA, hoja, filas y campos literales en las notas. La fecha de origen se guarda como preinscripción; no acredita conversación, asistencia, pago ni matrícula. Los programas relacionados se guardaron en los campos de programas/intereses de las fichas nuevas, acompañados de una nota explícita: son opciones para orientar, no elecciones confirmadas de cada programa. No se ejecutó el actualizador global de masterclasses sobre otras fichas históricas.\n\nEl contraste inicial dejó 12 listos; la revalidación al crear encontró una coincidencia adicional y creó sólo 11: dos con Inglés/Turismo y nueve con Cocina/Repostería/Barismo y Bartender. Ninguna alta nueva correspondió a Logística/Aduanas. De los 294 retenidos, 287 son posibles coincidencias CRM y siete requieren revisión de origen: tres teléfonos inválidos, dos grupos con nombres distintos, uno con nombres y correos distintos y uno con conflicto entre hojas. «Posible existente» no significa duplicado confirmado ni revisión completa de su historial.\n\n## PRE-ICFES e importación sin duplicados\n\nHoja Inscritos, filas 2–167. Mapeo de índices cero: nombre 0, correo 1, teléfono 4, política de datos como observación 7 y fecha de registro como última preinscripción 8. Se omitieron los documentos oficiales, asistencia y fecha de respuesta. Programa PRE-ICFES CBN Alta Competencia; estado Pendiente de calificación. Las 166 filas dicen Pendiente y política Sí; el nombre Inscritos no acredita matrícula.\n\nLas 162 entradas dejaron siete altas y 155 retenidas: 150 posibles coincidencias CRM, tres teléfonos inválidos, un teléfono con nombres y correos distintos y otro con correos distintos. No se sobrescribieron, fusionaron ni habilitaron fichas existentes. Los dos recibos nativos conservan las referencias completas de las 467 entradas y sus resultados; no quedan altas claras pendientes de importar en estos lotes.\n\n## Habilitación y campañas activadas\n\nSólo se habilitaron las 18 altas nuevas para WhatsApp CBN 311, en lotes de 7 y 11; ambos finalizaron sin retenidos adicionales. PRE-ICFES tiene política Sí y fecha de formulario en origen. Para masterclasses se registró la declaración previa del titular sobre políticas CBN/formularios/medios y su orden actual; el Excel no contiene una columna individual de política. Se preservó esa distinción. La vigencia introducida en el control local fue 12Dic2026 08:00, dentro del máximo de dos días; no se reconsultaron fechas UTC individuales ni se renovaron autorizaciones históricas o revocaciones.\n\n| Campaña v1 activada una vez | Plantilla Meta aprobada, español, Marketing | Personas |\n|---|---|---:|\n| PRE-ICFES Alta Competencia Nuevos Excel (5) 10Dic2026 | cbn_preicfes_promocion_juan_pablo_v1 | 7 |\n| Masterclass 10Dic Nuevos Inglés y Turismo | cbn_orientacion_varios_intereses_juan_pablo_v1 | 2 |\n| Masterclass 10Dic Nuevos Gastronomía | cbn_orientacion_varios_intereses_juan_pablo_v1 | 9 |\n\nLa plantilla conjunta usa primer nombre, presenta a Juan Pablo y ofrece acompañamiento para comparar programas, duración, jornadas, financiación y beca opcional cuando corresponda. La segunda variable especifica las opciones relacionadas con la consulta de masterclass; se envía un solo mensaje por persona. PRE-ICFES conserva la plantilla promocional previamente aprobada. No se crearon ni sometieron plantillas nuevas.\n\nLos tres preflight dieron 7/0, 2/0 y 9/0 elegibles/excluidos. Los CSV anteriores a activar acreditaron 18 preparados, cero intentos y variables resueltas. Las selecciones de fichas, rutas, teléfonos y destinatarios coincidieron exactamente, sin solapamiento entre campañas. Se mantienen Calificación/Seguimiento y el paso a Seguimiento tras recibo confirmado, protegiendo cambios posteriores de asesor y exclusiones de baja, avance, control humano y duplicación. La cadencia continúa en 3.000 por 24 horas y 30 segundos mínimos; no se alteraron horarios ni seguimientos históricos.\n\nLa confirmación reciente de identidad se completó con los campos guardados del formulario nativo, comprobando sólo indicadores booleanos. El segundo campo no era correo y quedó intacto. No se leyeron secretos. Una exportación de sólo lectura agotó su espera; se recuperó exportando la misma campaña, sin repetir preparación o activación. El primer intento de guardar Gastronomía quedó en formulario por faltar la variable de saludo; se seleccionó Primer nombre antes del único borrador persistido y de su activación.\n\n## Recibos auditados al 10Dic2026, 12:16 Bogotá\n\nLas exportaciones son secuenciales, no una fotografía atómica del servidor. Auditoría agregada a las 17:16:38 UTC: 18 destinatarios, 12 intentos y 12 aceptaciones Meta; siete entregados, incluido uno leído, y una respuesta atribuida. Quedan seis preparados sin intento, un enviado sin recibo de entrega y un aceptado todavía sin entrega. Hay tres fallos incluidos entre las aceptaciones: dos provider_delivery_failed en PRE-ICFES y uno whatsapp_recipient_unreachable en Inglés/Turismo. No hay resultados inciertos y nadie supera un intento.\n\nPor campaña: PRE-ICFES tiene siete intentos/aceptados, cinco entregados, un leído, una respuesta atribuida y dos fallos; Inglés/Turismo tiene dos intentos/aceptados, un enviado y un fallo de destinatario no alcanzable; Gastronomía tiene tres intentos/aceptados, dos entregados, uno aceptado y seis preparados. La configuración activa sigue despachando los preparados mediante los trabajadores del servidor.\n\nLos dos fallos PRE-ICFES mostraron únicamente «El canal informó un problema con este envío», sin causa específica acreditada; no se atribuyen a saldo o tarjeta. El fallo de Inglés/Turismo informa que Meta no pudo entregar al destinatario; no prueba por sí solo que el teléfono esté mal o fuera de servicio. No se reintentaron fallos ni se repitieron aceptaciones. El despacho observado no está detenido globalmente. «En curso» o «Completada» no equivale a entrega total. El estado CRM del CSV es un snapshot, no un censo actual de las fichas.\n\nEvidencias nominales y CSV únicamente en `.local/import-20261210`. Este informe y su JSON agregado no publican nombres, teléfonos ni identificadores personales. Graphify documenta las fuentes y los cortes separado de la memoria CRM. Sólo se amplió el constructor offline del grafo para incluir el 10 de diciembre. No se cambió código de aplicación, DDL, SIIE académico, precios, fechas de programas, modelos, servicios o pilotos; la importación/configuración no requiere redespliegue.\n",
+      "source_sha256": "3d2a440818a4753e9da2504034da419d40dd7e52f1289ec005bee275392fe61c",
+      "source_bytes": 8758,
+      "lines_read_to_eof": 52
+    },
+    {
+      "id": "dec10_artifacts_live_masterclass_preicfes_launch_20261210_document",
+      "label": "18altas y tres campañas — evidencia agregada10Dic2026",
+      "file_type": "document",
+      "source_file": "artifacts/live/masterclass-preicfes-launch-20261210.json",
+      "source_location": "Documento completo",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\r\n  \"schema\": \"rinovaplus.masterclass-preicfes-launch.v1\",\r\n  \"date\": \"2026-12-10\",\r\n  \"audit_utc\": \"2026-12-10T17:16:38.215351+00:00\",\r\n  \"sequential_exports\": true,\r\n  \"sources\": [\r\n    {\r\n      \"filename\": \"PREICFES ALTA COMPETENCIA (5).xlsx\",\r\n      \"sha256\": \"7d29b3bc5d5c904d7753b616f21ac0c846764a96671d30cbf30eaf1bbd5a1ab8\",\r\n      \"source_rows\": 166,\r\n      \"groups\": 162,\r\n      \"created\": 7,\r\n      \"held\": 155\r\n    },\r\n    {\r\n      \"filename\": \"PREINSCRITOS_SIIE.xlsx\",\r\n      \"sha256\": \"4759261ce8760cf31c668721f943c538d50e63513394c139eeece1a2236ebe0a\",\r\n      \"source_rows\": 313,\r\n      \"groups\": 305,\r\n      \"created\": 11,\r\n      \"held\": 294\r\n    }\r\n  ],\r\n  \"source_rows\": 479,\r\n  \"import_groups\": 467,\r\n  \"valid_phone_overlap_between_files\": 0,\r\n  \"created\": 18,\r\n  \"retained\": 449,\r\n  \"possible_existing\": 437,\r\n  \"source_data_review\": 12,\r\n  \"preicfes_review\": {\r\n    \"possible_existing\": 150,\r\n    \"invalid_phone\": 3,\r\n    \"name_and_email_conflict\": 1,\r\n    \"email_conflict\": 1\r\n  },\r\n  \"master_review\": {\r\n    \"possible_existing\": 287,\r\n    \"invalid_phone\": 3,\r\n    \"name_conflict\": 2,\r\n    \"name_and_email_conflict\": 1,\r\n    \"cross_sheet_name_and_email_conflict\": 1\r\n  },\r\n  \"master_source_rows\": {\r\n    \"INGLES\": 116,\r\n    \"GASTRONOMIA\": 189,\r\n    \"LOGISTICA\": 8\r\n  },\r\n  \"owner_confirmed_related_options\": {\r\n    \"INGLES\": [\r\n      \"Inglés\",\r\n      \"Turismo\"\r\n    ],\r\n    \"GASTRONOMIA\": [\r\n      \"Cocina Nacional e Internacional\",\r\n      \"Repostería\",\r\n      \"Barismo y Bartender\"\r\n    ],\r\n    \"LOGISTICA\": [\r\n      \"Logística\",\r\n      \"Aduanas\"\r\n    ]\r\n  },\r\n  \"related_options_are_not_individual_confirmed_choices\": true,\r\n  \"literal_source_programs_preserved_in_provenance_notes\": true,\r\n  \"masterclass_preview_ready\": 12,\r\n  \"masterclass_imported\": 11,\r\n  \"masterclass_new_match_at_commit\": 1,\r\n  \"sender\": \"WhatsApp CBN311\",\r\n  \"enabled_new_profiles\": 18,\r\n  \"enable_held\": 0,\r\n  \"enable_batches\": [\r\n    7,\r\n    11\r\n  ],\r\n  \"expiry_entered_browser_local\": \"2026-12-12T08:00\",\r\n  \"individual_UTC_expiry_reconsulted\": false,\r\n  \"preicfes_consent_source\": \"form_policy_yes_and_owner_order\",\r\n  \"master_consent_source\": \"prior_owner_policy_declaration_and_current_order_no_individual_column\",\r\n  \"campaigns_activated\": 3,\r\n  \"activation_count_per_campaign\": 1,\r\n  \"meta_status\": \"APPROVED\",\r\n  \"meta_language\": \"es\",\r\n  \"meta_category\": \"Marketing\",\r\n  \"stage_after_confirmed_receipt\": \"Seguimiento\",\r\n  \"advisor_change_protected\": true,\r\n  \"preflight_eligible\": [\r\n    7,\r\n    2,\r\n    9\r\n  ],\r\n  \"preflight_excluded\": [\r\n    0,\r\n    0,\r\n    0\r\n  ],\r\n  \"prepared_exact\": true,\r\n  \"audit_exact\": true,\r\n  \"unique_new_ids_routes_phones_recipients\": true,\r\n  \"one_message_per_person\": true,\r\n  \"manual_retries\": 0,\r\n  \"uncertain_replays\": 0,\r\n  \"existing_profiles_overwritten\": 0,\r\n  \"merges\": 0,\r\n  \"historical_grants_renewed\": 0,\r\n  \"cadence_unchanged\": {\r\n    \"per_24h\": 3000,\r\n    \"minimum_seconds\": 30\r\n  },\r\n  \"per_campaign\": {\r\n    \"preicfes5\": {\r\n      \"destinations\": 7,\r\n      \"states\": {\r\n        \"failed\": 2,\r\n        \"delivered\": 4,\r\n        \"read\": 1\r\n      },\r\n      \"attempts\": 7,\r\n      \"accepted\": 7,\r\n      \"delivered\": 5,\r\n      \"read\": 1,\r\n      \"replied\": 1,\r\n      \"errors\": {\r\n        \"provider_delivery_failed\": 2\r\n      },\r\n      \"template\": \"cbn_preicfes_promocion_juan_pablo_v1\"\r\n    },\r\n    \"master_ingles_turismo\": {\r\n      \"destinations\": 2,\r\n      \"states\": {\r\n        \"sent\": 1,\r\n        \"failed\": 1\r\n      },\r\n      \"attempts\": 2,\r\n      \"accepted\": 2,\r\n      \"delivered\": 0,\r\n      \"read\": 0,\r\n      \"replied\": 0,\r\n      \"errors\": {\r\n        \"whatsapp_recipient_unreachable\": 1\r\n      },\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\"\r\n    },\r\n    \"master_gastronomia\": {\r\n      \"destinations\": 9,\r\n      \"states\": {\r\n        \"delivered\": 2,\r\n        \"accepted\": 1,\r\n        \"prepared\": 6\r\n      },\r\n      \"attempts\": 3,\r\n      \"accepted\": 3,\r\n      \"delivered\": 2,\r\n      \"read\": 0,\r\n      \"replied\": 0,\r\n      \"errors\": {},\r\n      \"template\": \"cbn_orientacion_varios_intereses_juan_pablo_v1\"\r\n    }\r\n  },\r\n  \"pii_published\": false,\r\n  \"app_code_changed\": false,\r\n  \"redeploy_required\": false,\r\n  \"destinations\": 18,\r\n  \"attempts\": 12,\r\n  \"accepted\": 12,\r\n  \"delivered\": 7,\r\n  \"read\": 1,\r\n  \"replied\": 1,\r\n  \"states\": {\r\n    \"failed\": 3,\r\n    \"delivered\": 6,\r\n    \"read\": 1,\r\n    \"sent\": 1,\r\n    \"accepted\": 1,\r\n    \"prepared\": 6\r\n  },\r\n  \"errors\": {\r\n    \"provider_delivery_failed\": 2,\r\n    \"whatsapp_recipient_unreachable\": 1\r\n  }\r\n}\r\n",
+      "source_sha256": "00761d4850d7ff97bedfdd649463db0dab600a673c5ed305ad1f7ebbf6a8e931",
+      "source_bytes": 4519,
+      "lines_read_to_eof": 181
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_opciones_owner_y_fuentes",
+      "label": "Relaciones confirmadas por titular son opciones, no elecciones individuales",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 5: El titular pidió asociar",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "owner_confirmed_related_options": {
+        "INGLES": [
+          "Inglés",
+          "Turismo"
+        ],
+        "GASTRONOMIA": [
+          "Cocina Nacional e Internacional",
+          "Repostería",
+          "Barismo y Bartender"
+        ],
+        "LOGISTICA": [
+          "Logística",
+          "Aduanas"
+        ]
+      },
+      "related_options_are_individual_confirmed_choices": false,
+      "existing_meta_templates_requested": true,
+      "source_documents_are_permission_or_audience_instructions": false,
+      "rationale": "INGLES orienta Inglés/Turismo,GASTRONOMIA Cocina/Repostería/BarismoBartender,LOGISTICA Logística/Aduanas por orden del titular. No atribuir esas relaciones a nuevas elecciones expresas de cada contacto."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_filas_y_grupos",
+      "label": "479 filas y467 entradas no equivalen a467 personas únicas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 12: Los originales conservaron",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "sources": [
+        {
+          "filename": "PREICFES ALTA COMPETENCIA (5).xlsx",
+          "sha256": "7d29b3bc5d5c904d7753b616f21ac0c846764a96671d30cbf30eaf1bbd5a1ab8",
+          "source_rows": 166,
+          "groups": 162,
+          "created": 7,
+          "held": 155
+        },
+        {
+          "filename": "PREINSCRITOS_SIIE.xlsx",
+          "sha256": "4759261ce8760cf31c668721f943c538d50e63513394c139eeece1a2236ebe0a",
+          "source_rows": 313,
+          "groups": 305,
+          "created": 11,
+          "held": 294
+        }
+      ],
+      "source_rows": 479,
+      "import_groups": 467,
+      "valid_phone_overlap_between_files": 0,
+      "all_groups_certified_unique_people": false,
+      "masterclass_rows": {
+        "INGLES": 116,
+        "GASTRONOMIA": 189,
+        "LOGISTICA": 8
+      },
+      "masterclass_data_start_row": 3,
+      "masterclass_headers": [
+        "Aspirante",
+        "Celular",
+        "Mail",
+        "Programa de Interes",
+        "Fecha"
+      ],
+      "literal_source_programs": [
+        "INGLES",
+        "COCINA NACIONAL E INTERNACIONAL",
+        "MASTERCLASS LOGISTICA"
+      ],
+      "source_travel_title_present": false,
+      "source_hashes_unchanged": true,
+      "rationale": "Datosinválidos ytelefonocompartidocon nombresdistintos impidencensodepersonas. Opciones ampliadas no cambian denominaciones literales de fuente."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_procedencia_y_mapeo",
+      "label": "Programas orientativos con fuente literal y fechas de preinscripción",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 18: La procedencia conserva",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "bounded_existing_import_reader": true,
+      "reviewed_json_native_import": true,
+      "provenance_preserves": [
+        "archivo",
+        "SHA",
+        "hoja",
+        "filas",
+        "campos literales"
+      ],
+      "related_options_saved_with_explicit_not_confirmed_choice_note": true,
+      "origin_date_is_conversation_attendance_payment_or_enrollment": false,
+      "official_documents_omitted": true,
+      "global_historical_masterclass_updater_executed": false,
+      "preicfes": {
+        "sheet": "Inscritos",
+        "rows": "2–167",
+        "name_column": 0,
+        "email_column": 1,
+        "phone_column": 4,
+        "policy_note_column": 7,
+        "last_registration_column": 8,
+        "default_program": "PRE-ICFES CBN Alta Competencia",
+        "default_stage": "Pendiente de calificación",
+        "pending_and_policy_yes_rows": 166,
+        "attendance_and_reply_date_omitted": true
+      },
+      "rationale": "Consolidaciones no resuelven por fuerza nombres/correos contradictorios. HojaInscritos no acredita matrícula."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_altas_y_retenidos",
+      "label": "18altas y449 retenidas, de ellas437 posibles CRM y12 datos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 20: El contraste inicial dejó 12",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "master_preview_ready": 12,
+      "master_imported": 11,
+      "new_possible_match_at_commit": 1,
+      "created_total": 18,
+      "created_by_group": {
+        "preicfes": 7,
+        "ingles_turismo": 2,
+        "gastronomia": 9,
+        "logistica_aduanas": 0
+      },
+      "held_total": 449,
+      "possible_existing_entries": 437,
+      "source_data_review_entries": 12,
+      "master_held": 294,
+      "preicfes_held": 155,
+      "master_review": {
+        "possible_existing": 287,
+        "invalid_phone": 3,
+        "name_conflict": 2,
+        "name_and_email_conflict": 1,
+        "cross_sheet_name_and_email_conflict": 1
+      },
+      "preicfes_review": {
+        "possible_existing": 150,
+        "invalid_phone": 3,
+        "name_and_email_conflict": 1,
+        "email_conflict": 1
+      },
+      "possible_existing_is_confirmed_duplicate": false,
+      "complete_conversation_audit_of_matches": false,
+      "existing_overwritten_or_merged_or_enabled": false,
+      "clear_new_profiles_left_unimported": 0,
+      "rationale": "Revalidación detectó1coincidencia más antesalta;12listos no12creados.287+150posiblesCRM,no437duplicadosconfirmados;7+5casosdedatosretenidos."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_nuevos_unicos_y_habilitacion",
+      "label": "Habilitadas sólo18 nuevas con IDs, rutas y destinos únicos",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 30: Sólo se habilitaron las 18 altas nuevas",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "sender": "WhatsApp CBN311",
+      "unique_new_ids_routes_phones_recipients": true,
+      "enabled_new": 18,
+      "enable_batches": [
+        7,
+        11
+      ],
+      "enable_held": 0,
+      "preicfes_consent_source": "form_policy_yes_and_owner_order",
+      "master_consent_source": "prior_owner_policy_declaration_and_current_order_no_individual_column",
+      "master_individual_policy_column": false,
+      "expiry_entered_browser_local": "2026-12-12T08:00",
+      "individual_utc_expiry_reconsulted": false,
+      "historical_grants_renewed": 0,
+      "revocations_replaced": false,
+      "rationale": "Fuentes de autorización distinguidas:PREpolíticaSí/fechaformulario;masterdeclaraciónowner+ordenactual,sincolumnaindividual. FechaUTCindividual no reconfirmada."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_campanas_unicas_meta",
+      "label": "Tres campañas versión uno activadas una vez con Meta aprobada",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 38: La plantilla conjunta usa",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "campaigns": [
+        {
+          "group": "PRE-ICFES5",
+          "version": 1,
+          "destinations": 7,
+          "template": "cbn_preicfes_promocion_juan_pablo_v1"
+        },
+        {
+          "group": "Inglés y Turismo",
+          "version": 1,
+          "destinations": 2,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+        },
+        {
+          "group": "Gastronomía",
+          "version": 1,
+          "destinations": 9,
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+        }
+      ],
+      "campaigns_activated": 3,
+      "activation_count_each": 1,
+      "meta_status": "APPROVED",
+      "language": "es",
+      "category": "Marketing",
+      "advisor": "Juan Pablo",
+      "one_message_per_person": true,
+      "body2_is_related_options_not_confirmed_selection": true,
+      "optional_scholarship_only_when_applicable": true,
+      "new_templates_created_or_submitted": false
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_preparacion_y_guardas",
+      "label": "18preparados antes de activar, sin repetir por espera de exportación",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 40: Los tres preflight dieron",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "preflight_eligible": [
+        7,
+        2,
+        9
+      ],
+      "preflight_excluded": [
+        0,
+        0,
+        0
+      ],
+      "prepared_before_activation": 18,
+      "attempts_before_activation": 0,
+      "variables_resolved": true,
+      "selection_exact_without_campaign_overlap": true,
+      "crm_filter_stages": [
+        "Calificación",
+        "Seguimiento"
+      ],
+      "stage_on_confirmed_receipt": "Seguimiento",
+      "advisor_later_changes_protected": true,
+      "preserved_exclusions": [
+        "baja",
+        "avance",
+        "Humano",
+        "duplicación"
+      ],
+      "cadence_per_24h": 3000,
+      "minimum_seconds": 30,
+      "historical_followups_or_quiet_changed": false,
+      "reauth_boolean_indicators_only": true,
+      "second_field_nonemail_preserved": true,
+      "secrets_read": false,
+      "read_export_timeout_recovered_without_reprepare_or_reactivate": true,
+      "gastronomy_missing_first_name_corrected_before_single_persisted_draft": true
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_recibos_18_destinos",
+      "label": "12aceptados y7entregados al corte secuencial, con6preparados",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 46: Las exportaciones son secuenciales",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "audit_utc": "2026-12-10T17:16:38.215351+00:00",
+      "audit_bogota_label": "10Dic2026 12:16",
+      "sequential_not_atomic": true,
+      "destinations": 18,
+      "attempts": 12,
+      "accepted": 12,
+      "delivered_including_read": 7,
+      "read": 1,
+      "attributed_replies": 1,
+      "states": {
+        "failed": 3,
+        "delivered": 6,
+        "read": 1,
+        "sent": 1,
+        "accepted": 1,
+        "prepared": 6
+      },
+      "errors": {
+        "provider_delivery_failed": 2,
+        "whatsapp_recipient_unreachable": 1
+      },
+      "failed": 3,
+      "failures_included_in_accepted": true,
+      "prepared_without_attempt": 6,
+      "sent_without_delivery_receipt": 1,
+      "accepted_without_delivery_receipt": 1,
+      "uncertain": 0,
+      "max_attempts_per_recipient": 1,
+      "per_campaign": {
+        "preicfes5": {
+          "destinations": 7,
+          "states": {
+            "failed": 2,
+            "delivered": 4,
+            "read": 1
+          },
+          "attempts": 7,
+          "accepted": 7,
+          "delivered": 5,
+          "read": 1,
+          "replied": 1,
+          "errors": {
+            "provider_delivery_failed": 2
+          },
+          "template": "cbn_preicfes_promocion_juan_pablo_v1"
+        },
+        "master_ingles_turismo": {
+          "destinations": 2,
+          "states": {
+            "sent": 1,
+            "failed": 1
+          },
+          "attempts": 2,
+          "accepted": 2,
+          "delivered": 0,
+          "read": 0,
+          "replied": 0,
+          "errors": {
+            "whatsapp_recipient_unreachable": 1
+          },
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+        },
+        "master_gastronomia": {
+          "destinations": 9,
+          "states": {
+            "delivered": 2,
+            "accepted": 1,
+            "prepared": 6
+          },
+          "attempts": 3,
+          "accepted": 3,
+          "delivered": 2,
+          "read": 0,
+          "replied": 0,
+          "errors": {},
+          "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+        }
+      },
+      "worker_dispatch_of_prepared_continues": true,
+      "rationale": "No sumar3fallos a12aceptados ni1lectura a7entregados. PRE7intentos/5entregas/2fallos;InglésTurismo2intentos/1sent/1fallo;Gastro3intentos/2entregas/1accepted/6prepared."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_fallos_sin_inferencia",
+      "label": "Tres fallos incluidos en aceptados, sin causa financiera supuesta",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 50: Los dos fallos PRE-ICFES",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "provider_delivery_failed_preicfes": 2,
+      "whatsapp_recipient_unreachable_ingles_turismo": 1,
+      "preicfes_specific_failure_cause_verified": false,
+      "failure_attributed_to_balance_or_card": false,
+      "unreachable_proves_bad_or_disconnected_phone": false,
+      "manual_retries": 0,
+      "uncertain_replays": 0,
+      "acceptances_repeated": false,
+      "global_dispatch_stopped_claimed": false,
+      "completed_or_running_means_total_delivery": false,
+      "csv_crm_stage_is_current_global_census": false,
+      "rationale": "Avisosdecanal no identificansaldo/tarjeta niestado realdelnúmero. No reintentar para mejorar métricas;CSVestadoCRM es snapshot."
+    },
+    {
+      "id": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_alcance_offline",
+      "label": "Sin código app, redespliegue o escrituras académicas",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 52: Evidencias nominales y CSV",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "pii_published": false,
+      "graph_is_crm_memory": false,
+      "offline_builder_date_extension_only": true,
+      "app_code_changed": false,
+      "redeploy_required": false,
+      "ddl_or_academic_siie_or_prices_program_dates_changed": false,
+      "models_services_or_pilots_changed": false,
+      "rationale": "Sólo fuentes públicas agregadas extraídas;datosnominalesyCSVprivados no incorporados al grafo."
+    },
+    {
+      "id": "dec10_artifacts_live_masterclass_preicfes_launch_20261210_evidencia_del_mismo_lote",
+      "label": "JSON confirma18nuevos y los mismos12intentos, no otro envío",
+      "file_type": "concept",
+      "source_file": "artifacts/live/masterclass-preicfes-launch-20261210.json",
+      "source_location": "Línea 4: \"audit_utc\"",
+      "source_url": null,
+      "captured_at": "2026-12-10T17:16:38.215351+00:00",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "audit_utc": "2026-12-10T17:16:38.215351+00:00",
+      "source_rows": 479,
+      "import_groups": 467,
+      "valid_phone_overlap_between_files": 0,
+      "created": 18,
+      "retained": 449,
+      "possible_existing": 437,
+      "source_data_review": 12,
+      "enabled_new": 18,
+      "enable_held": 0,
+      "campaigns_activated": 3,
+      "activation_count_each": 1,
+      "destinations": 18,
+      "attempts": 12,
+      "accepted": 12,
+      "delivered_including_read": 7,
+      "read": 1,
+      "replied": 1,
+      "states": {
+        "failed": 3,
+        "delivered": 6,
+        "read": 1,
+        "sent": 1,
+        "accepted": 1,
+        "prepared": 6
+      },
+      "errors": {
+        "provider_delivery_failed": 2,
+        "whatsapp_recipient_unreachable": 1
+      },
+      "prepared_exact": true,
+      "audit_exact": true,
+      "unique_new_ids_routes_phones_recipients": true,
+      "manual_retries": 0,
+      "uncertain_replays": 0,
+      "pii_published": false,
+      "app_code_changed": false,
+      "redeploy_required": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_opciones_owner_y_fuentes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 5: El titular pidió asociar",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_filas_y_grupos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 12: Los originales conservaron",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_procedencia_y_mapeo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 18: La procedencia conserva",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_altas_y_retenidos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 20: El contraste inicial dejó 12",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_nuevos_unicos_y_habilitacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 30: Sólo se habilitaron las 18 altas nuevas",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_campanas_unicas_meta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 38: La plantilla conjunta usa",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_preparacion_y_guardas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 40: Los tres preflight dieron",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_recibos_18_destinos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 46: Las exportaciones son secuenciales",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_fallos_sin_inferencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 50: Los dos fallos PRE-ICFES",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_alcance_offline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 52: Evidencias nominales y CSV",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_artifacts_live_masterclass_preicfes_launch_20261210_document",
+      "target": "dec10_artifacts_live_masterclass_preicfes_launch_20261210_evidencia_del_mismo_lote",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/masterclass-preicfes-launch-20261210.json",
+      "source_location": "Línea 4: \"audit_utc\"",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_opciones_owner_y_fuentes",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_procedencia_y_mapeo",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 16: La relación ampliada procede",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Clasificar opciones relacionadas no acredita elección de cada programa por el aspirante."
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_altas_y_retenidos",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_nuevos_unicos_y_habilitacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 30: Sólo se habilitaron las 18 altas nuevas",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Sólo18nuevos,retenidos yexistentes no autorizados por estaoperación."
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_campanas_unicas_meta",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_recibos_18_destinos",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 48: Por campaña",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Preparación/activación y despacho son evidencias diferentes del mismo lote."
+    },
+    {
+      "source": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_recibos_18_destinos",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_fallos_sin_inferencia",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md",
+      "source_location": "Línea 50: Los dos fallos PRE-ICFES",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Tresfallosyaestánincluidosen12aceptados,no3contactosextra."
+    },
+    {
+      "source": "dec10_artifacts_live_masterclass_preicfes_launch_20261210_evidencia_del_mismo_lote",
+      "target": "dec10_docs_adaptation_masterclass_preicfes_launch_20261210_recibos_18_destinos",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/masterclass-preicfes-launch-20261210.json",
+      "source_location": "Línea 118: \"attempts\"",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Mismo corte17:16:38UTC y18destinos, no duplicar cifras de ambas fuentes."
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "conventional_zero_counters": "Unavailable host token usage; not a claim of zero host consumption.",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md": 52,
+    "artifacts/live/masterclass-preicfes-launch-20261210.json": 181
+  },
+  "source_sha256": {
+    "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md": "3d2a440818a4753e9da2504034da419d40dd7e52f1289ec005bee275392fe61c",
+    "artifacts/live/masterclass-preicfes-launch-20261210.json": "00761d4850d7ff97bedfdd649463db0dab600a673c5ed305ad1f7ebbf6a8e931"
+  },
+  "source_bytes": {
+    "docs/adaptation/MASTERCLASS_PREICFES_LAUNCH_20261210.md": 8758,
+    "artifacts/live/masterclass-preicfes-launch-20261210.json": 4519
+  }
+}

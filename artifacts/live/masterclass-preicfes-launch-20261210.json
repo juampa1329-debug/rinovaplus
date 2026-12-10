@@ -1,0 +1,181 @@
+{
+  "schema": "rinovaplus.masterclass-preicfes-launch.v1",
+  "date": "2026-12-10",
+  "audit_utc": "2026-12-10T17:16:38.215351+00:00",
+  "sequential_exports": true,
+  "sources": [
+    {
+      "filename": "PREICFES ALTA COMPETENCIA (5).xlsx",
+      "sha256": "7d29b3bc5d5c904d7753b616f21ac0c846764a96671d30cbf30eaf1bbd5a1ab8",
+      "source_rows": 166,
+      "groups": 162,
+      "created": 7,
+      "held": 155
+    },
+    {
+      "filename": "PREINSCRITOS_SIIE.xlsx",
+      "sha256": "4759261ce8760cf31c668721f943c538d50e63513394c139eeece1a2236ebe0a",
+      "source_rows": 313,
+      "groups": 305,
+      "created": 11,
+      "held": 294
+    }
+  ],
+  "source_rows": 479,
+  "import_groups": 467,
+  "valid_phone_overlap_between_files": 0,
+  "created": 18,
+  "retained": 449,
+  "possible_existing": 437,
+  "source_data_review": 12,
+  "preicfes_review": {
+    "possible_existing": 150,
+    "invalid_phone": 3,
+    "name_and_email_conflict": 1,
+    "email_conflict": 1
+  },
+  "master_review": {
+    "possible_existing": 287,
+    "invalid_phone": 3,
+    "name_conflict": 2,
+    "name_and_email_conflict": 1,
+    "cross_sheet_name_and_email_conflict": 1
+  },
+  "master_source_rows": {
+    "INGLES": 116,
+    "GASTRONOMIA": 189,
+    "LOGISTICA": 8
+  },
+  "owner_confirmed_related_options": {
+    "INGLES": [
+      "Inglés",
+      "Turismo"
+    ],
+    "GASTRONOMIA": [
+      "Cocina Nacional e Internacional",
+      "Repostería",
+      "Barismo y Bartender"
+    ],
+    "LOGISTICA": [
+      "Logística",
+      "Aduanas"
+    ]
+  },
+  "related_options_are_not_individual_confirmed_choices": true,
+  "literal_source_programs_preserved_in_provenance_notes": true,
+  "masterclass_preview_ready": 12,
+  "masterclass_imported": 11,
+  "masterclass_new_match_at_commit": 1,
+  "sender": "WhatsApp CBN311",
+  "enabled_new_profiles": 18,
+  "enable_held": 0,
+  "enable_batches": [
+    7,
+    11
+  ],
+  "expiry_entered_browser_local": "2026-12-12T08:00",
+  "individual_UTC_expiry_reconsulted": false,
+  "preicfes_consent_source": "form_policy_yes_and_owner_order",
+  "master_consent_source": "prior_owner_policy_declaration_and_current_order_no_individual_column",
+  "campaigns_activated": 3,
+  "activation_count_per_campaign": 1,
+  "meta_status": "APPROVED",
+  "meta_language": "es",
+  "meta_category": "Marketing",
+  "stage_after_confirmed_receipt": "Seguimiento",
+  "advisor_change_protected": true,
+  "preflight_eligible": [
+    7,
+    2,
+    9
+  ],
+  "preflight_excluded": [
+    0,
+    0,
+    0
+  ],
+  "prepared_exact": true,
+  "audit_exact": true,
+  "unique_new_ids_routes_phones_recipients": true,
+  "one_message_per_person": true,
+  "manual_retries": 0,
+  "uncertain_replays": 0,
+  "existing_profiles_overwritten": 0,
+  "merges": 0,
+  "historical_grants_renewed": 0,
+  "cadence_unchanged": {
+    "per_24h": 3000,
+    "minimum_seconds": 30
+  },
+  "per_campaign": {
+    "preicfes5": {
+      "destinations": 7,
+      "states": {
+        "failed": 2,
+        "delivered": 4,
+        "read": 1
+      },
+      "attempts": 7,
+      "accepted": 7,
+      "delivered": 5,
+      "read": 1,
+      "replied": 1,
+      "errors": {
+        "provider_delivery_failed": 2
+      },
+      "template": "cbn_preicfes_promocion_juan_pablo_v1"
+    },
+    "master_ingles_turismo": {
+      "destinations": 2,
+      "states": {
+        "sent": 1,
+        "failed": 1
+      },
+      "attempts": 2,
+      "accepted": 2,
+      "delivered": 0,
+      "read": 0,
+      "replied": 0,
+      "errors": {
+        "whatsapp_recipient_unreachable": 1
+      },
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+    },
+    "master_gastronomia": {
+      "destinations": 9,
+      "states": {
+        "delivered": 2,
+        "accepted": 1,
+        "prepared": 6
+      },
+      "attempts": 3,
+      "accepted": 3,
+      "delivered": 2,
+      "read": 0,
+      "replied": 0,
+      "errors": {},
+      "template": "cbn_orientacion_varios_intereses_juan_pablo_v1"
+    }
+  },
+  "pii_published": false,
+  "app_code_changed": false,
+  "redeploy_required": false,
+  "destinations": 18,
+  "attempts": 12,
+  "accepted": 12,
+  "delivered": 7,
+  "read": 1,
+  "replied": 1,
+  "states": {
+    "failed": 3,
+    "delivered": 6,
+    "read": 1,
+    "sent": 1,
+    "accepted": 1,
+    "prepared": 6
+  },
+  "errors": {
+    "provider_delivery_failed": 2,
+    "whatsapp_recipient_unreachable": 1
+  }
+}

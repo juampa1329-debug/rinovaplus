@@ -28,6 +28,7 @@ FRAGMENT_GLOBS = (
     "continuity-2026112[78]*.json",
     "continuity-20261130*.json",
     "continuity-2026120[124579]*.json",
+    "continuity-20261210*.json",
 )
 CODE_SOURCES = (
     "backend/app/institutional/channel_reservations.py",
@@ -191,7 +192,7 @@ CODE_SOURCES = (
     "frontend/src/institution/contactEditing.ts",
 )
 SNAPSHOT_NOTE = (
-    "Vista específica de continuidad compilada el 9 de diciembre de 2026. "
+    "Vista específica de continuidad compilada el 10 de diciembre de 2026. "
     "Conserva los cortes históricos y las fechas propias de nuevas fuentes; "
     "el AST refleja el checkout al construir. No equivale por sí sola a una lectura "
     "productiva en vivo ni a un inventario completo del repositorio o sus conversaciones."
@@ -495,7 +496,7 @@ def current_sources(semantic_sources: dict, fragments: list[str]) -> dict:
 
 def discover_document_scope() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix()
-                  for pattern in ("*2026112[45678].md", "*20261130.md", "*2026120[124579].md")
+                  for pattern in ("*2026112[45678].md", "*20261130.md", "*2026120[124579].md", "*20261210.md")
                   for p in (ROOT / "docs/adaptation").glob(pattern))
 
 
