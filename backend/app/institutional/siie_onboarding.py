@@ -395,27 +395,27 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
         return False
     if incoming["Body"] != body:
         return False
-    # Prefer the current phone/contact's source registration. An exact document
-    # is the fallback only; no substring/name scan or unbounded event traversal.
+    # A document declaration takes precedence over the chat's phone. A lookup
+    # only prepares the challenge and never grants access to the registration.
     current = records.get(c, settings, "sg", sender["contact_id"])
     event_id = current["private"].get("event_id") if current else None
     receipt = records.get(c, settings, "se", event_id) if event_id else phone_source
-    if not receipt and not declared:
-        receipt = receipt_for_route(c, settings, item, linked, environment)
-    basis = "phone"
-    from app.institutional.siie_webhook import phone
-    candidate = receipt["private"].get("event", {}) if receipt else {}
-    person = candidate.get("persona") or {}
-    if receipt and (candidate.get("event_type") != "registration.created"
-                    or not isinstance(person, dict) or not isinstance(person.get("celular"), str)
-                    or phone(person["celular"]) != phone(sender["waId"])):
-        receipt = None
-    if declared and (not receipt or str(receipt["private"]["event"].get("documento") or "").upper() != declared):
+    if declared:
         source_link = records.get(c, settings, "sl", person_ref(settings, {"documento": declared}))
         snapshot = source_link["private"].get("snapshot", {}) if source_link else {}
-        event_id = snapshot.get("event_id")
-        receipt = records.get(c, settings, "se", event_id) if event_id else None
+        if event_id := snapshot.get("event_id"):
+            receipt = records.get(c, settings, "se", event_id)
         basis = "document"
+    else:
+        from app.institutional.siie_webhook import phone
+        basis = "phone"
+        if not receipt:
+            receipt = receipt_for_route(c, settings, item, linked, environment)
+        candidate = receipt["private"].get("event", {}) if receipt else {}
+        person = candidate.get("persona") or {}
+        if (not isinstance(person, dict) or not isinstance(person.get("celular"), str)
+                or phone(person["celular"]) != phone(sender["waId"])):
+            return False
     if not receipt:
         return False  # The ordinary agent asks for document/type without claiming a lookup succeeded.
     event = receipt["private"]["event"]
@@ -423,7 +423,6 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     if (event.get("event_type") != "registration.created" or not preicfes(event.get("programa", ""))
             or not receipt_in_scope(c, settings, receipt, environment)
             or not isinstance(event.get("documento"), str) or not event["documento"]
-            or not isinstance(event.get("persona"), dict) or not isinstance(event["persona"].get("celular"), str)
             or declared and event["documento"].upper() != declared):
         return False
     identity = stable("recovery", db.institution(settings), environment["fingerprint"], event_id, sender["conversationId"])
@@ -853,10 +852,11 @@ class Worker:
                 self.active(c)
                 chat(c, self.settings, sender)
             registered = finance.source.request("registration", {k: event[k] for k in finance.source.IDS}, private["environment"])["data"]
+            recovery_basis = (private.get("recovery") or {}).get("basis")
             if (private.get("initial_vouchers") and not preicfes(registered.get("programName", ""))
                     or any(registered.get(k) != event[k] for k in finance.source.IDS)
                     or registered["documento"].upper() != event["documento"].upper()
-                    or phone(registered["celular"]) != phone(event["persona"]["celular"] if private.get("recovery") else sender["waId"])):
+                    or recovery_basis != "document" and phone(registered["celular"]) != phone(sender["waId"])):
                 raise HTTPException(409, "siie_finance_registration_mismatch")
             self.update({"registration": registered})
         with self.tx() as c:

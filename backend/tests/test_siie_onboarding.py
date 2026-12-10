@@ -357,9 +357,10 @@ def test_phone_discovery_is_bounded_authenticated_and_never_confirms_identity(re
         assert queries[1][1][-1] == "keyed-fixture" and p.sender["waId"] not in queries[1][1]
 
 
-def test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner(recovery_case):
+@pytest.mark.parametrize("event_phone", ["3000000000", "3111111111", ""])
+def test_document_takes_precedence_over_phone_without_replacing_the_source_owner(recovery_case, event_phone):
     p = recovery_case
-    p.sender["waId"] = "573111111111"
+    p.values[("se", p.event)]["private"]["event"]["persona"]["celular"] = event_phone
     p.incoming["Body"] = "Mi cédula es FIXTURE123"
     original = deepcopy(p.values[("sl", p.source_link)])
     assert p.start()
@@ -780,7 +781,10 @@ def test_preparation_corroborates_and_binds_before_grant_without_assigning_or_or
 
 
 @pytest.mark.parametrize("separate_number", [False, True])
-def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monkeypatch, separate_number):  # noqa: F811
+@pytest.mark.parametrize("recovery_basis", [None, "document"])
+def test_challenge_is_sent_only_after_read_only_source_corroboration(
+    pilot, monkeypatch, separate_number, recovery_basis,  # noqa: F811
+):
     p = pilot
     event_id = next(i for k, i in p.store if k == "se")
     event = p.store[("se", event_id)]["private"]["event"]
@@ -789,6 +793,12 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
     p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
         "event_id": event_id, "environment": p.env, "policy_revision": 1, "outputs": {}, "attempts": 1}}
+    if recovery_basis:
+        p.proof["waId"] = "573111111111"
+        event["persona"]["celular"] = "3222222222"
+        p.store[("so", job_id)]["private"].update(
+            sender=p.proof, recovery={"basis": recovery_basis, "source_message": p.choice},
+        )
     if separate_number:
         p.store[("so", job_id)]["private"]["pending_number"] = {"message": p.choice, "number": "FIXTURE123"}
     worker = intake.Worker(p.service.settings)
@@ -796,6 +806,7 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
     monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 2}, None))
     monkeypatch.setattr(intake, "receiver", lambda *args: (event, p.proof))
+    monkeypatch.setattr(intake, "recovery_receiver", lambda *args: (event, p.proof))
     notices = []
     monkeypatch.setattr(worker, "notify", lambda phase, body, state, **kw: notices.append((phase, body, state)))
     before = len(p.calls)
