@@ -18,6 +18,9 @@ POLICY = (
     "Responde con los datos del área sin convertir la consulta en una oferta. Para trámites "
     "de expedientes, diplomas, notas y certificados expedidos por CBN usa Registro y Control. "
     "Para recaudos, recibos, saldos, devoluciones o consultas de Tesorería y Contabilidad, comparte el contacto de Tesorería. "
+    "En consultas de estudio, Contabilidad, Contabilidad y Finanzas y Contabilidad Sistematizada y Finanzas "
+    "identifican el programa de la Escuela de Administración. Orienta con la ficha y el contexto del anuncio. "
+    "La palabra Contabilidad sola no indica un trámite con el departamento. "
     "Si también pregunta por un programa, contesta esa parte. Conserva la orientación de Admisiones "
     "sobre precios, planes y requisitos, la información publicada de ceremonias y la gestión verificada de volantes de PRE-ICFES. "
     "El directorio orienta sobre a quién escribir o llamar. No confirma trámites, saldos ni pagos."
@@ -41,9 +44,19 @@ def department_reply(question):
         (re.fullmatch(documents + r"[.?!]*", text) or re.search(requests_document, text) and re.search(documents, text))
         and not re.search(r"\b(?:inscri\w*|matricul\w*|bachiller\w*|colegio|cambridge|eps|sisben|saber 11|ceremonia|invitacion)\b", text)
     )
+    accounting_program = r"\bcontabilidad(?: sistematizada)? y finanzas\b"
+    if re.search(accounting_program, text) and re.search(
+        r"\b(?:me interesa|informacion sobre|informacion de|estudiar|conocer el programa|"
+        r"inscribirme|matricularme)\b", text
+    ):
+        return None
     finance = re.search(
-        r"\b(?:tesoreria|contabilidad|saldo pendiente|estado de cuenta|devolucion|reembolso|paz y salvo financiero|"
+        r"\b(?:tesoreria|saldo pendiente|estado de cuenta|devolucion|reembolso|paz y salvo financiero|"
         r"recibo de pago|factura|comprobante de pago|mi pago no (?:aparece|se refleja))\b", text
+    ) or re.search(
+        r"\b(?:contacto|telefono|numero|correo|departamento|area|oficina) de contabilidad\b|"
+        r"\b(?:hablar|comunicarme|contactar) con contabilidad\b",
+        re.sub(accounting_program, "", text),
     )
     if re.search(r"\b(?:volante|(?:como|donde)\s+(?:puedo\s+)?pagar)\b", text) and not re.search(
         r"\b(?:contacto|tel[eé]fono|numero|correo|hablar con|comunicarme con)\b", text
