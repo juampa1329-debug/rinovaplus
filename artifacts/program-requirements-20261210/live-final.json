@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-10",
+  "status": "completed_live_verified",
+  "commit": "119939072d055aaaaf625c06b14896302606afa1",
+  "deployment": "fzct0xsx06zml9t6duv9zjqc",
+  "cause": "School-level questions were treated as orientation and the requirements source was omitted",
+  "code_sha256": "8545760990b513aae9f973c94f2253f6d86c36b132cca7cd79f8a6bfe0694c3d",
+  "tests_passed": 124,
+  "new_regressions": 15,
+  "known_baseline_failure": "Large comparisons context budget: reproduced on unchanged baseline",
+  "live_before_fix": [
+    "English request1 output JSON limit",
+    "English request2 unnecessary handoff: requirement said unavailable"
+  ],
+  "live_after_fix": [
+    {
+      "agent": "Inglés diurno",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "¡Hola! Te cuento que no es obligatorio ser bachiller para ingresar a Proeficiencia en Inglés 🙂.\n\nSi no tienes diploma de bachiller o acta de grado, sí se acepta un certificado de estudios que acredite que estás cursando noveno grado o un nivel superior. El único requisito de edad es tener al menos 16 años cumplidos.\n\nEs una excelente oportunidad para fortalecer tu perfil. ¿Te gustaría conocer las opciones de jornada disponibles?",
+      "result": "passed"
+    },
+    {
+      "agent": "Inglés nocturno",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "¡Hola! No es obligatorio ser bachiller para ingresar a Proeficiencia en Inglés 😊.\n\nSi no cuentas con el diploma o acta de grado, sí se acepta un certificado de estudios que acredite estar cursando noveno grado o un grado superior (el requisito de edad mínima es de 16 años).\n\n¿Te gustaría conocer las jornadas y horarios disponibles para organizar tu tiempo?",
+      "result": "passed"
+    },
+    {
+      "agent": "Cocina diurna",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "¡Hola! No es obligatorio ser bachiller para estudiar Cocina Nacional e Internacional 👨‍🍳.\n\nSi no cuentas con diploma de bachiller o acta de grado, se acepta un certificado de estudios que acredite estar cursando noveno grado o un grado superior, siempre que tengas al menos 16 años cumplidos.\n\n¿Te gustaría conocer los demás documentos o ver cómo adelantar tu inscripción?",
+      "result": "passed"
+    },
+    {
+      "agent": "Cocina nocturna",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "No es obligatorio ser bachiller para estudiar Cocina Nacional e Internacional 👨‍🍳.\n\nSi no cuentas con diploma de bachiller o acta de grado, sí se acepta un certificado de estudios que acredite estar cursando noveno grado o un grado superior. Ten presente que la edad mínima de ingreso es de 16 años cumplidos.\n\n¿Te gustaría conocer los demás requisitos médicos y de documentación para iniciar tu proceso?",
+      "result": "passed"
+    },
+    {
+      "agent": "Repostería",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "No es obligatorio ser bachiller para estudiar Repostería y Pastelería en CBN 🎂.\n\nSi no cuentas con diploma de bachiller o acta de grado, sí se acepta un certificado de estudios que acredite estar cursando noveno grado o un grado superior, siempre que tengas 16 años cumplidos.\n\n¿Te gustaría conocer los demás documentos requeridos para iniciar tu inscripción?",
+      "result": "passed"
+    },
+    {
+      "agent": "Orientador institucional",
+      "provider_consulted": true,
+      "handoff": false,
+      "answer": "No es obligatorio ser bachiller para el curso de Inglés en CBN 🙂\n\nSi tienes un certificado de estudios que acredite que estás cursando noveno grado o un grado superior, eso es suficiente para inscribirte. No se exige diploma de bachiller ni acta de grado.\n\n¿Te gustaría saber cómo avanzar con la inscripción?",
+      "result": "passed"
+    }
+  ],
+  "messages_sent_to_contacts": 0,
+  "program_ids": [
+    5,
+    18,
+    11,
+    15,
+    17
+  ],
+  "also_check": "General institutional advisor",
+  "live_first_deployment": {
+    "success": [
+      "Inglés diurno",
+      "Inglés nocturno",
+      "Repostería",
+      "Orientador institucional"
+    ],
+    "context_limit_before_provider": [
+      "Cocina diurna",
+      "Cocina nocturna"
+    ]
+  },
+  "deployment_status": "Finished / healthy / ready",
+  "final_live_passed": 6,
+  "agent_configuration_changed": false,
+  "models_or_token_limits_changed": false
+}

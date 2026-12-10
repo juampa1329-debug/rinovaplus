@@ -1,3 +1,9 @@
+## Requisitos de Inglés, Repostería y Cocina verificados — 2026-12-10
+
+Backend1199390 desplegado enCoolify fzct0xsx06zml9t6duv9zjqc:Finished/healthy/ready. Corrige selección de requisitos para bachiller/noveno/certificado, falso temario de «hay que ser bachiller para estudiar» y exceso de contexto en preguntas sólo de requisitos. No cambia modelo/tokens/permisos/controles ni matrícula. Las5fichasactivas habían sido corregidas porUI: Inglés5/18,Cocina11/15,Repostería17; no bachiller obligatorio, certificado noveno o superior. Seis simulaciones REALES de proveedor finales:5especialistas+orientador,6respuestas correctas y0handoff,0envíos a contactos. No repetir envíos a la persona corregida: aquella entrega fue otro trabajo previo.
+
+124pruebas focales/relacionadas pasan,15regresionesnuevas; RuffF/E9pasa. Un fallo de comparación de muchos programas por contexto ya existía y se reprodujo sin cambios. Se conservan primer límite JSON, derivación equivocada de Inglés y2límites de Cocina previos al proveedor del primer despliegue; todos separados del corte final6/6. DocumentoAGENT_REQUIREMENTS_VERIFICATION_20261210,artifacts/program-requirements-20261210/live-final.json; fuenteSHA8545760990b513aae9f973c94f2253f6d86c36b132cca7cd79f8a6bfe0694c3d. Código enproducción1199390; cierre documental posterior enrama de trabajo no necesita redeploy. General93,62%; P0–P3 100%; P4 82,29%; P5–P6 100%; P7 82,29%; P8 95%; P9 93,75%; P10 95%; P11 72,50%; P12auxiliar0%fuera denominador. No garantía absoluta de toda salida futura generativa.
+
 <!-- IMPORT_20261210_CURRENT_BEGIN -->
 ## Masterclasses relacionadas y PRE5: 18 altas, 3 campanas activas - 10Dic2026
 
