@@ -138,10 +138,6 @@ def install(app, s):
                     if not contact:
                         raise HTTPException(409, "reply_recovery_source_changed")
                     whatsapp_contact_form.apply(c, row, contact)
-                    c.execute("UPDATE crm.Message SET Body=? WHERE MessageId=? AND Body='[interactive]'",
-                              whatsapp_contact_form.MESSAGE, str(selected.id))
-                    if c.rowcount != 1:
-                        raise HTTPException(409, "reply_recovery_source_changed")
                     schedule(c, s, item, row, str(selected.id), input_kind="whatsapp_contact_form")
                 else:
                     schedule(c, s, item, row, str(selected.id))
