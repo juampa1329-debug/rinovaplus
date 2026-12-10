@@ -2017,6 +2017,14 @@ function Conversation({
                     reason={message.deliveryError}
                     unsentDraft={message.deliveryUnsentDraft}
                     readReceiptAt={message.readReceiptAt}
+                    whatsapp={
+                      !message.metaImported &&
+                      detail.channelAccounts?.some(
+                        (account) =>
+                          account.channel === "whatsapp" &&
+                          account.name === message.channelAccount,
+                      )
+                    }
                   />
                 )}
               </footer>
