@@ -43,6 +43,12 @@ export function SiieAutomation({
   const [registration, setRegistration] = useState("");
   const [amount, setAmount] = useState("");
   const [reviewedCase, setReviewedCase] = useState<string | null>(null);
+  const [reviewedResume, setReviewedResume] = useState<string | null>(null);
+  const resumeKey = JSON.stringify([
+    environment?.fingerprint,
+    event,
+    conversation,
+  ]);
   const caseKey = JSON.stringify([
     environment?.fingerprint,
     event,
@@ -262,6 +268,49 @@ export function SiieAutomation({
           >
             Continuar automáticamente el recibo seleccionado
           </Button>
+          {permitted &&
+            current &&
+            policy.enabled &&
+            event.trim() &&
+            conversation.trim() && (
+              <details>
+                <summary>Retomar verificación desde este chat</summary>
+                <p>
+                  Usa el recibo de SIIE y la conversación de WhatsApp indicados
+                  arriba. Si el documento ya enviado coincide, la IA pedirá
+                  confirmar el tipo en ese chat.
+                </p>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={reviewedResume === resumeKey}
+                    onChange={(e) =>
+                      setReviewedResume(e.target.checked ? resumeKey : null)
+                    }
+                  />{" "}
+                  Revisé el recibo y la conversación para retomar la
+                  verificación.
+                </label>
+                <Button
+                  variant="secondary"
+                  disabled={task.busy || reviewedResume !== resumeKey}
+                  onClick={() =>
+                    void task.run(async () => {
+                      await call(`${prefix}/resume-verification`, "POST", {
+                        event_id: event.trim(),
+                        conversation_id: conversation.trim(),
+                        environment,
+                        reviewed: true,
+                      });
+                      setReviewedResume(null);
+                      await refresh();
+                    }, "Verificación en preparación. Comprueba el mensaje de la IA en el Inbox.")
+                  }
+                >
+                  Poner verificación en cola
+                </Button>
+              </details>
+            )}
           <ul aria-label="Trámites de preparación automática">
             {jobs.map((job) => (
               <li key={job.id}>

@@ -22,7 +22,12 @@ from app.institutional.models import Strict
 from app.institutional.policy import request_authority
 from app.institutional.settings import setting
 from app.institutional.store import transaction
-from app.institutional.siie_identity import document_input, identity_input, type_input
+from app.institutional.siie_identity import (
+    document_input,
+    identity_input,
+    registration_document,
+    type_input,
+)
 
 VERSION = "siie-preicfes-onboarding-v1"
 CHALLENGE = (
@@ -271,7 +276,7 @@ def receiver(c, settings, event_id):
     return event, sender
 
 
-def prior_number(c, settings, sender, earlier, later):
+def prior_number(c, settings, sender, earlier, later, event=None):
     row = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
                  "JOIN crm.Message input ON input.MessageId=? "
                  "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
@@ -279,7 +284,9 @@ def prior_number(c, settings, sender, earlier, later):
                  "AND m.Sequence<input.Sequence AND input.CreatedAt<=DATEADD(hour,24,m.CreatedAt)",
                  later, db.institution(settings), sender["channelAccountId"], sender["identity_id"],
                  earlier, sender["conversationId"])
-    return document_input(row["Body"]) if row else None
+    if not row:
+        return None
+    return registration_document(row["Body"], event) if event else document_input(row["Body"])
 
 
 def recovery_receiver(c, settings, private):
@@ -294,7 +301,7 @@ def recovery_receiver(c, settings, private):
                      "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
                      db.institution(settings), sender["channelAccountId"], sender["identity_id"],
                      recovery["source_message"], sender["conversationId"])
-        if not row or document_input(row["Body"]) != event["documento"].upper():
+        if not row or registration_document(row["Body"], event) != event["documento"].upper():
             raise HTTPException(409, "siie_automation_identity_required")
     else:
         from app.institutional.siie_webhook import phone
@@ -478,7 +485,7 @@ def proof_valid(c, settings, private):
     parsed = identity_input(row["Body"]) if row else None
     if row and not parsed and proof.get("number_message"):
         declared_type = type_input(row["Body"])
-        declared_number = prior_number(c, settings, sender, proof["number_message"], proof["message"])
+        declared_number = prior_number(c, settings, sender, proof["number_message"], proof["message"], event)
         if declared_type and declared_number:
             parsed = {"type": declared_type, "number": declared_number}
     return bool(parsed and parsed["type"] == proof.get("document_type")
@@ -537,9 +544,11 @@ def capture(c, settings, item, linked, message):
     pending = private.get("pending_number")
     if not document and pending:
         declared_type = type_input(incoming["Body"])
-        earlier_number = prior_number(c, settings, private["sender"], pending["message"], message)
-        if declared_type and earlier_number == pending["number"]:
-            document = {"type": declared_type, "number": pending["number"]}
+        if declared_type:
+            event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
+            earlier_number = prior_number(c, settings, private["sender"], pending["message"], message, event)
+            if earlier_number == pending["number"]:
+                document = {"type": declared_type, "number": pending["number"]}
     if not document:
         number = document_input(incoming["Body"])
         if not number or private.get("identity_clarifications", 0) >= 5:
@@ -1018,6 +1027,83 @@ class CaseReview(Adopt):
     amount_cop: int = Field(ge=1, le=2147483647)
 
 
+class ResumeVerification(Adopt):
+    conversation_id: str
+
+
+def resume_verification(c, settings, body, actor):
+    """Resume one waiting job with a new challenge along its authenticated route."""
+    from app.institutional.siie_agent import granted_flows
+
+    if not body.reviewed:
+        raise HTTPException(422, "siie_review_required")
+    environment = body.environment
+    saved = require_policy(c, settings, environment)
+    event_id = db.uid(body.event_id)
+    receipt = records.get(c, settings, "se", event_id)
+    if not receipt or not receipt_in_scope(c, settings, receipt, environment):
+        raise HTTPException(409, "siie_automation_registration_required")
+    event = receipt["private"]["event"]
+    number = str(event.get("documento") or "").upper()
+    if (event["event_type"] != "registration.created" or not preicfes(event.get("programa", ""))
+            or not number or not all(event.get(k) for k in finance.source.IDS)):
+        raise HTTPException(409, "siie_automation_registration_required")
+    sender = finance.sender(c, settings, db.uid(body.conversation_id))
+    chat(c, settings, sender)
+    identity = registration_job(settings, environment, event_id, event,
+                                bool(saved["private"].get("initial_vouchers")))
+    value = records.get(c, settings, "so", identity)
+    if not value:
+        raise HTTPException(409, "siie_automation_registration_required")
+    old, metadata = value["private"], value["metadata"]
+    if (old["event_id"] != event_id or old["environment"] != environment
+            or old["policy_revision"] != saved["revision"]
+            or (old.get("sender") and old["sender"] != sender)):
+        raise HTTPException(409, "siie_automation_history_changed")
+    if old.get("recovery", {}).get("reviewed"):
+        return {"id": identity, "state": metadata["state"]}
+    waiting = metadata["state"] in WAITING.values() or (
+        metadata["state"] == "review_required" and metadata.get("code") in {
+            "siie_automation_recipient_ambiguous", "siie_automation_channel_window_closed",
+        }
+    )
+    if (not waiting or any(old.get(key) for key in ("outputs", "proof", "flow_id", "case_review"))
+            or granted_flows(c, settings, sender["conversationId"])):
+        raise HTTPException(409, "siie_automation_delivery_review")
+    declarations = db.rows(
+        c,
+        "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
+        "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+        "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+        "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
+        "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+        "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+        "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+        "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+        "ORDER BY m.Sequence DESC",
+        db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
+    )
+    # The most recent unambiguous declaration wins. An older document cannot
+    # override a newer declaration for another person.
+    for row in declarations:
+        if declared := registration_document(row["Body"], event):
+            if not hmac.compare_digest(declared, number):
+                break
+            message = db.uid(str(row["MessageId"]))
+            records.put(
+                c, settings, "so", identity,
+                {**{k: v for k, v in metadata.items() if k not in {"lease", "code"}},
+                 "state": "pending", "conversation": sender["conversationId"]},
+                {**old, "sender": sender, "attempts": 0,
+                 "recovery": {"basis": "document", "source_message": message, "reviewed": True},
+                 "pending_number": {"number": number, "message": message}},
+                value,
+            )
+            db.audit(c, settings, str(actor), "siie.automation.resume_verification", identity)
+            return {"id": identity, "state": "pending"}
+    raise HTTPException(409, "siie_automation_identity_required")
+
+
 def queue_reviewed_case(c, settings, body, actor):
     from app.institutional.siie_webhook import phone
 
@@ -1212,3 +1298,9 @@ def install(app, settings):
         with transaction(settings, True, permission="settings.webhooks.write") as c:
             actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
             return queue_reviewed_case(c, settings, body, actor["UserId"])
+
+    @app.post(prefix + "/resume-verification")
+    def resume(body: ResumeVerification):
+        with transaction(settings, True, permission="settings.webhooks.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "settings.webhooks.write", recent=True)
+            return resume_verification(c, settings, body, actor["UserId"])

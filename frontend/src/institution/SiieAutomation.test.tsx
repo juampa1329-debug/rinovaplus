@@ -32,6 +32,54 @@ it("does not enable, adopt, issue or even query on mounting", () => {
   ).not.toBeInTheDocument();
 });
 
+it("queues only a reviewed verification for the selected receipt and chat", async () => {
+  mock.call.mockImplementation(async (path) =>
+    path.endsWith("/policy")
+      ? { environment, revision: 2, enabled: true }
+      : { items: [] },
+  );
+  render(
+    <SiieAutomation
+      environment={environment}
+      event="fixture-event"
+      conversation="fixture-chat"
+    />,
+  );
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Consultar automatización y pendientes",
+    }),
+  );
+  fireEvent.click(
+    await screen.findByText("Retomar verificación desde este chat"),
+  );
+  const queue = screen.getByRole("button", {
+    name: "Poner verificación en cola",
+  });
+  expect(queue).toBeDisabled();
+  fireEvent.click(
+    screen.getByLabelText(
+      "Revisé el recibo y la conversación para retomar la verificación.",
+    ),
+  );
+  fireEvent.click(queue);
+  await screen.findByText(/Verificación en preparación/);
+  expect(
+    mock.call.mock.calls.filter(([, method]) => method === "POST"),
+  ).toEqual([
+    [
+      `${prefix}/resume-verification`,
+      "POST",
+      {
+        event_id: "fixture-event",
+        conversation_id: "fixture-chat",
+        environment,
+        reviewed: true,
+      },
+    ],
+  ]);
+});
+
 it("reviews one exact production case without saving a general policy", async () => {
   const production = {
     base_url: "https://siie.example.test/SIIEWEBPLUS/",

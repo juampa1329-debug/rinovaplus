@@ -188,6 +188,52 @@ def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepar
     assert not any(kind == "sf" for kind, _ in p.values)
 
 
+@pytest.mark.parametrize("blocked", [None, "other_document", "wrong_name", "attempted", "unreviewed"])
+def test_reviewed_resume_uses_prior_native_document_without_grant_or_replay(recovery_case, monkeypatch, blocked):
+    p = recovery_case
+    p.sender["waId"] = "573111111111"
+    event = p.values[("se", p.event)]["private"]["event"]
+    event.update(idInscripcion=400, idEstudiante=500, idOferta=600, idPeriodo=700,
+                 documento="1234567890", persona={
+                     "celular": "3000000000", "nombres": "Persona Ejemplo",
+                     "primerApellido": "Prueba", "segundoApellido": "Fixture",
+                 })
+    identity = intake.enqueue(None, p.settings, p.event)
+    waiting = p.values[("so", identity)]
+    waiting["metadata"]["state"] = "waiting_chat"
+    if blocked == "attempted":
+        waiting["private"]["outputs"] = {"challenge": {"queue": str(uuid4())}}
+    message = str(uuid4())
+    body = "Tarjeta identidad 1234567890 Persona Prueba"
+    declarations = [{"MessageId": message, "Body": body}]
+    if blocked == "wrong_name":
+        declarations[0]["Body"] = "Tarjeta identidad 1234567890 Otro Nombre"
+    elif blocked == "other_document":
+        declarations.insert(0, {"MessageId": str(uuid4()), "Body": "TI 999999999"})
+    monkeypatch.setattr(intake.db, "rows", lambda *_: declarations)
+    audits = []
+    monkeypatch.setattr(intake.db, "audit", lambda *args: audits.append(args))
+    scope = intake.ResumeVerification(event_id=p.event, conversation_id=p.sender["conversationId"],
+                                      environment=p.environment, reviewed=blocked != "unreviewed")
+    before = deepcopy(p.values)
+    if blocked:
+        with pytest.raises(HTTPException):
+            intake.resume_verification(None, p.settings, scope, "reviewer")
+        assert p.values == before and not audits
+        return
+    assert intake.resume_verification(None, p.settings, scope, "reviewer") == {"id": identity, "state": "pending"}
+    private = p.values[("so", identity)]["private"]
+    assert private["pending_number"] == {"number": "1234567890", "message": message}
+    assert private["recovery"] == {"basis": "document", "source_message": message, "reviewed": True}
+    assert private["sender"] == p.sender and private["outputs"] == {}
+    assert not any(private.get(k) for k in ("proof", "flow_id", "case_review"))
+    monkeypatch.setattr(intake.db, "one", lambda *_: {"Body": body})
+    assert intake.recovery_receiver(None, p.settings, private)[1] == p.sender
+    assert intake.prior_number(None, p.settings, p.sender, message, str(uuid4()), event) == "1234567890"
+    assert intake.resume_verification(None, p.settings, scope, "reviewer")["state"] == "pending"
+    assert len(audits) == 1 and not any(kind in {"sf", "sx"} for kind, _ in p.values)
+
+
 @pytest.mark.parametrize("state,code", [
     ("waiting_chat", None), ("waiting_message", None),
     ("review_required", "siie_automation_recipient_ambiguous"),

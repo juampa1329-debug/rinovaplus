@@ -6,7 +6,7 @@ import unicodedata
 
 TYPES = {
     "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC",
-    "TI": "TI", "TARJETA": "TI", "TARJETA DE IDENTIDAD": "TI",
+    "TI": "TI", "TARJETA": "TI", "TARJETA DE IDENTIDAD": "TI", "TARJETA IDENTIDAD": "TI",
     "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
     "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT",
     "RC": "RC", "REGISTRO CIVIL": "RC",
@@ -44,6 +44,26 @@ def document_input(body):
         return full["number"]
     found = re.fullmatch(r"(?:(?:MI )?(?:NUMERO DE )?(?:DOCUMENTO|IDENTIFICACION)(?: ES)?\s*[:#]?\s*)?(" + NUMBER + r")", value)
     return number(found[1]) if found else None
+
+
+def registration_document(body, event):
+    """Accept a trailing name only when it matches the signed registration."""
+    if declared := document_input(body):
+        return declared
+    person = event.get("persona") or {}
+    given = text(person.get("nombres"))
+    surname = text(person.get("primerApellido"))
+    if not given or not surname:
+        return None
+    second = text(person.get("segundoApellido"))
+    names = {f"{given} {surname}", f"{given.split()[0]} {surname}"}
+    if second:
+        names.add(f"{given} {surname} {second}")
+    value = text(body)
+    for name in sorted(names, key=len, reverse=True):
+        if value.endswith(" " + name):
+            return document_input(value[: -len(name)].rstrip(" ,;.-"))
+    return None
 
 
 def type_input(body):
