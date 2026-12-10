@@ -96,7 +96,7 @@ def turn_plan(question, *, has_history=False, public=False):
                 ["financial_plans", "price_concept", "entry_payment_offer", "certification", "internships"] if phase in {"financial", "objection"} else
                 ["certification", "syllabus", "internships", "modality", "career_outcomes"],
             "requested_academic_details": [key for key, pattern in (
-                ("syllabus", r"materia|temario|pensum|plan(?:es)?\s+de\s+estudio|asignatura|que.*aprend|que.*estudi"),
+                ("syllabus", r"materia|temario|pensum|plan(?:es)?\s+de\s+estudio|asignatura|\bque\s+(?:(?:voy|vamos)\s+a\s+|se\s+)?(?:aprend|estudi)"),
                 ("requirements", REQUIREMENTS_PATTERN),
                 ("career_outcomes", r"trabaj|salida|laboral|empleo|remoto|crucero|emprend|negocio"),
                 # Confirmed class dates may live in the reviewed presentation.
@@ -305,10 +305,17 @@ def project_facts(value, trace):
         return value
     plan = trace["turn_plan"]
     omitted = set()
+    requirement_focus = plan["phase"] == "specific_information" and set(plan.get("requested_academic_details", [])) == {"requirements"}
     if plan["phase"] == "orientation":
         omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
                         "price_concept", "price_valid_from", "price_valid_until", "financial_guidance", "pending_confirmation",
                         "syllabus", "requirements"})
+    elif requirement_focus:
+        # A school-level question needs the complete checklist, not a second
+        # copy of the long brochure and all payment schedules (e.g. Cocina).
+        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
+                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance", "pending_confirmation",
+                        "presentation", "syllabus", "career_outcomes"})
     elif plan["phase"] == "financial":
         # A price question needs all payment conditions, not the full academic brochure.
         omitted.update({"syllabus", "requirements", "career_outcomes", "presentation"}
@@ -326,7 +333,7 @@ def project_facts(value, trace):
         if isinstance(item, dict):
             # Benefits often live in the reviewed presentation. A financial
             # turn must retain that source for scholarship/diploma negotiation.
-            keep_benefits = bool(re.search(r"beca|doble titula|gran diploma", str(item.get("presentation", "")), re.I))
+            keep_benefits = not requirement_focus and bool(re.search(r"beca|doble titula|gran diploma", str(item.get("presentation", "")), re.I))
             excluded = omitted - ({"presentation"} if keep_benefits else set())
             removed = [k for k in item if k in excluded]
             return {**{k: project(v) for k, v in item.items() if k not in excluded},
