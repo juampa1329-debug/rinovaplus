@@ -97,7 +97,7 @@ def put(c, settings, kind, identity, metadata, private, previous=None):
     return previous["revision"] + 1
 
 
-def recent(c, settings, kind, *, offset=0, environment=None):
+def recent(c, settings, kind, *, offset=0, environment=None, review_only=False):
     # Section is <=40 bytes in the installed schema; prefix is not user input.
     if kind not in {"sd", "sw", "se", "sf", "sx", "so", "al", "ct"}:
         raise ValueError("invalid_siie_record_kind")
@@ -110,6 +110,10 @@ def recent(c, settings, kind, *, offset=0, environment=None):
             raise ValueError("invalid_siie_record_environment")
         scope = " AND COALESCE(JSON_VALUE(Document,'$.metadata.environment'),'test')=?"
         parameters.append(environment)
+    if review_only:
+        if kind != "al":
+            raise ValueError("invalid_siie_review_scope")
+        scope += " AND JSON_VALUE(Document,'$.metadata.intake_state')='review_required'"
     parameters.append(offset)
 
     values = rows(

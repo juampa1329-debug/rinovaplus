@@ -68,7 +68,10 @@ def guard_flow(c, s, record):
     if not doc.get("description", "").startswith(VERSION + ":"):
         return
     value = approved_policy(c, s)
-    if str(record["RecordId"]).lower() not in value["private"]["flows"].values():
+    if str(record["RecordId"]).lower() not in {
+        *value["private"]["flows"].values(),
+        *value["private"].get("case_flows", {}).values(),
+    }:
         raise HTTPException(409, "siie_applicant_intake_policy_changed")
 
 
@@ -89,6 +92,11 @@ class Configuration(Command):
 
 class LinkReview(Command):
     contact_id: str
+    reviewed: bool = False
+    prepare_followup: bool = False
+
+
+class FollowupReview(Command):
     reviewed: bool = False
 
 
@@ -212,6 +220,8 @@ def link_review(c, s, ref, body, actor, source):
         source=source,
         program_id=program["program_id"] if program else 0,
         crm_program_name=program["name"] if program else "",
+        existing_contact=True,
+        followup_requested=body.prepare_followup,
         permission_reviewed_at=db.utc(now()),
         reviewed_by=actor["UserId"],
     )
@@ -227,7 +237,8 @@ def link_review(c, s, ref, body, actor, source):
         link,
     )
     c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
-    result = {"linked": True, "contact_id": contact}
+    followup = reviewed_reply(c, s, ref, saved) if body.prepare_followup else "pending"
+    result = {"linked": True, "contact_id": contact, "followup_state": followup}
     db.record_operation(
         c,
         s,
@@ -432,6 +443,7 @@ def configure(c, s, body, actor):
     catalog[0] = {"name": "Otros programas y formularios"}
     approved = {v["id"]: v for v in presets(c, s)}
     flows = {}
+    case_flows = {}
     saved_actor = {k: actor[k] for k in ("UserId", "SessionId", "AuthVersion")}
     saved_actor = {
         "ActorId": saved_actor["UserId"],
@@ -477,32 +489,41 @@ def configure(c, s, body, actor):
                     )
                 ],
             )
-            fid = identity(s, "flow", body.operation_id, binding.program_id)
-            command = Save(
-                operation_id=uuid5(
-                    UUID(str(body.operation_id)), str(binding.program_id)
-                ),
-                kind="flow",
-                name="SIIE · Información · "
-                + catalog[binding.program_id]["name"][:125],
-                reason=body.reason,
-                document=flow.model_dump(mode="json"),
-            )
-            campaigns.Campaigns(s).write_record(c, actor, fid, command)
-            record = campaigns.get(c, s, fid)
-            issues = campaigns.issues(c, s, record)
-            if issues:
-                raise HTTPException(409, issues[0])
-            c.execute(
-                "UPDATE crm_campaign8.Record SET State='active',Revision=Revision+1,ActorId=?,"
-                "ActorAuthVersion=?,ActorSessionId=?,ApprovedAt=SYSUTCDATETIME() WHERE InstitutionId=? AND RecordId=?",
-                actor["UserId"],
-                actor["AuthVersion"],
-                actor["SessionId"],
-                db.institution(s),
-                fid,
-            )
-            flows[str(binding.program_id)] = fid
+            for case in (False, True):
+                selected = flow.model_copy(deep=True)
+                if case:
+                    selected.followup_only = True
+                    selected.objective = (
+                        "Seguimiento de la información solicitada en SIIE"
+                    )
+                    selected.entry_conditions.followup_states = [
+                        "information_requested"
+                    ]
+                suffix = ("case-" if case else "") + str(binding.program_id)
+                fid = identity(s, "flow", body.operation_id, suffix)
+                command = Save(
+                    operation_id=uuid5(UUID(str(body.operation_id)), suffix),
+                    kind="flow",
+                    name=("SIIE · Seguimiento · " if case else "SIIE · Información · ")
+                    + catalog[binding.program_id]["name"][:125],
+                    reason=body.reason,
+                    document=selected.model_dump(mode="json"),
+                )
+                campaigns.Campaigns(s).write_record(c, actor, fid, command)
+                record = campaigns.get(c, s, fid)
+                issues = campaigns.issues(c, s, record)
+                if issues:
+                    raise HTTPException(409, issues[0])
+                c.execute(
+                    "UPDATE crm_campaign8.Record SET State='active',Revision=Revision+1,ActorId=?,"
+                    "ActorAuthVersion=?,ActorSessionId=?,ApprovedAt=SYSUTCDATETIME() WHERE InstitutionId=? AND RecordId=?",
+                    actor["UserId"],
+                    actor["AuthVersion"],
+                    actor["SessionId"],
+                    db.institution(s),
+                    fid,
+                )
+                (case_flows if case else flows)[str(binding.program_id)] = fid
     records.put(
         c,
         s,
@@ -516,6 +537,7 @@ def configure(c, s, body, actor):
             "evidence": body.evidence,
             "bindings": [v.model_dump(mode="json") for v in body.bindings],
             "flows": flows,
+            "case_flows": case_flows,
         },
         old,
     )
@@ -580,6 +602,11 @@ def matched_program(c, s, source):
         # Native forms offer G1/G2/G3 separately; the CRM has one PRE-ICFES
         # program. A masterclass mentioning an area is never its full course.
         if re.match(r"^pre[ -]*icfes\b", a) and re.match(r"^pre[ -]*icfes\b", b):
+            return True
+        if (
+            a == "aduanas y procesos logisticos"
+            and b == "aduanas y procesos logisticos y automatizacion"
+        ):
             return True
         words_a, words_b = re.findall(r"[a-z0-9]+", a), re.findall(r"[a-z0-9]+", b)
         if words_a in (["barismo"], ["bartender"]) and words_b == [
@@ -734,6 +761,8 @@ def project(c, s, ref, link, source):
     mark(c, s, contact, False, link["metadata"]["event_id"])
     p.update(
         contact_id=contact,
+        existing_contact=bool(person),
+        followup_requested=bool(person),
         person_ref=pid,
         source=source,
         program_id=program["program_id"] if program else 0,
@@ -744,13 +773,79 @@ def project(c, s, ref, link, source):
         s,
         "al",
         ref,
-        {**link["metadata"], "crm_state": "created", "intake_state": "pending"},
+        {
+            **link["metadata"],
+            "crm_state": "linked" if person else "created",
+            "intake_state": "pending",
+        },
         p,
         link,
     )
     db.audit(c, s, None, "siie.applicant_intake.crm_projected", ref)
     c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
     return contact
+
+
+def existing_followup(c, s, contact):
+    from app.institutional.workspace import members
+
+    group = members(c, contact)
+    if len(group) > 1000:
+        raise HTTPException(409, "siie_applicant_identity_scope_review")
+    active = db.one(
+        c,
+        "SELECT TOP(1) EnrollmentId,State FROM crm_campaign8.Enrollment WHERE InstitutionId=? "
+        "AND (CanonicalContactId IN("
+        + ",".join("?" for _ in group)
+        + ") OR ContactId IN("
+        + ",".join("?" for _ in group)
+        + ")) AND State IN('waiting','queued','paused','uncertain') "
+        "ORDER BY CreatedAt DESC,EnrollmentId",
+        db.institution(s),
+        *group,
+        *group,
+    )
+    if active:
+        return active
+    return db.one(
+        c,
+        "SELECT TOP(1) r.CampaignId AS EnrollmentId,CASE WHEN b.State='paused' THEN 'paused' "
+        "WHEN q.State='uncertain' THEN 'uncertain' ELSE 'queued' END AS State "
+        "FROM crm_broadcast7.Recipient r JOIN crm_broadcast7.Campaign b ON b.InstitutionId=r.InstitutionId "
+        "AND b.CampaignId=r.CampaignId JOIN crm_channels2.SendJob q ON q.InstitutionId=r.InstitutionId "
+        "AND q.QueueId=r.CurrentQueueId WHERE r.InstitutionId=? AND r.ContactId IN("
+        + ",".join("?" for _ in group)
+        + ") AND q.State IN('queued','sending','uncertain') ORDER BY r.RecipientId",
+        db.institution(s),
+        *group,
+    )
+
+
+def reviewed_reply(c, s, ref, saved):
+    link = records.get(c, s, "al", ref)
+    c.execute("SAVE TRANSACTION siie_reply_review")
+    try:
+        prepare_reply(c, s, ref, link, saved)
+    except HTTPException as error:
+        c.execute("ROLLBACK TRANSACTION siie_reply_review")
+        if error.status_code >= 500:
+            raise
+        records.put(
+            c,
+            s,
+            "al",
+            ref,
+            {
+                **link["metadata"],
+                "intake_state": "review_required",
+                "code": str(error.detail)[:100],
+            },
+            link["private"],
+            link,
+        )
+    return records.get(c, s, "al", ref)["metadata"].get(
+        "reply_state", "review_required"
+    )
 
 
 def prepare_reply(c, s, ref, link, saved):
@@ -779,9 +874,39 @@ def prepare_reply(c, s, ref, link, saved):
         raise HTTPException(409, "siie_applicant_source_phone_changed")
     if blocked(c, s, contact):
         raise HTTPException(409, "contact_opted_out")
-    fid = saved["private"]["flows"].get(str(p.get("program_id"))) or saved["private"][
-        "flows"
-    ].get("0")
+    if p.get("existing_contact") or link["metadata"].get("crm_state") == "linked":
+        active = existing_followup(c, s, contact)
+        if active:
+            if active["State"] in {"paused", "uncertain"}:
+                raise HTTPException(409, "siie_applicant_existing_campaign_review")
+            p["existing_followup"] = str(active["EnrollmentId"])
+            meta = {
+                k: v
+                for k, v in link["metadata"].items()
+                if k not in {"code", "retry_at"}
+            }
+            records.put(
+                c,
+                s,
+                "al",
+                ref,
+                {
+                    **meta,
+                    "intake_state": "completed",
+                    "reply_state": "existing_campaign",
+                },
+                p,
+                link,
+            )
+            return
+    flows = saved["private"]["flows"]
+    if p.get("followup_requested"):
+        from app.institutional.commercial_followup import read
+
+        progress, _ = read(c, s, contact)
+        if progress.get("state") == "information_requested":
+            flows = saved["private"].get("case_flows", {})
+    fid = flows.get(str(p.get("program_id"))) or flows.get("0")
     if not fid:
         raise HTTPException(409, "siie_applicant_program_template_required")
     response_program = normalize(p.get("crm_program_name") or p["source"]["program"])
@@ -1012,3 +1137,75 @@ def install(app, settings):
                 c, settings, request_authority.get(), "crm.write", recent=True
             )
             return link_review(c, settings, ref, body, actor, source)
+
+    @app.post(
+        "/api/institution/siie-registration/applicant-webhook/{applicant_id}/followup"
+    )
+    def followup_existing(applicant_id: int, body: FollowupReview):
+        from app.institutional.siie_applicant_webhook import (
+            applicant_ref,
+            active_environment,
+        )
+
+        if active_environment() != "production" or not 1 <= applicant_id <= 2147483647:
+            raise HTTPException(404, "siie_applicant_webhook_record_not_found")
+        if not body.reviewed:
+            raise HTTPException(422, "siie_applicant_identity_review_required")
+        ref = applicant_ref(settings, applicant_id, "production")
+        with transaction(settings, True, permission="crm.write") as c:
+            actor = authorize(
+                c, settings, request_authority.get(), "crm.write", recent=True
+            )
+            saved = approved_policy(c, settings)
+            digest, replay = db.replay(
+                c,
+                settings,
+                actor["UserId"],
+                str(body.operation_id),
+                "siie.applicant_intake.followup",
+                ref,
+                body.model_dump(mode="json"),
+            )
+            if replay:
+                return replay
+            old = records.get(c, settings, "al", ref)
+            if not old or not old["private"].get("contact_id"):
+                raise HTTPException(409, "siie_applicant_link_required")
+            if old["revision"] != body.revision:
+                raise HTTPException(409, "revision_conflict")
+            if old["metadata"].get("intake_state") != "completed":
+                records.put(
+                    c,
+                    settings,
+                    "al",
+                    ref,
+                    old["metadata"],
+                    {
+                        **old["private"],
+                        "existing_contact": True,
+                        "followup_requested": True,
+                    },
+                    old,
+                )
+                state = reviewed_reply(c, settings, ref, saved)
+            else:
+                state = old["metadata"].get("reply_state", "enrolled")
+            result = {"saved": True, "followup_state": state}
+            db.record_operation(
+                c,
+                settings,
+                actor["UserId"],
+                str(body.operation_id),
+                "siie.applicant_intake.followup",
+                ref,
+                digest,
+                result,
+            )
+            db.audit(
+                c,
+                settings,
+                actor["UserId"],
+                "siie.applicant_intake.followup_reviewed",
+                ref,
+            )
+            return result

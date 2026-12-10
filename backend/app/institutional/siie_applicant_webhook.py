@@ -259,6 +259,7 @@ def install(app, settings):
     def list_applicants(
         offset: Annotated[int, Query(ge=0, le=1000000)] = 0,
         applicant_id: Annotated[int, Query(gt=0, le=2147483647)] | None = None,
+        review_only: bool = False,
     ):
         environment = active_environment()
         active = environment is not None
@@ -267,7 +268,12 @@ def install(app, settings):
             with transaction(settings, permission="crm.read") as c:
                 if applicant_id is None:
                     page = records.recent(
-                        c, settings, "al", offset=offset, environment=environment
+                        c,
+                        settings,
+                        "al",
+                        offset=offset,
+                        environment=environment,
+                        review_only=review_only,
                     )
                 else:
                     link = records.get(

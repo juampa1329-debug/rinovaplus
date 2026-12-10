@@ -185,8 +185,9 @@ export function SiieApplicantAutomation() {
               checked={reviewed}
               onChange={(e) => setReviewed(e.target.checked)}
             />
-            Confirmo el permiso de contacto en los formularios y las plantillas
-            por programa. Conservar las bajas y el control humano.
+            Confirmo el permiso de contacto en los formularios, la revisión de
+            campañas existentes y las plantillas por programa. Conservar las
+            bajas y el control humano.
           </label>
           <Button
             disabled={task.busy || !reviewed || !evidence.trim() || !account}

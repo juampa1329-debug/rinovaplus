@@ -508,7 +508,7 @@ function FilterEditor({
       <legend>Condiciones de entrada</legend>
       <div className="field"><label htmlFor={`${prefix}-followup-states`}>Avance del seguimiento</label>
       <select id={`${prefix}-followup-states`} multiple value={value.followup_states || []} onChange={e=>onChange({...value,followup_states:Array.from(e.currentTarget.selectedOptions,o=>o.value)})}>
-        <option value="interest_confirmed">Interés confirmado</option><option value="form_sent">Formulario enviado</option><option value="form_reported_complete">Formulario completado por verificar</option><option value="payment_requested">Datos de pago solicitados</option>
+        <option value="information_requested">Consulta recibida · pendiente de respuesta</option><option value="interest_confirmed">Interés confirmado</option><option value="form_sent">Formulario enviado</option><option value="form_reported_complete">Formulario completado por verificar</option><option value="payment_requested">Datos de pago solicitados</option>
       </select><small>Para estos avances usa un flujo de sólo seguimiento y selecciona el caso concreto. Sin selección no se reactiva a quienes ya avanzaron.</small></div>
       <div className="campaign-row">
         <Field

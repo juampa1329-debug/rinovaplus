@@ -32,7 +32,7 @@ def bounded(value):
 
 class Conditions(Filters):
     excluded_program_ids: list[int] = Field(default_factory=list, max_length=100)
-    followup_states: list[Literal["interest_confirmed", "form_sent", "form_reported_complete", "payment_requested"]] = Field(default_factory=list, max_length=4)
+    followup_states: list[Literal["interest_confirmed", "form_sent", "form_reported_complete", "payment_requested", "information_requested"]] = Field(default_factory=list, max_length=5)
     keywords: list[str] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")

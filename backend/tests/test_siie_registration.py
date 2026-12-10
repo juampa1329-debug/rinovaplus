@@ -1066,6 +1066,11 @@ def projection_db(settings, monkeypatch):
                     + " LIMIT "
                     + top[1]
                 )
+            if statement in {"SAVE TRANSACTION siie_reply_review", "ROLLBACK TRANSACTION siie_reply_review"}:
+                statement = converted
+            window = re.search(r" OFFSET \? ROWS FETCH NEXT (\d+) ROWS ONLY$", statement)
+            if window:
+                statement = statement[:window.start()] + " LIMIT " + window[1] + " OFFSET ?"
             self.cursor = db.execute(statement, params)
             self.description, self.rowcount = (
                 self.cursor.description,
