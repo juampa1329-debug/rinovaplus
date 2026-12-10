@@ -147,9 +147,8 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
     results = {}
 
     class Cursor:
-        rowcount = 1
-
         def execute(self, sql, *args):
+            assert not sql.startswith("UPDATE crm.Message ")
             assert sql.count("?") == len(args)
             parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
             return self
@@ -221,3 +220,41 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
             )
             assert scheduled == [(row["MessageId"], "whatsapp_contact_form" if contact_form else None)]
             assert applied == ([row] if contact_form else [])
+
+
+@pytest.mark.parametrize(
+    ("kind", "channel", "body", "expected_form"),
+    [
+        ("whatsapp_contact_form", "whatsapp", "[interactive]", True),
+        (None, "whatsapp", "[interactive]", False),
+        ("whatsapp_contact_form", "messenger", "[interactive]", False),
+        ("whatsapp_contact_form", "whatsapp", "Prefiero estudiar Inglés", False),
+    ],
+)
+def test_reviewed_contact_form_uses_grounded_prompt_without_rewriting_message(
+    monkeypatch, kind, channel, body, expected_form
+):
+    from app.institutional import sales_context, whatsapp_contact_form
+
+    monkeypatch.setattr(sales_context, "configure", lambda *_: None)
+    monkeypatch.setattr(whatsapp_gemini, "read_selection", lambda *_: {})
+    monkeypatch.setattr(whatsapp_gemini.reply_turns, "snapshot", lambda *_: {})
+    source = {"Body": body, "Sequence": 3}
+    expected = whatsapp_contact_form.MESSAGE if expected_form else body
+
+    class PromptInspected(Exception):
+        pass
+
+    def inspect(_cursor, _settings, question, **_kwargs):
+        assert question == expected
+        assert source["Body"] == body
+        raise PromptInspected
+
+    monkeypatch.setattr(whatsapp_gemini.grounded_replies, "context", inspect)
+    with pytest.raises(PromptInspected):
+        whatsapp_gemini._reply_context(
+            SimpleNamespace(), None,
+            {"conversation": "thread", "incoming": "message", "integration": "account",
+             "identity": "contact", "channel": channel, "input_kind": kind},
+            source,
+        )

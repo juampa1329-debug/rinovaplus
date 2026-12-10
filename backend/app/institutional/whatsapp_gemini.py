@@ -125,7 +125,11 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         "incoming": message,
         "epoch": control["Epoch"],
         "channel": item["Channel"],
-        **({"input_kind": "unsupported"} if input_kind == "unsupported" else {}),
+        **(
+            {"input_kind": input_kind}
+            if input_kind in {"unsupported", "whatsapp_contact_form"}
+            else {}
+        ),
     }
     digest = bound_hash(settings, data, ACTION)
     # A guarded context replan is a new generation of the same authenticated
@@ -429,12 +433,22 @@ def reply_context(c, settings, data, source_value):
 
 def _reply_context(c, settings, data, source_value):
     from app.institutional.sales_context import configure as configure_sales
+    from app.institutional.whatsapp_contact_form import MESSAGE as CONTACT_FORM_MESSAGE
 
     configure_sales(c, settings)
     interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], [
         {**source_value, "MessageId": data["incoming"], "Direction": "incoming"},
     ])[0]
     channel = data.get("channel", "whatsapp")
+    question = interpreted["Body"]
+    # A reviewed legacy form preserves the original message and carries only its
+    # verified input kind in the operation. Use the same prompt as fresh forms.
+    if (
+        channel == "whatsapp"
+        and data.get("input_kind") == "whatsapp_contact_form"
+        and question == "[interactive]"
+    ):
+        question = CONTACT_FORM_MESSAGE
     selected = read_selection(
         c, settings, data["conversation"], "facebook" if channel == "messenger" else channel, resolve_conversation
     )
@@ -442,7 +456,7 @@ def _reply_context(c, settings, data, source_value):
     result = grounded_replies.context(
         c,
         settings,
-        interpreted["Body"],
+        question,
         selection=selected,
         conversation=data["conversation"],
         sequence=source_value["Sequence"],
