@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "scope": "siie-review-followups-20261210",
+  "kind": "static_dependency_evidence_not_runtime_acceptance",
+  "sources": [
+    {
+      "path": "backend/app/institutional/siie_applicant_crm.py",
+      "sha256_lf": "848f11d7236367fd0eedec6223d81c8b4c572567ffa5647eccf4a2b8bb6d244d",
+      "lines": 1211
+    },
+    {
+      "path": "backend/app/institutional/siie_applicant_webhook.py",
+      "sha256_lf": "ccce3021fd21c020b161b34324666ee6fac053970dbffa0ee66752578d4c5fc6",
+      "lines": 320
+    },
+    {
+      "path": "backend/app/institutional/siie_records.py",
+      "sha256_lf": "6a4e0cabf01ede2d59f7f8622d846c4a1d2040cc806b6eff5ab007e533f0563b",
+      "lines": 137
+    },
+    {
+      "path": "backend/app/institutional/campaign_models.py",
+      "sha256_lf": "7283691ed9a020936f1504c51b355ab7fd8336094d12b362499f7cd44728ede5",
+      "lines": 333
+    },
+    {
+      "path": "backend/app/institutional/postgres_dialect.py",
+      "sha256_lf": "5c21a70b7f78a397e9e3b1d79948db5a049a5eeb51bdee432019a4586b3f6cf7",
+      "lines": 340
+    },
+    {
+      "path": "backend/tests/test_siie_applicant_crm.py",
+      "sha256_lf": "234d77b1161ee923a51dbfd9f9857fe71a445225f7aa723f9963c9cf1fdb7378",
+      "lines": 879
+    },
+    {
+      "path": "backend/tests/test_siie_registration.py",
+      "sha256_lf": "0292950a76837c69d81a253c125ab484223501c32c6d2091fe3bea44d1a6b2eb",
+      "lines": 1641
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantReceipts.tsx",
+      "sha256_lf": "aa0bb8526e53da8c4f02d83e3d8c85ab8943e831d23b5ee674098edb1959cfa6",
+      "lines": 385
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantReceipts.test.tsx",
+      "sha256_lf": "d612557c3f950c6b724c9503491e426109c7cdb5e8df86f69755364a65c42e8c",
+      "lines": 214
+    },
+    {
+      "path": "frontend/src/institution/SiieApplicantAutomation.tsx",
+      "sha256_lf": "405b3646041318b57e6047c573aa1f753135aacebce4fc851b730d2d867f701a",
+      "lines": 215
+    },
+    {
+      "path": "frontend/src/institution/CampaignWorkspace.tsx",
+      "sha256_lf": "38436ded8d8866b5752dc5b96f874bca94ca51b263eb23908ab28452ad1aa8f5",
+      "lines": 2159
+    },
+    {
+      "path": "docs/adaptation/SIIE_REVIEW_AND_FOLLOWUPS_20261210.md",
+      "sha256_lf": "5f18707c5cf780b67d6547d54e54bba5b9e3733d148d96f9ac374ed84799a6c1",
+      "lines": 43
+    },
+    {
+      "path": "artifacts/siie-review-followups-20261210/validation.json",
+      "sha256_lf": "9a9f5a4eadd7458204857daacc414ede2914ff26b7644dd818bb8a20b9bd7c9c",
+      "lines": 93
+    }
+  ],
+  "edges": [
+    {
+      "from": "review_queue",
+      "relation": "filters_in_database_before_pagination",
+      "to": "encrypted_receipt_metadata"
+    },
+    {
+      "from": "reviewed_link",
+      "relation": "reuses_canonical_contact_and_preserves_history",
+      "to": "existing_profile"
+    },
+    {
+      "from": "reply_preparation",
+      "relation": "preserves_existing_active_campaign_or_holds_paused_uncertain",
+      "to": "existing_outbox"
+    },
+    {
+      "from": "reviewed_pending_inquiry",
+      "relation": "approved_case_route_only_information_requested",
+      "to": "existing_campaign_runtime"
+    },
+    {
+      "from": "reply_savepoint",
+      "relation": "rolls_back_partial_permission_and_campaign_changes",
+      "to": "reviewed_link_transaction"
+    }
+  ]
+}

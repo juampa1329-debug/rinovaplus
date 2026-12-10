@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-10",
+  "objective": "Actualizar autor CRM y observaciones de once seguimientos existentes sin recrearlos",
+  "requested_author": "RinovaPlus / Rinova",
+  "requested_state_preserved": 1,
+  "attempts": 11,
+  "method": "PUT",
+  "new_applicants": 0,
+  "new_followups": 0,
+  "confirmed_updates": 0,
+  "rejected": 11,
+  "http_status": 409,
+  "code": "native_followup_changed",
+  "automatic_retries": 0,
+  "force_overwrite": false,
+  "human_crm_assignment_found": 0,
+  "native_independent_advisor_responsible_operation_available": false,
+  "preserved_notes": "Cuerpos preparados con resumen factual y referencia histórica de ocho horas; no se enviaron campos desconocidos ni Usuario. El rechazo impide afirmar la corrección.",
+  "new_applicants_check": {
+    "checked_at_utc": "2026-12-10T14:48:58.549080+00:00",
+    "checked_at_bogota": "2026-12-10T09:48:58.549080-05:00",
+    "scope": "production_native_siie_applicant_webhook",
+    "read_only": true,
+    "baseline_checked_at_utc": "2026-12-09T19:05:03.737376+00:00",
+    "received_total": 12,
+    "has_more": false,
+    "new_applicants_since_baseline": 7,
+    "new_profiles_created": 6,
+    "new_existing_match_held": 1,
+    "new_delivered_total_including_read": 6,
+    "new_read": 4,
+    "new_delivered_without_read": 2,
+    "new_attempts_each": 1,
+    "distinct_crm_profiles_total": 11,
+    "previous_review_pending": 1,
+    "new_template_distribution": {
+      "specific_cocina": 2,
+      "general_orientation_with_requested_program": 4
+    },
+    "native_aduanas_program_alias_missing": true,
+    "policy": {
+      "enabled": true,
+      "revision": 2,
+      "flows": 25
+    },
+    "production_changes": 0
+  },
+  "code_commit": "de07a712162066474607422ac99cb10099a7b35d",
+  "backend_tests": 255,
+  "frontend_tests": 20,
+  "backend_deployment": "nebgx42xqhpxjldhbrx3bgvv",
+  "production_acceptance": "verified_with_one_channel_review_case",
+  "backend_deployment_status": "Success",
+  "frontend_commit": "5cdf988",
+  "backend_module_sha256": "848f11d7236367fd0eedec6223d81c8b4c572567ffa5647eccf4a2b8bb6d244d",
+  "ready": {
+    "status": "ready",
+    "scope": "postgres_deployment"
+  },
+  "policy": {
+    "enabled": true,
+    "revision": 3,
+    "initial_routes": 25,
+    "inquiry_routes": 25
+  },
+  "final": {
+    "checked_at_utc": "2026-12-10T15:24:45.206586+00:00",
+    "received": 12,
+    "has_more": false,
+    "distinct_crm_profiles": 12,
+    "created": 10,
+    "reused": 2,
+    "delivery_jobs": 11,
+    "delivered_or_read": 11,
+    "repeated_attempts": 0,
+    "channel_review_cases": 1,
+    "siie_updates_confirmed": 0,
+    "siie_updates_rejected": 11
+  },
+  "review_actions": {
+    "new_exact_name_phone_linked": 1,
+    "previous_inquiry_response_delivered": 1,
+    "duplicate_profiles_created": 0,
+    "existing_channel_guard_preserved": true
+  },
+  "frontend_observed": [
+    "review_tab",
+    "reviewed_identity_link_action",
+    "reviewed_inquiry_followup_action",
+    "specific_channel_review_reason",
+    "no_stale_active_error_for_completed_reply"
+  ]
+}
