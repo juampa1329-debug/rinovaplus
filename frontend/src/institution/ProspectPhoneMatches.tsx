@@ -22,6 +22,7 @@ type Request = {
   operation_id: string;
   batch_id: string;
   confirmed: true;
+  unify_exact_phone: boolean;
   items: { entry: Entry; signature: string }[];
 };
 
@@ -39,6 +40,7 @@ export function ProspectPhoneMatches({
   const { call } = useInstitution();
   const [results, setResults] = useState<Result[]>([]);
   const [confirmed, setConfirmed] = useState(false);
+  const [unify, setUnify] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const alive = useRef(true);
@@ -76,12 +78,14 @@ export function ProspectPhoneMatches({
           }));
           if (
             !pending.current ||
+            pending.current.unify_exact_phone !== unify ||
             JSON.stringify(pending.current.items) !== JSON.stringify(items)
           )
             pending.current = {
               operation_id: crypto.randomUUID(),
               batch_id: bundle.batch_id,
               confirmed: true,
+              unify_exact_phone: unify,
               items,
             };
           response = await call(
@@ -98,6 +102,7 @@ export function ProspectPhoneMatches({
               operation_id: crypto.randomUUID(),
               batch_id: bundle.batch_id,
               entries: slice,
+              unify_exact_phone: unify,
             },
           );
         }
@@ -140,6 +145,20 @@ export function ProspectPhoneMatches({
         teléfono. Conserva su nombre, etapa, asesor, historial y restricciones.
         No crea otra ficha ni habilita o envía mensajes.
       </p>
+      <label>
+        <input
+          type="checkbox"
+          checked={unify}
+          disabled={disabled}
+          onChange={(e) => {
+            setUnify(e.target.checked);
+            setResults([]);
+            setConfirmed(false);
+          }}
+        />
+        Unificar de forma reversible las fichas que comparten exactamente el
+        teléfono.
+      </label>
       <Button disabled={disabled} onClick={() => void run(false)}>
         Revisar coincidencias exactas de teléfono
       </Button>

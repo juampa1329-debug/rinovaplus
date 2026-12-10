@@ -111,7 +111,9 @@ describe("Importación revisada", () => {
     await screen.findByText("3 contactos en el lote.");
     fireEvent.click(screen.getByText("Contrastar con CRM"));
     await screen.findByText("Listos: 2 · Para revisión: 1 · Importados: 0");
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Crear sólo contactos nuevos/ }),
+    );
     fireEvent.click(screen.getByText("Importar contactos revisados"));
     const button = await screen.findByRole("button", {
       name: "Preparar campaña · Cocina · 1 personas · saludo general",
@@ -145,7 +147,9 @@ describe("Importación revisada", () => {
     fireEvent.click(screen.getByText("Contrastar con CRM"));
     await screen.findByText("Listos: 1 · Para revisión: 1 · Importados: 0");
     expect(screen.getByText("Importar contactos revisados")).toBeDisabled();
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Crear sólo contactos nuevos/ }),
+    );
     fireEvent.click(screen.getByText("Importar contactos revisados"));
     await screen.findByText("Listos: 0 · Para revisión: 1 · Importados: 1");
     const commit = mock.call.mock.calls.find(([path]) =>
@@ -181,7 +185,9 @@ describe("Importación revisada", () => {
     await upload();
     fireEvent.click(screen.getByText("Contrastar con CRM"));
     await screen.findByText("Listos: 1 · Para revisión: 1 · Importados: 0");
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Crear sólo contactos nuevos/ }),
+    );
     fireEvent.click(screen.getByText("Importar contactos revisados"));
     await screen.findByText(/Respuesta interrumpida/);
     await waitFor(() =>

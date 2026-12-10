@@ -28,6 +28,34 @@ describe("Integración por teléfono", () => {
   beforeEach(() => {
     mock.call.mockReset();
   });
+  it("requires a new preview when reversible phone unification is selected", async () => {
+    mock.call.mockResolvedValue({
+      items: [{ ref: entry.ref, state: "review", reason: "Dos fichas" }],
+    });
+    view();
+    fireEvent.click(
+      screen.getByText("Revisar coincidencias exactas de teléfono"),
+    );
+    await screen.findByText(
+      "Coincidencias exactas: 0 · Integradas: 0 · Para revisión: 1",
+    );
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Unificar de forma reversible/ }),
+    );
+    expect(
+      screen.queryByText(
+        "Coincidencias exactas: 0 · Integradas: 0 · Para revisión: 1",
+      ),
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByText("Revisar coincidencias exactas de teléfono"),
+    );
+    await screen.findByText(
+      "Coincidencias exactas: 0 · Integradas: 0 · Para revisión: 1",
+    );
+    expect(mock.call.mock.calls[0][2].unify_exact_phone).toBe(false);
+    expect(mock.call.mock.calls[1][2].unify_exact_phone).toBe(true);
+  });
   it("only commits a signed exact match after explicit confirmation, without a contact creation or campaign call", async () => {
     mock.call.mockImplementation(async (path: string) => ({
       items: [
@@ -50,7 +78,9 @@ describe("Integración por teléfono", () => {
     );
     const commit = screen.getByText("Integrar en fichas existentes");
     expect(commit).toBeDisabled();
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Confirmo integrar los datos/ }),
+    );
     fireEvent.click(commit);
     await screen.findByText(
       "Coincidencias exactas: 0 · Integradas: 1 · Para revisión: 0",
@@ -96,7 +126,9 @@ describe("Integración por teléfono", () => {
     await screen.findByText(
       "Coincidencias exactas: 1 · Integradas: 0 · Para revisión: 0",
     );
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Confirmo integrar los datos/ }),
+    );
     fireEvent.click(screen.getByText("Integrar en fichas existentes"));
     await screen.findByText("Respuesta interrumpida");
     fireEvent.click(screen.getByText("Integrar en fichas existentes"));

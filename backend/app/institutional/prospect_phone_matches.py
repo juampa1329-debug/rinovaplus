@@ -7,6 +7,7 @@ The source receipt is durable across requests; existing import references stay i
 import hmac
 import json
 from datetime import date
+from types import SimpleNamespace
 from typing import Literal
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
@@ -30,11 +31,16 @@ class Item(Strict):
     signature: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
+class Review(Batch):
+    unify_exact_phone: bool = Field(default=False, strict=True)
+
+
 class Apply(Strict):
     operation_id: Identifier
     batch_id: Identifier
     confirmed: Literal[True]
     items: list[Item] = Field(min_length=1, max_length=10)
+    unify_exact_phone: bool = Field(default=False, strict=True)
 
     @field_validator("confirmed", mode="before")
     @classmethod
@@ -119,11 +125,45 @@ def proposed(person, entry):
     return {"custom": custom, "interests": interests}
 
 
-def plan(c, settings, entry):
+def duplicate_plan(c, roots, entry):
+    """A reversible, shallow group; unrelated global workspace writes don't bind it."""
+    slots = ",".join("?" for _ in roots)
+    people = db.rows(c, "SELECT ContactId,Name,Phone,Stage,Interests,CustomValues FROM crm.Contact WHERE ContactId IN (" + slots + ") ORDER BY ContactId", *roots)
+    people = [{**p, "ContactId": str(p["ContactId"]).lower()} for p in people]
+    groups = db.rows(c, "SELECT SourceContactId,TargetContactId FROM crm_workspace.Merge WHERE Active=1 AND TargetContactId IN (" + slots + ") ORDER BY SourceContactId", *roots)
+    if len(people) != len(roots) or any(json.loads(p["CustomValues"] or "{}").get("_rinovaDeleted") is True for p in people):
+        return None
+    grouped = {str(g["TargetContactId"]).lower() for g in groups}
+    if len(grouped) > 1 or len(groups) + len(roots) - 1 > 99:
+        return None
+    # A student/advanced record must remain the principal; a messaging history wins
+    # among ordinary prospects. No original stage, name, ID or conversation moves.
+    priority = {"Matriculado": 100, "Inscripción": 90, "Programa definido": 80,
+                "Propuesta y financiación": 70, "Dudas y objeciones": 60,
+                "Cerrado sin matrícula": 50}
+    incoming = db.rows(c, "SELECT DISTINCT v.ContactId FROM crm.Conversation v WHERE v.ContactId IN (" + slots + ") AND EXISTS(SELECT 1 FROM crm.Message m WHERE m.ConversationId=v.ConversationId AND m.Direction='incoming')", *roots)
+    active = {str(v["ContactId"]).lower() for v in incoming}
+    ranked = sorted(people, key=lambda p: (-priority.get(p["Stage"], 0), str(p["ContactId"]).lower() not in active, str(p["ContactId"]).lower()))
+    target = next((p for p in people if str(p["ContactId"]).lower() in grouped), ranked[0])
+    if priority.get(target["Stage"], 0) < priority.get(ranked[0]["Stage"], 0):
+        return None
+    programs = list(entry.programs)
+    for person in people:
+        original = str(json.loads(person["CustomValues"] or "{}").get("pre_programas") or "")
+        programs.extend(v.strip() for text in [person["Interests"] or "", original] for v in text.split("|") if v.strip())
+    integrated_source = entry.model_copy(update={"programs": list(dict.fromkeys(programs))})
+    return {"person": target, "proposal": proposed(target, integrated_source),
+            "sources": [str(p["ContactId"]).lower() for p in people if p is not target],
+            "people": [{**p, "ContactId": str(p["ContactId"]).lower()} for p in people],
+            "groups": [{k: str(v).lower() for k, v in g.items()} for g in groups],
+            "incoming": sorted(active)}
+
+
+def plan(c, settings, entry, unify=False):
     saved = receipt(c, settings, entry)
     if saved:
         if saved.get("entry_hash") == entry_hash(entry):
-            return {"ref": entry.ref, "state": "integrated", "reason": "Fuente ya integrada; no se repite", "contact_id": saved["contact_id"]}
+            return {"ref": entry.ref, "state": "integrated", "reason": "Fuente ya integrada; no se repite", "contact_id": saved["contact_id"], "merge_count": saved.get("merge_count", 0)}
         return {"ref": entry.ref, "state": "review", "reason": "La referencia tiene otros datos integrados; revisar su procedencia"}
     number = phone(entry.phone)
     if not number:
@@ -132,23 +172,27 @@ def plan(c, settings, entry):
     roots = sorted({primary(c, str(row["ContactId"])) for row in found})
     if not roots:
         return {"ref": entry.ref, "state": "review", "reason": "No coincide el teléfono; nombre o correo no autorizan una fusión"}
-    if len(found) > 100 or len(roots) != 1:
+    merging = duplicate_plan(c, roots, entry) if unify and 1 < len(roots) <= 8 and len(found) <= 100 else None
+    if len(found) > 100 or len(roots) != 1 and not merging:
         return {"ref": entry.ref, "state": "review", "reason": "Varias fichas principales comparten teléfono; requieren unificación reversible", "candidates": roots}
-    person = db.one(c, "SELECT ContactId,Name,Phone,Interests,CustomValues FROM crm.Contact WHERE ContactId=?", roots[0])
+    person = merging["person"] if merging else db.one(c, "SELECT ContactId,Name,Phone,Interests,CustomValues FROM crm.Contact WHERE ContactId=?", roots[0])
     if not person or json.loads(person["CustomValues"] or "{}").get("_rinovaDeleted") is True:
         return {"ref": entry.ref, "state": "review", "reason": "La ficha principal no está disponible; no se restaura automáticamente"}
-    proposal = proposed(person, entry)
+    proposal = merging["proposal"] if merging else proposed(person, entry)
+    target = str(person["ContactId"]).lower()
     binding = {
-        "entry_hash": entry_hash(entry), "contact_id": roots[0],
+        "entry_hash": entry_hash(entry), "contact_id": target,
         "previous_custom": person["CustomValues"], "previous_interests": person["Interests"] or "",
         "matches": sorted(str(v["ContactId"]).lower() for v in found),
         "proposal": proposal,
+        "unification": merging,
     }
     return {
-        "ref": entry.ref, "state": "match", "reason": "Teléfono exacto: integrar en la ficha existente",
-        "contact_id": roots[0], "contact_name": person["Name"],
+        "ref": entry.ref, "state": "match", "reason": (f"Teléfono exacto: unificación reversible de {len(roots)} fichas y acumulación de sus datos" if merging else "Teléfono exacto: integrar en la ficha existente"),
+        "contact_id": target, "contact_name": person["Name"],
         "previous_interests": person["Interests"] or "", "interests": proposal["interests"],
         "source_review": entry.review, "signature": db.bound_hash(settings, binding, PURPOSE).hex(),
+        "merge_count": len(merging["sources"]) if merging else 0,
         "_binding": binding,
     }
 
@@ -160,11 +204,11 @@ def public(value):
 def preview(settings, body):
     with transaction(settings, False, permission="crm.write") as c:
         authorize(c, settings, request_authority.get(), "crm.write")
-        return {"items": [public(plan(c, settings, e)) for e in body.entries], "messages_created": 0, "consents_granted": 0}
+        return {"items": [public(plan(c, settings, e, body.unify_exact_phone)) for e in body.entries], "messages_created": 0, "consents_granted": 0}
 
 
-def apply(settings, body):
-    with transaction(settings, True, permission="crm.write") as c:
+def apply(settings, body, workspace=None):
+    with transaction(settings, True, permission="crm.write", recent=body.unify_exact_phone) as c:
         actor = authorize(c, settings, request_authority.get(), "crm.write")
         actor_id = db.uid(str(actor["UserId"]))
         digest, prior = db.replay(c, settings, actor_id, body.operation_id, PURPOSE, body.batch_id, body.model_dump())
@@ -173,7 +217,7 @@ def apply(settings, body):
         results = []
         for item in body.items:
             entry = item.entry
-            current = plan(c, settings, entry)
+            current = plan(c, settings, entry, body.unify_exact_phone)
             if current["state"] != "match":
                 results.append(public(current))
                 continue
@@ -181,6 +225,12 @@ def apply(settings, body):
                 results.append({"ref": entry.ref, "state": "review", "reason": "La ficha cambió después de la revisión; vuelve a contrastar"})
                 continue
             binding, contact = current["_binding"], current["contact_id"]
+            merging = binding["unification"]
+            if merging:
+                if not workspace or not body.unify_exact_phone:
+                    raise HTTPException(409, "prospect_phone_unification_required")
+                for source in merging["sources"]:
+                    workspace.apply(c, "merge", str(uuid4()), SimpleNamespace(sourceContactId=source, targetContactId=contact), actor_id)
             custom = json.dumps(binding["proposal"]["custom"], ensure_ascii=False)
             c.execute(
                 "UPDATE crm.Contact SET Interests=?,CustomValues=?,UpdatedAt=SYSUTCDATETIME() "
@@ -196,15 +246,19 @@ def apply(settings, body):
                 "Los campos existentes prevalecen; el detalle de origen no acredita conversación ni matrícula.",
                 *entry.notes,
             ]
+            if merging:
+                notes.append("Unificación reversible de fichas por coincidencia exacta del teléfono, según orden del titular. "
+                             "No acredita identidad legal ni cambia SIIE; se conservan los nombres, etapas, documentos e historiales originales. "
+                             + json.dumps({"originales": [{"contact_id": p["ContactId"], "nombre": p["Name"]} for p in merging["people"]]}, ensure_ascii=False))
             for note in notes:
                 c.execute("INSERT crm_workspace.Note(NoteId,ContactId,InstitutionId,AuthorId,Body) VALUES(?,?,?,?,?)",
                           str(uuid4()), contact, db.institution(settings), actor_id, note)
-            document = json.dumps({"ref": entry.ref, "entry_hash": entry_hash(entry), "contact_id": contact, "batch_id": body.batch_id})
+            document = json.dumps({"ref": entry.ref, "entry_hash": entry_hash(entry), "contact_id": contact, "batch_id": body.batch_id, "merge_count": current["merge_count"]})
             c.execute("INSERT crm_access.Setting(InstitutionId,Section,Document,Revision,UpdatedAt,UpdatedBy) VALUES(?,?,?,1,SYSUTCDATETIME(),?)",
                       db.institution(settings), receipt_section(entry), document, actor_id)
             c.execute("INSERT crm_access.SettingHistory(InstitutionId,Section,Revision,Document,RecordedAt,ActorId) VALUES(?,?,1,?,SYSUTCDATETIME(),?)",
                       db.institution(settings), receipt_section(entry), document, actor_id)
-            results.append({"ref": entry.ref, "state": "integrated", "reason": "Datos y procedencia integrados en la ficha existente", "contact_id": contact})
+            results.append({"ref": entry.ref, "state": "integrated", "reason": "Datos y procedencia integrados en la ficha existente", "contact_id": contact, "contact_name": current["contact_name"], "merge_count": current["merge_count"]})
         c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
         result = {"items": results, "contacts_created": 0, "messages_created": 0, "consents_granted": 0}
         db.record_operation(c, settings, actor_id, body.operation_id, PURPOSE, body.batch_id, digest, result)
@@ -212,13 +266,13 @@ def apply(settings, body):
         return result
 
 
-def install(app, settings):
+def install(app, settings, workspace):
     prefix = "/api/institution/workspace/prospect-import"
 
     @app.post(prefix + "/phone-preview")
-    def phone_preview(body: Batch):
+    def phone_preview(body: Review):
         return preview(settings, body)
 
     @app.post(prefix + "/phone-commit")
     def phone_commit(body: Apply):
-        return apply(settings, body)
+        return apply(settings, body, workspace)

@@ -23,7 +23,7 @@ def source(**changes):
 def person(**changes):
     return {
         "ContactId": "00000000-0000-0000-0000-000000000001", "Name": "Nombre conservado",
-        "Phone": "3001234567", "Interests": "Inglés", "CustomValues": json.dumps({
+        "Phone": "3001234567", "Stage": "Calificación", "Interests": "Inglés", "CustomValues": json.dumps({
             "pre_import_ref": "original", "pre_import_hash": "original_hash", "correo_preinscripcion": "actual@example.org",
             "pre_fecha": "2026-10-01", "pre_ultima_fecha": "2026-12-01", "pre_asesor": "Asesor previo",
             "pre_programas": "Inglés", "_noContact": True, "otra_clave": "conservar",
@@ -149,3 +149,75 @@ def test_replay_does_not_access_contact_data(monkeypatch):
     body = matches.Apply(operation_id=str(uuid4()), batch_id=str(uuid4()), confirmed=True,
                          items=[matches.Item(entry=source(), signature="a" * 64)])
     assert matches.apply(None, body) == prior
+
+
+def duplicate_rows(monkeypatch, *, grouped=False, both_grouped=False):
+    first = person(Stage="Calificación")
+    second = person(ContactId="00000000-0000-0000-0000-000000000002", Stage="Matriculado", Interests="Cocina", CustomValues='{"pre_programas":"Cocina","_noContact":true}')
+    def rows(c, sql, *params):
+        if "FROM crm.Contact" in sql:
+            return [first, second]
+        if "FROM crm_workspace.Merge" in sql:
+            return [{"SourceContactId": str(uuid4()), "TargetContactId": p["ContactId"]} for p in ([first, second] if both_grouped else [first] if grouped else [])]
+        return [{"ContactId": first["ContactId"]}]
+    monkeypatch.setattr(matches.db, "rows", rows)
+    return first, second
+
+
+def test_unification_preserves_advanced_primary_all_interests_and_opt_out_metadata(monkeypatch):
+    first, second = duplicate_rows(monkeypatch)
+    result = matches.duplicate_plan(None, [first["ContactId"], second["ContactId"]], source())
+    assert result["person"]["ContactId"] == second["ContactId"]
+    assert result["person"]["Stage"] == "Matriculado"
+    assert result["sources"] == [first["ContactId"]]
+    assert set(result["proposal"]["interests"].split(" | ")) == {"Cocina", "Inglés", "Turismo"}
+    assert result["proposal"]["custom"]["_noContact"] is True
+
+
+@pytest.mark.parametrize("both", [False, True])
+def test_unification_does_not_split_existing_groups_or_hide_an_advanced_record(monkeypatch, both):
+    first, second = duplicate_rows(monkeypatch, grouped=True, both_grouped=both)
+    assert matches.duplicate_plan(None, [first["ContactId"], second["ContactId"]], source()) is None
+
+
+def test_multiple_root_plan_requires_explicit_opt_in_and_binds_both_records(monkeypatch):
+    first, second = duplicate_rows(monkeypatch)
+    monkeypatch.setattr(matches, "receipt", lambda *a: None)
+    monkeypatch.setattr(matches, "candidates", lambda *a: [first, second])
+    monkeypatch.setattr(matches, "primary", lambda c, contact: contact)
+    monkeypatch.setattr(matches.db, "bound_hash", lambda s, b, purpose: hashlib.sha256(json.dumps(b, sort_keys=True).encode()).digest())
+    assert matches.plan(None, None, source())["state"] == "review"
+    approved = matches.plan(None, None, source(), True)
+    assert approved["state"] == "match" and approved["merge_count"] == 1
+    assert approved["contact_id"] == second["ContactId"]
+    second["Stage"] = "Inscripción"
+    assert matches.plan(None, None, source(), True)["signature"] != approved["signature"]
+
+
+def test_phone_unification_requires_recent_authority_and_calls_reversible_workspace_merge(monkeypatch):
+    executed, merged = [], []
+    c = SimpleNamespace(rowcount=1, execute=lambda sql, *p: executed.append(sql))
+    @contextmanager
+    def tx(*args, **kwargs):
+        assert kwargs["recent"] is True and kwargs["permission"] == "crm.write"
+        yield c
+    monkeypatch.setattr(matches, "transaction", tx)
+    monkeypatch.setattr(matches, "authorize", lambda *a: {"UserId": str(uuid4())})
+    monkeypatch.setattr(matches.db, "institution", lambda *a: str(uuid4()))
+    monkeypatch.setattr(matches.db, "replay", lambda *a: (b"digest", None))
+    monkeypatch.setattr(matches.db, "record_operation", lambda *a: None)
+    monkeypatch.setattr(matches.db, "audit", lambda *a, **k: None)
+    first, second = duplicate_rows(monkeypatch)
+    monkeypatch.setattr(matches, "receipt", lambda *a: None)
+    monkeypatch.setattr(matches, "candidates", lambda *a: [first, second])
+    monkeypatch.setattr(matches, "primary", lambda c, contact: contact)
+    monkeypatch.setattr(matches.db, "bound_hash", lambda s, b, purpose: hashlib.sha256(json.dumps(b, sort_keys=True).encode()).digest())
+    e = source()
+    signed = matches.plan(c, None, e, True)
+    body = matches.Apply(operation_id=str(uuid4()), batch_id=str(uuid4()), confirmed=True, unify_exact_phone=True,
+                         items=[matches.Item(entry=e, signature=signed["signature"])])
+    native = SimpleNamespace(apply=lambda c, action, resource, command, actor: merged.append((action, command.sourceContactId, command.targetContactId)))
+    result = matches.apply(None, body, native)
+    assert merged == [("merge", first["ContactId"], second["ContactId"])]
+    assert result["items"][0]["merge_count"] == 1
+    assert all(word not in "\n".join(executed) for word in ["DELETE", "crm.Message", "Consent", "Stage=", "Name=", "Phone=", "ControlMode"])

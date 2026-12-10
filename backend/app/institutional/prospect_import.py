@@ -343,7 +343,7 @@ def install(app, profile, workspace):
     from app.institutional.prospect_phone_matches import install as install_phone_matches
 
     install_excel(app, profile)
-    install_phone_matches(app, profile)
+    install_phone_matches(app, profile, workspace)
     prefix = "/api/institution/workspace/prospect-import"
 
     @app.post(prefix + "/fields")
