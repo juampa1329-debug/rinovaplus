@@ -25,22 +25,24 @@ SCHOOLS = (
 )
 
 
-def school_overview(referral, has_program):
-    """Give an overview only for an authenticated ad naming several areas."""
-    if (
-        not referral or has_program or referral.get("program_id")
-        or referral.get("authority") != "signed_ad_referral_not_program_facts"
-        or referral.get("source_type") != "ad"
-    ):
-        return None
+def ad_schools(referral):
+    if not referral or referral.get("authority") != "signed_ad_referral_not_program_facts" or referral.get("source_type") != "ad":
+        return []
     copy = " ".join(str(referral.get(field) or "") for field in ("headline", "body")).casefold()
     copy = "".join(ch for ch in unicodedata.normalize("NFKD", copy) if not unicodedata.combining(ch))
     copy = re.sub(r"#\w+", "", copy)
-    schools = [label for token, label in SCHOOLS if re.search(r"\b" + token + r"\b", copy)]
+    return [label for token, label in SCHOOLS if re.search(r"\b" + token + r"\b", copy)]
+
+
+def school_overview(referral, has_program):
+    """Give an overview only for an authenticated ad naming several areas."""
+    if not referral or has_program or referral.get("program_id"):
+        return None
+    schools = ad_schools(referral)
     if len(schools) < 2:
         return None
     return (
-        "¡Gracias por contactarnos! 😊 En CBN puedes conocer nuestra oferta en estas áreas:\n\n"
+        "¡Gracias por contactarnos! 😊 En CBN tenemos opciones de formación en estas escuelas.\n\n"
         + "\n".join("• " + school for school in schools)
         + "\n\n¿Cuál escuela o programa te interesa? Con gusto te compartimos los programas, jornadas y valores de esa opción."
     )

@@ -92,7 +92,11 @@ def ad_catalogue_candidates(programs, profiles, referral, messages):
     found = []
     # The headline names the advertised offer. Its body can mention related
     # occupations or programmes; consult that body only if the title is generic.
+    from app.institutional.whatsapp_contact_form import ad_schools
+
     for field in ("headline", "body"):
+        if field == "body" and len(ad_schools(referral)) >= 2:
+            break
         copy = normalized(str(referral.get(field) or ""))
         for program in programs:
             labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]

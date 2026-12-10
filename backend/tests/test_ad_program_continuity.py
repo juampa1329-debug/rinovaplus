@@ -60,6 +60,15 @@ def test_body_is_checked_when_ad_headline_is_generic(monkeypatch):
     assert result["context"]["program_id"] == 1
 
 
+def test_general_school_ad_does_not_route_to_an_alias_but_customer_choice_does(monkeypatch):
+    ad = {"headline": "Corporación Bolivariana del Norte", "body": "Escuelas de Salud, Tecnología, Logística, Gastronomía y Centro de Idiomas"}
+    assert selection(monkeypatch, **ad)["context"] is None
+    chosen = selection(monkeypatch, **ad, messages=[
+        {"Direction": "incoming", "Body": "Quiero conocer Aduanas", "Sequence": 8, "MessageId": "latest"},
+    ])
+    assert chosen["context"]["program_id"] == 1
+
+
 @pytest.mark.parametrize("text,expected", [("ahora quiero Inglés", None), ("quiero otro programa", None)])
 def test_customer_change_or_clarification_wins_over_old_ad(monkeypatch, text, expected):
     result = selection(monkeypatch, messages=[{"Direction": "incoming", "Body": text, "Sequence": 8, "MessageId": "latest"}])
