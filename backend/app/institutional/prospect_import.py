@@ -340,8 +340,10 @@ def process(profile, workspace, body, commit=False):
 
 def install(app, profile, workspace):
     from app.institutional.prospect_excel import install as install_excel
+    from app.institutional.prospect_phone_matches import install as install_phone_matches
 
     install_excel(app, profile)
+    install_phone_matches(app, profile)
     prefix = "/api/institution/workspace/prospect-import"
 
     @app.post(prefix + "/fields")

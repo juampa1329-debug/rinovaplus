@@ -4,6 +4,7 @@ import { useInstitution } from "./api";
 import { useDraftGuard } from "./drafts";
 import { ProspectExcel } from "./ProspectExcel";
 import { prepareImportedCampaign } from "./importCampaignDraft";
+import { ProspectPhoneMatches } from "./ProspectPhoneMatches";
 
 type Entry = {
   ref: string;
@@ -23,6 +24,7 @@ type Batch = { operation_id: string; batch_id: string; entries: Entry[] };
 export function ProspectImport({ changed }: { changed: () => void }) {
   const { call, session } = useInstitution();
   const [bundle, setBundle] = useState<Bundle | null>(null);
+  const [bundleGeneration, setBundleGeneration] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
   const [readingExcel, setReadingExcel] = useState(false);
@@ -47,6 +49,7 @@ export function ProspectImport({ changed }: { changed: () => void }) {
   if (!allowed) return null;
 
   const reset = () => {
+    setBundleGeneration((current) => current + 1);
     setBundle(null);
     setResults([]);
     setProgress(0);
@@ -330,6 +333,15 @@ export function ProspectImport({ changed }: { changed: () => void }) {
         </Notice>
       )}
       {notice && <Notice>{notice}</Notice>}
+      {bundle && (
+        <ProspectPhoneMatches
+          key={bundleGeneration}
+          bundle={bundle}
+          disabled={blocked}
+          onBusy={setBusy}
+          changed={changed}
+        />
+      )}
       {!blocked && campaignGroups.size > 0 && (
         <section aria-label="Campaña después de importar">
           <h3>¿Quieres preparar una campaña para estas fichas?</h3>
