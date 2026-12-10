@@ -48,6 +48,13 @@ SIMULATION_FOCUS = {
 }
 
 
+REQUIREMENTS_PATTERN = (
+    r"requisito|document|inscri|matricul|bachiller|noveno|escolaridad|"
+    r"certificad.{0,30}(?:estudio|escolar|grado)|acta.{0,15}grado|"
+    r"(?:nivel|grado).{0,15}estudio|edad.{0,12}minima"
+)
+
+
 def turn_plan(question, *, has_history=False, public=False):
     current = "".join(c for c in unicodedata.normalize("NFKD", str(question).casefold()) if not unicodedata.combining(c))[:4000]
     current = current.replace("optras", "otras").replace("voya", "voy a")
@@ -67,7 +74,8 @@ def turn_plan(question, *, has_history=False, public=False):
         r"(?:\bpara\b|\bcomo\b.{0,18}\bayud\w*).{0,55}(?:abrir|crear|montar|iniciar).{0,30}(?:negocio|empresa|emprendimiento)",
         current,
     ))
-    detail = academic_plan or bool(re.search(r"materias|temario|requisitos|cuanto dura|duracion|horarios|beca|diplomas|titulos", current))
+    academic_requirements = bool(re.search(REQUIREMENTS_PATTERN, current))
+    detail = academic_plan or academic_requirements or bool(re.search(r"materias|temario|requisitos|cuanto dura|duracion|horarios|beca|diplomas|titulos", current))
     orientation = bool(re.search(r"\binfo\b|informacion|me interesa|conocer.*programa", current)
                        or re.fullmatch(r"\W*hablar\s+con\s+juan\s+pablo\W*", current))
     phase = "objection" if objection else "financial" if financial else "comparison" if comparison else "next_step" if commitment else "specific_information" if detail else "value_alignment" if goal else "orientation" if orientation or not has_history else "continue"
@@ -89,7 +97,7 @@ def turn_plan(question, *, has_history=False, public=False):
                 ["certification", "syllabus", "internships", "modality", "career_outcomes"],
             "requested_academic_details": [key for key, pattern in (
                 ("syllabus", r"materia|temario|pensum|plan(?:es)?\s+de\s+estudio|asignatura|que.*aprend|que.*estudi"),
-                ("requirements", r"requisito|document|inscri|matricul"),
+                ("requirements", REQUIREMENTS_PATTERN),
                 ("career_outcomes", r"trabaj|salida|laboral|empleo|remoto|crucero|emprend|negocio"),
                 # Confirmed class dates may live in the reviewed presentation.
                 # A simultaneous price/objection must not hide that source.
@@ -310,6 +318,8 @@ def project_facts(value, trace):
         # presentation, syllabus and checklists remain available on explicit request.
         omitted.update({"presentation", "syllabus", "requirements"}
                        - set(plan.get("requested_academic_details", [])))
+    # An explicit academic question must retain its reviewed source in every phase.
+    omitted.difference_update(plan.get("requested_academic_details", []))
     def project(item):
         if isinstance(item, list):
             return [project(v) for v in item]

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10",
+  "base_commit": "23c989eef236d8493dd4dbc9261c4d4918774b66",
+  "root_cause": "bachiller/noveno questions classified as orientation; requirements omitted from program facts",
+  "focused_tests_passed": 31,
+  "related_tests_passed": 88,
+  "known_baseline_failure": "test_large_comparisons_keep_selected_financing_whole_and_mark_omissions: admissions_context_limit; reproduced unchanged baseline with same 30084 system and 23950 evidence chars",
+  "ruff_F_E9": "passed",
+  "file_sha256": "5685e96f0d2ca48bd2d281d43879e1faa5d07760049a503f69193753ba93a4ab",
+  "live_before_fix": [
+    "Provider JSON output limit on first English simulation",
+    "Second English simulation incorrectly says requirements missing and hands off"
+  ],
+  "live_after_fix": "pending deployment and repeat",
+  "does_not_change": "Program facts, fees, models, tokens, roles, human controls, enrollment and send permissions"
+}
