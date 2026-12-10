@@ -184,3 +184,31 @@ it("reviews an already linked inquiry and shows that its active campaign was kep
     mock.call.mock.calls.filter(([, method]) => method === "POST"),
   ).toHaveLength(1);
 });
+
+it("does not present an old review reason as an active error after a response is prepared", async () => {
+  mock.call.mockResolvedValue({
+    active: true,
+    environment: "production",
+    token_configured: true,
+    has_more: false,
+    items: [
+      {
+        applicant_id: 123,
+        period_id: 9,
+        offer_id: 21,
+        event_id: "synthetic",
+        intake_state: "completed",
+        reply_state: "enrolled",
+        code: "commercial_progress_requires_case_followup",
+      },
+    ],
+  });
+  render(<SiieApplicantReceipts autoLoad />);
+  await screen.findByRole("button", { name: /Aspirante 123/ });
+  expect(screen.getByText(/Preparada en campañas/)).toBeInTheDocument();
+  expect(
+    screen.queryByText(
+      "La persona tiene una consulta pendiente; revisa la respuesta y su campaña.",
+    ),
+  ).not.toBeInTheDocument();
+});

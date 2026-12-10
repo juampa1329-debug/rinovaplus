@@ -53,6 +53,10 @@ function reviewReason(code: string) {
       "La persona tiene una consulta pendiente; revisa la respuesta y su campaña.",
     siie_applicant_existing_campaign_review:
       "Existe una campaña pausada o un envío incierto. Revisa esa campaña antes de continuar.",
+    prospect_existing_channel_review_required:
+      "La ficha ya tiene un canal vinculado. Revisa la cuenta y el teléfono antes de continuar.",
+    prospect_existing_history_review_required:
+      "La ficha tiene una conversación previa que debe revisarse antes de vincular un canal nuevo.",
     human_control: "La conversación está en atención humana.",
     contact_opted_out: "La persona solicitó no recibir mensajes.",
     siie_applicant_existing_consent_review:
@@ -228,7 +232,9 @@ export function SiieApplicantReceipts({
                           : "Pendiente"}
                   </small>
                 )}
-                {row.code && <small>{reviewReason(row.code)}</small>}
+                {row.code && row.intake_state === "review_required" && (
+                  <small>{reviewReason(row.code)}</small>
+                )}
               </Button>
             ))}
             {!page.items.length && (
