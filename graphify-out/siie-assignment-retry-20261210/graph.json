@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "siie-assignment-retry-20261210",
+  "kind": "static_evidence_links_not_runtime_acceptance",
+  "sources": [
+    {
+      "path": "backend/app/institutional/siie_followups.py",
+      "sha256_lf": "4c18db8442f22d33ceeef51951b05ec3d4787331df8cc126d5a640372b854c22",
+      "lines": 223
+    },
+    {
+      "path": "docs/contracts/siie/20261119-single-key/GUIA_API_CRM_SIIE.md",
+      "sha256_lf": "0c374e5a51f4423416d3cc291f83d4f8a6bf4c30ee1eb1c750d63532e8133878",
+      "lines": 637
+    },
+    {
+      "path": "docs/adaptation/SIIE_ASSIGNMENT_RETRY_20261210.md",
+      "sha256_lf": "d7ae1edc32376fddbd5acbadc23fc70097c9e4bc25a0ffd6028100b691c60ebc",
+      "lines": 27
+    },
+    {
+      "path": "artifacts/siie-assignment-retry-20261210/validation.json",
+      "sha256_lf": "1ab7148a7b62728a459e601fba9795ed0bdfc563442535a2ebd4d240fbf55e62",
+      "lines": 55
+    }
+  ],
+  "edges": [
+    {
+      "from": "authorized_put_retry",
+      "relation": "updates_existing_followup_ids_without_creation",
+      "to": "siie_followup_api"
+    },
+    {
+      "from": "readback",
+      "relation": "confirms_state_author_observation_but_not_next_date",
+      "to": "aggregate_receipt"
+    }
+  ]
+}

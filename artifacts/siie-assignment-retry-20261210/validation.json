@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "finished_at_backend_utc": "2026-12-10T15:38:24.207794+00:00",
+  "status": "core_updated_next_contact_not_persisted",
+  "requested_retry_explicitly_authorized": true,
+  "existing_applicants": 11,
+  "people": 10,
+  "method": "PUT",
+  "calls_this_retry": 11,
+  "http_200_confirmed": 11,
+  "saved_revision": 2,
+  "state": {
+    "id": 1,
+    "name": "En Negociación",
+    "readback_verified": 11
+  },
+  "crm_author": {
+    "id": "rinova",
+    "name": "RinovaPlus / Rinova",
+    "readback_verified": 11
+  },
+  "observations_readback_verified": 11,
+  "same_native_followup_ids_verified": 11,
+  "same_offer_period_verified": 11,
+  "history_counts_preserved": true,
+  "new_applicants": 0,
+  "new_followups": 0,
+  "automatic_retries": 0,
+  "uncertain": 0,
+  "native_independent_advisor_responsible_fields_exposed": false,
+  "human_crm_advisors_assigned": 0,
+  "usuario_field_sent": false,
+  "native_origin_user": "CRMRINOVAPLUS",
+  "next_contact": {
+    "requested_dates_readback_matches": 0,
+    "mismatches": 11,
+    "actual_date_all": "2026-12-09",
+    "date_sent_range": [
+      "2026-11-25",
+      "2026-12-07"
+    ],
+    "example": {
+      "applicant_id": 57973,
+      "sent": "2026-12-07",
+      "readback": "2026-12-09"
+    },
+    "full_next_contact_time_not_supported_by_current_contract": true
+  },
+  "private_receipts": ".local/siie-assignment-refresh-20261210/retry-confirmed.json",
+  "private_receipts_contents": "operation IDs, correlation IDs, request hashes and readback flags; no token or personal contact data",
+  "app_code_changes": false,
+  "configuration_changes": false,
+  "deployments": 0,
+  "roadmap_acceptance_changes": false
+}
