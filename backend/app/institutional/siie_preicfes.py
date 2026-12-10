@@ -3,7 +3,7 @@
 import re
 from typing import Literal
 from datetime import datetime, timezone, timedelta
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from fastapi import HTTPException, Response, Query
 from pydantic import Field
@@ -36,6 +36,7 @@ class Command(Strict):
     quote_revision_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     choice_message_id: str | None = None
     installment_id: int | None = Field(default=None, ge=1, le=2147483647)
+    pending_installment: bool = False
 
 
 class AgentPermission(Strict):
@@ -49,6 +50,13 @@ class ExistingOrderReview(Strict):
     reviewed: Literal[True]
     installment_id: int = Field(ge=1, le=2147483647)
     voucher_id: int = Field(ge=1, le=2147483647)
+
+
+class DocumentLookup(Strict):
+    conversation_id: str
+    id_oferta: int = Field(ge=1, le=2147483647)
+    id_periodo: int = Field(ge=1, le=2147483647)
+    environment: dict
 
 
 def actor(c, settings):
@@ -136,6 +144,14 @@ def order_amount_matches(assignment, request, data):
                for item in assignment.get("plan", {}).get("installments", []))
 
 
+def order_matches_selection(assignment, request, data, selection=None):
+    if not selection:
+        return order_amount_matches(assignment, request, data)
+    return (all(data[key] == selection[key] for key in ("installmentId", "assignmentId"))
+            and (not selection.get("idVolante") or data["idVolante"] == selection["idVolante"])
+            and (not assignment or order_amount_matches(assignment, request, data)))
+
+
 def initial_installment(plan):
     installments = plan.get("installments", [])
     if plan.get("mode") == "CONTADO":
@@ -204,14 +220,14 @@ def accept_order(private, order, source_message=None):
     return result
 
 
-def validate_recovery(kind, result, original, assignment):
+def validate_recovery(kind, result, original, assignment, selection=None):
     try:
         source.validate(kind, result["data"], original)
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         finance_event(kind, "recovery_invalid", request_id=original["requestId"], http_status=200,
                       code=getattr(error, "code", "invalid_result"), field=getattr(error, "path", None))
         raise HTTPException(502, "siie_finance_invalid_response") from None
-    if kind == "order" and not order_amount_matches(assignment, original, result["data"]):
+    if kind == "order" and not order_matches_selection(assignment, original, result["data"], selection):
         finance_event(kind, "recovery_invalid", request_id=original["requestId"], http_status=200,
                       code="amount_mismatch", field="data.amountCop")
         raise HTTPException(502, "siie_finance_invalid_response")
@@ -354,6 +370,81 @@ class Finance:
         finance_event("review_order", "outcome_saved", request_id=operation, http_status=200, state="confirmed")
         return {"work":self.read(identity),"lookup":{"state":"confirmed","operation_id":operation}}
 
+    def document_evidence(self, environment, receipt, sender):
+        return None
+
+    def corroborate_document(self, environment, event, document_type):
+        evidence = {"tipoId": source.document_type_id(environment, document_type), "documento": event["documento"]}
+        found = self.request("document_lookup", {
+            **evidence, "idOferta": event["idOferta"], "idPeriodo": event["idPeriodo"],
+        }, environment)["data"]
+        if any(found[k] != event[k] for k in source.IDS):
+            raise HTTPException(409, "siie_finance_registration_mismatch")
+        return evidence
+
+    def lookup_from_chat(self, body):
+        from app.institutional.siie_identity import exact_declaration
+        from app.institutional.siie_onboarding import preicfes, receipt_in_scope
+        from app.institutional.siie_webhook import person_ref
+
+        environment = environments.require(body.environment).document()
+        if not source.document_identity_enabled(environment):
+            raise HTTPException(409, "siie_finance_route_not_found")
+        conversation = db.uid(body.conversation_id)
+        with self.tx() as c:
+            self.actor(c)
+            route = sender(c, self.settings, conversation)
+            notes = db.rows(c, "SELECT TOP(30) m.Body FROM crm.Message m "
+                            "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                            "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+                            "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
+                            "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+                            "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+                            "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+                            "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+                            "ORDER BY m.Sequence DESC", db.institution(self.settings), route["channelAccountId"],
+                            route["identity_id"], conversation)
+        documents = {}
+        for row in notes:
+            if declared := exact_declaration(row["Body"]):
+                documents.setdefault((declared["type"], declared["number"]), None)
+        if not 1 <= len(documents) <= 2:
+            raise HTTPException(409, "siie_automation_identity_required")
+        # Misconfigured or repeated operator actions must not fan out requests.
+        with self.tx(True) as c:
+            self.actor(c)
+            if not rate(c, self.settings, "siie-finance-document-lookup", 12, 60):
+                raise HTTPException(429, "siie_registration_rate_limited", headers={"Retry-After":"60"})
+        items = []
+        for doc_type, number in documents:
+            try:
+                payload = {"tipoId": source.document_type_id(environment, doc_type), "documento": number,
+                           "idOferta": body.id_oferta, "idPeriodo": body.id_periodo}
+                row = self.request("document_lookup", payload, environment)["data"]
+            except HTTPException as error:
+                if error.detail not in {"siie_document_lookup_not_found", "siie_document_lookup_review"}:
+                    raise
+                items.append({"type": doc_type, "state": "not_found" if error.status_code == 404 else "review"})
+                continue
+            if not preicfes(row.get("programa", "")):
+                raise HTTPException(409, "siie_finance_registration_mismatch")
+            ids = {key: row[key] for key in source.IDS}
+            with self.tx() as c:
+                self.actor(c)
+                if sender(c, self.settings, conversation) != route:
+                    raise HTTPException(409, "siie_finance_sender_changed")
+                saved = records.get(c, self.settings, "sl", person_ref(self.settings, {"documento": number}))
+                found = ((saved or {}).get("private", {}).get("snapshot") or {}).get("event_id")
+                receipt = records.get(c, self.settings, "se", found) if found else None
+                event = receipt["private"]["event"] if receipt else {}
+                if (not receipt or not receipt_in_scope(c, self.settings, receipt, environment)
+                        or event.get("event_type") != "registration.created"
+                        or any(event.get(key) != ids[key] for key in source.IDS)):
+                    found = None
+            items.append({"type": doc_type, "state": "found", **ids, "event_id": found})
+        review = sum(item["state"] == "found" for item in items) > 1 or any(item["state"] == "review" for item in items)
+        return {"items": items, "requires_review": review}
+
     def prepare(self, body):
         body = body.model_copy(update={"event_id":db.uid(body.event_id),"conversation_id":db.uid(body.conversation_id)})
         environment = environments.require(body.environment).document()
@@ -372,6 +463,7 @@ class Finance:
         # subsequent binding also checks the original event and trusted sender.
         if registered["documento"] != event["documento"]:
             raise HTTPException(409,"siie_finance_registration_mismatch")
+        document = self.document_evidence(environment, receipt, proof)
         identity = str(uuid5(NAMESPACE_URL,"siie-finance:"+environment["fingerprint"]+":"+body.event_id+":"+body.conversation_id))
         with self.tx(True) as c:
             who = self.actor(c)
@@ -390,8 +482,14 @@ class Finance:
             if not old:
                 records.put(c,self.settings,"sf",identity,{"state":"registration_confirmed","environment_fingerprint":environment["fingerprint"],"base_url":environment["base_url"]},
                     {"environment":environment,"ids":ids,"event_id":body.event_id,"sender":proof,"registration":registered,
+                     **({"document_identity": document} if document else {}),
                      **({"scoped_job": scoped[0]} if scoped else {})})
                 db.audit(c,self.settings,who["UserId"],"siie.finance.prepared",identity)
+            elif document and old["private"].get("document_identity") != document:
+                if old["private"].get("pending") or old["private"].get("document_identity"):
+                    raise HTTPException(409, "siie_finance_reconciliation_required")
+                records.put(c, self.settings, "sf", identity, old["metadata"],
+                            {**old["private"], "document_identity": document}, old)
         return self.read(identity)
 
     def query(self, identity, kind):
@@ -429,9 +527,93 @@ class Finance:
             raise HTTPException(409,"siie_finance_configuration_required")
         return self.read(identity)
 
+    def confirmed_assignment(self, identity):
+        with self.tx() as c:
+            self.actor(c)
+            value = flow(c, self.settings, identity)
+            private = live(c, self.settings, value)
+            request = payload(private)
+        plans = self.request("assignment_state", request, private["environment"])["data"]["assignments"]
+        if len(plans) > 1:
+            raise HTTPException(409, "siie_finance_assignment_required")
+        native = plans[0]["assignmentId"] if plans else None
+        if private.get("assignment") and private["assignment"]["assignmentId"] != native:
+            raise HTTPException(409, "siie_finance_assignment_changed")
+        with self.tx() as c:
+            self.actor(c)
+            if flow(c, self.settings, identity)["revision"] != value["revision"]:
+                raise HTTPException(409, "revision_conflict")
+        return native
+
+    def resolve_pending_voucher(self, identity, request_message):
+        message = db.uid(request_message)
+        operation = str(uuid5(UUID(identity), "siie:pending-installment:" + message))
+        with self.tx() as c:
+            self.actor(c)
+            value = flow(c, self.settings, identity)
+            private = live(c, self.settings, value)
+            if not source.document_identity_enabled(private["environment"]):
+                raise HTTPException(409, "siie_finance_route_not_found")
+            if private.get("pending"):
+                raise HTTPException(409, "siie_finance_reconciliation_required")
+            prior = records.get(c, self.settings, "sx", operation)
+            current_order = private.get("order", {}).get("orderId")
+            already_resolved = bool(current_order and private.get("order_source_message_id") == message)
+            if prior:
+                previous = prior["private"]["result"]
+                if previous["state"] != "confirmed":
+                    raise HTTPException(409, previous["code"])
+                if previous["data"]["orderId"] != current_order:
+                    raise HTTPException(409, "siie_finance_existing_order_changed")
+                already_resolved = True
+        if already_resolved:
+            return self.read(identity)
+        assignment_id = self.confirmed_assignment(identity)
+        if assignment_id is None:
+            return None
+        request = {**payload(private), "assignmentId": assignment_id}
+        selected = self.request("pending_order", request, private["environment"])["data"]
+        existing = selected["state"] in {"issued", "expired"}
+        selection = {key: selected[key] for key in ("assignmentId", "installmentId", "state")}
+        selection["source_message_id"] = message
+        if selected.get("idVolante"):
+            selection["idVolante"] = selected["idVolante"]
+        if existing and not order_matches_selection(private.get("assignment", {}),
+                {**request, "installmentId": selected["installmentId"]}, selected, selection):
+            raise HTTPException(409, "siie_finance_existing_order_mismatch")
+        with self.tx(True) as c:
+            who = self.actor(c)
+            current = flow(c, self.settings, identity)
+            live(c, self.settings, current)
+            if current["revision"] != value["revision"]:
+                raise HTTPException(409, "revision_conflict")
+            updated = (accept_order(private, selected, message) if existing
+                       else dict(private))
+            updated["pending_selection"] = selection
+            revision = current["revision"]
+            if updated != private:
+                records.put(c, self.settings, "sf", identity, current["metadata"], updated, current)
+                db.audit(c, self.settings, who["UserId"], "siie.finance.pending_installment", identity)
+                revision += 1
+        if not existing:
+            # Fix the quota selected by the read. An uncertain effect is later
+            # reconciled against the stored request rather than issued again.
+            result = self.command(identity, "order", Command(
+                operation_id=operation, revision=revision, reviewed=True,
+                installment_id=selected["installmentId"], pending_installment=True,
+            ))
+            if result["state"] != "confirmed":
+                raise HTTPException(409, "siie_finance_pending_reconciliation"
+                                    if result["state"] == "uncertain" else result["code"])
+        return self.read(identity)
+
     def command(self, identity, kind, body):
         operation=db.uid(body.operation_id)
-        digest=db.bound_hash(self.settings,{"flow":identity,"kind":kind,"command":body.model_dump()},"siie_finance_command").hex()
+        command = body.model_dump(exclude={"pending_installment"} if not body.pending_installment else set())
+        if body.pending_installment:
+            # A retried business intent for the same quota is revision-agnostic.
+            command.pop("revision")
+        digest=db.bound_hash(self.settings,{"flow":identity,"kind":kind,"command":command},"siie_finance_command").hex()
         with self.tx(True) as c:
             who=self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             prior=records.get(c,self.settings,"sx",operation)
@@ -450,6 +632,12 @@ class Finance:
                             renewing = True
             if value["revision"] != body.revision or (private.get("pending") and not renewing):
                 raise HTTPException(409,"siie_finance_reconciliation_required")
+            selection = private.get("pending_selection") if body.pending_installment else None
+            if body.pending_installment and (kind != "order" or not source.document_identity_enabled(private["environment"])
+                    or not selection or selection["installmentId"] != body.installment_id
+                    or operation != str(uuid5(UUID(identity), "siie:pending-installment:" + selection["source_message_id"]))
+                    or selection["state"] not in {"not_issued", "native_voucher_pending_adoption"}):
+                raise HTTPException(409, "siie_finance_assignment_required")
             scoped = private.get("scoped_job")
             approval = None
             authorized_quote = None
@@ -463,7 +651,8 @@ class Finance:
                 if (not (approval or job[1].get("initial_vouchers"))
                         or approval and approval["registration_id"] != private["ids"]["idInscripcion"]
                         or kind == "assign" and private.get("assignment")
-                        or kind == "order" and (private.get("order") or body.choice_message_id)):
+                        or kind == "order" and not selection and (private.get("order") or body.choice_message_id)
+                        or approval and selection):
                     raise HTTPException(409, "siie_case_permission_required")
             elif not config(c,self.settings)["writes_enabled"]:
                 raise HTTPException(409,"siie_registration_writes_disabled")
@@ -471,6 +660,10 @@ class Finance:
             request["requestId"]=operation
             if kind=="binding":
                 request.update(eventId=private["event_id"],waId=private["sender"]["waId"])
+                if source.document_identity_enabled(private["environment"]):
+                    if not private.get("document_identity"):
+                        raise HTTPException(409, "siie_automation_identity_required")
+                    request.update(private["document_identity"])
             elif kind=="assign":
                 options=private.get("plans",{}).get("options",[])
                 chosen=next((v for v in options if (v["planId"],v["mode"],v["quoteRevisionId"]) ==
@@ -490,11 +683,12 @@ class Finance:
                 request.update(planId=body.plan_id,mode=body.mode,quoteRevisionId=body.quote_revision_id)
             elif kind=="order":
                 assigned=private.get("assignment",{})
-                if scoped:
+                if scoped and not selection:
                     quote = private.get("scoped_initial_quote") or approval
                     if not quote or scoped_installment(assigned.get("plan", {}), quote)["installmentId"] != body.installment_id:
                         raise HTTPException(409, "siie_case_plan_mismatch")
-                if not any(v["installmentId"]==body.installment_id for v in assigned.get("plan",{}).get("installments",[])):
+                if (not selection or assigned) and not any(
+                        v["installmentId"]==body.installment_id for v in assigned.get("plan",{}).get("installments",[])):
                     raise HTTPException(409,"siie_finance_assignment_required")
                 if body.choice_message_id:
                     # Agent advancement is a separate, authenticated request. The
@@ -512,7 +706,7 @@ class Finance:
                         private["sender"]["identity_id"], private["sender"]["conversationId"], db.uid(body.choice_message_id))
                     if not incoming:
                         raise HTTPException(409, "siie_finance_explicit_choice_required")
-                request.update(assignmentId=assigned["assignmentId"],installmentId=body.installment_id)
+                request.update(assignmentId=(selection or assigned)["assignmentId"],installmentId=body.installment_id)
             else:
                 raise HTTPException(404,"siie_finance_route_not_found")
             source.parameters(kind,request)
@@ -521,6 +715,8 @@ class Finance:
             result={"state":"uncertain","code":"siie_finance_pending_reconciliation"}
             records.put(c,self.settings,"sx",operation,{"state":"pending_review","kind":kind},
                 {"digest":digest,"flow_id":identity,"environment":private["environment"],"kind":kind,"payload":request,"result":result,
+                 **({"pending_selection": selection} if selection else {}),
+                 **({"source_message_id": selection["source_message_id"]} if selection else {}),
                  **({"source_message_id": db.uid(body.choice_message_id)} if kind == "order" and body.choice_message_id else {})})
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":"pending_review"},
                 {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),
@@ -528,7 +724,7 @@ class Finance:
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
         finance_event(kind, "intent_saved", request_id=operation, state=result["state"], code=result["code"])
         result=self.request(kind,request,private["environment"])
-        if kind == "order" and result["state"] == "confirmed" and not order_amount_matches(assigned, request, result["data"]):
+        if kind == "order" and result["state"] == "confirmed" and not order_matches_selection(assigned, request, result["data"], selection):
             finance_event(kind, "response_invalid", request_id=operation, http_status=200,
                           code="amount_mismatch", field="data.amountCop")
             result = {"state": "uncertain", "http_status": 200, "code": "siie_finance_outcome_unknown"}
@@ -578,7 +774,8 @@ class Finance:
             finance_event("reconcile", "lookup_result", request_id=operation, http_status=404, state="not_found",
                           code="siie_finance_operation_not_found")
             raise HTTPException(409,"siie_finance_operation_not_found")
-        validate_recovery(kind, result, op["private"]["payload"], private.get("assignment", {}))
+        validate_recovery(kind, result, op["private"]["payload"], private.get("assignment", {}),
+                          op["private"].get("pending_selection"))
         self.settle(identity,operation,result)
         return self.read(identity)
 

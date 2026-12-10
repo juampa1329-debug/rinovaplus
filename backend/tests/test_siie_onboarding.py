@@ -234,6 +234,35 @@ def test_reviewed_resume_uses_prior_native_document_without_grant_or_replay(reco
     assert len(audits) == 1 and not any(kind in {"sf", "sx"} for kind, _ in p.values)
 
 
+def test_document_mode_reuses_a_recent_typed_message_after_an_old_challenge(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    p.sender["waId"] = "573111111111"
+    event = p.values[("se", p.event)]["private"]["event"]
+    event.update(idInscripcion=400, idEstudiante=500, idOferta=600, idPeriodo=700,
+                 documento="1234567890", persona={"celular": "3000000000", "nombres": "Persona", "primerApellido": "Prueba"})
+    identity = intake.enqueue(None, p.settings, p.event)
+    waiting = p.values[("so", identity)]
+    waiting["metadata"]["state"] = "identity_requested"
+    waiting["private"].update(sender=p.sender, recovery={"reviewed": True},
+                              outputs={"challenge": {"queue": str(uuid4())}})
+    message = str(uuid4())
+    body = "Tarjeta identidad 1234567890 Persona Prueba"
+    monkeypatch.setattr(intake.db, "rows", lambda *_: [{"MessageId": message, "Body": body}])
+    monkeypatch.setattr(intake.db, "one", lambda *_: {"Body": body})
+    monkeypatch.setattr(intake.db, "audit", lambda *args: None)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    scope = intake.ResumeVerification(event_id=p.event, conversation_id=p.sender["conversationId"],
+                                      environment=p.environment, reviewed=True)
+    assert intake.resume_verification(None, p.settings, scope, "reviewer") == {"id": identity, "state": "pending"}
+    current = p.values[("so", identity)]["private"]
+    assert current["proof"]["message"] == message
+    assert current["proof"]["document_type"] == "TI"
+    assert intake.proof_valid(None, p.settings, current)
+    assert list(current["outputs"]) == ["challenge"]
+    assert not any(kind in {"sf", "sx"} for kind, _ in p.values)
+
+
 @pytest.mark.parametrize("state,code", [
     ("waiting_chat", None), ("waiting_message", None),
     ("review_required", "siie_automation_recipient_ambiguous"),

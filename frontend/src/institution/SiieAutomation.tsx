@@ -8,8 +8,18 @@ type Policy = {
   revision: number;
   enabled: boolean;
   initial_vouchers?: boolean;
+  document_identity_enabled?: boolean;
 };
 type Job = { id: string; state: string; event_id?: string; code?: string };
+type DocumentLookup = {
+  items: {
+    type: string;
+    state: "found" | "not_found" | "review";
+    idInscripcion?: number;
+    event_id?: string | null;
+  }[];
+  requires_review: boolean;
+};
 const prefix = "siie-registration/preicfes/automation";
 const labels: Record<string, string> = {
   pending: "Pendiente de preparar",
@@ -44,6 +54,11 @@ export function SiieAutomation({
   const [amount, setAmount] = useState("");
   const [reviewedCase, setReviewedCase] = useState<string | null>(null);
   const [reviewedResume, setReviewedResume] = useState<string | null>(null);
+  const [offer, setOffer] = useState("");
+  const [period, setPeriod] = useState("");
+  const lookupKey = JSON.stringify([environment?.fingerprint, conversation, offer, period]);
+  const [lookup, setLookup] = useState<{ key: string; result: DocumentLookup } | null>(null);
+  const lookupResult = lookup?.key === lookupKey ? lookup.result : null;
   const resumeKey = JSON.stringify([
     environment?.fingerprint,
     event,
@@ -95,6 +110,50 @@ export function SiieAutomation({
       >
         Consultar automatización y pendientes
       </Button>
+      {current && permitted && policy?.document_identity_enabled && (
+        <details>
+          <summary>Buscar inscripción por documento del chat</summary>
+          <p>Consulta los documentos declarados en el chat para la oferta y el período indicados.</p>
+          <label>
+            ID de oferta en SIIE
+            <input type="number" min="1" step="1" value={offer} onChange={(e) => setOffer(e.target.value)} />
+          </label>
+          <label>
+            ID de período en SIIE
+            <input type="number" min="1" step="1" value={period} onChange={(e) => setPeriod(e.target.value)} />
+          </label>
+          <Button
+            variant="secondary"
+            disabled={task.busy || !conversation.trim() || !/^[1-9]\d*$/.test(offer) || !/^[1-9]\d*$/.test(period)}
+            onClick={() => void task.run(async () => {
+              setLookup(null);
+              const result = await call<DocumentLookup>(`${prefix}/document-lookup`, "POST", {
+                environment,
+                conversation_id: conversation.trim(),
+                id_oferta: Number(offer),
+                id_periodo: Number(period),
+              });
+              setLookup({ key: lookupKey, result });
+            })}
+          >
+            Consultar documentos en SIIE
+          </Button>
+          {lookupResult && (
+            <div aria-live="polite">
+              {lookupResult.requires_review && <p>Hay varias coincidencias. Revisa la inscripción antes de continuar.</p>}
+              <ul>
+                {lookupResult.items.map((item, index) => (
+                  <li key={`${item.type}-${index}`}>
+                    {item.type} · {item.state === "found"
+                      ? `Inscripción ${item.idInscripcion} · ${item.event_id ? "Evento " + item.event_id : "Solicitar a SIIE el evento original"}`
+                      : item.state === "review" ? "Requiere revisión" : "Sin coincidencia"}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </details>
+      )}
       {production && permitted && (
         <details>
           <summary>Autorizar sólo un abono financiado</summary>

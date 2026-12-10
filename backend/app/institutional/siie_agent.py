@@ -117,7 +117,8 @@ def snapshot(c, settings, data):
         "programa": private["registration"]["programName"],
         "periodo": private["registration"].get("periodLabel"),
         "inscripcion_corroborada": True,
-        "plan_asignado": private.get("assignment", {}).get("plan", {}).get("mode"),
+        "plan_asignado": (private.get("assignment", {}).get("plan", {}).get("mode")
+                          or ("CONFIRMADO" if private.get("provider_assignment_id") else None)),
         "volante_emitido": bool(private.get("order")),
         "resultado_pendiente": bool(private.get("pending")),
         "auto_issue_on_choice": private.get("agent_permission", {}).get("auto_issue_on_choice") is True,
@@ -534,9 +535,12 @@ def invoke(service, action, incoming):
     reconciled = bool(work.get("pending"))
     if reconciled:
         work = service.reconcile(identity)  # GET only; 404 retains the pending effect.
+    document_mode = finance.source.document_identity_enabled(work.get("environment", {}))
     if action == "enviar_siguiente_cuota":
         if not next_voucher_request(incoming):
             return {"text": "¿Necesitas una copia del volante actual o el volante de la siguiente cuota?"}
+        if document_mode:
+            return deliver_voucher(service, identity, work, reconciled=reconciled)
         if (work.get("order_source_message_id") == service.data["incoming"]
                 or reconciled and work.get("order", {}).get("orderId") != prior_order):
             return deliver_voucher(service, identity, work)
@@ -563,6 +567,8 @@ def invoke(service, action, incoming):
         require_confirmed(outcome)
         return deliver_voucher(service, identity, service.read(identity))
     if action == "consultar_planes":
+        if document_mode and service.confirmed_assignment(identity) is not None:
+            return {"text": "Tu plan ya está asignado en SIIE. Si necesitas el volante de la cuota pendiente, puedes pedírmelo aquí."}
         work = service.query(identity, "plans")
         return {
             "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
@@ -582,6 +588,8 @@ def invoke(service, action, incoming):
         if automatic_pdf and not numbered and not accepted():
             return {"text": "Primero debemos confirmar que recibiste las opciones vigentes de esta inscripción. ¿Quieres que las consultemos?"}
         assigned = work.get("assignment")
+        if document_mode and not assigned and service.confirmed_assignment(identity) is not None:
+            return {"text": "Tu inscripción ya tiene un plan asignado en SIIE. ¿Quieres el volante de la cuota pendiente?"}
         if assigned:
             if assigned["plan"]["mode"] != mode:
                 raise HTTPException(409, "siie_agent_existing_plan_review")
@@ -624,14 +632,24 @@ def invoke(service, action, incoming):
         r"\b(?:volante|comprobante|recibo|pdf)\b", incoming, re.I
     ) and not (getattr(service, "pdf_confirmation", lambda _incoming: False)(incoming)):
         return {"text": PDF_QUESTION}
-    return deliver_voucher(service, identity, work)
+    return deliver_voucher(service, identity, work, reconciled=reconciled)
 
 
-def deliver_voucher(service, identity, work):
-    if not work.get("assignment"):
+def deliver_voucher(service, identity, work, *, reconciled=False):
+    document_mode = finance.source.document_identity_enabled(work.get("environment", {}))
+    if document_mode and not (reconciled and work.get("order")):
+        try:
+            work = service.resolve_pending_voucher(identity, service.data["incoming"])
+        except HTTPException as error:
+            if error.detail == "siie_finance_plan_settled":
+                return {"text": "✅ SIIE confirma que todas las cuotas del plan están pagadas. Actualmente no hay un volante pendiente."}
+            raise
+    if not work or not document_mode and not work.get("assignment"):
         return {
             "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."
         }
+    if document_mode and not work.get("order"):
+        raise HTTPException(409, "siie_finance_order_required")
     if not work.get("order"):
         first = finance.initial_installment(work["assignment"]["plan"])
         if not first:
@@ -659,10 +677,13 @@ def deliver_voucher(service, identity, work):
         work = service.read(identity)
     pdf = service.pdf(identity).body
     order = work["order"]
-    installment = next(v for v in work["assignment"]["plan"]["installments"] if v["installmentId"] == order["installmentId"])
-    label = "del pago completo de contado" if work["assignment"]["plan"]["mode"] == "CONTADO" else (
-        "del abono inicial" if "ABONO" in installment["concept"].upper() or installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
-        else "de " + installment["concept"] + ", con vencimiento el " + installment["dueDate"])
+    plan = work.get("assignment", {}).get("plan", {})
+    installment = next((v for v in plan.get("installments", []) if v["installmentId"] == order["installmentId"]), None)
+    label = "de la cuota identificada en SIIE"
+    if installment:
+        label = "del pago completo de contado" if plan["mode"] == "CONTADO" else (
+            "del abono inicial" if "ABONO" in installment["concept"].upper() or installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
+            else "de " + installment["concept"] + ", con vencimiento el " + installment["dueDate"])
     test = environment_name(work["environment"]) == "test"
     from app.institutional.financial_guidance import CASH_MESSAGE, CARD_MESSAGE
     return {
@@ -673,9 +694,11 @@ def deliver_voucher(service, identity, work):
         + (
             "🧪 Es una prueba de SIIE Test: no realices pagos."
             if test
+            else "El volante figura vencido en SIIE. Confirma con Tesorería antes de pagar."
+            if order.get("state") == "expired"
             else "✅ Revisa la fecha y las instrucciones del PDF. Este volante no confirma un pago."
         ),
-        "followups": [] if test else [CASH_MESSAGE, CARD_MESSAGE],
+        "followups": [] if test or order.get("state") == "expired" else [CASH_MESSAGE, CARD_MESSAGE],
         "pdf": pdf,
         "flow_id": identity,
         "order": order,
@@ -703,6 +726,7 @@ def tool_failure(error, action):
         "siie_registration_writes_disabled": "Tu plan sigue registrado. La emisión del volante está temporalmente desactivada en RinovaPlus; dejé el trámite para revisión.",
         "siie_finance_pending_reconciliation": "Tu plan sigue registrado. Estamos verificando el resultado de la emisión anterior antes de continuar; no generaré otro volante mientras siga pendiente.",
         "siie_finance_operation_not_found": "Tu plan sigue registrado. La emisión anterior aún no aparece confirmada; dejé el trámite para revisión sin repetirla.",
+        "siie_finance_installment_settled": "SIIE confirmó el pago de esa cuota mientras consultábamos el volante. Puedes pedirme la siguiente cuota.",
         "ai_processing_deadline": "Tu plan sigue registrado. La verificación del volante superó el tiempo disponible; dejé el trámite para revisar su estado antes de continuar.",
     }
     return code, messages.get(code, "Tu inscripción sigue registrada. El trámite del volante requiere revisión antes de continuar; no repetí la inscripción ni realicé pagos.")

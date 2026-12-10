@@ -46,15 +46,13 @@ def document_input(body):
     return number(found[1]) if found else None
 
 
-def registration_document(body, event):
-    """Accept a trailing name only when it matches the signed registration."""
-    if declared := document_input(body):
-        return declared
+def registration_declaration(body, event):
+    """Remove a trailing name only when it matches the signed registration."""
     person = event.get("persona") or {}
     given = text(person.get("nombres"))
     surname = text(person.get("primerApellido"))
     if not given or not surname:
-        return None
+        return body
     second = text(person.get("segundoApellido"))
     names = {f"{given} {surname}", f"{given.split()[0]} {surname}"}
     if second:
@@ -62,8 +60,30 @@ def registration_document(body, event):
     value = text(body)
     for name in sorted(names, key=len, reverse=True):
         if value.endswith(" " + name):
-            return document_input(value[: -len(name)].rstrip(" ,;.-"))
-    return None
+            return value[: -len(name)].rstrip(" ,;.-")
+    return body
+
+
+def registration_document(body, event):
+    return document_input(body) or document_input(registration_declaration(body, event))
+
+
+def registration_identity(body, event):
+    return identity_input(body) or identity_input(registration_declaration(body, event))
+
+
+def exact_declaration(body):
+    parsed = identity_input(body)
+    if not parsed:
+        return None
+    # The parser normalizes labels for Spanish conversation. SIIE's lookup
+    # is case-sensitive, so recover the exact token from the original body.
+    tokens = {
+        re.sub(r"[. ]", "", token)
+        for token in re.findall(r"(?<![A-Za-z0-9])" + NUMBER + r"(?![A-Za-z0-9])", body, flags=re.I | re.ASCII)
+        if number(token) == parsed["number"]
+    }
+    return {**parsed, "number": tokens.pop()} if len(tokens) == 1 else None
 
 
 def type_input(body):

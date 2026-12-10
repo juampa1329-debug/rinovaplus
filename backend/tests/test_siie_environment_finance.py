@@ -105,20 +105,43 @@ def pilot(monkeypatch,env):
                "maximumBytes":client.MAX_PDF,"endpoint":client.PDF_PATH,"requiresBinding":True}}
     def remote(request):
         assert not active["write"],"Network IO inside writer transaction"
-        assert request.url.path.startswith('/SIIEWebPlustest/Api/CRM/v1/PreIcfes/')
+        assert request.url.path.startswith('/SIIEWebPlustest/Api/CRM/v1/')
         assert request.headers['X-API-Key']=='fixture-only-single-api-key-1234567890'
         name=request.url.path.rsplit('/',1)[-1];calls.append((request.method,name))
         body=json.loads(request.content) if request.method=='POST' else dict(request.url.params)
         if name=='Inscripcion.aspx':data={**ids,"documento":"FIXTURE123","celular":"3000000000","studentName":"Synthetic Person","status":"registration_confirmed"}
-        elif name=='Conversacion.aspx':data={"idInscripcion":101,"bindingId":str(uuid4()),"expiresAtUtc":expires,
-             "conversationId":conv,"channelAccountId":proof["channelAccountId"],"verificationBasis":"trusted_crm_sender_attestation_and_siie_phone_match"}
-        elif name=='Plan.aspx' and request.method=='GET':data={"idInscripcion":101,"options":[quote],"requiresConfiguration":fail["configuration"],"canAssign":not fail["configuration"]}
+        elif name=='ConsultaInscripcion.aspx':
+            assert request.method == 'POST' and not request.url.query
+            assert body == {'documento': '000aB0123', 'tipoId': 81, 'idOferta': 103, 'idPeriodo': 104}
+            return httpx.Response(200,json={'status':'ok','data':{**ids,'programa':'PRE ICFES'}})
+        elif name=='Conversacion.aspx':
+            document = fail.get('document_mode')
+            if document:
+                assert body['tipoId'] == 81 and body['documento'] == '000aB0123'
+                assert body['waId'] == proof['waId']
+            data={"idInscripcion":101,"bindingId":str(uuid4()),"expiresAtUtc":expires,"conversationId":conv,
+                  "channelAccountId":proof["channelAccountId"],
+                  "verificationBasis":client.DOCUMENT_BASIS if document else client.PHONE_BASIS}
+        elif name=='Plan.aspx' and request.method=='GET':
+            data={"idInscripcion":101,"options":[quote],"requiresConfiguration":fail["configuration"],"canAssign":not fail["configuration"]}
+            if fail.get('document_mode'):
+                data['assignments'] = fail.get('assignments', [{"assignmentId": 301}])
         elif name=='Plan.aspx':
             assert not set(body)&{'level','amountCop','installments','dueDate'}
             assert any(k=='sx' and v['metadata']['state']=='pending_review' for (k,_),v in store.items())
             if fail['assign']:fail['assign']=False;raise httpx.ReadTimeout('uncertain fixture',request=request)
             data=assignment
         elif name=='ConsultaOperacion.aspx':
+            if 'assignmentId' in body:
+                assert 'installmentId' not in body and 'operation' not in body and 'requestId' not in body
+                state = fail['selection']
+                if state == 'plan_settled':
+                    return httpx.Response(409,json={'status':'error','schemaVersion':1,'code':'plan_settled'})
+                data = {**order, 'state': state, 'paymentConfirmed': False}
+                if state in {'native_voucher_pending_adoption', 'not_issued'}:
+                    data = {k:data[k] for k in ('idInscripcion','assignmentId','installmentId','state')}
+                    data.update(orderId=None, idVolante=501 if state == 'native_voucher_pending_adoption' else None)
+                return httpx.Response(200,json={'status':'ok','schemaVersion':1,'data':data})
             if 'orderId' in body:
                 data=dict(order)
                 if not fail.get('existing_omit_context'):
@@ -132,6 +155,8 @@ def pilot(monkeypatch,env):
                   if body['operation']=='Volante' else assignment}
         elif name=='Volante.aspx':
             assert body['assignmentId']==301 and body['installmentId']==401
+            if fail.get('new_order_uncertain'):
+                raise httpx.ReadTimeout('uncertain fixture',request=request)
             if fail.get('order_rejected'):
                 return httpx.Response(409,json={'detail':'private@example.invalid'})
             data={**order,'conversationId':conv,'channelAccountId':proof['channelAccountId']}
@@ -183,6 +208,54 @@ def pilot(monkeypatch,env):
 def assigned(p):
     p.command('binding');p.service.query(p.id,'plans')
     return p.command('assign',plan_id=201,mode='CONTADO',quote_revision_id='a'*64,choice_message_id=p.choice)
+
+
+def document_binding(p, monkeypatch):
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.env["base_url"])
+    p.fail['document_mode'] = True
+    p.store[('sf', p.id)]['private']['document_identity'] = {'tipoId': 81, 'documento': '000aB0123'}
+    assert p.command('binding')[1]["data"]["verificationBasis"] == client.DOCUMENT_BASIS
+
+
+@pytest.mark.parametrize("state,order_posts", [
+    ("issued", 0), ("expired", 0), ("not_issued", 1), ("native_voucher_pending_adoption", 1),
+])
+def test_document_voucher_uses_the_same_order_and_never_reassigns(pilot, monkeypatch, state, order_posts):
+    p = pilot
+    document_binding(p, monkeypatch)
+    p.fail['selection'] = state
+    work = p.service.resolve_pending_voucher(p.id, p.choice)
+    assert work["order"]["orderId"] == p.order["orderId"]
+    assert p.service.pdf(p.id).body == p.pdf
+    before = p.calls[:]
+    assert p.service.resolve_pending_voucher(p.id, p.choice)["order"] == work["order"]
+    assert p.calls == before
+    assert p.calls.count(("POST","Volante.aspx")) == order_posts
+    assert ("POST","Plan.aspx") not in p.calls
+    assert ("POST","Inscripcion.aspx") not in p.calls
+
+
+def test_uncertain_document_voucher_reconciles_original_order_without_reposting(pilot, monkeypatch):
+    p = pilot
+    document_binding(p, monkeypatch)
+    p.fail.update(selection="not_issued", new_order_uncertain=True)
+    with pytest.raises(HTTPException, match="pending_reconciliation"):
+        p.service.resolve_pending_voucher(p.id, p.choice)
+    with pytest.raises(HTTPException, match="reconciliation_required"):
+        p.service.resolve_pending_voucher(p.id, p.choice)
+    assert p.service.reconcile(p.id)["order"]["orderId"] == p.order["orderId"]
+    assert p.calls.count(("POST","Volante.aspx")) == 1
+
+
+def test_document_lookup_preserves_case_and_uses_the_catalog_type(pilot, monkeypatch):
+    from app.institutional import siie_catalogs
+    p = pilot
+    monkeypatch.setattr(siie_catalogs, 'read', lambda: {"items":{"tipoId":[
+        {"value": 81, "label": "Tarjeta de identidad"}, {"value": 17, "label": "Cédula de ciudadanía"}]}})
+    assert p.service.corroborate_document(p.env, {
+        **p.store[('sf', p.id)]["private"]["ids"], "documento": "000aB0123",
+    }, "TI") == {"documento": "000aB0123", "tipoId": 81}
+    assert p.calls[-1] == ('POST', 'ConsultaInscripcion.aspx')
 
 
 @pytest.mark.parametrize('reconcile',[False,True])

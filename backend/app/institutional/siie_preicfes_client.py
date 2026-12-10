@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import os
 import re
 from datetime import datetime, timezone
 from decimal import Decimal, DecimalException
@@ -18,19 +19,50 @@ from app.institutional.siie_preicfes_log import finance_event, provider_error_co
 
 PATHS = {"registration": "Inscripcion", "binding": "Conversacion", "plans": "Plan",
          "assign": "Plan", "order": "Volante", "operation": "ConsultaOperacion",
-         "pdf": "VolantePdf", "payment": "PagoEstado", "existing_order": "ConsultaOperacion"}
+         "pdf": "VolantePdf", "payment": "PagoEstado", "existing_order": "ConsultaOperacion",
+         "assignment_state": "Plan", "pending_order": "ConsultaOperacion",
+         "document_lookup": "ConsultaInscripcion"}
 WRITES = {"binding", "assign", "order"}
 IDS = ("idInscripcion", "idEstudiante", "idOferta", "idPeriodo")
 CONTEXT = (*IDS, "bindingId", "conversationId", "channelAccountId")
 PDF_PATH = "Api/CRM/v1/PreIcfes/VolantePdf.aspx"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_PDF = 1048576
+DOCUMENT_BASIS = "exact_registered_document_type_and_number"
+PHONE_BASIS = "trusted_crm_sender_attestation_and_siie_phone_match"
+DOCUMENT_PATTERN = re.compile(r"[A-Za-z0-9]{1,16}\Z")
+ORDER_REVIEW_ERRORS = {
+    "plan_settled", "installment_settled", "partial_receipt_requires_review",
+    "accounting_review_required", "order_cancelled", "assignment_not_confirmed",
+    "assignment_changed",
+}
 PAYMENT_VERIFICATION_BASES = frozenset({
     "verified_non_void_receipt_details_with_unique_installment_and_voucher_link",
     "verified_non_void_receipt_with_exact_payment_option_and_date",
     "verified_non_void_receipts_with_exact_voucher_and_deposit_reference",
 })
 logger = logging.getLogger(__name__)
+
+
+def document_identity_enabled(environment):
+    urls = os.getenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", "").split(",")
+    return environment.get("base_url") in {url.strip() for url in urls if url.strip()}
+
+
+def document_type_id(environment, document_type):
+    from app.institutional import siie_catalogs
+    from app.institutional.siie_identity import type_input
+
+    siie_environment.require(environment)
+    options = siie_catalogs.read()["items"]["tipoId"]
+    siie_environment.require(environment)
+    matches = {v["value"] for v in options if type_input(v["label"]) == document_type}
+    if len(matches) != 1:
+        raise HTTPException(409, "siie_document_type_unavailable")
+    try:
+        return positive(matches.pop())
+    except ValueError:
+        raise HTTPException(502, "siie_finance_invalid_response") from None
 
 
 class FinanceContractError(ValueError):
@@ -124,6 +156,14 @@ def parameters(kind, values):
     required = set(IDS if kind == "registration" else CONTEXT)
     if kind == "binding":
         required = set(IDS) | {"waId", "eventId", "conversationId", "channelAccountId", "requestId"}
+        if "tipoId" in values or "documento" in values:
+            required |= {"tipoId", "documento"}
+    if kind == "document_lookup":
+        required = {"tipoId", "documento", "idOferta", "idPeriodo"}
+    if kind == "pending_order":
+        required.add("assignmentId")
+        if "installmentId" in values:
+            required.add("installmentId")
     if kind == "assign":
         required |= {"planId", "mode", "quoteRevisionId", "requestId"}
     if kind == "order":
@@ -140,8 +180,11 @@ def parameters(kind, values):
         raise HTTPException(422, "siie_finance_invalid_parameter")
     try:
         for name, value in values.items():
-            if name in IDS or name in {"planId", "assignmentId", "installmentId"}:
+            if name in IDS or name in {"planId", "assignmentId", "installmentId", "tipoId"}:
                 positive(value)
+            elif name == "documento":
+                if not isinstance(value, str) or not DOCUMENT_PATTERN.fullmatch(value):
+                    raise ValueError()
             elif name in {"bindingId", "requestId", "eventId", "orderId"}:
                 uuid(value)
             elif name in {"quoteRevisionId", "pdfVersion"}:
@@ -168,18 +211,48 @@ def validate(kind, data, payload):
         existing_order_contract(data, payload)
     if not isinstance(data, dict):
         raise ValueError()
-    if kind != "payment":
+    if kind not in {"payment", "document_lookup"}:
         if positive(data.get("idInscripcion")) != payload["idInscripcion"]:
             raise ValueError()
-    if kind == "registration":
+    if kind == "document_lookup":
+        if any(positive(data.get(k)) != payload[k] for k in ("idOferta", "idPeriodo")):
+            raise ValueError()
+        positive(data.get("idInscripcion")); positive(data.get("idEstudiante"))
+    elif kind == "registration":
         if any(data.get(k) != payload[k] for k in IDS) or data.get("status") != "registration_confirmed":
             raise ValueError()
         if not all(isinstance(data.get(k), str) and data[k] for k in ("documento", "celular", "studentName")):
             raise ValueError()
     elif kind == "binding":
         uuid(data["bindingId"]); future(data["expiresAtUtc"])
-        if (data.get("verificationBasis") != "trusted_crm_sender_attestation_and_siie_phone_match" or
+        expected_basis = DOCUMENT_BASIS if "tipoId" in payload else PHONE_BASIS
+        if (data.get("verificationBasis") != expected_basis or
                 any(data.get(k) != payload[k] for k in ("conversationId", "channelAccountId"))):
+            raise ValueError()
+    elif kind == "assignment_state":
+        values = data.get("assignments")
+        if not isinstance(values, list) or len(values) > 100:
+            raise ValueError()
+        ids = [positive(value["assignmentId"]) for value in values]
+        if len(ids) != len(set(ids)):
+            raise ValueError()
+    elif kind == "pending_order":
+        if (positive(data.get("assignmentId")) != payload["assignmentId"]
+                or "installmentId" in payload and data.get("installmentId") != payload["installmentId"]):
+            raise ValueError()
+        positive(data["installmentId"])
+        state = data.get("state")
+        if state in {"issued", "expired"}:
+            positive(data["idVolante"]); positive(data["amountCop"]); uuid(data["orderId"])
+            if data.get("currency") != "COP" or data.get("paymentConfirmed") is not False:
+                raise ValueError()
+            datetime.fromisoformat(data["expiresAtUtc"].replace("Z", "+00:00"))
+            descriptor(data["pdf"])
+        elif state == "native_voucher_pending_adoption":
+            positive(data["idVolante"])
+            if data.get("orderId") is not None:
+                raise ValueError()
+        elif state != "not_issued" or any(data.get(k) is not None for k in ("idVolante", "orderId")):
             raise ValueError()
     elif kind == "plans":
         if data.get("requiresConfiguration") is not False or data.get("canAssign") is not True:
@@ -209,7 +282,9 @@ def validate(kind, data, payload):
     elif kind in {"order", "existing_order"}:
         uuid(data["orderId"]); positive(data["amountCop"])
         positive(data["idVolante"]); positive(data["assignmentId"]); positive(data["installmentId"])
-        if data.get("state") != "issued" or data.get("currency") != "COP":
+        is_expired_order = (kind == "order" and data.get("state") == "expired"
+                            and data.get("paymentConfirmed") is False)
+        if (data.get("state") != "issued" and not is_expired_order) or data.get("currency") != "COP":
             raise ValueError()
         if kind == "order" and any(data.get(k) != payload[k] for k in (
             "assignmentId", "installmentId", "conversationId", "channelAccountId"
@@ -256,7 +331,7 @@ def descriptor(data):
         raise ValueError("invalid_pdf_descriptor")
 
 
-def response_error_code(response):
+def response_error_code(response, *, unversioned=False):
     # Some IIS errors may be HTML or truncated. Diagnostics must preserve
     # the HTTP outcome even when no contract error code can be recovered.
     raw = bytearray()
@@ -269,7 +344,8 @@ def response_error_code(response):
     except (ValueError, RecursionError, httpx.HTTPError):
         return None
     if (type(value) is dict and value.get("status") == "error"
-            and type(value.get("schemaVersion")) is int and value["schemaVersion"] == 1):
+            and (unversioned and "schemaVersion" not in value
+                 or type(value.get("schemaVersion")) is int and value["schemaVersion"] == 1)):
         return provider_error_code(value.get("code"))
     return None
 
@@ -294,7 +370,8 @@ def request(kind, values, environment, *, pdf=None, transport=None):
     except HTTPException as error:
         log("request_blocked", code=error.detail)
         raise
-    method = "POST" if kind in WRITES else "GET"
+    method = "POST" if kind in WRITES or kind == "document_lookup" else "GET"
+    directory = "Api/CRM/v1/" if kind == "document_lookup" else "Api/CRM/v1/PreIcfes/"
     stage = "transport"
     headers = {"X-API-Key": token, "Accept": "application/pdf" if pdf else "application/json"}
     if trace_id := trace.get():
@@ -303,21 +380,29 @@ def request(kind, values, environment, *, pdf=None, transport=None):
     try:
         with httpx.Client(timeout=httpx.Timeout(30, connect=5), trust_env=False,
                           follow_redirects=False, transport=transport) as client:
-            with client.stream(method, env.endpoint("Api/CRM/v1/PreIcfes/" + PATHS[kind] + ".aspx"),
+            with client.stream(method, env.endpoint(directory + PATHS[kind] + ".aspx"),
                                headers=headers,
                                **({"json": payload} if method == "POST" else {"params": payload})) as response:
                 status = response.status_code
                 source_version = response.headers.get("X-SIIE-PreIcfes-Version")
                 log("response_received")
                 if status != 200:
-                    provider_code = response_error_code(response)
+                    provider_code = response_error_code(response, unversioned=kind == "document_lookup")
+                    if kind == "document_lookup" and (status, provider_code) in {
+                            (404, "registration_not_found"), (409, "registration_ambiguous")}:
+                        raise HTTPException(status, "siie_document_lookup_not_found" if status == 404
+                                            else "siie_document_lookup_review")
+                    if kind == "pending_order" and status == 409 and provider_code in ORDER_REVIEW_ERRORS:
+                        raise HTTPException(409, "siie_finance_" + provider_code)
                     if kind == "operation" and status == 404 and provider_code == "operation_not_found":
                         log("operation_not_found", state="not_found", provider_code=provider_code)
                         return {"state": "not_found", "http_status": 404, "code": "siie_finance_operation_not_found"}
                     code = "siie_finance_rejected" if status in {400,401,403,404,405,409,413,415,422} else "siie_finance_unavailable"
                     state = "rejected" if code == "siie_finance_rejected" else "uncertain"
+                    if kind == "order" and status == 409 and provider_code in ORDER_REVIEW_ERRORS:
+                        code = "siie_finance_" + provider_code
                     log("response_rejected", state=state, code=code, provider_code=provider_code)
-                    if method == "POST":
+                    if kind in WRITES:
                         return {"state": state, "http_status": status, "code": code}
                     raise HTTPException(429 if status == 429 else 502, code,
                         headers={"Retry-After": response.headers["Retry-After"]} if re.fullmatch(r"[0-9]{1,8}",response.headers.get("Retry-After","")) else None)
@@ -348,8 +433,9 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                     return bytes(raw)
                 stage = "envelope"
                 value = strict_json(raw)
-                if (value.get("status") != "ok" or type(value.get("schemaVersion")) is not int or
-                        value["schemaVersion"] != 1 or type(value.get("data")) is not dict):
+                schema = value.get("schemaVersion", 1 if kind == "document_lookup" else None)
+                if (value.get("status") != "ok" or type(schema) is not int or
+                        schema != 1 or type(value.get("data")) is not dict):
                     raise ValueError()
                 data = value["data"]
                 stage = "data"
@@ -362,7 +448,7 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                     # Full validation against the original intent is done by the durable caller.
                     if not isinstance(data, dict) or original_kind not in WRITES:
                         raise ValueError()
-                if kind in {"order", "existing_order"} or (
+                if kind in {"order", "existing_order"} or kind == "pending_order" and data.get("state") in {"issued", "expired"} or (
                     kind == "operation" and payload["operation"] == "Volante"
                 ):
                     # strict_json has already rejected duplicate/nonfinite JSON.
@@ -396,15 +482,15 @@ def request(kind, values, environment, *, pdf=None, transport=None):
         if kind == "existing_order":
             logger.warning("siie_existing_order_invalid_field field=%s code=%s", error.path, error.code)
         log("response_invalid", field=error.path, code=error.code, validation_stage=stage)
-        if method == "POST":
+        if kind in WRITES:
             return {"state": "uncertain", "code": "siie_finance_outcome_unknown"}
         raise HTTPException(502, "siie_finance_invalid_response") from None
     except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError, httpx.HTTPError) as error:
         if kind == "existing_order":
             logger.warning("siie_existing_order_invalid_response stage=%s", stage)
         log("transport_failed" if isinstance(error, httpx.HTTPError) else "response_invalid",
-            state="uncertain" if method == "POST" else None, validation_stage=stage,
-            code="siie_finance_outcome_unknown" if method == "POST" else "siie_finance_invalid_response")
-        if method == "POST":
+            state="uncertain" if kind in WRITES else None, validation_stage=stage,
+            code="siie_finance_outcome_unknown" if kind in WRITES else "siie_finance_invalid_response")
+        if kind in WRITES:
             return {"state": "uncertain", "code": "siie_finance_outcome_unknown"}
         raise HTTPException(502, "siie_finance_invalid_response") from None
