@@ -1,0 +1,62 @@
+{
+  "schema": "rinovaplus.prospect-phone-integration.v1",
+  "date": "2026-12-10",
+  "audit_utc": "2026-12-10T18:07:36.917210+00:00",
+  "owner_rule": "integrate_on_exact_normalized_phone_preserve_original_records_and_restrictions",
+  "input_entries": 449,
+  "initial_possible_crm_matches": 437,
+  "initial_source_data_review": 12,
+  "initial_single_canonical_matches": 422,
+  "initial_multiple_canonical_phone_matches": 13,
+  "integrated_sources": 435,
+  "unique_principal_profiles": 435,
+  "reversible_identity_links_created": 13,
+  "original_profiles_in_linked_pairs": 26,
+  "retained_sources": 14,
+  "retained_without_exact_phone_match": 8,
+  "retained_invalid_phone": 6,
+  "integrated_per_source": {
+    "PREICFES ALTA COMPETENCIA (5).xlsx": 150,
+    "PREINSCRITOS_SIIE.xlsx": 285
+  },
+  "retained_reasons": {
+    "Sin teléfono válido para una coincidencia exacta": 6,
+    "No coincide el teléfono; nombre o correo no autorizan una fusión": 8
+  },
+  "source_references_exact": true,
+  "unique_receipts": true,
+  "idempotency_readback": "435 source receipts already integrated; no commit repeated",
+  "contacts_created_by_integration": 0,
+  "messages_created_by_integration": 0,
+  "consents_granted_by_integration": 0,
+  "historical_consents_renewed": 0,
+  "original_names_and_phone_fields_preserved": true,
+  "original_conversations_preserved": true,
+  "stages_assignments_human_control_and_optouts_preserved": true,
+  "all_interests_and_provenance_preserved_in_fields_or_original_records_and_source_notes": true,
+  "original_import_refs_and_hashes_preserved": true,
+  "legal_identity_or_academic_records_not_merged": true,
+  "initial_integration_acknowledged_before_timeout": 170,
+  "resume_with_pending_request_and_durable_receipts": true,
+  "native_global_revision_merge_attempts_rejected": 2,
+  "native_global_revision_merge_attempts_persisted": 0,
+  "scoped_hmac_preflight_revalidation_and_native_reversible_merge": true,
+  "recent_authority_required_for_identity_links": true,
+  "code_commits": [
+    "57e2faac",
+    "e2421cd9c"
+  ],
+  "concurrent_commits_preserved": [
+    "ee75e680",
+    "c50eda0d",
+    "0107d59c"
+  ],
+  "functional_deploy_commit": "89bac614e8b816cfa36943ede88ee59815c58de7",
+  "functional_deployment_id": "xqrckivncjkvslmbomnlabrt",
+  "backend_focused_tests": 65,
+  "frontend_focused_tests": 9,
+  "typescript_eslint_ruff_and_workspace_build": "passed",
+  "app_code_changed": true,
+  "pii_published": false,
+  "original_source_files_unchanged": true
+}
