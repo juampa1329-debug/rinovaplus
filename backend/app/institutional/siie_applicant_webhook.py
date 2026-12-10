@@ -1,4 +1,4 @@
-"""Test-only intake for the native SIIE admissions form."""
+"""Environment-scoped intake for the native SIIE admissions form."""
 
 import hmac
 import logging
@@ -12,7 +12,8 @@ from fastapi import HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 
-from app.institutional import siie_environment, siie_records as records
+from app.institutional import siie_environment
+from app.institutional import siie_records as records
 from app.institutional.channel_ingress import strict_json
 from app.institutional.crypto import canonical
 from app.institutional.db import audit, bound_hash, institution
@@ -23,6 +24,8 @@ PATH = "/hooks/siie/aspirantes/v1"
 API = "/api/institution/siie-registration/applicant-webhook"
 TOKEN_ENV = "SIIE_APPLICANTS_WEBHOOK_TOKEN"
 TEST_BASE = "https://siieplus.online/SIIEWebPlusTest/"
+PRODUCTION_BASE = "https://siieplus.online/SIIEWEBPLUS/"
+BASES = {"test": TEST_BASE, "production": PRODUCTION_BASE}
 MAX_BODY = 16_384
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{29,512}")
 BEARER_PATTERN = re.compile(r"(?i:Bearer) (" + TOKEN_PATTERN.pattern + r")")
@@ -66,7 +69,7 @@ class Event(BaseModel):
 
     schema_version: Literal["siie-aspirantes-v1"]
     event_type: Literal["applicant.created"]
-    environment: Literal["test"]
+    environment: Literal["test", "production"]
     event_id: Annotated[str, Field(min_length=36, max_length=36)]
     occurred_at: Annotated[str, Field(max_length=40)]
     data: Applicant
@@ -82,11 +85,14 @@ class Event(BaseModel):
         return str(identifier)
 
 
-def test_active():
+def active_environment():
     try:
-        return siie_environment.current().base_url == TEST_BASE
+        base = siie_environment.current().base_url.casefold()
+        return next(
+            (name for name, url in BASES.items() if url.casefold() == base), None
+        )
     except HTTPException:
-        return False
+        return None
 
 
 def configured_token():
@@ -94,10 +100,38 @@ def configured_token():
     return token if TOKEN_PATTERN.fullmatch(token) else ""
 
 
-def applicant_ref(settings, applicant_id):
+def applicant_ref(settings, applicant_id, environment="test"):
     return str(
-        uuid5(UUID(institution(settings)), f"siie-applicant:{TEST_BASE}:{applicant_id}")
+        uuid5(
+            UUID(institution(settings)),
+            f"siie-applicant:{BASES[environment]}:{applicant_id}",
+        )
     )
+
+
+def receipt_ref(settings, event):
+    return str(
+        uuid5(
+            UUID(institution(settings)),
+            f"siie-applicant-event:{BASES[event.environment]}:{event.event_id}",
+        )
+    )
+
+
+def existing_receipt(c, settings, event):
+    receipt = records.get(c, settings, "ar", receipt_ref(settings, event))
+    if receipt or event.environment != "test":
+        return receipt
+    # Old Test receipts used the raw event UUID. Only recognize those whose
+    # applicant link proves the legacy Test namespace, never another origin.
+    legacy = records.get(c, settings, "ar", event.event_id)
+    if legacy:
+        link_id = legacy["private"].get("link")
+        link = records.get(c, settings, "al", link_id) if link_id else None
+        applicant = link["metadata"].get("applicant_id") if link else None
+        if applicant and link_id == applicant_ref(settings, applicant, "test"):
+            return legacy
+    return None
 
 
 def parse(raw):
@@ -129,14 +163,14 @@ def without_empty_values(data):
 
 def store(settings, event):
     data = without_empty_values(event.data.model_dump())
-    link_ref = applicant_ref(settings, event.data.Id_Aspirante)
+    link_ref = applicant_ref(settings, event.data.Id_Aspirante, event.environment)
     # Preserve the original event values in the receipt fingerprint, including
     # for retries of events accepted before empty values were stored as null.
     digest = bound_hash(
         settings, event.model_dump(), "siie_applicant_webhook_event"
     ).hex()
     with transaction(settings, True, anonymous=True) as c:
-        receipt = records.get(c, settings, "ar", event.event_id)
+        receipt = existing_receipt(c, settings, event)
         if receipt:
             if not hmac.compare_digest(receipt["private"]["digest"], digest):
                 raise HTTPException(409, "siie_applicant_webhook_event_conflict")
@@ -153,6 +187,7 @@ def store(settings, event):
                     "al",
                     link_ref,
                     {
+                        "environment": event.environment,
                         "applicant_id": event.data.Id_Aspirante,
                         "period_id": event.data.Id_Periodo,
                         "offer_id": event.data.Id_PrgOfrecido,
@@ -164,8 +199,8 @@ def store(settings, event):
                 c,
                 settings,
                 "ar",
-                event.event_id,
-                {},
+                receipt_ref(settings, event),
+                {"environment": event.environment},
                 {"digest": digest, "link": link_ref},
             )
             audit(
@@ -185,10 +220,15 @@ def store(settings, event):
 
 
 def install(app, settings):
+    from app.institutional import siie_applicant_crm
+
+    siie_applicant_crm.install(app, settings)
+
     @app.post(PATH, include_in_schema=False)
     async def receive(request: Request):
-        if not test_active():
-            raise HTTPException(404, "siie_applicant_webhook_test_only")
+        environment = active_environment()
+        if not environment:
+            raise HTTPException(404, "siie_applicant_webhook_environment_unavailable")
         token = configured_token()
         if not token:
             raise HTTPException(
@@ -211,41 +251,70 @@ def install(app, settings):
                 raise HTTPException(413, "siie_applicant_webhook_too_large")
             raw.extend(chunk)
         event = parse(raw)
+        if event.environment != environment:
+            raise HTTPException(409, "siie_applicant_webhook_environment_mismatch")
         return await run_in_threadpool(store, settings, event)
 
     @app.get(API)
     def list_applicants(
         offset: Annotated[int, Query(ge=0, le=1000000)] = 0,
         applicant_id: Annotated[int, Query(gt=0, le=2147483647)] | None = None,
+        review_only: bool = False,
     ):
-        active = test_active()
+        environment = active_environment()
+        active = environment is not None
         page = {"items": [], "has_more": False}
         if active:
             with transaction(settings, permission="crm.read") as c:
                 if applicant_id is None:
-                    page = records.recent(c, settings, "al", offset=offset)
+                    page = records.recent(
+                        c,
+                        settings,
+                        "al",
+                        offset=offset,
+                        environment=environment,
+                        review_only=review_only,
+                    )
                 else:
                     link = records.get(
-                        c, settings, "al", applicant_ref(settings, applicant_id)
+                        c,
+                        settings,
+                        "al",
+                        applicant_ref(settings, applicant_id, environment),
                     )
                     if link:
                         page["items"] = [link["metadata"]]
         return {
             **page,
-            "test_active": active,
+            "active": active,
+            "environment": environment,
+            "test_active": environment == "test",
             "token_configured": bool(active and configured_token()),
         }
 
     @app.get(API + "/{applicant_id}")
     def detail(applicant_id: int):
-        if not test_active() or not 1 <= applicant_id <= 2147483647:
+        environment = active_environment()
+        if not environment or not 1 <= applicant_id <= 2147483647:
             raise HTTPException(404, "siie_applicant_webhook_record_not_found")
         with transaction(settings, permission="crm.write") as c:
-            link = records.get(c, settings, "al", applicant_ref(settings, applicant_id))
+            link = records.get(
+                c, settings, "al", applicant_ref(settings, applicant_id, environment)
+            )
             if not link:
                 raise HTTPException(404, "siie_applicant_webhook_record_not_found")
             return {
                 **link["metadata"],
                 **link["private"],
+                "revision": link["revision"],
+                "candidates": [
+                    {"contact_id": str(v["ContactId"]), "name": v["Name"]}
+                    for v in siie_applicant_crm.candidates(
+                        c, settings, link["private"]["data"]
+                    )
+                ]
+                if link["metadata"].get("code")
+                == "siie_applicant_existing_contact_review"
+                else [],
                 "data": without_empty_values(link["private"]["data"]),
             }

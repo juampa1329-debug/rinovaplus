@@ -32,6 +32,7 @@ def projection(value):
             "own_projection_context_refreshed": data.get("own_projection_context_refreshed") is True,
             "own_projection_binding_refreshed": data.get("own_projection_binding_refreshed") is True,
             "handoff_task_created": isinstance(data.get("handoff_task"), str) and len(data["handoff_task"]) == 36,
+            "handoff_notice_queued": isinstance(data.get("handoff_notice"), str) and len(data["handoff_notice"]) == 36,
             "campaign_entry_context": "inicio_comercial_campana" in data.get("contextComponents", {}),
             "masterclass_context": "opciones_relacionadas_masterclass" in data.get("contextComponents", {}),
             "attempts": [{k: a.get(k) for k in ("provider", "model", "role", "state", "code")}

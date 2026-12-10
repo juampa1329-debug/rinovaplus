@@ -244,12 +244,12 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None):
-    from app.institutional import channel_outbox
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None):
+    from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
     from app.institutional import financial_guidance
-    question = payment_case[0] if payment_case else "Software"
+    question = department_question or (payment_case[0] if payment_case else "Software")
     tool_answer = {"siie_action": payment_case[2]} if payment_case and len(payment_case) > 2 else {}
     payment_context = ({"payment_guidance": financial_guidance.for_turn(question),
                         **({"siie_service_context": {"entorno": "test"}} if payment_case[1] == "paused_test" else
@@ -281,6 +281,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     monkeypatch.setattr(sales_memory, "record", lambda *_: projected.__setitem__(0, True))
     monkeypatch.setattr(messaging, "resolve_conversation", lambda *_: {"configuration": {}, "agent_id": "fixture", "version": 1})
     operation, integration, conversation = [str(uuid4()) for _ in range(3)]
+    advisor = str(uuid4())
     data = {
         "conversation": conversation,
         "identity": str(uuid4()),
@@ -310,7 +311,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     monkeypatch.setattr(
         messaging,
         "one",
-        lambda _c, sql, *_args: ({"ExternalId": "wamid.incoming"} if "ExternalMessage" in sql else None) if "SELECT ExternalId" in sql else {
+        lambda _c, sql, *_args: {"UserId": advisor} if "crm_workspace.Assignment" in sql else ({"ExternalId": "wamid.incoming"} if "ExternalMessage" in sql else None) if "SELECT ExternalId" in sql else {
             "OperationId": operation,
             "IntegrationId": integration,
             "ResultMetadata": json.dumps(data),
@@ -352,6 +353,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             "query": "Software: 3 semestres",
             "fingerprint": "after-own-projection" if projected[0] else "reviewed",
             **payment_context,
+            **({"department_reply": answer} if department_question else {}),
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -359,6 +361,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     monkeypatch.setattr(messaging, "key", lambda *_: b"test-only")
     monkeypatch.setattr(messaging, "reserve_budget", lambda *_: None)
     recorded, sent, handoffs, intents = [], [], [], []
+    alerts = []
+    monkeypatch.setattr(email_notifications, "queue_handoff_alert", lambda _c, _s, *args: alerts.append(args))
     monkeypatch.setattr(
         messaging, "finish", lambda *args: recorded.append(args[5]) or True
     )
@@ -373,6 +377,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
 
     class Gateway:
         def __init__(self, *_):
+            assert not department_question, "A reviewed directory reply needs no language inference"
             self.catalog_details = {"openrouter": {"fixture:free": {"context_length": 100000, "supported_parameters": ["response_format"], "input_usd_per_million": 0, "output_usd_per_million": 0}}}
 
         async def models(self, *_a, **_kw):
@@ -398,7 +403,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
 
     assert messaging.Worker(profile, Gateway).once()
     if interrupted:
-        assert not sent and not handoffs
+        assert not sent and not handoffs and not alerts
         assert not any(v[0].startswith("INSERT crm.Message") for v in statements)
         assert "response_parts" not in recorded[-1]
         return
@@ -413,7 +418,11 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     if unavailable:
         recovered = expected = unavailable
         assert recorded[-1]["siie_service_unavailable_notice"] is True
-    if voice_case == "audio":
+    if handoffs:
+        assert sent == [messaging.HANDOFF_NOTICE]
+        assert intents == [{"origin": messaging.ORIGIN, "automationId": operation, "body": messaging.HANDOFF_NOTICE, "handoffNotice": True}]
+        assert not recorded[-1]["reply"] and not recorded[-1]["response_parts"]
+    elif voice_case == "audio":
         assert len(sent) == 2 and len(audio_attachments) == 1
         assert "120 horas" in spoken_inputs[0] and "120 horas" in sent[0]
         assert "https://siie.example.test/inscripcion?grupo=1&modo=test#datos" in sent[1]
@@ -437,8 +446,13 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         expected_task = str(uuid5(UUID(operation), "admissions-handoff"))
         assert params[0] == params[-1] == recorded[-1]["handoff_task"] == expected_task
         assert params[2] == conversation and "NOT EXISTS" in sql
+        assert params[3] == advisor and alerts == [(expected_task, advisor)]
         assert "'pending','high',SYSUTCDATETIME()" in sql
-    if with_projection and sent:
+        expected_notice = str(uuid5(UUID(operation), "admissions-handoff-notice"))
+        assert recorded[-1]["handoff_notice"] == expected_notice
+    else:
+        assert not alerts
+    if with_projection and sent and not handoffs:
         rebound = [json.loads(v[1]) for v in statements if v[0].startswith("UPDATE crm_channels2.ProviderOperation SET ResultMetadata=")]
         assert rebound[-1]["contextBinding"] == "after-own-projection"
         assert rebound[-1]["own_projection_context_refreshed"] is True
@@ -459,12 +473,75 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert recorded[-1]["language_execution"]["fallback_used"]
     if with_backup == "timeout":
         assert recorded[-1]["language_execution"]["attempts"][0]["state"] == "uncertain"
-    assert [part["text"] for part in recorded[-1]["response_parts"]] == sent
-    assert len([v for v in statements if v[0].startswith("UPDATE crm_channels2.SendJob SET DueAt=")]) == len(sent)
-    if sent:
-        assert intents[0]["replyToMessageId"] == "wamid.incoming"
-        assert intents[0]["replyToInternalId"] == operation
-        assert all("replyToMessageId" not in value for value in intents[1:])
+    if not handoffs:
+        assert [part["text"] for part in recorded[-1]["response_parts"]] == sent
+        assert len([v for v in statements if v[0].startswith("UPDATE crm_channels2.SendJob SET DueAt=")]) == len(sent)
+        if sent:
+            assert intents[0]["replyToMessageId"] == "wamid.incoming"
+            assert intents[0]["replyToInternalId"] == operation
+            assert all("replyToMessageId" not in value for value in intents[1:])
+
+
+@pytest.mark.parametrize("mutation", ["", "text", "identity", "message", "operation", "extra"])
+def test_only_the_exact_handoff_notice_can_dispatch_without_a_model(monkeypatch, mutation):
+    identity, notice, integration, operation = [str(uuid4()) for _ in range(4)]
+    metadata = {"identity": identity, "handoff_notice": notice, "epoch": 9}
+    job = {"IdentityId": identity, "MessageId": notice, "IntegrationId": integration}
+    intent = {"origin": messaging.ORIGIN, "body": messaging.HANDOFF_NOTICE,
+              "automationId": operation, "handoffNotice": True, "controlEpoch": 10}
+    code = "gemini_handoff"
+    if mutation == "text":
+        intent["body"] = "Una respuesta generada"
+    if mutation == "extra":
+        intent["mediaId"] = str(uuid4())
+    if mutation == "identity":
+        job["IdentityId"] = str(uuid4())
+    if mutation == "message":
+        job["MessageId"] = str(uuid4())
+    if mutation == "operation":
+        code = None
+    reads = []
+    monkeypatch.setattr(messaging, "one", lambda *_: {"ResultCode": code, "ResultMetadata": json.dumps(metadata)})
+    monkeypatch.setattr(messaging, "source", lambda *args, **kwargs: reads.append((args, kwargs)))
+    profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    if mutation:
+        with pytest.raises(HTTPException, match="gemini_whatsapp_intent_mismatch"):
+            messaging.dispatch_authorized(None, profile, job, intent)
+        assert not reads
+    else:
+        messaging.dispatch_authorized(None, profile, job, intent)
+        assert reads == [((None, profile, integration, metadata), {"handoff_notice": notice})]
+
+
+@pytest.mark.parametrize("channel", ["whatsapp", "instagram", "messenger"])
+def test_handoff_notice_checks_the_new_human_epoch_and_whether_staff_replied(monkeypatch, channel):
+    from pglast import parse_sql
+    from app.institutional.operations_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+
+    integration, conversation, identity, incoming, notice = [str(uuid4()) for _ in range(5)]
+    data = {"conversation": conversation, "identity": identity, "incoming": incoming, "epoch": 9, "channel": channel}
+    profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
+    monkeypatch.setattr(messaging, "available", lambda *_: True)
+    monkeypatch.setattr(messaging, "configuration", lambda *_: {"OutboundEnabled": True, "ModuleEnabled": True})
+    monkeypatch.setattr(messaging, "account", lambda *_: {"Channel": channel, "RequestedStatus": "connected",
+                                                         "VerifiedStatus": "verified", "ApplicationState": "active"})
+    monkeypatch.setattr(messaging, "setting", lambda *_: {"document": {"enabled": {"agents": True, "inbox": True}, "daily_messages": 100}})
+    context = {"Body": "Necesito la ayuda de un asesor", "Epoch": 10}
+
+    def read(_c, sql, *params):
+        assert params[1:] == (integration, identity, conversation, incoming, notice)
+        assert "v.ControlMode='human'" in sql
+        assert "other.Direction='outgoing'" in sql and "other.Sequence>m.Sequence" in sql
+        assert "m.CreatedAt>=DATEADD(hour,-24" in sql
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        return context
+
+    monkeypatch.setattr(messaging, "one", read)
+    messaging.source(None, profile, integration, data, handoff_notice=notice)
+    context["Epoch"] += 1
+    with pytest.raises(HTTPException, match="gemini_whatsapp_handoff_obsolete"):
+        messaging.source(None, profile, integration, data, handoff_notice=notice)
 
 
 @pytest.mark.parametrize("voice_case", ["audio", "synthesis_failed"])
@@ -480,6 +557,17 @@ def test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis(monkeyp
     test_message_worker_sends_generated_text_or_hands_off(
         monkeypatch, "https://siie.example.test/inscripcion?grupo=1&modo=test#datos",
         False, False, False, voice_case="links_only",
+    )
+
+
+@pytest.mark.parametrize("question", ["¿Dónde puedo solicitar mi diploma?", "¿Qué correo tiene Tesorería?"])
+def test_department_reply_is_sent_through_regular_outbox_without_inference(monkeypatch, question):
+    from app.institutional.institution_contacts import department_reply
+
+    answer = department_reply(question)
+    assert answer
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, answer, False, False, False, department_question=question,
     )
 
 

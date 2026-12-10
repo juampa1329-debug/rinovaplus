@@ -186,6 +186,8 @@ class Workers:
         from app.institutional.automatic_optout import Reconciler
         contact_preferences = Reconciler(self.settings)
         preinscrito_followup = PreinscritosReconciler(self.settings)
+        from app.institutional.siie_applicant_crm import Worker as ApplicantWorker
+        applicant_intake = ApplicantWorker(self.settings)
         flow_worker = None
         failures = 0
         while not self.stop_event.is_set():
@@ -198,6 +200,11 @@ class Workers:
                     contact_preferences.once()
                 except Exception:
                     logger.warning("contact_preference_recovery_retry_required")
+                if self.settings.ticket.get("version") == "cbn-institutional-operations-p11-v1":
+                    try:
+                        applicant_intake.once()
+                    except Exception:
+                        logger.warning("siie_applicant_intake_retry_required")
                 if (
                     self.settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}
                 ):

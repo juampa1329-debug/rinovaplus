@@ -39,6 +39,7 @@ RULES = (
     "La información comercial no acredita el expediente académico. "
     "Si el interés comercial o el anuncio ya identifica un programa, continúa desde él sin volver a preguntar cuál; "
     "si hay varias coincidencias, aclara sólo la diferencia. El anuncio es contexto publicitario, nunca fuente de precios o acreditaciones. "
+    "Si la persona elige una escuela, comparte las opciones vigentes de esa escuela y pregunta cuál programa desea conocer. "
     "Una pregunta sobre resultados, puntaje o requisito del ICFES/Saber 11 no cambia el interés al curso PRE-ICFES. "
     "Conserva el programa del hilo y responde sobre sus requisitos documentados; si el referente es ambiguo, acláralo. "
     "No califiques un puntaje como suficiente, competitivo, aprobatorio ni comparable con promedios sin una fuente revisada específica; "
@@ -213,6 +214,7 @@ def context(
         conversation if not public else None,
     )
     shared = memory["shared"]
+    school_overview = None
     # Public comments never receive private CRM memory or a DM conversation history.
     instructions = ai["document"].get("system_prompt", "")
     if selection:
@@ -244,6 +246,21 @@ def context(
         )
     else:
         instructions += "\nEs un mensaje privado. Usa el historial para continuar. Máximo 3000 caracteres."
+        from app.institutional import whatsapp_contact_form
+
+        if question == whatsapp_contact_form.MESSAGE:
+            school_overview = whatsapp_contact_form.school_overview(
+                (selection or {}).get("ad_referral"), bool(commercial_interest.get("program_id")),
+            )
+        if question == whatsapp_contact_form.MESSAGE or whatsapp_contact_form.MESSAGE in (reply_turn or {}).get("pending", []):
+            instructions += (
+                "\nAgradece que compartió los datos de contacto por WhatsApp y sigue con la consulta de admisiones. "
+                "Si el anuncio identifica un programa concreto y la persona no cambió de tema, compártele información de ese programa "
+                "con los datos revisados de la ficha. Si el anuncio es general, presenta las áreas de estudio que anuncia "
+                "y pregúntale cuál de esas áreas o qué programa quiere conocer. "
+                "Este formulario sólo aporta datos de contacto. Evita pedir de nuevo el nombre o el correo, "
+                "repetir sus datos o dar por hecha una inscripción, matrícula o autorización de campañas."
+            )
     from app.institutional.broadcast_conversation import entry_turn as is_campaign_entry
     campaign_entry = (selection or {}).get("campaign_reply") if not public else None
     entry_turn = is_campaign_entry(campaign_entry, question, sequence, (reply_turn or {}).get("pending"))
@@ -258,8 +275,8 @@ def context(
     system += style_instructions(config)
     if material.get("price_verification"):
         system += PRICE_VERIFICATION_RULES
-    from app.institutional.institution_contacts import POLICY as CONTACT_POLICY
-    system += CONTACT_POLICY
+    from app.institutional import institution_contacts
+    system += institution_contacts.POLICY
     if reply_turn and not public:
         from app.institutional.reply_turns import RULES as TURN_RULES
         system += TURN_RULES
@@ -283,7 +300,10 @@ def context(
         "consulta": redact(question[:2000]),
         "catalogo": material,
         "institucion_revisada": {"reviewed_at": REVIEWED, "facts": facts_for(retrieval), "financial_source": False},
-        "contactos_institucionales": getattr(c, "public_contact_context", lambda: {"items": []})(),
+        "contactos_institucionales": {
+            **getattr(c, "public_contact_context", lambda: {"items": []})(),
+            "areas_de_atencion_cbn": institution_contacts.CBN_AREAS,
+        },
         "fuentes_revisadas": documents,
         "memoria_institucional": shared,
         "historial": history,
@@ -295,6 +315,7 @@ def context(
         } if public else None,
         "interes_comercial_no_matricula": commercial_interest,
         "anuncio_de_origen": (selection or {}).get("ad_referral"),
+        **({"oferta_general_del_anuncio": school_overview} if school_overview else {}),
         **({"opciones_relacionadas_masterclass": related} if related else {}),
         **({"inicio_comercial_campana": {
             **campaign_entry,
@@ -337,6 +358,10 @@ def context(
         "payment_guidance": payment_guidance,
         **({"reply_turn": reply_turn} if reply_turn and not public else {}),
     }
+    if not public and (guidance := institution_contacts.department_reply(question)):
+        result["department_reply"] = guidance
+    if school_overview:
+        result["school_overview"] = school_overview
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich
     if not public and question in {"[unsupported]", UNAVAILABLE}:
         enrich(result, question)

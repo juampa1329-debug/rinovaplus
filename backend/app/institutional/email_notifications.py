@@ -4,6 +4,7 @@ import base64
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import smtplib
@@ -33,6 +34,7 @@ from app.institutional.db import (
 )
 from app.institutional.email_policy import (
     DEFAULT_HTML,
+    EMAIL,
     EVENTS,
     VARIABLES,
     address,
@@ -196,7 +198,7 @@ def validate(kind, body):
         )
         if set(re.findall(r"{{\s*([a-z_]+)\s*}}", body["subject"])) - VARIABLES:
             fail("email_unknown_variable")
-    if kind == "rule" and body.get("event") not in EVENTS:
+    if kind == "rule" and (body.get("event") not in EVENTS or body["event"] == "inbox.ai_handoff"):
         fail("email_unknown_event")
     if kind == "preference" and set(body.get("disabled_events", [])) - EVENTS.keys():
         fail("email_unknown_event")
@@ -368,6 +370,7 @@ def emit(c, s, action, resource="", **context):
         "mail.test",
         "password.reset",
         "user.invited",
+        "inbox.ai_handoff",
     }:
         return
     for rule in documents(c, s, "rule"):
@@ -397,6 +400,39 @@ def emit(c, s, action, resource="", **context):
                 user_id=person["UserId"],
                 source=source,
             )
+
+
+def queue_handoff_alert(c, s, task, assigned_user):
+    """Alert the active assignee, or the supervisors if nobody can take it."""
+    if not enabled(s):
+        return
+    from psycopg2 import Error as PostgresError
+
+    event = "inbox.ai_handoff"
+    c.native("SAVEPOINT handoff_email")
+    try:
+        prefs = {v["id"]: v["body"] for v in documents(c, s, "preference")}
+        available = [
+            person for person in users(c, s)
+            if permitted(person, EVENTS[event][1])
+            and event not in prefs.get(str(person["UserId"]), {}).get("disabled_events", [])
+            and isinstance(person["Login"], str) and len(person["Login"]) <= 254
+            and EMAIL.fullmatch(person["Login"])
+        ]
+        target = [person for person in available if str(person["UserId"]) == str(assigned_user)]
+        if not target:
+            target = [person for person in available if person["RoleKey"] in {"owner", "admin", "supervisor"}]
+        for person in target:
+            enqueue(c, s, event, task, person["Login"], {
+                "nombre": person["DisplayName"],
+                "detalle": "La IA pasó una conversación a atención humana. Revisa la tarea prioritaria en el CRM y continúa por el mismo chat.",
+                "enlace": s.public_origin + "/#/inbox",
+            }, user_id=person["UserId"])
+    except (HTTPException, PostgresError):
+        c.native("ROLLBACK TO SAVEPOINT handoff_email")
+        logging.getLogger(__name__).warning("inbox_handoff_email_queue_failed")
+    finally:
+        c.native("RELEASE SAVEPOINT handoff_email")
 
 
 def observe_service(c, s, scope, *, failed, module="ai", channel="", account=""):

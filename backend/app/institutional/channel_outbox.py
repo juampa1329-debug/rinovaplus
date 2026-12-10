@@ -343,7 +343,7 @@ def ready(c, settings, job, *, controlled=False):
             job["IdentityId"],
             job["MessageId"],
             job["QueueId"],
-            "ai" if automated else "human",
+            "ai" if automated and payload.get("handoffNotice") is not True else "human",
         )
         if not identity:
             raise HTTPException(409, "message_identity_account_mismatch")
@@ -623,11 +623,13 @@ class Dispatcher:
                 )
                 reservation = reserve(c, self.settings, job)
             except HTTPException as error:
-                origin = json.loads(job["Payload"]).get("origin")
+                intent = json.loads(job["Payload"])
+                origin = intent.get("origin")
                 discarded = (
                     origin == "gemini_whatsapp" and (
                         str(error.detail).startswith(("gemini_whatsapp_", "agents_"))
                         or error.detail in {"messaging_response_window_closed", "gemini_reply_context_changed"}
+                        or (error.detail == "contact_opted_out" and intent.get("handoffNotice") is True)
                     ) or origin == "gemini_comment" and str(error.detail).startswith("comment_auto_")
                 )
                 if discarded:

@@ -124,6 +124,8 @@ def guard(c, s, run, *, for_send=False, ignore_state=False, reviewed_actor=None)
     from app.institutional.campaign_replacement import reviewed
 
     authority(c, s, reviewed(record, reviewed_actor) if reviewed_actor else record)
+    from app.institutional.siie_applicant_crm import guard_flow
+    guard_flow(c, s, record)
     if run["TriggerId"]:
         trigger = get(c, s, str(run["TriggerId"]), "trigger")
         authority(c, s, reviewed(trigger, reviewed_actor) if reviewed_actor else trigger)

@@ -565,3 +565,35 @@ def test_transport_rejects_a_custom_access_template_without_the_link(monkeypatch
             None, None, "transport", {"enabled": True, "invitation_template": "brand"}
         )
     assert error.value.detail == "email_access_link_required"
+
+
+@pytest.mark.parametrize("assigned,expected", [("advisor", ["advisor"]), (None, ["supervisor"]), ("inactive", ["supervisor"])])
+def test_handoff_alert_targets_the_assignee_or_admissions_supervision(monkeypatch, assigned, expected):
+    from types import SimpleNamespace
+    from app.institutional import email_notifications as mail
+
+    people = [
+        {"UserId": user, "RoleKey": role, "Active": active, "Actions": actions,
+         "Login": user + "@example.com", "DisplayName": user}
+        for user, role, active, actions in [
+            ("advisor", "agent", True, '["inbox.write"]'),
+            ("supervisor", "supervisor", True, '["inbox.write"]'),
+            ("viewer", "viewer", True, '["inbox.read"]'),
+            ("inactive", "admin", False, '["inbox.write"]'),
+            ("disabled", "owner", True, '["inbox.write"]'),
+        ]
+    ]
+    mails = []
+    monkeypatch.setattr(mail, "enabled", lambda _: True)
+    monkeypatch.setattr(mail, "users", lambda *_: people)
+    monkeypatch.setattr(mail, "documents", lambda *_: [
+        {"id": "disabled", "body": {"disabled_events": ["inbox.ai_handoff"]}},
+    ])
+    monkeypatch.setattr(mail, "enqueue", lambda _c, _s, *args, **kwargs: mails.append((args, kwargs)))
+    mail.queue_handoff_alert(SimpleNamespace(native=lambda _: None),
+                             SimpleNamespace(public_origin="https://app.example.com"), "same-task", assigned)
+
+    assert [kw["user_id"] for _, kw in mails] == expected
+    for (event, dedup, _, content), _ in mails:
+        assert (event, dedup) == ("inbox.ai_handoff", "same-task")
+        assert content["enlace"] == "https://app.example.com/#/inbox"

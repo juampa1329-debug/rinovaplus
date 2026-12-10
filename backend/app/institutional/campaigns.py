@@ -294,6 +294,12 @@ def reasons(c, s, doc, p):
 def send_document(doc, step, variant, *, person=None):
     b = variant == "B" and doc["ab_test"]["enabled"]
     variables = {key: dict(value) for key, value in (step["variant_b_variables"] if b else step["variables"]).items()}
+    if person and doc.get("description", "").startswith("siie-applicant-intake-v1:"):
+        # Native form interests remain distinct from the primary academic program.
+        requested = json.loads(person["CustomValues"]).get("pre_programas", "")
+        for binding in variables.values():
+            if binding["source"] == "program" and requested:
+                binding.update(source="literal", value=requested)
     if doc.get("followup_only") and person and person.get("DeclaredFollowupProgram") and person.get("Program"):
         # The broadcast renderer reads the unbound academic CRM fields again.
         # Freeze only the reviewed routing projection; the parent flow fence

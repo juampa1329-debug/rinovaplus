@@ -29,6 +29,7 @@ from app.institutional.selection_reads import selection_reads, selected as read_
 ACTION = "whatsapp_gemini_intro"
 ACTOR = "system:gemini-whatsapp"
 ORIGIN = "gemini_whatsapp"
+HANDOFF_NOTICE = "Gracias por contarnos. Un asesor de Admisiones continuará contigo por este mismo chat."
 GREETING = "Hola, soy Juan, de atención CBN. "
 REPLIES = {
     "programas": GREETING + "¿Qué programa te interesa? Así podemos orientarte.",
@@ -155,7 +156,7 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
     )
 
 
-def source(c, settings, integration, data):
+def source(c, settings, integration, data, *, handoff_notice=None):
     channel = data.get("channel", "whatsapp")
     if not available(settings, integration, channel):
         raise HTTPException(409, "gemini_whatsapp_disabled")
@@ -185,6 +186,8 @@ def source(c, settings, integration, data):
         [reply] if reply else []
     )
     reply_ids += [identity for attempt in data.get("cancelled_generations", []) for identity in attempt.get("reply_ids", [])]
+    if handoff_notice:
+        reply_ids = [handoff_notice]
     context = one(
         c,
         "SELECT m.Body,m.Sequence,ctrl.Epoch,i.ContactId FROM crm.Message m "
@@ -203,12 +206,14 @@ def source(c, settings, integration, data):
         "WHERE historicalSource.InstitutionId=i.InstitutionId AND historicalSource.IntegrationId=i.IntegrationId "
         "AND historicalSource.MessageId=m.MessageId "
         "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out')) "
-        "AND v.ControlMode='ai' AND v.State<>'closed' "
+        + ("AND v.ControlMode='human' " if handoff_notice else "AND v.ControlMode='ai' ")
+        + "AND v.State<>'closed' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
         "AND NOT EXISTS(SELECT 1 FROM crm.Message other "
         "WHERE other.ConversationId=v.ConversationId "
         "AND other.Sequence>m.Sequence "
-        "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historical "
+        + ("AND other.Direction='outgoing' " if handoff_notice else "")
+        + "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historical "
         "WHERE historical.InstitutionId=i.InstitutionId AND historical.IntegrationId=i.IntegrationId "
         "AND historical.MessageId=other.MessageId "
         "AND JSON_VALUE(historical.Payload,'$.source') IN('wa_history_in','wa_history_out'))"
@@ -227,8 +232,9 @@ def source(c, settings, integration, data):
         data["incoming"],
         *reply_ids,
     )
-    if not context or context["Epoch"] != data.get("epoch", 0):
-        raise HTTPException(409, "gemini_whatsapp_control_or_history_changed")
+    if not context or context["Epoch"] != data.get("epoch", 0) + bool(handoff_notice):
+        raise HTTPException(409, "gemini_whatsapp_handoff_obsolete" if handoff_notice
+                            else "gemini_whatsapp_control_or_history_changed")
     from app.institutional.contact_intent import opted_out
     if opted_out(context["Body"]):
         raise HTTPException(409, "contact_opted_out")
@@ -351,6 +357,18 @@ def _dispatch_authorized(c, settings, job, payload):
     if not operation:
         raise HTTPException(409, "gemini_whatsapp_intent_required")
     data = json.loads(operation["ResultMetadata"])
+    if payload.get("handoffNotice") is True:
+        notice = uid(str(job["MessageId"]))
+        if (
+            operation["ResultCode"] != "gemini_handoff"
+            or data.get("handoff_notice") != notice
+            or data.get("identity") != uid(str(job["IdentityId"]))
+            or payload.get("body") != HANDOFF_NOTICE
+            or set(payload) - {"origin", "body", "automationId", "handoffNotice", "controlEpoch"}
+        ):
+            raise HTTPException(409, "gemini_whatsapp_intent_mismatch")
+        source(c, settings, job["IntegrationId"], data, handoff_notice=notice)
+        return
     part = reply_delivery.part_for(data, job["MessageId"])
     if (
         (not part and data.get("reply") != uid(str(job["MessageId"])))
@@ -612,6 +630,7 @@ class Worker:
                     incoming_external["ExternalId"] if incoming_external else None
                 )
                 grounded = reply_context(c, settings, data, context)
+                reviewed_answer = grounded.get("department_reply") or grounded.get("school_overview")
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)
@@ -656,7 +675,7 @@ class Worker:
                         + output_tokens * config["output_usd_per_million"]
                     ),
                 )
-                if not backup.get("primary") or binding.get("provider") == "groq":
+                if not reviewed_answer and (not backup.get("primary") or binding.get("provider") == "groq"):
                     # Explicit language routes reserve after catalog/price checks.
                     # Do not charge their full envelope a second time here.
                     reserve_budget(c, settings, "tokens", input_tokens + output_tokens, budget["daily_tokens"])
@@ -742,7 +761,7 @@ class Worker:
                 data["lease_renewals"] = data.get("lease_renewals", 0) + 1
 
         try:
-            if recipient and data.get("external_incoming"):
+            if recipient and data.get("external_incoming") and not reviewed_answer:
                 data["typing_status"] = self.typing_transport(
                     typing_adapter,
                     recipient["ExternalId"],
@@ -750,7 +769,10 @@ class Worker:
                     before=before_attempt,
                     enabled=delivery_options.get("show_typing", True),
                 )
-            if grounded.get("input_audio") and not grounded.get("audio_transcribed"):
+            if reviewed_answer:
+                generated = reviewed_answer
+                result = None
+            elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
                 from app.institutional import voice_transcripts
                 gateway = self.gateway_factory({binding.get("provider", "gemini"): secret_value})
                 request_body = voice_transcripts.request_body(grounded["input_audio"])
@@ -835,14 +857,16 @@ class Worker:
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
             orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
-            forced = siie_agent.forced_action(grounded.get("siie_tool_context"), context["Body"],
-                                               grounded.get("siie_request_body", context["Body"]), orientation)
+            forced = None if reviewed_answer else siie_agent.forced_action(
+                grounded.get("siie_tool_context"), context["Body"],
+                grounded.get("siie_request_body", context["Body"]), orientation)
             if forced:
                 raw = {**raw, "siie_action": forced, "decision": "responder"}
                 no_reply = False
             requested_action = raw.get("siie_action", "ninguna")
             from app.institutional.financial_guidance import unavailable_fallback
-            unavailable = unavailable_fallback(grounded, grounded.get("siie_request_body", context["Body"]))
+            unavailable = None if reviewed_answer else unavailable_fallback(
+                grounded, grounded.get("siie_request_body", context["Body"]))
             if unavailable and not no_reply:
                 # A closed pilot or missing grant must not silently turn every
                 # voucher/status question into a human takeover. No tools run.
@@ -944,7 +968,7 @@ class Worker:
                 before_attempt,
                 incoming_voice=bool(grounded.get("input_audio", {}).get("voice")),
                 selected_profile=grounded.get("voice_profile_id", ""),
-            ) if spoken and not data.get("siie_document") else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
+            ) if spoken and not (data.get("siie_document") or reviewed_answer) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
                 if data.get("siie_document"):
                     parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),
@@ -953,7 +977,10 @@ class Worker:
                 elif audio:
                     parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp"))
                 else:
-                    parts = reply_delivery.plan(generated, delivery_options, data.get("channel", "whatsapp"))
+                    parts = reply_delivery.plan(
+                        generated, delivery_options, data.get("channel", "whatsapp"),
+                        audio=bool(grounded.get("school_overview")),
+                    )
             except HTTPException as error:
                 state, code = "failed", error.detail
         with transaction(settings, True, anonymous=True) as c, selection_reads(c):
@@ -994,7 +1021,9 @@ class Worker:
                            getattr(error, "code", None) or error.detail)
                 return True
             reply = parts[0]["id"] if parts else None
-            handoff_task = str(uuid5(UUID(str(operation)), "admissions-handoff")) if (not reply and not no_reply) or data.get("siie_needs_review") else None
+            handoff = not reply and not no_reply
+            handoff_task = str(uuid5(UUID(str(operation)), "admissions-handoff")) if handoff or data.get("siie_needs_review") else None
+            notice = str(uuid5(UUID(str(operation)), "admissions-handoff-notice")) if handoff else None
             if not finish(
                 c,
                 settings,
@@ -1015,11 +1044,14 @@ class Worker:
                     "voiceOperation": audio["operation"] if audio else None,
                     "voiceReason": voice_reason,
                     **({"handoff_task": handoff_task} if handoff_task else {}),
+                    **({"handoff_notice": notice} if notice else {}),
                 },
                 lease,
             ):
                 return True
-            if not reply and not no_reply:
+            if handoff:
+                from app.institutional.channel_outbox import enqueue
+                from app.institutional.email_notifications import queue_handoff_alert
                 from app.modules.inbox.application.state import change_control
 
                 change_control(c, data["conversation"], "ai", "human")
@@ -1028,17 +1060,33 @@ class Worker:
                     "UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?",
                     data["conversation"],
                 )
-                # A model's review decision is not a delivered answer. Leave a
-                # durable, immediately due operator task in the same transaction
-                # as the handoff; retries never reopen or duplicate this task.
+                inst = institution(settings)
+                assigned = one(c, "SELECT UserId FROM crm_workspace.Assignment "
+                               "WHERE InstitutionId=? AND ConversationId=?", inst, data["conversation"])
                 c.execute(
                     "INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
-                    "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
+                    "SELECT ?,?,?,?,?,'pending','high',SYSUTCDATETIME() "
                     "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
-                    handoff_task, institution(settings), data["conversation"],
+                    handoff_task, inst, data["conversation"], assigned["UserId"] if assigned else None,
                     "Responder consulta derivada por IA · revisar último mensaje",
-                    institution(settings), handoff_task,
+                    inst, handoff_task,
                 )
+                c.execute(
+                    "INSERT crm.Message(MessageId,ConversationId,Body,Direction) VALUES(?,?,?,'outgoing')",
+                    notice, data["conversation"], HANDOFF_NOTICE,
+                )
+                queue = enqueue(
+                    c, settings, item, None, notice,
+                    {"origin": ORIGIN, "automationId": uid(str(operation)), "body": HANDOFF_NOTICE,
+                     "handoffNotice": True},
+                    identity=data["identity"], message=notice,
+                )
+                c.execute(
+                    "INSERT crm_channels2.MessageRoute(InstitutionId,MessageId,IntegrationId,"
+                    "IdentityId,QueueId,ActorKind,ControlEpoch) VALUES(?,?,?,?,?,'bot',?)",
+                    inst, notice, integration, data["identity"], queue, context["Epoch"] + 1,
+                )
+                queue_handoff_alert(c, settings, handoff_task, assigned["UserId"] if assigned else None)
             elif reply:
                 from app.institutional.channel_outbox import enqueue
 

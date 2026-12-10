@@ -78,6 +78,7 @@ type Entry = {
   own_projection_context_refreshed?: boolean;
   own_projection_binding_refreshed?: boolean;
   handoff_task_created?: boolean;
+  handoff_notice_queued?: boolean;
   campaign_entry_context?: boolean;
   masterclass_context?: boolean;
   siie_tool_error_code?: string | null;
@@ -408,6 +409,9 @@ export function DiagnosticsWorkspace() {
                       Se creó una tarea prioritaria en CRM para atender esta
                       derivación. Esto no acredita un mensaje enviado.
                     </p>
+                  )}
+                  {item.handoff_notice_queued && (
+                    <p>Se puso un aviso de derivación en cola. Consulta su recibo en el hilo.</p>
                   )}
                   {item.siie_tool_error_code && (
                     <p>

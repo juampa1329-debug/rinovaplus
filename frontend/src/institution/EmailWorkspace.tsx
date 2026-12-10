@@ -505,6 +505,7 @@ function Editor({
                         "mail.test",
                         "password.reset",
                         "user.invited",
+                        "inbox.ai_handoff",
                         "report.daily",
                         "report.weekly",
                       ].includes(id),
