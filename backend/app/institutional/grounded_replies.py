@@ -244,6 +244,15 @@ def context(
         )
     else:
         instructions += "\nEs un mensaje privado. Usa el historial para continuar. Máximo 3000 caracteres."
+        from app.institutional.whatsapp_contact_form import MESSAGE as CONTACT_FORM_MESSAGE
+
+        if question == CONTACT_FORM_MESSAGE or CONTACT_FORM_MESSAGE in (reply_turn or {}).get("pending", []):
+            instructions += (
+                "\nAgradece que compartió los datos de contacto por WhatsApp y sigue con la consulta de admisiones. "
+                "Si aún no indicó un programa, pregúntale cuál le interesa. "
+                "Este formulario sólo aporta datos de contacto. Evita pedir de nuevo el nombre o el correo, "
+                "repetir sus datos o dar por hecha una inscripción, matrícula o autorización de campañas."
+            )
     from app.institutional.broadcast_conversation import entry_turn as is_campaign_entry
     campaign_entry = (selection or {}).get("campaign_reply") if not public else None
     entry_turn = is_campaign_entry(campaign_entry, question, sequence, (reply_turn or {}).get("pending"))
@@ -258,8 +267,8 @@ def context(
     system += style_instructions(config)
     if material.get("price_verification"):
         system += PRICE_VERIFICATION_RULES
-    from app.institutional.institution_contacts import POLICY as CONTACT_POLICY
-    system += CONTACT_POLICY
+    from app.institutional import institution_contacts
+    system += institution_contacts.POLICY
     if reply_turn and not public:
         from app.institutional.reply_turns import RULES as TURN_RULES
         system += TURN_RULES
@@ -283,7 +292,10 @@ def context(
         "consulta": redact(question[:2000]),
         "catalogo": material,
         "institucion_revisada": {"reviewed_at": REVIEWED, "facts": facts_for(retrieval), "financial_source": False},
-        "contactos_institucionales": getattr(c, "public_contact_context", lambda: {"items": []})(),
+        "contactos_institucionales": {
+            **getattr(c, "public_contact_context", lambda: {"items": []})(),
+            "areas_de_atencion_cbn": institution_contacts.CBN_AREAS,
+        },
         "fuentes_revisadas": documents,
         "memoria_institucional": shared,
         "historial": history,
@@ -337,6 +349,8 @@ def context(
         "payment_guidance": payment_guidance,
         **({"reply_turn": reply_turn} if reply_turn and not public else {}),
     }
+    if not public and (guidance := institution_contacts.department_reply(question)):
+        result["department_reply"] = guidance
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich
     if not public and question in {"[unsupported]", UNAVAILABLE}:
         enrich(result, question)

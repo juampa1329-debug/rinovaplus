@@ -630,6 +630,7 @@ class Worker:
                     incoming_external["ExternalId"] if incoming_external else None
                 )
                 grounded = reply_context(c, settings, data, context)
+                department_answer = grounded.get("department_reply")
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)
@@ -674,7 +675,7 @@ class Worker:
                         + output_tokens * config["output_usd_per_million"]
                     ),
                 )
-                if not backup.get("primary") or binding.get("provider") == "groq":
+                if not department_answer and (not backup.get("primary") or binding.get("provider") == "groq"):
                     # Explicit language routes reserve after catalog/price checks.
                     # Do not charge their full envelope a second time here.
                     reserve_budget(c, settings, "tokens", input_tokens + output_tokens, budget["daily_tokens"])
@@ -760,7 +761,7 @@ class Worker:
                 data["lease_renewals"] = data.get("lease_renewals", 0) + 1
 
         try:
-            if recipient and data.get("external_incoming"):
+            if recipient and data.get("external_incoming") and not department_answer:
                 data["typing_status"] = self.typing_transport(
                     typing_adapter,
                     recipient["ExternalId"],
@@ -768,7 +769,10 @@ class Worker:
                     before=before_attempt,
                     enabled=delivery_options.get("show_typing", True),
                 )
-            if grounded.get("input_audio") and not grounded.get("audio_transcribed"):
+            if department_answer:
+                generated = department_answer
+                result = None
+            elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
                 from app.institutional import voice_transcripts
                 gateway = self.gateway_factory({binding.get("provider", "gemini"): secret_value})
                 request_body = voice_transcripts.request_body(grounded["input_audio"])
@@ -853,14 +857,16 @@ class Worker:
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
             orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
-            forced = siie_agent.forced_action(grounded.get("siie_tool_context"), context["Body"],
-                                               grounded.get("siie_request_body", context["Body"]), orientation)
+            forced = None if department_answer else siie_agent.forced_action(
+                grounded.get("siie_tool_context"), context["Body"],
+                grounded.get("siie_request_body", context["Body"]), orientation)
             if forced:
                 raw = {**raw, "siie_action": forced, "decision": "responder"}
                 no_reply = False
             requested_action = raw.get("siie_action", "ninguna")
             from app.institutional.financial_guidance import unavailable_fallback
-            unavailable = unavailable_fallback(grounded, grounded.get("siie_request_body", context["Body"]))
+            unavailable = None if department_answer else unavailable_fallback(
+                grounded, grounded.get("siie_request_body", context["Body"]))
             if unavailable and not no_reply:
                 # A closed pilot or missing grant must not silently turn every
                 # voucher/status question into a human takeover. No tools run.
@@ -962,7 +968,7 @@ class Worker:
                 before_attempt,
                 incoming_voice=bool(grounded.get("input_audio", {}).get("voice")),
                 selected_profile=grounded.get("voice_profile_id", ""),
-            ) if spoken and not data.get("siie_document") else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
+            ) if spoken and not (data.get("siie_document") or department_answer) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
                 if data.get("siie_document"):
                     parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),

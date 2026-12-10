@@ -244,12 +244,12 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None):
     from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
     from app.institutional import financial_guidance
-    question = payment_case[0] if payment_case else "Software"
+    question = department_question or (payment_case[0] if payment_case else "Software")
     tool_answer = {"siie_action": payment_case[2]} if payment_case and len(payment_case) > 2 else {}
     payment_context = ({"payment_guidance": financial_guidance.for_turn(question),
                         **({"siie_service_context": {"entorno": "test"}} if payment_case[1] == "paused_test" else
@@ -353,6 +353,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             "query": "Software: 3 semestres",
             "fingerprint": "after-own-projection" if projected[0] else "reviewed",
             **payment_context,
+            **({"department_reply": answer} if department_question else {}),
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -376,6 +377,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
 
     class Gateway:
         def __init__(self, *_):
+            assert not department_question, "A reviewed directory reply needs no language inference"
             self.catalog_details = {"openrouter": {"fixture:free": {"context_length": 100000, "supported_parameters": ["response_format"], "input_usd_per_million": 0, "output_usd_per_million": 0}}}
 
         async def models(self, *_a, **_kw):
@@ -555,6 +557,17 @@ def test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis(monkeyp
     test_message_worker_sends_generated_text_or_hands_off(
         monkeypatch, "https://siie.example.test/inscripcion?grupo=1&modo=test#datos",
         False, False, False, voice_case="links_only",
+    )
+
+
+@pytest.mark.parametrize("question", ["¿Dónde puedo solicitar mi diploma?", "¿Qué correo tiene Tesorería?"])
+def test_department_reply_is_sent_through_regular_outbox_without_inference(monkeypatch, question):
+    from app.institutional.institution_contacts import department_reply
+
+    answer = department_reply(question)
+    assert answer
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, answer, False, False, False, department_question=question,
     )
 
 

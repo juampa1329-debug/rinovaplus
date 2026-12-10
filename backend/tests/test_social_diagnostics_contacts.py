@@ -9,6 +9,26 @@ from pydantic import ValidationError
 from pglast import parse_sql
 
 from app.institutional import channel_media, diagnostics, institution_contacts, sales_recovery
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("Hice clic en el anuncio pero sólo quiero mi certificado de notas", "registro_control@cbn.edu.co"),
+    ("Diploma", "3008341843 · Solo llamadas"),
+    ("¿Me comparten el contacto de Tesorería?", "tesoreria@cbn.edu.co"),
+    ("Mi pago no aparece", "contabilidad@cbn.edu.co"),
+    ("¿Dónde solicito mi certificado de bachiller para inscribirme?", None),
+    ("¿Cuánto cuesta Cocina y dónde saco mi diploma?", None),
+    ("Quiero financiar el primer semestre", None),
+    ("Ya pagué, envíame el volante de la siguiente cuota de PRE-ICFES", None),
+    ("¿Dónde puedo pagar este volante? ¿En qué banco?", None),
+    ("Quiero saber los horarios de entrega de invitaciones de grado", None),
+])
+def test_cbn_department_routing_prefers_the_actual_request_over_the_ad(question, expected):
+    reply = institution_contacts.department_reply(question)
+    if expected:
+        assert expected in reply
+    else:
+        assert reply is None
 from app.institutional.channel_events import normalize, replyable_message
 from app.institutional.models import Institution, PublicContact
 from app.institutional.operations_policy import layout

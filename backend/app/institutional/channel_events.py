@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
-from app.institutional import postgres_queue
+from app.institutional import postgres_queue, whatsapp_contact_form
 from app.institutional.channel_ingress import body_owner, strict_json
 from app.institutional.channel_operations import configuration
 from app.institutional.channel_text import sql_text
@@ -269,6 +269,8 @@ def normalize(provider, payload, *, whatsapp_names=True, whatsapp_identifiers=Tr
                         sender if valid_external(sender) or not use_user_id else user_id,
                         text, message,
                     )
+                    if whatsapp_contact_form.contact_details(message):
+                        effect["whatsapp_contact_form"] = True
                     if name := names.get(effect["author"]) or (names.get(user_id) if use_user_id else None):
                         effect.update(contact_name=name, normalizer_version=2)
                     if use_user_id:
@@ -530,6 +532,10 @@ def incoming(c, settings, item, effect):
             contact_name, linked["ContactId"], linked["ExternalId"],
         )
     message_body = effect["text"] or "[evento]"
+    form = effect.get("form_contact_details") if item["Channel"] == "whatsapp" and not retired else None
+    if form:
+        whatsapp_contact_form.apply(c, linked, form)
+        message_body = whatsapp_contact_form.MESSAGE
     edit_verified = False
     if item["Channel"] == "whatsapp" and effect["provider"].get("type") == "edit":
         from app.institutional.channel_edits import reference, targets
@@ -609,22 +615,25 @@ def incoming(c, settings, item, effect):
     from app.institutional.phone_handoff import human_requested, cancel as cancel_phone_pause
     if human_requested(message_body):
         cancel_phone_pause(c, settings, linked["ConversationId"])
-    replyable = replyable_message(item["Channel"], effect["provider"])
+    replyable = bool(form) or replyable_message(item["Channel"], effect["provider"])
     if item["Channel"] == "whatsapp" and effect["provider"].get("type") == "edit":
         replyable = replyable and edit_verified
     if replyable and not declined and not retired:
         # Reopening service is distinct from consenting to another campaign.
         # Reactions, edits, echoes and unsupported/history imports cannot do it.
         kind = effect["provider"].get("type")
-        if (len(valid) > 1 and valid[1] == "closed"
+        if (not form and len(valid) > 1 and valid[1] == "closed"
                 and (item["Channel"] != "whatsapp" or kind in {"text", "button", "interactive", "audio", "image"})):
             from app.institutional.service_resumption import receive as resume_service
             resume_service(c, settings, linked["IdentityId"], message)
         from app.institutional.whatsapp_gemini import schedule
 
-        schedule(c, settings, item, linked, message,
-                 **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
-                    and effect["provider"].get("type") == "unsupported" else {}))
+        if form:
+            schedule(c, settings, item, linked, message, input_kind="whatsapp_contact_form")
+        else:
+            schedule(c, settings, item, linked, message,
+                     **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
+                        and effect["provider"].get("type") == "unsupported" else {}))
     if not retired and settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
         from app.institutional.campaign_runtime import observe_identity
 
@@ -986,7 +995,10 @@ class EventWorker:
             # Savepoint keeps durable input when a local prerequisite is missing.
             c.execute("SAVE TRANSACTION event_projection")
             try:
-                project(c, self.settings, item, json.loads(value["Payload"]))
+                effect = json.loads(value["Payload"])
+                if effect.get("whatsapp_contact_form"):
+                    effect["form_contact_details"] = whatsapp_contact_form.from_receipt(c, self.settings, value, effect)
+                project(c, self.settings, item, effect)
                 c.execute(
                     (
                         "UPDATE crm_workspace.State SET Revisio"
