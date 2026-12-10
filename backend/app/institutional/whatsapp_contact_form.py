@@ -1,6 +1,7 @@
 """Contact details from the WhatsApp form used on the admissions channel."""
 
 import json
+import re
 import unicodedata
 
 from app.institutional import db
@@ -12,6 +13,37 @@ from app.modules.crm_configuration.application.service import read_configuration
 
 MESSAGE = "Compartí mi nombre y correo por WhatsApp."
 EMAIL_FIELD = "correo_preinscripcion"
+SCHOOLS = (
+    ("salud", "Salud"),
+    ("tecnologia", "Tecnología"),
+    ("logistica", "Logística"),
+    ("gastronomia", "Gastronomía"),
+    ("administracion", "Administración"),
+    ("turismo", "Turismo"),
+    ("idiomas", "Centro de Idiomas"),
+    ("educacion", "Educación"),
+)
+
+
+def school_overview(referral, has_program):
+    """Give an overview only for an authenticated ad naming several areas."""
+    if (
+        not referral or has_program or referral.get("program_id")
+        or referral.get("authority") != "signed_ad_referral_not_program_facts"
+        or referral.get("source_type") != "ad"
+    ):
+        return None
+    copy = " ".join(str(referral.get(field) or "") for field in ("headline", "body")).casefold()
+    copy = "".join(ch for ch in unicodedata.normalize("NFKD", copy) if not unicodedata.combining(ch))
+    copy = re.sub(r"#\w+", "", copy)
+    schools = [label for token, label in SCHOOLS if re.search(r"\b" + token + r"\b", copy)]
+    if len(schools) < 2:
+        return None
+    return (
+        "¡Gracias por contactarnos! 😊 En CBN puedes conocer nuestra oferta en estas áreas:\n\n"
+        + "\n".join("• " + school for school in schools)
+        + "\n\n¿Cuál escuela o programa te interesa? Con gusto te compartimos los programas, jornadas y valores de esa opción."
+    )
 
 
 def contact_details(message):
@@ -70,6 +102,25 @@ def from_receipt(c, settings, event, effect):
         if message.get("id") == effect["external"] and effect["author"] in (message.get("from"), message.get("from_user_id"))
     ]
     return contact_details(matches[0]) if len(matches) == 1 else None
+
+
+def for_message(c, settings, message, integration):
+    """Recover a legacy opaque message via its bound, already-processed receipt."""
+    inst = db.institution(settings)
+    external = db.one(c,
+        "SELECT ExternalId FROM crm_channels2.ExternalMessage WHERE InstitutionId=? AND IntegrationId=? AND MessageId=?",
+        inst, integration, message)
+    if not external:
+        return None
+    found = db.rows(c,
+        "SELECT TOP(2) Payload,ReceiptId,EndpointId FROM crm_channels2.WebhookEvent "
+        "WHERE InstitutionId=? AND IntegrationId=? AND ProviderEventId=? AND Status='processed' "
+        "AND Kind='message' AND JSON_VALUE(Payload,'$.provider.interactive.type')='nfm_reply'",
+        inst, integration, external["ExternalId"])
+    if len(found) != 1:
+        return None
+    event = found[0]
+    return from_receipt(c, settings, event, json.loads(event["Payload"]))
 
 
 def apply(c, link, details):

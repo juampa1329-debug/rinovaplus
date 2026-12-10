@@ -125,9 +125,10 @@ def test_recovery_excludes_explicit_contact_opt_outs(monkeypatch):
     assert not replyable_message("messenger", {"message": {"text": "No me contacten"}})
 
 
+@pytest.mark.parametrize("contact_form", [False, True])
 @pytest.mark.parametrize("stale", [False, True])
 def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider_io(
-    monkeypatch, stale
+    monkeypatch, stale, contact_form
 ):
     profile = SimpleNamespace(ticket={"context": [[1, str(uuid4())]]})
     row = {
@@ -140,6 +141,7 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
         DisplayName="Cuenta de ensayo",
         CreatedAt=datetime(2026, 11, 23),
         Epoch=4,
+        Body="[interactive]" if contact_form else "Me interesa",
     )
     scheduled = []
     results = {}
@@ -161,7 +163,10 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
     monkeypatch.setattr(
         reply_recovery, "authorize", lambda *_a, **_k: {"UserId": "operator"}
     )
-    monkeypatch.setattr(reply_recovery, "missing", lambda *_: [row])
+    monkeypatch.setattr(reply_recovery, "missing", lambda *_, **_kw: [row])
+    applied = []
+    monkeypatch.setattr(reply_recovery.whatsapp_contact_form, "for_message", lambda *_: {"name": "Contacto"})
+    monkeypatch.setattr(reply_recovery.whatsapp_contact_form, "apply", lambda *args: applied.append(args[1]))
     monkeypatch.setattr(reply_recovery, "proof", lambda *_: "a" * 64)
     monkeypatch.setattr(
         reply_recovery.db,
@@ -182,7 +187,7 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
     monkeypatch.setattr(
         whatsapp_gemini,
         "schedule",
-        lambda _c, _s, _item, linked, message: scheduled.append(message),
+        lambda _c, _s, _item, linked, message, **kw: scheduled.append((message, kw.get("input_kind"))),
     )
     app = FastAPI()
 
@@ -203,7 +208,7 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
         first = client.post("/api/institution/reply-recovery", json=body)
         assert first.status_code == (409 if stale else 200)
         if stale:
-            assert not scheduled
+            assert not scheduled and not applied
         else:
             assert first.json() == {
                 "queued": 1,
@@ -214,4 +219,5 @@ def test_explicit_missing_input_recovery_is_bound_idempotent_and_has_no_provider
                 client.post("/api/institution/reply-recovery", json=body).json()
                 == first.json()
             )
-            assert scheduled == [row["MessageId"]]
+            assert scheduled == [(row["MessageId"], "whatsapp_contact_form" if contact_form else None)]
+            assert applied == ([row] if contact_form else [])

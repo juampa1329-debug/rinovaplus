@@ -3,7 +3,7 @@
 from fastapi import HTTPException, Request
 from pydantic import Field
 
-from app.institutional import db
+from app.institutional import db, whatsapp_contact_form
 from app.institutional.auth import authorize
 from app.institutional.models import Strict
 from app.institutional.store import transaction
@@ -22,11 +22,11 @@ class Recover(Strict):
     inputs: list[Input] = Field(min_length=1, max_length=25)
 
 
-def missing(c, s, conversation=None):
+def missing(c, s, conversation=None, *, include_contact_forms=False):
     candidates = db.rows(
         c,
         "SELECT TOP(50) m.MessageId,m.ConversationId,m.Body,m.Sequence,m.CreatedAt,"
-        "r.IntegrationId,r.IdentityId,ctrl.Epoch,p.Name,a.Channel,a.DisplayName "
+        "r.IntegrationId,r.IdentityId,ctrl.Epoch,p.Name,p.ContactId,i.ExternalId,a.Channel,a.DisplayName "
         "FROM crm.Message m JOIN crm.Conversation v ON v.ConversationId=m.ConversationId "
         "JOIN crm.Contact p ON p.ContactId=v.ContactId "
         "JOIN crm_channels.ConversationControl ctrl ON ctrl.ConversationId=v.ConversationId "
@@ -37,7 +37,9 @@ def missing(c, s, conversation=None):
         "WHERE m.Direction='incoming' AND v.ControlMode='ai' AND v.State<>'closed' "
         "AND a.Channel IN('whatsapp','messenger','instagram') AND a.RequestedStatus='connected' AND a.VerifiedStatus='verified' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
-        "AND ((m.Body<>'' AND LEFT(m.Body,1)<>'[') OR EXISTS(SELECT 1 FROM crm_channels4.MediaAsset image "
+        "AND ((m.Body<>'' AND LEFT(m.Body,1)<>'[') "
+        + ("OR (a.Channel='whatsapp' AND m.Body='[interactive]') " if include_contact_forms else "")
+        + "OR EXISTS(SELECT 1 FROM crm_channels4.MediaAsset image "
         "WHERE image.InstitutionId=r.InstitutionId AND image.IntegrationId=r.IntegrationId "
         "AND image.IdentityId=r.IdentityId AND image.ConversationId=m.ConversationId "
         "AND image.MessageId=m.MessageId AND image.SourceKind='provider' AND image.Kind='image')) "
@@ -48,7 +50,11 @@ def missing(c, s, conversation=None):
         db.institution(s),
         *((db.uid(conversation),) if conversation else ()),
     )
-    return [row for row in candidates if not opted_out(row["Body"])]
+    return [
+        row for row in candidates if not opted_out(row["Body"]) and (
+            row["Body"] != "[interactive]" or whatsapp_contact_form.for_message(c, s, row["MessageId"], row["IntegrationId"])
+        )
+    ]
 
 
 def proof(s, row):
@@ -86,7 +92,7 @@ def install(app, s):
                         "at": db.utc(v["CreatedAt"]),
                         "proof": proof(s, v),
                     }
-                    for v in missing(c, s, conversation_id)
+                    for v in missing(c, s, conversation_id, include_contact_forms=True)
                 ]
             }
 
@@ -112,7 +118,7 @@ def install(app, s):
             )
             if prior:
                 return prior
-            candidates = {db.uid(str(v["MessageId"])): v for v in missing(c, s)}
+            candidates = {db.uid(str(v["MessageId"])): v for v in missing(c, s, include_contact_forms=True)}
             from app.institutional.whatsapp_gemini import schedule, source
 
             for selected in body.inputs:
@@ -127,7 +133,18 @@ def install(app, s):
                     "channel": row["Channel"],
                 }
                 item, _, _ = source(c, s, row["IntegrationId"], data)
-                schedule(c, s, item, row, str(selected.id))
+                if row["Body"] == "[interactive]":
+                    contact = whatsapp_contact_form.for_message(c, s, row["MessageId"], row["IntegrationId"])
+                    if not contact:
+                        raise HTTPException(409, "reply_recovery_source_changed")
+                    whatsapp_contact_form.apply(c, row, contact)
+                    c.execute("UPDATE crm.Message SET Body=? WHERE MessageId=? AND Body='[interactive]'",
+                              whatsapp_contact_form.MESSAGE, str(selected.id))
+                    if c.rowcount != 1:
+                        raise HTTPException(409, "reply_recovery_source_changed")
+                    schedule(c, s, item, row, str(selected.id), input_kind="whatsapp_contact_form")
+                else:
+                    schedule(c, s, item, row, str(selected.id))
                 if not c.execute(
                     "SELECT 1 FROM crm_channels2.ProviderOperation WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
                     db.institution(s),

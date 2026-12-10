@@ -39,6 +39,24 @@ def test_normalization_carries_only_a_flag_for_the_contact_form():
     assert all(v not in stored for v in ("screen_0_", "synthetic-token", "lucia@example.invalid", "123456789"))
 
 
+def test_general_ad_overview_lists_its_areas_and_preserves_program_routing():
+    ad = {
+        "source_type": "ad",
+        "authority": "signed_ad_referral_not_program_facts",
+        "body": "Salud, Tecnología, Logística, Gastronomía, Administración, Turismo "
+                "y nuestro Centro de Idiomas. #Educación",
+    }
+    reply = form.school_overview(ad, False)
+    assert all("• " + school in reply for school in (
+        "Salud", "Tecnología", "Logística", "Gastronomía", "Administración", "Turismo", "Centro de Idiomas",
+    ))
+    assert "• Educación" not in reply and "¿Cuál escuela o programa" in reply
+    assert form.school_overview(ad, True) is None
+    assert form.school_overview({**ad, "program_id": 10}, False) is None
+    assert form.school_overview({**ad, "authority": ""}, False) is None
+    assert form.school_overview({**ad, "body": "Técnico Auxiliar en Salud Oral"}, False) is None
+
+
 @pytest.mark.parametrize("raw", [
     "invalid json",
     "[]",
