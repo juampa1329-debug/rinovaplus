@@ -56,6 +56,44 @@ def test_duplicate_failure_receipt_does_not_schedule_twice(monkeypatch):
     assert len(calls) == 1
 
 
+@pytest.mark.parametrize("billing", [False, True])
+def test_failed_receipt_uses_raw_integration_and_preserves_status(monkeypatch, policy, billing):
+    from app.institutional import channel_operations
+
+    joined = account("Origen 4060", "111114060")
+    raw = {key: value for key, value in joined.items() if key != "ApplicationState"}
+    queue = {"QueueId": "q", "State": "accepted"}
+    statements = []
+    hydrated = []
+    monkeypatch.setattr(channel_events, "institution", lambda _: "inst")
+    monkeypatch.setattr(channel_events, "rows", lambda *_: [dict(queue)])
+
+    def resolve(_cursor, _settings, identity):
+        hydrated.append(identity)
+        return joined
+
+    def unavailable(_cursor, _settings, item, _queue, _code):
+        assert fallback.available(item)
+        raise RuntimeError("simulated unavailable backup")
+
+    monkeypatch.setattr(channel_operations, "account", resolve)
+    monkeypatch.setattr(fallback, "on_failure", unavailable)
+
+    class Cursor:
+        def execute(self, query, *values):
+            statements.append(query)
+            if query.startswith("UPDATE crm_channels2.SendJob"):
+                queue["State"] = values[0]
+
+    reason = fallback.BILLING if billing else "whatsapp_recipient_unreachable"
+    event = {"kind": "status", "external": "wamid.synthetic", "text": "failed", "failure": reason}
+    channel_events.project(Cursor(), None, raw, event)
+    assert queue["State"] == "failed"
+    assert hydrated == ([joined["IntegrationId"]] if billing else [])
+    assert statements[1:] == (["SAVE TRANSACTION whatsapp_fallback_receipt",
+                               "ROLLBACK TRANSACTION whatsapp_fallback_receipt"] if billing else [])
+
+
 def test_prepare_uses_real_target_message_and_one_operation(monkeypatch, policy):
     source_account, target_account = account("Origen 0202", "111110202"), account("Línea principal", "111117294")
     source = {"ConversationId": str(uuid4()), "IdentityId": str(uuid4()), "IntegrationId": source_account["IntegrationId"],

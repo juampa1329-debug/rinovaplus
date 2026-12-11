@@ -656,7 +656,8 @@ class Dispatcher:
                         replan(c, self.settings, json.loads(job["Payload"])["automationId"],
                                job["IntegrationId"], error.detail)
                     elif origin == whatsapp_line_fallback.ORIGIN:
-                        whatsapp_line_fallback.failed_destination(c, self.settings, intent)
+                        with whatsapp_line_fallback.preserve_receipt(c):
+                            whatsapp_line_fallback.failed_destination(c, self.settings, intent)
                     return True
                 # Pauses and budgets retain queued work, with a bounded next inspection.
                 c.execute(
@@ -900,9 +901,11 @@ class Dispatcher:
                     job["MessageId"],
                 )
             if state == "failed" and code == whatsapp_line_fallback.BILLING:
-                whatsapp_line_fallback.on_failure(c, self.settings, item, job["QueueId"], code)
+                with whatsapp_line_fallback.preserve_receipt(c):
+                    whatsapp_line_fallback.on_failure(c, self.settings, item, job["QueueId"], code)
             if state in {"failed", "uncertain"} and payload.get("origin") == whatsapp_line_fallback.ORIGIN:
-                whatsapp_line_fallback.failed_destination(c, self.settings, payload)
+                with whatsapp_line_fallback.preserve_receipt(c):
+                    whatsapp_line_fallback.failed_destination(c, self.settings, payload)
             c.execute(
                 ("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
             )

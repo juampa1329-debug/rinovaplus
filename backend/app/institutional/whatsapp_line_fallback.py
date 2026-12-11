@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+from contextlib import contextmanager
 from uuid import UUID, uuid5
 
 from fastapi import HTTPException
@@ -214,7 +215,7 @@ def pending_review(c, settings, source_job, source):
 
 def on_failure(c, settings, item, queue, code):
     options = policy()
-    if not options or not source_enabled(item, options) or code != BILLING:
+    if code != BILLING or not options or not source_enabled(item, options):
         return
     source_job = original(c, settings, queue)
     if not source_job:
@@ -268,16 +269,38 @@ def failed_destination(c, settings, payload):
             pending_review(c, settings, source_job, source)
 
 
+@contextmanager
+def preserve_receipt(c):
+    """A fallback failure cannot undo the authoritative provider outcome."""
+    c.execute("SAVE TRANSACTION whatsapp_fallback_receipt")
+    try:
+        yield
+    except Exception:
+        c.execute("ROLLBACK TRANSACTION whatsapp_fallback_receipt")
+        logger.warning("whatsapp_service_fallback_receipt_preserved")
+
+
 def on_status_failure(c, settings, item, queue, code):
-    on_failure(c, settings, item, queue, code)
     options = policy()
-    if options and item["ParentExternalId"] == options["target"]["waba"]:
-        result = one(c, "SELECT Payload FROM crm_channels2.SendJob WHERE InstitutionId=? AND QueueId=?",
-                     institution(settings), queue)
-        if result:
-            payload = json.loads(result["Payload"])
-            if payload.get("origin") == ORIGIN:
-                failed_destination(c, settings, payload)
+    if not options:
+        return
+    waba = item["ParentExternalId"]
+    if code == BILLING and options["sources"].get(waba) == item["DisplayName"]:
+        from app.institutional.channel_operations import account
+
+        with preserve_receipt(c):
+            # The projector supplies an Integration row. ApplicationState is
+            # available only on the joined account used by the send worker.
+            sender = account(c, settings, uid(str(item["IntegrationId"])))
+            on_failure(c, settings, sender, queue, code)
+    elif waba == options["target"]["waba"]:
+        with preserve_receipt(c):
+            result = one(c, "SELECT Payload FROM crm_channels2.SendJob WHERE InstitutionId=? AND QueueId=?",
+                         institution(settings), queue)
+            if result:
+                payload = json.loads(result["Payload"])
+                if payload.get("origin") == ORIGIN:
+                    failed_destination(c, settings, payload)
 
 
 def prior_question(c, settings, data):
