@@ -15,6 +15,40 @@ from test_grounded_social_replies import test_message_worker_sends_generated_tex
 JOHNNY = "Gracias donde debo pagar este volante, se puede en cualquier banco? Y que debo hacer una vez que lo pague?"
 
 
+def test_registered_preicfes_contact_is_guided_to_identity_before_payment():
+    program = {"name": "PRE-ICFES CBN ALTA COMPETENCIA"}
+    history = [{"direction": "incoming", "text": "Sí, yo me inscribí para estudiar los sábados en la tarde"}]
+    for question in ("Voy a tomar la opción de financiado", "¿Me podrían enviar el volante de pago?",
+                     "Quisiera que me colaboraran con las formas de pago para avanzar con mi proceso"):
+        context = {"payment_guidance": {**guide.for_turn(question),
+                   "preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+        reply = guide.preicfes_intake_notice(context, question)
+        assert "tipo y número de documento" in reply["text"]
+        assert "mañana" not in reply["text"] and not reply["review"]
+        assert guide.preicfes_intake_notice({**context, "siie_tool_context": {"flow_id": "verified"}}, question) is None
+        assert guide.preicfes_intake_notice({**context, "siie_preparation_pending": True}, question) is None
+        assert guide.preicfes_intake_notice(context, "Quiero un asesor para elegir financiado") is None
+    assert guide.preicfes_intake_context(history, {"name": "Aduanas"}, []) == {}
+
+
+def test_declared_document_without_matched_receipt_is_reviewed_without_repeating_data():
+    program = {"name": "PRE ICFES SABADO G2"}
+    history = [{"direction": "outgoing", "text": "¿Me confirmas el tipo y número de documento que usaste?"}]
+    context = {"payment_guidance": {**guide.for_turn("TI 9900111222"),
+               "preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+    pending = guide.preicfes_intake_notice(context, "TI 9900111222")
+    assert pending["review"] and "9900111222" not in pending["text"]
+    missing_type = guide.preicfes_intake_notice(context, "9900111222")
+    assert not missing_type["review"] and "sólo el tipo" in missing_type["text"]
+
+
+def test_worker_requests_preicfes_identity_without_calling_language_or_finance(monkeypatch):
+    run_worker(monkeypatch, answer="Mañana te enviarán el volante", with_backup=False,
+               with_projection=False, interrupted=False,
+               payment_case=("Voy a tomar la opción de financiado", None),
+               preicfes_intake={"declared_registration": True, "document_requested": False})
+
+
 @pytest.mark.parametrize("question", [
     JOHNNY,
     "¿En qué banco debo pagar?",

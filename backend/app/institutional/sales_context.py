@@ -10,10 +10,15 @@ from app.modules.agents.domain import digest, resolve
 from app.modules.ai.infrastructure.providers import AiError
 
 STOP = set("a al de del el la los las y en un una para por programa programas tecnico tecnica laboral auxiliar quiero interesa informacion saber conocer estudiar curso me mi mis yo tu tus se es si no lo le les nos sobre como que ofrecen tienen cbn corporacion bolivariana norte primer".split())
+STOP.update({"proceso", "procesos", "avanzar", "avance", "opcion", "opciones", "formas", "medios", "pago", "pagos"})
+
+
+def routing_label(value):
+    return re.sub(r"\bpre[\s-]*icfes\b", "preicfes", normalized(value))
 
 
 def matches(programs, profiles, text):
-    text = normalized(text)
+    text = routing_label(text)
     text = re.sub(r"\bprimera\s+(?=cuota\b)", "", text)
     # An explicit change takes precedence over a program being declined.
     text = re.split(r"\b(?:prefiero|mejor quiero|ahora quiero|sino)\b", text)[-1]
@@ -24,8 +29,8 @@ def matches(programs, profiles, text):
     for p in programs:
         if admission_question(text) and preparatory_program(p):
             continue
-        names = set(re.findall(r"[a-z0-9]+", normalized(p["name"]))) - STOP
-        aliases = [normalized(v.strip()) for v in re.split(r"[,;\n]", profiles.get(p["program_id"], {}).get("aliases", "")) if v.strip()]
+        names = set(re.findall(r"[a-z0-9]+", routing_label(p["name"]))) - STOP
+        aliases = [routing_label(v.strip()) for v in re.split(r"[,;\n]", profiles.get(p["program_id"], {}).get("aliases", "")) if v.strip()]
         exact_alias = any(len(alias) >= 3 and alias not in STOP and re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", text) for alias in aliases)
         score = sum(2 for word in words if word in names)
         if not score:
@@ -50,7 +55,7 @@ def matches(programs, profiles, text):
         labels = [program["name"], *re.split(r"[,;\n]", profiles.get(program["program_id"], {}).get("aliases", ""))]
         if any(len(label) >= 3 and label not in STOP
                and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", text)
-               for label in (normalized(v.strip()) for v in labels)):
+               for label in (routing_label(v.strip()) for v in labels)):
             explicit.append(program)
     if explicit:
         return explicit

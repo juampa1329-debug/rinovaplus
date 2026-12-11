@@ -647,6 +647,14 @@ class Worker:
                 )
                 grounded = reply_context(c, settings, data, context)
                 reviewed_answer = grounded.get("department_reply") or grounded.get("school_overview")
+                if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
+                    from app.institutional.financial_guidance import preicfes_intake_notice
+
+                    notice = preicfes_intake_notice(grounded, context["Body"])
+                    if notice:
+                        reviewed_answer = notice["text"]
+                        if notice["review"]:
+                            data["siie_needs_review"] = True
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)

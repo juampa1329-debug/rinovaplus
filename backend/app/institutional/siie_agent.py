@@ -223,7 +223,9 @@ def explicit_mode(body, mode):
     opposite = r"contado|contando|todo de una" if mode == "FINANCIADO" else r"financiad[oa]|a cuotas"
     return bool(
         re.fullmatch(
-            r"\s*(?:s[ií][,!]?\s+)?(?:yo\s+)?(?:(?:elijo|prefiero|quiero|escojo|pago|me gustar[ií]a pagar|quiero pagar)\s+(?:el\s+plan\s+)?)?(?:"
+            r"\s*(?:s[ií][,!]?\s+)?(?:yo\s+)?"
+            r"(?:(?:elijo|prefiero|quiero|escojo|pago|tomo|me gustar[ií]a pagar|quiero pagar|voy a (?:tomar|elegir|escoger))\s+"
+            r"(?:(?:el\s+plan|la\s+opci[oó]n)\s+(?:de\s+)?)?)?(?:"
             + target
             + r")[.!\s]*",
             text,
@@ -281,9 +283,11 @@ def payment_options_message(options, *, numbered=False):
 def pdf_request(body):
     text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
     return bool(re.fullmatch(
-        r"\s*(?:por favor[,!]?\s+)?(?:enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito)\s+"
+        r"\s*¿?(?:por favor[,!]?\s+)?"
+        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito|"
+        r"(?:me\s+)?(?:puedes|podrias|pueden|podrian)\s+(?:enviar|mandar|generar|compartir)(?:me)?)\s+"
         r"(?:(?:el|mi|un)\s+)?(?:pdf(?:\s+de\s+(?:mi|el)|\s+del)?\s+volante(?:\s+de pago)?|volante(?:\s+de pago)?|pdf)"
-        r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[.!\s]*", text))
+        r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[?!.\s]*", text))
 
 
 def next_voucher_request(body):

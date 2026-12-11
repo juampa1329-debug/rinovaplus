@@ -62,7 +62,7 @@ def test_agent_chooses_assigns_emits_and_downloads_without_registration_or_payme
         p.order["amountCop"] = 220000
         p.service.query(p.id, "plans")
     action = "elegir_financiado" if mode == "FINANCIADO" else "elegir_contado"
-    text = "Elijo financiado" if mode == "FINANCIADO" else "Elijo contado"
+    text = "Voy a tomar la opción de financiado" if mode == "FINANCIADO" else "Elijo contado"
     chosen = agent.invoke(p.service, action, text)
     assert "SIIE confirmó" in chosen["text"]
     first = agent.invoke(p.service, "enviar_volante", "Mi volante")
@@ -157,12 +157,22 @@ def test_natural_cash_choices_are_unambiguous(body):
     assert not agent.explicit_mode(body + " si hay descuento", "CONTADO")
 
 
-@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF"])
+@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF", "¿Me podrían enviar el volante de pago?"])
 def test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(text):
     current = {"public": {"plan_asignado": "CONTADO"}}
     assert agent.forced_action(current, "[audio]", text) == "enviar_volante"
     assert agent.forced_action(None, "[audio]", text) is None
     assert agent.forced_action(current, "[audio]", text, orientation=True) is None
+
+
+def test_natural_financing_choice_still_needs_an_authorized_automatic_flow():
+    body = "Voy a tomar la opción de financiado"
+    current = {"public": {"auto_issue_on_choice": True}}
+    assert agent.explicit_mode(body, "FINANCIADO")
+    assert agent.forced_action(current, body, body) == "elegir_financiado"
+    assert agent.forced_action(None, body, body) is None
+    for undecided in ("¿Voy a tomar la opción de financiado?", body + " si bajo el abono", '"' + body + '"'):
+        assert agent.forced_action(current, undecided, undecided) is None
 
 
 @pytest.mark.parametrize("text", ['"Envíame el PDF"', "La imagen dice envíame el PDF", "¿Dónde pago el volante?", "No me envíes el PDF", "Cuándo me envías el PDF", "Envíame el PDF de otro estudiante"])

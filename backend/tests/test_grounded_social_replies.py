@@ -244,7 +244,7 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None):
     from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
@@ -255,6 +255,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
                         **({"siie_service_context": {"entorno": "test"}} if payment_case[1] == "paused_test" else
                            {"siie_tool_context": {"public": {"entorno": payment_case[1]}}}
                            if payment_case[1] else {})} if payment_case else {})
+    if preicfes_intake:
+        payment_context["payment_guidance"]["preicfes_intake"] = preicfes_intake
     route = {"provider": "openrouter", "model": "fixture:free", "input_usd_per_million": 0, "output_usd_per_million": 0}
     monkeypatch.setattr(messaging.language_resilience, "snapshot", lambda *_, **__: {"routes": [route] if with_backup else [], "keys": {"openrouter": "fixture"}, "fallback_on_timeout": with_backup == "timeout"})
     monkeypatch.setattr(messaging.language_resilience, "assert_snapshot", lambda *_: None)
@@ -377,7 +379,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
 
     class Gateway:
         def __init__(self, *_):
-            assert not department_question, "A reviewed directory reply needs no language inference"
+            assert not (department_question or preicfes_intake), "Reviewed replies need no language inference"
             self.catalog_details = {"openrouter": {"fixture:free": {"context_length": 100000, "supported_parameters": ["response_format"], "input_usd_per_million": 0, "output_usd_per_million": 0}}}
 
         async def models(self, *_a, **_kw):
@@ -418,6 +420,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     if unavailable:
         recovered = expected = unavailable
         assert recorded[-1]["siie_service_unavailable_notice"] is True
+    if preicfes_intake:
+        recovered = expected = financial_guidance.preicfes_intake_notice(payment_context, question)["text"]
+        assert "tipo y número de documento" in expected
+        assert not recorded[-1].get("siie_tool_action")
     if handoffs:
         assert sent == [messaging.HANDOFF_NOTICE]
         assert intents == [{"origin": messaging.ORIGIN, "automationId": operation, "body": messaging.HANDOFF_NOTICE, "handoffNotice": True}]

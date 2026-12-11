@@ -196,6 +196,7 @@ def hint(c, settings, result, data):
         require_policy(c, settings, value["private"]["environment"], value["private"]["policy_revision"])
     except HTTPException:
         return result
+    result["siie_preparation_pending"] = True
     text = ("\nPREPARACIÓN PRE-ICFES EN CURSO: ya llegó un evento y el backend verifica el vínculo. "
             "No vuelvas a enviar el formulario de inscripción ni afirmes que el vínculo está confirmado. "
             "Si espera identidad, explica que debe responder a la pregunta de verificación enviada por el sistema; "

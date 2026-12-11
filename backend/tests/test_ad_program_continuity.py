@@ -76,6 +76,22 @@ def test_customer_change_or_clarification_wins_over_old_ad(monkeypatch, text, ex
     assert result["commercial_interest"]["status"] == "needs_clarification"
 
 
+def test_preicfes_interest_survives_payment_followup_without_matching_aduanas():
+    programs = [
+        {"program_id": 1, "name": "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN"},
+        {"program_id": 2, "name": "PRE-ICFES CBN ALTA COMPETENCIA"},
+    ]
+    profiles = {1: {"aliases": "Aduanas; Procesos Logísticos"}}
+    messages = ["Estoy interesada en preicfes", "Voy a tomar la opción de financiado",
+                "Quisiera que me ayudarán colavorandome con las formas de pago para avanzar con mi proceso"]
+    history = [{"Direction": "incoming", "Body": body, "Sequence": i, "MessageId": str(i)}
+               for i, body in enumerate(messages, start=1)]
+    assert sales_context.interest(programs, profiles, history)["program_id"] == 2
+    assert not sales_context.matches(programs, profiles, messages[-1])
+    assert sales_context.matches(programs, profiles, "Costos de Procesos Logísticos") == programs[:1]
+    assert not sales_context.matches(programs, profiles, "¿Exigen resultados del ICFES?")
+
+
 @pytest.mark.parametrize("headline,body", [
     ("Estudia en CBN", ""), ("", "Prácticas, formación y financiación"),
     ("Sé un profesional logístico", ""),

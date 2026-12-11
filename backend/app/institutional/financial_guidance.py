@@ -66,6 +66,7 @@ def for_turn(question, *, public=False, reply_turn=None):
     )
     procedural = re.search(
         r"\bdonde\b.{0,65}(?:pag|consign|banco)|"
+        r"\b(?:formas?|medios?|maneras?)\s+de\s+pago\b|"
         r"(?:en\s+que|en\s+cual|cualquier|cuales?|que)\s+bancos?\b|"
         r"\bcomo\b.{0,40}(?:pagar|consignar|usar.{0,15}volante)|"
         r"\bque\b.{0,45}(?:despues|una vez|luego).{0,45}(?:pag|consign)|"
@@ -73,6 +74,55 @@ def for_turn(question, *, public=False, reply_turn=None):
         text,
     )
     return {"version": VERSION, "informational_only": bool(procedural and not excluded)}
+
+
+def preicfes_intake_context(history, selected, candidates):
+    from app.institutional.agent_catalog import preparatory_program
+
+    programs = [selected] if selected and selected.get("name") else candidates
+    if not programs or not all(p.get("name") and preparatory_program(p) for p in programs):
+        return {}
+    registered = False
+    asked = False
+    for message in history:
+        text = _normalized(message["text"])
+        if message["direction"] == "incoming" and not re.search(r"\bno\s+(?:me inscribi|llene|diligencie|complete)\b", text):
+            registered |= bool(re.search(r"\b(?:me inscribi|ya (?:estoy inscrit[oa]|(?:llene|diligencie|complete) (?:el|mi) formulario))\b", text))
+        if message["direction"] == "outgoing":
+            asked |= bool(re.search(r"\btipo y (?:el )?numero de documento\b", text))
+    return {"declared_registration": registered, "document_requested": asked}
+
+
+def preicfes_intake_notice(context, question):
+    """Guide a private payment request before a scoped SIIE grant exists."""
+    guidance = context.get("payment_guidance", {})
+    stage = guidance.get("preicfes_intake")
+    if not stage or context.get("siie_tool_context") or context.get("siie_preparation_pending"):
+        return None
+    value = _normalized(str(question))
+    if len(value) > 1500 or re.search(
+        r"\b(?:humano|asesor|tesoreria|contabilidad|reembolso|devolucion|reajuste|renegociar)\b|"
+        r"\b(?:ya pague|ya hice el pago|no me contacten)\b", value,
+    ):
+        return None
+    from app.institutional.siie_agent import explicit_mode, next_voucher_request, pdf_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    if stage["document_requested"]:
+        if identity_input(question) or type_input(question):
+            return {"text": "Gracias. La verificación de tu inscripción de PRE-ICFES quedó pendiente. "
+                            "Admisiones revisará la coincidencia en SIIE antes de enviarte el volante.", "review": True}
+        if document_input(question):
+            return {"text": "Gracias. ¿Ese número es de cédula de ciudadanía, tarjeta de identidad u otro documento? "
+                            "Puedes responder sólo el tipo.", "review": False}
+    if (pdf_request(question) or next_voucher_request(question)
+            or stage["declared_registration"] and (
+                any(explicit_mode(question, mode) for mode in ("CONTADO", "FINANCIADO"))
+                or guidance["informational_only"])):
+        return {"text": "Para verificar tu inscripción y continuar con el volante de PRE-ICFES, "
+                        "¿me confirmas el tipo y número de documento que usaste en el formulario? "
+                        "Puedes enviarlos por este chat sin llenar el formulario otra vez.", "review": False}
+    return None
 
 
 def environment_name(environment):

@@ -142,15 +142,15 @@ FACTS = [
         ),
     },
     {
-        "topic": "preicfes_volante_provisional",
-        "reviewed_at": "2026-11-25",
-        "source": "owner_reviewed:2026-11-25:preicfes-payment-slip-next-day",
+        "topic": "preicfes_verificacion_y_volante",
+        "reviewed_at": "2026-12-11",
+        "source": "owner_reviewed:2026-12-11:preicfes-production-verification",
         "text": (
-            "INDICACIÓN OPERATIVA PROVISIONAL DEL TITULAR, sólo para PRE-ICFES: "
-            "si la persona ya diligenció el formulario y pregunta cuándo pagar, indicarle que "
-            "se le enviará el volante de pago al día siguiente. La gestión es manual del equipo "
-            "mientras se integra y prueba el volante automático de SIIE. No afirmar que ya se "
-            "generó o envió, ni que su inscripción o pago se corroboraron en SIIE sin un recibo. "
+            "PRE-ICFES: verificar la inscripción en SIIE antes de emitir o entregar el volante. "
+            "Si falta verificar la identidad, solicita el tipo y número de documento usados en el formulario. "
+            "Con la inscripción verificada, usa las opciones vigentes de SIIE. Si ya existe un volante para la cuota, "
+            "recupera ese PDF mediante el trámite verificado. No prometas fechas de entrega ni afirmes emisión, "
+            "envío o pago sin el resultado correspondiente del sistema. "
             "No inventar cuenta bancaria, enlace de pago, fecha de vencimiento ni exigir pago "
             "presencial. Esta indicación no modifica las tarifas ni las cuotas de la ficha."
         ),
