@@ -263,6 +263,28 @@ def test_document_mode_reuses_a_recent_typed_message_after_an_old_challenge(reco
     assert not any(kind in {"sf", "sx"} for kind, _ in p.values)
 
 
+@pytest.mark.parametrize("newer_document", [False, True])
+def test_worker_recovers_already_reviewed_document_without_another_type_question(recovery_case, monkeypatch, newer_document):
+    p = recovery_case
+    message = str(uuid4())
+    current = {"environment": p.environment, "event_id": p.event, "sender": p.sender,
+               "resuming_state": "identity_requested", "pending_number": {"number": "FIXTURE123", "message": message},
+               "recovery": {"basis": "document", "source_message": message, "reviewed": True}}
+    event = p.values[("se", p.event)]["private"]["event"]
+    rows = [{"MessageId": message, "Body": "TI FIXTURE123"}]
+    if newer_document:
+        rows.insert(0, {"MessageId": str(uuid4()), "Body": "CC OTHER001"})
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setattr(intake, "recent_declarations", lambda *args: rows)
+    monkeypatch.setattr(intake, "recovery_receiver", lambda *args: (event, p.sender))
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    recovered = intake.recover_pending_proof(None, p.settings, current)
+    if newer_document:
+        assert recovered is None
+    else:
+        assert recovered["message"] == message and recovered["document_type"] == "TI"
+
+
 @pytest.mark.parametrize("state,code", [
     ("waiting_chat", None), ("waiting_message", None),
     ("review_required", "siie_automation_recipient_ambiguous"),

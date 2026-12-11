@@ -508,6 +508,41 @@ def document_proof(settings, declaration, event_id, sender, message):
                 {"document": declaration, "event": event_id, "sender": sender}, VERSION).hex()}
 
 
+def recent_declarations(c, settings, sender):
+    return db.rows(
+        c,
+        "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
+        "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+        "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
+        "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
+        "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+        "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
+        "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+        "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+        "ORDER BY m.Sequence DESC",
+        db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
+    )
+
+
+def recover_pending_proof(c, settings, private):
+    recovery = private.get("recovery") or {}
+    pending = private.get("pending_number")
+    if (private.get("resuming_state") != "identity_requested" or private.get("proof")
+            or not pending or recovery.get("basis") != "document" or recovery.get("reviewed") is not True
+            or not finance.source.document_identity_enabled(private["environment"])):
+        return None
+    event, sender = recovery_receiver(c, settings, private)
+    for row in recent_declarations(c, settings, sender):
+        if registration_document(row["Body"], event):
+            if db.uid(str(row["MessageId"])) != pending["message"]:
+                return None  # A newer document must be reviewed on its own.
+            typed = registration_identity(row["Body"], event)
+            if typed and hmac.compare_digest(typed["number"], str(event["documento"]).upper()):
+                return document_proof(settings, typed, private["event_id"], sender, pending["message"])
+            return None
+    return None
+
+
 def capture(c, settings, item, linked, message):
     """Consume only a document replying to this job's accepted challenge."""
     if item["Channel"] != "whatsapp" or not environments.configured():
@@ -840,12 +875,17 @@ class Worker:
             db.audit(c, self.settings, None, "siie.automation.identity_verified", self.identity)
 
     def advance(self):
+        # An earlier version asked for the type even when the reviewed source
+        # message already stated it. Resume that job under the new contract.
         with self.tx() as c:
             private = self.active(c)["private"]
-            phase = (private.get("challenge_key") if private.get("resuming_state") == "identity_requested"
-                     else private.get("ready_key") if private.get("resuming_state") == "ready" else None)
+            recovered = recover_pending_proof(c, self.settings, private)
+            phase_key = {"identity_requested": "challenge_key", "ready": "ready_key"}.get(private.get("resuming_state"))
+            phase = private.get(phase_key) if phase_key and not recovered else None
             delivery = db.one(c, "SELECT State,Attempts FROM crm_channels2.SendJob WHERE InstitutionId=? AND QueueId=?",
                               db.institution(self.settings), private["outputs"][phase]["queue"]) if phase else None
+        if recovered:
+            self.update({"proof": recovered, "resuming_state": "pending"})
         if phase:
             with self.tx() as c:
                 _, control, _ = chat(c, self.settings, private["sender"])
@@ -1108,19 +1148,7 @@ def resume_verification(c, settings, body, actor):
             or any(old.get(key) for key in ("proof", "flow_id", "case_review"))
             or granted_flows(c, settings, sender["conversationId"])):
         raise HTTPException(409, "siie_automation_delivery_review")
-    declarations = db.rows(
-        c,
-        "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
-        "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
-        "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
-        "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
-        "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
-        "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
-        "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
-        "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
-        "ORDER BY m.Sequence DESC",
-        db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
-    )
+    declarations = recent_declarations(c, settings, sender)
     # The most recent unambiguous declaration wins. An older document cannot
     # override a newer declaration for another person.
     for row in declarations:
