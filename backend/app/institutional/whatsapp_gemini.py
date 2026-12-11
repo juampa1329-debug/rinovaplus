@@ -434,6 +434,7 @@ def reply_context(c, settings, data, source_value):
 def _reply_context(c, settings, data, source_value):
     from app.institutional.sales_context import configure as configure_sales
     from app.institutional.whatsapp_contact_form import MESSAGE as CONTACT_FORM_MESSAGE
+    from app.institutional.whatsapp_line_fallback import prior_question
 
     configure_sales(c, settings)
     interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], [
@@ -463,6 +464,7 @@ def _reply_context(c, settings, data, source_value):
         reply_turn=reply_turns.snapshot(c, settings, data, source_value),
         accepted_continuation={"ids": data.get("accepted_continuation_ids", []),
                                "integration": data["integration"], "identity": data["identity"]},
+        prior_line_question=prior_question(c, settings, data),
     )
     result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["reply_turn"]])
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich

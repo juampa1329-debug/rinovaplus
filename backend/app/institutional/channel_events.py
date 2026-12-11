@@ -788,6 +788,10 @@ def project(c, settings, item, effect):
                 inst,
                 job["QueueId"],
             )
+            if item["Channel"] == "whatsapp" and state == "failed" and reason and job["State"] != "failed":
+                from app.institutional.whatsapp_line_fallback import on_status_failure
+
+                on_status_failure(c, settings, item, job["QueueId"], reason)
             if item["Channel"] == "whatsapp" and effect["text"] in {
                 "sent", "delivered", "read",
             }:

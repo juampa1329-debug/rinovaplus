@@ -104,6 +104,7 @@ def context(
     structured=True,
     reply_turn=None,
     accepted_continuation=None,
+    prior_line_question="",
 ):
     ai = setting(c, settings, "ai")
     config = selection["configuration"] if selection else {}
@@ -146,6 +147,9 @@ def context(
              **({"origin": v["body_origin"]} if v.get("body_origin") else {})}
             for v in history
         ]
+        if prior_line_question:
+            history.insert(0, {"direction": "incoming", "text": redact(prior_line_question),
+                               "origin": "consulta_previa_de_otra_linea"})
     if reply_turn and not public:
         from app.institutional.reply_turns import can_wait
         reply_turn = {**reply_turn, "can_wait": not reply_turn.get("uncertain_prior") and can_wait(reply_turn["pending"], history)}

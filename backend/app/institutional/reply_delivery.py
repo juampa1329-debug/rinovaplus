@@ -168,7 +168,9 @@ def require_previous(c, settings, integration, data, part):
 
 def typing(adapter, target, incoming, *, before=None, enabled=True):
     """Best effort provider action, never a message receipt fabricated by the CRM."""
-    if not enabled:
+    from app.institutional.whatsapp_line_fallback import suppress_typing
+
+    if not enabled or suppress_typing(adapter):
         return "disabled"
     if before:
         before()

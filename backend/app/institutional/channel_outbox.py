@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
-from app.institutional import postgres_queue
+from app.institutional import postgres_queue, whatsapp_line_fallback
 from app.institutional.channel_operations import account, configuration
 from app.institutional.channel_provider import provider_account
 from app.institutional.db import bound_hash, institution, one, rows, uid
@@ -33,7 +33,7 @@ def enqueue(
 
     actor_ref = str(actor["UserId"]).lower() if actor is not None else None
     if actor_ref is None:
-        if payload.get("origin") == ORIGIN and identity and message and not comment:
+        if payload.get("origin") in {ORIGIN, whatsapp_line_fallback.ORIGIN} and identity and message and not comment:
             actor_ref = ACTOR
         elif payload.get("origin") == comment_automation.ORIGIN and comment and not (identity or message):
             actor_ref = comment_automation.ACTOR
@@ -245,8 +245,11 @@ def ready(c, settings, job, *, controlled=False):
         or item["ApplicationState"] == "retired"
     ):
         raise HTTPException(409, "account_paused_or_unverified")
-    automated = payload.get("origin") == ORIGIN
-    if automated:
+    fallback = payload.get("origin") == whatsapp_line_fallback.ORIGIN
+    automated = fallback or payload.get("origin") == ORIGIN
+    if fallback:
+        whatsapp_line_fallback.authorize(c, settings, item, job, payload)
+    elif automated:
         dispatch_authorized(c, settings, job, payload)
     elif payload.get("origin") == comment_automation.ORIGIN:
         comment_automation.authorize_send(c, settings, job, payload)
@@ -631,6 +634,10 @@ class Dispatcher:
                         or error.detail in {"messaging_response_window_closed", "gemini_reply_context_changed"}
                         or (error.detail == "contact_opted_out" and intent.get("handoffNotice") is True)
                     ) or origin == "gemini_comment" and str(error.detail).startswith("comment_auto_")
+                    or origin == whatsapp_line_fallback.ORIGIN and (
+                        str(error.detail).startswith("fallback_")
+                        or error.detail in {"account_paused_or_unverified", "messaging_response_window_closed", "contact_deleted"}
+                    )
                 )
                 if discarded:
                     c.execute(
@@ -648,6 +655,8 @@ class Dispatcher:
                     if origin == "gemini_whatsapp" and error.detail in REASONS:
                         replan(c, self.settings, json.loads(job["Payload"])["automationId"],
                                job["IntegrationId"], error.detail)
+                    elif origin == whatsapp_line_fallback.ORIGIN:
+                        whatsapp_line_fallback.failed_destination(c, self.settings, intent)
                     return True
                 # Pauses and budgets retain queued work, with a bounded next inspection.
                 c.execute(
@@ -725,7 +734,7 @@ class Dispatcher:
             def message_frontier():
                 def check():
                     return self.frontier(job["QueueId"], lease)
-                if not media and self.transport is providers.send and payload.get("origin") == "gemini_whatsapp":
+                if not media and self.transport is providers.send and payload.get("origin") in {"gemini_whatsapp", whatsapp_line_fallback.ORIGIN}:
                     from app.institutional.channel_reservations import before_text_send
                     return before_text_send(check)
                 return check()
@@ -890,6 +899,10 @@ class Dispatcher:
                     inst,
                     job["MessageId"],
                 )
+            if state == "failed" and code == whatsapp_line_fallback.BILLING:
+                whatsapp_line_fallback.on_failure(c, self.settings, item, job["QueueId"], code)
+            if state in {"failed", "uncertain"} and payload.get("origin") == whatsapp_line_fallback.ORIGIN:
+                whatsapp_line_fallback.failed_destination(c, self.settings, payload)
             c.execute(
                 ("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
             )
