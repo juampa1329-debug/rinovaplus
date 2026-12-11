@@ -141,7 +141,7 @@ def payload(private, *, binding=True):
 def order_amount_matches(assignment, request, data):
     if assignment.get("assignmentId") != request["assignmentId"]:
         return False
-    return any(item["installmentId"] == request["installmentId"]
+    return any(item["installmentId"] == request.get("installmentId", data.get("installmentId"))
                and item["amountCop"] == data.get("amountCop")
                for item in assignment.get("plan", {}).get("installments", []))
 
@@ -709,7 +709,9 @@ class Finance:
                         private["sender"]["identity_id"], private["sender"]["conversationId"], db.uid(body.choice_message_id))
                     if not incoming:
                         raise HTTPException(409, "siie_finance_explicit_choice_required")
-                request.update(assignmentId=(selection or assigned)["assignmentId"],installmentId=body.installment_id)
+                request["assignmentId"] = (selection or assigned)["assignmentId"]
+                if not (selection and private.get("application_access")):
+                    request["installmentId"] = body.installment_id
             else:
                 raise HTTPException(404,"siie_finance_route_not_found")
             source.parameters(kind,request)

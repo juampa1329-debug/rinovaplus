@@ -56,6 +56,8 @@ def application_token():
 
 
 def application_access(kind, values):
+    if kind == "registration":
+        return set(values) == {"idInscripcion"}
     return kind not in {"registration", "binding", "document_lookup"} and not any(
         key in values for key in CONTEXT[len(IDS):]
     )
@@ -165,7 +167,10 @@ def future(value):
 def parameters(kind, values):
     if kind not in PATHS:
         raise HTTPException(404, "siie_finance_route_not_found")
-    required = set(IDS if kind == "registration" or application_access(kind, values) else CONTEXT)
+    via_application = application_access(kind, values)
+    required = set(IDS if kind == "registration" or via_application else CONTEXT)
+    if kind == "registration" and via_application:
+        required = {"idInscripcion"}
     if kind == "binding":
         required = set(IDS) | {"waId", "eventId", "conversationId", "channelAccountId", "requestId"}
         if "tipoId" in values or "documento" in values:
@@ -179,7 +184,9 @@ def parameters(kind, values):
     if kind == "assign":
         required |= {"planId", "mode", "quoteRevisionId", "requestId"}
     if kind == "order":
-        required |= {"assignmentId", "installmentId", "requestId"}
+        required |= {"assignmentId", "requestId"}
+        if not via_application or "installmentId" in values:
+            required.add("installmentId")
     if kind in {"pdf", "payment", "existing_order"}:
         required.add("orderId")
     if kind == "pdf":
@@ -233,7 +240,9 @@ def validate(kind, data, payload):
             raise ValueError()
         positive(data.get("idInscripcion")); positive(data.get("idEstudiante"))
     elif kind == "registration":
-        if any(data.get(k) != payload[k] for k in IDS) or data.get("status") != "registration_confirmed":
+        if (any(k in payload and data.get(k) != payload[k] for k in IDS)
+                or any(positive(data.get(k)) != data[k] for k in IDS)
+                or data.get("status") != "registration_confirmed"):
             raise ValueError()
         if not all(isinstance(data.get(k), str) and data[k] for k in ("documento", "celular", "studentName")):
             raise ValueError()
@@ -302,7 +311,7 @@ def validate(kind, data, payload):
             raise ValueError()
         if kind == "order" and any(data.get(k) != payload.get(k) for k in (
             "assignmentId", "installmentId", "conversationId", "channelAccountId"
-        )):
+        ) if k != "installmentId" or k in payload):
             raise ValueError()
         descriptor(data["pdf"], payload)
     elif kind == "payment":

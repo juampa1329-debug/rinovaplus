@@ -85,7 +85,7 @@ def available(settings, integration, channel="whatsapp"):
     )
 
 
-def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None):
+def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None, finance_notice=None):
     if not available(settings, item["IntegrationId"], item["Channel"]):
         return
     if input_kind is None:
@@ -119,6 +119,17 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         operation_id,
     ).fetchone():
         return
+    finance_wait = 0
+    if item["Channel"] == "whatsapp" and input_kind is None:
+        from app.institutional.siie_agent import explicit_mode, granted_flows, next_voucher_request, option_mode, pdf_request
+
+        incoming = one(c, "SELECT Body FROM crm.Message WHERE MessageId=? AND ConversationId=?",
+                       message, linked["ConversationId"])
+        body = incoming["Body"] if incoming else ""
+        if ((option_mode(body) or any(explicit_mode(body, mode) for mode in ("CONTADO", "FINANCIADO"))
+             or pdf_request(body) or next_voucher_request(body))
+                and granted_flows(c, settings, str(linked["ConversationId"]))):
+            finance_wait = 50
     data = {
         "conversation": uid(str(linked["ConversationId"])),
         "identity": uid(str(linked["IdentityId"])),
@@ -127,9 +138,10 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         "channel": item["Channel"],
         **(
             {"input_kind": input_kind}
-            if input_kind in {"unsupported", "whatsapp_contact_form", "siie_verified_document"}
+            if input_kind in {"unsupported", "whatsapp_contact_form", "siie_verified_document", "siie_resume_choice"}
             else {}
         ),
+        **({"finance_resume_notice": finance_notice} if finance_notice else {}),
     }
     digest = bound_hash(settings, data, ACTION)
     # A guarded context replan is a new generation of the same authenticated
@@ -146,8 +158,8 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
     c.execute(
         "INSERT crm_channels2.ProviderOperation(InstitutionId,OperationId,"
         "ApplicationId,IntegrationId,"
-        "ActorRef,Action,RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt) "
-        "VALUES(?,?,?,?,?,?,?,?,'pending',?,SYSUTCDATETIME())",
+        "ActorRef,Action,RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt,LeaseUntil) "
+        "VALUES(?,?,?,?,?,?,?,?,'pending',?,SYSUTCDATETIME(),CASE WHEN ?>0 THEN DATEADD(second,?,SYSUTCDATETIME()) END)",
         inst,
         operation_id,
         item["ApplicationId"],
@@ -157,6 +169,8 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         digest,
         effect_key,
         json.dumps(data),
+        finance_wait,
+        finance_wait,
     )
 
 
@@ -190,6 +204,8 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         [reply] if reply else []
     )
     reply_ids += [identity for attempt in data.get("cancelled_generations", []) for identity in attempt.get("reply_ids", [])]
+    if data.get("input_kind") == "siie_resume_choice" and data.get("finance_resume_notice"):
+        reply_ids.append(data["finance_resume_notice"])
     if handoff_notice:
         reply_ids = [handoff_notice]
     context = one(
@@ -810,7 +826,8 @@ class Worker:
             if reviewed_answer:
                 generated = reviewed_answer
                 result = None
-            elif grounded.get("siie_tool_context", {}).get("document_voucher_continuation"):
+            elif (grounded.get("siie_tool_context", {}).get("document_voucher_continuation")
+                  or data.get("input_kind") == "siie_resume_choice"):
                 result = None
             elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
                 from app.institutional import voice_transcripts

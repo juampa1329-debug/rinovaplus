@@ -446,6 +446,35 @@ def test_existing_pdf_never_reaches_browser_if_sender_changes_during_source_down
     assert p.store==before
 
 
+def test_application_registration_uses_only_the_native_registration_id(monkeypatch, env):
+    key = "siie_app_" + "a" * 32
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", key)
+    registration = dict(zip(client.IDS, (111, 222, 333, 444), strict=True))
+    registration.update(status="registration_confirmed", documento="SYNTHETIC42",
+                        celular="0000000000", studentName="SYNTHETIC")
+
+    def remote(request):
+        assert request.method == "GET" and request.url.path.endswith("/PreIcfes/Inscripcion.aspx")
+        assert dict(request.url.params) == {"idInscripcion": "111"}
+        assert request.headers["X-API-Key"] == key
+        return httpx.Response(200, json={"status": "ok", "schemaVersion": 1, "data": registration})
+
+    assert client.request("registration", {"idInscripcion": 111}, env,
+                          transport=httpx.MockTransport(remote))["data"] == registration
+
+
+def test_application_pending_order_omits_installment_and_checks_provider_selection():
+    ids = dict(zip(client.IDS, (111, 222, 333, 444), strict=True))
+    request = {**ids, "assignmentId": 12, "requestId": str(uuid4())}
+    assert client.parameters("order", request) == request
+    selection = {"assignmentId": 12, "installmentId": 14}
+    assignment = {"assignmentId": 12, "plan": {"installments": [{"installmentId": 14, "amountCop": 220000}]}}
+    assert journey.order_matches_selection(assignment, request, {**selection, "amountCop": 220000}, selection)
+    assert not journey.order_matches_selection(
+        assignment, request, {**selection, "installmentId": 15, "amountCop": 220000}, selection
+    )
+
+
 def test_application_key_fetches_existing_pdf_using_only_registration_and_order(monkeypatch, env):
     import hashlib
 

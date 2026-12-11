@@ -171,6 +171,22 @@ export function SiieAutomation({
                     Continuar por documento desde este chat
                   </Button>
                 )}
+              {policy.application_vouchers_enabled &&
+                !lookupResult.requires_review &&
+                lookupResult.items.filter((item) => item.state === "found").length === 1 && (
+                  <Button
+                    variant="secondary"
+                    disabled={task.busy}
+                    onClick={() => void task.run(async () => {
+                      await call(`${prefix}/resume-plan-choice`, "POST", {
+                        environment,
+                        conversation_id: conversation.trim(),
+                      });
+                    }, "Elección puesta en cola. Comprueba en el Inbox si la IA envió el volante.")}
+                  >
+                    Retomar la elección de plan enviada en este chat
+                  </Button>
+                )}
             </div>
           )}
         </details>

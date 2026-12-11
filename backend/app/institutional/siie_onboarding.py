@@ -1247,6 +1247,49 @@ class ResumeVerification(Adopt):
     conversation_id: str
 
 
+class ResumePlanChoice(Strict):
+    conversation_id: str
+    environment: dict
+
+
+def resume_plan_choice(c, settings, body, actor):
+    from app.institutional.siie_agent import PLAN_QUOTE_RETRY, explicit_mode, granted_flows, option_mode
+    from app.institutional.whatsapp_gemini import schedule
+
+    environment = environments.require(body.environment).document()
+    conversation = db.uid(body.conversation_id)
+    sender = finance.sender(c, settings, conversation)
+    account, _, incoming = chat(c, settings, sender)
+    grants = granted_flows(c, settings, conversation)
+    if len(grants) != 1:
+        raise HTTPException(409, "siie_automation_delivery_review")
+    private = finance.live(c, settings, finance.flow(c, settings, grants[0]))
+    if (private["environment"] != environment or not private.get("application_access")
+            or any(private.get(key) for key in ("assignment", "order", "pending"))):
+        raise HTTPException(409, "siie_automation_delivery_review")
+    check_grant(c, settings, private)
+    choice = incoming["Body"]
+    if not option_mode(choice) and not any(explicit_mode(choice, mode) for mode in ("CONTADO", "FINANCIADO")):
+        raise HTTPException(409, "siie_finance_explicit_choice_required")
+    tail = db.rows(c, "SELECT TOP(2) m.MessageId,m.Body,m.Direction,r.ActorKind,j.State FROM crm.Message m "
+                   "LEFT JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? "
+                   "AND r.IntegrationId=? AND r.IdentityId=? "
+                   "LEFT JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId "
+                   "AND j.IntegrationId=r.IntegrationId AND j.IdentityId=r.IdentityId "
+                   "WHERE m.ConversationId=? ORDER BY m.Sequence DESC",
+                   db.institution(settings), sender["channelAccountId"], sender["identity_id"], conversation)
+    if (len(tail) != 2 or tail[0]["Body"] != PLAN_QUOTE_RETRY or tail[0]["Direction"] != "outgoing"
+            or tail[0]["ActorKind"] != "bot" or tail[0]["State"] not in ACCEPTED
+            or db.uid(str(tail[1]["MessageId"])) != db.uid(str(incoming["MessageId"]))):
+        raise HTTPException(409, "siie_automation_delivery_review")
+    message = db.uid(str(incoming["MessageId"]))
+    schedule(c, settings, account, {"IdentityId": sender["identity_id"], "ConversationId": conversation},
+             message, operation_id=stable("resume-choice", grants[0], message), input_kind="siie_resume_choice",
+             finance_notice=db.uid(str(tail[0]["MessageId"])))
+    db.audit(c, settings, actor, "siie.automation.plan_choice_resumed", conversation)
+    return {"queued": True}
+
+
 def resume_verification(c, settings, body, actor):
     """Resume one waiting job with a new challenge along its authenticated route."""
     from app.institutional.siie_agent import granted_flows
@@ -1542,3 +1585,9 @@ def install(app, settings):
                 raise HTTPException(409, "siie_automation_delivery_review")
             db.audit(c, settings, actor["UserId"], "siie.automation.document_resumed", sender["conversationId"])
         return {"queued": True}
+
+    @app.post(prefix + "/resume-plan-choice")
+    def resume_choice(body: ResumePlanChoice):
+        with transaction(settings, True, permission="crm.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "crm.write")
+            return resume_plan_choice(c, settings, body, actor["UserId"])

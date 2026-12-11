@@ -352,6 +352,7 @@ LEGACY_PDF_QUESTION = (
     "¿Confirmas que quieres el PDF del volante de la primera cuota de tu plan?"
 )
 PDF_QUESTION = "¿Confirmas que quieres recibir el PDF de tu volante?"
+PLAN_QUOTE_RETRY = "Primero debemos confirmar que recibiste las opciones vigentes de esta inscripción. ¿Quieres que las consultemos?"
 
 
 def assignment_question(mode):
@@ -485,15 +486,34 @@ class AgentFinance(finance.Finance):
                 return False
             if option and option not in output.get("numbered_modes", []):
                 return False
-            row = db.one(c, "SELECT j.State FROM crm_channels2.SendJob j JOIN crm.Message quoted ON quoted.MessageId=j.MessageId "
-                         "JOIN crm.Message incoming ON incoming.MessageId=? WHERE j.InstitutionId=? AND j.QueueId=? "
+            row = db.one(c, "SELECT j.State,quoted.Sequence AS QuoteSequence,incoming.Sequence AS ChoiceSequence,"
+                         "incoming.Body AS ChoiceBody FROM crm_channels2.SendJob j JOIN crm.Message quoted ON quoted.MessageId=j.MessageId "
+                         "JOIN crm.Message incoming ON incoming.MessageId=? AND incoming.ConversationId=quoted.ConversationId "
+                         "WHERE j.InstitutionId=? AND j.QueueId=? "
                          "AND j.IntegrationId=? AND j.IdentityId=? AND quoted.Sequence<incoming.Sequence "
-                         "AND incoming.CreatedAt<=DATEADD(minute,30,quoted.CreatedAt) "
-                         "AND NOT EXISTS(SELECT 1 FROM crm.Message other WHERE other.ConversationId=incoming.ConversationId "
-                         "AND other.Sequence>quoted.Sequence AND other.Sequence<incoming.Sequence)",
+                         "AND incoming.CreatedAt<=DATEADD(minute,30,quoted.CreatedAt)",
                          self.data["incoming"], db.institution(self.settings), output["queue"],
                          self.data["integration"], self.data["identity"])
-            return bool(row and row["State"] in {"accepted", "sent", "delivered", "read"})
+            if not row or row["State"] not in {"accepted", "sent", "delivered", "read"}:
+                return False
+            advertised = output.get("numbered_modes", [])
+            mode = option or next((v for v in advertised if explicit_mode(row["ChoiceBody"], v)), None)
+            if mode not in advertised or not (option_mode(row["ChoiceBody"]) == mode or explicit_mode(row["ChoiceBody"], mode)):
+                return False
+            between = db.rows(c, "SELECT TOP(9) m.Body,m.Direction,r.ActorKind,x.MessageId AS LiveMessage "
+                              "FROM crm.Message m LEFT JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+                              "AND r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+                              "LEFT JOIN crm_channels2.ExternalMessage x ON x.MessageId=m.MessageId "
+                              "AND x.InstitutionId=r.InstitutionId AND x.IntegrationId=r.IntegrationId "
+                              "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
+                              "WHERE m.ConversationId=? AND m.Sequence>? AND m.Sequence<? ORDER BY m.Sequence",
+                              db.institution(self.settings), self.data["integration"], self.data["identity"],
+                              self.data["conversation"], row["QuoteSequence"], row["ChoiceSequence"])
+            return len(between) <= 8 and all(
+                v["Direction"] == "incoming" and v["ActorKind"] == "external" and v["LiveMessage"]
+                and (option_mode(v["Body"]) == mode or explicit_mode(v["Body"], mode))
+                for v in between
+            )
 
     def pdf_confirmation(self, incoming):
         if not affirmative(incoming):
@@ -597,7 +617,7 @@ def invoke(service, action, incoming):
         if numbered and (not automatic_pdf or not accepted(option=mode)):
             return {"text": "Necesito confirmar tus opciones vigentes antes de interpretar ese número. ¿Prefieres contado o financiado?"}
         if automatic_pdf and not numbered and not accepted():
-            return {"text": "Primero debemos confirmar que recibiste las opciones vigentes de esta inscripción. ¿Quieres que las consultemos?"}
+            return {"text": PLAN_QUOTE_RETRY}
         assigned = work.get("assignment")
         if document_mode and not assigned and service.confirmed_assignment(identity) is not None:
             return {"text": "Tu inscripción ya tiene un plan asignado en SIIE. ¿Quieres el volante de la cuota pendiente?"}

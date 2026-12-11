@@ -52,8 +52,9 @@ def lookup(service, environment, declaration, *, offers=None):
     if len(result) != 1:
         raise HTTPException(409, "siie_document_lookup_review")
     ids = {key: result[0][key] for key in source.IDS}
-    registered = service.request("registration", ids, environment)["data"]
-    if registered["documento"] != evidence["documento"] or not preicfes(registered.get("programName", "")):
+    registered = service.request("registration", {"idInscripcion": ids["idInscripcion"]}, environment)["data"]
+    if (any(registered.get(key) != ids[key] for key in source.IDS)
+            or registered["documento"] != evidence["documento"] or not preicfes(registered.get("programName", ""))):
         raise HTTPException(409, "siie_finance_registration_mismatch")
     return ids, registered
 
