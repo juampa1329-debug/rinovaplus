@@ -184,7 +184,12 @@ def context(
         + (" " + " ".join(dict.fromkeys(p["name"] for p in related["programs"]))
            if related and not program and not commercial_interest else "")
     )
-    catalog = Catalog(settings).read_context(c, retrieval, program)
+    comparison = not public and commercial_interest.get("status") == "multiple_program_inquiry"
+    queried_program_ids = tuple(p["program_id"] for p in commercial_interest["candidates"][:6]) if comparison else ()
+    specialists = (selection or {}).get("commercial_specialists", {}) if comparison else {}
+    catalog = Catalog(settings).read_context(
+        c, retrieval, program, **({"queried_program_ids": queried_program_ids} if comparison else {})
+    )
     capabilities = config.get("capabilities", ["program.read", "sources.read"])
     memories = config.get("memories", ["knowledge", "vertical", "collective"])
     material = project_facts(catalog["material"], skill_policy) if "program.read" in capabilities else {}
@@ -196,17 +201,25 @@ def context(
                     program,
                     *[
                         v["program_id"]
-                        for v in material.get("queried_programs", [])[:3]
+                        for v in material.get("queried_programs", [])[:(6 if comparison else 3)]
                     ],
                 ]
             )
         )
         for scope_program in scopes:
-            for value in search(
-                c, settings, retrieval, scope_program, stage, config.get("document_ids")
-            ):
+            specialist = specialists.get(scope_program)
+            allowed = specialist["document_ids"] if specialist else config.get("document_ids")
+            found = search(c, settings, retrieval, scope_program, stage, allowed)
+            # Reserve space for each requested program before adding any
+            # additional citations from the coordinating guide.
+            if comparison:
+                found = found[:2] if scope_program is None else found[:1]
+            for value in found:
                 if not any(v["id"] == value["id"] for v in documents):
-                    documents.append(value)
+                    documents.append(
+                        {**value, "program_id": scope_program, "agent_id": specialist["agent_id"]}
+                        if specialist else value
+                    )
         documents = documents[:8]
     memory = effective(
         c,
@@ -279,6 +292,12 @@ def context(
     system += style_instructions(config)
     if material.get("price_verification"):
         system += PRICE_VERIFICATION_RULES
+    if comparison:
+        system += (
+            "\nResponde por separado sobre cada programa consultado, en el mismo mensaje. "
+            "Usa los valores, jornadas y fuentes del programa correspondiente. "
+            "Si un dato requiere confirmación, identifica el programa y responde lo demás con los datos verificados."
+        )
     from app.institutional import institution_contacts
     system += institution_contacts.POLICY
     if reply_turn and not public:

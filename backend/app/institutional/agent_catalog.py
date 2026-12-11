@@ -193,7 +193,7 @@ class Catalog:
             "authority": "declared_CRM_catalog_not_verified_SIIE",
         }
 
-    def read_context(self, c, question, program_id=None, semester=None):
+    def read_context(self, c, question, program_id=None, semester=None, *, queried_program_ids=()):
         from app.modules.agents.skill_policy import for_turn, project_facts
         skill_policy = getattr(c, "agent_turn_policy", None) or for_turn(question)
         catalog = self.programs(c, 0, 300)
@@ -205,8 +205,13 @@ class Catalog:
             int(v["Section"].removeprefix("program-commercial-")): json.loads(v["Document"])
             for v in profiles if v["Section"].removeprefix("program-commercial-").isdigit()
         }
+        if queried_program_ids:
+            by_id = {item["program_id"]: item for item in catalog["items"]}
+            relevant = [by_id[pid] for pid in queried_program_ids if pid in by_id]
+        else:
+            relevant = relevant_programs(catalog["items"], commercial_profiles, question)
         informational = []
-        for value in relevant_programs(catalog["items"], commercial_profiles, question):
+        for value in relevant:
             if getattr(self.settings, "postgres_deployment", False) and value["authority"] == "synthetic_demo":
                 continue
             informational.append({**value, "commercial": agent_facts(commercial_profiles.get(value["program_id"]))})

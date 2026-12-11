@@ -144,6 +144,74 @@ def test_payment_rules_reach_general_and_specialists_without_inventing_bank_deta
     assert "no multipliques" in PAYMENT_POLICY and "PRE-ICFES" in PAYMENT_POLICY
 
 
+@pytest.mark.parametrize("tourism_available", [True, False])
+def test_comparison_combines_exact_program_facts_and_available_specialist_sources(monkeypatch, tourism_available):
+    from app.institutional import sales_context, masterclass_interests, broadcast_conversation, sales_referrals, conversation_scope
+    from app.institutional import institution_contacts, sales_contact
+    from app.modules.ai.infrastructure.providers import AiError
+
+    programs = [{"program_id": 7, "name": "Inglés", "schedule": "Diurna"},
+                {"program_id": 8, "name": "Turismo", "schedule": "Diurna"}]
+    question = "¿Cuánto cuestan Inglés y Turismo?"
+    messages = [{"Direction": "incoming", "Body": question, "Sequence": 4, "MessageId": "query"}]
+    monkeypatch.setattr(sales_context, "catalog_data", lambda *_: (programs, {}))
+    monkeypatch.setattr(sales_context, "history", lambda *_: messages)
+    monkeypatch.setattr(masterclass_interests, "orientation", lambda *_: None)
+    monkeypatch.setattr(broadcast_conversation, "origin", lambda *_: None)
+    monkeypatch.setattr(sales_referrals, "origin", lambda *_: None)
+    monkeypatch.setattr(institution_contacts, "directory", lambda *_: {"items": []})
+    monkeypatch.setattr(sales_contact, "personalization", lambda *_: None)
+    monkeypatch.setattr(conversation_scope, "configure", lambda c, _: setattr(c, "context_cutoff", lambda _: 0))
+
+    def resolver(agents, stages, assignment, scope, channel):
+        assert assignment["mode"] == "automatic" and channel == "whatsapp"
+        pid = scope["program_id"] if scope else None
+        if pid == 8 and not tourism_available:
+            raise AiError("agents_parent_or_agent_unavailable", 409)
+        return {
+            "agent_id": pid or "guide", "binding": str(pid),
+            "configuration": {"document_ids": [pid] if pid else [],
+                              "capabilities": ["program.read", "sources.read"],
+                              "memories": ["knowledge"]},
+        }
+
+    monkeypatch.setattr(sales_context, "resolve", resolver)
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    monkeypatch.setattr(replies, "rows", lambda *_: messages)
+    seen = []
+
+    def search(cursor, settings, query, scope, stage, allowed):
+        seen.append((scope, allowed))
+        return [{"id": f"source-{scope}", "title": f"Ficha {scope}"}] if allowed else []
+
+    prices = {7: 1_250_000, 8: 1_450_000}
+
+    def retrieve(cursor, query, program, *, queried_program_ids):
+        assert program is None
+        assert queried_program_ids == (7, 8)
+        return {"material": {"queried_programs": [
+            {**p, "commercial": {"price_cop": prices[p["program_id"]]}} for p in programs
+        ]}}
+
+    monkeypatch.setattr(replies, "search", search)
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=retrieve))
+    c = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchval=lambda: 4))
+    settings = SimpleNamespace()
+    sales_context.configure(c, settings)
+    guide = {"level": "guide", "state": "active", "enabled": True, "configuration": {"sales_routing_enabled": True}}
+    selected = c.agent_commercial_resolution({"guide": guide}, {}, {"mode": "automatic"}, "whatsapp", "own")
+    assert selected["agent_id"] == "guide" and not selected["commercial_interest"]["academic_confirmation"]
+
+    reply = replies.context(c, settings, question, conversation="own", selection=selected)
+    payload = json.loads(reply["query"])
+    assert {p["program_id"]: p["commercial"]["price_cop"] for p in payload["catalogo"]["queried_programs"]} == prices
+    assert seen == [(None, []), (7, [7]), (8, [8] if tourism_available else [])]
+    assert [(v["program_id"], v["agent_id"]) for v in payload["fuentes_revisadas"]] == (
+        [(7, 7), (8, 8)] if tourism_available else [(7, 7)]
+    )
+
+
 def test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre():
     from app.institutional.cbn_profile import SCHEDULE_PRACTICE_POLICY, facts_for
     from app.modules.agents.conversation_style import instructions

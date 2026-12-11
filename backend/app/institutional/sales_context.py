@@ -12,6 +12,12 @@ from app.modules.ai.infrastructure.providers import AiError
 STOP = set("a al de del el la los las y en un una para por programa programas tecnico tecnica laboral auxiliar quiero interesa informacion saber conocer estudiar curso me mi mis yo tu tus se es si no lo le les nos sobre como que ofrecen tienen cbn corporacion bolivariana norte primer".split())
 STOP.update({"proceso", "procesos", "avanzar", "avance", "opcion", "opciones", "formas", "medios", "pago", "pagos"})
 
+UNAVAILABLE_SPECIALIST = {
+    "agents_owner_unavailable_or_ambiguous",
+    "agents_parent_or_agent_unavailable",
+    "agents_channel_not_allowed",
+}
+
 
 def routing_label(value):
     return re.sub(r"\bpre[\s-]*icfes\b", "preicfes", normalized(value))
@@ -216,15 +222,35 @@ def configure(c, settings):
             try:
                 value = resolve(agents, stages, assignment, {"program_id": detected["program_id"], "stage_id": None}, channel)
             except AiError as error:
-                if error.code not in {"agents_owner_unavailable_or_ambiguous", "agents_parent_or_agent_unavailable", "agents_channel_not_allowed"}:
+                if error.code not in UNAVAILABLE_SPECIALIST:
                     raise
                 value = resolve(agents, stages, assignment, None, channel)
                 detected = {**detected, "specialist_unavailable": True}
+        specialists = {}
+        if detected and detected["status"] == "multiple_program_inquiry":
+            for candidate in detected["candidates"][:6]:
+                program_id = candidate["program_id"]
+                try:
+                    specialist = resolve(agents, stages, assignment, {"program_id": program_id, "stage_id": None}, channel)
+                except AiError:
+                    # A specialist can't block the other programs' catalogue facts.
+                    continue
+                config = specialist["configuration"]
+                if "sources.read" in config["capabilities"] and "knowledge" in config["memories"]:
+                    specialists[program_id] = {
+                        "agent_id": specialist["agent_id"],
+                        "binding": specialist["binding"],
+                        "document_ids": config["document_ids"],
+                    }
+            value["commercial_specialists"] = specialists
         value["commercial_interest"] = detected
         value["ad_referral"] = referral
         value["campaign_reply"] = campaign
         value["masterclass_orientation"] = suggested
-        value["binding"] = digest([value["binding"], detected, referral, campaign, suggested, seq])
+        binding = [value["binding"], detected, referral, campaign, suggested, seq]
+        if specialists:
+            binding.append(specialists)
+        value["binding"] = digest(binding)
         value["reason"] = "commercial_interest" if detected and detected.get("program_id") and not detected.get("specialist_unavailable") else "commercial_clarification"
         return value
 
