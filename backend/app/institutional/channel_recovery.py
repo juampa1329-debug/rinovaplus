@@ -162,6 +162,55 @@ class Recoveries:
                 ],
             }
 
+    def failed_chats(self, authority, identity, cursor=None):
+        from app.institutional.contact_lifecycle import ACTIVE
+        from app.institutional.settings import setting
+
+        with transaction(self.settings, anonymous=True) as c:
+            authorize(c, self.settings, authority, "settings.channels.read")
+            authorize(c, self.settings, authority, "inbox.read")
+            if not setting(c, self.settings, "modules")["document"]["enabled"].get("inbox", False):
+                raise HTTPException(403, "module_disabled")
+            item = account(c, self.settings, identity)
+            if item["Channel"] != "whatsapp":
+                raise HTTPException(422, "whatsapp_channel_required")
+
+            boundary = (
+                "JOIN crm_channels2.SendJob anchor ON anchor.InstitutionId=page.InstitutionId "
+                "AND anchor.IntegrationId=page.IntegrationId AND anchor.QueueId=? "
+                "AND (page.CreatedAt>anchor.CreatedAt OR "
+                "(page.CreatedAt=anchor.CreatedAt AND page.QueueId>anchor.QueueId)) "
+            ) if cursor is not None else ""
+            values = rows(c,
+                "SELECT TOP(26) page.QueueId,page.ConversationId,page.Name,page.LastErrorCode,"
+                "page.CreatedAt,page.LastIncomingAt FROM ("
+                "SELECT q.InstitutionId,q.IntegrationId,q.QueueId,m.ConversationId,p.Name,"
+                "q.LastErrorCode,q.CreatedAt,i.LastIncomingAt,"
+                "ROW_NUMBER() OVER(PARTITION BY m.ConversationId ORDER BY q.CreatedAt DESC,q.QueueId DESC) AS FailureRank "
+                "FROM crm_channels2.SendJob q JOIN crm.Message m ON m.MessageId=q.MessageId "
+                "JOIN crm.Conversation v ON v.ConversationId=m.ConversationId "
+                "JOIN crm.Contact p ON p.ContactId=v.ContactId "
+                "JOIN crm_channels2.ExternalIdentity i ON i.InstitutionId=q.InstitutionId "
+                "AND i.IntegrationId=q.IntegrationId AND i.IdentityId=q.IdentityId "
+                "AND i.ConversationId=v.ConversationId AND i.ContactId=v.ContactId "
+                "WHERE q.InstitutionId=? AND q.IntegrationId=? AND q.Kind='chat' "
+                "AND q.State='failed' AND q.Attempts>0 AND m.Direction='outgoing' "
+                "AND v.State<>'closed' AND " + ACTIVE + ") page "
+                + boundary + "WHERE page.FailureRank=1 ORDER BY page.CreatedAt,page.QueueId",
+                institution(self.settings), item["IntegrationId"],
+                *((uid(cursor),) if cursor is not None else ()),
+            )
+            return {
+                "items": [{
+                    "conversation_id": uid(str(value["ConversationId"])),
+                    "name": value["Name"],
+                    "code": value["LastErrorCode"],
+                    "created_at": utc(value["CreatedAt"]),
+                    "last_incoming_at": utc(value["LastIncomingAt"]),
+                } for value in values[:25]],
+                "next_cursor": uid(str(values[24]["QueueId"])) if len(values) > 25 else None,
+            }
+
     def apply(self, authority, identity, body):
         with transaction(self.settings, True, anonymous=True) as c:
             actor = authorize(
@@ -428,6 +477,10 @@ def install(app, settings):
     @app.get("/api/institution/channels/{identity}/history")
     def history(request: Request, identity: str):
         return service.read(request.state.authority, identity)
+
+    @app.get("/api/institution/channels/{identity}/failed-chats")
+    def failed_chats(request: Request, identity: str, cursor: str | None = None):
+        return service.failed_chats(request.state.authority, identity, cursor)
 
     @app.post("/api/institution/channels/{identity}/recover")
     def recover(request: Request, identity: str, body: Recovery):
