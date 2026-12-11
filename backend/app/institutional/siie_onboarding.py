@@ -54,6 +54,8 @@ REVIEW_CODES = frozenset({
     "siie_finance_configuration_required", "siie_environment_changed",
     "contact_opted_out", "account_paused_or_unverified", "siie_automation_paused",
     "siie_case_plan_mismatch", "siie_case_permission_required",
+    "siie_document_lookup_not_found", "siie_document_lookup_review",
+    "siie_credential_invalid",
 })
 
 
@@ -198,8 +200,8 @@ def hint(c, settings, result, data):
     except HTTPException:
         return result
     result["siie_preparation_pending"] = True
-    text = ("\nPREPARACIÓN PRE-ICFES EN CURSO: ya llegó un evento y el backend verifica el vínculo. "
-            "No vuelvas a enviar el formulario de inscripción ni afirmes que el vínculo está confirmado. "
+    text = ("\nPREPARACIÓN PRE-ICFES EN CURSO: el backend está verificando la inscripción. "
+            "No vuelvas a enviar el formulario ni afirmes que la inscripción está verificada. "
             "Si espera identidad, explica que debe responder a la pregunta de verificación enviada por el sistema; "
             "no extraigas ni repitas su documento. El backend continuará con las opciones de pago.")
     result["system"] += text
@@ -405,6 +407,10 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
         return False
     if incoming["Body"] != body:
         return False
+    if (document_mode and (declared or declared_type) and saved["private"].get("initial_vouchers")
+            and finance.source.application_token()
+            and start_document_job(c, settings, sender, environment, saved, required_message=db.uid(message))):
+        return True
     document_message, type_message, typed = db.uid(message), None, None
     if document_mode and (declared or declared_type):
         typed = identity_input(body)
@@ -502,6 +508,10 @@ def proof_valid(c, settings, private):
     proof = private.get("proof")
     if not proof:
         return False
+    if private.get("application_access"):
+        candidate = next(document_declarations(recent_declarations(c, settings, private["sender"])), None)
+        return bool(candidate and candidate[0] == private["declaration"]
+                    and proof == document_proof(settings, candidate[0], None, private["sender"], *candidate[1:]))
     event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
     sender = private["sender"]
     row = db.one(c, "SELECT m.Body,m.Sequence FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
@@ -548,6 +558,45 @@ def recent_declarations(c, settings, sender):
         "ORDER BY m.Sequence DESC",
         db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
     )
+
+
+def start_document_job(c, settings, sender, environment, saved, *, required_message=None, offers=None):
+    from app.institutional.siie_agent import granted_flows, next_voucher_request, pdf_request
+
+    if granted_flows(c, settings, sender["conversationId"]):
+        return False
+    notes = recent_declarations(c, settings, sender)
+    candidate = next(document_declarations(notes), None)
+    if not candidate:
+        return False
+    declaration, number_message, type_message = candidate
+    if required_message and required_message not in (number_message, type_message):
+        return False
+    request = next((row for row in notes[:16] if pdf_request(row["Body"]) or next_voucher_request(row["Body"])), None)
+    if offers is None:
+        history = db.rows(c, "SELECT TOP(16) Direction,Body FROM crm.Message WHERE ConversationId=? "
+                          "AND CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) ORDER BY Sequence DESC",
+                          sender["conversationId"])
+        # A bare number in an ordinary conversation is not a financial request.
+        if not any(preicfes(row["Body"]) and "VOLANTE" in normalized(row["Body"])
+                   for row in history):
+            return False
+    identity = stable("document-voucher", db.institution(settings), environment["fingerprint"],
+                      sender["conversationId"], number_message, type_message or "")
+    if records.get(c, settings, "so", identity):
+        return False
+    records.put(c, settings, "so", identity, {
+        "state": "pending", "environment_fingerprint": environment["fingerprint"],
+        "conversation": sender["conversationId"],
+    }, {
+        "environment": environment, "application_access": True, "event_id": None,
+        "policy_revision": saved["revision"], "initial_vouchers": True,
+        "declaration": declaration, "sender": sender, "outputs": {}, "attempts": 0,
+        "proof": document_proof(settings, declaration, None, sender, number_message, type_message),
+        **({"voucher_request": db.uid(str(request["MessageId"]))} if request else {}),
+        **({"lookup_offers": offers} if offers else {}),
+    })
+    return True
 
 
 def recover_pending_proof(c, settings, private):
@@ -616,6 +665,12 @@ def capture(c, settings, item, linked, message):
                      prompt["queue"] if prompt else None, item["IntegrationId"], linked["IdentityId"])
     if not accepted or accepted["State"] not in ACCEPTED or control["Epoch"] != prompt["epoch"]:
         return False
+    if (private.get("initial_vouchers") and not private.get("case_review")
+            and value["metadata"]["state"] == "identity_requested"
+            and finance.source.document_identity_enabled(environment) and finance.source.application_token()
+            and start_document_job(c, settings, private["sender"], environment, saved, required_message=db.uid(message))):
+        records.put(c, settings, "so", identity, {**value["metadata"], "state": "completed"}, private, value)
+        return True
     pending = private.get("pending_number")
     if not document and pending:
         declared_type = type_input(incoming["Body"])
@@ -852,7 +907,11 @@ class Worker:
             db.audit(c, self.settings, None, "siie.automation.review", self.identity)
         try:
             if notify_sender:
-                self.notify("review", "Tu trámite de PRE-ICFES está en revisión. Admisiones debe confirmar el estado antes de continuar con el volante.", "review_required")
+                message = {
+                    "siie_document_lookup_not_found": "No encontré una inscripción de PRE-ICFES con ese documento. Revisa el tipo y número que usaste en el formulario y vuelve a enviarlos por este chat.",
+                    "siie_document_lookup_review": "SIIE encontró más de una posible inscripción para ese documento. Podemos revisar a qué grupo corresponde tu solicitud antes de enviar el volante.",
+                }.get(code, "Tu trámite de PRE-ICFES está en revisión. Admisiones debe confirmar el estado antes de continuar con el volante.")
+                self.notify("review", message, "review_required")
                 return
         except HTTPException:
             pass  # Human, opt-out, revoked policy, unavailable account or busy queue: no send.
@@ -932,6 +991,12 @@ class Worker:
             self.update({"replans": private.get("replans", 0) + 1})
         with self.tx() as c:
             private = self.active(c)["private"]
+            direct = private.get("application_access")
+        if direct:
+            self.advance_document(private)
+            return
+        with self.tx() as c:
+            private = self.active(c)["private"]
             event, sender = (recovery_receiver(c, self.settings, private) if private.get("recovery")
                              else receiver(c, self.settings, private["event_id"]))
             if private.get("sender") and private["sender"] != sender:
@@ -997,6 +1062,44 @@ class Worker:
             work = service.read(work["id"])
         if work.get("binding_expired"):
             raise HTTPException(409, "siie_finance_expired")
+        self.offer_plans(service, work, private, event["documento"])
+
+    def advance_document(self, private):
+        from app.institutional.siie_document_voucher import lookup, save_alternate_phone
+        from app.institutional.siie_agent import granted_flows
+        from app.institutional.siie_classification import mark
+
+        service = PreparationFinance(self)
+        environment, sender = private["environment"], private["sender"]
+        identity = stable(self.identity, "document-finance")
+        if not private.get("flow_id"):
+            ids, registered = lookup(service, environment, private["declaration"], offers=private.get("lookup_offers"))
+            with self.tx(True) as c:
+                service.actor(c)
+                current = self.active(c)
+                if granted_flows(c, self.settings, sender["conversationId"]):
+                    raise HTTPException(409, "siie_agent_registration_ambiguous")
+                records.put(c, self.settings, "sf", identity, {
+                    "state": "registration_confirmed", "environment_fingerprint": environment["fingerprint"],
+                    "base_url": environment["base_url"],
+                }, {
+                    "environment": environment, "ids": ids, "application_access": True, "event_id": None,
+                    "sender": sender, "registration": registered, "scoped_job": self.identity,
+                })
+                records.put(c, self.settings, "so", self.identity, current["metadata"],
+                            {**current["private"], "flow_id": identity}, current)
+                contact = sender["contact_id"]
+                mark(c, self.settings, contact, True, None)
+                save_identification(c, self.settings, contact, private, registered)
+                save_alternate_phone(c, contact, sender["waId"], registered["celular"])
+                c.execute("UPDATE crm.Contact SET Type='Inscrito' WHERE ContactId=?", contact)
+                c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
+                db.audit(c, self.settings, None, "siie.automation.document_verified", self.identity)
+        work = service.read(identity)
+        self.offer_plans(service, work, private, private["declaration"]["number"])
+
+    def offer_plans(self, service, work, private, document_number):
+        sender = private["sender"]
         native_assignment = (service.confirmed_assignment(work["id"]) if
                              finance.source.document_identity_enabled(private["environment"]) else None)
         if not work.get("assignment") and native_assignment is None:
@@ -1021,9 +1124,21 @@ class Worker:
                         {**value["private"], "agent_permission": grant,
                          **({"provider_assignment_id": native_assignment} if native_assignment is not None else {})}, value)
             db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
+            if private.get("application_access") and private.get("voucher_request") and native_assignment:
+                from app.institutional.whatsapp_gemini import schedule
+
+                item, _, incoming = chat(c, self.settings, sender)
+                message = db.uid(str(incoming["MessageId"]))
+                proof = current["private"]["proof"]
+                if message in {proof["message"], proof.get("type_message"), private["voucher_request"]}:
+                    schedule(c, self.settings, item,
+                             {"IdentityId": sender["identity_id"], "ConversationId": sender["conversationId"]},
+                             message, operation_id=stable(self.identity, "send-voucher"), input_kind="siie_verified_document")
+                    self.save(c, "completed")
+                    return
         body = "✅ Tu inscripción de PRE-ICFES está verificada."
         if private.get("proof", {}).get("document_type"):
-            body += "\n🪪 Documento terminado en " + event["documento"][-4:] + "."
+            body += "\n🪪 Documento terminado en " + document_number[-4:] + "."
         numbered_modes = None
         if work.get("assignment") or native_assignment is not None:
             body += "\n\n📄 Tu plan ya está asignado. Puedes pedirme tu volante cuando lo necesites."
@@ -1034,7 +1149,7 @@ class Worker:
             from app.institutional.siie_agent import payment_options_message
             body += "\n" + payment_options_message(options, numbered=True)
             numbered_modes = [v["mode"] for v in options]
-        if test:
+        if environment_name(private["environment"]) == "test":
             body = "🧪 SIIE Test: no debes realizar pagos.\n" + body
         self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
 
@@ -1341,6 +1456,9 @@ def install(app, settings):
             return {"environment": environment, "revision": value["revision"] if value else 0,
                     "enabled": bool(value and value["private"].get("enabled")),
                     "document_identity_enabled": finance.source.document_identity_enabled(environment),
+                    "application_vouchers_enabled": bool(finance.source.application_token()
+                        and value and value["private"].get("enabled") and value["private"].get("initial_vouchers")
+                        and finance.source.document_identity_enabled(environment)),
                     "initial_vouchers": bool(value and value["private"].get("initial_vouchers")), "version": VERSION}
 
     @app.post(prefix + "/policy")
@@ -1407,3 +1525,20 @@ def install(app, settings):
     @app.post(prefix + "/document-lookup")
     def document_lookup(body: finance.DocumentLookup):
         return finance.Finance(settings).lookup_from_chat(body)
+
+    @app.post(prefix + "/resume-document")
+    def resume_document(body: finance.DocumentLookup):
+        environment = environments.require(body.environment).document()
+        if not finance.source.application_token() or not finance.source.document_identity_enabled(environment):
+            raise HTTPException(409, "siie_finance_configuration_required")
+        with transaction(settings, True, permission="crm.write") as c:
+            actor = authorize(c, settings, request_authority.get(), "crm.write")
+            saved = require_policy(c, settings, environment)
+            if not saved["private"].get("initial_vouchers"):
+                raise HTTPException(409, "siie_automation_policy_disabled")
+            sender = finance.sender(c, settings, db.uid(body.conversation_id))
+            chat(c, settings, sender)
+            if not start_document_job(c, settings, sender, environment, saved, offers=[[body.id_oferta, body.id_periodo]]):
+                raise HTTPException(409, "siie_automation_delivery_review")
+            db.audit(c, settings, actor["UserId"], "siie.automation.document_resumed", sender["conversationId"])
+        return {"queued": True}

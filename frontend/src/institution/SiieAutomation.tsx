@@ -9,6 +9,7 @@ type Policy = {
   enabled: boolean;
   initial_vouchers?: boolean;
   document_identity_enabled?: boolean;
+  application_vouchers_enabled?: boolean;
 };
 type Job = { id: string; state: string; event_id?: string; code?: string };
 type DocumentLookup = {
@@ -145,11 +146,31 @@ export function SiieAutomation({
                 {lookupResult.items.map((item, index) => (
                   <li key={`${item.type}-${index}`}>
                     {item.type} · {item.state === "found"
-                      ? `Inscripción ${item.idInscripcion} · ${item.event_id ? "Evento " + item.event_id : "Solicitar a SIIE el evento original"}`
+                      ? `Inscripción ${item.idInscripcion} · ${policy.application_vouchers_enabled ? "Verificada por documento" : item.event_id ? "Evento " + item.event_id : "La ruta de vínculo requiere el evento original"}`
                       : item.state === "review" ? "Requiere revisión" : "Sin coincidencia"}
                   </li>
                 ))}
               </ul>
+              {policy.application_vouchers_enabled &&
+                !lookupResult.requires_review &&
+                lookupResult.items.filter((item) => item.state === "found").length === 1 && (
+                  <Button
+                    variant="secondary"
+                    disabled={task.busy}
+                    onClick={() => void task.run(async () => {
+                      await call(`${prefix}/resume-document`, "POST", {
+                        environment,
+                        conversation_id: conversation.trim(),
+                        id_oferta: Number(offer),
+                        id_periodo: Number(period),
+                      });
+                      setLookup(null);
+                      await refresh();
+                    })}
+                  >
+                    Continuar por documento desde este chat
+                  </Button>
+                )}
             </div>
           )}
         </details>

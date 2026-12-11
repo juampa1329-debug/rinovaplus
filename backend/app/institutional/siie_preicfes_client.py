@@ -49,6 +49,18 @@ def document_identity_enabled(environment):
     return environment.get("base_url") in {url.strip() for url in urls if url.strip()}
 
 
+def application_token():
+    configured = os.getenv("SIIE_PREICFES_APPLICATION_TOKEN")
+    token = configured.strip() if configured is not None else siie_api.credential()[0]
+    return token if re.fullmatch(r"siie_app_[A-Za-z0-9_-]{24,256}", token) else ""
+
+
+def application_access(kind, values):
+    return kind not in {"registration", "binding", "document_lookup"} and not any(
+        key in values for key in CONTEXT[len(IDS):]
+    )
+
+
 def document_type_id(environment, document_type):
     from app.institutional import siie_catalogs
     from app.institutional.siie_identity import type_input
@@ -97,14 +109,14 @@ def existing_order_contract(data, payload):
     # orderId lookup may omit both echoes; any provided pair must match exactly.
     if any(key in data for key in context_fields):
         for key in context_fields:
-            require(data.get(key) == payload[key], "data." + key, "context_mismatch")
+            require(data.get(key) == payload.get(key), "data." + key, "context_mismatch")
     for key, expected in (("state", "issued"), ("currency", "COP")):
         require(data.get(key) == expected, "data." + key, "literal_mismatch")
     pdf = data.get("pdf")
     require(type(pdf) is dict, "data.pdf", "object_required")
     for key, expected in (("mime", "application/pdf"), ("endpoint", PDF_PATH), ("maximumBytes", MAX_PDF)):
         require(type(pdf.get(key)) is type(expected) and pdf[key] == expected, "data.pdf." + key, "literal_mismatch")
-    require(pdf.get("requiresBinding") is True, "data.pdf.requiresBinding", "true_required")
+    require(binding_descriptor(pdf, payload), "data.pdf.requiresBinding", "true_required")
     require(type(pdf.get("sizeBytes")) is int and 1 <= pdf["sizeBytes"] <= MAX_PDF, "data.pdf.sizeBytes", "size_out_of_range")
     require(type(pdf.get("sha256")) is str and HEX.fullmatch(pdf["sha256"]), "data.pdf.sha256", "hex64_required")
     require(pdf.get("version") == pdf["sha256"], "data.pdf.version", "hash_mismatch")
@@ -153,7 +165,7 @@ def future(value):
 def parameters(kind, values):
     if kind not in PATHS:
         raise HTTPException(404, "siie_finance_route_not_found")
-    required = set(IDS if kind == "registration" else CONTEXT)
+    required = set(IDS if kind == "registration" or application_access(kind, values) else CONTEXT)
     if kind == "binding":
         required = set(IDS) | {"waId", "eventId", "conversationId", "channelAccountId", "requestId"}
         if "tipoId" in values or "documento" in values:
@@ -175,6 +187,8 @@ def parameters(kind, values):
     if kind == "operation":
         required |= {"requestId", "operation"}
         if values.get("operation") == "Conversacion":
+            if application_access(kind, values):
+                raise HTTPException(422, "siie_finance_invalid_parameter")
             required.discard("bindingId")
     if set(values) != required:
         raise HTTPException(422, "siie_finance_invalid_parameter")
@@ -247,7 +261,7 @@ def validate(kind, data, payload):
             if data.get("currency") != "COP" or data.get("paymentConfirmed") is not False:
                 raise ValueError()
             datetime.fromisoformat(data["expiresAtUtc"].replace("Z", "+00:00"))
-            descriptor(data["pdf"])
+            descriptor(data["pdf"], payload)
         elif state == "native_voucher_pending_adoption":
             positive(data["idVolante"])
             if data.get("orderId") is not None:
@@ -273,7 +287,7 @@ def validate(kind, data, payload):
                 or "paymentConfirmed" not in data
                 or (data["paymentConfirmed"] is not False and data["paymentConfirmed"] is not None)):
             raise ValueError()
-        if any(data.get(k) != payload[k] for k in ("conversationId", "channelAccountId")):
+        if any(data.get(k) != payload.get(k) for k in ("conversationId", "channelAccountId")):
             raise ValueError()
         plan = data["plan"]
         if any(plan.get(k) != payload[k] for k in ("planId", "mode", "quoteRevisionId")):
@@ -286,11 +300,11 @@ def validate(kind, data, payload):
                             and data.get("paymentConfirmed") is False)
         if (data.get("state") != "issued" and not is_expired_order) or data.get("currency") != "COP":
             raise ValueError()
-        if kind == "order" and any(data.get(k) != payload[k] for k in (
+        if kind == "order" and any(data.get(k) != payload.get(k) for k in (
             "assignmentId", "installmentId", "conversationId", "channelAccountId"
         )):
             raise ValueError()
-        descriptor(data["pdf"])
+        descriptor(data["pdf"], payload)
     elif kind == "payment":
         for field, valid, code in (
             ("state", type(data.get("state")) is str and data["state"] in {"pending", "partial", "paid", "requires_review"}, "literal_mismatch"),
@@ -322,9 +336,14 @@ def installments(values, *, native):
             seen.add(identity)
 
 
-def descriptor(data):
+def binding_descriptor(data, payload):
+    flag = data.get("requiresBinding")
+    return type(flag) is bool and (flag or payload is not None and "bindingId" not in payload)
+
+
+def descriptor(data, payload=None):
     if (not isinstance(data, dict) or data.get("mime") != "application/pdf" or
-            data.get("endpoint") != PDF_PATH or data.get("requiresBinding") is not True or
+            data.get("endpoint") != PDF_PATH or not binding_descriptor(data, payload) or
             data.get("maximumBytes") != MAX_PDF or type(data.get("sizeBytes")) is not int or
             not 1 <= data["sizeBytes"] <= MAX_PDF or not HEX.fullmatch(data.get("sha256", "")) or
             data.get("version") != data["sha256"]):
@@ -364,7 +383,7 @@ def request(kind, values, environment, *, pdf=None, transport=None):
     try:
         payload = parameters(kind, values)
         env = siie_environment.require(environment)
-        token, _ = siie_api.credential()
+        token = application_token() if application_access(kind, payload) else siie_api.credential()[0]
         if not 32 <= len(token) <= 8192 or any(not 33 <= ord(c) <= 126 for c in token):
             raise HTTPException(409, "siie_credential_invalid")
     except HTTPException as error:
@@ -414,7 +433,7 @@ def request(kind, values, environment, *, pdf=None, transport=None):
                         raise ValueError()
                 if pdf:
                     stage = "pdf"
-                    descriptor(pdf)
+                    descriptor(pdf, payload)
                     digest = hashlib.sha256(raw).hexdigest()
                     headers = response.headers
                     for field, expected, actual in (

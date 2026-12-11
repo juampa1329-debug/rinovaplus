@@ -446,6 +446,37 @@ def test_existing_pdf_never_reaches_browser_if_sender_changes_during_source_down
     assert p.store==before
 
 
+def test_application_key_fetches_existing_pdf_using_only_registration_and_order(monkeypatch, env):
+    import hashlib
+
+    key = "siie_app_" + "a" * 32
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", key)
+    ids = dict(zip(client.IDS, (111, 222, 333, 444), strict=True))
+    document = b"%PDF-1.7\n% fixture"
+    digest = hashlib.sha256(document).hexdigest()
+    pdf = {"mime": "application/pdf", "endpoint": client.PDF_PATH, "maximumBytes": client.MAX_PDF,
+           "sha256": digest, "version": digest, "sizeBytes": len(document), "requiresBinding": False}
+    order = str(uuid4())
+    calls = []
+
+    def remote(request):
+        calls.append(request.method)
+        assert request.headers["X-API-Key"] == key
+        assert dict(request.url.params) == {**{k: str(v) for k, v in ids.items()}, "orderId": order, "pdfVersion": digest}
+        return httpx.Response(200, content=document, headers={"Content-Type": "application/pdf",
+            "Content-Length": str(len(document)), "Content-Disposition": "attachment; filename=fixture.pdf",
+            "X-Content-SHA256": digest, "X-PDF-Version": digest})
+
+    assert client.request("pdf", {**ids, "orderId": order, "pdfVersion": digest}, env,
+                          pdf=pdf, transport=httpx.MockTransport(remote)) == document
+    assert calls == ["GET"]
+    monkeypatch.delenv("SIIE_PREICFES_APPLICATION_TOKEN")
+    with pytest.raises(HTTPException, match="siie_credential_invalid"):
+        client.request("pdf", {**ids, "orderId": order, "pdfVersion": digest}, env,
+                       pdf=pdf, transport=httpx.MockTransport(remote))
+    assert calls == ["GET"]
+
+
 def test_full_registration_binding_choice_assignment_order_and_verified_pdf(pilot):
     p=pilot;body,result=assigned(p)
     assert result['state']=='confirmed'

@@ -195,6 +195,79 @@ def test_document_policy_voucher_request_does_not_lookup_by_phone(recovery_case,
     assert not p.start()
 
 
+def test_application_document_recovery_works_without_receipt_or_form_phone(recovery_case, monkeypatch):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["initial_vouchers"] = True
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", "siie_app_" + "a" * 32)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: pytest.fail("No phone lookup"))
+    p.sender["waId"] = "573111111111"
+    p.incoming["Body"] = "Cédula de ciudadanía"
+    notes = [
+        p.incoming,
+        {"MessageId": str(uuid4()), "Body": "FIXTURE123"},
+        {"MessageId": str(uuid4()), "Body": "Envíame el volante de consignación de PRE-ICFES"},
+    ]
+    monkeypatch.setattr(intake.db, "rows", lambda *_: notes)
+    assert p.start()
+    assert not p.start()
+    job = next(v["private"] for k, v in p.values.items() if k[0] == "so")
+    assert job["application_access"] and job["event_id"] is None
+    assert job["voucher_request"] == notes[-1]["MessageId"]
+    assert intake.proof_valid(None, p.settings, job)
+    notes[0]["Body"] = "tarjeta de identidad"
+    assert not intake.proof_valid(None, p.settings, job)
+
+
+def test_document_worker_uses_verified_application_flow_and_preserves_form_phone(recovery_case, monkeypatch):
+    import json
+    from contextlib import nullcontext
+    from app.institutional import siie_classification, siie_document_voucher as direct
+
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    saved = p.values[("sp", intake.policy_id(p.environment))]
+    saved["private"]["initial_vouchers"] = True
+    identifier = p.incoming["MessageId"]
+    notes = [{"MessageId": identifier, "Body": "CC FIXTURE123"}]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: notes)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *_: bytes(32))
+    c = SimpleNamespace(execute=lambda *_: None)
+    p.sender["waId"] = "573111111111"
+    assert intake.start_document_job(c, p.settings, p.sender, p.environment, saved, offers=[[10, 11]])
+    identity = next(ref for kind, ref in p.values if kind == "so")
+    job = p.values[("so", identity)]
+    job["metadata"].update(state="running", lease="lease")
+
+    ids = dict(zip(intake.finance.source.IDS, (12, 13, 10, 11), strict=True))
+    registration = {**ids, "programName": "PRE-ICFES", "documento": "FIXTURE123", "celular": "3000000000"}
+    monkeypatch.setattr(direct, "lookup", lambda *_args, **_kwargs: (ids, registration))
+    crm = {"Phone": registration["celular"], "CustomValues": '{"city":"Santa Marta"}'}
+    def update(sql, *args):
+        if "SET CustomValues" in sql:
+            crm["CustomValues"] = args[0]
+    c.execute = update
+    monkeypatch.setattr(intake.db, "one", lambda *_: crm)
+    monkeypatch.setattr(intake.db, "audit", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(siie_classification, "phone_hash", lambda *_: "")
+    monkeypatch.setattr(siie_classification, "one", lambda *_: crm)
+    monkeypatch.setattr(siie_classification, "institution", lambda *_: "fixture")
+    monkeypatch.setattr(intake.PreparationFinance, "read", lambda _, identity: {"id": identity})
+    worker = intake.Worker(p.settings)
+    worker.identity, worker.lease, worker.tx = identity, "lease", lambda *_: nullcontext(c)
+    offered = []
+    worker.offer_plans = lambda _, work, private, number: offered.append((work, number))
+    worker.advance_document(job["private"])
+    flow = next(v["private"] for k, v in p.values.items() if k[0] == "sf")
+    assert flow["application_access"] and flow["event_id"] is None
+    assert intake.finance.payload(flow) == ids
+    assert offered[0][1] == "FIXTURE123"
+    assert crm["Phone"] == registration["celular"]
+    assert json.loads(crm["CustomValues"]) == {"city": "Santa Marta", "telefono_2": "+573111111111"}
+
+
 def test_split_declaration_in_the_same_chat_links_a_different_whatsapp(recovery_case, monkeypatch):
     p = recovery_case
     monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])

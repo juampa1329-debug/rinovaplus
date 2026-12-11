@@ -136,7 +136,11 @@ def snapshot(c, settings, data):
         ],
         "acciones": list(ACTIONS),
     }
-    return {"flow_id": ids[0], "revision": value["revision"], "public": public}
+    return {"flow_id": ids[0], "revision": value["revision"], "public": public,
+            **({"document_voucher_continuation": True} if (
+                data.get("input_kind") == "siie_verified_document"
+                and private.get("application_access") and private.get("provider_assignment_id")
+            ) else {})}
 
 
 def enrich(result, current):
@@ -286,7 +290,8 @@ def pdf_request(body):
         r"\s*¿?(?:por favor[,!]?\s+)?"
         r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito|"
         r"(?:me\s+)?(?:puedes|podrias|pueden|podrian)\s+(?:enviar|mandar|generar|compartir)(?:me)?)\s+"
-        r"(?:(?:el|mi|un)\s+)?(?:pdf(?:\s+de\s+(?:mi|el)|\s+del)?\s+volante(?:\s+de pago)?|volante(?:\s+de pago)?|pdf)"
+        r"(?:(?:el|mi|un)\s+)?(?:pdf(?:\s+de\s+(?:mi|el)|\s+del)?\s+volante|volante|pdf)"
+        r"(?:\s+de (?:pago|consignacion))?(?:\s+de pre[\s-]*icfes)?"
         r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[?!.\s]*", text))
 
 
@@ -330,6 +335,8 @@ def tool_input(c, data, incoming, action):
 def forced_action(current, original, interpreted, orientation=False):
     if not current or orientation:
         return None
+    if current.get("document_voucher_continuation"):
+        return "enviar_volante"
     if next_voucher_request(interpreted):
         return "enviar_siguiente_cuota"
     if pdf_request(interpreted):
@@ -632,7 +639,7 @@ def invoke(service, action, incoming):
         return {"text": assignment_question(mode)}
     if action != "enviar_volante":
         raise ValueError("invalid_siie_action")
-    if not re.search(
+    if not service.scope.get("document_voucher_continuation") and not re.search(
         r"\b(?:volante|comprobante|recibo|pdf)\b", incoming, re.I
     ) and not (getattr(service, "pdf_confirmation", lambda _incoming: False)(incoming)):
         return {"text": PDF_QUESTION}

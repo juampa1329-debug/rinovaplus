@@ -127,7 +127,7 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         "channel": item["Channel"],
         **(
             {"input_kind": input_kind}
-            if input_kind in {"unsupported", "whatsapp_contact_form"}
+            if input_kind in {"unsupported", "whatsapp_contact_form", "siie_verified_document"}
             else {}
         ),
     }
@@ -810,6 +810,8 @@ class Worker:
             if reviewed_answer:
                 generated = reviewed_answer
                 result = None
+            elif grounded.get("siie_tool_context", {}).get("document_voucher_continuation"):
+                result = None
             elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
                 from app.institutional import voice_transcripts
                 gateway = self.gateway_factory({binding.get("provider", "gemini"): secret_value})
@@ -992,6 +994,9 @@ class Worker:
             except HTTPException as error:
                 state, code = "failed", error.detail
         if state == "confirmed" and generated:
+            from app.institutional.cbn_profile import with_voucher_invitation
+
+            generated = with_voucher_invitation(generated)
             # The grounded text is the sole speech source; no second model invents facts.
             from app.institutional.voice_links import separate as separate_links
             spoken, links = separate_links(generated)

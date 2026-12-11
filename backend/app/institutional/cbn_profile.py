@@ -8,16 +8,28 @@ REVIEWED = "2026-11-20"
 ADMISSIONS_LOCATION = "Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta"
 REGISTRATION_URL = "https://siieplus.online/SIIEWebPlus/inscripciones"
 PREICFES_REGISTRATION_URL = "https://siieplus.online/SIIEWEBPLUS/PreIcfes/Inscripcion.html"
+VOUCHER_AFTER_REGISTRATION = (
+    "Cuando termines la inscripción, escríbenos por este mismo chat si deseas el volante de consignación."
+)
+
+
+def with_voucher_invitation(text):
+    if not any(url.casefold() in text.casefold() for url in (REGISTRATION_URL, PREICFES_REGISTRATION_URL)):
+        return text
+    if VOUCHER_AFTER_REGISTRATION.casefold() in text.casefold():
+        return text
+    return text.rstrip() + "\n\n" + VOUCHER_AFTER_REGISTRATION
+
+
 REGISTRATION_POLICY = (
     "\nINSCRIPCIÓN: si desea inscribirse o adelantar el proceso, comparte el formulario oficial: "
     "PRE-ICFES tiene enlace específico; los demás programas, el general para elegir programa y jornada. No intercambies enlaces. "
     "Puede inscribirse mientras Contabilidad/Tesorería revisan un reajuste; el formulario no aprueba el plan, "
     "confirma pagos, reserva cupo ni acredita matrícula. Ayuda: inscripcion_ayuda, sólo el paso pertinente. "
     "Datos y documentos se diligencian en el sitio oficial, no se solicitan por este chat. "
-    "Excepción: preparación PRE-ICFES puede pedir tipo y número de documento para vincular una inscripción recibida "
-    "con WhatsApp; no lo repitas ni pidas fotos u otros datos. Al compartir su enlace añade: "
-    "«Cuando termines, vuelve a este chat para confirmar tu documento y continuar». El webhook con el mismo "
-    "teléfono inicia la verificación si hay chat habilitado; con otro teléfono, confirma aquí su documento. "
+    "Excepción: si pide su volante de PRE-ICFES, solicita tipo y número del documento registrado para consultar SIIE; "
+    "no lo repitas ni pidas fotos u otros datos. Al compartir cualquiera de los formularios, añade: "
+    "«" + VOUCHER_AFTER_REGISTRATION + "» "
     "Si envía sólo el número, pregunta si es cédula, tarjeta de identidad u otro tipo; no lo deduzcas ni exijas formato CC/TI. "
     "Sin evidencia del sistema no afirmes que llenaste, enviaste o confirmaste inscripción. Si ya compartiste el "
     "formulario, continúa el trámite; no reinicies promoción/presentación. Con interés confirmado "

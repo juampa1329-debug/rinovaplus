@@ -126,6 +126,8 @@ def live(c, settings, value):
 
 
 def payload(private, *, binding=True):
+    if private.get("application_access"):
+        return dict(private["ids"])
     result = {**private["ids"], **{k:private["sender"][k] for k in ("conversationId","channelAccountId")}}
     if binding:
         bound = private.get("binding")
@@ -640,6 +642,8 @@ class Finance:
             scoped = private.get("scoped_job")
             approval = None
             authorized_quote = None
+            if private.get("application_access") and kind == "binding":
+                raise HTTPException(409, "siie_finance_route_not_found")
             if scoped:
                 job = self.scoped_job(c)
                 if (not job or scoped != job[0]

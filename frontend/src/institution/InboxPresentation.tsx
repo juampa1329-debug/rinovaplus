@@ -231,6 +231,7 @@ export function InboxContactProfile({
     ["Nombre del perfil", profile?.name === contactName ? "" : profile?.name],
     ["Usuario", profile?.username ? `@${profile.username}` : ""],
     ["Teléfono", client.phone],
+    ["Teléfono 2", client.customValues.telefono_2],
     ["Ciudad", client.city],
     ["Programa", client.program],
     ["Etapa", client.stage],
