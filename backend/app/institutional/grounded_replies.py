@@ -353,6 +353,8 @@ def context(
         intake = preicfes_intake_context(history, material.get("selected"), commercial_interest.get("candidates", []))
         if intake:
             payment_guidance["preicfes_intake"] = intake
+        elif material.get("selected") or commercial_interest.get("candidates"):
+            payment_guidance["other_program_identified"] = True
     payload["orientacion_financiera"] = payment_guidance
     query = json.dumps(payload, ensure_ascii=False, default=str)
     result = {

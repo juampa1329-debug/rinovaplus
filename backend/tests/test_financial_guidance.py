@@ -40,6 +40,10 @@ def test_declared_document_without_matched_receipt_is_reviewed_without_repeating
     assert pending["review"] and "9900111222" not in pending["text"]
     missing_type = guide.preicfes_intake_notice(context, "9900111222")
     assert not missing_type["review"] and "sólo el tipo" in missing_type["text"]
+    assert guide.preicfes_intake_notice({**context, "siie_document_declared": True}, "9900111222")["review"]
+    assert "sólo el número" in guide.preicfes_intake_notice(context, "Cédula de ciudadanía")["text"]
+    direct = guide.preicfes_intake_notice({}, "¿Me podrían enviar el volante de pago?")
+    assert "tipo y número de documento" in direct["text"]
 
 
 def test_worker_requests_preicfes_identity_without_calling_language_or_finance(monkeypatch):

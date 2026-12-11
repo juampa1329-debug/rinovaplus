@@ -23,6 +23,7 @@ from app.institutional.policy import request_authority
 from app.institutional.settings import setting
 from app.institutional.store import transaction
 from app.institutional.siie_identity import (
+    document_declarations,
     document_input,
     identity_input,
     registration_document,
@@ -370,16 +371,23 @@ def receipt_for_route(c, settings, item, linked, environment):
 def begin_recovery(c, settings, item, linked, message, environment, saved):
     """Only local lookup and a new challenge. No merge, financial POST or inherited grant."""
     from app.institutional.siie_webhook import person_ref
-    from app.institutional.siie_agent import granted_flows
+    from app.institutional.siie_agent import granted_flows, next_voucher_request, pdf_request
     declaration = db.one(c, "SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
                          "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? AND m.MessageId=? "
                          "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external'",
                          db.institution(settings), item["IntegrationId"], linked["IdentityId"], message, linked["ConversationId"])
     body = declaration["Body"] if declaration else ""
     declared = document_input(body)
-    requested = bool(re.search(r"\b(?:MI|EL|UN|OTRO|SIGUIENTE)\s+VOLANTE\b", normalized(body)))
+    requested = pdf_request(body) or next_voucher_request(body) or bool(
+        re.search(r"\b(?:MI|EL|UN|OTRO|SIGUIENTE)\s+VOLANTE\b", normalized(body)))
+    document_mode = finance.source.document_identity_enabled(environment)
+    # A voucher request opens a document conversation. A phone match may help
+    # a proactive webhook find a route; it cannot identify a voucher requester.
+    if document_mode and requested:
+        return False
+    declared_type = type_input(body) if document_mode else None
     phone_source = None
-    if not declared and not requested:
+    if not declared and not requested and not declared_type:
         phone_source = receipt_for_route(c, settings, item, linked, environment)
         if not phone_source:
             return False
@@ -397,6 +405,17 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
         return False
     if incoming["Body"] != body:
         return False
+    document_message, type_message, typed = db.uid(message), None, None
+    if document_mode and (declared or declared_type):
+        typed = identity_input(body)
+        if not typed:
+            for candidate, candidate_message, candidate_type in document_declarations(recent_declarations(c, settings, sender)):
+                if document_message in {candidate_message, candidate_type}:
+                    typed = {**candidate, "number": candidate["number"].upper()}
+                    declared, document_message, type_message = typed["number"], candidate_message, candidate_type
+                    break
+        if declared_type and not declared:
+            return False
     # A document declaration takes precedence over the chat's phone. A lookup
     # only prepares the challenge and never grants access to the registration.
     current = records.get(c, settings, "sg", sender["contact_id"])
@@ -429,10 +448,10 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
         return False
     identity = stable("recovery", db.institution(settings), environment["fingerprint"], event_id, sender["conversationId"])
     proof = {}
-    if declared and finance.source.document_identity_enabled(environment):
-        typed = registration_identity(body, event)
+    if declared and document_mode:
+        typed = typed or registration_identity(body, event)
         if typed:
-            proof = {"proof": document_proof(settings, typed, db.uid(event_id), sender, message)}
+            proof = {"proof": document_proof(settings, typed, db.uid(event_id), sender, document_message, type_message)}
     if records.get(c, settings, "so", identity):
         return False  # No automatic renewal of a completed/revoked or ambiguous case.
     initial_vouchers = bool(saved["private"].get("initial_vouchers"))
@@ -449,9 +468,9 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
                 and old.get("environment") == environment and old.get("policy_revision") == saved["revision"]
                 and (not old.get("sender") or old["sender"] == sender)):
             updated = {**old, "sender": sender, "attempts": 0,
-                       "recovery": {"basis": basis, "source_message": db.uid(message)}}
+                       "recovery": {"basis": basis, "source_message": document_message}}
             if declared:
-                updated["pending_number"] = {"number": declared, "message": db.uid(message)}
+                updated["pending_number"] = {"number": declared, "message": document_message}
             updated.update(proof)
             records.put(c, settings, "so", standard,
                         {**{k: v for k, v in previous["metadata"].items() if k not in {"lease", "code"}},
@@ -469,9 +488,9 @@ def begin_recovery(c, settings, item, linked, message, environment, saved):
     private = {"event_id": db.uid(event_id), "environment": environment, "policy_revision": saved["revision"],
                "initial_vouchers": initial_vouchers,
                "sender": sender, "outputs": {}, "attempts": 0,
-               "recovery": {"basis": basis, "source_message": db.uid(message)}}
+               "recovery": {"basis": basis, "source_message": document_message}}
     if declared:
-        private["pending_number"] = {"number": declared, "message": db.uid(message)}
+        private["pending_number"] = {"number": declared, "message": document_message}
     private.update(proof)
     records.put(c, settings, "so", standard if initial_vouchers else identity,
                 {"state": "pending", "environment_fingerprint": environment["fingerprint"],
@@ -492,6 +511,11 @@ def proof_valid(c, settings, private):
                  proof["message"], sender["conversationId"])
     parsed = (registration_identity(row["Body"], event) if proof.get("signed_declaration")
               else identity_input(row["Body"])) if row else None
+    if row and not parsed and proof.get("type_message"):
+        for document, message, type_message in document_declarations(recent_declarations(c, settings, sender), event):
+            if message == proof["message"] and type_message == proof["type_message"]:
+                parsed = {**document, "number": document["number"].upper()}
+                break
     if row and not parsed and proof.get("number_message"):
         declared_type = type_input(row["Body"])
         declared_number = prior_number(c, settings, sender, proof["number_message"], proof["message"], event)
@@ -503,8 +527,9 @@ def proof_valid(c, settings, private):
                     {"document": parsed, "event": private["event_id"], "sender": sender}, VERSION).hex()))
 
 
-def document_proof(settings, declaration, event_id, sender, message):
+def document_proof(settings, declaration, event_id, sender, message, type_message=None):
     return {"message": db.uid(message), "document_type": declaration["type"],
+            **({"type_message": db.uid(type_message)} if type_message else {}),
             "signed_declaration": True, "digest": db.bound_hash(settings,
                 {"document": declaration, "event": event_id, "sender": sender}, VERSION).hex()}
 
@@ -1150,6 +1175,8 @@ def resume_verification(c, settings, body, actor):
             or granted_flows(c, settings, sender["conversationId"])):
         raise HTTPException(409, "siie_automation_delivery_review")
     declarations = recent_declarations(c, settings, sender)
+    typed_messages = {message: ({**declared, "number": declared["number"].upper()}, type_message)
+                      for declared, message, type_message in document_declarations(declarations, event)} if document_mode else {}
     # The most recent unambiguous declaration wins. An older document cannot
     # override a newer declaration for another person.
     for row in declarations:
@@ -1157,7 +1184,7 @@ def resume_verification(c, settings, body, actor):
             if not hmac.compare_digest(declared, number):
                 break
             message = db.uid(str(row["MessageId"]))
-            typed = registration_identity(row["Body"], event) if document_mode else None
+            typed, type_message = typed_messages.get(message, (None, None))
             if verified_resume and not typed:
                 return {"id": identity, "state": metadata["state"]}
             records.put(
@@ -1167,7 +1194,7 @@ def resume_verification(c, settings, body, actor):
                 {**old, "sender": sender, "attempts": 0,
                  "recovery": {"basis": "document", "source_message": message, "reviewed": True},
                  "pending_number": {"number": number, "message": message},
-                 **({"proof": document_proof(settings, typed, event_id, sender, message)} if typed else {})},
+                 **({"proof": document_proof(settings, typed, event_id, sender, message, type_message)} if typed else {})},
                 value,
             )
             db.audit(c, settings, str(actor), "siie.automation.resume_verification", identity)

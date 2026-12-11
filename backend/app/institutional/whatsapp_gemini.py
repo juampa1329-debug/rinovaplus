@@ -530,9 +530,23 @@ def _reply_context(c, settings, data, source_value):
                 [result["fingerprint"], result["system"], profile.model_dump()]
             )
     from app.institutional import siie_agent
-    from app.institutional.siie_onboarding import hint
+    from app.institutional.siie_onboarding import hint, recent_declarations
     result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
     result = siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
+    if (channel == "whatsapp" and not result.get("siie_tool_context") and not result.get("siie_preparation_pending")
+            and result.get("payment_guidance", {}).get("preicfes_intake", {}).get("document_requested")):
+        from app.institutional.siie_identity import document_declarations, document_input, type_input
+
+        original = source_value["Body"]
+        if document_input(original) or type_input(original):
+            notes = recent_declarations(c, settings, {"conversationId": data["conversation"],
+                "channelAccountId": data["integration"], "identity_id": data["identity"]})
+            if any(data["incoming"] in {number_message, type_message}
+                   for _, number_message, type_message in document_declarations(notes)):
+                result["siie_document_declared"] = True
+                evidence = grounded_replies.digest(True)
+                result["components"]["declaracion_documental_preicfes"] = evidence
+                result["fingerprint"] = grounded_replies.digest([result["fingerprint"], evidence])
     from app.institutional.financial_guidance import unavailable_fallback
     if not result.get("siie_tool_context") and (
         unavailable_fallback({}, result["siie_request_body"])

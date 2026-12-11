@@ -188,6 +188,32 @@ def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepar
     assert not any(kind == "sf" for kind, _ in p.values)
 
 
+def test_document_policy_voucher_request_does_not_lookup_by_phone(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: pytest.fail("Do not look up a request by phone"))
+    assert not p.start()
+
+
+def test_split_declaration_in_the_same_chat_links_a_different_whatsapp(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    p.sender["waId"] = "573111111111"
+    p.incoming["Body"] = "FIXTURE123"
+    message, type_message, earlier = p.incoming["MessageId"], str(uuid4()), str(uuid4())
+    declarations = [{"MessageId": identity, "Body": body} for identity, body in
+                    [(message, "FIXTURE123"), (type_message, "Cédula de ciudadanía"), (earlier, "FIXTURE123")]]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *args: declarations)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    assert p.start()
+    work = next(value["private"] for (kind, _), value in p.values.items() if kind == "so")
+    assert work["recovery"] == {"basis": "document", "source_message": message}
+    assert work["proof"]["document_type"] == "CC" and work["proof"]["type_message"] == type_message
+    assert intake.proof_valid(None, p.settings, work)
+    declarations[1]["Body"] = "TI"
+    assert not intake.proof_valid(None, p.settings, work)
+
+
 @pytest.mark.parametrize("blocked", [None, "other_document", "wrong_name", "attempted", "unreviewed"])
 def test_reviewed_resume_uses_prior_native_document_without_grant_or_replay(recovery_case, monkeypatch, blocked):
     p = recovery_case

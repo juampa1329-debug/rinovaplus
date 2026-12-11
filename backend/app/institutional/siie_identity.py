@@ -78,12 +78,43 @@ def exact_declaration(body):
         return None
     # The parser normalizes labels for Spanish conversation. SIIE's lookup
     # is case-sensitive, so recover the exact token from the original body.
-    tokens = {
-        re.sub(r"[. ]", "", token)
-        for token in re.findall(r"(?<![A-Za-z0-9])" + NUMBER + r"(?![A-Za-z0-9])", body, flags=re.I | re.ASCII)
-        if number(token) == parsed["number"]
-    }
-    return {**parsed, "number": tokens.pop()} if len(tokens) == 1 else None
+    exact = exact_number(body, parsed["number"])
+    return {**parsed, "number": exact} if exact else None
+
+
+def exact_number(body, normalized):
+    if not normalized:
+        return None
+    tokens = {re.sub(r"[. ]", "", token) for token in re.findall(
+        r"(?<![A-Za-z0-9])" + NUMBER + r"(?![A-Za-z0-9])", body, flags=re.I | re.ASCII
+    ) if number(token) == normalized}
+    return tokens.pop() if len(tokens) == 1 else None
+
+
+def document_declarations(messages, event=None):
+    """Read same-route incoming messages, newest first, without joining unrelated inputs."""
+    for index, row in enumerate(messages):
+        body, message = row["Body"], str(row["MessageId"]).lower()
+        full = exact_declaration(body)
+        if not full and event:
+            full = exact_declaration(registration_declaration(body, event))
+        if full:
+            yield full, message, None
+            continue
+        bare = exact_number(body, document_input(body))
+        if not bare:
+            continue
+        typed = []
+        for offset in (-1, 1):
+            adjacent = index + offset
+            if not 0 <= adjacent < len(messages) or not (kind := type_input(messages[adjacent]["Body"])):
+                continue
+            opposing = index + 2 * offset
+            if 0 <= opposing < len(messages) and (other := document_input(messages[opposing]["Body"])) and other != bare.upper():
+                continue  # A type between two different numbers is ambiguous.
+            typed.append((kind, str(messages[adjacent]["MessageId"]).lower()))
+        if len({kind for kind, _ in typed}) == 1:
+            yield {"type": typed[0][0], "number": bare}, message, typed[0][1]
 
 
 def type_input(body):

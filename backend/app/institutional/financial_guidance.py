@@ -32,9 +32,8 @@ POLICY = (
     "que el backend no ejecutó."
     " Si pide un volante y todavía no hay un trámite verificado, solicita el documento que usó "
     "en el formulario y su tipo, sin exigir un formato: un número solo requiere preguntar si "
-    "es cédula, tarjeta de identidad u otro. El backend intenta localizar la inscripción por el "
-    "WhatsApp autenticado y, como alternativa, por ese documento exacto. Un teléfono distinto "
-    "requiere confirmar el documento antes de consultar planes o enviar PDF. No adivines tipo, "
+    "es cédula, tarjeta de identidad u otro. La inscripción se verifica por ese documento exacto. "
+    "Si el WhatsApp es distinto del registrado en el formulario, usa el documento declarado en este chat. No adivines tipo, "
     "no pidas repetir el formulario y no muestres nombre o documento de un tercero antes de verificar."
 )
 
@@ -97,7 +96,8 @@ def preicfes_intake_notice(context, question):
     """Guide a private payment request before a scoped SIIE grant exists."""
     guidance = context.get("payment_guidance", {})
     stage = guidance.get("preicfes_intake")
-    if not stage or context.get("siie_tool_context") or context.get("siie_preparation_pending"):
+    if (context.get("siie_tool_context") or context.get("siie_preparation_pending")
+            or context.get("siie_service_context", {}).get("entorno") == "test"):
         return None
     value = _normalized(str(question))
     if len(value) > 1500 or re.search(
@@ -108,14 +108,22 @@ def preicfes_intake_notice(context, question):
     from app.institutional.siie_agent import explicit_mode, next_voucher_request, pdf_request
     from app.institutional.siie_identity import document_input, identity_input, type_input
 
+    requested = pdf_request(question) or next_voucher_request(question)
+    if not stage:
+        if requested and not guidance.get("other_program_identified"):
+            return {"text": "Si el volante es de PRE-ICFES, compárteme el tipo y número de documento que usaste en el formulario "
+                            "para verificar tu inscripción. Si es de otro programa, dime cuál para orientarte.", "review": False}
+        return None
     if stage["document_requested"]:
-        if identity_input(question) or type_input(question):
+        if identity_input(question) or context.get("siie_document_declared"):
             return {"text": "Gracias. La verificación de tu inscripción de PRE-ICFES quedó pendiente. "
                             "Admisiones revisará la coincidencia en SIIE antes de enviarte el volante.", "review": True}
         if document_input(question):
             return {"text": "Gracias. ¿Ese número es de cédula de ciudadanía, tarjeta de identidad u otro documento? "
                             "Puedes responder sólo el tipo.", "review": False}
-    if (pdf_request(question) or next_voucher_request(question)
+        if type_input(question):
+            return {"text": "Gracias. Compárteme sólo el número del documento que usaste en el formulario.", "review": False}
+    if (requested
             or stage["declared_registration"] and (
                 any(explicit_mode(question, mode) for mode in ("CONTADO", "FINANCIADO"))
                 or guidance["informational_only"])):

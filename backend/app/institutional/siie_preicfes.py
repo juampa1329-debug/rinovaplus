@@ -383,7 +383,7 @@ class Finance:
         return evidence
 
     def lookup_from_chat(self, body):
-        from app.institutional.siie_identity import exact_declaration
+        from app.institutional.siie_identity import document_declarations
         from app.institutional.siie_onboarding import preicfes, receipt_in_scope
         from app.institutional.siie_webhook import person_ref
 
@@ -394,7 +394,7 @@ class Finance:
         with self.tx() as c:
             self.actor(c)
             route = sender(c, self.settings, conversation)
-            notes = db.rows(c, "SELECT TOP(30) m.Body FROM crm.Message m "
+            notes = db.rows(c, "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
                             "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
                             "JOIN crm_channels2.ExternalMessage x ON x.InstitutionId=r.InstitutionId "
                             "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
@@ -405,9 +405,8 @@ class Finance:
                             "ORDER BY m.Sequence DESC", db.institution(self.settings), route["channelAccountId"],
                             route["identity_id"], conversation)
         documents = {}
-        for row in notes:
-            if declared := exact_declaration(row["Body"]):
-                documents.setdefault((declared["type"], declared["number"]), None)
+        for declared, _, _ in document_declarations(notes):
+            documents.setdefault((declared["type"], declared["number"]), None)
         if not 1 <= len(documents) <= 2:
             raise HTTPException(409, "siie_automation_identity_required")
         # Misconfigured or repeated operator actions must not fan out requests.
