@@ -543,6 +543,9 @@ def incoming(c, settings, item, effect):
         edit_verified = bool(edited and len(targets(c, settings, linked["ConversationId"], integration,
                                                    linked["IdentityId"], edited["external"])) == 1)
         message_body = edited["text"] if edit_verified else "[edit]"
+    # Previously queued effects may already contain NUL in their JSON text.
+    # Clean the CRM projection so one external message cannot stop the queue.
+    message_body = sql_text(message_body, 4000) or "[evento]"
     message = str(uuid4())
     from app.institutional.comment_private import incoming_source
     comment_source = incoming_source(c, settings, item, effect["author"])

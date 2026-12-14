@@ -87,7 +87,10 @@ def test_edit_history_keeps_current_event_identity_and_points_quote_to_original(
     assert "Prefiero G2" in value["Body"] and original_input[0]["Body"] == "[edit]"
 
 
-@pytest.mark.parametrize("text,matches,scheduled", [("Prefiero G2", 1, True), ("No recibir mensajes", 1, False), ("Prefiero G2", 0, False)])
+@pytest.mark.parametrize("text,matches,scheduled", [
+    ("Prefiero G2", 1, True), ("No recibir mensajes", 1, False), ("Prefiero G2", 0, False),
+    ("Prefiero\x00 G2", 1, True),
+])
 def test_new_edit_creates_separate_attributable_input_without_overwriting_original(monkeypatch, text, matches, scheduled):
     from app.institutional import contact_lifecycle
     monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *a: None)
@@ -112,9 +115,18 @@ def test_new_edit_creates_separate_attributable_input_without_overwriting_origin
     monkeypatch.setattr(whatsapp_gemini, "schedule", lambda *args, **kwargs: calls.append((args, kwargs)))
     channel_events.incoming(Cursor(), settings, item, channel_events.normalize("meta", payload(text))[0])
     inserted = next(args for sql, args in statements if sql.startswith("INSERT crm.Message"))
-    assert inserted[2] == (text if matches == 1 else "[edit]")
+    assert inserted[2] == (text.replace("\x00", "") if matches == 1 else "[edit]")
     assert bool(calls) == scheduled
     assert not any(sql.startswith("UPDATE crm.Message") for sql, _ in statements)
+
+
+def test_provider_text_keeps_visible_content_without_postgres_nul():
+    question = "¿Cuándo\x00 empieza el curso?"
+    raw = payload()
+    entry = raw["entry"][0]["changes"][0]["value"]["messages"][0]
+    entry.update(type="text", text={"body": question})
+    effect = channel_events.normalize("meta", raw)[0]
+    assert effect["text"] == "¿Cuándo empieza el curso?"
 
 
 def test_pending_edit_quotes_verified_original_but_fences_the_current_event(monkeypatch):
