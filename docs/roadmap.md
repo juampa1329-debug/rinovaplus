@@ -6,6 +6,8 @@ La IA inicia el trámite si el aspirante pide el volante o pregunta cómo pagar 
 
 La consulta de la elección usa los identificadores del recibo en el orden de sus parámetros y comprueba la vigencia de la cotización en el momento en que el estudiante respondió. Si la verificación anterior rechazó un código y el estudiante aclaró el programa, la recuperación revisada conserva esa elección únicamente cuando corresponde a la cotización entregada en el mismo chat. SIIE vuelve a validar el plan antes de emitir.
 
+Se reconoce una elección como «Sí, quiero el plan C1» sin solicitar confirmación adicional. Si el bot anterior pidió confirmar la emisión, una respuesta afirmativa recupera la elección explícita de la cotización entregada cuando la pregunta de confirmación también se entregó y fue el último mensaje del hilo. Una asignación sin acuse queda pendiente de conciliación y el chat informa ese estado sin reiniciar la cotización ni repetir la escritura.
+
 En Producción, SIIE devolvió HTTP 200 para el catálogo, la consulta documental de Inglés nocturno (oferta 1207, período 2027-A) y los planes de la oferta. El catálogo financiero devolvió el plan 745, titulado «Plan B1: Ingles 2026», con cobertura general de niveles, abono de $700.000 y dos cuotas de $430.000. El titular confirmó que el abono reúne los $440.000 de matrícula A1+A2 y los $260.000 del libro. El mensaje de cotización explica el desglose cuando coincide ese plan y su abono. La inscripción existente está corroborada. El piloto de emisión y entrega del PDF requiere la elección del estudiante después de recibir la cotización. La integración comercial tiene activación independiente.
 
 ## PRE-ICFES: chat activo, PDF automático y mensajes claros publicados — 2026-12-04

@@ -1223,10 +1223,15 @@ class Worker:
                     data["conversation"],
                 )
                 if data.get("siie_needs_review"):
+                    title = (
+                        "Revisar volante de programa pendiente en SIIE"
+                        if commercial_intent
+                        else "Revisar volante PRE-ICFES pendiente en SIIE"
+                    )
                     c.execute("INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
                         "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
                         "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
-                        handoff_task, institution(settings), data["conversation"], "Revisar volante PRE-ICFES pendiente en SIIE",
+                        handoff_task, institution(settings), data["conversation"], title,
                         institution(settings), handoff_task)
             c.execute(
                 "UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1"

@@ -356,6 +356,12 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         "choice": second,
         "index": 2,
     }
+    assert agent.request(None, None, data, "Sí, quiero el plan C2", {}) == {
+        "choice": second,
+        "index": 2,
+    }
+    for body in ("No quiero el plan C2", "¿Qué incluye el plan C2?", "Plan C1 y C2"):
+        assert agent.request(None, None, data, body, {}) is None
     assert (
         agent.request(None, None, {**data, "conversation": "different"}, "Plan C2", {})
         is None
@@ -410,11 +416,72 @@ def test_recover_selection_requires_the_failed_choice_and_its_program(monkeypatc
         "choice": choice,
         "index": 1,
         "recovered_selection": selected,
-        "program_reply": "EL DE INGLES",
+        "recovery_reply": "EL DE INGLES",
     }
     assert agent.recover_choice(None, None, data, "EL DE TURISMO") is None
     prior["generated_text"] = "Ya envié tu volante"
     assert agent.recover_choice(None, None, data, "EL DE INGLES") is None
+
+
+def test_yes_resumes_only_a_delivered_voucher_confirmation(monkeypatch):
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")
+    monkeypatch.delenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", raising=False)
+    selected, latest, prompt = (str(uuid4()) for _ in range(3))
+    data = {
+        "conversation": "chat",
+        "identity": "sender",
+        "integration": "account",
+        "incoming": latest,
+        "epoch": 7,
+    }
+    prior = {
+        "incoming": selected,
+        "epoch": 7,
+        "generated_text": "¿Deseas que solicite la generación de tu volante?",
+        "response_parts": [{"id": prompt}],
+    }
+    choice = {"registration": ENGLISH, "label": "Inglés", "plan": PLAN}
+    receipt = {"State": "read"}
+    most_recent = {"MessageId": prompt}
+
+    monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
+
+    def one(cursor, query, *args):
+        if "LEFT JOIN crm_channels2.ProviderOperation" in query:
+            assert args[-4:] == ("account", "sender", "chat", latest)
+            return {
+                "MessageId": selected,
+                "Body": "Si quiero el plan C1",
+                "ResultMetadata": json.dumps(prior),
+            }
+        if "TOP(1) previous.MessageId" in query:
+            assert args == ("chat", latest)
+            return most_recent
+        assert "FROM crm_channels2.SendJob" in query
+        assert args == ("institution", "account", prompt, latest)
+        return receipt
+
+    def accepted(c, settings, selection, index):
+        assert (selection["incoming"], selection["epoch"], index) == (selected, 7, 1)
+        return choice
+
+    monkeypatch.setattr(agent.db, "one", one)
+    monkeypatch.setattr(agent, "accepted_quote", accepted)
+    assert agent.request(None, None, data, "Sí", {}) == {
+        "choice": choice,
+        "index": 1,
+        "recovered_selection": selected,
+        "recovery_reply": "Sí",
+    }
+    assert agent.request(None, None, {**data, "epoch": 8}, "Sí", {}) is None
+    most_recent["MessageId"] = str(uuid4())
+    assert agent.request(None, None, data, "Sí", {}) is None
+    most_recent["MessageId"] = prompt
+    receipt["State"] = "failed"
+    assert agent.request(None, None, data, "Sí", {}) is None
+    receipt["State"] = "read"
+    prior["generated_text"] = "¿Te interesa conocer los plazos?"
+    assert agent.request(None, None, data, "Sí", {}) is None
 
 
 def test_signed_identity_corroborates_only_the_same_document_and_live_route():

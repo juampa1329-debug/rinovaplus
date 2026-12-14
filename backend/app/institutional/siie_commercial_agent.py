@@ -35,6 +35,10 @@ MISSING_QUOTE = (
     "Para darte un volante con el valor vigente, dime de qué programa "
     "quieres consultar los planes de pago."
 )
+PENDING_VOUCHER = (
+    "Tu elección ya quedó confirmada. El volante sigue pendiente de verificación "
+    "en SIIE. Un asesor revisará el trámite y continuará contigo por este chat."
+)
 
 
 def enabled(data):
@@ -203,7 +207,13 @@ def accepted_quote(c, settings, data, index):
         or not value.get("response_parts")
     ):
         return None
-    for part in value["response_parts"]:
+    if not delivered_parts(c, settings, data, value["response_parts"]):
+        return None
+    return quote["choices"][index - 1]
+
+
+def delivered_parts(c, settings, data, parts):
+    for part in parts:
         receipt = db.one(
             c,
             "SELECT j.State FROM crm_channels2.SendJob j "
@@ -219,25 +229,65 @@ def accepted_quote(c, settings, data, index):
             data["incoming"],
         )
         if not receipt or receipt["State"] not in ACCEPTED:
-            return None
-    return quote["choices"][index - 1]
+            return False
+    return True
 
 
 def plan_code(body):
     found = re.fullmatch(
-        r"(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])", normalized(body)
+        r"(?:si )?(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])"
+        r"(?: por favor)?",
+        normalized(body),
     )
     return int(found[1]) if found else None
 
 
+def confirms_voucher(body):
+    return bool(
+        re.fullmatch(
+            r"(?:si(?: confirmo)?|claro|de acuerdo|confirmo)(?: por favor)?",
+            normalized(body),
+        )
+    )
+
+
+def delivered_confirmation(c, settings, data, prior):
+    parts = prior.get("response_parts")
+    if (
+        prior["epoch"] != data["epoch"]
+        or not parts
+        or not re.search(
+            r"\b(?:deseas|quieres) que (?:solicite|genere)\b.{0,90}\bvolante\b",
+            normalized(prior.get("generated_text") or ""),
+        )
+    ):
+        return False
+    latest = db.one(
+        c,
+        "SELECT TOP(1) previous.MessageId FROM crm.Message previous "
+        "JOIN crm.Message incoming ON incoming.ConversationId=previous.ConversationId "
+        "AND incoming.Sequence>previous.Sequence "
+        "WHERE previous.ConversationId=? AND incoming.MessageId=? "
+        "ORDER BY previous.Sequence DESC",
+        data["conversation"],
+        data["incoming"],
+    )
+    return bool(
+        latest
+        and db.uid(str(latest["MessageId"])) == parts[-1]["id"]
+        and delivered_parts(c, settings, data, parts)
+    )
+
+
 def recover_choice(c, settings, data, body):
-    """Only recover a genuine prior selection rejected by the quote lookup."""
+    """Recover an explicit choice followed by clarification or confirmation."""
     if not enabled(data):
         return None
+    confirmation = confirms_voucher(body)
     program = re.fullmatch(
         r"(?:(?:es |quiero )?(?:el|la) de )?([a-z0-9 ]{3,80})", normalized(body)
     )
-    if not program:
+    if not (confirmation or program):
         return None
     from app.institutional.whatsapp_gemini import ACTION
 
@@ -272,23 +322,32 @@ def recover_choice(c, settings, data, body):
     prior = json.loads(previous["ResultMetadata"])
     selection = db.uid(str(previous["MessageId"]))
     if (
-        prior.get("generated_text") != MISSING_QUOTE
-        or prior.get("incoming") != selection
+        prior.get("incoming") != selection
         or type(prior.get("epoch")) is not int
         or prior["epoch"] > data["epoch"]
         or prior.get("siie_document")
+        or prior.get("siie_commercial_quote")
+        or prior.get("siie_tool_action")
+        or prior.get("siie_tool_error_code")
     ):
+        return None
+    if confirmation:
+        if not delivered_confirmation(c, settings, data, prior):
+            return None
+    elif prior.get("generated_text") != MISSING_QUOTE:
         return None
     choice = accepted_quote(
         c, settings, {**data, "incoming": selection, "epoch": prior["epoch"]}, index
     )
-    if not choice or not offer_matches(program[1], choice["label"]):
+    if not choice or (
+        not confirmation and not offer_matches(program[1], choice["label"])
+    ):
         return None
     return {
         "choice": choice,
         "index": index,
         "recovered_selection": selection,
-        "program_reply": body,
+        "recovery_reply": body,
     }
 
 
@@ -411,7 +470,11 @@ def request(c, settings, data, body, grounded):
             {"choice": option, "index": index} if option else {"quote_required": True}
         )
     reviewed_resume = data.get("input_kind") == "siie_commercial_resume"
-    if reviewed_resume or normalized(body).startswith(("el de ", "la de ")):
+    if (
+        reviewed_resume
+        or confirms_voucher(body)
+        or normalized(body).startswith(("el de ", "la de "))
+    ):
         recovered = recover_choice(c, settings, data, body)
         if recovered:
             return recovered
@@ -494,7 +557,7 @@ def run(settings, data, intent, guard):
             actor(cursor, settings, data)
             if intent.get("recovered_selection"):
                 matches = (
-                    recover_choice(cursor, settings, data, intent["program_reply"])
+                    recover_choice(cursor, settings, data, intent["recovery_reply"])
                     == intent
                 )
             else:
@@ -548,6 +611,11 @@ def run(settings, data, intent, guard):
             raise
         data["siie_tool_error_code"] = error.detail
         data["siie_needs_review"] = True
+        if "choice" in intent and error.detail in {
+            "siie_commercial_operation_unconfirmed",
+            "siie_commercial_operation_needs_reconciliation",
+        }:
+            return PENDING_VOUCHER
         if error.detail == "siie_commercial_offer_review":
             return (
                 "No pude confirmar una inscripción única para ese programa. "
