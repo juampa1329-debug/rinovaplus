@@ -87,6 +87,33 @@ def test_edit_history_keeps_current_event_identity_and_points_quote_to_original(
     assert "Prefiero G2" in value["Body"] and original_input[0]["Body"] == "[edit]"
 
 
+def test_postgres_edit_projection_accepts_legacy_payloads_with_nul(monkeypatch):
+    inst, conversation, message, edit, integration, identity = [str(uuid4()) for _ in range(6)]
+    settings = SimpleNamespace(ticket={"context": [[1, inst]]}, postgres_profile=True)
+    edited = channel_events.normalize("meta", payload())[0]
+    edited["provider"]["edit"]["message"]["text"]["body"] = "Prefiero\x00 G2"
+
+    def read(_c, sql, *args):
+        assert "JSON_VALUE" not in sql
+        assert "w.Authentication='verified'" in sql
+        assert args == (inst, conversation, message, edit)
+        return [
+            {"MessageId": message, "Payload": json.dumps({"provider": {"type": "text"}, "text": "\x00"})},
+            {"MessageId": edit, "Payload": json.dumps(edited), "IntegrationId": integration, "IdentityId": identity},
+        ]
+
+    monkeypatch.setattr(channel_edits, "rows", read)
+    monkeypatch.setattr(channel_edits, "targets", lambda *_: [
+        {"MessageId": message, "Body": "Prefiero G1"},
+    ])
+    projected = channel_edits.project(None, settings, conversation, [
+        {"id": message, "direction": "incoming"}, {"id": edit, "direction": "incoming"},
+    ])
+    assert set(projected) == {edit}
+    assert projected[edit]["body"] == "Prefiero G2"
+    assert projected[edit]["replyTo"]["id"] == message
+
+
 @pytest.mark.parametrize("text,matches,scheduled", [
     ("Prefiero G2", 1, True), ("No recibir mensajes", 1, False), ("Prefiero G2", 0, False),
     ("Prefiero\x00 G2", 1, True),
