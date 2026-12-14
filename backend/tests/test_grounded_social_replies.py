@@ -77,13 +77,16 @@ def test_human_control_only_allows_explicit_reviewed_drafts(monkeypatch):
 
     monkeypatch.setattr(agent_service, "load", lambda *_: ({"agent": {}}, {}))
     monkeypatch.setattr(agent_service, "context_row", lambda *_: None)
-    monkeypatch.setattr(agent_service, "preflight", lambda *_: {"ready": True})
+    monkeypatch.setattr(
+        agent_service, "preflight",
+        lambda *_, runtime: {"ready": runtime, "effective": {"document_ids": []}},
+    )
 
     def resolve(_agents, _stages, assignment, _context, _channel, control):
         if control == "human":
             raise AiError("agents_human_control", 409)
         assert assignment["mode"] == "automatic"
-        return {"agent_id": "agent"}
+        return {"agent_id": "agent", "configuration": {"document_ids": []}}
 
     monkeypatch.setattr(agent_service, "resolve", resolve)
     with pytest.raises(AiError, match="agents_human_control"):
@@ -566,7 +569,12 @@ def test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis(monkeyp
     )
 
 
-@pytest.mark.parametrize("question", ["¿Dónde puedo solicitar mi diploma?", "¿Qué correo tiene Tesorería?"])
+@pytest.mark.parametrize("question", [
+    "¿Dónde puedo solicitar mi diploma?",
+    "Certificado de notas",
+    "Sábana de notas",
+    "¿Qué correo tiene Tesorería?",
+])
 def test_department_reply_is_sent_through_regular_outbox_without_inference(monkeypatch, question):
     from app.institutional.institution_contacts import department_reply
 

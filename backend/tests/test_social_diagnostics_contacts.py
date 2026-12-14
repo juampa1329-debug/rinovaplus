@@ -13,6 +13,12 @@ from app.institutional import channel_media, diagnostics, institution_contacts, 
 
 @pytest.mark.parametrize("question,expected", [
     ("Hice clic en el anuncio pero sólo quiero mi certificado de notas", "registro_control@cbn.edu.co"),
+    ("Certificado de notas", "registro_control@cbn.edu.co"),
+    ("Sábana de notas, por favor", "3008341843 · Solo llamadas"),
+    ("Historial académico", "registro_control@cbn.edu.co"),
+    ("Pénsum académico expedido por la CBN", "registro_control@cbn.edu.co"),
+    ("Soy egresado y necesito el pénsum certificado en PDF", "registro_control@cbn.edu.co"),
+    ("Quiero conocer el pénsum del programa de Cocina", None),
     ("Diploma", "3008341843 · Solo llamadas"),
     ("¿Me comparten el contacto de Tesorería?", "tesoreria@cbn.edu.co"),
     ("Mi pago no aparece", "contabilidad@cbn.edu.co"),
