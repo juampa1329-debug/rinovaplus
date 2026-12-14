@@ -272,6 +272,31 @@ def test_split_document_accepts_a_known_transposition_without_guessing_type():
     assert list(document_declarations(text[:1])) == []
 
 
+def test_english_quote_explains_book_only_for_the_verified_plan():
+    choice = {
+        "label": "Inglés nocturno",
+        "registration": {**ENGLISH, "idOferta": 1207},
+        "plan": {
+            **PLAN,
+            "idPlan": 745,
+            "detalles": [
+                {
+                    "concepto": "ABONO INICIAL",
+                    "fechaPago": "2026-12-17",
+                    "valor": 700_000,
+                },
+                *PLAN["detalles"][1:],
+            ],
+        },
+    }
+    quote = agent.quote_message([choice], [])
+    assert "$700.000 COP" in quote
+    assert "$440.000 de matrícula y $260.000 del libro" in quote
+    assert "Interchange Cambridge" not in agent.quote_message(
+        [{**choice, "registration": TOURISM}], []
+    )
+
+
 def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, source):
     client, _, _ = source
     monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")

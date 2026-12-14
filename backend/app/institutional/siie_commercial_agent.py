@@ -116,6 +116,17 @@ def quote_message(choices, unresolved):
             )
             for row in plan["detalles"]
         ]
+        enrollment = option["registration"]
+        if (
+            (enrollment["idOferta"], enrollment["idPeriodo"], plan["idPlan"])
+            == (1207, 129, 745)
+            and plan["detalles"][0]["valor"] == 700_000
+            and normalized(plan["detalles"][0]["concepto"]) == "abono inicial"
+        ):
+            rows.append(
+                "El abono incluye $440.000 de matrícula y $260.000 del libro "
+                "Interchange Cambridge."
+            )
         lines.append(
             f"*Plan C{index} · {option['label']} · {plan['nombre']}*\n"
             + "\n".join(rows)
