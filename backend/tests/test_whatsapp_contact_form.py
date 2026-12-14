@@ -31,10 +31,15 @@ def envelope(*messages):
     }}]}]}
 
 
-def test_normalization_carries_only_a_flag_for_the_contact_form():
-    effect = channel_events.normalize("meta", envelope(message()))[0]
+@pytest.mark.parametrize("name_key,email_key", form.ADMISSIONS_FIELDS)
+def test_normalization_carries_only_a_flag_for_the_contact_form(name_key, email_key):
+    provider = message(json.dumps({
+        name_key: "  Lucía  Pérez  ", email_key: "lucia@example.invalid",
+        "flow_token": "synthetic-token", "document": "123456789",
+    }))
+    effect = channel_events.normalize("meta", envelope(provider))[0]
     assert effect["whatsapp_contact_form"] is True
-    assert form.contact_details(message()) == {"name": "Lucía Pérez", "email": "lucia@example.invalid"}
+    assert form.contact_details(provider) == {"name": "Lucía Pérez", "email": "lucia@example.invalid"}
     stored = json.dumps(effect)
     assert all(v not in stored for v in ("screen_0_", "synthetic-token", "lucia@example.invalid", "123456789"))
 
@@ -63,6 +68,9 @@ def test_general_ad_overview_lists_its_areas_and_preserves_program_routing():
     '{"screen_0_Name_0":"Lucia","screen_0_Email_1":"invalid"}',
     '{"screen_0_Name_0":"Lucia","screen_0_Email_1":"a@example.invalid","screen_0_Email_1":"b@example.invalid"}',
     '{"screen_0_Name_0":"https://example.invalid","screen_0_Email_1":"a@example.invalid"}',
+    '{"screen_0__0":"Lucia","screen_0_Email_1":"a@example.invalid"}',
+    '{"screen_0__0":"Lucia","screen_0__1":"invalid"}',
+    '{"screen_0_Name_0":"Lucia","screen_0_Email_1":"a@example.invalid","screen_0__0":"Sara","screen_0__1":"b@example.invalid"}',
     '{"name":"Lucia","email":"a@example.invalid"}',
 ])
 def test_unknown_or_invalid_form_fields_neither_become_text_nor_trigger_a_reply(raw):

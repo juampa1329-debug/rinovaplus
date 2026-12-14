@@ -13,6 +13,10 @@ from app.modules.crm_configuration.application.service import read_configuration
 
 MESSAGE = "Compartí mi nombre y correo por WhatsApp."
 EMAIL_FIELD = "correo_preinscripcion"
+ADMISSIONS_FIELDS = (
+    ("screen_0_Name_0", "screen_0_Email_1"),
+    ("screen_0__0", "screen_0__1"),
+)
 SCHOOLS = (
     ("salud", "Salud"),
     ("tecnologia", "Tecnología"),
@@ -64,7 +68,11 @@ def contact_details(message):
         return None
     if not isinstance(data, dict):
         return None
-    name, email = data.get("screen_0_Name_0"), data.get("screen_0_Email_1")
+    matches = [(name, email) for name, email in ADMISSIONS_FIELDS if name in data and email in data]
+    if len(matches) != 1:
+        return None
+    name_key, email_key = matches[0]
+    name, email = data[name_key], data[email_key]
     if not isinstance(name, str) or not isinstance(email, str):
         return None
     name, email = " ".join(name.split()), email.strip()
