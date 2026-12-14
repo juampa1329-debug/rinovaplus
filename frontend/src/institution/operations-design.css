@@ -261,6 +261,18 @@
   text-align: start;
   border-block-end: 1px solid var(--border);
 }
+.operations-task-breakdown {
+  margin-block-start: 1rem;
+}
+.operations-task-breakdown caption {
+  padding-block: 0.45rem;
+  text-align: start;
+  font-weight: 750;
+}
+.operations-task-breakdown td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
 .operations-dashboard summary {
   font-size: 0.8rem;
   color: var(--muted);

@@ -56,6 +56,43 @@ it("adapts the scale and exposes each bar on pointer and keyboard focus", async 
   }
 });
 
+it("shows overdue task details and refreshes when the dashboard becomes visible", async () => {
+  const value = structuredClone(sample);
+  value.followups = {
+    pending: 5,
+    overdue: 2,
+    completed: 1,
+    overdue_unassigned: 2,
+    overdue_breakdown: { confirmed_reply: 1, human_unanswered: 1 },
+  };
+  const newer = {
+    ...value,
+    followups: {
+      ...value.followups,
+      overdue_breakdown: { confirmed_reply: 2 },
+    },
+  };
+  const fetcher = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(new Response(JSON.stringify(value)))
+    .mockResolvedValueOnce(new Response(JSON.stringify(newer)));
+  const visibility = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  try {
+    render(<Dashboard name="Prueba" />);
+    expect(
+      await screen.findByRole("table", { name: "Detalle de tareas vencidas" }),
+    ).toBeVisible();
+    expect(screen.getByRole("row", { name: /en modo Humano 1/ })).toBeVisible();
+    fireEvent(document, new Event("visibilitychange"));
+    expect(
+      await screen.findByRole("row", { name: /última entrada 2/ }),
+    ).toBeVisible();
+  } finally {
+    visibility.mockRestore();
+    fetcher.mockRestore();
+  }
+});
+
 it.each([
   [0, 200],
   [287, 200],

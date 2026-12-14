@@ -20,11 +20,27 @@ export type DashboardData = {
     channels: { channel: string; count: number }[];
     modes: { mode: string; count: number }[];
   };
-  followups: null | { pending: number; overdue: number; completed: number };
+  followups: null | {
+    pending: number;
+    overdue: number;
+    completed: number;
+    overdue_unassigned?: number;
+    overdue_breakdown?: Partial<
+      Record<(typeof overdueGroups)[number][0], number>
+    >;
+  };
   comments: null | { received: number };
 };
 const number = (value: number | undefined) =>
   value === undefined ? "—" : new Intl.NumberFormat("es-CO").format(value);
+const overdueGroups = [
+  ["recent_unanswered", "Sin respuesta registrada, hasta 24 h"],
+  ["human_unanswered", "Sin respuesta registrada, en modo Humano"],
+  ["older_unanswered", "Sin respuesta registrada, más de 24 h"],
+  ["confirmed_reply", "Con un envío confirmado después de la última entrada"],
+  ["closed", "En conversaciones cerradas"],
+  ["unverified", "Sin entrada verificable"],
+] as const;
 const channelNames: Record<string, string> = {
   whatsapp: "WhatsApp",
   messenger: "Messenger",
@@ -77,28 +93,39 @@ export function Dashboard({ name }: { name: string }) {
   const [barDetail, setBarDetail] = useState("");
   useEffect(() => {
     let active = true;
-    void send<DashboardData>(`dashboard?days=${days}`).then(
-      (value) => {
+    let inFlight = false;
+    const load = async () => {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const value = await send<DashboardData>(`dashboard?days=${days}`);
         if (active) {
           setResult(value);
           setError("");
-          setLoading(false);
         }
-      },
-      () => {
+      } catch {
         if (active) {
-          setError(
-            "No pudimos actualizar el resumen. Reintenta para consultar los indicadores actuales.",
-          );
-          setLoading(false);
+          setError("No pudimos actualizar las cifras del tablero.");
         }
-      },
-    );
+      } finally {
+        inFlight = false;
+        if (active) setLoading(false);
+      }
+    };
+    const refreshVisible = () => {
+      if (!document.hidden) void load();
+    };
+    void load();
+    const timer = window.setInterval(refreshVisible, 120_000);
+    document.addEventListener("visibilitychange", refreshVisible);
     return () => {
       active = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refreshVisible);
     };
   }, [days, refresh]);
   const data = result?.days === Number(days) ? result : null;
+  const overdueBreakdown = data?.followups?.overdue_breakdown;
   const points = data ? dailySeries(data) : [];
   const { peak, ticks } = messageScale(
     points.flatMap((row) => [row.incoming, row.sent]),
@@ -135,7 +162,7 @@ export function Dashboard({ name }: { name: string }) {
     {
       label: "Seguimientos completados",
       value: data?.followups?.completed,
-      hint: "Tareas hoy completadas y actualizadas en el período",
+      hint: "Tareas completadas con actualización en el período",
       icon: "review",
       href: "#/clients",
     },
@@ -176,7 +203,14 @@ export function Dashboard({ name }: { name: string }) {
           </Button>
         </div>
       </header>
-      {error && <Notice error>{error}</Notice>}
+      {error && (
+        <Notice error>
+          {error}{" "}
+          {data
+            ? "Se muestra el último corte disponible."
+            : "Vuelve a intentar la consulta."}
+        </Notice>
+      )}
       {data && (
         <p className="operations-freshness">
           Datos del CRM ·{" "}
@@ -402,8 +436,8 @@ export function Dashboard({ name }: { name: string }) {
           <span className="operations-eyebrow">LO QUE SIGUE</span>
           <h2>Agenda de tareas del CRM</h2>
           <p>
-            El total de tareas abiertas y vencidas abarca toda la agenda.
-            Las conversaciones y sus respuestas se consultan en el Inbox.
+            Las tareas abiertas y vencidas abarcan toda la agenda, incluso
+            fechas anteriores al período del tablero.
           </p>
           <div className="operations-agenda">
             <a href="#/clients">
@@ -416,11 +450,34 @@ export function Dashboard({ name }: { name: string }) {
               </strong>
               <span>Tareas abiertas con plazo vencido</span>
             </a>
-            <a href="#/comments">
-              <strong>{number(data?.comments?.received)}</strong>
-              <span>Comentarios recibidos en el período</span>
-            </a>
+            {data?.followups?.overdue_unassigned !== undefined && (
+              <a href="#/clients">
+                <strong>{number(data.followups.overdue_unassigned)}</strong>
+                <span>Tareas vencidas sin responsable</span>
+              </a>
+            )}
           </div>
+          {overdueBreakdown && (
+            <>
+              <div className="operations-table operations-task-breakdown">
+                <table>
+                  <caption>Detalle de tareas vencidas</caption>
+                  <tbody>
+                    {overdueGroups.map(([key, label]) => (
+                      <tr key={key}>
+                        <th scope="row">{label}</th>
+                        <td>{number(overdueBreakdown[key] ?? 0)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Un envío posterior queda registrado en el Inbox. La tarea del
+                CRM sigue abierta hasta completar su revisión.
+              </p>
+            </>
+          )}
         </section>
         <section className="panel">
           <span className="operations-eyebrow">EQUIPO HÍBRIDO</span>
@@ -442,6 +499,10 @@ export function Dashboard({ name }: { name: string }) {
                 </span>
               </a>
             ))}
+            <a href="#/comments">
+              <strong>{number(data?.comments?.received)}</strong>
+              <span>Comentarios recibidos en el período</span>
+            </a>
           </div>
         </section>
       </div>

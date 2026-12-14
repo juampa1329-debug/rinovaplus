@@ -78,7 +78,11 @@ def test_all_dashboard_statements_parse_as_postgresql_including_daily_buckets(mo
         def fetchval(self):
             return json.dumps({'enabled': {'overview': True, 'inbox': True, 'clients': True}})
         def fetchone(self):
-            return (0, 0, 0, 0, 0) if 'WITH activity AS' in self.sql else (0, 0, 0) if 'FILTER' in self.sql else (0,)
+            if 'WITH activity AS' in self.sql:
+                return (0, 0, 0, 0, 0)
+            if 'WITH selected_tasks AS' in self.sql:
+                return (10, 8, 2, 7, {'confirmed_reply': 6, 'human_unanswered': 2})
+            return (0,)
         def fetchall(self):
             return []
     @contextmanager
@@ -89,3 +93,21 @@ def test_all_dashboard_statements_parse_as_postgresql_including_daily_buckets(mo
     data = dashboard.read(SimpleNamespace(ticket={'table_map': mapping, 'context': [[1, '00000000-0000-0000-0000-000000000001']]}))
     assert len(parsed) == 7
     assert data['inbox']['conversations'] == 0
+    assert data['followups'] == {
+        'pending': 10, 'overdue': 8, 'completed': 2, 'overdue_unassigned': 7,
+        'overdue_breakdown': {'confirmed_reply': 6, 'human_unanswered': 2},
+    }
+
+
+def test_crm_only_role_does_not_read_inbox_to_compute_agenda():
+    class Cursor:
+        def native(self, sql, *args):
+            assert 'conversationid' not in sql and 'queueid' not in sql
+            return SimpleNamespace(fetchone=lambda: (10, 8, 2, 7))
+
+    mapping = operations_policy.layout()['tables']
+    settings = SimpleNamespace(ticket={'table_map': mapping, 'context': [[1, '00000000-0000-0000-0000-000000000001']]})
+    since, now = dashboard.window(7)
+    assert dashboard.followup_totals(Cursor(), settings, since, now, include_inbox=False) == {
+        'pending': 10, 'overdue': 8, 'completed': 2, 'overdue_unassigned': 7,
+    }

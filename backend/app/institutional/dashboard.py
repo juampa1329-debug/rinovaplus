@@ -25,6 +25,65 @@ def permitted(actions, enabled, action, module):
     return action in actions and enabled.get(module, False) is True
 
 
+def followup_totals(c, settings, since, until, *, include_inbox):
+    inst = institution(settings)
+    tasks = table(settings, "crm_workspace.Task")
+    totals = """SELECT count(*) FILTER (WHERE status='pending') AS pending,
+        count(*) FILTER (WHERE status='pending' AND dueat<%s) AS overdue,
+        count(*) FILTER (WHERE status='completed' AND updatedat BETWEEN %s AND %s) AS completed,
+        count(*) FILTER (WHERE status='pending' AND dueat<%s AND userid IS NULL) AS overdue_unassigned"""
+    fields = ("pending", "overdue", "completed", "overdue_unassigned")
+    args = (until, since, until, until)
+    if not include_inbox:
+        counts = c.native(totals + f" FROM {tasks} WHERE institutionid=%s", *args, inst).fetchone()
+        return dict(zip(fields, counts, strict=True))
+
+    conversations = table(settings, "crm.Conversation")
+    messages = table(settings, "crm.Message")
+    routes = table(settings, "crm_channels2.MessageRoute")
+    jobs = table(settings, "crm_channels2.SendJob")
+    # Group by conversation before looking at messages. Each overdue task
+    # contributes to exactly one group, even when a reply has several parts.
+    query = f"""WITH selected_tasks AS MATERIALIZED (
+        SELECT conversationid, userid, status, dueat, updatedat FROM {tasks}
+        WHERE institutionid=%s AND status IN ('pending','completed')
+      ), totals AS ({totals} FROM selected_tasks), overdue_threads AS (
+        SELECT conversationid, count(*) AS task_count FROM selected_tasks
+        WHERE status='pending' AND dueat<%s GROUP BY conversationid
+      ), classified AS (
+        SELECT overdue.task_count, CASE
+          WHEN v.state='closed' THEN 'closed'
+          WHEN incoming.sequence IS NULL THEN 'unverified'
+          WHEN EXISTS (
+            SELECT 1 FROM {messages} m JOIN {routes} r ON r.messageid=m.messageid AND r.institutionid=%s
+            JOIN {jobs} q ON q.institutionid=r.institutionid AND q.queueid=r.queueid
+            WHERE m.conversationid=overdue.conversationid AND m.sequence>incoming.sequence
+              AND m.direction='outgoing' AND q.externalid IS NOT NULL AND q.state IN ('sent','delivered','read')
+              AND CASE WHEN pg_input_is_valid(q.payload::text,'jsonb') THEN
+                COALESCE(q.payload::jsonb->>'origin','') NOT IN ('broadcast','campaign','marketing','remarketing')
+                AND COALESCE(q.payload::jsonb->>'handoffNotice','false')<>'true'
+              ELSE FALSE END
+          ) THEN 'confirmed_reply'
+          WHEN v.controlmode='human' THEN 'human_unanswered'
+          WHEN incoming.createdat>=%s THEN 'recent_unanswered'
+          ELSE 'older_unanswered' END AS category
+        FROM overdue_threads overdue LEFT JOIN {conversations} v ON v.conversationid=overdue.conversationid
+        LEFT JOIN LATERAL (
+          SELECT m.sequence,m.createdat FROM {messages} m
+          JOIN {routes} r ON r.messageid=m.messageid AND r.institutionid=%s AND r.actorkind='external'
+          WHERE m.conversationid=overdue.conversationid AND m.direction='incoming'
+            AND m.body NOT IN ('[reaction]','[revoke]')
+          ORDER BY m.sequence DESC LIMIT 1
+        ) incoming ON TRUE
+      ) SELECT totals.*, COALESCE((SELECT jsonb_object_agg(category,total) FROM (
+        SELECT category,sum(task_count) AS total FROM classified GROUP BY category
+      ) groups),'{{}}'::jsonb) FROM totals"""
+    *counts, breakdown = c.native(
+        query, inst, *args, until, inst, until - timedelta(hours=24), inst,
+    ).fetchone()
+    return {**dict(zip(fields, counts, strict=True)), "overdue_breakdown": breakdown}
+
+
 def read(settings, days=7, now=None):
     start, end = window(days, now)
     # Native PG timestamps are UTC without a zone, as in the existing workspace.
@@ -37,7 +96,8 @@ def read(settings, days=7, now=None):
         if not enabled.get("overview", False):
             raise HTTPException(403, "module_disabled")
         result = {"generated_at": end.isoformat(), "start": start.isoformat(), "end": end.isoformat(), "timezone": "America/Bogota", "days": days, "inbox": None, "followups": None, "comments": None}
-        if permitted(actions, enabled, "inbox.read", "inbox"):
+        can_read_inbox = permitted(actions, enabled, "inbox.read", "inbox")
+        if can_read_inbox:
             messages = table(settings, "crm.Message")
             conversations = table(settings, "crm.Conversation")
             routes = table(settings, "crm_channels2.MessageRoute")
@@ -82,12 +142,7 @@ def read(settings, days=7, now=None):
             row = c.execute("SELECT COUNT(*) FROM crm_channels2.SocialComment s JOIN crm_channels2.Integration i ON i.InstitutionId=s.InstitutionId AND i.IntegrationId=s.IntegrationId WHERE s.InstitutionId=? AND s.ReceivedAt>=? AND s.ReceivedAt<=?" + incoming_only_sql(), institution(settings), since, until).fetchone()
             result["comments"] = {"received": row[0]}
         if permitted(actions, enabled, "crm.read", "clients"):
-            tasks = table(settings, "crm_workspace.Task")
-            totals = c.native(f"""SELECT count(*) FILTER(WHERE status='pending'),
-              count(*) FILTER(WHERE status='pending' AND dueat<%s),
-              count(*) FILTER(WHERE status='completed' AND updatedat>=%s AND updatedat<=%s)
-              FROM {tasks} WHERE institutionid=%s""", until, since, until, institution(settings)).fetchone()
-            result["followups"] = dict(zip(("pending", "overdue", "completed"), totals, strict=True))
+            result["followups"] = followup_totals(c, settings, since, until, include_inbox=can_read_inbox)
     return result
 
 
