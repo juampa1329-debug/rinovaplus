@@ -434,7 +434,10 @@ def _dispatch_authorized(c, settings, job, payload):
                           json.dumps(data), institution(settings), payload["automationId"])
             raise HTTPException(409, "gemini_reply_context_changed")
     if data.get("siie_document"):
-        from app.institutional.siie_agent import authorize_dispatch
+        if data["siie_document"].get("commercial"):
+            from app.institutional.siie_commercial_agent import authorize_dispatch
+        else:
+            from app.institutional.siie_agent import authorize_dispatch
         authorize_dispatch(c, settings, data, payload, part)
     else:
         voice_audio.authorize_dispatch(c, settings, data, payload, part)
@@ -680,10 +683,13 @@ class Worker:
                 )
                 grounded = reply_context(c, settings, data, context)
                 reviewed_answer = grounded.get("department_reply") or grounded.get("school_overview")
+                commercial_intent = None
                 if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
                     from app.institutional.financial_guidance import other_program_voucher_notice, preicfes_intake_notice
+                    from app.institutional import siie_commercial_agent
 
-                    if grounded.get("payment_guidance", {}).get("other_program_voucher"):
+                    commercial_intent = siie_commercial_agent.request(c, settings, data, context["Body"], grounded)
+                    if commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
                         reviewed_answer = other_program_voucher_notice()
                     else:
                         notice = preicfes_intake_notice(grounded, context["Body"])
@@ -829,7 +835,10 @@ class Worker:
                     before=before_attempt,
                     enabled=delivery_options.get("show_typing", True),
                 )
-            if reviewed_answer:
+            if commercial_intent:
+                generated = siie_commercial_agent.run(settings, data, commercial_intent, before_attempt)
+                result = None
+            elif reviewed_answer:
                 generated = reviewed_answer
                 result = None
             elif (grounded.get("siie_tool_context", {}).get("document_voucher_continuation")

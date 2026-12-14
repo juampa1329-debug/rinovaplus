@@ -31,6 +31,7 @@ def section(kind, identity):
         "ap",
         "ct",
         "cr",
+        "cv",
         "hp",
     }:
         raise ValueError("invalid_siie_record_kind")

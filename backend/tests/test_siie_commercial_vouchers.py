@@ -1,0 +1,321 @@
+import json
+from contextlib import nullcontext
+
+import httpx2 as httpx
+import pytest
+from fastapi import HTTPException
+
+from app.institutional import siie_commercial_agent as agent
+from app.institutional import siie_environment
+from app.institutional.siie_commercial_client import CommercialClient, pdf_location
+from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
+from app.institutional.siie_identity import document_declarations
+
+ENGLISH = {"idInscripcion": 610, "idEstudiante": 320, "idOferta": 111, "idPeriodo": 129}
+TOURISM = {"idInscripcion": 611, "idEstudiante": 320, "idOferta": 112, "idPeriodo": 129}
+PLAN = {
+    "idPlan": 15,
+    "nombre": "Financiado",
+    "detalles": [
+        {"concepto": "Matrícula", "fechaPago": "2027-02-15", "valor": 410000},
+        {"concepto": "Cuota 1", "fechaPago": "2027-03-08", "valor": 410000},
+    ],
+}
+
+
+@pytest.fixture
+def source(monkeypatch):
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWebPlusTest/")
+    monkeypatch.setenv("SIIE_API_TOKEN", "fixture-value-that-is-not-a-real-key")
+    calls = []
+    routes = {}
+
+    def handle(request):
+        route = request.url.path.split("/Api/CRM/v1/")[-1]
+        assert request.headers["X-API-Key"] == "fixture-value-that-is-not-a-real-key"
+        sent = (
+            json.loads(request.content)
+            if request.method == "POST"
+            else dict(request.url.params)
+        )
+        calls.append((request.method, route, sent))
+        status, body = routes[route](sent)
+        if isinstance(body, bytes):
+            return httpx.Response(
+                status, content=body, headers={"content-type": "application/pdf"}
+            )
+        return httpx.Response(status, json=body)
+
+    client = CommercialClient(
+        siie_environment.current(), transport=httpx.MockTransport(handle)
+    )
+    return client, calls, routes
+
+
+@pytest.fixture
+def flow(monkeypatch, source):
+    client, _, _ = source
+    records = {}
+    monkeypatch.setattr(
+        "app.institutional.siie_records.get", lambda c, s, k, i: records.get(i)
+    )
+
+    def put(c, settings, kind, identity, metadata, private, old):
+        assert old == records.get(identity)
+        records[identity] = {
+            "revision": 1 if old is None else old["revision"] + 1,
+            "metadata": metadata,
+            "private": private,
+        }
+
+    monkeypatch.setattr("app.institutional.siie_records.put", put)
+    monkeypatch.setattr(
+        "app.institutional.siie_commercial_vouchers.transaction",
+        lambda *a, **kw: nullcontext(),
+    )
+    return VoucherFlow(None, client, lambda c: None, lambda: None), records
+
+
+def test_student_with_two_registrations_gets_separate_vouchers_and_reuses_each_pdf(
+    source, flow
+):
+    client, calls, routes = source
+    workflow, records = flow
+    routes.update(
+        {
+            "CatalogosInscripcion.aspx": lambda sent: (
+                200,
+                {
+                    "data": {
+                        "idPeriodo": 129,
+                        "tiposDocumento": [
+                            {"valor": 8, "nombre": "Cédula de ciudadanía"}
+                        ],
+                        "ofertas": [
+                            {"valor": 111, "nombre": "Inglés Nocturno"},
+                            {
+                                "valor": 112,
+                                "nombre": "Servicios Hoteleros y Agencias Turísticas",
+                            },
+                            {"valor": 113, "nombre": "PRE-ICFES SÁBADO"},
+                        ],
+                    }
+                },
+            ),
+            "ConsultaInscripcion.aspx": lambda sent: (
+                200,
+                {"data": {111: ENGLISH, 112: TOURISM}[sent["idOferta"]]},
+            ),
+            "Commercial/FinancialPlans.aspx": lambda sent: (
+                200,
+                {
+                    "alcance": "financial_plan_catalog",
+                    "idPeriodo": "129",
+                    "idProgramaOfrecido": sent["idProgramaOfrecido"],
+                    "planes": [
+                        {
+                            "idPlan": "15",
+                            "nombrePlan": PLAN["nombre"],
+                            "cronograma": [
+                                {
+                                    **row,
+                                    "fechaPago": row["fechaPago"] + "T00:00:00",
+                                    "idDetallePlan": "17",
+                                }
+                                for row in PLAN["detalles"]
+                            ],
+                        }
+                    ],
+                },
+            ),
+            "Commercial/AsignarPlan.aspx": lambda sent: (
+                201,
+                {
+                    "data": {
+                        "planes": [
+                            {
+                                **PLAN,
+                                "idPlanEstudiante": sent["idProgramaOfrecido"] + 800,
+                            }
+                        ]
+                    }
+                },
+            ),
+            "Commercial/GenerarVolante.aspx": lambda sent: (
+                201,
+                {
+                    "data": {
+                        "idVolante": sent["idPlanEstudiante"] + 1000,
+                        "idDetallePlanEst": sent["idPlanEstudiante"] + 2000,
+                        "pdfUrl": "Commercial/VolantePdf.aspx?id="
+                        + str(sent["idPlanEstudiante"] + 1000),
+                    }
+                },
+            ),
+            "Commercial/VolantePdf.aspx": lambda sent: (
+                200,
+                b"%PDF-1.7\n" + sent["id"].encode(),
+            ),
+        }
+    )
+    options, unresolved = agent.quote_options(
+        client,
+        {"type": "CC", "number": "0009991122"},
+        ["Proeficiencia en Inglés", "Servicios Hoteleros y Agencias Turísticas"],
+    )
+    assert not unresolved
+    assert [item["registration"] for item in options] == [ENGLISH, TOURISM]
+    assert "Plan C1 · Inglés Nocturno" in agent.quote_message(options, unresolved)
+    assert "Plan C2 · Servicios Hoteleros" in agent.quote_message(options, unresolved)
+    for option, pdf in zip(options, [b"1911", b"1912"], strict=True):
+        found = workflow.issue(option["registration"], option["plan"])
+        assert workflow.pdf(found).endswith(pdf)
+        assert workflow.pdf(
+            workflow.issue(option["registration"], option["plan"])
+        ) == workflow.pdf(found)
+    assert len(records) == 2
+    lookup = [
+        sent for method, path, sent in calls if path == "ConsultaInscripcion.aspx"
+    ]
+    assert lookup == [
+        {"tipoId": 8, "documento": "0009991122", "idOferta": offer, "idPeriodo": 129}
+        for offer in [111, 112]
+    ]
+    assign = [
+        sent for method, path, sent in calls if path == "Commercial/AsignarPlan.aspx"
+    ]
+    assert assign == [
+        {
+            "idEstudiante": 320,
+            "idProgramaOfrecido": offer,
+            "plan": {"idPlan": 15, "detalles": PLAN["detalles"]},
+        }
+        for offer in [111, 112]
+    ]
+    vouchers = [
+        sent for method, path, sent in calls if path == "Commercial/GenerarVolante.aspx"
+    ]
+    assert vouchers == [
+        {"idEstudiante": 320, "idPlanEstudiante": plan_id} for plan_id in [911, 912]
+    ]
+
+
+def test_assignment_conflict_reuses_only_exact_program_period_and_plan(source):
+    client, _, routes = source
+    correct = {
+        **PLAN,
+        "idPlanEstudiante": 901,
+        "idProgramaOfrecido": 111,
+        "idPeriodo": 129,
+    }
+    other = {**correct, "idPlanEstudiante": 902, "idProgramaOfrecido": 112}
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (
+        409,
+        {"code": "plan_existente", "data": {"planes": [other, correct]}},
+    )
+    assert client.assign(ENGLISH, PLAN) == {"idPlanEstudiante": 901}
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (
+        409,
+        {"code": "plan_existente", "planes": [other]},
+    )
+    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+        client.assign(ENGLISH, PLAN)
+
+
+def test_uncertain_assignment_blocks_only_that_registration(source, flow):
+    client, calls, routes = source
+    workflow, records = flow
+    routes["Commercial/FinancialPlans.aspx"] = lambda sent: (200, {"planes": [PLAN]})
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (500, {"code": "unknown"})
+    with pytest.raises(HTTPException, match="siie_commercial_operation_unconfirmed"):
+        workflow.issue(ENGLISH, PLAN)
+    with pytest.raises(
+        HTTPException, match="siie_commercial_operation_needs_reconciliation"
+    ):
+        workflow.issue(ENGLISH, PLAN)
+    with pytest.raises(HTTPException, match="siie_commercial_operation_unconfirmed"):
+        workflow.issue(TOURISM, PLAN)
+    assert [row[2]["idProgramaOfrecido"] for row in calls if row[0] == "POST"] == [
+        111,
+        112,
+    ]
+    assert (
+        records[enrollment_key(client.environment, ENGLISH)]["private"]["pending"]
+        == "assignment"
+    )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://another.invalid/x.pdf",
+        "//another.invalid/x.pdf",
+        "https://siieplus.online/SIIEWebPlus/Api/CRM/v1/x.pdf",
+        "Commercial/%2e%2e/VolantePdf.aspx",
+    ],
+)
+def test_pdf_url_cannot_send_the_key_outside_the_configured_environment(source, url):
+    client, calls, _ = source
+    with pytest.raises(HTTPException, match="siie_commercial_invalid_response"):
+        pdf_location(client.environment, url)
+    assert not calls
+
+
+def test_split_document_accepts_a_known_transposition_without_guessing_type():
+    text = [
+        {"MessageId": "number", "Body": "0009991122"},
+        {"MessageId": "type", "Body": "Cedula de ciuadadania"},
+    ]
+    assert list(document_declarations(text)) == [
+        ({"type": "CC", "number": "0009991122"}, "number", "type")
+    ]
+    assert list(document_declarations(text[:1])) == []
+
+
+def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, source):
+    client, _, _ = source
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", "chat")
+    data = {
+        "integration": "account",
+        "conversation": "chat",
+        "identity": "sender",
+        "epoch": 5,
+        "incoming": "choice",
+    }
+    second = {"registration": TOURISM, "plan": PLAN, "label": "Turismo"}
+    quote = {
+        "epoch": 5,
+        "response_parts": [{"id": "quote"}],
+        "siie_commercial_quote": {
+            "environment": client.environment.document(),
+            "choices": [
+                {"registration": ENGLISH, "plan": PLAN, "label": "Inglés"},
+                second,
+            ],
+        },
+    }
+    state = "failed"
+    monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
+
+    def one(cursor, query, *args):
+        if "ProviderOperation" in query:
+            return {"ResultMetadata": json.dumps(quote)}
+        assert args == ("choice", "institution", "account", "quote")
+        return {"State": state}
+
+    monkeypatch.setattr(agent.db, "one", one)
+    assert agent.request(None, None, data, "Plan C2", {}) == {"quote_required": True}
+    state = "delivered"
+    assert agent.request(None, None, data, "Elijo Plan C2", {}) == {
+        "choice": second,
+        "index": 2,
+    }
+    assert (
+        agent.request(None, None, {**data, "conversation": "different"}, "Plan C2", {})
+        is None
+    )
+    assert agent.request(None, None, {**data, "epoch": 6}, "Plan C2", {}) == {
+        "quote_required": True
+    }
+    assert agent.request(None, None, data, "Plan 2", {}) is None

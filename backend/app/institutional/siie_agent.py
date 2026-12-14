@@ -764,6 +764,11 @@ def tool_failure(error, action):
 
 
 def store_pdf(service, result):
+    return store_verified_pdf(service.settings, service.data, service.tx, service.actor,
+                              lambda: service.guard(), result, filename="volante-preicfes.pdf")
+
+
+def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename):
     from app.institutional.channel_media import quota, mark_ready
     from app.modules.inbox.infrastructure import media_files as files
 
@@ -771,31 +776,32 @@ def store_pdf(service, result):
     identity = str(
         uuid5(
             UUID(result["flow_id"]),
-            "pdf:" + order["orderId"] + ":" + order["pdf"]["version"] + ":" + db.uid(service.data["incoming"]),
+            "pdf:" + order["orderId"] + ":" + order["pdf"]["version"] + ":" + db.uid(data["incoming"]),
         )
     )
-    with service.tx(True) as c:
-        service.actor(c)
+    with tx(True) as c:
+        actor(c)
         existing = db.one(
             c,
             "SELECT * FROM crm_channels4.MediaAsset WHERE InstitutionId=? AND MediaId=?",
-            db.institution(service.settings),
+            db.institution(settings),
             identity,
         )
         if existing:
             if existing["MessageId"] is not None:
                 return {"already_queued": True}
         else:
-            quota(c, service.settings, service.data["conversation"])
+            quota(c, settings, data["conversation"])
             c.execute(
                 "INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,IntegrationId,IdentityId,ConversationId,"
                 "SourceKind,State,Kind,FileName,ProviderReference,ExpiresAt) "
-                "VALUES(?,?,?,?,?,'provider','processing','document','volante-preicfes.pdf',?,DATEADD(hour,24,SYSUTCDATETIME()))",
+                "VALUES(?,?,?,?,?,'provider','processing','document',?,?,DATEADD(hour,24,SYSUTCDATETIME()))",
                 identity,
-                db.institution(service.settings),
-                service.data["integration"],
-                service.data["identity"],
-                service.data["conversation"],
+                db.institution(settings),
+                data["integration"],
+                data["identity"],
+                data["conversation"],
+                filename,
                 json.dumps(
                     {
                         "generatedBy": "siie",
@@ -804,10 +810,10 @@ def store_pdf(service, result):
                     }
                 ),
             )
-    service.guard()
+    guard()
     files.path(identity, ".part").write_bytes(result["pdf"])
     try:
-        info = files.inspect_file(identity, "volante-preicfes.pdf")
+        info = files.inspect_file(identity, filename)
     finally:
         files.path(identity, ".part").unlink(missing_ok=True)
     if (
@@ -815,11 +821,11 @@ def store_pdf(service, result):
         or info["mime"] != "application/pdf"
     ):
         raise HTTPException(409, "siie_finance_invalid_response")
-    with service.tx(True) as c:
-        service.actor(c)
+    with tx(True) as c:
+        actor(c)
         mark_ready(
             c,
-            service.settings,
+            settings,
             identity,
             info,
             {

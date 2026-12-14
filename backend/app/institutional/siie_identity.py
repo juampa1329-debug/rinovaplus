@@ -5,7 +5,7 @@ import unicodedata
 
 
 TYPES = {
-    "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC",
+    "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC", "CEDULA DE CIUADADANIA": "CC",
     "TI": "TI", "TARJETA": "TI", "TARJETA DE IDENTIDAD": "TI", "TARJETA IDENTIDAD": "TI",
     "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
     "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT",

@@ -369,13 +369,15 @@ def context(
     from app.institutional.financial_guidance import for_turn, other_program_voucher_context, preicfes_intake_context
     payment_guidance = for_turn(question, public=public, reply_turn=reply_turn)
     if not public and conversation:
-        intake = preicfes_intake_context(history, material.get("selected"), commercial_interest.get("candidates", []))
+        selected_program = material.get("selected")
+        candidates = commercial_interest.get("candidates", [])
+        intake = preicfes_intake_context(history, selected_program, candidates)
         if intake:
             payment_guidance["preicfes_intake"] = intake
         elif material.get("selected") or commercial_interest.get("candidates"):
             payment_guidance["other_program_identified"] = True
             if other_program_voucher_context(
-                question, prior_history, material.get("selected"), commercial_interest.get("candidates", []),
+                question, prior_history, None if comparison else selected_program, candidates,
             ):
                 payment_guidance["other_program_voucher"] = True
     payload["orientacion_financiera"] = payment_guidance
@@ -391,6 +393,11 @@ def context(
         "payment_guidance": payment_guidance,
         **({"reply_turn": reply_turn} if reply_turn and not public else {}),
     }
+    if payment_guidance.get("other_program_voucher"):
+        programs = candidates if comparison or not selected_program else (selected_program,)
+        result["commercial_voucher_programs"] = tuple(dict.fromkeys(
+            item["name"] for item in programs if item.get("name")
+        ))
     if not public and (guidance := institution_contacts.department_reply(question)):
         result["department_reply"] = guidance
     if school_overview:

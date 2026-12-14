@@ -1,0 +1,336 @@
+"""Quote and deliver commercial vouchers through the ordinary WhatsApp worker."""
+
+import hashlib
+import json
+import os
+import re
+import unicodedata
+
+from fastapi import HTTPException
+
+from app.institutional import db, financial_guidance, siie_environment, siie_records
+from app.institutional.agent_catalog import preparatory_program
+from app.institutional.reply_delivery import ACCEPTED
+from app.institutional.siie_commercial_client import (
+    CommercialClient,
+    collection,
+    positive,
+)
+from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
+from app.institutional.siie_identity import document_declarations
+from app.institutional.siie_onboarding import recent_declarations
+
+
+def enabled(data):
+    if os.getenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED") != "true":
+        return False
+    pilot = os.getenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", "").strip()
+    return not pilot or data.get("conversation") == pilot
+
+
+def normalized(value):
+    return " ".join(
+        re.findall(
+            r"[a-z0-9]+",
+            "".join(
+                letter
+                for letter in unicodedata.normalize("NFKD", value.casefold())
+                if not unicodedata.combining(letter)
+            ),
+        )
+    )
+
+
+def offer_matches(program, label):
+    if preparatory_program({"name": label}):
+        return False
+    name, offer = normalized(program), normalized(label)
+    if (" " + name + " ") in (" " + offer + " "):
+        return True
+    english = {"ingles", "proeficiencia en ingles", "proficiencia en ingles"}
+    return name in english and re.search(r"\bingles\b", offer) is not None
+
+
+def quote_options(client, declaration, programs):
+    catalog = client.catalogs()
+    choices = []
+    registrations, unresolved = set(), []
+    for program in programs:
+        offers = {}
+        for entry in collection(catalog, "ofertas"):
+            label = entry.get("nombre")
+            if isinstance(label, str) and offer_matches(program, label):
+                key = (
+                    positive(entry.get("valor")),
+                    positive(entry.get("idPeriodo", catalog.get("idPeriodo"))),
+                )
+                shift = entry.get("jornada")
+                offers[key] = (
+                    f"{label} · {shift}" if isinstance(shift, str) and shift else label
+                )
+        if not 1 <= len(offers) <= 6:
+            unresolved.append(program)
+            continue
+        matches = []
+        for (offer, period), label in offers.items():
+            try:
+                found = client.registration(catalog, declaration, offer, period)
+            except HTTPException as error:
+                if error.detail == "siie_commercial_registration_ambiguous":
+                    matches = []
+                    break
+                if error.detail != "siie_commercial_registration_not_found":
+                    raise
+            else:
+                matches.append((found, label))
+        if len(matches) != 1:
+            unresolved.append(program)
+            continue
+        registration, label = matches[0]
+        identity = enrollment_key(client.environment, registration)
+        if identity in registrations:
+            continue
+        registrations.add(identity)
+        plans = client.plans(registration)
+        if not plans or len(choices) + len(plans) > 8:
+            unresolved.append(program)
+            continue
+        choices.extend(
+            {"label": label, "registration": registration, "plan": item}
+            for item in plans
+        )
+    if not choices:
+        raise HTTPException(409, "siie_commercial_offer_review")
+    return choices, unresolved
+
+
+def quote_message(choices, unresolved):
+    lines = [
+        "Encontré tu inscripción en SIIE. Estas son las opciones de pago vigentes. 📄"
+    ]
+    for index, option in enumerate(choices, 1):
+        plan = option["plan"]
+        rows = [
+            f"• {row['concepto']} — ${row['valor']:,} COP · {row['fechaPago']}".replace(
+                ",", "."
+            )
+            for row in plan["detalles"]
+        ]
+        lines.append(
+            f"*Plan C{index} · {option['label']} · {plan['nombre']}*\n"
+            + "\n".join(rows)
+        )
+    if unresolved:
+        lines.append(
+            "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
+        )
+    lines.append(
+        "Responde con el código del plan que prefieres, por ejemplo *Plan C1*. "
+        "Si tienes dos programas, elige el plan de cada uno por separado."
+    )
+    return "\n\n".join(lines)
+
+
+def accepted_quote(c, settings, data, index):
+    from app.institutional.whatsapp_gemini import ACTION
+
+    item = db.one(
+        c,
+        "SELECT TOP(1) ResultMetadata FROM crm_channels2.ProviderOperation "
+        "WHERE InstitutionId=? AND IntegrationId=? AND Action=? AND Status='confirmed' "
+        "AND JSON_VALUE(ResultMetadata,'$.conversation')=? "
+        "AND JSON_VALUE(ResultMetadata,'$.identity')=? "
+        "AND JSON_VALUE(ResultMetadata,'$.siie_commercial_quote.environment.base_url') "
+        "IS NOT NULL AND CreatedAt>=DATEADD(minute,-30,SYSUTCDATETIME()) "
+        "ORDER BY CreatedAt DESC,OperationId DESC",
+        db.institution(settings),
+        data["integration"],
+        ACTION,
+        data["conversation"],
+        data["identity"],
+    )
+    if not item:
+        return None
+    value = json.loads(item["ResultMetadata"])
+    quote = value["siie_commercial_quote"]
+    if (
+        value["epoch"] != data["epoch"]
+        or quote["environment"] != siie_environment.current().document()
+        or index > len(quote["choices"])
+        or not value.get("response_parts")
+    ):
+        return None
+    for part in value["response_parts"]:
+        receipt = db.one(
+            c,
+            "SELECT j.State FROM crm_channels2.SendJob j "
+            "JOIN crm.Message outgoing ON outgoing.MessageId=j.MessageId "
+            "JOIN crm.Message incoming "
+            "ON incoming.ConversationId=outgoing.ConversationId "
+            "AND incoming.Sequence>outgoing.Sequence "
+            "WHERE j.InstitutionId=? AND j.IntegrationId=? "
+            "AND j.MessageId=? AND incoming.MessageId=?",
+            data["incoming"],
+            db.institution(settings),
+            data["integration"],
+            part["id"],
+        )
+        if not receipt or receipt["State"] not in ACCEPTED:
+            return None
+    return quote["choices"][index - 1]
+
+
+def actor(c, settings, data):
+    from app.institutional.whatsapp_gemini import source
+
+    if not enabled(data):
+        raise HTTPException(409, "siie_commercial_disabled")
+    source(c, settings, data["integration"], data)
+
+
+def request(c, settings, data, body, grounded):
+    if not enabled(data) or data.get("channel", "whatsapp") != "whatsapp":
+        return None
+    found = re.fullmatch(
+        r"(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])", normalized(body)
+    )
+    if found:
+        index = int(found[1])
+        option = accepted_quote(c, settings, data, index)
+        return (
+            {"choice": option, "index": index} if option else {"quote_required": True}
+        )
+    if not grounded.get("payment_guidance", {}).get("other_program_voucher"):
+        return None
+    programs = grounded.get("commercial_voucher_programs", ())
+    if not programs:
+        return None
+    sender = {
+        "conversationId": data["conversation"],
+        "channelAccountId": data["integration"],
+        "identity_id": data["identity"],
+    }
+    notes = recent_declarations(c, settings, sender)
+    documents = {
+        (value["type"], value["number"])
+        for value, _, _ in document_declarations(notes[:8])
+    }
+    if len(documents) != 1:
+        return {"document_required": True}
+    kind, number = documents.pop()
+    return {"programs": programs, "declaration": {"type": kind, "number": number}}
+
+
+def run(settings, data, intent, guard):
+    from app.institutional.siie_agent import store_verified_pdf
+
+    if intent.get("document_required"):
+        return (
+            "Para consultar tu volante, compárteme el tipo y número del documento "
+            "que usaste en el formulario."
+        )
+    if intent.get("quote_required"):
+        return (
+            "Para darte un volante con el valor vigente, dime de qué programa "
+            "quieres consultar los planes de pago."
+        )
+    guard()
+    environment = siie_environment.current()
+    client = CommercialClient(environment)
+    try:
+        if "choice" not in intent:
+            options, unresolved = quote_options(
+                client, intent["declaration"], intent["programs"]
+            )
+            data["siie_commercial_quote"] = {
+                "environment": environment.document(),
+                "choices": options,
+            }
+            if unresolved:
+                data["siie_needs_review"] = True
+            return quote_message(options, unresolved)
+        choice = intent["choice"]
+
+        def verify(cursor):
+            actor(cursor, settings, data)
+            if accepted_quote(cursor, settings, data, intent["index"]) != choice:
+                raise HTTPException(409, "siie_commercial_quote_changed")
+
+        flow = VoucherFlow(settings, client, verify, guard)
+        registration = choice["registration"]
+        receipt = flow.issue(registration, choice["plan"])
+        pdf = flow.pdf(receipt)
+        digest = hashlib.sha256(pdf).hexdigest()
+        # Follow the same validated MediaAsset and outbox path as PRE-ICFES.
+        commercial_id = enrollment_key(environment, registration)
+        document = store_verified_pdf(
+            settings,
+            data,
+            flow.tx,
+            verify,
+            guard,
+            {
+                "flow_id": commercial_id,
+                "pdf": pdf,
+                "order": {
+                    "orderId": str(receipt["idVolante"]),
+                    "pdf": {"version": digest, "sha256": digest},
+                },
+            },
+            filename="volante-cbn.pdf",
+        )
+        if document.get("already_queued"):
+            return "Ya hay un envío registrado para ese volante."
+        data["siie_document"] = {**document, "commercial": True}
+        production = (
+            financial_guidance.environment_name(environment.document()) == "produccion"
+        )
+        data["siie_document_followups"] = (
+            [financial_guidance.CASH_MESSAGE, financial_guidance.CARD_MESSAGE]
+            if production
+            else []
+        )
+        return (
+            f"📄 Aquí tienes el volante de *{choice['label']}* "
+            f"para el plan *{choice['plan']['nombre']}*."
+            + (
+                ""
+                if production
+                else " Es un volante de prueba. Por favor, no realices ningún pago."
+            )
+        )
+    except HTTPException as error:
+        if not str(error.detail).startswith("siie_commercial_"):
+            raise
+        data["siie_tool_error_code"] = error.detail
+        data["siie_needs_review"] = True
+        if error.detail == "siie_commercial_offer_review":
+            return (
+                "No pude confirmar una inscripción única para ese programa. "
+                "Un asesor revisará el programa, la jornada y el período contigo."
+            )
+        return (
+            "SIIE todavía no confirmó el volante de ese programa. "
+            "Un asesor revisará tu inscripción para continuar."
+        )
+
+
+def authorize_dispatch(c, settings, data, payload, part):
+    actor(c, settings, data)
+    document = data["siie_document"]
+    attachment = not part or part.get("kind") in {None, "document"}
+    if payload.get("mediaId") != (document["media_id"] if attachment else None):
+        raise HTTPException(409, "siie_agent_document_mismatch")
+    record = siie_records.get(c, settings, "cv", document["flow_id"])
+    if (
+        not record
+        or str(record["private"].get("voucher", {}).get("idVolante"))
+        != document["order_id"]
+    ):
+        raise HTTPException(409, "siie_agent_document_mismatch")
+    environment = siie_environment.current()
+    if (
+        enrollment_key(environment, record["private"]["registration"])
+        != document["flow_id"]
+    ):
+        raise HTTPException(409, "siie_environment_changed")
