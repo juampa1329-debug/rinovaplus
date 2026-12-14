@@ -161,12 +161,13 @@ def test_student_with_two_registrations_gets_separate_vouchers_and_reuses_each_p
             ),
         }
     )
-    options, unresolved = agent.quote_options(
+    verified, unresolved = agent.registered_programs(
         client,
         {"type": "CC", "number": "0009991122"},
         ["Proeficiencia en Inglés", "Servicios Hoteleros y Agencias Turísticas"],
         lambda registration: True,
     )
+    options, unresolved = agent.quote_options(client, verified, unresolved)
     assert not unresolved
     assert [item["registration"] for item in options] == [ENGLISH, TOURISM]
     assert "Plan C1 · Inglés Nocturno" in agent.quote_message(options, unresolved)
@@ -247,6 +248,100 @@ def test_uncertain_assignment_blocks_only_that_registration(source, flow):
         records[enrollment_key(client.environment, ENGLISH)]["private"]["pending"]
         == "assignment"
     )
+
+
+@pytest.mark.parametrize(
+    ("stored", "status_only", "expected", "expected_remote"),
+    [
+        ({"pending": "assignment"}, False, "pendiente de confirmación", []),
+        ({"assignment": {"idPlanEstudiante": 901}}, True, "el plan está asignado", []),
+        (
+            {"assignment": {"idPlanEstudiante": 901}},
+            False,
+            "Verifiqué el plan asignado",
+            ["Commercial/GenerarVolante.aspx", "Commercial/VolantePdf.aspx"],
+        ),
+        (
+            {
+                "assignment": {"idPlanEstudiante": 901},
+                "voucher": {
+                    "idVolante": 1911,
+                    "idDetallePlanEst": 2911,
+                    "pdfUrl": "Commercial/VolantePdf.aspx",
+                },
+            },
+            False,
+            "Verifiqué el plan asignado",
+            ["Commercial/VolantePdf.aspx"],
+        ),
+    ],
+)
+def test_document_lookup_checks_and_reuses_the_same_enrollment(
+    monkeypatch, source, flow, stored, status_only, expected, expected_remote
+):
+    client, calls, routes = source
+    _, records = flow
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr(agent, "owner_matches", lambda *args: True)
+    monkeypatch.setattr(agent, "transaction", lambda *args, **kw: nullcontext())
+    routes["CatalogosInscripcion.aspx"] = lambda _: (
+        200,
+        {
+            "idPeriodo": 129,
+            "tiposDocumento": [{"valor": 8, "nombre": "Cédula de ciudadanía"}],
+            "ofertas": [{"valor": 111, "nombre": "Inglés Nocturno"}],
+        },
+    )
+    routes["ConsultaInscripcion.aspx"] = lambda _: (200, ENGLISH)
+    routes["Commercial/GenerarVolante.aspx"] = lambda sent: (
+        200,
+        {
+            **sent,
+            "reutilizado": True,
+            "idVolante": 1911,
+            "idDetallePlanEst": 2911,
+            "pdfUrl": "Commercial/VolantePdf.aspx",
+        },
+    )
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+    records[enrollment_key(client.environment, ENGLISH)] = {
+        "revision": 1,
+        "private": {"registration": ENGLISH, "plan": PLAN, **stored},
+    }
+
+    def attachment(settings, data, tx, actor, guard, result, *, filename):
+        assert result["order"]["orderId"] == "1911"
+        assert result["pdf"] == b"%PDF-1.7\n"
+        return {"media_id": "verified"}
+
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", attachment)
+    data = {}
+    answer = agent.run(
+        None,
+        data,
+        {
+            "declaration": {"type": "CC", "number": "0009991122"},
+            "programs": ["Inglés"],
+            "status_only": status_only,
+            "owner": {},
+        },
+        lambda: None,
+    )
+    assert expected in answer
+    assert [path for _, path, _ in calls] == [
+        "CatalogosInscripcion.aspx", "ConsultaInscripcion.aspx", *expected_remote,
+    ]
+    assert bool(data.get("siie_document")) == bool(expected_remote)
+    assert "siie_commercial_quote" not in data
+
+
+def test_existing_assignment_path_never_creates_a_plan(source, flow):
+    _, calls, _ = source
+    workflow, _ = flow
+    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+        workflow.issue(ENGLISH, PLAN, require_assignment=True)
+    assert not calls
 
 
 @pytest.mark.parametrize(

@@ -43,7 +43,7 @@ class VoucherFlow:
             raise HTTPException(409, "siie_commercial_registration_changed")
         return record
 
-    def _start(self, identity, registration, plan, kind):
+    def _start(self, identity, registration, plan, kind, *, assignment=None):
         with self.tx(True) as cursor:
             self.actor(cursor)
             record = self._state(cursor, identity, registration)
@@ -54,6 +54,8 @@ class VoucherFlow:
             )
             if data.get("plan") and data["plan"] != plan:
                 raise HTTPException(409, "siie_commercial_plan_review")
+            if assignment is not None and data.get("assignment") != assignment:
+                raise HTTPException(409, "siie_commercial_assignment_review")
             if data.get(kind):
                 return data[kind]
             if data.get("pending"):
@@ -84,16 +86,18 @@ class VoucherFlow:
                 cursor, self.settings, "cv", identity, {"pending": None}, data, record
             )
 
-    def _operation(self, identity, registration, plan, kind, request):
+    def _operation(
+        self, identity, registration, plan, kind, request, *, assignment=None
+    ):
         self.guard()
-        stored = self._start(identity, registration, plan, kind)
+        stored = self._start(identity, registration, plan, kind, assignment=assignment)
         if stored is not None:
             return stored
         result = request()
         self._complete(identity, registration, kind, result)
         return result
 
-    def issue(self, registration, confirmed_plan):
+    def issue(self, registration, confirmed_plan, *, require_assignment=False):
         identity = enrollment_key(self.client.environment, registration)
         # Only reuse a stored PDF for the same enrollment and selected plan.
         self.guard()
@@ -105,25 +109,25 @@ class VoucherFlow:
             raise HTTPException(409, "siie_commercial_plan_review")
         if stored.get("pending"):
             raise HTTPException(409, "siie_commercial_operation_needs_reconciliation")
+        assignment = stored.get("assignment")
+        if require_assignment and not assignment:
+            raise HTTPException(409, "siie_commercial_assignment_review")
         if stored.get("voucher"):
             return stored["voucher"]
-        if not stored.get("assignment") and confirmed_plan not in self.client.plans(
-            registration
-        ):
-            raise HTTPException(409, "siie_commercial_quote_changed")
-        assignment = self._operation(
-            identity,
-            registration,
-            confirmed_plan,
-            "assignment",
-            lambda: self.client.assign(registration, confirmed_plan),
-        )
+        if not assignment:
+            if confirmed_plan not in self.client.plans(registration):
+                raise HTTPException(409, "siie_commercial_quote_changed")
+            assignment = self._operation(
+                identity, registration, confirmed_plan, "assignment",
+                lambda: self.client.assign(registration, confirmed_plan),
+            )
         return self._operation(
             identity,
             registration,
             confirmed_plan,
             "voucher",
             lambda: self.client.voucher(registration, assignment),
+            assignment=assignment,
         )
 
     def pdf(self, voucher):

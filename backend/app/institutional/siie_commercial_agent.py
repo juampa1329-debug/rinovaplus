@@ -23,13 +23,18 @@ from app.institutional.siie_commercial_client import (
     collection,
     positive,
 )
-from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
+from app.institutional.siie_commercial_vouchers import (
+    VoucherFlow,
+    enrollment_key,
+    enrollment_slice,
+)
 from app.institutional.siie_identity import (
     document_declarations,
     document_input,
     type_input,
 )
 from app.institutional.siie_onboarding import recent_declarations
+from app.institutional.store import transaction
 
 MISSING_QUOTE = (
     "Para darte un volante con el valor vigente, dime de qué programa "
@@ -71,9 +76,9 @@ def offer_matches(program, label):
     return name in english and re.search(r"\bingles\b", offer) is not None
 
 
-def quote_options(client, declaration, programs, verify_owner):
+def registered_programs(client, declaration, programs, verify_owner):
     catalog = client.catalogs()
-    choices = []
+    verified = []
     registrations, unresolved = set(), []
     for program in programs:
         offers = {}
@@ -114,17 +119,71 @@ def quote_options(client, declaration, programs, verify_owner):
         if identity in registrations:
             continue
         registrations.add(identity)
+        verified.append((registration, label))
+    return verified, unresolved
+
+
+def quote_options(client, verified, unresolved):
+    choices = []
+    for registration, label in verified:
         plans = client.plans(registration)
         if not plans or len(choices) + len(plans) > 8:
-            unresolved.append(program)
+            unresolved.append(label)
             continue
         choices.extend(
             {"label": label, "registration": registration, "plan": item}
             for item in plans
         )
-    if not choices:
-        raise HTTPException(409, "siie_commercial_offer_review")
     return choices, unresolved
+
+
+def current_voucher_states(settings, data, environment, verified):
+    states = []
+    with transaction(settings, anonymous=True) as c:
+        actor(c, settings, data)
+        for registration, label in verified:
+            record = siie_records.get(
+                c, settings, "cv", enrollment_key(environment, registration)
+            )
+            stored = record["private"] if record else {}
+            if stored and stored["registration"] != enrollment_slice(registration):
+                raise HTTPException(409, "siie_commercial_registration_changed")
+            state = (
+                "pending"
+                if stored.get("pending")
+                else "issued"
+                if stored.get("voucher")
+                else "assigned"
+                if stored.get("assignment")
+                else "unconfirmed"
+            )
+            states.append(
+                {
+                    "registration": registration,
+                    "label": label,
+                    "state": state,
+                    "plan": stored.get("plan"),
+                }
+            )
+    return states
+
+
+def voucher_status_message(verified, unresolved):
+    captions = {
+        "pending": "hay una operación pendiente de confirmación en SIIE.",
+        "issued": "Rinova tiene un volante emitido para esta inscripción.",
+        "assigned": "el plan está asignado y el volante sigue pendiente.",
+        "unconfirmed": "Rinova aún no tiene un volante confirmado.",
+    }
+    lines = ["Encontré tu inscripción en SIIE. 📄"]
+    lines.extend(
+        f"• {item['label']}: {captions[item['state']]}" for item in verified
+    )
+    if unresolved:
+        lines.append(
+            "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
+        )
+    return "\n\n".join(lines)
 
 
 def quote_message(choices, unresolved):
@@ -480,7 +539,8 @@ def request(c, settings, data, body, grounded):
             return recovered
         if reviewed_resume:
             raise HTTPException(409, "siie_commercial_quote_changed")
-    if not grounded.get("payment_guidance", {}).get("other_program_voucher"):
+    guidance = grounded.get("payment_guidance", {})
+    if not guidance.get("other_program_voucher"):
         return None
     programs = grounded.get("commercial_voucher_programs", ())
     if not programs:
@@ -495,19 +555,27 @@ def request(c, settings, data, body, grounded):
         (value["type"], value["number"])
         for value, _, _ in document_declarations(notes[:8])
     }
+    status_only = bool(guidance.get("voucher_status"))
+    next_installment = bool(guidance.get("voucher_next_installment"))
     if len(documents) != 1:
         missing = (
             "type"
             if not documents and document_input(body)
             else ("number" if not documents and type_input(body) else "both")
         )
-        return {"document_required": missing}
+        return {
+            "document_required": missing,
+            "status_only": status_only,
+            "next_installment": next_installment,
+        }
     kind, number = documents.pop()
     declaration = {"type": kind, "number": number}
     return {
         "programs": programs,
         "declaration": declaration,
         "owner": owner_evidence(c, settings, data, declaration),
+        "status_only": status_only,
+        "next_installment": next_installment,
     }
 
 
@@ -515,18 +583,23 @@ def run(settings, data, intent, guard):
     from app.institutional.siie_agent import store_verified_pdf
 
     if intent.get("document_required"):
+        purpose = "Para consultar tu volante"
+        if intent.get("next_installment"):
+            purpose = "Para consultar el estado de la siguiente cuota de tu volante"
+        elif intent.get("status_only"):
+            purpose = "Para consultar el estado de tu volante"
         if intent["document_required"] == "type":
             return (
-                "Para consultar tu volante, ¿qué tipo de documento usaste en el "
+                f"{purpose}, ¿qué tipo de documento usaste en el "
                 "formulario? Puedes responder cédula de ciudadanía, tarjeta de "
                 "identidad u otro tipo."
             )
         if intent["document_required"] == "number":
             return (
-                "Para consultar tu volante, dime el número registrado en el formulario."
+                f"{purpose}, dime el número registrado en el formulario."
             )
         return (
-            "Para consultar tu volante, compárteme el tipo y número del documento "
+            f"{purpose}, compárteme el tipo y número del documento "
             "que usaste en el formulario."
         )
     if intent.get("quote_required"):
@@ -535,8 +608,10 @@ def run(settings, data, intent, guard):
     environment = siie_environment.current()
     client = CommercialClient(environment)
     try:
-        if "choice" not in intent:
-            options, unresolved = quote_options(
+        choice = intent.get("choice")
+        reuse_assignment = False
+        if not choice:
+            verified, unresolved = registered_programs(
                 client,
                 intent["declaration"],
                 intent["programs"],
@@ -544,17 +619,45 @@ def run(settings, data, intent, guard):
                     intent["owner"], registration, environment.document()
                 ),
             )
-            data["siie_commercial_quote"] = {
-                "environment": environment.document(),
-                "choices": options,
-            }
-            if unresolved:
-                data["siie_needs_review"] = True
-            return quote_message(options, unresolved)
-        choice = intent["choice"]
+            if not verified:
+                raise HTTPException(409, "siie_commercial_offer_review")
+            states = current_voucher_states(settings, data, environment, verified)
+            if intent.get("status_only") or intent.get("next_installment"):
+                return voucher_status_message(states, unresolved)
+            if len(states) == 1 and not unresolved and (
+                states[0]["state"] in {"assigned", "issued"} and states[0]["plan"]
+            ):
+                choice = states[0]
+                reuse_assignment = True
+            else:
+                pending = [item for item in states if item["state"] == "pending"]
+                available = [
+                    (item["registration"], item["label"])
+                    for item in states
+                    if item["state"] != "pending"
+                ]
+                options, unresolved = quote_options(client, available, unresolved)
+                if not options:
+                    if pending:
+                        return voucher_status_message(pending, unresolved)
+                    raise HTTPException(409, "siie_commercial_offer_review")
+                data["siie_commercial_quote"] = {
+                    "environment": environment.document(),
+                    "choices": options,
+                }
+                if unresolved:
+                    data["siie_needs_review"] = True
+                quote = quote_message(options, unresolved)
+                if pending:
+                    return voucher_status_message(pending, []) + "\n\n" + quote
+                return quote
 
         def verify(cursor):
             actor(cursor, settings, data)
+            if reuse_assignment:
+                # This request already verified the document against the
+                # active SIIE enrollment and the current WhatsApp identity.
+                return
             if intent.get("recovered_selection"):
                 matches = (
                     recover_choice(cursor, settings, data, intent["recovery_reply"])
@@ -569,7 +672,9 @@ def run(settings, data, intent, guard):
 
         flow = VoucherFlow(settings, client, verify, guard)
         registration = choice["registration"]
-        receipt = flow.issue(registration, choice["plan"])
+        receipt = flow.issue(
+            registration, choice["plan"], require_assignment=reuse_assignment
+        )
         pdf = flow.pdf(receipt)
         digest = hashlib.sha256(pdf).hexdigest()
         # Follow the same validated MediaAsset and outbox path as PRE-ICFES.
@@ -601,7 +706,8 @@ def run(settings, data, intent, guard):
             if production
             else []
         )
-        return f"📄 Aquí tienes el volante de *{choice['label']}*." + (
+        confirmation = "Verifiqué el plan asignado. " if reuse_assignment else ""
+        return f"{confirmation}📄 Aquí tienes el volante de *{choice['label']}*." + (
             ""
             if production
             else " Es un volante de prueba. Por favor, no realices ningún pago."
@@ -611,7 +717,7 @@ def run(settings, data, intent, guard):
             raise
         data["siie_tool_error_code"] = error.detail
         data["siie_needs_review"] = True
-        if "choice" in intent and error.detail in {
+        if choice and error.detail in {
             "siie_commercial_operation_unconfirmed",
             "siie_commercial_operation_needs_reconciliation",
         }:

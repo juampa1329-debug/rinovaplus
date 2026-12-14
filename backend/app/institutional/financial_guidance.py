@@ -94,10 +94,47 @@ def preicfes_intake_context(history, selected, candidates):
     return {"declared_registration": registered, "document_requested": asked}
 
 
+def other_program_voucher_status(question, history):
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    text = _normalized(question)
+    if re.search(
+        r"\b(?:estado de|como va|que paso con|que ha pasado con|"
+        r"(?:ya )?(?:esta listo|esta disponible|salio|emitieron|generaron))"
+        r".{0,35}\bvolante\b|\bvolante\b.{0,32}"
+        r"\b(?:esta listo|esta disponible|esta emitido|sigue pendiente)\b",
+        text,
+    ):
+        return True
+    previous = next((_normalized(v["text"]) for v in reversed(history[-6:])
+                     if v["direction"] == "outgoing"), "")
+    return "para consultar el estado de tu volante" in previous and bool(
+        document_input(question) or identity_input(question) or type_input(question)
+    )
+
+
+def other_program_voucher_next(question, history):
+    from app.institutional.siie_agent import next_voucher_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    text = _normalized(question)
+    return bool(
+        next_voucher_request(question)
+        or "volante" in text
+        and re.search(r"\b(?:siguiente|proxima|segunda|tercera|cuarta) cuota\b", text)
+        or (document_input(question) or identity_input(question) or type_input(question))
+        and next(
+            ("estado de la siguiente cuota" in _normalized(message["text"])
+             for message in reversed(history[-6:]) if message["direction"] == "outgoing"),
+            False,
+        )
+    )
+
+
 def other_program_voucher_context(question, history, selected, candidates):
     """Recognize a current request outside the PRE-ICFES payment integration."""
     from app.institutional.agent_catalog import preparatory_program
-    from app.institutional.siie_agent import next_voucher_request, pdf_request
+    from app.institutional.siie_agent import pdf_request
     from app.institutional.siie_identity import document_input, identity_input, type_input
 
     programs = [selected] if selected and selected.get("name") else candidates
@@ -106,7 +143,7 @@ def other_program_voucher_context(question, history, selected, candidates):
             or preparatory_program({"name": text})
             or re.search(r"\b(?:no quiero|no necesito|si necesito|reembolso|devolucion|ya pague|ya hice el pago|ya consigne)\b", text)):
         return False
-    if pdf_request(text) or next_voucher_request(text) or re.search(
+    if other_program_voucher_status(question, history) or pdf_request(text) or other_program_voucher_next(question, history) or re.search(
         r"\b(?:quiero|necesito|solicito|enviame|mandame|generame|puedes|podrias)\b.{0,48}\bvolante\b",
         text,
     ):

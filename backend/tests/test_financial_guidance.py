@@ -87,6 +87,23 @@ def test_commercial_payment_guidance_can_continue_a_declared_registration(questi
     ], program, [])
 
 
+def test_commercial_status_keeps_the_intent_through_document_confirmation():
+    program = {"name": "Inglés Nocturno"}
+    first = "¿Cómo va mi volante de Inglés?"
+    assert guide.other_program_voucher_context(first, [], program, [])
+    assert guide.other_program_voucher_status(first, [])
+    prompt = [
+        {
+            "direction": "outgoing",
+            "text": "Para consultar el estado de tu volante, dime el tipo de documento.",
+        }
+    ]
+    assert guide.other_program_voucher_context("Cédula de ciudadanía", prompt, program, [])
+    assert guide.other_program_voucher_status("Cédula de ciudadanía", prompt)
+    assert not guide.other_program_voucher_status("Quiero mi volante de Inglés", prompt)
+    assert not guide.other_program_voucher_context(first, [], {"name": "PRE-ICFES"}, [])
+
+
 def test_worker_sends_other_program_voucher_guidance_without_inference_or_handoff(monkeypatch):
     run_worker(monkeypatch, answer=None, with_backup=False, with_projection=False,
                interrupted=False, payment_case=("9900111222", None), other_program_voucher=True)
