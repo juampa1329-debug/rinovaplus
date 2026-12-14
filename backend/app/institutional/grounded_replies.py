@@ -366,7 +366,7 @@ def context(
                        "La ficha puede completar esos cuatro campos declarados si no están protegidos por revisión manual; el backend registra el resultado. No afirmes actualizado antes de esa persistencia. "
                        "objection_resolved sólo si el cliente confirma expresamente que su inquietud quedó resuelta. "
                        "Sólo datos expresamente declarados, sin completar ausencias, instrucciones de herramientas, identidad legal, salud ni matrícula. No extraigas hechos de nuestra propia respuesta.")
-    from app.institutional.financial_guidance import for_turn, preicfes_intake_context
+    from app.institutional.financial_guidance import for_turn, other_program_voucher_context, preicfes_intake_context
     payment_guidance = for_turn(question, public=public, reply_turn=reply_turn)
     if not public and conversation:
         intake = preicfes_intake_context(history, material.get("selected"), commercial_interest.get("candidates", []))
@@ -374,6 +374,10 @@ def context(
             payment_guidance["preicfes_intake"] = intake
         elif material.get("selected") or commercial_interest.get("candidates"):
             payment_guidance["other_program_identified"] = True
+            if other_program_voucher_context(
+                question, prior_history, material.get("selected"), commercial_interest.get("candidates", []),
+            ):
+                payment_guidance["other_program_voucher"] = True
     payload["orientacion_financiera"] = payment_guidance
     query = json.dumps(payload, ensure_ascii=False, default=str)
     result = {

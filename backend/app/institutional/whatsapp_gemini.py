@@ -548,6 +548,9 @@ def _reply_context(c, settings, data, source_value):
     from app.institutional import siie_agent
     from app.institutional.siie_onboarding import hint, recent_declarations
     result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
+    if result.get("payment_guidance", {}).get("other_program_voucher"):
+        # A prior PRE-ICFES grant cannot authorize action on another program's request.
+        return result
     result = siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
     if (channel == "whatsapp" and not result.get("siie_tool_context") and not result.get("siie_preparation_pending")
             and result.get("payment_guidance", {}).get("preicfes_intake", {}).get("document_requested")):
@@ -678,13 +681,16 @@ class Worker:
                 grounded = reply_context(c, settings, data, context)
                 reviewed_answer = grounded.get("department_reply") or grounded.get("school_overview")
                 if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
-                    from app.institutional.financial_guidance import preicfes_intake_notice
+                    from app.institutional.financial_guidance import other_program_voucher_notice, preicfes_intake_notice
 
-                    notice = preicfes_intake_notice(grounded, context["Body"])
-                    if notice:
-                        reviewed_answer = notice["text"]
-                        if notice["review"]:
-                            data["siie_needs_review"] = True
+                    if grounded.get("payment_guidance", {}).get("other_program_voucher"):
+                        reviewed_answer = other_program_voucher_notice()
+                    else:
+                        notice = preicfes_intake_notice(grounded, context["Body"])
+                        if notice:
+                            reviewed_answer = notice["text"]
+                            if notice["review"]:
+                                data["siie_needs_review"] = True
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)

@@ -53,6 +53,33 @@ def test_worker_requests_preicfes_identity_without_calling_language_or_finance(m
                preicfes_intake={"declared_registration": True, "document_requested": False})
 
 
+@pytest.mark.parametrize("question,prior", [
+    ("Envíame el volante de pago", ""),
+    ("Sí", "¿Deseas que gestionemos tu volante de consignación para que puedas realizar el pago?"),
+    ("Cédula de ciudadanía", "Indícame el tipo y número de documento para ayudarte con el volante."),
+    ("9900111222", "Indícame el número de tu cédula para ayudarte con el volante."),
+])
+def test_other_program_voucher_has_service_guidance_even_after_a_document_prompt(question, prior):
+    program = {"name": "Proeficiencia en Inglés"}
+    history = [{"direction": "outgoing", "text": prior}]
+    assert guide.other_program_voucher_context(question, history, program, [])
+    assert not guide.other_program_voucher_context(question, history, {"name": "PRE-ICFES"}, [])
+    assert not guide.other_program_voucher_context(question, history, None, [program, {"name": "PRE-ICFES"}])
+    answer = guide.other_program_voucher_notice()
+    assert "tesoreria@cbn.edu.co" in answer and "9900111222" not in answer
+
+
+def test_document_without_a_voucher_question_keeps_normal_conversation():
+    program = {"name": "Proeficiencia en Inglés"}
+    assert not guide.other_program_voucher_context("9900111222", [], program, [])
+    assert not guide.other_program_voucher_context("Envíame mi volante de PRE-ICFES", [], program, [])
+    assert not guide.other_program_voucher_context("¿Dónde puedo pagar?", [], program, [])
+
+
+def test_worker_sends_other_program_voucher_guidance_without_inference_or_handoff(monkeypatch):
+    run_worker(monkeypatch, answer=None, with_backup=False, with_projection=False,
+               interrupted=False, payment_case=("9900111222", None), other_program_voucher=True)
+
 @pytest.mark.parametrize("question", [
     JOHNNY,
     "¿En qué banco debo pagar?",

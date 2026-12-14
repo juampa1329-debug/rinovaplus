@@ -30,7 +30,9 @@ POLICY = (
     "matrícula: conservarlo y usar canal revisado, sin pedir datos bancarios personales. Confirmar, "
     "conciliar, devolver, modificar, excepciones o persona: revisión humana. No afirmes gestiones "
     "que el backend no ejecutó."
-    " Si pide un volante y todavía no hay un trámite verificado, solicita el documento que usó "
+    " La gestión automática de volantes está disponible para PRE-ICFES. Si pide un volante "
+    "de otro programa, orienta a Tesorería y evita pedirle el documento por este chat. "
+    "Para un volante de PRE-ICFES sin trámite verificado, solicita el documento que usó "
     "en el formulario y su tipo, sin exigir un formato: un número solo requiere preguntar si "
     "es cédula, tarjeta de identidad u otro. La inscripción se verifica por ese documento exacto. "
     "Si el WhatsApp es distinto del registrado en el formulario, usa el documento declarado en este chat. No adivines tipo, "
@@ -90,6 +92,46 @@ def preicfes_intake_context(history, selected, candidates):
         if message["direction"] == "outgoing":
             asked |= bool(re.search(r"\btipo y (?:el )?numero de documento\b", text))
     return {"declared_registration": registered, "document_requested": asked}
+
+
+def other_program_voucher_context(question, history, selected, candidates):
+    """Recognize a current request outside the PRE-ICFES payment integration."""
+    from app.institutional.agent_catalog import preparatory_program
+    from app.institutional.siie_agent import next_voucher_request, pdf_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    programs = [selected] if selected and selected.get("name") else candidates
+    text = _normalized(str(question))
+    if (not programs or any(not p.get("name") or preparatory_program(p) for p in programs)
+            or preparatory_program({"name": text})
+            or re.search(r"\b(?:no quiero|no necesito|si necesito|reembolso|devolucion|ya pague)\b", text)):
+        return False
+    if pdf_request(text) or next_voucher_request(text) or re.search(
+        r"\b(?:quiero|necesito|solicito|enviame|mandame|generame|puedes|podrias)\b.{0,48}\bvolante\b",
+        text,
+    ):
+        return True
+    previous = next((_normalized(v["text"]) for v in reversed(history[-6:])
+                     if v["direction"] == "outgoing"), "")
+    if "volante" not in previous or preparatory_program({"name": previous}):
+        return False
+    if re.fullmatch(r"\s*(?:si|claro|de acuerdo)(?:[, ]+por favor)?[.!\s]*", text):
+        return bool(re.search(r"\b(?:deseas|quieres|gustaria)\b.{0,65}\bvolante\b", previous))
+    return bool(re.search(r"\b(?:cedula|documento|identidad)\b", previous)
+                and (document_input(question) or identity_input(question) or type_input(question)))
+
+
+def other_program_voucher_notice():
+    from app.institutional.institution_contacts import CBN_AREAS
+
+    area = CBN_AREAS["Tesorería"]
+    return (
+        "Para obtener el volante de ese programa, comunícate con Tesorería de CBN para que "
+        "revise tu inscripción y te indique cómo recibir el PDF. "
+        "Menciona el programa, la jornada y el plan de pago que elegiste. "
+        "Si ya compartiste tu documento aquí, evita enviarlo de nuevo por este chat.\n\n"
+        f"📞 {area['phone']}\n✉️ {area['emails'][0]}"
+    )
 
 
 def preicfes_intake_notice(context, question):
