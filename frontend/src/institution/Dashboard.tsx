@@ -400,17 +400,21 @@ export function Dashboard({ name }: { name: string }) {
       <div className="operations-bottom">
         <section className="panel">
           <span className="operations-eyebrow">LO QUE SIGUE</span>
-          <h2>Tu agenda de seguimiento</h2>
+          <h2>Agenda de tareas del CRM</h2>
+          <p>
+            El total de tareas abiertas y vencidas abarca toda la agenda.
+            Las conversaciones y sus respuestas se consultan en el Inbox.
+          </p>
           <div className="operations-agenda">
             <a href="#/clients">
               <strong>{number(data?.followups?.pending)}</strong>
-              <span>Pendientes ahora</span>
+              <span>Tareas abiertas</span>
             </a>
             <a href="#/clients">
               <strong className="operations-warning">
                 {number(data?.followups?.overdue)}
               </strong>
-              <span>Con fecha vencida</span>
+              <span>Tareas abiertas con plazo vencido</span>
             </a>
             <a href="#/comments">
               <strong>{number(data?.comments?.received)}</strong>
