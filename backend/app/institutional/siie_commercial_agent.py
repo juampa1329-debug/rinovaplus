@@ -8,7 +8,13 @@ import unicodedata
 
 from fastapi import HTTPException
 
-from app.institutional import db, financial_guidance, siie_environment, siie_records
+from app.institutional import (
+    db,
+    financial_guidance,
+    siie_api,
+    siie_environment,
+    siie_records,
+)
 from app.institutional.agent_catalog import preparatory_program
 from app.institutional.reply_delivery import ACCEPTED
 from app.institutional.siie_commercial_client import (
@@ -17,7 +23,11 @@ from app.institutional.siie_commercial_client import (
     positive,
 )
 from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
-from app.institutional.siie_identity import document_declarations
+from app.institutional.siie_identity import (
+    document_declarations,
+    document_input,
+    type_input,
+)
 from app.institutional.siie_onboarding import recent_declarations
 
 
@@ -25,7 +35,7 @@ def enabled(data):
     if os.getenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED") != "true":
         return False
     pilot = os.getenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", "").strip()
-    return not pilot or data.get("conversation") == pilot
+    return pilot in {"", "*"} or data.get("conversation") == pilot
 
 
 def normalized(value):
@@ -51,7 +61,7 @@ def offer_matches(program, label):
     return name in english and re.search(r"\bingles\b", offer) is not None
 
 
-def quote_options(client, declaration, programs):
+def quote_options(client, declaration, programs, verify_owner):
     catalog = client.catalogs()
     choices = []
     registrations, unresolved = set(), []
@@ -87,6 +97,9 @@ def quote_options(client, declaration, programs):
             unresolved.append(program)
             continue
         registration, label = matches[0]
+        if not verify_owner(registration):
+            unresolved.append(program)
+            continue
         identity = enrollment_key(client.environment, registration)
         if identity in registrations:
             continue
@@ -110,6 +123,7 @@ def quote_message(choices, unresolved):
     ]
     for index, option in enumerate(choices, 1):
         plan = option["plan"]
+        name = plan["nombre"]
         rows = [
             f"• {row['concepto']} — ${row['valor']:,} COP · {row['fechaPago']}".replace(
                 ",", "."
@@ -123,13 +137,13 @@ def quote_message(choices, unresolved):
             and plan["detalles"][0]["valor"] == 700_000
             and normalized(plan["detalles"][0]["concepto"]) == "abono inicial"
         ):
+            name = "Financiado A1+A2"
             rows.append(
                 "El abono incluye $440.000 de matrícula y $260.000 del libro "
                 "Interchange Cambridge."
             )
         lines.append(
-            f"*Plan C{index} · {option['label']} · {plan['nombre']}*\n"
-            + "\n".join(rows)
+            f"*Plan C{index} · {option['label']} · {name}*\n" + "\n".join(rows)
         )
     if unresolved:
         lines.append(
@@ -199,6 +213,108 @@ def actor(c, settings, data):
     source(c, settings, data["integration"], data)
 
 
+def source_confirms_owner(
+    receipt, identification, declaration, route_phone, environment
+):
+    from app.institutional.prospect_import import phone
+
+    if not receipt or not route_phone:
+        return False
+    private = receipt["private"]
+    event = private.get("event", {})
+    if (
+        event.get("event_type") != "registration.created"
+        or event.get("documento") != declaration["number"]
+        or phone(event.get("persona", {}).get("celular") or "") != route_phone
+    ):
+        return False
+    origin = private.get("received_environment")
+    if origin == environment:
+        return True
+    # A legacy signed registration can corroborate a contact the CRM already
+    # verified. A receipt explicitly belonging to Test cannot validate a live chat.
+    return (
+        origin is None
+        and financial_guidance.environment_name(environment) == "produccion"
+        and identification.get("number_status") == "matched_siie"
+        and identification.get("type") == declaration["type"]
+        and identification.get("number") == declaration["number"]
+    )
+
+
+def owner_evidence(c, settings, data, declaration):
+    from app.institutional.prospect_import import phone
+    from app.institutional.siie_preicfes import verified_wa_id
+    from app.institutional.siie_webhook import person_ref
+    from app.institutional.workspace import primary
+
+    live = db.one(
+        c,
+        "SELECT ExternalId,ContactId FROM crm_channels2.ExternalIdentity "
+        "WHERE InstitutionId=? AND IntegrationId=? AND IdentityId=? "
+        "AND ConversationId=?",
+        db.institution(settings),
+        data["integration"],
+        data["identity"],
+        data["conversation"],
+    )
+    if not live:
+        raise HTTPException(409, "siie_commercial_sender_changed")
+    route_phone = phone(
+        verified_wa_id(
+            c,
+            settings,
+            data["identity"],
+            data["integration"],
+            data["conversation"],
+            str(live["ExternalId"]),
+        )
+    )
+    environment = siie_environment.current().document()
+    profile = siie_records.get(c, settings, "sg", primary(c, str(live["ContactId"])))
+    private = profile["private"] if profile else {}
+    record = siie_records.get(
+        c, settings, "sl", person_ref(settings, {"documento": declaration["number"]})
+    )
+    snapshot = record["private"].get("snapshot", {}) if record else {}
+    references = {
+        value for value in (private.get("event_id"), snapshot.get("event_id")) if value
+    }
+    matched = any(
+        source_confirms_owner(
+            siie_records.get(c, settings, "se", ref),
+            private.get("identification") or {},
+            declaration,
+            route_phone,
+            environment,
+        )
+        for ref in references
+    )
+    return {"route_phone": route_phone, "existing_match": matched}
+
+
+def owner_matches(evidence, registration, environment):
+    from app.institutional.prospect_import import phone
+
+    if evidence["existing_match"]:
+        return True
+    if not evidence["route_phone"]:
+        return False
+    try:
+        result = siie_api.read(
+            "student", {key: registration[key] for key in ("idEstudiante", "idPeriodo")}
+        )
+    except HTTPException as error:
+        if error.status_code != 404:
+            raise HTTPException(502, "siie_commercial_identity_unavailable") from None
+        return False
+    student = result["data"]["estudiante"]
+    return (
+        result["environment"] == environment
+        and phone(student.get("celular") or "") == evidence["route_phone"]
+    )
+
+
 def request(c, settings, data, body, grounded):
     if not enabled(data) or data.get("channel", "whatsapp") != "whatsapp":
         return None
@@ -227,15 +343,35 @@ def request(c, settings, data, body, grounded):
         for value, _, _ in document_declarations(notes[:8])
     }
     if len(documents) != 1:
-        return {"document_required": True}
+        missing = (
+            "type"
+            if not documents and document_input(body)
+            else ("number" if not documents and type_input(body) else "both")
+        )
+        return {"document_required": missing}
     kind, number = documents.pop()
-    return {"programs": programs, "declaration": {"type": kind, "number": number}}
+    declaration = {"type": kind, "number": number}
+    return {
+        "programs": programs,
+        "declaration": declaration,
+        "owner": owner_evidence(c, settings, data, declaration),
+    }
 
 
 def run(settings, data, intent, guard):
     from app.institutional.siie_agent import store_verified_pdf
 
     if intent.get("document_required"):
+        if intent["document_required"] == "type":
+            return (
+                "Para consultar tu volante, ¿qué tipo de documento usaste en el "
+                "formulario? Puedes responder cédula de ciudadanía, tarjeta de "
+                "identidad u otro tipo."
+            )
+        if intent["document_required"] == "number":
+            return (
+                "Para consultar tu volante, dime el número registrado en el formulario."
+            )
         return (
             "Para consultar tu volante, compárteme el tipo y número del documento "
             "que usaste en el formulario."
@@ -251,7 +387,12 @@ def run(settings, data, intent, guard):
     try:
         if "choice" not in intent:
             options, unresolved = quote_options(
-                client, intent["declaration"], intent["programs"]
+                client,
+                intent["declaration"],
+                intent["programs"],
+                lambda registration: owner_matches(
+                    intent["owner"], registration, environment.document()
+                ),
             )
             data["siie_commercial_quote"] = {
                 "environment": environment.document(),
@@ -302,8 +443,7 @@ def run(settings, data, intent, guard):
             else []
         )
         return (
-            f"📄 Aquí tienes el volante de *{choice['label']}* "
-            f"para el plan *{choice['plan']['nombre']}*."
+            f"📄 Aquí tienes el volante de *{choice['label']}*."
             + (
                 ""
                 if production

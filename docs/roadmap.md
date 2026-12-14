@@ -2,6 +2,8 @@
 
 El flujo comercial verifica cada inscripción por documento, oferta y período. Genera un volante por inscripción y conserva cada PDF para el reenvío. El código de elección en WhatsApp corresponde a un solo plan de la cotización que recibió el estudiante. Las rutas de PRE-ICFES mantienen su flujo propio.
 
+La IA inicia el trámite si el aspirante pide el volante o pregunta cómo pagar o cuál es el siguiente paso después de indicar que se inscribió. Pide únicamente los datos del documento del formulario que falten y coteja el chat con registros de SIIE antes de presentar su inscripción o emitir un PDF. Los trámites con identidad pendiente quedan para revisión.
+
 En Producción, SIIE devolvió HTTP 200 para el catálogo, la consulta documental de Inglés nocturno (oferta 1207, período 2027-A) y los planes de la oferta. El catálogo financiero devolvió el plan 745, titulado «Plan B1: Ingles 2026», con cobertura general de niveles, abono de $700.000 y dos cuotas de $430.000. El titular confirmó que el abono reúne los $440.000 de matrícula A1+A2 y los $260.000 del libro. El mensaje de cotización explica el desglose cuando coincide ese plan y su abono. La inscripción existente está corroborada. El piloto de emisión y entrega del PDF requiere la elección del estudiante después de recibir la cotización. La integración comercial tiene activación independiente.
 
 ## PRE-ICFES: chat activo, PDF automático y mensajes claros publicados — 2026-12-04

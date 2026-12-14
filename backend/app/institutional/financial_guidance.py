@@ -104,7 +104,7 @@ def other_program_voucher_context(question, history, selected, candidates):
     text = _normalized(str(question))
     if (not programs or any(not p.get("name") or preparatory_program(p) for p in programs)
             or preparatory_program({"name": text})
-            or re.search(r"\b(?:no quiero|no necesito|si necesito|reembolso|devolucion|ya pague)\b", text)):
+            or re.search(r"\b(?:no quiero|no necesito|si necesito|reembolso|devolucion|ya pague|ya hice el pago|ya consigne)\b", text)):
         return False
     if pdf_request(text) or next_voucher_request(text) or re.search(
         r"\b(?:quiero|necesito|solicito|enviame|mandame|generame|puedes|podrias)\b.{0,48}\bvolante\b",
@@ -113,6 +113,24 @@ def other_program_voucher_context(question, history, selected, candidates):
         return True
     previous = next((_normalized(v["text"]) for v in reversed(history[-6:])
                      if v["direction"] == "outgoing"), "")
+    next_step = re.search(
+        r"\b(?:que (?:sigue|hago|debo hacer)(?: ahora| despues)?|siguiente paso|"
+        r"como (?:puedo |debo |hago para )?(?:pagar|consignar|hacer el pago)|"
+        r"donde (?:puedo |debo )?(?:pagar|consignar))\b", text,
+    )
+    declaration = (
+        r"(?:me inscribi|me acabo de inscribir|estoy inscrit[oa]|hice mi inscripcion|"
+        r"(?:llene|diligencie|complete|envie) (?:el|mi) formulario)"
+    )
+    inputs = [_normalized(v["text"]) for v in history[-12:] if v["direction"] == "incoming"]
+    registered = next((not re.search(r"\bno\s+(?:ya\s+)?" + declaration, value)
+                       for value in [text, *reversed(inputs)]
+                       if re.search(r"\b" + declaration + r"\b", value)), False)
+    if next_step and registered and not re.search(
+        r"\b(?:con el volante|tengo (?:el|mi) volante|despues de pagar|aqui tienes el volante)\b",
+        text + "\n" + previous,
+    ):
+        return True
     if "volante" not in previous or preparatory_program({"name": previous}):
         return False
     if re.fullmatch(r"\s*(?:si|claro|de acuerdo)(?:[, ]+por favor)?[.!\s]*", text):

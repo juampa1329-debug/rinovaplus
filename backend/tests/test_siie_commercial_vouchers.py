@@ -162,6 +162,7 @@ def test_student_with_two_registrations_gets_separate_vouchers_and_reuses_each_p
         client,
         {"type": "CC", "number": "0009991122"},
         ["Proeficiencia en Inglés", "Servicios Hoteleros y Agencias Turísticas"],
+        lambda registration: True,
     )
     assert not unresolved
     assert [item["registration"] for item in options] == [ENGLISH, TOURISM]
@@ -344,3 +345,54 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         "quote_required": True
     }
     assert agent.request(None, None, data, "Plan 2", {}) is None
+
+
+def test_signed_identity_corroborates_only_the_same_document_and_live_route():
+    environment = {"base_url": "https://siieplus.online/SIIEWebPlus/"}
+    declaration = {"type": "CC", "number": "0009991122"}
+    verified = {**declaration, "number_status": "matched_siie"}
+    event = {
+        "event_type": "registration.created",
+        "documento": declaration["number"],
+        "persona": {"celular": "3005550123"},
+    }
+    receipt = {"private": {"event": event, "received_environment": environment}}
+    assert agent.source_confirms_owner(
+        receipt, {}, declaration, "+573005550123", environment
+    )
+    assert not agent.source_confirms_owner(
+        receipt, verified, declaration, "+573005550124", environment
+    )
+    receipt["private"]["received_environment"] = None
+    assert agent.source_confirms_owner(
+        receipt, verified, declaration, "+573005550123", environment
+    )
+    assert not agent.source_confirms_owner(
+        receipt, {}, declaration, "+573005550123", environment
+    )
+    receipt["private"]["received_environment"] = {
+        "base_url": "https://siieplus.online/test/"
+    }
+    assert not agent.source_confirms_owner(
+        receipt, verified, declaration, "+573005550123", environment
+    )
+
+
+def test_official_student_with_other_phone_does_not_confirm_ownership(
+    monkeypatch, source
+):
+    client, _, _ = source
+    environment = client.environment.document()
+    evidence = {"existing_match": False, "route_phone": "+573005550123"}
+    student = {"celular": "3005550124"}
+    monkeypatch.setattr(
+        agent.siie_api,
+        "read",
+        lambda *_: {
+            "environment": environment,
+            "data": {"estudiante": student},
+        },
+    )
+    assert not agent.owner_matches(evidence, ENGLISH, environment)
+    student["celular"] = "3005550123"
+    assert agent.owner_matches(evidence, ENGLISH, environment)

@@ -76,6 +76,17 @@ def test_document_without_a_voucher_question_keeps_normal_conversation():
     assert not guide.other_program_voucher_context("¿Dónde puedo pagar?", [], program, [])
 
 
+@pytest.mark.parametrize("question", ["¿Cuál es el siguiente paso?", "¿Cómo puedo pagar?", "¿Qué hago ahora?"])
+def test_commercial_payment_guidance_can_continue_a_declared_registration(question):
+    program = {"name": "Proeficiencia en Inglés"}
+    start = [{"direction": "incoming", "text": "Hola, ya me inscribí."}]
+    assert guide.other_program_voucher_context(question, start, program, [])
+    assert not guide.other_program_voucher_context(question, [], program, [])
+    assert not guide.other_program_voucher_context(question, start + [
+        {"direction": "incoming", "text": "No llené el formulario."}
+    ], program, [])
+
+
 def test_worker_sends_other_program_voucher_guidance_without_inference_or_handoff(monkeypatch):
     run_worker(monkeypatch, answer=None, with_backup=False, with_projection=False,
                interrupted=False, payment_case=("9900111222", None), other_program_voucher=True)
