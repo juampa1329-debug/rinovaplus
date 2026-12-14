@@ -42,22 +42,24 @@ def followup_totals(c, settings, since, until, *, include_inbox):
     messages = table(settings, "crm.Message")
     routes = table(settings, "crm_channels2.MessageRoute")
     jobs = table(settings, "crm_channels2.SendJob")
-    # Group by conversation before looking at messages. Each overdue task
+    # Group by conversation before looking at messages. Each open task
     # contributes to exactly one group, even when a reply has several parts.
     query = f"""WITH selected_tasks AS MATERIALIZED (
         SELECT conversationid, userid, status, dueat, updatedat FROM {tasks}
         WHERE institutionid=%s AND status IN ('pending','completed')
-      ), totals AS ({totals} FROM selected_tasks), overdue_threads AS (
-        SELECT conversationid, count(*) AS task_count FROM selected_tasks
-        WHERE status='pending' AND dueat<%s GROUP BY conversationid
+      ), totals AS ({totals} FROM selected_tasks), open_threads AS (
+        SELECT conversationid, count(*) AS task_count,
+          count(*) FILTER (WHERE dueat<%s) AS overdue_count,
+          count(*) FILTER (WHERE dueat<%s AND userid IS NULL) AS overdue_unassigned
+        FROM selected_tasks WHERE status='pending' GROUP BY conversationid
       ), classified AS (
-        SELECT overdue.task_count, CASE
+        SELECT opened.task_count, opened.overdue_count, opened.overdue_unassigned, CASE
           WHEN v.state='closed' THEN 'closed'
           WHEN incoming.sequence IS NULL THEN 'unverified'
           WHEN EXISTS (
             SELECT 1 FROM {messages} m JOIN {routes} r ON r.messageid=m.messageid AND r.institutionid=%s
             JOIN {jobs} q ON q.institutionid=r.institutionid AND q.queueid=r.queueid
-            WHERE m.conversationid=overdue.conversationid AND m.sequence>incoming.sequence
+            WHERE m.conversationid=opened.conversationid AND m.sequence>incoming.sequence
               AND m.direction='outgoing' AND q.externalid IS NOT NULL AND q.state IN ('sent','delivered','read')
               AND CASE WHEN pg_input_is_valid(q.payload::text,'jsonb') THEN
                 COALESCE(q.payload::jsonb->>'origin','') NOT IN ('broadcast','campaign','marketing','remarketing')
@@ -67,21 +69,32 @@ def followup_totals(c, settings, since, until, *, include_inbox):
           WHEN v.controlmode='human' THEN 'human_unanswered'
           WHEN incoming.createdat>=%s THEN 'recent_unanswered'
           ELSE 'older_unanswered' END AS category
-        FROM overdue_threads overdue LEFT JOIN {conversations} v ON v.conversationid=overdue.conversationid
+        FROM open_threads opened LEFT JOIN {conversations} v ON v.conversationid=opened.conversationid
         LEFT JOIN LATERAL (
           SELECT m.sequence,m.createdat FROM {messages} m
           JOIN {routes} r ON r.messageid=m.messageid AND r.institutionid=%s AND r.actorkind='external'
-          WHERE m.conversationid=overdue.conversationid AND m.direction='incoming'
+          WHERE m.conversationid=opened.conversationid AND m.direction='incoming'
             AND m.body NOT IN ('[reaction]','[revoke]')
           ORDER BY m.sequence DESC LIMIT 1
         ) incoming ON TRUE
-      ) SELECT totals.*, COALESCE((SELECT jsonb_object_agg(category,total) FROM (
-        SELECT category,sum(task_count) AS total FROM classified GROUP BY category
-      ) groups),'{{}}'::jsonb) FROM totals"""
-    *counts, breakdown = c.native(
-        query, inst, *args, until, inst, until - timedelta(hours=24), inst,
+      ), grouped AS (
+        SELECT category, sum(task_count) AS active, sum(overdue_count) AS due,
+          sum(overdue_unassigned) AS unassigned,
+          category IN ('human_unanswered','recent_unanswered','older_unanswered') AS unanswered
+        FROM classified GROUP BY category
+      ) SELECT totals.*, breakdown.* FROM totals CROSS JOIN (
+        SELECT COALESCE(jsonb_object_agg(category,due),'{{}}'::jsonb) AS overdue_breakdown,
+          COALESCE(sum(active) FILTER (WHERE category='confirmed_reply'),0)::bigint AS answered_pending,
+          COALESCE(sum(due) FILTER (WHERE unanswered),0)::bigint AS overdue_attention,
+          COALESCE(sum(unassigned) FILTER (WHERE unanswered),0)::bigint AS overdue_attention_unassigned,
+          COALESCE(sum(active) FILTER (WHERE category IN ('closed','unverified')),0)::bigint AS review_pending
+        FROM grouped
+      ) breakdown"""
+    counts = c.native(
+        query, inst, *args, until, until, inst, until - timedelta(hours=24), inst,
     ).fetchone()
-    return {**dict(zip(fields, counts, strict=True)), "overdue_breakdown": breakdown}
+    return dict(zip((*fields, "overdue_breakdown", "answered_pending", "overdue_attention",
+                     "overdue_attention_unassigned", "review_pending"), counts, strict=True))
 
 
 def read(settings, days=7, now=None):

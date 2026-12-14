@@ -81,7 +81,7 @@ def test_all_dashboard_statements_parse_as_postgresql_including_daily_buckets(mo
             if 'WITH activity AS' in self.sql:
                 return (0, 0, 0, 0, 0)
             if 'WITH selected_tasks AS' in self.sql:
-                return (10, 8, 2, 7, {'confirmed_reply': 6, 'human_unanswered': 2})
+                return (10, 8, 2, 7, {'confirmed_reply': 6, 'human_unanswered': 2}, 7, 2, 1, 0)
             return (0,)
         def fetchall(self):
             return []
@@ -96,6 +96,8 @@ def test_all_dashboard_statements_parse_as_postgresql_including_daily_buckets(mo
     assert data['followups'] == {
         'pending': 10, 'overdue': 8, 'completed': 2, 'overdue_unassigned': 7,
         'overdue_breakdown': {'confirmed_reply': 6, 'human_unanswered': 2},
+        'answered_pending': 7, 'overdue_attention': 2,
+        'overdue_attention_unassigned': 1, 'review_pending': 0,
     }
 
 

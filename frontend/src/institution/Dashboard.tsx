@@ -25,8 +25,18 @@ export type DashboardData = {
     overdue: number;
     completed: number;
     overdue_unassigned?: number;
+    answered_pending?: number;
+    overdue_attention?: number;
+    overdue_attention_unassigned?: number;
+    review_pending?: number;
     overdue_breakdown?: Partial<
-      Record<(typeof overdueGroups)[number][0], number>
+      Record<
+        | (typeof overdueGroups)[number][0]
+        | "confirmed_reply"
+        | "closed"
+        | "unverified",
+        number
+      >
     >;
   };
   comments: null | { received: number };
@@ -37,9 +47,6 @@ const overdueGroups = [
   ["recent_unanswered", "Sin respuesta registrada, hasta 24 h"],
   ["human_unanswered", "Sin respuesta registrada, en modo Humano"],
   ["older_unanswered", "Sin respuesta registrada, más de 24 h"],
-  ["confirmed_reply", "Con un envío confirmado después de la última entrada"],
-  ["closed", "En conversaciones cerradas"],
-  ["unverified", "Sin entrada verificable"],
 ] as const;
 const channelNames: Record<string, string> = {
   whatsapp: "WhatsApp",
@@ -436,47 +443,58 @@ export function Dashboard({ name }: { name: string }) {
           <span className="operations-eyebrow">LO QUE SIGUE</span>
           <h2>Agenda de tareas del CRM</h2>
           <p>
-            Las tareas abiertas y vencidas abarcan toda la agenda, incluso
-            fechas anteriores al período del tablero.
+            La agenda abarca todas las fechas, incluidas las anteriores al
+            período del tablero.
           </p>
           <div className="operations-agenda">
             <a href="#/clients">
               <strong>{number(data?.followups?.pending)}</strong>
               <span>Tareas abiertas</span>
             </a>
-            <a href="#/clients">
-              <strong className="operations-warning">
-                {number(data?.followups?.overdue)}
-              </strong>
-              <span>Tareas abiertas con plazo vencido</span>
-            </a>
-            {data?.followups?.overdue_unassigned !== undefined && (
+            {data?.followups?.overdue_attention !== undefined && (
               <a href="#/clients">
-                <strong>{number(data.followups.overdue_unassigned)}</strong>
-                <span>Tareas vencidas sin responsable</span>
+                <strong className="operations-warning">
+                  {number(data.followups.overdue_attention)}
+                </strong>
+                <span>Vencidas sin respuesta</span>
+              </a>
+            )}
+            {data?.followups?.answered_pending !== undefined && (
+              <a href="#/clients">
+                <strong>{number(data.followups.answered_pending)}</strong>
+                <span>Con respuesta, por revisar cierre</span>
               </a>
             )}
           </div>
-          {overdueBreakdown && (
-            <>
-              <div className="operations-table operations-task-breakdown">
-                <table>
-                  <caption>Detalle de tareas vencidas</caption>
-                  <tbody>
-                    {overdueGroups.map(([key, label]) => (
-                      <tr key={key}>
-                        <th scope="row">{label}</th>
-                        <td>{number(overdueBreakdown[key] ?? 0)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p>
-                Un envío posterior queda registrado en el Inbox. La tarea del
-                CRM sigue abierta hasta completar su revisión.
-              </p>
-            </>
+          {overdueBreakdown &&
+            data?.followups?.overdue_attention !== undefined && (
+              <>
+                <div className="operations-table operations-task-breakdown">
+                  <table>
+                    <caption>Detalle de vencidas sin respuesta</caption>
+                    <tbody>
+                      {overdueGroups.map(([key, label]) => (
+                        <tr key={key}>
+                          <th scope="row">{label}</th>
+                          <td>{number(overdueBreakdown[key] ?? 0)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {!!data.followups.overdue_attention_unassigned && (
+                  <p>
+                    {number(data.followups.overdue_attention_unassigned)} de
+                    estas tareas están sin responsable.
+                  </p>
+                )}
+              </>
+            )}
+          {!!data?.followups?.review_pending && (
+            <p>
+              {number(data.followups.review_pending)} tareas abiertas requieren
+              revisar el historial de chats cerrados o sin entrada verificable.
+            </p>
           )}
         </section>
         <section className="panel">

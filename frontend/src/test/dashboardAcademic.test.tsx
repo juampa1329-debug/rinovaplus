@@ -56,7 +56,7 @@ it("adapts the scale and exposes each bar on pointer and keyboard focus", async 
   }
 });
 
-it("shows overdue task details and refreshes when the dashboard becomes visible", async () => {
+it("keeps answered tasks out of overdue attention and refreshes when visible", async () => {
   const value = structuredClone(sample);
   value.followups = {
     pending: 5,
@@ -64,12 +64,19 @@ it("shows overdue task details and refreshes when the dashboard becomes visible"
     completed: 1,
     overdue_unassigned: 2,
     overdue_breakdown: { confirmed_reply: 1, human_unanswered: 1 },
+    answered_pending: 2,
+    overdue_attention: 1,
+    overdue_attention_unassigned: 1,
+    review_pending: 0,
   };
   const newer = {
     ...value,
     followups: {
       ...value.followups,
       overdue_breakdown: { confirmed_reply: 2 },
+      answered_pending: 3,
+      overdue_attention: 0,
+      overdue_attention_unassigned: 0,
     },
   };
   const fetcher = vi
@@ -80,13 +87,24 @@ it("shows overdue task details and refreshes when the dashboard becomes visible"
   try {
     render(<Dashboard name="Prueba" />);
     expect(
-      await screen.findByRole("table", { name: "Detalle de tareas vencidas" }),
+      await screen.findByRole("link", { name: /Vencidas sin respuesta/ }),
+    ).toHaveTextContent(/^1\s*Vencidas sin respuesta$/);
+    expect(
+      screen.getByRole("link", { name: /Con respuesta, por revisar cierre/ }),
+    ).toHaveTextContent(/^2\s*Con respuesta, por revisar cierre$/);
+    expect(
+      screen.getByRole("table", { name: "Detalle de vencidas sin respuesta" }),
     ).toBeVisible();
     expect(screen.getByRole("row", { name: /en modo Humano 1/ })).toBeVisible();
     fireEvent(document, new Event("visibilitychange"));
     expect(
-      await screen.findByRole("row", { name: /última entrada 2/ }),
+      await screen.findByRole("link", {
+        name: /^3\s*Con respuesta, por revisar cierre$/,
+      }),
     ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: /Vencidas sin respuesta/ }),
+    ).toHaveTextContent(/^0\s*Vencidas sin respuesta$/);
   } finally {
     visibility.mockRestore();
     fetcher.mockRestore();
