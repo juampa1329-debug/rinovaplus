@@ -1843,5 +1843,15 @@
     "mtime": 1797288690.2363737,
     "ast_hash": "8148c492c5afbf3c5f45d97c3dd83d4b",
     "semantic_hash": "8148c492c5afbf3c5f45d97c3dd83d4b"
+  },
+  "artifacts/live/preicfes-existing-contacts-review-20261214.json": {
+    "mtime": 1797290216.3600361,
+    "ast_hash": "ef59f4d5906ed7dffe7b3fd071005f6c",
+    "semantic_hash": "ef59f4d5906ed7dffe7b3fd071005f6c"
+  },
+  "docs/adaptation/PREICFES_EXISTING_CONTACTS_REVIEW_20261214.md": {
+    "mtime": 1797290215.994521,
+    "ast_hash": "aa5e70c54ff516f6a3ea74b4a28b1cb8",
+    "semantic_hash": "aa5e70c54ff516f6a3ea74b4a28b1cb8"
   }
 }
