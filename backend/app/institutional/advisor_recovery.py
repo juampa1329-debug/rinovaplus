@@ -59,10 +59,17 @@ def candidates(c, s, conversation=None, *, service=False, message_ids=()):
         if not eligible(row, service):
             continue
         if service:
-            from app.institutional import siie_agent
+            from app.institutional import siie_agent, siie_commercial_agent
             from app.institutional.financial_guidance import unavailable_fallback
             data = {"conversation": db.uid(str(row["ConversationId"])), "identity": db.uid(str(row["IdentityId"])),
-                    "integration": db.uid(str(row["IntegrationId"])), "channel": row["Channel"]}
+                    "integration": db.uid(str(row["IntegrationId"])), "channel": row["Channel"],
+                    "incoming": db.uid(str(row["MessageId"])), "epoch": row["Epoch"]}
+            notice = json.loads(row["ResultMetadata"]).get("handoff_notice")
+            if notice and (selection := siie_commercial_agent.recover_choice(c, s, data, row["Body"])):
+                row["CommercialNotice"] = notice
+                row["CampaignId"] = "commercial-choice:" + selection["recovered_selection"] + ":" + notice
+                result.append(row)
+                continue
             if siie_agent.granted_flows(c, s, data["conversation"]):
                 # An explicitly restored grant can continue an empty handoff,
                 # but only for a clear next-installment request on its own
@@ -140,9 +147,13 @@ def install(app, s):
                     c.execute("UPDATE crm.Conversation SET ControlMode='ai',UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=? AND ControlMode='human'", row["ConversationId"])
                 data = {"conversation": db.uid(str(row["ConversationId"])), "identity": db.uid(str(row["IdentityId"])),
                         "incoming": str(selected.id), "epoch": row["Epoch"] + (0 if service else 1), "channel": row["Channel"]}
+                options = {}
+                if row.get("CommercialNotice"):
+                    options = {"input_kind": "siie_commercial_resume", "finance_notice": row["CommercialNotice"]}
+                    data.update(input_kind=options["input_kind"], finance_resume_notice=options["finance_notice"])
                 item, _, _ = source(c, s, row["IntegrationId"], data)
                 operation = str(uuid5(UUID(str(body.operation_id)), str(selected.id)))
-                schedule(c, s, item, row, str(selected.id), operation_id=operation)
+                schedule(c, s, item, row, str(selected.id), operation_id=operation, **options)
                 if not c.execute("SELECT 1 FROM crm_channels2.ProviderOperation WHERE InstitutionId=? AND OperationId=? AND Status='pending'", db.institution(s), operation).fetchone():
                     raise HTTPException(409, "reply_recovery_not_scheduled")
                 db.audit(c, s, actor["UserId"], action, operation)

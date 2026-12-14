@@ -1,5 +1,8 @@
 import json
+import sqlite3
 from contextlib import nullcontext
+from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 import httpx2 as httpx
 import pytest
@@ -321,18 +324,34 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
             ],
         },
     }
-    state = "failed"
+    received_at = datetime(2026, 12, 14, 21, 47, tzinfo=timezone.utc)
+    connection = sqlite3.connect(":memory:")
+    connection.row_factory = sqlite3.Row
+    connection.executescript("""
+        ATTACH ':memory:' AS crm;
+        ATTACH ':memory:' AS crm_channels2;
+        CREATE TABLE crm.Message (
+            MessageId TEXT, ConversationId TEXT, Sequence INTEGER
+        );
+        CREATE TABLE crm_channels2.SendJob (InstitutionId TEXT, IntegrationId TEXT,
+            MessageId TEXT, State TEXT);
+        INSERT INTO crm.Message VALUES ('quote', 'chat', 1), ('choice', 'chat', 2);
+        INSERT INTO crm_channels2.SendJob
+            VALUES ('institution', 'account', 'quote', 'failed');
+    """)
     monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
 
     def one(cursor, query, *args):
         if "ProviderOperation" in query:
+            assert args[-2:] == (received_at - timedelta(minutes=30), received_at)
             return {"ResultMetadata": json.dumps(quote)}
-        assert args == ("choice", "institution", "account", "quote")
-        return {"State": state}
+        if query.startswith("SELECT CreatedAt"):
+            return {"CreatedAt": received_at}
+        return connection.execute(query, args).fetchone()
 
     monkeypatch.setattr(agent.db, "one", one)
     assert agent.request(None, None, data, "Plan C2", {}) == {"quote_required": True}
-    state = "delivered"
+    connection.execute("UPDATE crm_channels2.SendJob SET State='delivered'")
     assert agent.request(None, None, data, "Elijo Plan C2", {}) == {
         "choice": second,
         "index": 2,
@@ -345,6 +364,57 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         "quote_required": True
     }
     assert agent.request(None, None, data, "Plan 2", {}) is None
+    connection.execute(
+        "UPDATE crm.Message SET ConversationId='other' WHERE MessageId='choice'"
+    )
+    assert agent.request(None, None, data, "Plan C2", {}) == {"quote_required": True}
+    connection.close()
+
+
+def test_recover_selection_requires_the_failed_choice_and_its_program(monkeypatch):
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")
+    monkeypatch.delenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", raising=False)
+    selected, latest = str(uuid4()), str(uuid4())
+    data = {
+        "conversation": "chat",
+        "identity": "sender",
+        "integration": "account",
+        "incoming": latest,
+        "epoch": 7,
+        "input_kind": "siie_commercial_resume",
+    }
+    prior = {"incoming": selected, "epoch": 5, "generated_text": agent.MISSING_QUOTE}
+    choice = {
+        "registration": ENGLISH,
+        "label": "Proeficiencia en Inglés · Nocturna",
+        "plan": PLAN,
+    }
+    monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
+
+    def previous(c, query, *args):
+        assert "LEFT JOIN crm_channels2.ProviderOperation" in query
+        assert args[-2:] == ("chat", latest)
+        return {
+            "MessageId": selected,
+            "Body": "Plan C1",
+            "ResultMetadata": json.dumps(prior),
+        }
+
+    def verify(c, settings, value, index):
+        assert (value["incoming"], value["epoch"], index) == (selected, 5, 1)
+        return choice
+
+    monkeypatch.setattr(agent.db, "one", previous)
+    monkeypatch.setattr(agent, "accepted_quote", verify)
+    assert agent.request(None, None, data, "EL DE INGLES", {}) == {
+        "choice": choice,
+        "index": 1,
+        "recovered_selection": selected,
+        "program_reply": "EL DE INGLES",
+    }
+    assert agent.recover_choice(None, None, data, "EL DE TURISMO") is None
+    prior["generated_text"] = "Ya envié tu volante"
+    assert agent.recover_choice(None, None, data, "EL DE INGLES") is None
 
 
 def test_signed_identity_corroborates_only_the_same_document_and_live_route():

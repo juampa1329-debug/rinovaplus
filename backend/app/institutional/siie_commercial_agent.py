@@ -5,6 +5,7 @@ import json
 import os
 import re
 import unicodedata
+from datetime import timedelta
 
 from fastapi import HTTPException
 
@@ -29,6 +30,11 @@ from app.institutional.siie_identity import (
     type_input,
 )
 from app.institutional.siie_onboarding import recent_declarations
+
+MISSING_QUOTE = (
+    "Para darte un volante con el valor vigente, dime de qué programa "
+    "quieres consultar los planes de pago."
+)
 
 
 def enabled(data):
@@ -159,6 +165,16 @@ def quote_message(choices, unresolved):
 def accepted_quote(c, settings, data, index):
     from app.institutional.whatsapp_gemini import ACTION
 
+    incoming = db.one(
+        c,
+        "SELECT CreatedAt FROM crm.Message WHERE MessageId=? AND ConversationId=? "
+        "AND Direction='incoming'",
+        data["incoming"],
+        data["conversation"],
+    )
+    if not incoming:
+        return None
+    selected_at = incoming["CreatedAt"]
     item = db.one(
         c,
         "SELECT TOP(1) ResultMetadata FROM crm_channels2.ProviderOperation "
@@ -166,13 +182,15 @@ def accepted_quote(c, settings, data, index):
         "AND JSON_VALUE(ResultMetadata,'$.conversation')=? "
         "AND JSON_VALUE(ResultMetadata,'$.identity')=? "
         "AND JSON_VALUE(ResultMetadata,'$.siie_commercial_quote.environment.base_url') "
-        "IS NOT NULL AND CreatedAt>=DATEADD(minute,-30,SYSUTCDATETIME()) "
+        "IS NOT NULL AND CreatedAt>=? AND CreatedAt<=? "
         "ORDER BY CreatedAt DESC,OperationId DESC",
         db.institution(settings),
         data["integration"],
         ACTION,
         data["conversation"],
         data["identity"],
+        selected_at - timedelta(minutes=30),
+        selected_at,
     )
     if not item:
         return None
@@ -195,14 +213,83 @@ def accepted_quote(c, settings, data, index):
             "AND incoming.Sequence>outgoing.Sequence "
             "WHERE j.InstitutionId=? AND j.IntegrationId=? "
             "AND j.MessageId=? AND incoming.MessageId=?",
-            data["incoming"],
             db.institution(settings),
             data["integration"],
             part["id"],
+            data["incoming"],
         )
         if not receipt or receipt["State"] not in ACCEPTED:
             return None
     return quote["choices"][index - 1]
+
+
+def plan_code(body):
+    found = re.fullmatch(
+        r"(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])", normalized(body)
+    )
+    return int(found[1]) if found else None
+
+
+def recover_choice(c, settings, data, body):
+    """Only recover a genuine prior selection rejected by the quote lookup."""
+    if not enabled(data):
+        return None
+    program = re.fullmatch(
+        r"(?:(?:es |quiero )?(?:el|la) de )?([a-z0-9 ]{3,80})", normalized(body)
+    )
+    if not program:
+        return None
+    from app.institutional.whatsapp_gemini import ACTION
+
+    previous = db.one(
+        c,
+        "SELECT TOP(1) m.MessageId,m.Body,p.ResultMetadata FROM crm.Message m "
+        "JOIN crm.Message current_input "
+        "ON current_input.ConversationId=m.ConversationId "
+        "AND current_input.Sequence>m.Sequence "
+        "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+        "LEFT JOIN crm_channels2.ProviderOperation p "
+        "ON p.InstitutionId=r.InstitutionId "
+        "AND p.IntegrationId=r.IntegrationId AND p.OperationId=m.MessageId "
+        "AND p.Action=? AND p.Status='confirmed' "
+        "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+        "AND r.ActorKind='external' AND m.Direction='incoming' "
+        "AND m.ConversationId=? AND current_input.MessageId=? "
+        "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) ORDER BY m.Sequence DESC",
+        ACTION,
+        db.institution(settings),
+        data["integration"],
+        data["identity"],
+        data["conversation"],
+        data["incoming"],
+    )
+    if (
+        not previous
+        or not previous["ResultMetadata"]
+        or not (index := plan_code(previous["Body"]))
+    ):
+        return None
+    prior = json.loads(previous["ResultMetadata"])
+    selection = db.uid(str(previous["MessageId"]))
+    if (
+        prior.get("generated_text") != MISSING_QUOTE
+        or prior.get("incoming") != selection
+        or type(prior.get("epoch")) is not int
+        or prior["epoch"] > data["epoch"]
+        or prior.get("siie_document")
+    ):
+        return None
+    choice = accepted_quote(
+        c, settings, {**data, "incoming": selection, "epoch": prior["epoch"]}, index
+    )
+    if not choice or not offer_matches(program[1], choice["label"]):
+        return None
+    return {
+        "choice": choice,
+        "index": index,
+        "recovered_selection": selection,
+        "program_reply": body,
+    }
 
 
 def actor(c, settings, data):
@@ -318,15 +405,18 @@ def owner_matches(evidence, registration, environment):
 def request(c, settings, data, body, grounded):
     if not enabled(data) or data.get("channel", "whatsapp") != "whatsapp":
         return None
-    found = re.fullmatch(
-        r"(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])", normalized(body)
-    )
-    if found:
-        index = int(found[1])
+    if index := plan_code(body):
         option = accepted_quote(c, settings, data, index)
         return (
             {"choice": option, "index": index} if option else {"quote_required": True}
         )
+    reviewed_resume = data.get("input_kind") == "siie_commercial_resume"
+    if reviewed_resume or normalized(body).startswith(("el de ", "la de ")):
+        recovered = recover_choice(c, settings, data, body)
+        if recovered:
+            return recovered
+        if reviewed_resume:
+            raise HTTPException(409, "siie_commercial_quote_changed")
     if not grounded.get("payment_guidance", {}).get("other_program_voucher"):
         return None
     programs = grounded.get("commercial_voucher_programs", ())
@@ -377,10 +467,7 @@ def run(settings, data, intent, guard):
             "que usaste en el formulario."
         )
     if intent.get("quote_required"):
-        return (
-            "Para darte un volante con el valor vigente, dime de qué programa "
-            "quieres consultar los planes de pago."
-        )
+        return MISSING_QUOTE
     guard()
     environment = siie_environment.current()
     client = CommercialClient(environment)
@@ -405,7 +492,16 @@ def run(settings, data, intent, guard):
 
         def verify(cursor):
             actor(cursor, settings, data)
-            if accepted_quote(cursor, settings, data, intent["index"]) != choice:
+            if intent.get("recovered_selection"):
+                matches = (
+                    recover_choice(cursor, settings, data, intent["program_reply"])
+                    == intent
+                )
+            else:
+                matches = (
+                    accepted_quote(cursor, settings, data, intent["index"]) == choice
+                )
+            if not matches:
                 raise HTTPException(409, "siie_commercial_quote_changed")
 
         flow = VoucherFlow(settings, client, verify, guard)
@@ -442,13 +538,10 @@ def run(settings, data, intent, guard):
             if production
             else []
         )
-        return (
-            f"📄 Aquí tienes el volante de *{choice['label']}*."
-            + (
-                ""
-                if production
-                else " Es un volante de prueba. Por favor, no realices ningún pago."
-            )
+        return f"📄 Aquí tienes el volante de *{choice['label']}*." + (
+            ""
+            if production
+            else " Es un volante de prueba. Por favor, no realices ningún pago."
         )
     except HTTPException as error:
         if not str(error.detail).startswith("siie_commercial_"):

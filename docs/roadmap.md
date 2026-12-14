@@ -4,6 +4,8 @@ El flujo comercial verifica cada inscripción por documento, oferta y período. 
 
 La IA inicia el trámite si el aspirante pide el volante o pregunta cómo pagar o cuál es el siguiente paso después de indicar que se inscribió. Pide únicamente los datos del documento del formulario que falten y coteja el chat con registros de SIIE antes de presentar su inscripción o emitir un PDF. Los trámites con identidad pendiente quedan para revisión.
 
+La consulta de la elección usa los identificadores del recibo en el orden de sus parámetros y comprueba la vigencia de la cotización en el momento en que el estudiante respondió. Si la verificación anterior rechazó un código y el estudiante aclaró el programa, la recuperación revisada conserva esa elección únicamente cuando corresponde a la cotización entregada en el mismo chat. SIIE vuelve a validar el plan antes de emitir.
+
 En Producción, SIIE devolvió HTTP 200 para el catálogo, la consulta documental de Inglés nocturno (oferta 1207, período 2027-A) y los planes de la oferta. El catálogo financiero devolvió el plan 745, titulado «Plan B1: Ingles 2026», con cobertura general de niveles, abono de $700.000 y dos cuotas de $430.000. El titular confirmó que el abono reúne los $440.000 de matrícula A1+A2 y los $260.000 del libro. El mensaje de cotización explica el desglose cuando coincide ese plan y su abono. La inscripción existente está corroborada. El piloto de emisión y entrega del PDF requiere la elección del estudiante después de recibir la cotización. La integración comercial tiene activación independiente.
 
 ## PRE-ICFES: chat activo, PDF automático y mensajes claros publicados — 2026-12-04
