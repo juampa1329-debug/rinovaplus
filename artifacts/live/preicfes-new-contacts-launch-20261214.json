@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "operation": "PREICFES_NEW_CONTACTS_LAUNCH_20261214",
+  "source": {
+    "name": "PREICFES ALTA COMPETENCIA.xlsx",
+    "sha256": "fcc76f4279aca4b7a3caae0083a4ed4849b5ff493b0ccf1b1ede1ea57307712a",
+    "sheet": "Inscritos",
+    "data_rows": 189,
+    "entries": 185,
+    "valid_normalized_phones": 182,
+    "phones_absent_from_PRE5_10dec": 23,
+    "policy_yes_rows": 189,
+    "administrative_dates_are_conversations": false
+  },
+  "import": {
+    "created": 19,
+    "remaining_ready": 0,
+    "held": 166,
+    "held_reasons": {"possible_existing": 161, "invalid_phone": 3, "name_and_email_conflict": 1, "email_conflict": 1},
+    "existing_profiles_merged_or_overwritten": 0
+  },
+  "prior_information_check": {
+    "exported_campaigns": 9,
+    "recipient_rows": 177,
+    "new_phone_matches": 0,
+    "scope": "Prior PRE-ICFES information campaigns, excluding test and drafts; not a universal inbox census"
+  },
+  "authorization": {
+    "processed": 19,
+    "enabled": 19,
+    "held": 0,
+    "evidence": "Source policy Yes, registration date and owner order 14Dec2026",
+    "expiry_browser_local": "2026-12-16T10:00",
+    "individual_utc_expiries_requeried": false,
+    "historical_grants_renewed": 0
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Alta Competencia · Nuevos Excel · 14Dic2026",
+    "version": 1,
+    "observed_status": "active",
+    "activation_count": 1,
+    "sender": "WhatsApp CBN 311",
+    "template": "cbn_preicfes_promocion_juan_pablo_v1",
+    "language": "es",
+    "meta_approved_observed": true,
+    "recipients": 19,
+    "preflight_eligible": 19,
+    "preflight_excluded": 0,
+    "prepared_before_activation": 19,
+    "attempts_before_activation": 0,
+    "exact_unique_contacts_routes_phones_recipients_verified": true,
+    "stage_after_confirmed_send": "Seguimiento",
+    "guard_later_advisor_change": true,
+    "cadence_24h": 3000,
+    "minimum_interval_seconds": 30
+  },
+  "delivery_cut": {
+    "audited_at_utc": "2026-12-14T22:50:28Z",
+    "audited_at_bogota": "2026-12-14T17:50:28-05:00",
+    "recipients": 19,
+    "attempts": 2,
+    "meta_accepted": 2,
+    "delivered_including_read": 1,
+    "read": 0,
+    "attributed_replies": 0,
+    "accepted_awaiting_delivery": 1,
+    "prepared_without_attempt": 17,
+    "failed": 0,
+    "uncertain": 0,
+    "max_attempts_per_recipient": 1,
+    "manual_retries": 0,
+    "workers_continue": true,
+    "is_final_delivery_result": false
+  },
+  "privacy": {"public_pii": false, "private_evidence_folder": ".local/preicfes-20261214", "graph_separate_from_crm_memory": true},
+  "application_changes": false,
+  "backend_redeploy_required": false
+}
