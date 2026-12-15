@@ -560,6 +560,23 @@ def recent_declarations(c, settings, sender):
     )
 
 
+def document_voucher_context(history, environment):
+    if any(preicfes(row["Body"]) and "VOLANTE" in normalized(row["Body"])
+           for row in history[:16]):
+        return True
+    form = environment["base_url"].upper().rstrip("/") + "/PREICFES/INSCRIPCION.HTML"
+    asked_for_document = False
+    for row in history:
+        body = normalized(row["Body"])
+        if row["Direction"] != "outgoing" or row.get("SendState") not in ACCEPTED:
+            continue
+        if form in body:
+            return asked_for_document
+        if "VOLANTE" in body and re.search(r"\bTIPO Y (?:EL )?NUMERO DE DOCUMENTO\b", body):
+            asked_for_document = True
+    return False
+
+
 def start_document_job(c, settings, sender, environment, saved, *, required_message=None, offers=None):
     from app.institutional.siie_agent import granted_flows, next_voucher_request, pdf_request
 
@@ -572,15 +589,26 @@ def start_document_job(c, settings, sender, environment, saved, *, required_mess
     declaration, number_message, type_message = candidate
     if required_message and required_message not in (number_message, type_message):
         return False
-    request = next((row for row in notes[:16] if pdf_request(row["Body"]) or next_voucher_request(row["Body"])), None)
     if offers is None:
-        history = db.rows(c, "SELECT TOP(16) Direction,Body FROM crm.Message WHERE ConversationId=? "
-                          "AND CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) ORDER BY Sequence DESC",
+        history = db.rows(c, "SELECT TOP(24) m.Direction,m.Body,j.State AS SendState "
+                          "FROM crm.Message m LEFT JOIN crm_channels2.MessageRoute r "
+                          "ON r.MessageId=m.MessageId AND r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+                          "LEFT JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId "
+                          "AND j.InstitutionId=r.InstitutionId AND j.IntegrationId=r.IntegrationId "
+                          "AND j.IdentityId=r.IdentityId "
+                          "WHERE m.ConversationId=? AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+                          "ORDER BY m.Sequence DESC",
+                          db.institution(settings), sender["channelAccountId"], sender["identity_id"],
                           sender["conversationId"])
-        # A bare number in an ordinary conversation is not a financial request.
-        if not any(preicfes(row["Body"]) and "VOLANTE" in normalized(row["Body"])
-                   for row in history):
+        if not document_voucher_context(history, environment):
             return False
+    request = next((row for row in notes[:16] if (
+        pdf_request(row["Body"]) or next_voucher_request(row["Body"])
+        or re.fullmatch(
+            r"YA ME (?:REGISTRE|INSCRIBI)[,!. ]+[¿]?COMO (?:HAGO PARA |PUEDO |DEBO )?PAGAR[?.!\s]*",
+            normalized(row["Body"]).strip(),
+        )
+    )), None)
     identity = stable("document-voucher", db.institution(settings), environment["fingerprint"],
                       sender["conversationId"], number_message, type_message or "")
     if records.get(c, settings, "so", identity):

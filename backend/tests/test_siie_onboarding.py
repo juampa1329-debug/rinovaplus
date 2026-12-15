@@ -231,6 +231,33 @@ def test_application_document_recovery_works_without_receipt_or_form_phone(recov
     assert not intake.proof_valid(None, p.settings, job)
 
 
+@pytest.mark.parametrize("receipt", ["delivered", "cancelled"])
+def test_split_preicfes_form_and_document_prompt_scope_the_lookup(recovery_case, monkeypatch, receipt):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["initial_vouchers"] = True
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", "siie_app_" + "a" * 32)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    p.incoming["Body"] = "FIXTURE123"
+    request = {"MessageId": str(uuid4()), "Body": "Ya me registre como hago para pagar?"}
+    notes = [p.incoming, {"MessageId": str(uuid4()), "Body": "Tarjeta identidad"}, request]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: notes)
+    monkeypatch.setattr(intake.db, "rows", lambda *_: [
+        {"Direction": "incoming", "Body": "FIXTURE123"},
+        {"Direction": "outgoing", "SendState": receipt,
+         "Body": "Compárteme el tipo y número de documento para gestionar tu volante."},
+        {"Direction": "outgoing", "SendState": "delivered",
+         "Body": p.environment["base_url"] + "PreIcfes/Inscripcion.html"},
+    ])
+    assert p.start() is (receipt == "delivered")
+    if receipt == "delivered":
+        assert not p.start()
+        job = next(v["private"] for k, v in p.values.items() if k[0] == "so")
+        assert job["declaration"] == {"type": "TI", "number": "FIXTURE123"}
+        assert job["voucher_request"] == request["MessageId"]
+
+
 def test_document_worker_uses_verified_application_flow_and_preserves_form_phone(recovery_case, monkeypatch):
     import json
     from contextlib import nullcontext

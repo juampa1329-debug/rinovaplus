@@ -220,7 +220,7 @@ def explicit_mode(body, mode):
     """A model label alone cannot authorize a financial choice or quoted input."""
     text = str(body).casefold()
     target = (
-        r"financiad[oa]|a cuotas"
+        r"financiad[oa]|a cuotas|en cuotas|(?:con )?(?:el )?(?:abono inicial|primer abono)"
         if mode == "FINANCIADO"
         else r"de contado|al contado|contado|contando|todo de una(?: vez)?"
     )
