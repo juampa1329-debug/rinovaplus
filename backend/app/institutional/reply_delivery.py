@@ -111,9 +111,10 @@ def plan_voice(spoken, links, document, channel):
     return parts
 
 
-def plan_document(caption, followups, document, channel):
-    """One PDF caption, then complete text messages under the same ordered group."""
-    parts = [{**v, "kind": "document"} for v in plan(caption, document, channel, audio=True)]
+def plan_document(caption, followups, document, channel, *, preface=""):
+    """Queue the optional opening text, PDF and closing text in one order."""
+    parts = [{**v, "kind": "text"} for v in plan(preface, document, channel, audio=True)]
+    parts.extend({**v, "kind": "document"} for v in plan(caption, document, channel, audio=True))
     for body in followups:
         parts.extend({**v, "kind": "text"} for v in plan(body, document, channel, audio=True))
     for index, part in enumerate(parts):

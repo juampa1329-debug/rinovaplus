@@ -50,6 +50,7 @@ QUOTE_INSTRUCTIONS = (
     "según los planes que te mostré. Si hay varios planes de esa modalidad, "
     "indica el número de la opción."
 )
+ASSIGNED_OPTIONS_INSTRUCTIONS = "👉 Indica el número del programa cuyo volante necesitas."
 
 
 def enabled(data):
@@ -155,8 +156,9 @@ def registered_test_programs(client, declaration, verify_owner):
     return verified, unresolved
 
 
-def quote_options(client, verified, unresolved):
-    choices = []
+def quote_options(client, verified, unresolved, *, assigned=()):
+    choices = list(assigned[:8])
+    unresolved.extend(item["label"] for item in assigned[8:])
     for registration, label in verified:
         plans = client.plans(registration)
         if not plans or len(choices) + len(plans) > 8:
@@ -195,6 +197,7 @@ def current_voucher_states(settings, data, environment, verified):
                     "label": label,
                     "state": state,
                     "plan": stored.get("plan"),
+                    "assigned": bool(stored.get("assignment") and stored.get("plan")),
                 }
             )
     return states
@@ -218,41 +221,55 @@ def voucher_status_message(verified, unresolved):
     return "\n\n".join(lines)
 
 
-def quote_message(choices, unresolved):
+def plan_details(enrollment, plan):
     from app.institutional.siie_agent import payment_amount, payment_date
 
+    name = plan.get("nombre") or f"Plan {plan['idPlan']}"
+    rows = [
+        f"• {row['concepto'].capitalize()}: {payment_amount(row['valor'])}"
+        f" — {payment_date(row['fechaPago'])}"
+        for row in plan["detalles"]
+    ]
+    if (
+        (enrollment["idOferta"], enrollment["idPeriodo"], plan["idPlan"])
+        == (1207, 129, 745)
+        and plan["detalles"][0]["valor"] == 700_000
+        and normalized(plan["detalles"][0]["concepto"]) == "abono inicial"
+    ):
+        name = "Financiado A1+A2"
+        rows.append(
+            "El abono incluye $440.000 de matrícula y $260.000 del libro "
+            "Interchange Cambridge."
+        )
+    return name, rows
+
+
+def assigned_plan_message(label, enrollment, plan):
+    name, rows = plan_details(enrollment, plan)
+    if len("\n".join(rows)) > 3000:
+        rows = [*rows[:8], f"Primeros 8 de {len(plan['detalles'])} conceptos del cronograma."]
+    return f"💳 *Plan asignado en SIIE · {label}*\n{name}\n\n" + "\n".join(rows)
+
+
+def quote_message(choices, unresolved):
+    all_assigned = all(option.get("assigned") for option in choices)
     lines = [
         "✅ Encontré tu inscripción en SIIE. Te comparto las opciones de pago vigentes."
+        if not all_assigned
+        else "✅ Encontré tus inscripciones y sus planes asignados en SIIE."
     ]
     for index, option in enumerate(choices, 1):
-        plan = option["plan"]
-        name = plan["nombre"]
-        rows = [
-            f"• {row['concepto'].capitalize()}: {payment_amount(row['valor'])}"
-            f" — {payment_date(row['fechaPago'])}"
-            for row in plan["detalles"]
-        ]
-        enrollment = option["registration"]
-        if (
-            (enrollment["idOferta"], enrollment["idPeriodo"], plan["idPlan"])
-            == (1207, 129, 745)
-            and plan["detalles"][0]["valor"] == 700_000
-            and normalized(plan["detalles"][0]["concepto"]) == "abono inicial"
-        ):
-            name = "Financiado A1+A2"
-            rows.append(
-                "El abono incluye $440.000 de matrícula y $260.000 del libro "
-                "Interchange Cambridge."
-            )
-        lines.append(
-            f"💳 *Opción {index} · {option['label']}*\n"
-            f"{name}\n" + "\n".join(rows)
-        )
+        title = f"💳 *Opción {index} · {option['label']}*\n"
+        if option.get("assigned"):
+            lines.append(title + "Ya tiene plan asignado. Elige esta opción para recibir su volante.")
+        else:
+            name, rows = plan_details(option["registration"], option["plan"])
+            lines.append(title + name + "\n" + "\n".join(rows))
     if unresolved:
         lines.append(
             "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
         )
-    lines.append(QUOTE_INSTRUCTIONS)
+    lines.append(ASSIGNED_OPTIONS_INSTRUCTIONS if all_assigned else QUOTE_INSTRUCTIONS)
     return "\n\n".join(lines)
 
 
@@ -330,7 +347,7 @@ def accepted_quote(c, settings, data, index):
     # The option cards already show their numbers. A standalone reminder is
     # instructional only; every fragment carrying actual terms still needs a receipt.
     parts = value["response_parts"]
-    if len(parts) > 1 and parts[-1].get("text") == QUOTE_INSTRUCTIONS:
+    if len(parts) > 1 and parts[-1].get("text") in {QUOTE_INSTRUCTIONS, ASSIGNED_OPTIONS_INSTRUCTIONS}:
         parts = parts[:-1]
     if not delivered_parts(c, settings, data, parts):
         return None
@@ -429,8 +446,10 @@ def quote_selection(c, settings, data, body):
     name = answer.removeprefix("plan ")
     matches = [
         (index, option) for index, option in enumerate(options, 1)
-        if (quoted_mode(option["plan"]) == mode if mode else
-            quoted_plan_matches(option["plan"], name))
+        if not option.get("assigned") and (
+            quoted_mode(option["plan"]) == mode if mode else
+            quoted_plan_matches(option["plan"], name)
+        )
     ]
     if len(matches) == 1:
         index, option = matches[0]
@@ -814,18 +833,22 @@ def _run(settings, data, intent, guard, pilot):
             if intent.get("status_only") or intent.get("next_installment"):
                 return voucher_status_message(states, unresolved)
             if len(states) == 1 and not unresolved and (
-                states[0]["state"] in {"assigned", "issued"} and states[0]["plan"]
+                states[0]["state"] in {"assigned", "issued"} and states[0]["assigned"]
             ):
                 choice = states[0]
                 reuse_assignment = True
             else:
                 pending = [item for item in states if item["state"] == "pending"]
+                assigned = [
+                    item for item in states
+                    if item["state"] in {"assigned", "issued"} and item["assigned"]
+                ]
                 available = [
                     (item["registration"], item["label"])
                     for item in states
-                    if item["state"] != "pending"
+                    if item["state"] != "pending" and not item["assigned"]
                 ]
-                options, unresolved = quote_options(client, available, unresolved)
+                options, unresolved = quote_options(client, available, unresolved, assigned=assigned)
                 if not options:
                     if pending:
                         return voucher_status_message(pending, unresolved)
@@ -866,8 +889,8 @@ def _run(settings, data, intent, guard, pilot):
         registration = choice["registration"]
         if pilot and not siie_chat_test.allows_registration(pilot, registration):
             raise HTTPException(409, "siie_commercial_test_registration_mismatch")
-        receipt = flow.issue(
-            registration, choice["plan"], require_assignment=reuse_assignment
+        receipt, assigned_plan = flow.issue(
+            registration, choice["plan"], require_assignment=reuse_assignment or choice.get("assigned", False)
         )
         pdf = flow.pdf(receipt)
         digest = hashlib.sha256(pdf).hexdigest()
@@ -895,6 +918,7 @@ def _run(settings, data, intent, guard, pilot):
             **document, "commercial": True,
             **({"test_document": binding} if catalog_pilot else {}),
         }
+        data["siie_document_preface"] = assigned_plan_message(choice["label"], registration, assigned_plan)
         production = (
             financial_guidance.environment_name(environment.document()) == "produccion"
         )
@@ -903,8 +927,7 @@ def _run(settings, data, intent, guard, pilot):
             if production
             else []
         )
-        confirmation = "Verifiqué el plan asignado. " if reuse_assignment else ""
-        return f"{confirmation}📄 Aquí tienes el volante de *{choice['label']}*." + (
+        return f"📄 Aquí tienes el volante de *{choice['label']}*." + (
             ""
             if production or pilot
             else " Es un volante de prueba. Por favor, no realices ningún pago."

@@ -112,23 +112,24 @@ class VoucherFlow:
         assignment = stored.get("assignment")
         if require_assignment and not assignment:
             raise HTTPException(409, "siie_commercial_assignment_review")
-        if stored.get("voucher"):
-            return stored["voucher"]
-        if not assignment:
+        voucher = stored.get("voucher")
+        if not voucher and not assignment:
             if confirmed_plan not in self.client.plans(registration):
                 raise HTTPException(409, "siie_commercial_quote_changed")
             assignment = self._operation(
                 identity, registration, confirmed_plan, "assignment",
                 lambda: self.client.assign(registration, confirmed_plan),
             )
-        return self._operation(
-            identity,
-            registration,
-            confirmed_plan,
-            "voucher",
-            lambda: self.client.voucher(registration, assignment),
-            assignment=assignment,
-        )
+        if not voucher:
+            voucher = self._operation(
+                identity,
+                registration,
+                confirmed_plan,
+                "voucher",
+                lambda: self.client.voucher(registration, assignment),
+                assignment=assignment,
+            )
+        return voucher, (assignment or {}).get("existing_plan", confirmed_plan)
 
     def pdf(self, voucher):
         self.guard()

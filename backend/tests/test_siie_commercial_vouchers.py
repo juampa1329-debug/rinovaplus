@@ -392,11 +392,10 @@ def test_student_with_two_registrations_gets_separate_vouchers_and_reuses_each_p
     assert "15 de febrero de 2027" in parts[1]
     assert "en cuotas" in parts[3]
     for option, pdf in zip(options, [b"1911", b"1912"], strict=True):
-        found = workflow.issue(option["registration"], option["plan"])
+        found, assigned_plan = workflow.issue(option["registration"], option["plan"])
+        assert assigned_plan == option["plan"]
         assert workflow.pdf(found).endswith(pdf)
-        assert workflow.pdf(
-            workflow.issue(option["registration"], option["plan"])
-        ) == workflow.pdf(found)
+        assert workflow.issue(option["registration"], option["plan"]) == (found, assigned_plan)
     assert len(records) == 2
     lookup = [
         sent for method, path, sent in calls if path == "ConsultaInscripcion.aspx"
@@ -485,8 +484,9 @@ def test_assignment_conflict_keeps_a_verified_existing_plan_when_catalog_changed
         "idPlanEstudiante": "901", "idVolante": "1911", "idDetallePlanEst": "2911",
         "pdfUrl": "Commercial/VolantePdf.aspx?id=1911"})
     calls.clear()
-    voucher = workflow.issue(ENGLISH, PLAN)
-    assert workflow.issue(ENGLISH, PLAN) == voucher
+    voucher, assigned_plan = workflow.issue(ENGLISH, PLAN)
+    assert assigned_plan == {"idPlan": 18, "detalles": previous_schedule}
+    assert workflow.issue(ENGLISH, PLAN) == (voucher, assigned_plan)
     assert records[enrollment_key(client.environment, ENGLISH)]["private"]["assignment"]["existing_plan"]["idPlan"] == 18
     assert [(path, sent) for method, path, sent in calls if path == "Commercial/GenerarVolante.aspx"] == [
         ("Commercial/GenerarVolante.aspx", {"idEstudiante": 320, "idPlanEstudiante": 901}),
@@ -528,10 +528,17 @@ def test_uncertain_assignment_blocks_only_that_registration(source, flow):
     [
         ({"pending": "assignment"}, False, "pendiente de confirmación", []),
         ({"assignment": {"idPlanEstudiante": 901}}, True, "el plan está asignado", []),
+        ({}, False, "opciones de pago vigentes", ["Commercial/FinancialPlans.aspx"]),
         (
-            {"assignment": {"idPlanEstudiante": 901}},
+            {"assignment": {
+                "idPlanEstudiante": 901,
+                "existing_plan": {
+                    "idPlan": 18,
+                    "detalles": [{**PLAN["detalles"][0], "valor": 250000}],
+                },
+            }},
             False,
-            "Verifiqué el plan asignado",
+            "Aquí tienes el volante",
             ["Commercial/GenerarVolante.aspx", "Commercial/VolantePdf.aspx"],
         ),
         (
@@ -544,7 +551,7 @@ def test_uncertain_assignment_blocks_only_that_registration(source, flow):
                 },
             },
             False,
-            "Verifiqué el plan asignado",
+            "Aquí tienes el volante",
             ["Commercial/VolantePdf.aspx"],
         ),
     ],
@@ -567,6 +574,7 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
         },
     )
     routes["ConsultaInscripcion.aspx"] = lambda _: (200, ENGLISH)
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
     routes["Commercial/GenerarVolante.aspx"] = lambda sent: (
         200,
         {
@@ -605,8 +613,27 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
     assert [path for _, path, _ in calls] == [
         "CatalogosInscripcion.aspx", "ConsultaInscripcion.aspx", *expected_remote,
     ]
-    assert bool(data.get("siie_document")) == bool(expected_remote)
-    assert "siie_commercial_quote" not in data
+    expect_document = "Commercial/VolantePdf.aspx" in expected_remote
+    assert bool(data.get("siie_document")) == expect_document
+    assert bool(data.get("siie_commercial_quote")) == (
+        "Commercial/FinancialPlans.aspx" in expected_remote
+    )
+    preface = data.get("siie_document_preface", "")
+    assert bool(preface) == expect_document
+    if expect_document:
+        assert "Plan asignado en SIIE · Inglés Nocturno" in preface
+        existing_plan = stored["assignment"].get("existing_plan")
+        assert ("Plan 18" in preface) == bool(existing_plan)
+        assert ("$250.000 COP" if existing_plan else "$410.000 COP") in preface
+        assert "15 de febrero de 2027" in preface
+        parts = reply_delivery.plan_document(
+            answer, [], {"fragment_delay_ms": 3000}, "whatsapp", preface=preface,
+        )
+        assert [(part["kind"], part["index"], part["total"]) for part in parts] == [
+            ("text", 0, 2), ("document", 1, 2),
+        ]
+        assert [part["text"] for part in parts] == [preface, answer]
+        assert parts[1]["delay_ms"] - parts[0]["delay_ms"] == 3000
 
 
 def test_existing_assignment_path_never_creates_a_plan(source, flow):
@@ -615,6 +642,23 @@ def test_existing_assignment_path_never_creates_a_plan(source, flow):
     with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
         workflow.issue(ENGLISH, PLAN, require_assignment=True)
     assert not calls
+
+
+def test_mixed_enrollments_only_show_payment_plans_for_the_unassigned_program(source):
+    client, calls, routes = source
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
+    assigned = {"registration": ENGLISH, "label": "Inglés Nocturno", "plan": PLAN, "assigned": True}
+    options, unresolved = agent.quote_options(
+        client, [(TOURISM, "Servicios Hoteleros")], [], assigned=[assigned],
+    )
+    message = agent.quote_message(options, unresolved)
+    assert options[0] == assigned
+    assert options[1]["registration"] == TOURISM
+    assert "Inglés Nocturno*\nYa tiene plan asignado." in message
+    assert "Servicios Hoteleros*\nFinanciado" in message
+    assert calls == [
+        ("GET", "Commercial/FinancialPlans.aspx", {"idProgramaOfrecido": "112"}),
+    ]
 
 
 @pytest.mark.parametrize(

@@ -1083,8 +1083,13 @@ class Worker:
             ) if spoken and not (data.get("siie_document") or reviewed_answer) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
                 if data.get("siie_document"):
-                    parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),
-                        delivery_options, data.get("channel", "whatsapp"))
+                    parts = reply_delivery.plan_document(
+                        generated,
+                        data.get("siie_document_followups", []),
+                        delivery_options,
+                        data.get("channel", "whatsapp"),
+                        preface=data.get("siie_document_preface", ""),
+                    )
                     generated = "\n\n".join(part["text"] for part in parts)
                 elif data.get("siie_commercial_quote"):
                     parts = reply_delivery.plan(
