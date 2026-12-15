@@ -396,6 +396,14 @@ def quoted_mode(plan):
     return None
 
 
+def quoted_plan_matches(plan, name):
+    title = normalized(plan["nombre"]).removeprefix("plan ")
+    return title == name or (
+        re.fullmatch(r"[a-z]{1,3}[0-9]{1,3}", name) is not None
+        and title.partition(" ")[0] == name
+    )
+
+
 def quote_selection(c, settings, data, body):
     if index := plan_code(body):
         option = accepted_quote(c, settings, data, index)
@@ -403,7 +411,7 @@ def quote_selection(c, settings, data, body):
     answer = selection_text(body)
     number = re.fullmatch(r"(?:(?:opcion|plan) )?([1-8])", answer)
     mode = payment_mode(answer)
-    named = answer.startswith(("plan ", "financi"))
+    named = answer.startswith(("plan ", "financi")) or re.fullmatch(r"[a-z]{1,3}[0-9]{1,3}", answer)
     if not answer or len(answer) > 100 or not (number or mode or named):
         return None
     options = accepted_quote(c, settings, data, None)
@@ -416,7 +424,7 @@ def quote_selection(c, settings, data, body):
     matches = [
         (index, option) for index, option in enumerate(options, 1)
         if (quoted_mode(option["plan"]) == mode if mode else
-            name == normalized(option["plan"]["nombre"]).removeprefix("plan "))
+            quoted_plan_matches(option["plan"], name))
     ]
     if len(matches) == 1:
         index, option = matches[0]

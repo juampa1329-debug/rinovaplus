@@ -125,7 +125,8 @@ def test_catalog_pilot_accepts_new_documents_and_rejects_the_previous_quote(chat
         "siie_commercial_quote": {
             "environment": siie_environment.Environment(siie_environment.TEST_ORIGIN).document(),
             "test_document": first["test_document"],
-            "choices": [{"registration": ENGLISH, "label": "Inglés", "plan": PLAN}],
+            "choices": [{"registration": ENGLISH, "label": "Inglés",
+                         "plan": {**PLAN, "nombre": "Plan B1: G-1 General 2026"}}],
         },
     }
     monkeypatch.setattr(agent.db, "one", lambda _, query, *args: (
@@ -133,6 +134,7 @@ def test_catalog_pilot_accepts_new_documents_and_rejects_the_previous_quote(chat
         else {"CreatedAt": datetime.now(timezone.utc)}
     ))
     assert inbound("choice-one", "Plan C1")["choice"]["registration"] == ENGLISH
+    assert inbound("choice-native", "Plan B1")["choice"]["registration"] == ENGLISH
     assert inbound("choice-words", "Sí, prefiero en cuotas")["choice"]["registration"] == ENGLISH
     assert inbound("number", "FIXTURE99") == {"document_required": "type"}
     assert inbound("stale-choice", "Plan C1") == {"quote_required": True}
@@ -638,14 +640,15 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         "epoch": 5,
         "incoming": "choice",
     }
-    second = {"registration": TOURISM, "plan": PLAN, "label": "Turismo"}
+    same_named_plan = {**PLAN, "nombre": "Plan B1: G-1 General 2026"}
+    second = {"registration": TOURISM, "plan": same_named_plan, "label": "Turismo"}
     quote = {
         "epoch": 5,
         "response_parts": [{"id": "quote"}],
         "siie_commercial_quote": {
             "environment": client.environment.document(),
             "choices": [
-                {"registration": ENGLISH, "plan": PLAN, "label": "Inglés"},
+                {"registration": ENGLISH, "plan": same_named_plan, "label": "Inglés"},
                 second,
             ],
         },
@@ -689,6 +692,7 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
     for body in ("No quiero el plan C2", "¿Qué incluye el plan C2?", "Plan C1 y C2", "¿En cuotas?"):
         assert agent.request(None, None, data, body, {}) is None
     assert agent.request(None, None, data, "Elijo financiado", {}) == {"choice_unclear": True}
+    assert agent.request(None, None, data, "Elijo Plan B1", {}) == {"choice_unclear": True}
     assert (
         agent.request(None, None, {**data, "conversation": "different"}, "Plan C2", {})
         is None
