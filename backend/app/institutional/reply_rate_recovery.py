@@ -17,8 +17,19 @@ def execution_field(data):
     return "transcription_execution" if data.get("interpreting_audio") else "language_execution"
 
 
+def unavailable_fallback(attempt):
+    return (
+        isinstance(attempt, dict) and attempt.get("role") == "fallback"
+        and attempt.get("state") == "failed" and attempt.get("upstream_status") is None
+        and attempt.get("code") == "language_backup_model_unavailable"
+    )
+
+
 def eligible(data):
     attempts = data.get(execution_field(data), {}).get("attempts", [])
+    if data.get("interpreting_audio"):
+        # A fallback ruled out by its audio catalog never ran transcription.
+        attempts = [attempt for attempt in attempts if not unavailable_fallback(attempt)]
     count = data.get("language_retry_count", 0)
     return (
         type(count) is int and 0 <= count < len(DELAYS)
