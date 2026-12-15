@@ -101,7 +101,7 @@ class VoucherFlow:
         self._complete(identity, registration, kind, result)
         return result
 
-    def issue(self, registration, confirmed_plan, *, require_assignment=False):
+    def issue(self, registration, confirmed_plan, *, require_assignment=False, cash_amount=None):
         identity = enrollment_key(self.client.environment, registration)
         # Only reuse a stored PDF for the same enrollment and selected plan.
         self.guard()
@@ -124,16 +124,24 @@ class VoucherFlow:
                 identity, registration, confirmed_plan, "assignment",
                 lambda: self.client.assign(registration, confirmed_plan),
             )
+        assigned_plan = (assignment or {}).get("existing_plan", confirmed_plan)
+        if cash_amount is not None and (
+            not same_plan_terms(assigned_plan, confirmed_plan) or len(assigned_plan["detalles"]) != 1
+            or assigned_plan["detalles"][0]["valor"] != cash_amount
+        ):
+            raise HTTPException(409, "siie_commercial_assignment_review")
         if not voucher:
             voucher = self._operation(
                 identity,
                 registration,
                 confirmed_plan,
                 "voucher",
-                lambda: self.client.voucher(registration, assignment),
+                lambda: self.client.voucher(registration, assignment, **(
+                    {"expected_amount": cash_amount} if cash_amount is not None else {}
+                )),
                 assignment=assignment,
             )
-        return voucher, (assignment or {}).get("existing_plan", confirmed_plan)
+        return voucher, assigned_plan
 
     def pdf(self, voucher):
         self.guard()

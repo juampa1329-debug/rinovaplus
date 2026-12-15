@@ -52,7 +52,7 @@ QUOTE_INSTRUCTIONS = (
     "indica el número de la opción."
 )
 REFERENCES_INSTRUCTIONS = (
-    "👉 Para recibir tu volante, elige una opción numerada, por ejemplo *Opción 1*."
+    "👉 Elige el número de la modalidad que prefieres, por ejemplo *Opción 1*."
 )
 ASSIGNED_OPTIONS_INSTRUCTIONS = "👉 Indica el número del programa cuyo volante necesitas."
 
@@ -172,7 +172,19 @@ def quote_options(client, verified, unresolved, *, assigned=()):
             {"label": label, "registration": registration, "plan": item}
             for item in plans
         )
+        if len(choices) < 8 and (cash := ordinary_cash_choice(plans)):
+            choices.append({"label": label, "registration": registration, "cash_request": cash})
     return choices, unresolved
+
+
+def ordinary_cash_choice(plans):
+    ordinary = {(plan["idPlan"], plan["valorOrdinario"]) for plan in plans if plan.get("valorOrdinario")}
+    if len(ordinary) != 1:
+        return None
+    plan_id, amount = next(iter(ordinary))
+    if any(quoted_mode(plan) == "contado" for plan in plans):
+        return None
+    return {"idPlan": plan_id, "amount_cop": amount}
 
 
 def program_title(value):
@@ -209,15 +221,19 @@ def program_financial_references(settings, data, verified, choices):
             ):
                 continue
             native = [option for option in choices
-                      if option["registration"] == registration and not option.get("assigned")]
+                      if option["registration"] == registration and "plan" in option and not option.get("assigned")]
             local = card_payment_options(facts)
             unlinked = match_card_options(program_id, local, native)
             if any(option["plan"].get("valorOrdinario") for option in native):
                 unlinked = [option for option in unlinked if option["mode"] != "contado"]
-                for option in native:
-                    for tariff in local:
-                        if tariff["mode"] == "contado" and tariff["total"] == option["plan"].get("valorOrdinario"):
-                            option["crm_cash_valid_until"] = tariff["valid_until"]
+                cash_tariff = next((tariff for tariff in local if tariff["mode"] == "contado"), None)
+                if cash_tariff and cash_tariff["valid_until"]:
+                    for option in choices:
+                        if option["registration"] != registration or option.get("assigned"):
+                            continue
+                        amount = (option.get("cash_request") or {}).get("amount_cop") or option.get("plan", {}).get("valorOrdinario")
+                        if amount == cash_tariff["total"]:
+                            option["crm_cash_valid_until"] = cash_tariff["valid_until"]
             if unlinked:
                 references.append((label, reference_prices(unlinked)))
             if any(option["mode"] == "financiado" for option in unlinked):
@@ -304,6 +320,8 @@ def cash_catalog_references(choices):
             enrollments.setdefault(key, []).append(choice)
     messages = []
     for options in enrollments.values():
+        if any(option.get("cash_request") for option in options):
+            continue
         ordinary = {option["plan"]["valorOrdinario"] for option in options if "valorOrdinario" in option["plan"]}
         cash_plans = {sum(row["valor"] for row in option["plan"]["detalles"])
                       for option in options if quoted_mode(option["plan"]) == "contado"}
@@ -405,23 +423,31 @@ def assigned_plan_message(label, enrollment, plan, *, local_name=None):
 
 
 def quote_message(choices, unresolved, references=()):
-    from app.institutional.siie_agent import payment_amount
+    from app.institutional.siie_agent import payment_amount, payment_date
 
     all_assigned = bool(choices) and all(option.get("assigned") for option in choices)
     cash_references = cash_catalog_references(choices)
+    cash_request_available = any(option.get("cash_request") for option in choices)
     lines = [
         "✅ Encontré tu inscripción en SIIE. Te comparto las opciones de pago vigentes."
         if not all_assigned
         else "✅ Encontré tus inscripciones y sus planes asignados en SIIE."
     ]
-    if choices and (references or cash_references) and not all_assigned:
+    if choices and (references or cash_references or cash_request_available) and not all_assigned:
         lines = ["✅ Encontré tu inscripción en SIIE. Estas son las opciones habilitadas para emitir tu volante."]
+    if cash_request_available:
+        lines = ["✅ Encontré tu inscripción en SIIE. Estas son tus modalidades de pago."]
     if not choices:
         lines = ["✅ Encontré tu inscripción. SIIE aún debe habilitar sus opciones para emitir el volante."]
     for index, option in enumerate(choices, 1):
         title = f"💳 *Opción {index} · {option['label']}*\n"
         if option.get("assigned"):
             lines.append(title + "Ya tiene plan asignado. Elige esta opción para recibir su volante.")
+        elif cash := option.get("cash_request"):
+            validity = option.get("crm_cash_valid_until")
+            lines.append(title + "Contado · " + payment_amount(cash["amount_cop"])
+                         + (f"\nVigencia según la ficha de CBN hasta el {payment_date(validity)}." if validity else "")
+                         + "\nAl elegir contado, consultaré el detalle del pago único en SIIE.")
         else:
             name, rows = plan_details(option["registration"], option["plan"])
             if local := option.get("crm_plan"):
@@ -439,7 +465,7 @@ def quote_message(choices, unresolved, references=()):
     if all_assigned:
         lines.append(ASSIGNED_OPTIONS_INSTRUCTIONS)
     elif choices:
-        lines.append(REFERENCES_INSTRUCTIONS if references or cash_references else QUOTE_INSTRUCTIONS)
+        lines.append(REFERENCES_INSTRUCTIONS if references or cash_references or cash_request_available else QUOTE_INSTRUCTIONS)
     return "\n\n".join(lines)
 
 
@@ -603,7 +629,9 @@ def payment_mode(value):
 
 def quoted_mode(plan):
     words = set(normalized(plan["nombre"]).split())
-    if "contado" in words or normalized(plan["nombre"]) == "pago unico":
+    schedule = plan["detalles"]
+    if ("contado" in words or normalized(plan["nombre"]) == "pago unico"
+            or len(schedule) == 1 and payment_mode(normalized(schedule[0]["concepto"])) == "contado"):
         return "contado"
     if words.intersection({"financiado", "financiada", "financiacion", "cuotas"}) or any(
         "cuota" in normalized(row["concepto"]).split() for row in plan["detalles"]
@@ -640,9 +668,10 @@ def quote_selection(c, settings, data, body):
     matches = [
         (index, option) for index, option in enumerate(options, 1)
         if not option.get("assigned") and (
-            quoted_mode(option["plan"]) == mode if mode else
-            quoted_name_matches(option["plan"]["nombre"], name)
-            or quoted_name_matches(option.get("crm_plan", {}).get("name", ""), name)
+            mode == "contado" if option.get("cash_request") else
+            (quoted_mode(option["plan"]) == mode if mode else
+             quoted_name_matches(option["plan"]["nombre"], name)
+             or quoted_name_matches(option.get("crm_plan", {}).get("name", ""), name))
         )
     ]
     if len(matches) == 1:
@@ -657,6 +686,13 @@ def quote_selection(c, settings, data, body):
     if mode or re.fullmatch(r"(?:plan )?[a-z]{1,3}[0-9]{1,3}", answer):
         return {"choice_unavailable": True}
     return None
+
+
+def resolve_cash_plan(plans, expected):
+    matches = [plan for plan in plans
+               if plan["idPlan"] == expected["idPlan"] and quoted_mode(plan) == "contado"
+               and len(plan["detalles"]) == 1 and plan["detalles"][0]["valor"] == expected["amount_cop"]]
+    return matches[0] if len(matches) == 1 else None
 
 
 def confirms_voucher(body):
@@ -1103,8 +1139,32 @@ def _run(settings, data, intent, guard, pilot):
         registration = choice["registration"]
         if pilot and not siie_chat_test.allows_registration(pilot, registration):
             raise HTTPException(409, "siie_commercial_test_registration_mismatch")
+        cash = choice.get("cash_request")
+        selected_plan = choice.get("plan")
+        cash_amount = None
+        if cash:
+            with flow.tx() as c:
+                verify(c)
+            data["siie_commercial_cash_choice"] = {
+                "environment": environment.document(), "registration": registration,
+                "idPlan": cash["idPlan"], "amount_cop": cash["amount_cop"],
+                "source_message": intent.get("recovered_selection") or data["incoming"],
+            }
+            selected_plan = resolve_cash_plan(client.plans(registration), cash)
+            if not selected_plan:
+                from app.institutional.siie_agent import payment_amount
+
+                if not pilot:
+                    data["siie_needs_review"] = True
+                return ("Registré tu elección de contado por " + payment_amount(cash["amount_cop"])
+                        + ". SIIE todavía debe confirmar el pago único para que pueda enviarte el volante.")
+            cash_amount = cash["amount_cop"]
+        elif (not reuse_assignment and not choice.get("assigned") and quoted_mode(selected_plan) == "contado"
+                and len(selected_plan["detalles"]) == 1):
+            cash_amount = selected_plan["detalles"][0]["valor"]
         receipt, assigned_plan = flow.issue(
-            registration, choice["plan"], require_assignment=reuse_assignment or choice.get("assigned", False)
+            registration, selected_plan, require_assignment=reuse_assignment or choice.get("assigned", False),
+            **({"cash_amount": cash_amount} if cash_amount is not None else {}),
         )
         pdf = flow.pdf(receipt)
         digest = hashlib.sha256(pdf).hexdigest()
@@ -1133,8 +1193,8 @@ def _run(settings, data, intent, guard, pilot):
             **({"test_document": binding} if catalog_pilot else {}),
         }
         local_name = None
-        if (assigned_plan["idPlan"] == choice["plan"]["idPlan"]
-                and assigned_plan["detalles"] == choice["plan"]["detalles"]):
+        if (assigned_plan["idPlan"] == selected_plan["idPlan"]
+                and assigned_plan["detalles"] == selected_plan["detalles"]):
             local_name = choice.get("crm_plan", {}).get("name")
         data["siie_document_preface"] = assigned_plan_message(
             choice["label"], registration, assigned_plan, local_name=local_name,

@@ -200,7 +200,11 @@ class CommercialClient:
         ):
             invalid()
         options = [plan(item) for item in rows(data.get("planes"))]
-        if len(options) != len({item["idPlan"] for item in options}):
+        schedules = {
+            (item["idPlan"], tuple((row["concepto"], row["fechaPago"], row["valor"]) for row in item["detalles"]))
+            for item in options
+        }
+        if len(options) != len(schedules):
             invalid()
         return options
 
@@ -258,7 +262,7 @@ class CommercialClient:
             raise HTTPException(409, "siie_commercial_assignment_review")
         return matches[0]
 
-    def voucher(self, registration, assignment):
+    def voucher(self, registration, assignment, *, expected_amount=None):
         student = positive(registration["idEstudiante"])
         assignment_id = positive(assignment["idPlanEstudiante"])
         status, data = self._request(
@@ -275,6 +279,9 @@ class CommercialClient:
             or any(
                 key in data and native_id(data[key]) != value
                 for key, value in matches.items()
+            )
+            or expected_amount is not None and (
+                data.get("valor") != expected_amount or data.get("moneda", "COP") != "COP"
             )
         ):
             invalid()

@@ -800,7 +800,7 @@ def test_card_plan_matching_requires_unique_compatible_financial_terms(case):
     assert all("crm_plan" not in choice for choice in choices)
 
 
-def test_ordinary_cash_price_is_read_from_siie_without_inventing_an_assignable_schedule(monkeypatch):
+def test_ordinary_cash_choice_preserves_the_siie_id_without_inventing_a_schedule(monkeypatch):
     scope = {"idOferta": 1191, "idPeriodo": 129}
     raw = {"idPlan": "749", "nombrePlan": "Plan B1: G-2 FS 2026", "valorOrdinario": 1374500,
            "cronograma": [
@@ -825,19 +825,64 @@ def test_ordinary_cash_price_is_read_from_siie_without_inventing_an_assignable_s
     assert references == []
     quote = agent.quote_message(options, unresolved, references)
     assert quote.count("$1.374.500 COP") == 1
-    assert "*Contado en SIIE" in quote and "falta que SIIE confirme el cronograma de pago único" in quote
-    assert "Opción 2 ·" not in quote
+    assert "Contado · $1.374.500 COP" in quote and "consultaré el detalle del pago único" in quote
+    assert "Opción 2 ·" in quote
     monkeypatch.setattr(agent, "accepted_quote", lambda _c, _s, _d, index: options[index - 1] if index else options)
     selection = agent.quote_selection(None, None, {}, "De contado")
-    assert "choice" not in selection
-    assert "$1.374.500 COP" in agent._run(None, {}, selection, lambda: None, None)
+    assert selection == {"choice": options[1], "index": 2}
+    assert selection == agent.quote_selection(None, None, {}, "Opción 2")
+    assert selection["choice"]["cash_request"] == {"idPlan": 749, "amount_cop": 1374500}
+    assert "plan" not in selection["choice"]
+    assert agent.resolve_cash_plan([siie_plan], selection["choice"]["cash_request"]) is None
 
-    payable = plan({**raw, "idPlan": "750", "nombrePlan": "Contado", "cronograma": [
+    payable = plan({**raw, "cronograma": [
         {"concepto": "PAGO ÚNICO", "valor": 1374500, "fechaPago": "2026-12-17"},
     ]})
-    options.append({**options[0], "plan": payable})
+    assert agent.resolve_cash_plan([siie_plan, payable], selection["choice"]["cash_request"]) == payable
+    options, _ = agent.quote_options(SimpleNamespace(plans=lambda _: [siie_plan, payable]), [(scope, label)], [])
     assert not agent.cash_catalog_references(options)
-    assert agent.quote_selection(None, None, {}, "De contado")["choice"]["plan"]["idPlan"] == 750
+    assert agent.quote_selection(None, None, {}, "De contado")["choice"]["plan"] == payable
+
+
+@pytest.mark.parametrize("provider", ["financed_only", "cash_confirmed", "wrong_voucher_amount"])
+def test_cash_selection_checks_siie_then_assigns_only_the_exact_confirmation(source, flow, monkeypatch, provider):
+    client, calls, routes = source
+    financed = {**PLAN, "valorOrdinario": 800000}
+    cash = {**financed, "detalles": [{"concepto": "PAGO ÚNICO", "fechaPago": "2027-02-15", "valor": 800000}]}
+    options, _ = agent.quote_options(SimpleNamespace(plans=lambda _: [financed]), [(ENGLISH, "Inglés")], [])
+    choice = options[1]
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (
+        200, {"planes": [financed] if provider == "financed_only" else [financed, cash]},
+    )
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (201, {"planes": [
+        {**sent["plan"], "idPlanEstudiante": 901},
+    ]})
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
+        "idVolante": 1911, "idDetallePlanEst": 211,
+        "pdfUrl": "Commercial/VolantePdf.aspx", "valor": 410000 if provider == "wrong_voucher_amount" else 800000,
+        "moneda": "COP",
+    })
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+    monkeypatch.setattr(agent, "CommercialClient", lambda _: client)
+    monkeypatch.setattr(agent, "actor", lambda *_: None)
+    monkeypatch.setattr(agent, "accepted_quote", lambda *_: choice)
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", lambda *args, **kw: {"media_id": "verified"})
+    data = {"incoming": "cash-request"}
+    response = agent.run(None, data, {"choice": choice, "index": 2}, lambda: None)
+    assert data["siie_commercial_cash_choice"]["idPlan"] == PLAN["idPlan"]
+    paths = [path for _, path, _ in calls]
+    if provider == "financed_only":
+        assert paths == ["Commercial/FinancialPlans.aspx"]
+        assert "Registré tu elección de contado" in response
+        assert "siie_document" not in data
+    else:
+        assert calls[2][2]["plan"] == {"idPlan": PLAN["idPlan"], "detalles": cash["detalles"]}
+        if provider == "cash_confirmed":
+            assert paths[-1] == "Commercial/VolantePdf.aspx"
+            assert data["siie_document"]["media_id"] == "verified"
+        else:
+            assert paths[-1] == "Commercial/GenerarVolante.aspx"
+            assert "siie_document" not in data
 
 
 @pytest.mark.parametrize("change", ["name", "id", "schedule"])
