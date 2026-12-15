@@ -9,7 +9,7 @@ import pytest
 from fastapi import HTTPException
 
 from app.institutional import siie_commercial_agent as agent
-from app.institutional import siie_api, siie_chat_test, siie_environment
+from app.institutional import reply_delivery, siie_api, siie_chat_test, siie_environment
 from app.institutional.siie_commercial_client import CommercialClient, pdf_location
 from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
 from app.institutional.siie_identity import document_declarations
@@ -133,6 +133,7 @@ def test_catalog_pilot_accepts_new_documents_and_rejects_the_previous_quote(chat
         else {"CreatedAt": datetime.now(timezone.utc)}
     ))
     assert inbound("choice-one", "Plan C1")["choice"]["registration"] == ENGLISH
+    assert inbound("choice-words", "Sí, prefiero en cuotas")["choice"]["registration"] == ENGLISH
     assert inbound("number", "FIXTURE99") == {"document_required": "type"}
     assert inbound("stale-choice", "Plan C1") == {"quote_required": True}
     # Complete the second declaration together after the intervening choice.
@@ -380,8 +381,13 @@ def test_student_with_two_registrations_gets_separate_vouchers_and_reuses_each_p
     options, unresolved = agent.quote_options(client, verified, unresolved)
     assert not unresolved
     assert [item["registration"] for item in options] == [ENGLISH, TOURISM]
-    assert "Plan C1 · Inglés Nocturno" in agent.quote_message(options, unresolved)
-    assert "Plan C2 · Servicios Hoteleros" in agent.quote_message(options, unresolved)
+    message = agent.quote_message(options, unresolved)
+    parts = reply_delivery.chunks(message)
+    assert len(parts) == 4
+    assert "Opción 1 · Inglés Nocturno" in parts[1]
+    assert "Opción 2 · Servicios Hoteleros" in parts[2]
+    assert "15 de febrero de 2027" in parts[1]
+    assert "en cuotas" in parts[3]
     for option, pdf in zip(options, [b"1911", b"1912"], strict=True):
         found = workflow.issue(option["registration"], option["plan"])
         assert workflow.pdf(found).endswith(pdf)
@@ -680,8 +686,9 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         "choice": second,
         "index": 2,
     }
-    for body in ("No quiero el plan C2", "¿Qué incluye el plan C2?", "Plan C1 y C2"):
+    for body in ("No quiero el plan C2", "¿Qué incluye el plan C2?", "Plan C1 y C2", "¿En cuotas?"):
         assert agent.request(None, None, data, body, {}) is None
+    assert agent.request(None, None, data, "Elijo financiado", {}) == {"choice_unclear": True}
     assert (
         agent.request(None, None, {**data, "conversation": "different"}, "Plan C2", {})
         is None
@@ -689,11 +696,14 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
     assert agent.request(None, None, {**data, "epoch": 6}, "Plan C2", {}) == {
         "quote_required": True
     }
-    assert agent.request(None, None, data, "Plan 2", {}) is None
+    for body in ("Plan 2", "Opción 2", "2", "Escojo la opción 2, por favor"):
+        assert agent.request(None, None, data, body, {}) == {"choice": second, "index": 2}
+    assert agent.request(None, None, data, "Opción 3", {}) == {"choice_unclear": True}
     connection.execute(
         "UPDATE crm.Message SET ConversationId='other' WHERE MessageId='choice'"
     )
     assert agent.request(None, None, data, "Plan C2", {}) == {"quote_required": True}
+    assert agent.request(None, None, data, "Opción 2", {}) is None
     connection.close()
 
 

@@ -251,15 +251,19 @@ def option_mode(body):
     return "CONTADO" if found[1] in {"1", "a", "primera"} else "FINANCIADO"
 
 
-def payment_options_message(options, *, numbered=False):
-    """Present source amounts and dates without changing the financial quote."""
+def payment_date(value):
     months = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
               "septiembre", "octubre", "noviembre", "diciembre")
-    def money(value):
-        return "$" + format(value, ",").replace(",", ".") + " COP"
-    def when(value):
-        day = date.fromisoformat(value)
-        return f"{day.day} de {months[day.month - 1]} de {day.year}"
+    day = date.fromisoformat(value)
+    return f"{day.day} de {months[day.month - 1]} de {day.year}"
+
+
+def payment_amount(value):
+    return "$" + format(value, ",").replace(",", ".") + " COP"
+
+
+def payment_options_message(options, *, numbered=False):
+    """Present source amounts and dates without changing the financial quote."""
     blocks, answers = [], []
     for mode, code, emoji, title in (("CONTADO", "1", "💳", "Pago de contado"),
                                       ("FINANCIADO", "2", "🗓️", "Plan financiado")):
@@ -271,14 +275,14 @@ def payment_options_message(options, *, numbered=False):
         option = matches[0]
         lines = [emoji + " " + (code + " · " if numbered else "") + title]
         if mode != "CONTADO" or len(option["installments"]) != 1:
-            lines.append("💰 Total: " + money(option["amountCop"]))
+            lines.append("💰 Total: " + payment_amount(option["amountCop"]))
         for installment in option["installments"]:
             initial = ("ABONO" in installment["concept"].upper() or (
                 installment["concept"].upper() in {"MATRICULA", "MATRÍCULA"}
                 and installment["dueDate"] == min(v["dueDate"] for v in option["installments"])))
             label = "Pago único" if mode == "CONTADO" and len(option["installments"]) == 1 else (
                 "Abono inicial" if mode == "FINANCIADO" and initial else installment["concept"].capitalize())
-            lines.append("• " + label + ": " + money(installment["amountCop"]) + " — " + when(installment["dueDate"]))
+            lines.append("• " + label + ": " + payment_amount(installment["amountCop"]) + " — " + payment_date(installment["dueDate"]))
         blocks.append("\n".join(lines))
         label = "contado" if mode == "CONTADO" else "financiado"
         answers.append("«" + code + "» (" + label + ")" if numbered else "«" + label + "»")

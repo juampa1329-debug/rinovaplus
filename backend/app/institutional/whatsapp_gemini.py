@@ -1086,6 +1086,12 @@ class Worker:
                     parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),
                         delivery_options, data.get("channel", "whatsapp"))
                     generated = "\n\n".join(part["text"] for part in parts)
+                elif data.get("siie_commercial_quote"):
+                    parts = reply_delivery.plan(
+                        generated,
+                        {**delivery_options, "split_responses": True, "human_reply_style_enabled": True},
+                        "whatsapp",
+                    )
                 elif audio:
                     parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp"))
                 else:

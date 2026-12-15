@@ -214,16 +214,17 @@ def voucher_status_message(verified, unresolved):
 
 
 def quote_message(choices, unresolved):
+    from app.institutional.siie_agent import payment_amount, payment_date
+
     lines = [
-        "Encontré tu inscripción en SIIE. Estas son las opciones de pago vigentes. 📄"
+        "✅ Encontré tu inscripción en SIIE. Te comparto las opciones de pago vigentes."
     ]
     for index, option in enumerate(choices, 1):
         plan = option["plan"]
         name = plan["nombre"]
         rows = [
-            f"• {row['concepto']} — ${row['valor']:,} COP · {row['fechaPago']}".replace(
-                ",", "."
-            )
+            f"• {row['concepto'].capitalize()}: {payment_amount(row['valor'])}"
+            f" — {payment_date(row['fechaPago'])}"
             for row in plan["detalles"]
         ]
         enrollment = option["registration"]
@@ -239,15 +240,17 @@ def quote_message(choices, unresolved):
                 "Interchange Cambridge."
             )
         lines.append(
-            f"*Plan C{index} · {option['label']} · {name}*\n" + "\n".join(rows)
+            f"💳 *Opción {index} · {option['label']}*\n"
+            f"{name}\n" + "\n".join(rows)
         )
     if unresolved:
         lines.append(
             "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
         )
     lines.append(
-        "Responde con el código del plan que prefieres, por ejemplo *Plan C1*. "
-        "Si tienes dos programas, elige el plan de cada uno por separado."
+        "👉 Dime cuál eliges. Puedes responder *Opción 1*, *de contado* o *en cuotas*, "
+        "según los planes que te mostré. Si hay varios planes de esa modalidad, "
+        "indica el número de la opción."
     )
     return "\n\n".join(lines)
 
@@ -313,7 +316,7 @@ def accepted_quote(c, settings, data, index):
         or value.get("siie_chat_test") != data.get("siie_chat_test")
         or value.get("siie_chat_test_generation") != data.get("siie_chat_test_generation")
         or quote["environment"] != siie_environment.current().document()
-        or index > len(quote["choices"])
+        or (index is not None and not 1 <= index <= len(quote["choices"]))
         or not value.get("response_parts")
     ):
         return None
@@ -325,8 +328,10 @@ def accepted_quote(c, settings, data, index):
             return None
     if not delivered_parts(c, settings, data, value["response_parts"]):
         return None
-    choice = quote["choices"][index - 1]
-    return {**choice, "test_document": quote["test_document"]} if catalog_pilot else choice
+    choices = quote["choices"]
+    if catalog_pilot:
+        choices = [{**choice, "test_document": quote["test_document"]} for choice in choices]
+    return choices if index is None else choices[index - 1]
 
 
 def delivered_parts(c, settings, data, parts):
@@ -352,11 +357,71 @@ def delivered_parts(c, settings, data, parts):
 
 def plan_code(body):
     found = re.fullmatch(
-        r"(?:si )?(?:(?:elijo|prefiero|quiero) (?:el )?)?plan c([1-8])"
-        r"(?: por favor)?",
-        normalized(body),
+        r"(?:plan )?c ?([1-8])", selection_text(body)
     )
     return int(found[1]) if found else None
+
+
+def selection_text(body):
+    if "?" in body or "¿" in body:
+        return ""
+    text = normalized(body).removesuffix(" por favor")
+    return re.sub(
+        r"^(?:si )?(?:(?:elijo|prefiero|quiero|escojo|me quedo con|voy a pagar) )?"
+        r"(?:(?:el|la) )?", "", text
+    )
+
+
+PAYMENT_ALIASES = {
+    "contado": {"contado", "de contado", "de una", "de una vez", "todo de una", "todo de una vez",
+                "pago unico", "un solo pago", "pago completo"},
+    "financiado": {"financiado", "financiada", "financiacion", "en cuotas", "a cuotas", "por cuotas"},
+}
+
+
+def payment_mode(value):
+    phrase = re.sub(r"^(?:plan|opcion|pagar|pago) ", "", value)
+    return next((mode for mode, aliases in PAYMENT_ALIASES.items()
+                 if value in aliases or phrase in aliases), None)
+
+
+def quoted_mode(plan):
+    words = set(normalized(plan["nombre"]).split())
+    if "contado" in words or normalized(plan["nombre"]) == "pago unico":
+        return "contado"
+    if words.intersection({"financiado", "financiada", "financiacion", "cuotas"}) or any(
+        "cuota" in normalized(row["concepto"]).split() for row in plan["detalles"]
+    ):
+        return "financiado"
+    return None
+
+
+def quote_selection(c, settings, data, body):
+    if index := plan_code(body):
+        option = accepted_quote(c, settings, data, index)
+        return {"choice": option, "index": index} if option else {"quote_required": True}
+    answer = selection_text(body)
+    number = re.fullmatch(r"(?:(?:opcion|plan) )?([1-8])", answer)
+    mode = payment_mode(answer)
+    named = answer.startswith(("plan ", "financi"))
+    if not answer or len(answer) > 100 or not (number or mode or named):
+        return None
+    options = accepted_quote(c, settings, data, None)
+    if not options:
+        return None
+    if number:
+        index = int(number[1])
+        return {"choice": options[index - 1], "index": index} if index <= len(options) else {"choice_unclear": True}
+    name = answer.removeprefix("plan ")
+    matches = [
+        (index, option) for index, option in enumerate(options, 1)
+        if (quoted_mode(option["plan"]) == mode if mode else
+            name == normalized(option["plan"]["nombre"]).removeprefix("plan "))
+    ]
+    if len(matches) == 1:
+        index, option = matches[0]
+        return {"choice": option, "index": index}
+    return {"choice_unclear": True} if matches or mode else None
 
 
 def confirms_voucher(body):
@@ -430,11 +495,7 @@ def recover_choice(c, settings, data, body):
         data["conversation"],
         data["incoming"],
     )
-    if (
-        not previous
-        or not previous["ResultMetadata"]
-        or not (index := plan_code(previous["Body"]))
-    ):
+    if not previous or not previous["ResultMetadata"]:
         return None
     prior = json.loads(previous["ResultMetadata"])
     selection = db.uid(str(previous["MessageId"]))
@@ -455,16 +516,17 @@ def recover_choice(c, settings, data, body):
             return None
     elif prior.get("generated_text") != MISSING_QUOTE:
         return None
-    choice = accepted_quote(
-        c, settings, {**data, "incoming": selection, "epoch": prior["epoch"]}, index
-    )
+    recovered = quote_selection(
+        c, settings, {**data, "incoming": selection, "epoch": prior["epoch"]}, previous["Body"]
+    ) or {}
+    choice = recovered.get("choice")
     if not choice or (
         not confirmation and not offer_matches(program[1], choice["label"])
     ):
         return None
     return {
         "choice": choice,
-        "index": index,
+        "index": recovered["index"],
         "recovered_selection": selection,
         "recovery_reply": body,
     }
@@ -594,11 +656,9 @@ def request(c, settings, data, body, grounded):
 def _request(c, settings, data, body, grounded, pilot):
     if not enabled(data) or data.get("channel", "whatsapp") != "whatsapp":
         return None
-    if index := plan_code(body):
-        option = accepted_quote(c, settings, data, index)
-        return (
-            {"choice": option, "index": index} if option else {"quote_required": True}
-        )
+    selection = quote_selection(c, settings, data, body)
+    if selection:
+        return selection
     reviewed_resume = data.get("input_kind") == "siie_commercial_resume"
     if (
         reviewed_resume
@@ -706,6 +766,8 @@ def _run(settings, data, intent, guard, pilot):
             return ("Ese código necesita una oferta vigente para el documento de este ensayo. "
                     "Envíame el tipo y número de documento para mostrarte las opciones de nuevo.")
         return MISSING_QUOTE
+    if intent.get("choice_unclear"):
+        return "👉 Dime el número de la opción que prefieres de las que te envié. Si son dos programas, elige uno a la vez."
     guard()
     environment = siie_environment.current()
     client = CommercialClient(environment)
