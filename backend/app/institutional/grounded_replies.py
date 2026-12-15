@@ -61,7 +61,9 @@ PRICE_VERIFICATION_RULES = (
     " Si se consultan dos programas, responde los valores disponibles de ambos; no exijas "
     "elegir uno antes de informar sus precios. El orientador coordina la comparación sin "
     "asignar matrícula y el especialista continúa cuando se define un programa. Una jornada "
-    "aún no elegida no vuelve desconocidas las tarifas revisadas comunes a sus ofertas."
+    "aún no elegida no vuelve desconocidas las tarifas revisadas comunes a sus ofertas. "
+    "shared_day_night_tariff=true confirma que el tarifario vigente es igual en diurna "
+    "y nocturna. Si se conoce el valor, respóndelo aquí sin ofrecer una derivación."
 )
 PUBLICATION_RULES = (
     "\nUna felicitación, agradecimiento o muestra de apoyo sin consulta comercial se contesta "
@@ -410,6 +412,12 @@ def context(
         ))
     if not public and (guidance := institution_contacts.department_reply(question)):
         result["department_reply"] = guidance
+    if not public and not payment_guidance.get("other_program_voucher") and not payment_guidance.get("informational_only"):
+        from app.institutional.program_commercial import reviewed_price_reply
+
+        price = reviewed_price_reply(turn_text or question, prior_history, material, comparison=comparison)
+        if price:
+            result["reviewed_price_reply"] = price
     if school_overview:
         result["school_overview"] = school_overview
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich

@@ -23,6 +23,18 @@ def routing_label(value):
     return re.sub(r"\bpre[\s-]*icfes\b", "preicfes", normalized(value))
 
 
+def schedule_answer(value):
+    text = normalized(value).strip(" .!¡?¿")
+    match = re.fullmatch(
+        r"(?:(?:jornada|en|la|por|prefiero|quiero)\s+)*"
+        r"(nocturna|nocturno|noche|diurna|diurno|dia)",
+        text,
+    )
+    if match:
+        return "nocturn" if match[1] in {"nocturna", "nocturno", "noche"} else "diurn"
+    return None
+
+
 def matches(programs, profiles, text):
     text = routing_label(text)
     text = re.sub(r"\bprimera\s+(?=cuota\b)", "", text)
@@ -70,13 +82,22 @@ def matches(programs, profiles, text):
 
 
 def interest(programs, profiles, history):
+    shift = None
     for index in range(len(history)-1, -1, -1):
         message = history[index]
         if message["Direction"] != "incoming":
             continue
+        shift = shift or schedule_answer(message["Body"])
         found = matches(programs, profiles, message["Body"])
         if found:
-            if not re.search(r"\b(?:prefiero|mejor quiero|ahora|sino|no quiero|no me interesa)\b", normalized(message["Body"])):
+            # The latest program remains the reference of a later shift
+            # answer. A previous programme in the same burst cannot override it.
+            narrowed = [
+                p for p in found if shift and shift in normalized(p.get("schedule") or "")
+            ] if len({normalized(p["name"]) for p in found}) == 1 else []
+            if len(narrowed) == 1:
+                found = narrowed
+            elif not re.search(r"\b(?:prefiero|mejor quiero|ahora|sino|no quiero|no me interesa)\b", normalized(message["Body"])):
                 for earlier in reversed(history[:index]):
                     if earlier["Direction"] != "incoming":
                         break
@@ -123,10 +144,8 @@ def ad_catalogue_candidates(programs, profiles, referral, messages):
         for message in reversed(messages):
             if message["Direction"] != "incoming" or message["Sequence"] < referral["sequence"]:
                 continue
-            value = normalized(message["Body"]).strip(" .!¡?¿")
-            match = re.fullmatch(r"(?:(?:jornada|en|la|por|prefiero|quiero)\s+)*(nocturna|nocturno|noche|diurna|diurno|dia)", value)
-            if match:
-                shift = "nocturn" if match[1] in {"nocturna", "nocturno", "noche"} else "diurn"
+            shift = schedule_answer(message["Body"])
+            if shift:
                 return [p for p in found if shift in normalized(p.get("schedule") or "")] or found
     return found
 

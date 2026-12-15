@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 from app.institutional.db import institution, rows, one
-from app.institutional.program_commercial import agent_facts, read_profile
+from app.institutional.program_commercial import agent_facts, read_profile, tariff_signature
 from app.modules.agents.domain import digest
 from app.modules.ai.infrastructure.providers import AiError
 
@@ -147,6 +147,21 @@ def verify_price_context(selected, informational):
             "programs": list(checked.values()), "ad_copy_is_price_source": False}
 
 
+def mark_shared_shift_tariffs(items, profiles, requested):
+    families = {normalized(item["name"]): [] for item in requested}
+    for item in items:
+        family = families.get(normalized(item["name"]))
+        if family is not None:
+            family.append(item)
+    for item in requested:
+        variants = families[normalized(item["name"])]
+        shifts = {normalized(v.get("schedule") or "").split(" ·", 1)[0] for v in variants}
+        if {"diurna", "nocturna"} <= shifts:
+            terms = [tariff_signature(agent_facts(profiles.get(v["program_id"]))) for v in variants]
+            if terms[0] and all(value == terms[0] for value in terms[1:]):
+                item["shared_day_night_tariff"] = True
+
+
 class Catalog:
     def __init__(self, settings):
         self.settings = settings
@@ -251,6 +266,11 @@ class Catalog:
                     "Sus horarios y precios históricos no son una oferta vigente. "
                     "La ficha CRM no confirma ni modifica un expediente de matrícula en SIIE."
                 )
+        if skill_policy.get("turn_plan", {}).get("money_relevant"):
+            mark_shared_shift_tariffs(
+                catalog["items"], commercial_profiles,
+                ([selected] if selected and selected.get("available") else []) + informational,
+            )
         fingerprint = digest([catalog, selected, informational, skill_policy])
         selected = project_facts(selected, skill_policy)
         informational = project_facts(informational, skill_policy)

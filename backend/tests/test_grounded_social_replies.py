@@ -247,7 +247,7 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None, other_program_voucher=False):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None, other_program_voucher=False, reviewed_price=False):
     from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
@@ -361,6 +361,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             "fingerprint": "after-own-projection" if projected[0] else "reviewed",
             **payment_context,
             **({"department_reply": answer} if department_question else {}),
+            **({"reviewed_price_reply": answer} if reviewed_price else {}),
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -384,7 +385,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
 
     class Gateway:
         def __init__(self, *_):
-            assert not (department_question or preicfes_intake or other_program_voucher), "Reviewed replies need no language inference"
+            assert not (department_question or preicfes_intake or other_program_voucher or reviewed_price), "Reviewed replies need no language inference"
             self.catalog_details = {"openrouter": {"fixture:free": {"context_length": 100000, "supported_parameters": ["response_format"], "input_usd_per_million": 0, "output_usd_per_million": 0}}}
 
         async def models(self, *_a, **_kw):
@@ -587,6 +588,13 @@ def test_department_reply_is_sent_through_regular_outbox_without_inference(monke
     assert answer
     test_message_worker_sends_generated_text_or_hands_off(
         monkeypatch, answer, False, False, False, department_question=question,
+    )
+
+
+def test_reviewed_price_uses_regular_outbox_without_handoff(monkeypatch):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, "El primer semestre cuesta $4.796.000 COP en ambas jornadas.",
+        False, False, False, reviewed_price=True,
     )
 
 

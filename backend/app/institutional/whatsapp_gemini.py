@@ -697,6 +697,8 @@ class Worker:
                             reviewed_answer = notice["text"]
                             if notice["review"]:
                                 data["siie_needs_review"] = True
+                if not reviewed_answer:
+                    reviewed_answer = grounded.get("reviewed_price_reply")
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)

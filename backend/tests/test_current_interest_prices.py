@@ -18,6 +18,71 @@ def test_generic_first_step_in_campaign_is_not_a_preschool_program_reference():
     assert matches(programs, {}, "Quiero preescolar") == programs
 
 
+def test_a_later_shift_choice_focuses_the_latest_program():
+    from app.institutional.sales_context import interest
+
+    programs = [
+        {"program_id": 17, "name": "Repostería y Pastelería", "schedule": "Diurna"},
+        {"program_id": 11, "name": "Cocina Nacional e Internacional", "schedule": "Diurna"},
+        {"program_id": 15, "name": "Cocina Nacional e Internacional", "schedule": "Nocturna"},
+    ]
+    messages = [
+        ("incoming", "Hola, quiero información sobre Repostería y Pastelería"),
+        ("incoming", "Quiero información sobre gastronomía nacional e internacional"),
+        ("outgoing", "¿Prefieres la jornada diurna o nocturna?"),
+        ("incoming", "Nocturna"),
+        ("outgoing", "¿Te gustaría conocer las opciones de pago y financiación vigentes?"),
+        ("incoming", "Sí"),
+    ]
+    history = [
+        {"Direction": direction, "Body": body, "Sequence": n, "MessageId": str(n)}
+        for n, (direction, body) in enumerate(messages, 1)
+    ]
+    result = interest(programs, {}, history)
+    assert result["program_id"] == 15
+    assert [p["program_id"] for p in result["candidates"]] == [15]
+    assert result["academic_confirmation"] is False
+
+
+def test_price_reply_uses_same_shift_amounts_only_after_comparing_current_fiches():
+    from app.institutional.program_commercial import agent_facts, reviewed_price_reply
+
+    programs = [
+        {"program_id": 11, "name": "Cocina Nacional e Internacional", "schedule": "Diurna"},
+        {"program_id": 15, "name": "Cocina Nacional e Internacional", "schedule": "Nocturna"},
+    ]
+    daytime = {
+        "price_cop": 4796000,
+        "price_concept": "Primer semestre",
+        "price_valid_until": "2099-12-17",
+        "financial_plans": [{
+            "external_id": "day-plan", "initial_payment_cop": 1300000,
+            "total_cost_cop": 5200000, "initial_payment_due_date": "2099-12-17",
+            "installments": [
+                {"number": n, "amount_cop": 1300000, "due_date": f"2100-0{n+2}-08"}
+                for n in (1, 2, 3)
+            ],
+        }],
+    }
+    night = {**daytime, "financial_plans": [
+        {**daytime["financial_plans"][0], "external_id": "same-night-plan"}
+    ]}
+    selected = {**programs[1], "commercial": agent_facts(night)}
+    agent_catalog.mark_shared_shift_tariffs(programs, {11: daytime, 15: night}, [selected])
+    material = {"selected": selected}
+    prior = [{"direction": "outgoing",
+              "text": "¿Te gustaría conocer las opciones de pago y financiación vigentes?"}]
+    answer = reviewed_price_reply("Sii", prior, material)
+    assert "$4.796.000" in answer and "$5.200.000" in answer
+    assert "iguales en jornada diurna y nocturna" in answer
+    assert reviewed_price_reply("Quiero mi volante de Cocina", prior, material) is None
+    assert reviewed_price_reply("¿Cuánto cuesta el uniforme?", prior, material) is None
+    changed = {**night, "price_cop": 4900000}
+    other = {**programs[1], "commercial": agent_facts(changed)}
+    agent_catalog.mark_shared_shift_tariffs(programs, {11: daytime, 15: changed}, [other])
+    assert "shared_day_night_tariff" not in other
+
+
 @pytest.mark.parametrize("customer,reset,expected", [
     ("cual es el valor", 0, 1),
     ("YA TERMINE", 0, 1),

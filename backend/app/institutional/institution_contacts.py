@@ -42,14 +42,17 @@ def department_reply(question):
     if re.search(r"\b(?:precio|cuanto (?:cuesta|vale)|requisitos?|plan de pagos?|horarios?|duracion|pensum|plan de estudios)\b", text):
         return None
     requests_document = r"\b(?:solicit\w*|tramita\w*|saca\w*|descarga\w*|consegu\w*|obten\w*|necesit\w*|quisiera|quiero|donde|mi[s]?|copia[s]?)\b"
-    documents = (
-        r"\b(?:certificados? de (?:notas|calificaciones)|sabanas? de (?:notas|calificaciones)|"
-        r"historial(?:es)? academicos?|"
-        r"diplomas?|notas|calificaciones|constancias?|certificados?|acta de grado)\b"
+    academic_record = (
+        r"\b(?:certificad(?:o|os|ion) de (?:notas|calificaciones)|"
+        r"sabanas? de (?:notas|calificaciones)|historial(?:es)? academicos?)\b"
     )
-    records = "registro y control" in text or (
-        (re.fullmatch(documents + r"(?:,? por favor)?[.?!]*", text) or re.search(requests_document, text) and re.search(documents, text))
-        and not re.search(r"\b(?:inscri\w*|matricul\w*|bachiller\w*|colegio|cambridge|eps|sisben|saber 11|ceremonia|invitacion)\b", text)
+    documents = r"\b(?:diplomas?|notas|calificaciones|constancias?|certificados?|acta de grado)\b"
+    record_request = re.sub(
+        r"\bno (?:necesito|quiero|solicito)\b[^,.;?!]*", "", text
+    )
+    records = "registro y control" in record_request or bool(re.search(academic_record, record_request)) or (
+        (re.fullmatch(documents + r"(?:,? por favor)?[.?!]*", record_request) or re.search(requests_document, record_request) and re.search(documents, record_request))
+        and not re.search(r"\b(?:inscri\w*|matricul\w*|bachiller\w*|colegio|cambridge|eps|sisben|saber 11|ceremonia|invitacion)\b", record_request)
     )
     accounting_program = r"\bcontabilidad(?: sistematizada)? y finanzas\b"
     if re.search(accounting_program, text) and re.search(
