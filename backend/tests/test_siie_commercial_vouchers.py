@@ -644,7 +644,8 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
     second = {"registration": TOURISM, "plan": same_named_plan, "label": "Turismo"}
     quote = {
         "epoch": 5,
-        "response_parts": [{"id": "quote"}],
+        "response_parts": [{"id": "quote", "text": "Terms"},
+                           {"id": "reminder", "text": agent.QUOTE_INSTRUCTIONS}],
         "siie_commercial_quote": {
             "environment": client.environment.document(),
             "choices": [
@@ -665,8 +666,11 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
         CREATE TABLE crm_channels2.SendJob (InstitutionId TEXT, IntegrationId TEXT,
             MessageId TEXT, State TEXT);
         INSERT INTO crm.Message VALUES ('quote', 'chat', 1), ('choice', 'chat', 2);
+        INSERT INTO crm.Message VALUES ('reminder', 'chat', 1);
         INSERT INTO crm_channels2.SendJob
             VALUES ('institution', 'account', 'quote', 'failed');
+        INSERT INTO crm_channels2.SendJob
+            VALUES ('institution', 'account', 'reminder', 'uncertain');
     """)
     monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
 
@@ -680,7 +684,7 @@ def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, sourc
 
     monkeypatch.setattr(agent.db, "one", one)
     assert agent.request(None, None, data, "Plan C2", {}) == {"quote_required": True}
-    connection.execute("UPDATE crm_channels2.SendJob SET State='delivered'")
+    connection.execute("UPDATE crm_channels2.SendJob SET State='delivered' WHERE MessageId='quote'")
     assert agent.request(None, None, data, "Elijo Plan C2", {}) == {
         "choice": second,
         "index": 2,

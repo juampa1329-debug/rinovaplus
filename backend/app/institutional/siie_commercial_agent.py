@@ -45,6 +45,11 @@ PENDING_VOUCHER = (
     "Tu elección ya quedó confirmada. El volante sigue pendiente de verificación "
     "en SIIE. Un asesor revisará el trámite y continuará contigo por este chat."
 )
+QUOTE_INSTRUCTIONS = (
+    "👉 Dime cuál eliges. Puedes responder *Opción 1*, *de contado* o *en cuotas*, "
+    "según los planes que te mostré. Si hay varios planes de esa modalidad, "
+    "indica el número de la opción."
+)
 
 
 def enabled(data):
@@ -247,11 +252,7 @@ def quote_message(choices, unresolved):
         lines.append(
             "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
         )
-    lines.append(
-        "👉 Dime cuál eliges. Puedes responder *Opción 1*, *de contado* o *en cuotas*, "
-        "según los planes que te mostré. Si hay varios planes de esa modalidad, "
-        "indica el número de la opción."
-    )
+    lines.append(QUOTE_INSTRUCTIONS)
     return "\n\n".join(lines)
 
 
@@ -326,7 +327,12 @@ def accepted_quote(c, settings, data, index):
         candidate = catalog_document(c, settings, data)
         if not candidate or quote.get("test_document") != document_binding(settings, candidate):
             return None
-    if not delivered_parts(c, settings, data, value["response_parts"]):
+    # The option cards already show their numbers. A standalone reminder is
+    # instructional only; every fragment carrying actual terms still needs a receipt.
+    parts = value["response_parts"]
+    if len(parts) > 1 and parts[-1].get("text") == QUOTE_INSTRUCTIONS:
+        parts = parts[:-1]
+    if not delivered_parts(c, settings, data, parts):
         return None
     choices = quote["choices"]
     if catalog_pilot:
