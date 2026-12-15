@@ -1853,5 +1853,15 @@
     "mtime": 1797290215.994521,
     "ast_hash": "aa5e70c54ff516f6a3ea74b4a28b1cb8",
     "semantic_hash": "aa5e70c54ff516f6a3ea74b4a28b1cb8"
+  },
+  "artifacts/live/preicfes-new-contacts-launch-20261215.json": {
+    "mtime": 1797346019.997834,
+    "ast_hash": "59a3ba8c2eaca829660a6a3aaa8d379b",
+    "semantic_hash": "59a3ba8c2eaca829660a6a3aaa8d379b"
+  },
+  "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261215.md": {
+    "mtime": 1797346019.6538346,
+    "ast_hash": "d704028fa5a4a115fb6f90dc43a24f06",
+    "semantic_hash": "d704028fa5a4a115fb6f90dc43a24f06"
   }
 }
