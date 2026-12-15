@@ -219,14 +219,14 @@ class CommercialClient:
         catalog = None
         for item in rows(data.get("planes")):
             scope = dict(item)
-            for key in ("idEstudiante", "idProgramaOfrecido", "idPeriodo"):
+            for key in ("idEstudiante", "idProgramaOfrecido", "idPeriodo", "idInscripcion"):
                 if key not in scope and key in data:
                     scope[key] = data[key]
             expected = {
                 "idEstudiante": student,
                 "idProgramaOfrecido": offer,
                 "idPeriodo": registration["idPeriodo"],
-                "idPlan": option["idPlan"],
+                "idInscripcion": registration["idInscripcion"],
             }
             if any(
                 key in scope and native_id(scope[key]) != identity
@@ -243,15 +243,20 @@ class CommercialClient:
                     offers = program_offers(catalog, native_id(scope["idPrograma"]), registration["idPeriodo"])
                     if offers != {offer}:
                         continue
-            if (
-                schedule(item.get("detalles", item.get("cronograma")))
-                != option["detalles"]
-            ):
+            plan_id = native_id(scope["idPlan"]) if "idPlan" in scope else option["idPlan"]
+            details = schedule(item.get("detalles", item.get("cronograma")))
+            same_plan = plan_id == option["idPlan"] and details == option["detalles"]
+            if status == 201 and not same_plan:
                 continue
-            matches.append(native_id(item.get("idPlanEstudiante")))
+            assignment = {"idPlanEstudiante": native_id(item.get("idPlanEstudiante"))}
+            if not same_plan:
+                # SIIE already assigned this verified enrollment. Catalogue terms
+                # belong to new plans; the existing assignment owns its schedule.
+                assignment["existing_plan"] = {"idPlan": plan_id, "detalles": details}
+            matches.append(assignment)
         if len(matches) != 1:
             raise HTTPException(409, "siie_commercial_assignment_review")
-        return {"idPlanEstudiante": matches[0]}
+        return matches[0]
 
     def voucher(self, registration, assignment):
         student = positive(registration["idEstudiante"])

@@ -373,7 +373,7 @@ def selection_text(body):
         return ""
     text = normalized(body).removesuffix(" por favor")
     return re.sub(
-        r"^(?:si )?(?:(?:elijo|prefiero|quiero|escojo|me quedo con|voy a pagar) )?"
+        r"^(?:si )?(?:(?:es|elijo|prefiero|quiero|escojo|me quedo con|voy a pagar) )?"
         r"(?:(?:el|la) )?", "", text
     )
 
@@ -917,6 +917,11 @@ def _run(settings, data, intent, guard, pilot):
             if pilot.get("search_test_catalog") is True and error.detail == "siie_commercial_offer_review":
                 return ("No encontré una inscripción comercial de Test con ese documento en las ofertas "
                         "vigentes. Puedes revisar el tipo y el número o probar otro documento de Test.")
+            if error.detail == "siie_commercial_assignment_review":
+                return ("Recibí tu elección. SIIE todavía debe confirmar qué plan quedó asignado a esta "
+                        "inscripción para poder recuperar o emitir el volante de prueba.")
+            if error.detail == "siie_commercial_operation_needs_reconciliation":
+                return "Tu solicitud de volante ya está registrada y quedó pendiente de confirmación en SIIE Test."
             return ("No pude continuar con el volante de prueba. Revisa que la inscripción ficticia, "
                     "el programa y el período coincidan con el piloto.")
         data["siie_needs_review"] = True

@@ -135,6 +135,7 @@ def test_catalog_pilot_accepts_new_documents_and_rejects_the_previous_quote(chat
     ))
     assert inbound("choice-one", "Plan C1")["choice"]["registration"] == ENGLISH
     assert inbound("choice-native", "Plan B1")["choice"]["registration"] == ENGLISH
+    assert inbound("choice-natural", "Es el plan B1")["choice"]["registration"] == ENGLISH
     assert inbound("choice-words", "Sí, prefiero en cuotas")["choice"]["registration"] == ENGLISH
     assert inbound("number", "FIXTURE99") == {"document_required": "type"}
     assert inbound("stale-choice", "Plan C1") == {"quote_required": True}
@@ -456,6 +457,45 @@ def test_localized_conflict_uses_the_native_program_only_for_a_unique_offer(sour
     assert client.assign(ENGLISH, PLAN) == {"idPlanEstudiante": 901}
     assert [method for method, _, _ in calls] == ["POST", "GET"]
     offers.append({"valor": 113, "idPrograma": 125})
+    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+        client.assign(ENGLISH, PLAN)
+
+
+def test_assignment_conflict_keeps_a_verified_existing_plan_when_catalog_changed(source, flow):
+    client, calls, routes = source
+    workflow, records = flow
+    previous_schedule = [{**PLAN["detalles"][0], "valor": 250000}, PLAN["detalles"][1]]
+    existing = {
+        "idPlanEstudiante": "901",
+        "idEstudiante": "320",
+        "idInscripcion": "610",
+        "idProgramaOfrecido": "111",
+        "idPeriodo": "129",
+        "idPlan": "18",
+        "detalles": previous_schedule,
+    }
+    results = [existing, {**existing, "idInscripcion": "611", "idPlanEstudiante": "903"}]
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (409, {"codigo": "plan_existente", "planes": results})
+    assert client.assign(ENGLISH, PLAN) == {
+        "idPlanEstudiante": 901,
+        "existing_plan": {"idPlan": 18, "detalles": previous_schedule},
+    }
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (200, {"reutilizado": True,
+        "idPlanEstudiante": "901", "idVolante": "1911", "idDetallePlanEst": "2911",
+        "pdfUrl": "Commercial/VolantePdf.aspx?id=1911"})
+    calls.clear()
+    voucher = workflow.issue(ENGLISH, PLAN)
+    assert workflow.issue(ENGLISH, PLAN) == voucher
+    assert records[enrollment_key(client.environment, ENGLISH)]["private"]["assignment"]["existing_plan"]["idPlan"] == 18
+    assert [(path, sent) for method, path, sent in calls if path == "Commercial/GenerarVolante.aspx"] == [
+        ("Commercial/GenerarVolante.aspx", {"idEstudiante": 320, "idPlanEstudiante": 901}),
+    ]
+    assert sum(path == "Commercial/AsignarPlan.aspx" for _, path, _ in calls) == 1
+    results.append({**existing, "idPlanEstudiante": "902"})
+    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+        client.assign(ENGLISH, PLAN)
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (201, {"planes": [existing]})
     with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
         client.assign(ENGLISH, PLAN)
 
