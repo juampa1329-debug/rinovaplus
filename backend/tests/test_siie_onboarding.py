@@ -26,6 +26,8 @@ def test_document_proof_requires_unambiguous_plain_text(body, expected):
 
 @pytest.mark.parametrize("body,expected", [
     ("CC 999999999", {"type": "CC", "number": "999999999"}),
+    ("Tipo documento T I 123456789", {"type": "TI", "number": "123456789"}),
+    ("Tipo de documento: C C 123456789", {"type": "CC", "number": "123456789"}),
     ("Tarjeta de identidad 123456789", {"type": "TI", "number": "123456789"}),
     ("Qué pena, fue con la tarjeta indentidad 123456789", {"type": "TI", "number": "123456789"}),
     ("Pasaporte FIXTURE123", {"type": "PASAPORTE", "number": "FIXTURE123"}),
@@ -33,6 +35,7 @@ def test_document_proof_requires_unambiguous_plain_text(body, expected):
     ("CC 999999999 o TI 123456789", None),
     ("¿Fue con la tarjeta indentidad 123456789?", None),
     ("No fue con la tarjeta indentidad 123456789", None),
+    ("Tipo documento T I 123456789 o CC 999999999", None),
 ])
 def test_identity_requires_both_type_and_number(body, expected):
     assert intake.identity_input(body) == expected

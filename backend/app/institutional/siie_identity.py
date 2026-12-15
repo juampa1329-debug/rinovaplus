@@ -23,9 +23,10 @@ def text(body):
                     if not unicodedata.combining(c)).strip()
     if any(c in value for c in '?¿"<>\n\r'):
         return ""
-    value = re.sub(r"\bC\s*\.\s*C\s*\.", "CC", value)
-    value = re.sub(r"\bT\s*\.\s*I\s*\.", "TI", value)
+    value = re.sub(r"\bC(?:\s*\.\s*|\s+)C\b\.?", "CC", value)
+    value = re.sub(r"\bT(?:\s*\.\s*|\s+)I\b\.?", "TI", value)
     value = re.sub(r"\s+", " ", value).strip(" .!")
+    value = re.sub(r"^TIPO (?:DE )?DOCUMENTO(?: ES)?(?:\s*[:#-]\s*|\s+)", "", value)
     return re.sub(r"[,;]?\s+(?:MUCHAS )?GRACIAS$", "", value).strip()
 
 
