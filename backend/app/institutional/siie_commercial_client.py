@@ -343,8 +343,14 @@ def plan(item):
     label = item.get("nombrePlan", item.get("nombre"))
     if not isinstance(label, str) or not label.strip() or len(label) > 200:
         invalid()
-    return {
+    result = {
         "idPlan": native_id(item.get("idPlan")),
         "nombre": label,
         "detalles": schedule(item.get("cronograma", item.get("detalles"))),
     }
+    ordinary = item.get("valorOrdinario")
+    if type(ordinary) is float and ordinary.is_integer():
+        ordinary = int(ordinary)
+    if type(ordinary) is int and 1 <= ordinary <= 2147483647:
+        result["valorOrdinario"] = ordinary
+    return result

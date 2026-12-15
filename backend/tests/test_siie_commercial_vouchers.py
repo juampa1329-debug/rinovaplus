@@ -11,7 +11,7 @@ from fastapi import HTTPException
 
 from app.institutional import siie_commercial_agent as agent
 from app.institutional import reply_delivery, siie_api, siie_chat_test, siie_environment
-from app.institutional.siie_commercial_client import CommercialClient, pdf_location
+from app.institutional.siie_commercial_client import CommercialClient, pdf_location, plan
 from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
 from app.institutional.siie_identity import document_declarations
 
@@ -798,6 +798,46 @@ def test_card_plan_matching_requires_unique_compatible_financial_terms(case):
         local["schedule"] = ((None, "2026-12-17"), (400000, "2027-03-08"))
     assert agent.match_card_options(26, options, choices) == options
     assert all("crm_plan" not in choice for choice in choices)
+
+
+def test_ordinary_cash_price_is_read_from_siie_without_inventing_an_assignable_schedule(monkeypatch):
+    scope = {"idOferta": 1191, "idPeriodo": 129}
+    raw = {"idPlan": "749", "nombrePlan": "Plan B1: G-2 FS 2026", "valorOrdinario": 1374500,
+           "cronograma": [
+               {"concepto": "ABONO INICIAL", "valor": 688000, "fechaPago": "2026-12-17T00:00:00"},
+               {"concepto": "CUOTA 1", "valor": 253000, "fechaPago": "2027-03-08T00:00:00"},
+           ]}
+    siie_plan = plan(raw)
+    assert siie_plan["valorOrdinario"] == 1374500
+    assert [item["valor"] for item in siie_plan["detalles"]] == [688000, 253000]
+    assert "valorOrdinario" not in plan({**raw, "valorOrdinario": True})
+    label = "ADUANAS, PROCESOS LOGISTICOS Y AUTOMATIZACIÓN · NOCTURNA"
+    options, unresolved = agent.quote_options(SimpleNamespace(plans=lambda _: [siie_plan]), [(scope, label)], [])
+    monkeypatch.setattr(agent, "transaction", lambda *args, **kwargs: nullcontext())
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr(agent.Catalog, "programs", lambda *args: {"items": [{
+        "name": "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN", "schedule": "NOCTURNA",
+        "authority": "declared", "program_id": 26,
+    }]})
+    monkeypatch.setattr(agent, "read_profile", lambda *_: {"price_concept": "Primer semestre de contado",
+                                                           "price_cop": 1374500})
+    references = agent.program_financial_references(None, {}, [(scope, label)], options)
+    assert references == []
+    quote = agent.quote_message(options, unresolved, references)
+    assert quote.count("$1.374.500 COP") == 1
+    assert "*Contado en SIIE" in quote and "falta que SIIE confirme el cronograma de pago único" in quote
+    assert "Opción 2 ·" not in quote
+    monkeypatch.setattr(agent, "accepted_quote", lambda _c, _s, _d, index: options[index - 1] if index else options)
+    selection = agent.quote_selection(None, None, {}, "De contado")
+    assert "choice" not in selection
+    assert "$1.374.500 COP" in agent._run(None, {}, selection, lambda: None, None)
+
+    payable = plan({**raw, "idPlan": "750", "nombrePlan": "Contado", "cronograma": [
+        {"concepto": "PAGO ÚNICO", "valor": 1374500, "fechaPago": "2026-12-17"},
+    ]})
+    options.append({**options[0], "plan": payable})
+    assert not agent.cash_catalog_references(options)
+    assert agent.quote_selection(None, None, {}, "De contado")["choice"]["plan"]["idPlan"] == 750
 
 
 @pytest.mark.parametrize("change", ["name", "id", "schedule"])

@@ -212,6 +212,12 @@ def program_financial_references(settings, data, verified, choices):
                       if option["registration"] == registration and not option.get("assigned")]
             local = card_payment_options(facts)
             unlinked = match_card_options(program_id, local, native)
+            if any(option["plan"].get("valorOrdinario") for option in native):
+                unlinked = [option for option in unlinked if option["mode"] != "contado"]
+                for option in native:
+                    for tariff in local:
+                        if tariff["mode"] == "contado" and tariff["total"] == option["plan"].get("valorOrdinario"):
+                            option["crm_cash_valid_until"] = tariff["valid_until"]
             if unlinked:
                 references.append((label, reference_prices(unlinked)))
             if any(option["mode"] == "financiado" for option in unlinked):
@@ -284,6 +290,38 @@ def reference_prices(options):
             amounts.append(f"vigencia hasta el {payment_date(plan['valid_until'])}")
         lines.append(f"• {plan['name']}: " + " · ".join(amounts))
     return lines
+
+
+def cash_catalog_references(choices):
+    """Show SIIE's ordinary cash price separately from an assignable schedule."""
+    from app.institutional.siie_agent import payment_amount, payment_date
+
+    enrollments = {}
+    for choice in choices:
+        if not choice.get("assigned"):
+            enrollment = choice["registration"]
+            key = enrollment["idOferta"], enrollment["idPeriodo"]
+            enrollments.setdefault(key, []).append(choice)
+    messages = []
+    for options in enrollments.values():
+        ordinary = {option["plan"]["valorOrdinario"] for option in options if "valorOrdinario" in option["plan"]}
+        cash_plans = {sum(row["valor"] for row in option["plan"]["detalles"])
+                      for option in options if quoted_mode(option["plan"]) == "contado"}
+        pending = ordinary - cash_plans
+        if not pending:
+            continue
+        label = options[0]["label"]
+        head = f"💵 *Contado en SIIE · {label}*\n"
+        if len(ordinary) > 1:
+            messages.append(head + "SIIE publica varios valores ordinarios para esta oferta. Hace falta confirmar la tarifa aplicable.")
+            continue
+        amount = next(iter(pending))
+        validity = {option["crm_cash_valid_until"] for option in options if option.get("crm_cash_valid_until")}
+        note = (f" Vigencia según la ficha de CBN hasta el {payment_date(next(iter(validity)))}."
+                if len(validity) == 1 else "")
+        messages.append(head + payment_amount(amount) + "." + note
+                        + " Para emitir el volante de contado, falta que SIIE confirme el cronograma de pago único.")
+    return messages
 
 
 def current_voucher_states(settings, data, environment, verified):
@@ -370,12 +408,13 @@ def quote_message(choices, unresolved, references=()):
     from app.institutional.siie_agent import payment_amount
 
     all_assigned = bool(choices) and all(option.get("assigned") for option in choices)
+    cash_references = cash_catalog_references(choices)
     lines = [
         "✅ Encontré tu inscripción en SIIE. Te comparto las opciones de pago vigentes."
         if not all_assigned
         else "✅ Encontré tus inscripciones y sus planes asignados en SIIE."
     ]
-    if choices and references and not all_assigned:
+    if choices and (references or cash_references) and not all_assigned:
         lines = ["✅ Encontré tu inscripción en SIIE. Estas son las opciones habilitadas para emitir tu volante."]
     if not choices:
         lines = ["✅ Encontré tu inscripción. SIIE aún debe habilitar sus opciones para emitir el volante."]
@@ -389,6 +428,7 @@ def quote_message(choices, unresolved, references=()):
                 name = local["name"]
             total = sum(row["valor"] for row in option["plan"]["detalles"])
             lines.append(title + name + "\n" + "\n".join([*rows, f"Total: {payment_amount(total)}"]))
+    lines.extend(cash_references)
     for label, prices in references:
         lines.append(f"ℹ️ *Ficha del programa · {label}*\n" + "\n".join(prices)
                      + "\nPara emitir estos volantes hace falta confirmar el plan correspondiente en SIIE.")
@@ -399,7 +439,7 @@ def quote_message(choices, unresolved, references=()):
     if all_assigned:
         lines.append(ASSIGNED_OPTIONS_INSTRUCTIONS)
     elif choices:
-        lines.append(REFERENCES_INSTRUCTIONS if references else QUOTE_INSTRUCTIONS)
+        lines.append(REFERENCES_INSTRUCTIONS if references or cash_references else QUOTE_INSTRUCTIONS)
     return "\n\n".join(lines)
 
 
@@ -612,6 +652,8 @@ def quote_selection(c, settings, data, body):
         return {"choice": option, "index": index}
     if matches:
         return {"choice_unclear": True}
+    if mode == "contado" and (cash := cash_catalog_references(options)):
+        return {"cash_available": cash}
     if mode or re.fullmatch(r"(?:plan )?[a-z]{1,3}[0-9]{1,3}", answer):
         return {"choice_unavailable": True}
     return None
@@ -967,6 +1009,8 @@ def _run(settings, data, intent, guard, pilot):
     if intent.get("choice_unavailable"):
         return ("Esa alternativa requiere habilitación en SIIE para esta inscripción. "
                 "Para emitir el volante ahora, elige una de las opciones numeradas que te compartí.")
+    if intent.get("cash_available"):
+        return "\n\n".join(intent["cash_available"])
     guard()
     environment = siie_environment.current()
     client = CommercialClient(environment)
