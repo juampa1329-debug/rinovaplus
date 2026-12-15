@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from contextlib import nullcontext
+from types import SimpleNamespace
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
@@ -565,6 +566,7 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
     monkeypatch.setattr(agent, "actor", lambda *args: None)
     monkeypatch.setattr(agent, "owner_matches", lambda *args, **kwargs: True)
     monkeypatch.setattr(agent, "transaction", lambda *args, **kw: nullcontext())
+    monkeypatch.setattr(agent.Catalog, "programs", lambda *args: {"items": []})
     routes["CatalogosInscripcion.aspx"] = lambda _: (
         200,
         {
@@ -711,6 +713,79 @@ def test_english_quote_explains_book_only_for_the_verified_plan():
     assert "Interchange Cambridge" not in agent.quote_message(
         [{**choice, "registration": TOURISM}], []
     )
+
+
+@pytest.mark.parametrize("all_in_siie", [False, True])
+def test_voucher_quote_compares_the_current_program_card_with_the_siie_offer(monkeypatch, all_in_siie):
+    from app.institutional import reply_delivery
+
+    scope = {"idOferta": 1191, "idPeriodo": 129}
+    label = "ADUANAS, PROCESOS LOGISTICOS Y AUTOMATIZACIÓN · NOCTURNA"
+    dates = ["2026-12-17", "2027-03-08", "2027-04-12", "2027-05-11"]
+
+    def plan(plan_id, amounts):
+        return {
+            "idPlan": plan_id, "nombre": "Financiado",
+            "detalles": [{"concepto": "ABONO INICIAL" if index == 0 else f"CUOTA {index}",
+                          "valor": value, "fechaPago": dates[index]} for index, value in enumerate(amounts)],
+        }
+
+    def local(name, amounts):
+        return {"external_id": name, "name": name, "initial_payment_cop": amounts[0],
+                "initial_payment_due_date": dates[0], "total_cost_cop": sum(amounts),
+                "installments": [{"number": index, "amount_cop": value, "due_date": dates[index]}
+                                 for index, value in enumerate(amounts[1:], 1)]}
+
+    a1, a2 = [688000, 253000, 253000, 253000], [365000] * 4
+    card = {"price_concept": "Primer semestre 2027 - Plan A de contado", "price_cop": 1374500,
+            "financial_plans": [local("Plan A1", a1), local("Plan A2", a2),
+                                {**local("Plan vencido", [99001] * 4), "valid_until": "2000-12-17"}]}
+    monkeypatch.setattr(agent, "transaction", lambda *args, **kwargs: nullcontext())
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr(agent.Catalog, "programs", lambda *args: {"items": [{
+        "name": "ADUANAS Y PROCESOS LOGÍSTICOS Y AUTOMATIZACIÓN", "schedule": "NOCTURNA",
+        "authority": "declared", "program_id": 26,
+    }]})
+    monkeypatch.setattr(agent, "read_profile", lambda _c, _settings, program_id: card if program_id == 26 else None)
+    native = [plan(749, a1)]
+    if all_in_siie:
+        native.extend([plan(750, a2), {**plan(751, [1374500]), "nombre": "Contado"}])
+    client = SimpleNamespace(plans=lambda registration: native if registration == scope else [])
+    options, unresolved = agent.quote_options(client, [(scope, label)], [])
+    references = agent.program_financial_references(None, {}, [(scope, label)], options)
+    answer = agent.quote_message(options, unresolved, references)
+    assert "$1.374.500 COP" in answer and "$1.460.000 COP" in answer and "$1.447.000 COP" in answer
+    assert "Plan vencido" not in answer
+    assert len(options) == (3 if all_in_siie else 1)
+    assert ("Ficha del programa" in answer) is not all_in_siie
+    assert ("requieren habilitación en SIIE" in answer) is not all_in_siie
+    assert ("Opción 2 ·" in answer) is all_in_siie
+    parts = reply_delivery.plan(answer, {}, "whatsapp")
+    assert any("Opción 1*" in part["text"] for part in parts)
+
+    monkeypatch.setattr(agent, "accepted_quote", lambda _c, _s, _d, index: options[index - 1] if index else options)
+    assert agent.quote_selection(None, None, {}, "financiado") == {"choice_unclear": True}
+    assert agent.quote_selection(None, None, {}, "Opción 1")["choice"]["plan"]["idPlan"] == 749
+    if not all_in_siie:
+        for reply in ("de contado", "Plan A2"):
+            assert agent.quote_selection(None, None, {}, reply) == {"choice_unavailable": True}
+
+
+def test_refresh_uses_only_the_document_sent_after_test_activation(monkeypatch):
+    declaration = ({"type": "CC", "number": "FIXTURE123"}, "document", None)
+    monkeypatch.setattr(agent, "catalog_document", lambda *_: declaration)
+    context = {"conversation": "chat", "siie_chat_test_generation": "activation"}
+
+    def source(_c, sql, *params):
+        assert "m.Sequence>activation.Sequence" in sql
+        assert params == ("chat", "activation", "document", "document")
+        return {"Matches": 1}
+
+    monkeypatch.setattr(agent.db, "one", source)
+    assert agent.test_financial_refresh(None, None, context, "Muéstrame todos los planes de pago") == declaration
+    assert agent.test_financial_refresh(None, None, context, "quiero un volante") is None
+    monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 0})
+    assert agent.test_financial_refresh(None, None, context, "Muéstrame todos los planes") is None
 
 
 def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, source):
