@@ -13,6 +13,7 @@ from app.institutional import (
     db,
     financial_guidance,
     siie_api,
+    siie_chat_test,
     siie_environment,
     siie_records,
 )
@@ -261,6 +262,7 @@ def accepted_quote(c, settings, data, index):
     quote = value["siie_commercial_quote"]
     if (
         value["epoch"] != data["epoch"]
+        or value.get("siie_chat_test") != data.get("siie_chat_test")
         or quote["environment"] != siie_environment.current().document()
         or index > len(quote["choices"])
         or not value.get("response_parts")
@@ -382,6 +384,7 @@ def recover_choice(c, settings, data, body):
     selection = db.uid(str(previous["MessageId"]))
     if (
         prior.get("incoming") != selection
+        or prior.get("siie_chat_test") != data.get("siie_chat_test")
         or type(prior.get("epoch")) is not int
         or prior["epoch"] > data["epoch"]
         or prior.get("siie_document")
@@ -521,6 +524,12 @@ def owner_matches(evidence, registration, environment):
 
 
 def request(c, settings, data, body, grounded):
+    pilot = siie_chat_test.require(data)
+    with siie_environment.chat_test(pilot):
+        return _request(c, settings, data, body, grounded, pilot)
+
+
+def _request(c, settings, data, body, grounded, pilot):
     if not enabled(data) or data.get("channel", "whatsapp") != "whatsapp":
         return None
     if index := plan_code(body):
@@ -554,6 +563,7 @@ def request(c, settings, data, body, grounded):
     documents = {
         (value["type"], value["number"])
         for value, _, _ in document_declarations(notes[:8])
+        if not pilot or siie_chat_test.allows_document(pilot, value)
     }
     status_only = bool(guidance.get("voucher_status"))
     next_installment = bool(guidance.get("voucher_next_installment"))
@@ -580,8 +590,16 @@ def request(c, settings, data, body, grounded):
 
 
 def run(settings, data, intent, guard):
+    pilot = siie_chat_test.require(data)
+    with siie_environment.chat_test(pilot):
+        return siie_chat_test.notice(_run(settings, data, intent, guard, pilot), pilot)
+
+
+def _run(settings, data, intent, guard, pilot):
     from app.institutional.siie_agent import store_verified_pdf
 
+    if pilot and not siie_api.configured("admissions"):
+        return "La conexión con SIIE Test aún está pendiente de configuración."
     if intent.get("document_required"):
         purpose = "Para consultar tu volante"
         if intent.get("next_installment"):
@@ -611,11 +629,13 @@ def run(settings, data, intent, guard):
         choice = intent.get("choice")
         reuse_assignment = False
         if not choice:
+            if pilot and not siie_chat_test.allows_document(pilot, intent["declaration"]):
+                raise HTTPException(409, "siie_commercial_test_document_mismatch")
             verified, unresolved = registered_programs(
                 client,
                 intent["declaration"],
                 intent["programs"],
-                lambda registration: owner_matches(
+                lambda registration: (not pilot or registration["idInscripcion"] in pilot["registration_ids"]) and owner_matches(
                     intent["owner"], registration, environment.document()
                 ),
             )
@@ -645,7 +665,7 @@ def run(settings, data, intent, guard):
                     "environment": environment.document(),
                     "choices": options,
                 }
-                if unresolved:
+                if unresolved and not pilot:
                     data["siie_needs_review"] = True
                 quote = quote_message(options, unresolved)
                 if pending:
@@ -672,6 +692,8 @@ def run(settings, data, intent, guard):
 
         flow = VoucherFlow(settings, client, verify, guard)
         registration = choice["registration"]
+        if pilot and registration["idInscripcion"] not in pilot["registration_ids"]:
+            raise HTTPException(409, "siie_commercial_test_registration_mismatch")
         receipt = flow.issue(
             registration, choice["plan"], require_assignment=reuse_assignment
         )
@@ -693,7 +715,7 @@ def run(settings, data, intent, guard):
                     "pdf": {"version": digest, "sha256": digest},
                 },
             },
-            filename="volante-cbn.pdf",
+            filename="volante-cbn-test.pdf" if pilot else "volante-cbn.pdf",
         )
         if document.get("already_queued"):
             return "Ya hay un envío registrado para ese volante."
@@ -709,13 +731,16 @@ def run(settings, data, intent, guard):
         confirmation = "Verifiqué el plan asignado. " if reuse_assignment else ""
         return f"{confirmation}📄 Aquí tienes el volante de *{choice['label']}*." + (
             ""
-            if production
+            if production or pilot
             else " Es un volante de prueba. Por favor, no realices ningún pago."
         )
     except HTTPException as error:
         if not str(error.detail).startswith("siie_commercial_"):
             raise
         data["siie_tool_error_code"] = error.detail
+        if pilot:
+            return ("No pude continuar con el volante de prueba. Revisa que la inscripción ficticia, "
+                    "el programa y el período coincidan con el piloto.")
         data["siie_needs_review"] = True
         if choice and error.detail in {
             "siie_commercial_operation_unconfirmed",
@@ -734,6 +759,12 @@ def run(settings, data, intent, guard):
 
 
 def authorize_dispatch(c, settings, data, payload, part):
+    pilot = siie_chat_test.require(data)
+    with siie_environment.chat_test(pilot):
+        _authorize_dispatch(c, settings, data, payload, part)
+
+
+def _authorize_dispatch(c, settings, data, payload, part):
     actor(c, settings, data)
     document = data["siie_document"]
     attachment = not part or part.get("kind") in {None, "document"}

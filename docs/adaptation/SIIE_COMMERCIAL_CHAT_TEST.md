@@ -1,0 +1,30 @@
+# Piloto de volantes comerciales por chat
+
+Una ruta permite probar Inglés y los demás programas del flujo comercial en el mismo Inbox. El piloto usa inscripciones ficticias existentes. Si se prueban dos programas con el mismo documento, SIIE devuelve los planes por inscripción y la persona elige un código de plan para cada una. Cada inscripción tiene su propia orden y PDF.
+
+## Configuración en el backend
+
+En Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de SIIE Test. La ruta usa `https://siieplus.online/SIIEWebPlusTest/` y el contrato comercial de catálogos, consulta por documento, planes, asignación, emisión y descarga. La base general `SIIE_BASE_URL` sigue apuntando a Producción. La automatización comercial debe estar habilitada.
+
+Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada.
+
+```json
+{
+  "<conversation-uuid>": {
+    "integration": "<integration-uuid>",
+    "identity": "<identity-uuid>",
+    "expires_at": "<fecha-y-hora-ISO-8601-UTC>",
+    "registration_ids": [101, 102],
+    "document_sha256": "<sha256-del-tipo-y-documento-ficticios>"
+  }
+}
+```
+
+Las referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un plazo de hasta 24 horas. Calcula SHA-256 sobre el texto `TIPO:NÚMERO`, con el tipo normalizado por el sistema y el número en mayúsculas. Para cédula de ciudadanía, el tipo es `CC`. El identificador privado del documento ficticio se verifica antes de consultar SIIE. El flujo conserva la verificación del remitente de WhatsApp.
+
+## Ensayo
+
+1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test.
+2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test.
+3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y el recibo de entrega. Si el volante ya existe, comprueba que se recupere la misma orden.
+4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera de la automatización mientras quede configurada. Los trabajos que nacieron en Test conservan su entorno y se bloquean si cambia el permiso.

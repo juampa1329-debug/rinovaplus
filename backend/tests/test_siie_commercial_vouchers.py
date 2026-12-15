@@ -9,7 +9,7 @@ import pytest
 from fastapi import HTTPException
 
 from app.institutional import siie_commercial_agent as agent
-from app.institutional import siie_environment
+from app.institutional import siie_api, siie_chat_test, siie_environment
 from app.institutional.siie_commercial_client import CommercialClient, pdf_location
 from app.institutional.siie_commercial_vouchers import VoucherFlow, enrollment_key
 from app.institutional.siie_identity import document_declarations
@@ -24,6 +24,74 @@ PLAN = {
         {"concepto": "Cuota 1", "fechaPago": "2027-03-08", "valor": 410000},
     ],
 }
+
+
+@pytest.fixture
+def chat_pilot(monkeypatch):
+    data = {key: str(uuid4()) for key in ("conversation", "integration", "identity")}
+    declaration = {"type": "CC", "number": "FIXTURE42"}
+    config = {
+        "integration": data["integration"],
+        "identity": data["identity"],
+        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat(),
+        "document_sha256": siie_chat_test.document_hash(declaration),
+        "registration_ids": [ENGLISH["idInscripcion"], TOURISM["idInscripcion"]],
+    }
+    monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWEBPLUS/")
+    monkeypatch.setenv("SIIE_API_TOKEN", "production-fixture-credential-not-a-key")
+    monkeypatch.setenv("SIIE_COMMERCIAL_TEST_API_TOKEN", "test-fixture-credential-not-a-key")
+
+    def configure():
+        monkeypatch.setenv("SIIE_COMMERCIAL_TEST_CHATS", json.dumps({data["conversation"]: config}))
+
+    configure()
+    data["siie_chat_test"] = siie_chat_test.selected(data)["tag"]
+    return data, declaration, config, configure
+
+
+def test_test_chat_uses_its_own_origin_and_credential(chat_pilot):
+    data, _, _, _ = chat_pilot
+    calls = []
+
+    def handle(request):
+        calls.append((request.url.path, request.headers["X-API-Key"]))
+        return httpx.Response(200, json={"data": {"ofertas": []}})
+
+    primary = siie_environment.current()
+    with siie_environment.chat_test(siie_chat_test.require(data)):
+        CommercialClient(siie_environment.current(), transport=httpx.MockTransport(handle)).catalogs()
+    CommercialClient(siie_environment.current(), transport=httpx.MockTransport(handle)).catalogs()
+    assert siie_environment.current() == primary
+    assert calls == [
+        ("/SIIEWebPlusTest/Api/CRM/v1/CatalogosInscripcion.aspx", "test-fixture-credential-not-a-key"),
+        ("/SIIEWEBPLUS/Api/CRM/v1/CatalogosInscripcion.aspx", "production-fixture-credential-not-a-key"),
+    ]
+    assert enrollment_key(primary, ENGLISH) != enrollment_key(siie_environment.Environment(siie_environment.TEST_ORIGIN), ENGLISH)
+
+
+def test_unselected_chat_and_expired_test_jobs_cannot_cross_environments(chat_pilot, monkeypatch):
+    data, _, config, configure = chat_pilot
+    other = {key: value for key, value in data.items() if key != "siie_chat_test"}
+    assert siie_chat_test.require({**other, "conversation": str(uuid4())}) is None
+    for altered in (other, {**data, "identity": str(uuid4())}, {**data, "integration": str(uuid4())}):
+        with pytest.raises(HTTPException, match="siie_commercial_test_route_changed"):
+            siie_chat_test.require(altered)
+    monkeypatch.delenv("SIIE_COMMERCIAL_TEST_API_TOKEN")
+    with siie_environment.chat_test(siie_chat_test.require(data)):
+        assert not siie_api.configured("admissions")
+    config["expires_at"] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+    configure()
+    for altered in (data, other):
+        with pytest.raises(HTTPException, match="siie_commercial_test_route_changed"):
+            siie_chat_test.require(altered)
+
+
+def test_test_chat_rejects_real_document_before_contacting_siie(chat_pilot, monkeypatch):
+    data, _, _, _ = chat_pilot
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: pytest.fail("unexpected SIIE lookup"))
+    result = agent.run(None, data, {"declaration": {"type": "CC", "number": "123456"}}, lambda: None)
+    assert "SIIE Test. No realices pagos." in result
+    assert data["siie_tool_error_code"] == "siie_commercial_test_document_mismatch"
 
 
 @pytest.fixture

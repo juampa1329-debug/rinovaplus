@@ -88,7 +88,18 @@ def available(settings, integration, channel="whatsapp"):
 def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None, finance_notice=None):
     if not available(settings, item["IntegrationId"], item["Channel"]):
         return
-    if input_kind is None:
+    from app.institutional import siie_chat_test
+
+    route = {
+        "conversation": uid(str(linked["ConversationId"])),
+        "identity": uid(str(linked["IdentityId"])),
+        "integration": uid(str(item["IntegrationId"])),
+        "channel": item["Channel"],
+    }
+    pilot = siie_chat_test.selected(route)
+    if not pilot and siie_chat_test.configured_entry(route) is not None:
+        return
+    if input_kind is None and not pilot:
         from app.institutional.siie_onboarding import capture
         if capture(c, settings, item, linked, message):
             return
@@ -120,7 +131,7 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
     ).fetchone():
         return
     finance_wait = 0
-    if item["Channel"] == "whatsapp" and input_kind is None:
+    if item["Channel"] == "whatsapp" and input_kind is None and not pilot:
         from app.institutional.siie_agent import explicit_mode, granted_flows, next_voucher_request, option_mode, pdf_request
 
         incoming = one(c, "SELECT Body FROM crm.Message WHERE MessageId=? AND ConversationId=?",
@@ -136,6 +147,7 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         "incoming": message,
         "epoch": control["Epoch"],
         "channel": item["Channel"],
+        **({"siie_chat_test": pilot["tag"]} if pilot else {}),
         **(
             {"input_kind": input_kind}
             if input_kind in {"unsupported", "whatsapp_contact_form", "siie_verified_document", "siie_resume_choice", "siie_commercial_resume"}
@@ -193,6 +205,9 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         raise HTTPException(409, "gemini_whatsapp_disabled")
     item = account(c, settings, uid(str(integration)))
     data["integration"] = uid(str(integration))
+    from app.institutional import siie_chat_test
+
+    siie_chat_test.require(data)
     if (item["Channel"], item["RequestedStatus"], item["VerifiedStatus"]) != (
         channel,
         "connected",
@@ -551,6 +566,8 @@ def _reply_context(c, settings, data, source_value):
     from app.institutional import siie_agent
     from app.institutional.siie_onboarding import hint, recent_declarations
     result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
+    if data.get("siie_chat_test"):
+        return result
     if result.get("payment_guidance", {}).get("other_program_voucher"):
         # A prior PRE-ICFES grant cannot authorize action on another program's request.
         return result
@@ -689,7 +706,10 @@ class Worker:
                     from app.institutional import siie_commercial_agent
 
                     commercial_intent = siie_commercial_agent.request(c, settings, data, context["Body"], grounded)
-                    if commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
+                    if data.get("siie_chat_test") and not commercial_intent:
+                        reviewed_answer = ("🧪 SIIE Test. No realices pagos. Dime de qué programa necesitas el volante "
+                                           "y usa el tipo y número de documento de la inscripción de prueba.")
+                    elif commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
                         reviewed_answer = other_program_voucher_notice()
                     else:
                         notice = preicfes_intake_notice(grounded, context["Body"])
@@ -1030,7 +1050,8 @@ class Worker:
         if state == "confirmed" and generated:
             from app.institutional.cbn_profile import with_voucher_invitation
 
-            generated = with_voucher_invitation(generated)
+            if not data.get("siie_chat_test"):
+                generated = with_voucher_invitation(generated)
             # The grounded text is the sole speech source; no second model invents facts.
             from app.institutional.voice_links import separate as separate_links
             spoken, links = separate_links(generated)
