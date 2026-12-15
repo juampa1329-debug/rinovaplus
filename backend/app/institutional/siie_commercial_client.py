@@ -143,7 +143,7 @@ class CommercialClient:
         data = value.get("data", value)
         if not isinstance(data, dict):
             invalid()
-        code = value.get("code") or data.get("code")
+        code = value.get("code") or data.get("code") or value.get("codigo") or data.get("codigo")
         if isinstance(code, str) and code in REVIEW_CODES:
             raise HTTPException(409, "siie_commercial_" + code)
         if status not in accepted and not (
@@ -216,6 +216,7 @@ class CommercialClient:
             },
         )
         matches = []
+        catalog = None
         for item in rows(data.get("planes")):
             scope = dict(item)
             for key in ("idEstudiante", "idProgramaOfrecido", "idPeriodo"):
@@ -232,11 +233,16 @@ class CommercialClient:
                 for key, identity in expected.items()
             ):
                 continue
-            if status == 409 and any(
-                key not in scope
-                for key in ("idProgramaOfrecido", "idPeriodo", "idPlan")
-            ):
-                continue
+            if status == 409:
+                if not {"idPeriodo", "idPlan"} <= scope.keys():
+                    continue
+                if "idProgramaOfrecido" not in scope:
+                    if "idPrograma" not in scope:
+                        continue
+                    catalog = catalog if catalog is not None else self.catalogs()
+                    offers = program_offers(catalog, native_id(scope["idPrograma"]), registration["idPeriodo"])
+                    if offers != {offer}:
+                        continue
             if (
                 schedule(item.get("detalles", item.get("cronograma")))
                 != option["detalles"]
@@ -288,6 +294,14 @@ class CommercialClient:
         ):
             invalid()
         return data
+
+
+def program_offers(catalog, program, period):
+    return {
+        native_id(item["valor"]) for item in collection(catalog, "ofertas")
+        if item.get("idPrograma") is not None and native_id(item["idPrograma"]) == program
+        and native_id(item.get("idPeriodo") or catalog.get("idPeriodo")) == period
+    }
 
 
 def schedule(value):

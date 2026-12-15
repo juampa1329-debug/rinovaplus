@@ -437,6 +437,21 @@ def test_assignment_conflict_reuses_only_exact_program_period_and_plan(source):
         client.assign(ENGLISH, PLAN)
 
 
+def test_localized_conflict_uses_the_native_program_only_for_a_unique_offer(source):
+    client, calls, routes = source
+    offers = [{"valor": 111, "idPrograma": "125"}, {"valor": 112, "idPrograma": 145}]
+    routes["CatalogosInscripcion.aspx"] = lambda _: (200, {"data": {"idPeriodo": 129, "ofertas": offers}})
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (409, {
+        "codigo": "plan_existente",
+        "planes": [{**PLAN, "idPlanEstudiante": "901", "idPrograma": "125", "idPeriodo": "129"}],
+    })
+    assert client.assign(ENGLISH, PLAN) == {"idPlanEstudiante": 901}
+    assert [method for method, _, _ in calls] == ["POST", "GET"]
+    offers.append({"valor": 113, "idPrograma": 125})
+    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+        client.assign(ENGLISH, PLAN)
+
+
 def test_uncertain_assignment_blocks_only_that_registration(source, flow):
     client, calls, routes = source
     workflow, records = flow
