@@ -287,12 +287,16 @@ def payment_options_message(options, *, numbered=False):
 
 def pdf_request(body):
     text = "".join(c for c in unicodedata.normalize("NFKD", str(body).casefold()) if not unicodedata.combining(c))
+    text = re.sub(r"^(?:\s*(?:hola|buenos dias|buenas tardes|buenas noches)[,!.:\s]*){1,2}", "", text)
     return bool(re.fullmatch(
         r"\s*¿?(?:por favor[,!]?\s+)?"
-        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|quiero|necesito|"
+        r"(?:ya (?:(?:hice|realice|complete) (?:mi|la) inscripcion|me inscribi|estoy inscrit[oa])[,!.]?\s+)?"
+        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|"
+        r"(?:quiero|necesito|quisiera|deseo)(?:\s+(?:generar|solicitar|obtener|recibir|descargar|"
+        r"que me (?:envien|manden|generen|faciliten|compartan)))?|"
         r"(?:me\s+)?(?:puedes|podrias|pueden|podrian)\s+(?:enviar|mandar|generar|compartir)(?:me)?)\s+"
         r"(?:(?:el|mi|un)\s+)?(?:pdf(?:\s+de\s+(?:mi|el)|\s+del)?\s+volante|volante|pdf)"
-        r"(?:\s+de (?:pago|consignacion))?(?:\s+de pre[\s-]*icfes)?"
+        r"(?:\s+de (?:pago|consignacion))?(?:\s+(?:de(?:l curso de)?|para(?: el curso de)?) pre[\s-]*icfes)?"
         r"(?:\s+(?:de contado|financiado|del abono inicial))?(?:\s+(?:por favor|ahora|ya))*[?!.\s]*", text))
 
 

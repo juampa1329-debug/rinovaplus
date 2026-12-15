@@ -79,6 +79,7 @@ def for_turn(question, *, public=False, reply_turn=None):
 
 def preicfes_intake_context(history, selected, candidates):
     from app.institutional.agent_catalog import preparatory_program
+    from app.institutional.siie_agent import pdf_request
 
     programs = [selected] if selected and selected.get("name") else candidates
     if not programs or not all(p.get("name") and preparatory_program(p) for p in programs):
@@ -91,7 +92,14 @@ def preicfes_intake_context(history, selected, candidates):
             registered |= bool(re.search(r"\b(?:me inscribi|ya (?:estoy inscrit[oa]|(?:llene|diligencie|complete) (?:el|mi) formulario))\b", text))
         if message["direction"] == "outgoing":
             asked |= bool(re.search(r"\btipo y (?:el )?numero de documento\b", text))
-    return {"declared_registration": registered, "document_requested": asked}
+    return {
+        "declared_registration": registered,
+        "document_requested": asked,
+        "recent_voucher_request": any(
+            message["direction"] == "incoming" and pdf_request(message["text"])
+            for message in history[-8:]
+        ),
+    }
 
 
 def other_program_voucher_status(question, history):
@@ -220,7 +228,12 @@ def preicfes_intake_notice(context, question):
                             "Puedes responder sólo el tipo.", "review": False}
         if type_input(question):
             return {"text": "Gracias. Compárteme sólo el número del documento que usaste en el formulario.", "review": False}
-    if (requested
+    continued = stage.get("recent_voucher_request") and re.fullmatch(
+        r"\s*(?:si[,!.]?\s+)?(?:ya (?:me inscribi|estoy inscrit[oa]|"
+        r"(?:hice|realice|complete) (?:mi|la) inscripcion|(?:llene|diligencie|complete) (?:el|mi) formulario)"
+        r"|(?:el |la )?(?:volante|consignacion|primer abono))[.!\s]*", value,
+    )
+    if (requested or continued
             or stage["declared_registration"] and (
                 any(explicit_mode(question, mode) for mode in ("CONTADO", "FINANCIADO"))
                 or guidance["informational_only"])):

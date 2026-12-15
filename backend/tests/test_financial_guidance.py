@@ -53,6 +53,26 @@ def test_worker_requests_preicfes_identity_without_calling_language_or_finance(m
                preicfes_intake={"declared_registration": True, "document_requested": False})
 
 
+@pytest.mark.parametrize("voucher_request", [
+    "Quisiera generar un volante de pago para el curso de pre-icfes",
+    "Quisiera que me faciliten el volante de pago",
+    "Buenos días. Ya realicé la inscripción. Deseo el volante de consignación",
+])
+def test_preicfes_voucher_conversation_advances_after_confirming_enrollment(voucher_request):
+    program = {"name": "PRE-ICFES CBN"}
+    history = [
+        {"direction": "incoming", "text": voucher_request},
+        {"direction": "outgoing", "text": "¿Ya habías diligenciado este formulario?"},
+    ]
+    context = {"payment_guidance": {"preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+    for message in (voucher_request, "Ya hice la inscripción", "La consignación"):
+        answer = guide.preicfes_intake_notice(context, message)
+        assert answer and "tipo y número de documento" in answer["text"] and not answer["review"]
+    for message in ("Todavía no me inscribí", "No quiero mi volante", "Hola"):
+        assert guide.preicfes_intake_notice(context, message) is None
+    assert guide.preicfes_intake_notice({**context, "siie_preparation_pending": True}, voucher_request) is None
+
+
 @pytest.mark.parametrize("question,prior", [
     ("Envíame el volante de pago", ""),
     ("Sí", "¿Deseas que gestionemos tu volante de consignación para que puedas realizar el pago?"),
