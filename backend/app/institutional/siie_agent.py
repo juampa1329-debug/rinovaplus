@@ -227,7 +227,8 @@ def explicit_mode(body, mode):
     opposite = r"contado|contando|todo de una" if mode == "FINANCIADO" else r"financiad[oa]|a cuotas"
     return bool(
         re.fullmatch(
-            r"\s*(?:s[ií][,!]?\s+)?(?:yo\s+)?"
+            r"\s*(?:s[ií][,!]?\s+(?:por favor[,!]?\s+)?)?(?:yo\s+)?"
+            r"(?:es\s+)?"
             r"(?:(?:elijo|prefiero|quiero|escojo|pago|tomo|me gustar[ií]a pagar|quiero pagar|voy a (?:tomar|elegir|escoger))\s+"
             r"(?:(?:el\s+plan|la\s+opci[oó]n)\s+(?:de\s+)?)?)?(?:"
             + target
@@ -515,6 +516,31 @@ class AgentFinance(finance.Finance):
                 for v in between
             )
 
+    def queue_quote_refresh(self):
+        """Refresh the delivered quote through the same verified preparation job."""
+        if self.scope.get("public", {}).get("auto_issue_on_choice") is not True:
+            return False
+        with self.tx(True) as c:
+            self.actor(c)
+            private = finance.flow(c, self.settings, self.scope["flow_id"])["private"]
+            if any(private.get(key) for key in ("assignment", "order", "pending")):
+                return False
+            identity = private["agent_permission"]["preparation_job"]
+            job = finance.records.get(c, self.settings, "so", identity)
+            if not job or job["private"].get("flow_id") != self.scope["flow_id"] or not job["private"].get("ready_key"):
+                return False
+            previous = job["private"].get("quote_refresh") or {}
+            if previous.get("epoch") == self.data["epoch"] and job["metadata"]["state"] in {"pending", "running", "retry"}:
+                return True
+            if job["metadata"]["state"] != "completed" or previous.get("message") == self.data["incoming"]:
+                return False
+            metadata = {k: v for k, v in job["metadata"].items() if k not in {"lease", "code"}}
+            refresh = {"message": self.data["incoming"], "epoch": self.data["epoch"]}
+            finance.records.put(c, self.settings, "so", identity, {**metadata, "state": "pending"},
+                                {**job["private"], "quote_refresh": refresh, "attempts": 0}, job)
+            db.audit(c, self.settings, None, "siie.automation.quote_refreshed", identity)
+            return True
+
     def pdf_confirmation(self, incoming):
         if not affirmative(incoming):
             return False
@@ -600,6 +626,8 @@ def invoke(service, action, incoming):
     if action == "consultar_planes":
         if document_mode and service.confirmed_assignment(identity) is not None:
             return {"text": "Tu plan ya está asignado en SIIE. Si necesitas el volante de la cuota pendiente, puedes pedírmelo aquí."}
+        if getattr(service, "queue_quote_refresh", lambda: False)():
+            return {"text": "Voy a consultar en SIIE las opciones vigentes de tu inscripción. Te las envío por aquí."}
         work = service.query(identity, "plans")
         return {
             "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
@@ -615,8 +643,12 @@ def invoke(service, action, incoming):
         automatic_pdf = service.scope.get("public", {}).get("auto_issue_on_choice") is True
         accepted = getattr(service, "automatic_voucher_choice", lambda **kw: False)
         if numbered and (not automatic_pdf or not accepted(option=mode)):
+            if getattr(service, "queue_quote_refresh", lambda: False)():
+                return {"text": "Voy a actualizar las opciones del plan en SIIE para que puedas confirmar tu elección."}
             return {"text": "Necesito confirmar tus opciones vigentes antes de interpretar ese número. ¿Prefieres contado o financiado?"}
         if automatic_pdf and not numbered and not accepted():
+            if getattr(service, "queue_quote_refresh", lambda: False)():
+                return {"text": "Entendí tu elección. Voy a actualizar las opciones del plan en SIIE para que puedas confirmarla."}
             return {"text": PLAN_QUOTE_RETRY}
         assigned = work.get("assignment")
         if document_mode and not assigned and service.confirmed_assignment(identity) is not None:

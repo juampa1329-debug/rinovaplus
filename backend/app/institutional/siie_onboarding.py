@@ -992,6 +992,23 @@ class Worker:
         with self.tx() as c:
             private = self.active(c)["private"]
             direct = private.get("application_access")
+            refresh = private.get("quote_refresh")
+            if refresh:
+                _, control, _ = chat(c, self.settings, private["sender"])
+                if control["Epoch"] != refresh["epoch"]:
+                    raise HTTPException(409, "siie_automation_history_changed")
+                if c.execute("SELECT 1 FROM crm_channels2.ProviderOperation WHERE InstitutionId=? "
+                             "AND Action='whatsapp_gemini_intro' AND Status IN('pending','running') "
+                             "AND JSON_VALUE(ResultMetadata,'$.conversation')=?",
+                             db.institution(self.settings), private["sender"]["conversationId"]).fetchone():
+                    raise HTTPException(409, "siie_automation_waiting_reply")
+        if refresh:
+            service = PreparationFinance(self)
+            work = service.read(private["flow_id"])
+            if work.get("pending"):
+                raise HTTPException(409, "siie_automation_delivery_review")
+            self.offer_plans(service, work, private, None)
+            return
         if direct:
             self.advance_document(private)
             return
@@ -1137,7 +1154,7 @@ class Worker:
                     self.save(c, "completed")
                     return
         body = "✅ Tu inscripción de PRE-ICFES está verificada."
-        if private.get("proof", {}).get("document_type"):
+        if document_number and private.get("proof", {}).get("document_type"):
             body += "\n🪪 Documento terminado en " + document_number[-4:] + "."
         numbered_modes = None
         if work.get("assignment") or native_assignment is not None:
@@ -1151,7 +1168,9 @@ class Worker:
             numbered_modes = [v["mode"] for v in options]
         if environment_name(private["environment"]) == "test":
             body = "🧪 SIIE Test: no debes realizar pagos.\n" + body
-        self.notify("ready-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
+        refresh = private.get("quote_refresh")
+        phase = "ready-" + refresh["message"] if refresh else "ready"
+        self.notify(phase + "-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
 
     def once(self):
         if not environments.configured():

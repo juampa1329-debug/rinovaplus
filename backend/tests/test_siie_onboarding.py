@@ -647,6 +647,7 @@ def test_preparation_dispatch_rechecks_control_identity_history_and_policy(memor
     ("CONTADO", "contado"), ("CONTADO", "contando"), ("CONTADO", "todo de una"),
     ("CONTADO", "todo de una vez"), ("CONTADO", "Pago de contado"),
     ("FINANCIADO", "financiado"), ("FINANCIADO", "Elijo financiado"),
+    ("FINANCIADO", "Si por favor es financiado"),
 ])
 def test_financial_choice_aliases_are_explicit(mode, body):
     assert agent.explicit_mode(body, mode)
@@ -864,6 +865,47 @@ def test_no_assignment_before_the_payment_options_are_accepted_by_the_channel(pi
     assert "recibiste las opciones" in result["text"]
     assert ("POST", "Plan.aspx") not in p.calls
     assert ("POST", "Volante.aspx") not in p.calls
+
+
+def test_stale_financed_choice_requests_one_fresh_quote_without_writing_to_siie(pilot):  # noqa: F811
+    p = pilot
+    p.service.scope = {"flow_id": p.id, "public": {"auto_issue_on_choice": True}}
+    p.service.data = {"incoming": p.choice}
+    p.service.automatic_voucher_choice = lambda: False
+    refresh = []
+    p.service.queue_quote_refresh = lambda: refresh.append(p.choice) or True
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    before = list(p.calls)
+    result = agent.invoke(p.service, "elegir_financiado", "Si por favor es financiado")
+    assert refresh == [p.choice]
+    assert "actualizar las opciones del plan en SIIE" in result["text"]
+    assert p.calls == before
+
+
+def test_quote_refresh_reuses_same_job_and_keeps_delivered_evidence(memory, monkeypatch):
+    p = memory
+    flow, job, message = (str(uuid4()) for _ in range(3))
+    proof = {"message": str(uuid4())}
+    outputs = {"ready-r0": {"epoch": 4, "queue": str(uuid4())}}
+    p.values[("sf", flow)] = {"private": {"agent_permission": {"preparation_job": job}}}
+    p.values[("so", job)] = {"revision": 1, "metadata": {"state": "completed"}, "private": {
+        "flow_id": flow, "ready_key": "ready-r0", "outputs": outputs, "proof": proof,
+    }}
+    monkeypatch.setattr(agent.finance, "flow", lambda c, s, identity: p.values[("sf", identity)])
+    monkeypatch.setattr(intake.db, "audit", lambda *args: None)
+    service = agent.AgentFinance(p.settings, {"flow_id": flow, "public": {"auto_issue_on_choice": True}},
+                                 None, None, {"epoch": 4, "incoming": message}, None)
+    service.actor = lambda c: None
+    service.tx = lambda *args: nullcontext(None)
+    assert service.queue_quote_refresh()
+    assert service.queue_quote_refresh()
+    saved = p.values[("so", job)]
+    assert saved["revision"] == 2
+    assert saved["metadata"]["state"] == "pending"
+    assert saved["private"]["quote_refresh"] == {"message": message, "epoch": 4}
+    assert saved["private"]["outputs"] == outputs
+    assert saved["private"]["proof"] == proof
 
 
 def test_leased_work_cannot_advance_after_policy_revocation(memory):
