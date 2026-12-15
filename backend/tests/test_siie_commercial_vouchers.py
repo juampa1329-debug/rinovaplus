@@ -351,7 +351,7 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
     _, records = flow
     monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
     monkeypatch.setattr(agent, "actor", lambda *args: None)
-    monkeypatch.setattr(agent, "owner_matches", lambda *args: True)
+    monkeypatch.setattr(agent, "owner_matches", lambda *args, **kwargs: True)
     monkeypatch.setattr(agent, "transaction", lambda *args, **kw: nullcontext())
     routes["CatalogosInscripcion.aspx"] = lambda _: (
         200,
@@ -696,3 +696,20 @@ def test_official_student_with_other_phone_does_not_confirm_ownership(
     assert not agent.owner_matches(evidence, ENGLISH, environment)
     student["celular"] = "3005550123"
     assert agent.owner_matches(evidence, ENGLISH, environment)
+
+
+def test_document_authorization_applies_only_to_the_pinned_test_registration(monkeypatch, chat_pilot):
+    data, _, config, configure = chat_pilot
+    config["allow_test_document"] = True
+    configure()
+    pilot = siie_chat_test.selected(data)
+    data["siie_chat_test"] = pilot["tag"]
+    evidence = {"existing_match": False, "route_phone": None}
+    monkeypatch.setattr(siie_api, "read", lambda *_: pytest.fail("test pairing must not query a phone"))
+
+    with siie_environment.chat_test(siie_chat_test.require(data)):
+        test_environment = siie_environment.current().document()
+        assert agent.owner_matches(evidence, ENGLISH, test_environment, pilot=pilot)
+        assert not agent.owner_matches(evidence, ENGLISH, test_environment)
+        assert not agent.owner_matches(evidence, {**ENGLISH, "idInscripcion": 800}, test_environment, pilot=pilot)
+    assert not agent.owner_matches(evidence, ENGLISH, siie_environment.current().document(), pilot=pilot)

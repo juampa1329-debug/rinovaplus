@@ -22,6 +22,8 @@ Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada 
 
 Las referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un plazo de hasta 24 horas. Calcula SHA-256 sobre el texto `TIPO:NÚMERO`, con el tipo normalizado por el sistema y el número en mayúsculas. Para cédula de ciudadanía, el tipo es `CC`. El identificador privado del documento ficticio se verifica antes de consultar SIIE. El flujo conserva la verificación del remitente de WhatsApp.
 
+Para un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `"allow_test_document": true`. La autorización queda limitada a la inscripción nativa y al documento ficticio incluidos en la configuración, con la conversación, integración e identidad de WhatsApp verificadas por Rinova. La opción sólo se aplica en SIIE Test y no guarda teléfonos en la inscripción.
+
 ## Ensayo
 
 1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test.

@@ -501,12 +501,18 @@ def owner_evidence(c, settings, data, declaration):
     return {"route_phone": route_phone, "existing_match": matched}
 
 
-def owner_matches(evidence, registration, environment):
+def owner_matches(evidence, registration, environment, *, pilot=None):
     from app.institutional.prospect_import import phone
 
+    route_phone = evidence["route_phone"]
+    if pilot and registration["idInscripcion"] not in pilot["registration_ids"]:
+        return False
+    if (pilot and pilot.get("allow_test_document") is True and siie_environment.chat_test_active()
+            and environment == siie_environment.Environment(siie_environment.TEST_ORIGIN).document()):
+        return True
     if evidence["existing_match"]:
         return True
-    if not evidence["route_phone"]:
+    if not route_phone:
         return False
     try:
         result = siie_api.read(
@@ -516,11 +522,10 @@ def owner_matches(evidence, registration, environment):
         if error.status_code != 404:
             raise HTTPException(502, "siie_commercial_identity_unavailable") from None
         return False
-    student = result["data"]["estudiante"]
-    return (
-        result["environment"] == environment
-        and phone(student.get("celular") or "") == evidence["route_phone"]
-    )
+    if result["environment"] != environment:
+        return False
+    native_phone = result["data"]["estudiante"].get("celular")
+    return phone(native_phone or "") == route_phone
 
 
 def request(c, settings, data, body, grounded):
@@ -635,8 +640,8 @@ def _run(settings, data, intent, guard, pilot):
                 client,
                 intent["declaration"],
                 intent["programs"],
-                lambda registration: (not pilot or registration["idInscripcion"] in pilot["registration_ids"]) and owner_matches(
-                    intent["owner"], registration, environment.document()
+                lambda registration: owner_matches(
+                    intent["owner"], registration, environment.document(), pilot=pilot,
                 ),
             )
             if not verified:

@@ -49,6 +49,7 @@ def selected(data):
         if (expiry.tzinfo is None or not now < expiry <= now + timedelta(hours=24)
                 or not isinstance(ids, list) or not 1 <= len(ids) <= 8
                 or any(type(value) is not int or not 1 <= value <= 2147483647 for value in ids)
+                or type(pilot.get("allow_test_document", False)) is not bool
                 or not re.fullmatch(r"[0-9a-f]{64}", pilot["document_sha256"])):
             return None
         tag = hashlib.sha256(json.dumps([data["conversation"], pilot], sort_keys=True).encode()).hexdigest()
