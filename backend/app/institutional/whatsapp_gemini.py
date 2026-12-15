@@ -159,7 +159,7 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         **({"siie_chat_test_notice": test_notice} if test_notice else {}),
         **(
             {"input_kind": input_kind}
-            if input_kind in {"unsupported", "whatsapp_contact_form", "siie_verified_document", "siie_resume_choice", "siie_commercial_resume"}
+            if input_kind in {"unsupported", "whatsapp_contact_form", "whatsapp_document", "siie_verified_document", "siie_resume_choice", "siie_commercial_resume"}
             else {}
         ),
         **({"finance_resume_notice": finance_notice} if finance_notice else {}),
@@ -718,7 +718,9 @@ class Worker:
                     from app.institutional import siie_commercial_agent
 
                     commercial_intent = siie_commercial_agent.request(c, settings, data, context["Body"], grounded)
-                    if data.get("siie_chat_test") and not commercial_intent:
+                    if data.get("input_kind") == "whatsapp_document" and context["Body"] == "[document]" and not commercial_intent:
+                        reviewed_answer = "Recibí tu archivo. Cuéntame por escrito qué necesitas que revisemos para poder orientarte."
+                    elif data.get("siie_chat_test") and not commercial_intent:
                         reviewed_answer = ("🧪 SIIE Test. No realices pagos. Dime de qué programa necesitas el volante "
                                            "y usa el tipo y número de documento de la inscripción de prueba.")
                     elif commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):

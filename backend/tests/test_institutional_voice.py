@@ -46,8 +46,8 @@ def test_voice_events_reach_gemini_without_enabling_global_paid_voice(channel, p
     assert replyable_message(channel, provider) is expected
 
 
-@pytest.mark.parametrize("kind", ["audio", "sticker"])
-def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypatch, kind):
+@pytest.mark.parametrize("kind,input_kind", [("audio", None), ("sticker", None), ("document", "whatsapp_document")])
+def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypatch, kind, input_kind):
     from app.institutional import channel_events, channel_media, contact_lifecycle, whatsapp_gemini
     linked = {"IdentityId": str(uuid4()), "ConversationId": str(uuid4()), "ContactId": str(uuid4())}
     settings = SimpleNamespace(ticket={"context": [[1, str(uuid4())]], "version": "fixture"})
@@ -62,19 +62,20 @@ def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypa
         def fetchone(self):
             if "SELECT 1 FROM crm_channels2.ExternalMessage" in self.sql:
                 return (1,) if self.saved else None
-            if "SELECT 1 FROM crm.Conversation" in self.sql:
-                return (1,)
+            if "SELECT 1,State FROM crm.Conversation" in self.sql:
+                return (1, "open")
             return None
     monkeypatch.setattr(channel_events, "one", lambda *args: linked)
     # This fixture models a live identity, not the separately tested recycle bin.
     monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *_: None)
     monkeypatch.setattr(channel_media, "register_incoming", lambda *args: steps.append("media"))
-    monkeypatch.setattr(whatsapp_gemini, "schedule", lambda *args: steps.append("gemini"))
+    monkeypatch.setattr(whatsapp_gemini, "schedule", lambda *args, **kwargs: steps.append(kwargs.get("input_kind")))
     event = {"author": "fixture-user", "external": "fixture-message", "text": "[Adjunto]", "provider": {"type": kind, kind: {"id": "media-fixture", "voice": kind == "audio"}, "timestamp": "1795118400"}}
     cursor = Cursor()
+    account = {"IntegrationId": str(uuid4()), "Channel": "whatsapp"}
     for _ in range(2):
-        channel_events.incoming(cursor, settings, {"IntegrationId": str(uuid4()), "Channel": "whatsapp"}, event)
-    assert steps == ["media", "gemini"]
+        channel_events.incoming(cursor, settings, account, event)
+    assert steps == ["media", input_kind]
 
 
 def profile(id="admisiones", **values):

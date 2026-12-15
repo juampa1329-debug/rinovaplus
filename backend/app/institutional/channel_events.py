@@ -57,7 +57,7 @@ def replyable_message(channel, provider):
         # A sticker advances Message.Sequence just like an image. It must also
         # create a new turn, or it invalidates the preceding question's worker
         # without scheduling anything to answer that still-pending question.
-        asset = provider.get(kind) if kind in {"audio", "image", "sticker"} else None
+        asset = provider.get(kind) if kind in {"audio", "image", "sticker", "document"} else None
         return isinstance(asset, dict) and valid_external(asset.get("id")) and not opted_out(asset.get("caption", ""))
     text = (provider.get("message") or {}).get("text")
     if channel not in {"messenger", "instagram"}:
@@ -636,11 +636,11 @@ def incoming(c, settings, item, effect):
         else:
             from app.institutional.siie_chat_test import requested_command
 
+            input_kind = {"unsupported": "unsupported", "document": "whatsapp_document"}.get(kind)
             schedule(c, settings, item, linked, message,
                      **({"test_command": (message_body, observed)} if item["Channel"] == "whatsapp"
                         and kind == "text" and requested_command(message_body) else {}),
-                     **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
-                        and effect["provider"].get("type") == "unsupported" else {}))
+                     **({"input_kind": input_kind} if item["Channel"] == "whatsapp" and input_kind else {}))
     if not retired and settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
         from app.institutional.campaign_runtime import observe_identity
 

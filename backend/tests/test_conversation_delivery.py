@@ -195,7 +195,7 @@ def test_disabled_typing_or_changed_human_control_never_calls_provider(monkeypat
     )
     with pytest.raises(HTTPException, match="human"):
         delivery.typing(
-            {},
+            {"channel": "whatsapp", "configuration": {}},
             "recipient",
             "wamid.incoming",
             before=lambda: (_ for _ in ()).throw(HTTPException(409, "human")),

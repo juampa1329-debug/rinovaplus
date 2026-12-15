@@ -91,8 +91,8 @@ def replan(c, settings, operation, integration, reason):
         context_replans=attempt, context_recovery_root=root,
         recovery_from=db.uid(str(operation)), recovery_reason=reason,
         accepted_continuation_ids=sorted(accepted))
-    if data.get("input_kind") == "unsupported":
-        new_data["input_kind"] = "unsupported"
+    if data.get("input_kind") in {"unsupported", "whatsapp_document"}:
+        new_data["input_kind"] = data["input_kind"]
     c.execute(
         "UPDATE crm_channels2.ProviderOperation SET ResultMetadata=? WHERE InstitutionId=? "
         "AND OperationId=? AND Status='pending'",
