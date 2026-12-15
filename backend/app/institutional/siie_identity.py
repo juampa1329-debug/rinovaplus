@@ -7,6 +7,7 @@ import unicodedata
 TYPES = {
     "CC": "CC", "CEDULA": "CC", "CEDULA DE CIUDADANIA": "CC", "CEDULA DE CIUADADANIA": "CC",
     "TI": "TI", "TARJETA": "TI", "TARJETA DE IDENTIDAD": "TI", "TARJETA IDENTIDAD": "TI",
+    "TARJETA DE INDENTIDAD": "TI", "TARJETA INDENTIDAD": "TI",
     "CE": "CE", "CEDULA DE EXTRANJERIA": "CE",
     "PA": "PASAPORTE", "PASAPORTE": "PASAPORTE", "PPT": "PPT",
     "RC": "RC", "REGISTRO CIVIL": "RC",
@@ -125,7 +126,11 @@ def type_input(body):
 
 def identity_input(body):
     value = text(body)
-    prefix = r"(?:(?:ES |TENGO ))?(?:(?:MI )?(?:NUMERO DE |DOCUMENTO ES |IDENTIFICACION ES ))?(?:LA |MI |UNA )?"
+    prefix = (
+        r"(?:(?:ES |TENGO )|(?:(?:QUE PENA|PERDON|DISCULPA)[, ]+)?"
+        r"(?:FUE CON|USE|LO LLENE CON) )?"
+        r"(?:(?:MI )?(?:NUMERO DE |DOCUMENTO ES |IDENTIFICACION ES ))?(?:LA |MI |UNA )?"
+    )
     found = re.fullmatch(prefix + "(" + LABEL + r")(?:\s+(?:NUMERO|NRO|NO|ES))?\s*[:#]?\s*(" + NUMBER + ")", value)
     if found:
         parsed = number(found[2])
