@@ -94,6 +94,148 @@ def test_test_chat_rejects_real_document_before_contacting_siie(chat_pilot, monk
     assert data["siie_tool_error_code"] == "siie_commercial_test_document_mismatch"
 
 
+def test_catalog_pilot_accepts_new_documents_and_rejects_the_previous_quote(chat_pilot, monkeypatch):
+    data, _, config, configure = chat_pilot
+    config.pop("registration_ids")
+    config.pop("document_sha256")
+    config["search_test_catalog"] = True
+    configure()
+    assert siie_chat_test.selected(data) is None
+    config["allow_test_document"] = True
+    configure()
+    data["siie_chat_test"] = siie_chat_test.selected(data)["tag"]
+    data["epoch"] = 5
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")
+    monkeypatch.delenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", raising=False)
+    monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
+    monkeypatch.setattr(agent.db, "bound_hash", lambda _, value, purpose: json.dumps(value).encode())
+    monkeypatch.setattr(agent, "delivered_parts", lambda *_: True)
+    notes = []
+    monkeypatch.setattr(agent, "recent_declarations", lambda *_: notes)
+
+    def inbound(message, body):
+        notes.insert(0, {"MessageId": message, "Body": body})
+        data["incoming"] = message
+        return agent.request(None, None, data, body, {})
+
+    assert inbound("request", "Quiero mi volante de prueba") == {"document_required": "both"}
+    first = inbound("first", "CC FIXTURE42")
+    quote = {
+        "epoch": 5, "siie_chat_test": data["siie_chat_test"], "response_parts": [{"id": "quote"}],
+        "siie_commercial_quote": {
+            "environment": siie_environment.Environment(siie_environment.TEST_ORIGIN).document(),
+            "test_document": first["test_document"],
+            "choices": [{"registration": ENGLISH, "label": "Inglés", "plan": PLAN}],
+        },
+    }
+    monkeypatch.setattr(agent.db, "one", lambda _, query, *args: (
+        {"ResultMetadata": json.dumps(quote)} if "ProviderOperation" in query
+        else {"CreatedAt": datetime.now(timezone.utc)}
+    ))
+    assert inbound("choice-one", "Plan C1")["choice"]["registration"] == ENGLISH
+    assert inbound("number", "FIXTURE99") == {"document_required": "type"}
+    assert inbound("stale-choice", "Plan C1") == {"quote_required": True}
+    # Complete the second declaration together after the intervening choice.
+    second = inbound("second", "TI FIXTURE99")
+    assert second["declaration"] == {"type": "TI", "number": "FIXTURE99"}
+    assert inbound("old-choice", "Plan C1") == {"quote_required": True}
+    with pytest.raises(HTTPException, match="siie_commercial_test_document_mismatch"):
+        agent.require_document_binding(None, None, data, first["test_document"])
+    agent.require_document_binding(None, None, data, second["test_document"])
+
+
+def test_commercial_test_catalog_discovers_existing_programs_without_matching_a_phone(monkeypatch, chat_pilot):
+    data, declaration, config, configure = chat_pilot
+    config.update(allow_test_document=True, search_test_catalog=True)
+    configure()
+    pilot = siie_chat_test.selected(data)
+    calls = []
+
+    def handle(request):
+        assert request.headers["X-API-Key"] == "test-fixture-credential-not-a-key"
+        assert request.url.path.startswith("/SIIEWebPlusTest/")
+        if request.method == "GET":
+            return httpx.Response(200, json={"data": {
+                "tiposDocumento": [{"nombre": "CC", "valor": 1}], "idPeriodo": 129,
+                "ofertas": [
+                    {"nombre": "Inglés", "valor": 111, "jornada": "DIURNA"},
+                    {"nombre": "Turismo", "valor": 112},
+                    {"nombre": "PRE ICFES G1", "valor": 113},
+                    {"nombre": "Cocina", "valor": 114},
+                    {"nombre": "Turismo", "valor": 112},
+                ],
+            }})
+        sent = json.loads(request.content)
+        assert sent["documento"] == declaration["number"]
+        offer = sent["idOferta"]
+        calls.append(offer)
+        matches = {111: ENGLISH, 112: TOURISM}
+        return httpx.Response(200, json={"data": matches[offer]}) if offer in matches else httpx.Response(404)
+
+    monkeypatch.setattr(siie_api, "read", lambda *_: pytest.fail("unexpected phone query"))
+    with siie_environment.chat_test(pilot):
+        env = siie_environment.current()
+        client = CommercialClient(env, transport=httpx.MockTransport(handle))
+        verified, unresolved = agent.registered_test_programs(
+            client, declaration, lambda registration: agent.owner_matches(
+                {"route_phone": None, "existing_match": False}, registration, env.document(), pilot=pilot,
+            ),
+        )
+    assert calls == [111, 112, 114]
+    assert verified == [(ENGLISH, "Inglés · DIURNA"), (TOURISM, "Turismo")]
+    assert not unresolved
+
+
+def test_native_commands_switch_only_the_allowlisted_route_and_fence_pending_jobs(chat_pilot, monkeypatch):
+    static_data, _, config, configure = chat_pilot
+    data = {key: static_data[key] for key in ("conversation", "integration", "identity")}
+    config.update(allow_test_document=True, search_test_catalog=True, chat_commands=True)
+    config.pop("expires_at")
+    configure()
+    records = {}
+
+    def get(_, __, kind, conversation):
+        return records.get((kind, conversation))
+
+    def put(_, __, kind, conversation, metadata, private, previous):
+        assert previous == get(None, None, kind, conversation)
+        records[kind, conversation] = {"metadata": metadata, "private": private, "revision": 1}
+
+    monkeypatch.setattr(siie_chat_test.siie_records, "get", get)
+    monkeypatch.setattr(siie_chat_test.siie_records, "put", put)
+    monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")
+    monkeypatch.delenv("SIIE_COMMERCIAL_VOUCHER_PILOT_CHAT", raising=False)
+    cursor = object()
+    stamp = datetime.now(timezone.utc).replace(tzinfo=None)
+
+    def command(text, message, *, route=data, observed=stamp):
+        return siie_chat_test.receive_command(cursor, None, route, text, observed, message)
+
+    assert siie_chat_test.require(data, cursor) is None
+    assert command("activar modo test", "wrong", route={**data, "identity": str(uuid4())}) is None
+    assert command("activar modo test", "old", observed=stamp - timedelta(minutes=6)) is None
+    assert command("ayer dije activa modo test", "quote") is None
+    assert not records
+    assert command("Activar modo Test", "start") == "test"
+    active = {**data, "siie_chat_test": "start", "siie_chat_test_generation": "start"}
+    assert siie_chat_test.require(active, cursor)["search_test_catalog"]
+    with pytest.raises(HTTPException, match="siie_commercial_test_route_changed"):
+        siie_chat_test.require(data, cursor)
+    assert command("test finalizado", "stop") == "production"
+    production = {**data, "siie_chat_test_generation": "stop"}
+    assert siie_chat_test.require(production, cursor) is None
+    with pytest.raises(HTTPException, match="siie_commercial_test_route_changed"):
+        siie_chat_test.require(active, cursor)
+    assert command("activar modo test", "late", observed=stamp - timedelta(seconds=1)) is None
+    assert command("activar modo test", "second") == "test"
+    with pytest.raises(HTTPException, match="siie_commercial_test_route_changed"):
+        siie_chat_test.require(production, cursor)
+    session = records["tc", data["conversation"]]["private"]
+    session["expires_at"] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+    assert siie_chat_test.require({**data, "siie_chat_test_generation": "second"}, cursor) is None
+    assert siie_chat_test.require({**data, "conversation": str(uuid4())}, cursor) is None
+
+
 @pytest.fixture
 def source(monkeypatch):
     monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWebPlusTest/")

@@ -24,7 +24,27 @@ Las referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficti
 
 Para un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `"allow_test_document": true`. La autorización queda limitada a la inscripción nativa y al documento ficticio incluidos en la configuración, con la conversación, integración e identidad de WhatsApp verificadas por Rinova. La opción sólo se aplica en SIIE Test y no guarda teléfonos en la inscripción.
 
-## Ensayo
+## Activación desde WhatsApp
+
+El administrador habilita una sola vez los comandos para el hilo autorizado. Agrega a `SIIE_COMMERCIAL_TEST_CHATS` una entrada con estos campos y redespliega el backend. Conserva las demás entradas existentes.
+
+```json
+{
+  "<conversation-uuid>": {
+    "integration": "<integration-uuid>",
+    "identity": "<identity-uuid>",
+    "allow_test_document": true,
+    "search_test_catalog": true,
+    "chat_commands": true
+  }
+}
+```
+
+Para probar desde el 44, deja ese hilo abierto en modo IA en el Inbox. Envía **Activar modo Test** desde el WhatsApp del 44 a la línea institucional. Espera el mensaje **🧪 Modo Test activo** y luego envía el tipo y número usados en el formulario de SIIE Test. Rinova consulta las ofertas comerciales vigentes de Test. La misma cédula puede devolver varios programas, cada uno con sus propios planes. Cada nuevo documento invalida los códigos del documento anterior. Esta entrada admite ensayos con inscripciones de Test sin lista precargada.
+
+Envía **Salir de modo Test** o **Test finalizado** para volver a Producción. La sesión también termina automáticamente a las dos horas. Las operaciones pendientes conservan el entorno y la generación con la que se encolaron. Cambiar de modo invalida una operación pendiente anterior. Quita la entrada y redespliega para retirar el permiso de usar los comandos.
+
+## Ensayo con una autorización fija
 
 1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test.
 2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test.

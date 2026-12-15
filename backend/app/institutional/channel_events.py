@@ -634,7 +634,11 @@ def incoming(c, settings, item, effect):
         if form:
             schedule(c, settings, item, linked, message, input_kind="whatsapp_contact_form")
         else:
+            from app.institutional.siie_chat_test import requested_command
+
             schedule(c, settings, item, linked, message,
+                     **({"test_command": (message_body, observed)} if item["Channel"] == "whatsapp"
+                        and kind == "text" and requested_command(message_body) else {}),
                      **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
                         and effect["provider"].get("type") == "unsupported" else {}))
     if not retired and settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
