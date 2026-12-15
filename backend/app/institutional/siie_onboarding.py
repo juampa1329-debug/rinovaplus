@@ -577,7 +577,8 @@ def document_voucher_context(history, environment):
     return False
 
 
-def start_document_job(c, settings, sender, environment, saved, *, required_message=None, offers=None):
+def start_document_job(c, settings, sender, environment, saved, *, required_message=None, offers=None,
+                       reviewed_by=None):
     from app.institutional.siie_agent import granted_flows, next_voucher_request, pdf_request
 
     if granted_flows(c, settings, sender["conversationId"]):
@@ -611,7 +612,10 @@ def start_document_job(c, settings, sender, environment, saved, *, required_mess
     )), None)
     identity = stable("document-voucher", db.institution(settings), environment["fingerprint"],
                       sender["conversationId"], number_message, type_message or "")
-    if records.get(c, settings, "so", identity):
+    existing = records.get(c, settings, "so", identity)
+    if existing:
+        if reviewed_by and offers:
+            return reopen_document_job(c, settings, identity, existing, sender, environment, saved, offers)
         return False
     records.put(c, settings, "so", identity, {
         "state": "pending", "environment_fingerprint": environment["fingerprint"],
@@ -625,6 +629,108 @@ def start_document_job(c, settings, sender, environment, saved, *, required_mess
         **({"lookup_offers": offers} if offers else {}),
     })
     return True
+
+
+def financed_terms(body):
+    match = re.search(
+        r"\bFINANCIADO:\s*TOTAL DE ([\d.]+) PESOS, INICIANDO CON UN ABONO DE ([\d.]+)"
+        r" PESOS Y (\d|UNA|DOS|TRES|CUATRO) CUOTAS DE ([\d.]+) PESOS"
+        r" \(LA SIGUIENTE CUOTA QUEDA PARA EL (\d{1,2}) DE ([A-Z]+) DE (20\d{2})\)",
+        normalized(body).replace("*", ""),
+    )
+    if not match:
+        return None
+    total, initial, count, installment, day, month, year = match.groups()
+    months = "ENERO FEBRERO MARZO ABRIL MAYO JUNIO JULIO AGOSTO SEPTIEMBRE OCTUBRE NOVIEMBRE DICIEMBRE".split()
+    count = {"UNA": 1, "DOS": 2, "TRES": 3, "CUATRO": 4}.get(count, count)
+    try:
+        due = datetime(int(year), months.index(month) + 1, int(day)).date().isoformat()
+        amounts = [int(initial.replace(".", ""))] + [int(installment.replace(".", ""))] * int(count)
+        if min(amounts) > 0 and sum(amounts) == int(total.replace(".", "")):
+            return {"amounts": amounts, "next_due": due}
+    except ValueError:
+        pass
+    return None
+
+
+def reopen_document_job(c, settings, identity, value, sender, environment, policy_value, offers):
+    from app.institutional.siie_agent import explicit_mode, pdf_request
+
+    metadata, previous = value["metadata"], value["private"]
+    notice = previous.get("outputs", {}).get("review")
+    if (metadata.get("state") != "review_required" or metadata.get("code") != "siie_preparation_internal_error"
+            or previous.get("flow_id") or not previous.get("application_access") or not previous.get("initial_vouchers")
+            or previous.get("sender") != sender or previous.get("environment") != environment
+            or previous.get("policy_revision") != policy_value["revision"]
+            or not notice or not proof_valid(c, settings, previous)):
+        return False
+    _, control, incoming = chat(c, settings, sender)
+    if incoming["Sequence"] != notice["anchor"] or control["Epoch"] != notice["epoch"]:
+        return False
+    rows = db.rows(
+        c, "SELECT TOP(30) m.MessageId,m.Body,m.Sequence,m.Direction,r.ActorKind,j.State "
+           "FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
+           "AND r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
+           "LEFT JOIN crm_channels2.SendJob j ON j.QueueId=r.QueueId AND j.InstitutionId=r.InstitutionId "
+           "AND j.IntegrationId=r.IntegrationId AND j.IdentityId=r.IdentityId "
+           "WHERE m.ConversationId=? AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+           "ORDER BY m.Sequence DESC",
+        db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
+    )
+    if (not rows or db.uid(str(rows[0]["MessageId"])) != notice["message"]
+            or rows[0]["State"] not in ACCEPTED):
+        return False
+    authentic = {db.uid(str(row["MessageId"])) for row in recent_declarations(c, settings, sender)}
+    choices = [row for row in rows[1:] if db.uid(str(row["MessageId"])) in authentic
+               and explicit_mode(row["Body"], "FINANCIADO")]
+    if len(choices) != 1:
+        return False
+    choice = choices[0]
+    declaration = previous["declaration"]
+    for row in rows[1:]:
+        if row["Sequence"] <= choice["Sequence"]:
+            break
+        body = row["Body"]
+        if row["Direction"] == "outgoing" and row["ActorKind"] != "human":
+            continue
+        if db.uid(str(row["MessageId"])) not in authentic:
+            return False
+        if (identity_input(body) == declaration or type_input(body) == declaration["type"]
+                or document_input(body) == declaration["number"] and not identity_input(body)
+                or pdf_request(body) or re.fullmatch(
+                    r"(?:OK|LISTO|GRACIAS)[.! ]*|(?:POR EL MOMENTO )?QUEDO ATENT[AO] AL VOLANTE"
+                    r"(?: PARA (?:MAS TARDAR )?MANANA HACER EL PA(?:G|H)O)?[.! ]*",
+                    normalized(body).strip(),
+                )):
+            continue
+        return False
+    terms = next((terms for row in rows if row["Sequence"] < choice["Sequence"]
+                  and row["Direction"] == "outgoing" and row["ActorKind"] == "bot" and row["State"] in ACCEPTED
+                  and (terms := financed_terms(row["Body"]))), None)
+    if not terms:
+        return False
+    records.put(c, settings, "so", identity, {
+        **{k: v for k, v in metadata.items() if k not in {"lease", "code"}}, "state": "pending",
+    }, {
+        **previous, "attempts": 0, "lookup_offers": offers,
+        "reviewed_choice": {
+            **terms, "message": db.uid(str(choice["MessageId"])),
+            "anchor": db.uid(str(incoming["MessageId"])), "notice": notice["message"], "epoch": control["Epoch"],
+        },
+    }, value)
+    return True
+
+
+def reviewed_financed_plan(work, reviewed):
+    options = [option for option in work.get("plans", {}).get("options", []) if option["mode"] == "FINANCIADO"]
+    if len(options) == 1:
+        option = options[0]
+        schedule = sorted(option["installments"], key=lambda installment: installment["dueDate"])
+        if ([installment["amountCop"] for installment in schedule] == reviewed["amounts"]
+                and len(schedule) > 1 and schedule[1]["dueDate"] == reviewed["next_due"]
+                and finance.scoped_installment(option, None) == schedule[0]):
+            return option
+    raise HTTPException(409, "siie_case_plan_mismatch")
 
 
 def recover_pending_proof(c, settings, private):
@@ -805,9 +911,16 @@ class PreparationFinance(finance.Finance):
 
     def actor(self, c):
         value = self.worker.active(c)
-        if not proof_valid(c, self.settings, value["private"]):
+        private = value["private"]
+        if not proof_valid(c, self.settings, private):
             raise HTTPException(409, "siie_automation_identity_required")
-        chat(c, self.settings, value["private"]["sender"])
+        _, control, incoming = chat(c, self.settings, private["sender"])
+        if reviewed := private.get("reviewed_choice"):
+            latest = db.one(c, "SELECT TOP(1) MessageId FROM crm.Message WHERE ConversationId=? ORDER BY Sequence DESC",
+                            private["sender"]["conversationId"])
+            if (control["Epoch"] != reviewed["epoch"] or db.uid(str(incoming["MessageId"])) != reviewed["anchor"]
+                    or not latest or db.uid(str(latest["MessageId"])) != reviewed["notice"]):
+                raise HTTPException(409, "siie_automation_history_changed")
         return {"UserId": None}
 
     def request(self, kind, values, environment, **kwargs):
@@ -1145,10 +1258,33 @@ class Worker:
 
     def offer_plans(self, service, work, private, document_number):
         sender = private["sender"]
+        reviewed = private.get("reviewed_choice")
+        if reviewed and work.get("pending"):
+            outcome = service.reconcile(work["id"])
+            if outcome["state"] != "confirmed":
+                raise HTTPException(409, "siie_finance_pending_reconciliation")
+            work = service.read(work["id"])
         native_assignment = (service.confirmed_assignment(work["id"]) if
                              finance.source.document_identity_enabled(private["environment"]) else None)
         if not work.get("assignment") and native_assignment is None:
             work = service.query(work["id"], "plans")
+        if reviewed:
+            if native_assignment is not None and not work.get("assignment"):
+                raise HTTPException(409, "siie_automation_delivery_review")
+            option = reviewed_financed_plan(work, reviewed)
+            if native_assignment is None:
+                outcome = service.command(work["id"], "assign", finance.Command(
+                    operation_id=stable(self.identity, "reviewed-assignment", reviewed["message"]),
+                    revision=work["revision"], reviewed=True, mode="FINANCIADO", plan_id=option["planId"],
+                    quote_revision_id=option["quoteRevisionId"], choice_message_id=reviewed["message"],
+                ))
+                if outcome["state"] != "confirmed":
+                    raise HTTPException(409, "siie_finance_pending_reconciliation" if outcome["state"] == "uncertain"
+                                        else outcome["code"])
+                work = service.read(work["id"])
+                native_assignment = service.confirmed_assignment(work["id"])
+            if not native_assignment or work["assignment"]["plan"]["mode"] != "FINANCIADO":
+                raise HTTPException(409, "siie_case_plan_mismatch")
         if approval := private.get("case_review"):
             options = [v for v in work.get("plans", {}).get("options", []) if v["mode"] == "FINANCIADO"]
             if work.get("assignment") or len(options) != 1:
@@ -1164,21 +1300,26 @@ class Worker:
             grant = {"enabled": True, "sender": sender, "environment": private["environment"],
                      "preparation_policy": current["private"].get("policy_revision"),
                      "preparation_job": self.identity, "flow_id": work["id"], "auto_issue_on_choice": True}
+            if reviewed:
+                grant["reviewed_abono_request"] = reviewed["anchor"]
             records.put(c, self.settings, "sf", work["id"],
                         {**value["metadata"], "automation_enabled": True, "automation_conversation": sender["conversationId"]},
                         {**value["private"], "agent_permission": grant,
                          **({"provider_assignment_id": native_assignment} if native_assignment is not None else {})}, value)
             db.audit(c, self.settings, None, "siie.automation.ready", self.identity)
-            if private.get("application_access") and private.get("voucher_request") and native_assignment:
+            if private.get("application_access") and (private.get("voucher_request") or reviewed) and native_assignment:
                 from app.institutional.whatsapp_gemini import schedule
 
                 item, _, incoming = chat(c, self.settings, sender)
                 message = db.uid(str(incoming["MessageId"]))
                 proof = current["private"]["proof"]
-                if message in {proof["message"], proof.get("type_message"), private["voucher_request"]}:
+                if message in {proof["message"], proof.get("type_message"), private.get("voucher_request")}:
+                    if reviewed:
+                        service.actor(c)
                     schedule(c, self.settings, item,
                              {"IdentityId": sender["identity_id"], "ConversationId": sender["conversationId"]},
-                             message, operation_id=stable(self.identity, "send-voucher"), input_kind="siie_verified_document")
+                             message, operation_id=stable(self.identity, "send-voucher"), input_kind="siie_verified_document",
+                             **({"finance_notice": reviewed["notice"]} if reviewed else {}))
                     self.save(c, "completed")
                     return
         body = "✅ Tu inscripción de PRE-ICFES está verificada."
@@ -1628,7 +1769,8 @@ def install(app, settings):
                 raise HTTPException(409, "siie_automation_policy_disabled")
             sender = finance.sender(c, settings, db.uid(body.conversation_id))
             chat(c, settings, sender)
-            if not start_document_job(c, settings, sender, environment, saved, offers=[[body.id_oferta, body.id_periodo]]):
+            if not start_document_job(c, settings, sender, environment, saved,
+                                      offers=[[body.id_oferta, body.id_periodo]], reviewed_by=actor["UserId"]):
                 raise HTTPException(409, "siie_automation_delivery_review")
             db.audit(c, settings, actor["UserId"], "siie.automation.document_resumed", sender["conversationId"])
         return {"queued": True}

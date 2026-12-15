@@ -32,7 +32,8 @@ def lookup(service, environment, declaration, *, offers=None):
                 for options in catalogue_pages("offers", query, environment):
                     for value in options["items"]:
                         if value.get("active") is True:
-                            offers.add((source.positive(value["source_offer_id"]), source.positive(value["period_id"])))
+                            offers.add((int(siie_api.positive(value["source_offer_id"])),
+                                        int(siie_api.positive(value["period_id"]))))
     if not 1 <= len(offers) <= 8:
         raise HTTPException(409, "siie_finance_configuration_required")
     evidence = {"tipoId": source.document_type_id(environment, declaration["type"]), "documento": declaration["number"]}

@@ -231,6 +231,77 @@ def test_application_document_recovery_works_without_receipt_or_form_phone(recov
     assert not intake.proof_valid(None, p.settings, job)
 
 
+def test_preicfes_catalogue_uses_decimal_string_ids_for_document_lookup(monkeypatch):
+    from app.institutional import siie_document_voucher as direct
+
+    pages = {"programs": [{"name": "PRE-ICFES", "program_id": 5}],
+             "offers": [{"active": True, "source_offer_id": "1232", "period_id": "129"}]}
+    monkeypatch.setattr(direct, "catalogue_pages", lambda route, *_: [{"items": pages[route]}])
+    monkeypatch.setattr(direct.source, "document_type_id", lambda *_: 2)
+    registration = {"idInscripcion": 10, "idEstudiante": 11, "idOferta": 1232,
+                    "idPeriodo": 129, "documento": "FIXTURE123", "programa": "PRE-ICFES G1",
+                    "programName": "PRE-ICFES G1"}
+
+    def request(kind, values, _environment):
+        if kind == "document_lookup":
+            assert values == {"idOferta": 1232, "idPeriodo": 129, "tipoId": 2, "documento": "FIXTURE123"}
+        return {"data": registration}
+
+    ids, verified = direct.lookup(SimpleNamespace(request=request), {}, {"type": "TI", "number": "FIXTURE123"})
+    assert ids["idOferta"] == 1232 and verified is registration
+
+
+@pytest.mark.parametrize("changed", [None, "amount", "due", "new_preference", "different_document", "not_delivered"])
+def test_reviewed_document_can_resume_a_financed_choice_after_internal_failure(recovery_case, monkeypatch, changed):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    policy = p.values[("sp", intake.policy_id(p.environment))]
+    policy["private"]["initial_vouchers"] = True
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *_: bytes(32))
+    latest = {**p.incoming, "Body": "TI FIXTURE123", "Sequence": 5}
+    choice = {"MessageId": str(uuid4()), "Body": "Financiado", "Sequence": 3}
+    later = {"MessageId": str(uuid4()), "Body": "Por el momento quedo atenta al volante para más tardar mañana hacer el pago", "Sequence": 4}
+    if changed == "new_preference":
+        later["Body"] = "Ahora prefiero contado"
+    elif changed == "different_document":
+        later["Body"] = "TI FIXTURE456"
+    messages = [latest, later, choice]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: messages)
+    monkeypatch.setattr(intake, "chat", lambda *_: ({}, {"Epoch": 1}, latest))
+    assert intake.start_document_job(None, p.settings, p.sender, p.environment, policy, offers=[[10, 11]])
+    identity, job = next((ref, value) for (kind, ref), value in p.values.items() if kind == "so")
+    notice = str(uuid4())
+    job["metadata"].update(state="review_required", code="siie_preparation_internal_error")
+    job["private"]["outputs"] = {"review": {"message": notice, "epoch": 1, "anchor": 5}}
+    timeline = [
+        {"MessageId": notice, "Sequence": 6, "Direction": "outgoing", "ActorKind": "bot",
+         "State": "failed" if changed == "not_delivered" else "read"},
+        *[{**msg, "Direction": "incoming", "ActorKind": "external"} for msg in messages],
+        {"MessageId": str(uuid4()), "Sequence": 2, "Direction": "outgoing", "ActorKind": "bot",
+         "State": "delivered", "Body": "• **Financiado:** total de 880.000 pesos, iniciando con un abono de "
+         "220.000 pesos y tres cuotas de 220.000 pesos (la siguiente cuota queda para el 10 de febrero de 2027)."},
+    ]
+    monkeypatch.setattr(intake.db, "rows", lambda *_: timeline)
+    resumed = intake.reopen_document_job(None, p.settings, identity, job, p.sender, p.environment, policy, [[10, 11]])
+    assert resumed is (changed in {None, "amount", "due"})
+    if not resumed:
+        return
+    private = p.values[("so", identity)]["private"]
+    assert private["reviewed_choice"]["message"] == choice["MessageId"]
+    assert private["proof"]["message"] == latest["MessageId"]
+    schedule = [{"concept": "ABONO INICIAL", "amountCop": 220000, "dueDate": "2026-12-15", "installmentId": 1}]
+    schedule += [{"concept": "CUOTA", "amountCop": 220000, "dueDate": f"2027-0{n}-10", "installmentId": n}
+                 for n in (2, 3, 4)]
+    option = {"mode": "FINANCIADO", "installments": schedule}
+    work = {"plans": {"options": [option]}}
+    if changed in {"amount", "due"}:
+        schedule[1].update({"amountCop": 240000} if changed == "amount" else {"dueDate": "2027-02-15"})
+        with pytest.raises(HTTPException, match="siie_case_plan_mismatch"):
+            intake.reviewed_financed_plan(work, private["reviewed_choice"])
+    else:
+        assert intake.reviewed_financed_plan(work, private["reviewed_choice"]) == option
+
+
 @pytest.mark.parametrize("receipt", ["delivered", "cancelled"])
 def test_split_preicfes_form_and_document_prompt_scope_the_lookup(recovery_case, monkeypatch, receipt):
     p = recovery_case

@@ -574,6 +574,10 @@ class Finance:
             return None
         request = {**payload(private), "assignmentId": assignment_id}
         selected = self.request("pending_order", request, private["environment"])["data"]
+        if private.get("agent_permission", {}).get("reviewed_abono_request") == message:
+            initial = initial_installment(private.get("assignment", {}).get("plan", {}))
+            if not initial or selected["installmentId"] != initial["installmentId"]:
+                raise HTTPException(409, "siie_case_plan_mismatch")
         existing = selected["state"] in {"issued", "expired"}
         selection = {key: selected[key] for key in ("assignmentId", "installmentId", "state")}
         selection["source_message_id"] = message

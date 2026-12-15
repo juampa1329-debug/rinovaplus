@@ -228,7 +228,7 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         [reply] if reply else []
     )
     reply_ids += [identity for attempt in data.get("cancelled_generations", []) for identity in attempt.get("reply_ids", [])]
-    if data.get("input_kind") in {"siie_resume_choice", "siie_commercial_resume"} and data.get("finance_resume_notice"):
+    if data.get("input_kind") in {"siie_resume_choice", "siie_commercial_resume", "siie_verified_document"} and data.get("finance_resume_notice"):
         reply_ids.append(data["finance_resume_notice"])
     if handoff_notice:
         reply_ids = [handoff_notice]
