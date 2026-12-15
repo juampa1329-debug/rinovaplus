@@ -758,7 +758,7 @@ def test_voucher_quote_compares_the_current_program_card_with_the_siie_offer(mon
     assert "Plan vencido" not in answer
     assert len(options) == (3 if all_in_siie else 1)
     assert ("Ficha del programa" in answer) is not all_in_siie
-    assert ("requieren habilitación en SIIE" in answer) is not all_in_siie
+    assert ("hace falta confirmar el plan correspondiente en SIIE" in answer) is not all_in_siie
     assert ("Opción 2 ·" in answer) is all_in_siie
     parts = reply_delivery.plan(answer, {}, "whatsapp")
     assert any("Opción 1*" in part["text"] for part in parts)
@@ -766,9 +766,67 @@ def test_voucher_quote_compares_the_current_program_card_with_the_siie_offer(mon
     monkeypatch.setattr(agent, "accepted_quote", lambda _c, _s, _d, index: options[index - 1] if index else options)
     assert agent.quote_selection(None, None, {}, "financiado") == {"choice_unclear": True}
     assert agent.quote_selection(None, None, {}, "Opción 1")["choice"]["plan"]["idPlan"] == 749
+    assert agent.quote_selection(None, None, {}, "Elijo el Plan A1")["choice"] == options[0]
+    assert options[0]["crm_plan"] == {"program_id": 26, "external_id": "Plan A1", "name": "Plan A1"}
+    assert "Opción 1 · " + label + "*\nPlan A1" in answer
+    assert options[0]["plan"] == native[0]
     if not all_in_siie:
         for reply in ("de contado", "Plan A2"):
             assert agent.quote_selection(None, None, {}, reply) == {"choice_unavailable": True}
+    else:
+        assert agent.quote_selection(None, None, {}, "Plan A2")["choice"]["plan"]["idPlan"] == 750
+        assert agent.quote_selection(None, None, {}, "de contado")["choice"]["plan"]["idPlan"] == 751
+
+
+@pytest.mark.parametrize("case", ["same_total", "changed_date", "two_ids", "two_cards", "incomplete_card"])
+def test_card_plan_matching_requires_unique_compatible_financial_terms(case):
+    rows = [{"concepto": "Abono", "valor": 100000, "fechaPago": "2026-12-17"},
+            {"concepto": "Cuota", "valor": 400000, "fechaPago": "2027-03-08"}]
+    native_plan = {"idPlan": 17, "nombre": "Financiado", "detalles": rows}
+    local = {"mode": "financiado", "name": "Plan A1", "external_id": "A1", "total": 500000,
+             "schedule": ((100000, "2026-12-17"), (400000, "2027-03-08"))}
+    options, choices = [local], [{"plan": native_plan}]
+    if case == "same_total":
+        rows[0]["valor"], rows[1]["valor"] = 200000, 300000
+    elif case == "changed_date":
+        rows[1]["fechaPago"] = "2027-04-08"
+    elif case == "two_ids":
+        choices.append({"plan": {**native_plan, "idPlan": 18}})
+    elif case == "two_cards":
+        options.append({**local, "name": "Plan A2", "external_id": "A2"})
+    else:
+        local["schedule"] = ((None, "2026-12-17"), (400000, "2027-03-08"))
+    assert agent.match_card_options(26, options, choices) == options
+    assert all("crm_plan" not in choice for choice in choices)
+
+
+@pytest.mark.parametrize("change", ["name", "id", "schedule"])
+def test_assignment_rechecks_the_siie_plan_id_and_terms_without_relying_on_its_label(source, flow, change):
+    _, calls, routes = source
+    workflow, records = flow
+    live = {**PLAN, "nombre": "Nombre cambiado en SIIE"}
+    if change == "id":
+        live["idPlan"] += 1
+    elif change == "schedule":
+        live["detalles"] = [{**PLAN["detalles"][0], "valor": 420000}, *PLAN["detalles"][1:]]
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [live]})
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (
+        201, {"planes": [{**live, "idPlanEstudiante": 901}]},
+    )
+    routes["Commercial/GenerarVolante.aspx"] = lambda sent: (
+        201, {"idVolante": 1001, "idDetallePlanEst": 701, "pdfUrl": "Commercial/VolantePdf.aspx"},
+    )
+    if change == "name":
+        receipt, _ = workflow.issue(ENGLISH, PLAN)
+        assert receipt["idVolante"] == 1001
+        assert calls[1][2]["plan"] == {"idPlan": 15, "detalles": PLAN["detalles"]}
+        workflow.issue(ENGLISH, live)
+        assert len(calls) == 3
+    else:
+        with pytest.raises(HTTPException, match="siie_commercial_quote_changed"):
+            workflow.issue(ENGLISH, PLAN)
+        assert [method for method, _, _ in calls] == ["GET"]
+        assert not records
 
 
 def test_refresh_uses_only_the_document_sent_after_test_activation(monkeypatch):

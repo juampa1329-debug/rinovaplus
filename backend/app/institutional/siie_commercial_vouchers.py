@@ -25,6 +25,10 @@ def enrollment_slice(registration):
     return {key: positive(registration[key]) for key in IDS}
 
 
+def same_plan_terms(left, right):
+    return all(left[key] == right[key] for key in ("idPlan", "detalles"))
+
+
 class VoucherFlow:
     def __init__(self, settings, client, actor, guard):
         self.settings = settings
@@ -52,7 +56,7 @@ class VoucherFlow:
                 if record
                 else {"registration": enrollment_slice(registration)}
             )
-            if data.get("plan") and data["plan"] != plan:
+            if data.get("plan") and not same_plan_terms(data["plan"], plan):
                 raise HTTPException(409, "siie_commercial_plan_review")
             if assignment is not None and data.get("assignment") != assignment:
                 raise HTTPException(409, "siie_commercial_assignment_review")
@@ -105,7 +109,7 @@ class VoucherFlow:
             self.actor(cursor)
             record = self._state(cursor, identity, registration)
             stored = record["private"] if record else {}
-        if stored.get("plan") and stored["plan"] != confirmed_plan:
+        if stored.get("plan") and not same_plan_terms(stored["plan"], confirmed_plan):
             raise HTTPException(409, "siie_commercial_plan_review")
         if stored.get("pending"):
             raise HTTPException(409, "siie_commercial_operation_needs_reconciliation")
@@ -114,7 +118,7 @@ class VoucherFlow:
             raise HTTPException(409, "siie_commercial_assignment_review")
         voucher = stored.get("voucher")
         if not voucher and not assignment:
-            if confirmed_plan not in self.client.plans(registration):
+            if not any(same_plan_terms(current, confirmed_plan) for current in self.client.plans(registration)):
                 raise HTTPException(409, "siie_commercial_quote_changed")
             assignment = self._operation(
                 identity, registration, confirmed_plan, "assignment",

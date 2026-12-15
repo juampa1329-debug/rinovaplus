@@ -184,7 +184,7 @@ def program_title(value):
 
 
 def program_financial_references(settings, data, verified, choices):
-    """Read the current CRM card for each verified offer; it cannot authorize issuance."""
+    """Match the current CRM card to the live SIIE catalogue of each verified enrollment."""
     if not verified:
         return []
     with transaction(settings, anonymous=True) as c:
@@ -200,61 +200,90 @@ def program_financial_references(settings, data, verified, choices):
                        )]
             if len(matches) != 1:
                 continue
-            facts = agent_facts(read_profile(c, settings, matches[0]["program_id"]))
+            program_id = matches[0]["program_id"]
+            facts = agent_facts(read_profile(c, settings, program_id))
             if facts.get("siie_period_id") and str(facts["siie_period_id"]) != str(registration["idPeriodo"]):
                 continue
-            native = [option["plan"] for option in choices
+            if facts.get("siie_offer_id") and not re.fullmatch(
+                str(registration["idOferta"]) + r"(?:-n[1-9]\d*)?", str(facts["siie_offer_id"])
+            ):
+                continue
+            native = [option for option in choices
                       if option["registration"] == registration and not option.get("assigned")]
-            lines, financing = reference_prices(facts, native)
-            if lines:
-                references.append((label, lines))
-            if financing:
-                for option in choices:
-                    if (option["registration"] == registration and not option.get("assigned")
-                            and quoted_mode(option["plan"]) == "financiado"):
+            local = card_payment_options(facts)
+            unlinked = match_card_options(program_id, local, native)
+            if unlinked:
+                references.append((label, reference_prices(unlinked)))
+            if any(option["mode"] == "financiado" for option in unlinked):
+                for option in native:
+                    if quoted_mode(option["plan"]) == "financiado":
                         option["number_required"] = True
     return references
 
 
-def reference_prices(facts, native):
-    from app.institutional.siie_agent import payment_amount, payment_date
-
-    lines = []
+def card_payment_options(facts):
+    options = []
     cash = facts.get("full_cost_cash_cop")
     concept = facts.get("price_concept", "")
     if cash is None and ("contado" in normalized(concept).split() or facts.get("payment_mode") == "cash"):
         cash = facts.get("price_cop")
-    if type(cash) is int and cash > 0 and not any(
-        quoted_mode(plan) == "contado" and [row["valor"] for row in plan["detalles"]] == [cash] for plan in native
-    ):
-        lines.append(f"• {concept or 'Contado'}: {payment_amount(cash)}" + (
-            f" · vigencia hasta el {payment_date(facts['price_valid_until'])}" if facts.get("price_valid_until") else ""
-        ))
-    financing = False
-    schedules = {
-        tuple((row["valor"], row["fechaPago"]) for row in plan["detalles"])
-        for plan in native if quoted_mode(plan) == "financiado"
-    }
+    if type(cash) is int and cash > 0:
+        options.append({"mode": "contado", "name": concept or "Contado", "external_id": None,
+                        "total": cash, "schedule": ((cash, None),), "valid_until": facts.get("price_valid_until")})
     for plan in facts.get("financial_plans", []):
         initial, total = plan.get("initial_payment_cop"), plan.get("total_cost_cop")
-        installments = plan.get("installments", [])
         schedule = ((initial, plan.get("initial_payment_due_date")), *(
-            (row.get("amount_cop"), row.get("due_date")) for row in installments
+            (row.get("amount_cop"), row.get("due_date")) for row in plan.get("installments", [])
         ))
-        if schedule in schedules or not any(type(amount) is int for amount, _ in schedule) and total is None:
+        if total is not None or any(type(amount) is int for amount, _ in schedule):
+            options.append({"mode": "financiado", "name": plan["name"], "external_id": plan["external_id"],
+                            "total": total, "schedule": schedule, "valid_until": plan.get("valid_until")})
+    return options
+
+
+def payment_terms_match(local, plan):
+    schedule = plan["detalles"]
+    if local["mode"] != quoted_mode(plan) or len(local["schedule"]) != len(schedule):
+        return False
+    if local["total"] is not None and local["total"] != sum(row["valor"] for row in schedule):
+        return False
+    return all(amount == row["valor"] and (due is None or due == row["fechaPago"])
+               for (amount, due), row in zip(local["schedule"], schedule, strict=True))
+
+
+def match_card_options(program_id, local, native):
+    """Only a one-to-one match can label an ID returned by SIIE for this offer."""
+    matches = [
+        [index for index, choice in enumerate(native) if payment_terms_match(option, choice["plan"])]
+        for option in local
+    ]
+    unlinked = []
+    for option, indices in zip(local, matches, strict=True):
+        if len(indices) != 1 or sum(indices[0] in candidates for candidates in matches) != 1:
+            unlinked.append(option)
             continue
-        financing = True
-        amounts = []
-        for index, (amount, due) in enumerate(schedule):
-            if type(amount) is int:
-                label = "abono" if not index else f"cuota {index}"
-                amounts.append(f"{label} {payment_amount(amount)}" + (f" el {payment_date(due)}" if due else ""))
-        if type(total) is int:
-            amounts.append(f"total {payment_amount(total)}")
+        native[indices[0]]["crm_plan"] = {
+            "program_id": program_id, "external_id": option["external_id"], "name": option["name"],
+        }
+    return unlinked
+
+
+def reference_prices(options):
+    from app.institutional.siie_agent import payment_amount, payment_date
+
+    lines = []
+    for plan in options:
+        amounts = [payment_amount(plan["total"])] if plan["mode"] == "contado" else [
+            ("abono" if not index else f"cuota {index}") + f" {payment_amount(amount)}"
+            + (f" el {payment_date(due)}" if due else "")
+            for index, (amount, due) in enumerate(plan["schedule"]) if type(amount) is int
+        ]
+        if plan["mode"] == "financiado" and plan["total"] is not None:
+            amounts.append(f"total {payment_amount(plan['total'])}")
         if plan.get("valid_until"):
             amounts.append(f"vigencia hasta el {payment_date(plan['valid_until'])}")
         lines.append(f"• {plan['name']}: " + " · ".join(amounts))
-    return lines, financing
+    return lines
 
 
 def current_voucher_states(settings, data, environment, verified):
@@ -330,11 +359,11 @@ def plan_details(enrollment, plan):
     return name, rows
 
 
-def assigned_plan_message(label, enrollment, plan):
+def assigned_plan_message(label, enrollment, plan, *, local_name=None):
     name, rows = plan_details(enrollment, plan)
     if len("\n".join(rows)) > 3000:
         rows = [*rows[:8], f"Primeros 8 de {len(plan['detalles'])} conceptos del cronograma."]
-    return f"💳 *Plan asignado en SIIE · {label}*\n{name}\n\n" + "\n".join(rows)
+    return f"💳 *Plan asignado en SIIE · {label}*\n{local_name or name}\n\n" + "\n".join(rows)
 
 
 def quote_message(choices, unresolved, references=()):
@@ -356,11 +385,13 @@ def quote_message(choices, unresolved, references=()):
             lines.append(title + "Ya tiene plan asignado. Elige esta opción para recibir su volante.")
         else:
             name, rows = plan_details(option["registration"], option["plan"])
+            if local := option.get("crm_plan"):
+                name = local["name"]
             total = sum(row["valor"] for row in option["plan"]["detalles"])
             lines.append(title + name + "\n" + "\n".join([*rows, f"Total: {payment_amount(total)}"]))
     for label, prices in references:
         lines.append(f"ℹ️ *Ficha del programa · {label}*\n" + "\n".join(prices)
-                     + "\nEstas tarifas requieren habilitación en SIIE para emitir su volante.")
+                     + "\nPara emitir estos volantes hace falta confirmar el plan correspondiente en SIIE.")
     if unresolved:
         lines.append(
             "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
@@ -541,8 +572,8 @@ def quoted_mode(plan):
     return None
 
 
-def quoted_plan_matches(plan, name):
-    title = normalized(plan["nombre"]).removeprefix("plan ")
+def quoted_name_matches(title, name):
+    title = normalized(title).removeprefix("plan ")
     return title == name or (
         re.fullmatch(r"[a-z]{1,3}[0-9]{1,3}", name) is not None
         and title.partition(" ")[0] == name
@@ -570,7 +601,8 @@ def quote_selection(c, settings, data, body):
         (index, option) for index, option in enumerate(options, 1)
         if not option.get("assigned") and (
             quoted_mode(option["plan"]) == mode if mode else
-            quoted_plan_matches(option["plan"], name)
+            quoted_name_matches(option["plan"]["nombre"], name)
+            or quoted_name_matches(option.get("crm_plan", {}).get("name", ""), name)
         )
     ]
     if len(matches) == 1:
@@ -1056,7 +1088,13 @@ def _run(settings, data, intent, guard, pilot):
             **document, "commercial": True,
             **({"test_document": binding} if catalog_pilot else {}),
         }
-        data["siie_document_preface"] = assigned_plan_message(choice["label"], registration, assigned_plan)
+        local_name = None
+        if (assigned_plan["idPlan"] == choice["plan"]["idPlan"]
+                and assigned_plan["detalles"] == choice["plan"]["detalles"]):
+            local_name = choice.get("crm_plan", {}).get("name")
+        data["siie_document_preface"] = assigned_plan_message(
+            choice["label"], registration, assigned_plan, local_name=local_name,
+        )
         production = (
             financial_guidance.environment_name(environment.document()) == "produccion"
         )
