@@ -126,6 +126,9 @@ def type_input(body):
 
 
 def identity_input(body):
+    if isinstance(body, str) and len(body) <= 180:
+        # A complete, anchored declaration may put its label and number on separate lines.
+        body = body.replace("\r", " ").replace("\n", " ")
     value = text(body)
     prefix = (
         r"(?:(?:ES |TENGO )|(?:(?:QUE PENA|PERDON|DISCULPA)[, ]+)?"
