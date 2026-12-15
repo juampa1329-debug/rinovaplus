@@ -2,6 +2,8 @@
 
 Una elección posterior de jornada enfoca la ficha del programa que el aspirante acaba de elegir. Cocina diurna y nocturna tienen el mismo tarifario vigente. Se cotejan las fichas activas antes de indicar que el precio es común. Las consultas directas de precio y la aceptación de una oferta de ver los planes reciben los importes, alcance y fechas de la ficha vigente. Los trámites académicos se orientan a Registro y Control, y los de recaudo o contabilidad a Tesorería. Las solicitudes de volante mantienen el flujo de verificación y emisión de SIIE.
 
+El cotejo de 24 fichas activas encontró las mismas tarifas y calendarios en las dos jornadas de Cocina, Inglés, Auxiliar Administrativo en Salud, Contabilidad Sistematizada y Finanzas y Agente de Ventas, Mercadeo y Call Center. Barismo y Bartender usa un único tarifario para ambas jornadas en una ficha combinada. La respuesta indica la igualdad también en ese tipo de ficha.
+
 ## Volantes por programa en SIIE · 14 de diciembre de 2026
 
 El flujo comercial verifica cada inscripción por documento, oferta y período. Genera un volante por inscripción y conserva cada PDF para el reenvío. El código de elección en WhatsApp corresponde a un solo plan de la cotización que recibió el estudiante. Las rutas de PRE-ICFES mantienen su flujo propio.

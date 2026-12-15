@@ -81,6 +81,9 @@ def test_price_reply_uses_same_shift_amounts_only_after_comparing_current_fiches
     other = {**programs[1], "commercial": agent_facts(changed)}
     agent_catalog.mark_shared_shift_tariffs(programs, {11: daytime, 15: changed}, [other])
     assert "shared_day_night_tariff" not in other
+    combined = {**programs[0], "schedule": "DIURNA Y NOCTURNA · Presencial"}
+    agent_catalog.mark_shared_shift_tariffs([combined], {11: daytime}, [combined])
+    assert combined["shared_day_night_tariff"] is True
 
 
 @pytest.mark.parametrize("customer,reset,expected", [

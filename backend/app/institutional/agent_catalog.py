@@ -155,7 +155,14 @@ def mark_shared_shift_tariffs(items, profiles, requested):
             family.append(item)
     for item in requested:
         variants = families[normalized(item["name"])]
-        shifts = {normalized(v.get("schedule") or "").split(" ·", 1)[0] for v in variants}
+        shifts = {
+            shift
+            for variant in variants
+            for shift in re.findall(
+                r"\b(?:diurna|nocturna)\b",
+                normalized(variant.get("schedule") or "").split(" ·", 1)[0],
+            )
+        }
         if {"diurna", "nocturna"} <= shifts:
             terms = [tariff_signature(agent_facts(profiles.get(v["program_id"]))) for v in variants]
             if terms[0] and all(value == terms[0] for value in terms[1:]):
