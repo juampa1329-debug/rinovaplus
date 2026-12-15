@@ -1055,6 +1055,9 @@ class Worker:
         parts = []
         if state == "confirmed" and generated:
             try:
+                price_followup = grounded.get("reviewed_price_followup")
+                if price_followup and not reviewed_answer and action == "ninguna":
+                    generated = generated.rstrip() + "\n\n" + price_followup
                 generated, skipped = reply_turns.continuation_text(
                     generated, grounded.get("reply_turn"), delivery_options, data.get("channel", "whatsapp"))
                 if skipped:

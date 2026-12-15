@@ -109,7 +109,7 @@ def turn_plan(question, *, has_history=False, public=False):
             "cross_sell_english": not public and bool(re.search(r"internacional|extranjero|otro pais|ingles|crucero", current))}
 
 
-def for_turn(question, *, history=(), public=False, simulation_focus=None):
+def for_turn(question, *, history=(), public=False, simulation_focus=None, pending_price=False):
     # User text can select relevance, never introduce a skill or permission.
     raw = str(question)[:4000]
     text = "".join(c for c in unicodedata.normalize("NFKD", raw.casefold()) if not unicodedata.combining(c))
@@ -137,6 +137,11 @@ def for_turn(question, *, history=(), public=False, simulation_focus=None):
         if prior and prior["model_complexity"] == "complex":
             plan = {**plan, "model_complexity": "complex",
                     "model_complexity_reasons": ["complex_continuity"]}
+    if pending_price and not public:
+        plan = {**plan, "money_relevant": True, "financial_continuity": True}
+        active.update({"pricing", "deal-value-calc"})
+        if "financial_continuity" not in reasons:
+            reasons.append("financial_continuity")
     manual = consultative_manual.select(question, plan["phase"])
     for reason, pattern, skills in GROUPS:
         if reason == "pricing" and not plan["money_relevant"]:
@@ -307,15 +312,11 @@ def project_facts(value, trace):
     omitted = set()
     requirement_focus = plan["phase"] == "specific_information" and set(plan.get("requested_academic_details", [])) == {"requirements"}
     if plan["phase"] == "orientation":
-        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
-                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance", "pending_confirmation",
-                        "syllabus", "requirements"})
+        omitted.update({"syllabus", "requirements"})
     elif requirement_focus:
         # A school-level question needs the complete checklist, not a second
         # copy of the long brochure and all payment schedules (e.g. Cocina).
-        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
-                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance", "pending_confirmation",
-                        "presentation", "syllabus", "career_outcomes"})
+        omitted.update({"presentation", "syllabus", "career_outcomes"})
     elif plan["phase"] == "financial":
         # A price question needs all payment conditions, not the full academic brochure.
         omitted.update({"syllabus", "requirements", "career_outcomes", "presentation"}
@@ -325,6 +326,10 @@ def project_facts(value, trace):
         # presentation, syllabus and checklists remain available on explicit request.
         omitted.update({"presentation", "syllabus", "requirements"}
                        - set(plan.get("requested_academic_details", [])))
+    if (plan["phase"] == "orientation" or requirement_focus) and not plan["money_relevant"]:
+        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
+                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance",
+                        "pending_confirmation"})
     # An explicit academic question must retain its reviewed source in every phase.
     omitted.difference_update(plan.get("requested_academic_details", []))
     def project(item):

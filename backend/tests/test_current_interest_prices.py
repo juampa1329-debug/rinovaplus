@@ -203,6 +203,43 @@ def test_accepting_assistant_payment_offer_keeps_prices(answer, expected):
     assert for_turn(answer, history=history, public=True)["turn_plan"]["money_relevant"] is False
 
 
+@pytest.mark.parametrize("second,expected", [
+    ("¿Y en horarios de la tarde?", True),
+    ("¿Cuáles son los requisitos?", True),
+    ("No quiero saber los precios, sólo quiero conocer los horarios.", False),
+])
+def test_payment_acceptance_and_followup_stay_in_the_same_reply(monkeypatch, second, expected):
+    history = [
+        {"MessageId": "last", "Direction": "incoming", "Body": second},
+        {"MessageId": "first", "Direction": "incoming", "Body": "Sii"},
+        {"MessageId": "offer", "Direction": "outgoing",
+         "Body": "¿Te gustaría conocer las opciones de pago y financiación para el primer semestre?"},
+    ]
+    material = {"selected": {
+        "name": "Turismo", "schedule": "Diurna",
+        "commercial": {"price_concept": "Primer semestre", "price_cop": 1860000,
+                       "financial_plans": [{"initial_payment_cop": 490000, "total_cost_cop": 1960000,
+                                            "installments": [{"amount_cop": 490000}],
+                                            "conditions": "Fechas sujetas a cambio. Fuente: anotación interna."}]},
+    }}
+    monkeypatch.setattr(replies, "rows", lambda *_: history)
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "search", lambda *_: [])
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=lambda *_: {"material": material}))
+    value = replies.context(SimpleNamespace(), SimpleNamespace(), second, conversation="thread", sequence=3,
+                            reply_turn={"pending": ["Sii", second], "incoming_ids": ["first", "last"]})
+    assert json.loads(value["query"])["mensajes_pendientes"] == ["Sii", second]
+    assert "reviewed_price_reply" not in value
+    assert bool(value.get("reviewed_price_followup")) is expected
+    if expected:
+        assert value["skill_policy"]["turn_plan"]["money_relevant"]
+        assert "$1.860.000" in value["reviewed_price_followup"]
+        assert "$490.000" in value["reviewed_price_followup"]
+        assert "anotación interna" not in value["reviewed_price_followup"]
+        assert "responde las demás preguntas" in value["system"]
+
+
 def test_payment_rules_reach_general_and_specialists_without_inventing_bank_details():
     from app.institutional.cbn_profile import PAYMENT_POLICY, facts_for
     from app.modules.agents.conversation_style import instructions

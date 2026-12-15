@@ -247,7 +247,7 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None, other_program_voucher=False, reviewed_price=False):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None, other_program_voucher=False, reviewed_price=False, price_followup=None):
     from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
@@ -362,6 +362,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             **payment_context,
             **({"department_reply": answer} if department_question else {}),
             **({"reviewed_price_reply": answer} if reviewed_price else {}),
+            **({"reviewed_price_followup": price_followup} if price_followup else {}),
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -416,6 +417,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert "response_parts" not in recorded[-1]
         return
     expected = answer if answer and answer != "__wait__" else ""
+    if price_followup and expected:
+        expected += "\n\n" + price_followup
     recover_orientation = payment_case and answer != "__wait__" and (answer is None or payment_case[1] == "test" or bool(tool_answer))
     recovered = financial_guidance.review_fallback(payment_context) if recover_orientation else None
     if recovered:
@@ -482,7 +485,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert rebound[-1]["modelBinding"] == {**binding, "binding": "customer-declared-interest"}
         assert rebound[-1]["own_projection_binding_refreshed"] is True
     assert recorded[-1]["generation"] == "grounded-v1"
-    assert recorded[-1]["generated_text"] == (recovered or (answer.strip() if answer and answer != "__wait__" else None))
+    generated = answer.strip() if answer and answer != "__wait__" else None
+    if generated and price_followup:
+        generated += "\n\n" + price_followup
+    assert recorded[-1]["generated_text"] == (recovered or generated)
     assert len(backup_reservations) == int(bool(with_backup))
     if with_backup:
         assert recorded[-1]["language_execution"]["fallback_used"]
@@ -595,6 +601,14 @@ def test_reviewed_price_uses_regular_outbox_without_handoff(monkeypatch):
     test_message_worker_sends_generated_text_or_hands_off(
         monkeypatch, "El primer semestre cuesta $4.796.000 COP en ambas jornadas.",
         False, False, False, reviewed_price=True,
+    )
+
+
+def test_mixed_turn_keeps_the_schedule_reply_and_adds_the_verified_prices(monkeypatch):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, "La jornada diurna puede tener clases por la tarde.",
+        False, False, False,
+        price_followup="El plan financiado comienza con un abono de $490.000 COP.",
     )
 
 

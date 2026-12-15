@@ -114,6 +114,7 @@ def context(
     commercial_interest = (selection or {}).get("commercial_interest") or {}
     program, stage = scope.get("program_id") or commercial_interest.get("program_id"), scope.get("stage_id")
     history = []
+    history_before_turn = None
     if conversation and not public:
         boundary = getattr(c, "context_cutoff", lambda _: 0)(conversation)
         continuation = accepted_continuation or {}
@@ -144,11 +145,19 @@ def context(
             )
         )
         history = getattr(c, "audio_history", lambda _, values: values)(conversation, history)
+        first_pending = ((reply_turn or {}).get("incoming_ids") or [None])[0]
+        turn_start = next(
+            (i for i, entry in enumerate(history)
+             if first_pending and str(entry.get("MessageId")).lower() == first_pending),
+            None,
+        )
         history = [
             {"direction": v["Direction"], "text": redact(v["Body"][:1600]),
              **({"origin": v["body_origin"]} if v.get("body_origin") else {})}
             for v in history
         ]
+        if turn_start is not None:
+            history_before_turn = history[:turn_start]
         if prior_line_question:
             history.insert(0, {"direction": "incoming", "text": redact(prior_line_question),
                                "origin": "consulta_previa_de_otra_linea"})
@@ -157,9 +166,31 @@ def context(
         reply_turn = {**reply_turn, "can_wait": not reply_turn.get("uncertain_prior") and can_wait(reply_turn["pending"], history)}
     from app.modules.agents.skill_policy import for_turn, prompt_trace, instructions as skill_instructions, project_facts
     prior_history = history[:-1] if history and history[-1]["direction"] == "incoming" and history[-1]["text"] == redact(question[:1600]) else history
-    turn_text = "\n".join(reply_turn["pending"]) if reply_turn and not public else ""
+    pending = reply_turn["pending"] if reply_turn and not public else []
+    turn_text = "\n".join(pending)
+    from app.institutional.program_commercial import price_request, reviewed_price_reply
+
+    offer_history = history_before_turn
+    if offer_history is None:
+        offer_history = prior_history if len(pending) <= 1 else []
+    price_requests = [
+        price_request(message, offer_history if index == 0 else [])
+        for index, message in enumerate(pending or [question])
+    ] if not public else []
+    declined_price = bool(re.search(
+        r"\b(?:no (?:quiero|necesito)(?: saber| conocer| ver)? (?:el |los |las )?(?:precios?|costos?|valores?|planes? de pago)"
+        r"|(?:s[oó]lo|[uú]nicamente) (?:quiero|necesito) (?:saber|conocer) (?:el |los )?horarios?)\b",
+        turn_text or question, re.I,
+    ))
+    pending_price = any(price_requests) and not declined_price
+    additional_questions = pending_price and (not all(price_requests) or any(
+        re.search(r"\b(?:horarios?|jornadas?|requisitos?|pensum|duraci[oó]n|modalidad)\b", message, re.I)
+        for message in pending or [question]
+    ))
     related = (selection or {}).get("masterclass_orientation") if not public else None
-    skill_policy = for_turn(turn_text or question, history=prior_history, public=public)
+    skill_policy = for_turn(
+        turn_text or question, history=prior_history, public=public, pending_price=pending_price,
+    )
     campaign_context = (selection or {}).get("campaign_reply") if not public else None
     if hasattr(c, "__dict__"):
         c.agent_turn_policy = skill_policy
@@ -393,6 +424,18 @@ def context(
                 if other_program_voucher_next(question, prior_history):
                     payment_guidance["voucher_next_installment"] = True
     payload["orientacion_financiera"] = payment_guidance
+    price = None
+    if pending_price and not payment_guidance.get("other_program_voucher") and not payment_guidance.get("informational_only"):
+        price = reviewed_price_reply(
+            turn_text or question, offer_history, material, comparison=comparison, requested=True,
+        )
+        if price and additional_questions:
+            system += (
+                "\nHay una consulta de precios en los mensajes pendientes. El servidor añadirá "
+                "las tarifas y planes revisados. En tu texto, responde las demás preguntas "
+                "de ese turno y evita incluir otro resumen de precios o pedir que confirme "
+                "si quiere recibirlos."
+            )
     query = json.dumps(payload, ensure_ascii=False, default=str)
     result = {
         "system": system,
@@ -412,12 +455,8 @@ def context(
         ))
     if not public and (guidance := institution_contacts.department_reply(question)):
         result["department_reply"] = guidance
-    if not public and not payment_guidance.get("other_program_voucher") and not payment_guidance.get("informational_only"):
-        from app.institutional.program_commercial import reviewed_price_reply
-
-        price = reviewed_price_reply(turn_text or question, prior_history, material, comparison=comparison)
-        if price:
-            result["reviewed_price_reply"] = price
+    if price:
+        result["reviewed_price_followup" if additional_questions else "reviewed_price_reply"] = price
     if school_overview:
         result["school_overview"] = school_overview
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich

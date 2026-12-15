@@ -247,17 +247,21 @@ def price_request(question, history):
     text = normalized(question).strip()
     if re.search(
         r"\b(?:volante|recibos?|conciliar|reembolso|devolucion|"
-        r"certificad\w*|homolog\w*|requisitos?|horarios?|pensum|duracion|"
+        r"certificad\w*|homolog\w*|pensum|"
         r"asesor|humano|ajust\w*|reajust\w*|uniforme|libro|materiales|"
         r"inscripci[oó]n|becas?|descuent\w*)\b|\bno (?:quiero|necesito)\b",
         text,
     ):
         return False
     if re.search(
-        r"\b(?:precios?|costos?|cuesta|cuanto vale|cuanto es|"
-        r"valor (?:del|de la|del primer)|(?:opciones?|planes?|plan) de pagos?|"
+        r"\b(?:precios?|costos?|cuesta|cuanto vale|"
+        r"valor (?:del|de la|del primer)|(?:opciones?|planes?) de (?:pagos?|financiacion)|"
         r"como (?:seria|serian|son) los pagos)\b",
         text,
+    ):
+        return True
+    if re.search(r"\bcuanto es\b", text) and not re.search(
+        r"\b(?:horarios?|jornadas?|duracion|requisitos?)\b", text,
     ):
         return True
     if not re.fullmatch(r"\W*(?:si+|claro|dale|si+ por favor|si+ claro)\W*", text):
@@ -270,8 +274,8 @@ def price_request(question, history):
     ))
 
 
-def reviewed_price_reply(question, history, material, *, comparison=False):
-    if comparison or not price_request(question, history):
+def reviewed_price_reply(question, history, material, *, comparison=False, requested=False):
+    if comparison or not (requested or price_request(question, history)):
         return None
     from app.institutional.agent_catalog import normalized, preparatory_program
 
@@ -317,11 +321,15 @@ def reviewed_price_reply(question, history, material, *, comparison=False):
             pesos(part["amount_cop"]) + (f" el {day(part['due_date'])}" if part.get("due_date") else "")
             for part in parts
         )
+        conditions = re.split(
+            r"\b(?:el propietario corrigi[oó]|la hoja no indica|fuente:)",
+            plan.get("conditions") or "", maxsplit=1, flags=re.I,
+        )[0].strip()
         lines.append(
             f"🗓️ Abono de *{pesos(initial)}*"
             + (f" hasta el {day(due)}" if due else "")
             + f" y {len(parts)} cuotas ({detail}). Total *{pesos(total)} COP*."
-            + (f" {plan['conditions']}" if plan.get("conditions") else "")
+            + (f" {conditions}" if conditions else "")
         )
     if not lines:
         return None
