@@ -5,7 +5,8 @@ import { useDraftGuard } from "./drafts";
 
 type Bundle = {
   version: string;
-  program: "logistica" | "aduanas" | "all";
+  program: "logistica" | "aduanas" | "all" | "registered_preicfes_voucher";
+  campaign_id?: string;
   contact_ids: string[];
   review_count?: number;
   additional_phones?: Record<string, string>;
@@ -15,9 +16,11 @@ type Route = { contact_id: string; identity_id: string };
 export function BroadcastProspectSetup({
   account,
   changed,
+  registeredCampaign,
 }: {
   account: string;
   changed: () => Promise<unknown>;
+  registeredCampaign?: { id: string; contactIds: string[] };
 }) {
   const { call, session } = useInstitution();
   const [bundle, setBundle] = useState<Bundle | null>(null);
@@ -50,7 +53,14 @@ export function BroadcastProspectSetup({
       const value = JSON.parse(await file.text()) as Bundle;
       if (
         value.version !== "rinovaplus-whatsapp-prospects-v1" ||
-        !["logistica", "aduanas", "all"].includes(value.program) ||
+        ![
+          "logistica",
+          "aduanas",
+          "all",
+          "registered_preicfes_voucher",
+        ].includes(value.program) ||
+        (value.program === "registered_preicfes_voucher" &&
+          !value.campaign_id) ||
         !Array.isArray(value.contact_ids) ||
         !value.contact_ids.length ||
         value.contact_ids.length > 5000 ||
@@ -87,6 +97,24 @@ export function BroadcastProspectSetup({
     }
   };
   const loadAll = async () => {
+    if (registeredCampaign) {
+      setBundle({
+        version: "rinovaplus-whatsapp-prospects-v1",
+        program: "registered_preicfes_voucher",
+        campaign_id: registeredCampaign.id,
+        contact_ids: registeredCampaign.contactIds,
+      });
+      setCount(0);
+      setDone(false);
+      setConfirmed(false);
+      setEnabledCount(0);
+      setReviewCount(0);
+      setRoutes([]);
+      setAdditionalRoutes([]);
+      pending.current = null;
+      setHasPending(false);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -126,8 +154,11 @@ export function BroadcastProspectSetup({
             operation_id: crypto.randomUUID(),
             revision: 0,
             reason:
-              "Vinculación de preinscritos revisados para seguimiento WhatsApp",
+              bundle.program === "registered_preicfes_voucher"
+                ? "Habilitación del aviso de volante para inscritos PRE-ICFES"
+                : "Vinculación de preinscritos revisados para seguimiento WhatsApp",
             program: bundle.program,
+            ...(bundle.campaign_id ? { campaign_id: bundle.campaign_id } : {}),
             contact_ids: bundle.contact_ids.slice(offset, offset + 10),
             additional_phones: Object.fromEntries(
               Object.entries(bundle.additional_phones || {}).filter(([id]) =>
@@ -220,7 +251,11 @@ export function BroadcastProspectSetup({
   return (
     <section className="panel" style={{ gridColumn: "1 / -1" }}>
       <details>
-        <summary>Habilitar preinscritos revisados en WhatsApp</summary>
+        <summary>
+          {registeredCampaign
+            ? "Habilitar inscritos para el aviso del volante"
+            : "Habilitar preinscritos revisados en WhatsApp"}
+        </summary>
         <p>
           Vincula los teléfonos del lote a esta cuenta y registra su
           autorización de seguimiento. No envía mensajes ni activa campañas.
@@ -230,31 +265,41 @@ export function BroadcastProspectSetup({
           plantilla.
         </p>
         <Button disabled={busy || hasPending} onClick={() => void loadAll()}>
-          Cargar todos los preinscritos del CRM
+          {registeredCampaign
+            ? "Cargar inscritos de esta campaña"
+            : "Cargar todos los preinscritos del CRM"}
         </Button>
         <p>
-          Una sola revisión para todos los programas. Las campañas se activan
-          por separado y las autorizaciones vigentes se conservan; no se
-          sustituyen revocaciones.
+          {registeredCampaign
+            ? "Se revisan sólo las fichas guardadas en esta campaña de inscritos."
+            : "Una sola revisión para todos los programas."}{" "}
+          Las campañas se activan por separado y las autorizaciones vigentes se
+          conservan; no se sustituyen revocaciones.
         </p>
-        <label htmlFor="whatsapp-prospect-file">
-          Lote de preinscritos revisado
-        </label>
-        <input
-          id="whatsapp-prospect-file"
-          type="file"
-          accept=".json,application/json"
-          disabled={busy || hasPending}
-          onChange={(e) => void load(e.target.files?.[0])}
-        />
+        {!registeredCampaign && (
+          <>
+            <label htmlFor="whatsapp-prospect-file">
+              Lote de preinscritos revisado
+            </label>
+            <input
+              id="whatsapp-prospect-file"
+              type="file"
+              accept=".json,application/json"
+              disabled={busy || hasPending}
+              onChange={(e) => void load(e.target.files?.[0])}
+            />
+          </>
+        )}
         {bundle && (
           <p>
             {bundle.contact_ids.length} contactos ·{" "}
-            {bundle.program === "all"
-              ? "Todos los programas"
-              : bundle.program === "logistica"
-                ? "Logística"
-                : "Aduanas"}
+            {bundle.program === "registered_preicfes_voucher"
+              ? "Inscritos PRE-ICFES · Volante"
+              : bundle.program === "all"
+                ? "Todos los programas"
+                : bundle.program === "logistica"
+                  ? "Logística"
+                  : "Aduanas"}
           </p>
         )}
         {!!Object.keys(bundle?.additional_phones || {}).length && (

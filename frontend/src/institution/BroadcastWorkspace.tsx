@@ -969,6 +969,19 @@ function CampaignEditor({
       )}
       {initial && (
         <div hidden={showResults}>
+          {doc.purpose === "registered_preicfes_voucher" &&
+            !dirty &&
+            editable && (
+              <BroadcastProspectSetup
+                key={`registered-setup-${key}`}
+                account={doc.integration_id}
+                registeredCampaign={{
+                  id: key,
+                  contactIds: doc.filters.contact_ids,
+                }}
+                changed={() => saved(key)}
+              />
+            )}
           <Field
             id="campaign-reason"
             label="Motivo de la operación"

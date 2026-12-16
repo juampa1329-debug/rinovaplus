@@ -66,7 +66,7 @@ def test_routes_cannot_escape_the_account_or_selected_people(monkeypatch, case):
     monkeypatch.setattr(routes.db, "institution", lambda _: "institution")
 
     def read(c, sql, *args):
-        assert "InstitutionId=? AND IntegrationId=?" in sql
+        assert "i.InstitutionId=? AND i.IntegrationId=?" in sql
         assert args[:2] == ("institution", "account")
         return selected
 
