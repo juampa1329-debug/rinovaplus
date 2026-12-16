@@ -485,12 +485,12 @@ def catalog_document(c, settings, data):
     return None
 
 
-def test_financial_refresh(c, settings, data, body):
+def test_financial_refresh(c, settings, data, body, *, voucher_request=False):
     generation = data.get("siie_chat_test_generation")
-    if not generation or not re.fullmatch(
+    if not generation or not (voucher_request or re.fullmatch(
         r"(?:muestrame|quiero ver|consultar|ver) (?:todos los |todas las |los |las )?"
         r"(?:planes|opciones)(?: de pago)?(?: por favor)?", normalized(body)
-    ):
+    )):
         return None
     candidate = catalog_document(c, settings, data)
     if not candidate:
@@ -941,16 +941,30 @@ def _request(c, settings, data, body, grounded, pilot):
             raise HTTPException(409, "siie_commercial_quote_changed")
     guidance = grounded.get("payment_guidance", {})
     if pilot and pilot.get("search_test_catalog") is True:
+        from app.institutional.siie_agent import next_voucher_request, pdf_request
+
+        heard = grounded.get("siie_request_body", body) if grounded.get("audio_transcribed") else body
+        if heard != body and (
+            re.fullmatch(r"(?:opcion|plan) (?:uno|dos|tres|cuatro|cinco|seis|siete|ocho)", selection_text(heard))
+            or quote_selection(c, settings, data, heard)
+            or confirms_voucher(heard) and recover_choice(c, settings, data, heard)
+        ):
+            return {"written_choice_required": True}
+        status_only = bool(guidance.get("voucher_status") or financial_guidance.other_program_voucher_status(heard, []))
+        next_installment = bool(guidance.get("voucher_next_installment") or next_voucher_request(heard))
         candidate = catalog_document(c, settings, data) if document_input(body) or type_input(body) else None
         if candidate and str(data["incoming"]).lower() not in candidate[1:]:
             candidate = None
-        candidate = candidate or test_financial_refresh(c, settings, data, body)
+        candidate = candidate or test_financial_refresh(
+            c, settings, data, heard,
+            voucher_request=status_only or next_installment or pdf_request(heard) or bool(guidance.get("other_program_voucher")),
+        )
         if candidate:
             return {
                 "declaration": candidate[0],
                 "test_document": document_binding(settings, candidate),
-                "status_only": bool(guidance.get("voucher_status")),
-                "next_installment": bool(guidance.get("voucher_next_installment")),
+                "status_only": status_only,
+                "next_installment": next_installment,
             }
         if document_input(body):
             return {"document_required": "type"}
@@ -1013,6 +1027,8 @@ def _run(settings, data, intent, guard, pilot):
 
     if pilot and not siie_api.configured("admissions"):
         return "La conexión con SIIE Test aún está pendiente de configuración."
+    if intent.get("written_choice_required"):
+        return "Escuché tu elección. Confírmame por texto la opción que prefieres para continuar con el mismo trámite."
     if intent.get("document_required"):
         purpose = "Para consultar tu volante"
         if intent.get("next_installment"):

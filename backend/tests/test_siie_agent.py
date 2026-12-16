@@ -735,11 +735,12 @@ def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting
 @pytest.mark.parametrize("body,model_action,voice,followups", [("Mi volante", "enviar_volante", False, False),
     ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False, False),
     ("Envíame el PDF de mi volante de contado", "ninguna", False, False),
-    ("[audio]", "ninguna", True, False), ("Envíame el PDF", "ninguna", False, True)])
+    ("[audio]", "ninguna", True, False), ("Envíame el PDF", "ninguna", False, True),
+    ("[audio]", "ninguna", "test", False)])
 def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch(
     monkeypatch, body, model_action, voice, followups,
 ):
-    from app.institutional import channel_outbox
+    from app.institutional import channel_outbox, siie_commercial_agent, voice_transcripts
 
     operation, integration, conversation, identity, media, flow_id = [
         str(uuid4()) for _ in range(6)
@@ -753,6 +754,10 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
     }
     state = {"revision": 1, "human": False, "finished": False}
     statements, queued, recorded, actions, authorized, attached = [], [], [], [], [], []
+    transcriptions = []
+    test_audio = voice == "test"
+    if test_audio:
+        data["siie_chat_test"] = "fixture-test-route"
 
     class Cursor:
         rowcount = 1
@@ -819,6 +824,8 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         "model": "gemini-test",
         "credential": str(uuid4()),
     }
+    if test_audio:
+        binding["provider"] = "groq"
     monkeypatch.setattr(
         whatsapp_gemini, "model_config", lambda *_: (config, secret, binding)
     )
@@ -835,6 +842,8 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
             },
             "siie_tool_context": {"flow_id": flow_id, "public": {}},
             "siie_request_body": interpreted,
+            **({"input_audio": {"raw": b"fixture", "mime": "audio/ogg", "id": media, "hash": "fixture", "voice": True},
+                "audio_transcribed": bool(transcriptions)} if test_audio else {}),
         },
     )
     monkeypatch.setattr(
@@ -883,9 +892,31 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
 
     monkeypatch.setattr(whatsapp_gemini, "finish", finish)
 
+    if test_audio:
+        def commercial_request(_cursor, _settings, _data, original, grounded):
+            assert transcriptions == [interpreted]
+            assert original == "[audio]" and grounded["siie_request_body"] == interpreted
+            return {"pdf": True}
+
+        def commercial_run(_settings, current, intent, guard):
+            guard()
+            assert intent == {"pdf": True}
+            actions.append(("enviar_volante", interpreted))
+            current["siie_document"] = {"media_id": media, "flow_id": flow_id, "commercial": True}
+            return "Volante confirmado por SIIE. Prueba: no realizar pagos."
+
+        monkeypatch.setattr(voice_transcripts, "save", lambda _c, _s, _d, _a, text, *_args, **_kw: transcriptions.append(text))
+        monkeypatch.setattr(siie_commercial_agent, "request", commercial_request)
+        monkeypatch.setattr(siie_commercial_agent, "run", commercial_run)
+        monkeypatch.setattr(siie_commercial_agent, "authorize_dispatch", lambda *_: authorized.append(True))
+
     class Gateway:
         def __init__(self, *_):
             pass
+
+        async def transcribe(self, model, mime, content):
+            assert test_audio and mime == "audio/ogg" and content == b"fixture"
+            return interpreted
 
         async def gemini_generation(self, model, body, before_attempt):
             before_attempt()
@@ -913,6 +944,9 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
     worker = whatsapp_gemini.Worker(
         settings, Gateway, typing_transport=lambda *_a, **_k: None
     )
+    if test_audio:
+        assert worker.once()
+        assert transcriptions == [interpreted] and not queued and not actions
     assert worker.once()
     assert actions == [("enviar_siguiente_cuota" if agent.next_voucher_request(interpreted) else "enviar_volante", interpreted)]
     assert len(queued) == (3 if followups else 1) and queued[0][0]["mediaId"] == media
@@ -926,7 +960,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         assert "Tarjetas sólo en sede." in recorded[-1]["generated_text"]
     assert "confirmado por SIIE" in queued[0][0]["body"]
     assert recorded[-1]["siie_document"]["media_id"] == media
-    assert recorded[-1]["contextBinding"] == "2"
+    assert recorded[-1]["contextBinding"] == ("1" if test_audio else "2")
     assert not worker.once()
     monkeypatch.setattr(
         whatsapp_gemini, "one", lambda *_: {"ResultMetadata": json.dumps(recorded[-1])}

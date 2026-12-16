@@ -1153,6 +1153,34 @@ def test_refresh_uses_only_the_document_sent_after_test_activation(monkeypatch):
     assert agent.test_financial_refresh(None, None, context, "Muéstrame todos los planes") is None
 
 
+def test_test_audio_can_request_a_voucher_from_the_document_already_in_chat(monkeypatch):
+    declaration = ({"type": "CC", "number": "FIXTURE123"}, "document", None)
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "catalog_document", lambda *_: declaration)
+    monkeypatch.setattr(agent, "document_binding", lambda *_: "same-document")
+    context = {"conversation": "chat", "siie_chat_test_generation": "activation"}
+    spoken = {"audio_transcribed": True, "siie_request_body": "¿Me puedes enviar el PDF de mi volante?"}
+    pilot = {"search_test_catalog": True}
+    monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 1})
+    assert agent._request(None, None, context, "[audio]", spoken, pilot) == {
+        "declaration": declaration[0], "test_document": "same-document", "status_only": False,
+        "next_installment": False,
+    }
+    monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 0})
+    assert agent._request(None, None, context, "[audio]", spoken, pilot) == {"document_required": "both"}
+
+
+@pytest.mark.parametrize("transcript", ["Opción 1", "Opción uno"])
+def test_test_audio_plan_choice_requires_confirmation_by_text(monkeypatch, transcript):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "accepted_quote", lambda *_: [{"plan": PLAN}])
+    pilot = {"search_test_catalog": True}
+    spoken = {"audio_transcribed": True, "siie_request_body": transcript}
+    intent = agent._request(None, None, {}, "[audio]", spoken, pilot)
+    assert intent == {"written_choice_required": True}
+    assert agent._request(None, None, {}, "Opción 1", {}, pilot) == {"choice": {"plan": PLAN}, "index": 1}
+
+
 def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, source):
     client, _, _ = source
     monkeypatch.setenv("SIIE_COMMERCIAL_VOUCHERS_ENABLED", "true")

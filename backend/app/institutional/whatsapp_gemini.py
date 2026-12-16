@@ -710,10 +710,13 @@ class Worker:
                 grounded = reply_context(c, settings, data, context)
                 from app.institutional.siie_chat_test import NOTICES as TEST_NOTICES
 
-                reviewed_answer = (TEST_NOTICES.get(data.get("siie_chat_test_notice"))
-                                   or grounded.get("department_reply") or grounded.get("school_overview"))
+                data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
+                reviewed_answer = None
                 commercial_intent = None
-                if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
+                if not data["interpreting_audio"]:
+                    reviewed_answer = (TEST_NOTICES.get(data.get("siie_chat_test_notice"))
+                                       or grounded.get("department_reply") or grounded.get("school_overview"))
+                if not data["interpreting_audio"] and not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
                     from app.institutional.financial_guidance import other_program_voucher_notice, preicfes_intake_notice
                     from app.institutional import siie_commercial_agent
 
@@ -731,9 +734,8 @@ class Worker:
                             reviewed_answer = notice["text"]
                             if notice["review"]:
                                 data["siie_needs_review"] = True
-                if not reviewed_answer:
+                if not data["interpreting_audio"] and not reviewed_answer:
                     reviewed_answer = grounded.get("reviewed_price_reply")
-                data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)
                 media_route = {"provider": binding["provider"], "model": binding["model"],
@@ -878,9 +880,9 @@ class Worker:
                 generated = reviewed_answer
                 result = None
             elif (grounded.get("siie_tool_context", {}).get("document_voucher_continuation")
-                  or data.get("input_kind") == "siie_resume_choice"):
+                  or data.get("input_kind") == "siie_resume_choice") and not data["interpreting_audio"]:
                 result = None
-            elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
+            elif data["interpreting_audio"]:
                 from app.institutional import voice_transcripts
                 gateway = self.gateway_factory({binding.get("provider", "gemini"): secret_value})
                 request_body = voice_transcripts.request_body(grounded["input_audio"])
@@ -923,7 +925,7 @@ class Worker:
                             raise HTTPException(409, "gemini_whatsapp_claim_changed")
                         c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
                     return True
-                generated = "No alcancé a entender bien esa nota de voz. ¿Me la repites o me escribes tu pregunta para poder orientarte con precisión?"
+                reviewed_answer = generated = "No alcancé a entender bien esa nota de voz. ¿Me la repites o me escribes tu pregunta?"
                 result = None
             else:
                 request_body = voice_audio.request_with_audio(
