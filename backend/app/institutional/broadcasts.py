@@ -292,6 +292,10 @@ def audience(c, s, campaign, *, controlled=False, target_identity=None):
     registered_siie, registered_phones = promotion_exclusions(c, s)
     from app.institutional.commercial_followup import progress_map, exclusion
     progress = progress_map(c, s)
+    from app.institutional import broadcast_registered_notice as registered_notice
+
+    notice = document.get("purpose") == registered_notice.PURPOSE
+    notice_effects = registered_notice.prior_effects(c, s, campaign["TemplateId"], document["filters"].get("contact_ids", [])) if notice else set()
     candidates = []
     scoped_candidates = (
         candidate_rows(c, s, document, target_identity=target_identity)
@@ -301,15 +305,23 @@ def audience(c, s, campaign, *, controlled=False, target_identity=None):
         if not segments.matches(person, document, as_of):
             continue
         reasons = list(global_reasons)
+        notice_reason = registered_notice.exclusion(
+            document, template, person, progress.get(uid(str(person["ContactId"])), {}),
+        ) if notice else None
+        registered_followup = notice and not notice_reason
+        if notice_reason:
+            reasons.append(notice_reason)
+        if notice and str(person["ContactId"]).lower() in notice_effects:
+            reasons.append("registered_notice_prior_effect")
         from app.institutional.prospect_source_status import promotion_exclusion
         source_reason = promotion_exclusion(person.get("CustomValues"), document)
-        if source_reason:
+        if source_reason and not (registered_followup and source_reason == "source_enrolled_no_promotions"):
             reasons.append(source_reason)
         if getattr(s, "postgres_deployment", False):
             progress_reason = exclusion(progress.get(uid(str(person["ContactId"])), {}), person["Stage"], document)
-            if progress_reason:
+            if progress_reason and not registered_followup:
                 reasons.append(progress_reason)
-        if uid(str(person["ContactId"])) in registered_siie or phone_hash(s, person.get("Phone", "")) in registered_phones:
+        if not registered_followup and (uid(str(person["ContactId"])) in registered_siie or phone_hash(s, person.get("Phone", "")) in registered_phones):
             reasons.append("siie_registered_no_promotions")
         if s.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
             from app.institutional.campaigns import marketing_allowed

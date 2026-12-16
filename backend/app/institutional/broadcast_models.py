@@ -148,6 +148,7 @@ class Filters(Strict):
 
 
 class CampaignWrite(Command):
+    purpose: Literal["promotion", "registered_preicfes_voucher"] = "promotion"
     name: str = Field(min_length=1, max_length=160)
     integration_id: JsonUUID
     template_id: JsonUUID
@@ -180,6 +181,11 @@ class CampaignWrite(Command):
             raise ValueError("broadcast_media_upload_required")
         if self.filters.audience_mode == "contacts" and not self.filters.contact_ids:
             raise ValueError("audience_contacts_required")
+        if self.purpose == "registered_preicfes_voucher":
+            from app.institutional.broadcast_registered_notice import scoped
+
+            if not scoped(self.model_dump(mode="json")):
+                raise ValueError("registered_notice_scope_required")
         if any(not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", v) for v in self.demographic_fields.values()):
             raise ValueError("demographic_field_invalid")
         for filter_key, mapping_key in [("genders", "gender"), ("regions", "region"), ("countries", "country")]:

@@ -2,19 +2,25 @@
   "nodes": [
     {
       "id": "docs_adaptation_p25_siie_api_validation_documento",
-      "label": "P25: validacion Test y nuevos controles de aspirantes; historia y actualizaciones hasta5Dic",
+      "label": "P25: validación Test histórica y extensión de producción9Dic; reextraído tras merge",
       "file_type": "document",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Documento completo; leido hasta EOF",
+      "source_location": "Línea 1: # P25",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "content": "# P25 · Validación de las APIs SIIE en Test, sin Moodle\r\n\r\n> Reensayo del 4 de diciembre de 2026: [resultado vigente](SIIE_API_RECHECK_20261204.md). Requisitos/condiciones de G1 y valores 10°/11°/UNIÓN LIBRE ya están presentes y legibles; G2 es de tarde. Persisten una etiqueta de Beca mal codificada y generated_at casi tres horas adelantado. PagoEstado del volante actual y descarga del PDF existente funcionaron. No hubo nuevas escrituras ni cobertura adicional de negativos; se conservan 22/32 y 2/8, P26 sin activar. Los apartados anteriores se conservan como historia cuando contradigan este reensayo.\r\n\r\n\r\n**Estado vigente: P25 en curso, corte 1 de diciembre de 2026 a las 20:04 Bogotá. 22/32 operaciones con algún caso nativo; ninguna fila completamente aceptada; 2/8 criterios de cierre.** Formulario público/webhook, nueva corroboración/vínculo/planes y alta de aspirante observados. Corrección multipart 20e0bdd desplegada y reensayada; 408 pruebas backend focalizadas pasan. Corrida parcial cerrada con escrituras OFF, pasarela OFF y 44 Humano. [Informe vigente y pendientes](P25_SIIE_TEAM_HANDOFF.md). P26 0/8, sin activar.\r\n\r\n## Fuente y decisiones del titular\r\n\r\nGuía: `GUIA-PRUEBAS-API-SIIE-RINOVA.md`, aportada el 1 de diciembre de 2026. SHA-256: `d77c89013c4133d1d89fe01dfd86de184a9357e5e5e49cd3c16e4f9c08fe23dd`. El original aportado se conserva sin modificar.\r\n\r\nLa guía enumera 29 rutas y 32 operaciones de negocio, con numeración 1–14 y 22–39. No enumera una ruta denominada Inscripción Moodle. Por instrucción expresa del titular, se excluye cualquier inscripción en Moodle, aunque aparezca posteriormente en otra colección, anexo o versión. No se resta una operación inexistente del inventario ni se inventa su URL. La inscripción normal `Api/CRM/v1/Inscripcion.aspx` y la corroboración `PreIcfes/Inscripcion.aspx` sí permanecen dentro del alcance.\r\n\r\nEl paso a Producción y la automatización para todos los inscritos se reservan a [P26](P26_PREICFES_PRODUCTION.md). P23 y P16 conservan sus aceptaciones anteriores; esta matriz amplía y ordena la validación, sin declararlas completadas.\r\n\r\n## Qué ya funcionó y qué sigue sin acreditar\r\n\r\n| Evidencia | Resultado conocido | Límite |\r\n|---|---|---|\r\n| Piloto propio de PRE-ICFES financiado | Formulario, webhook, vínculo revisado, consulta de planes, elección expresa, asignación y emisión por IA, PDF privado enviado una vez y leído; cero pagos | Caso dirigido en Test. Preparación del vínculo y permiso aún revisadas. No habilita a todos los inscritos |\r\n| Confirmación natural | La afirmación reciente ante la pregunta financiera aceptada continuó hasta el PDF | Una pregunta mayor de quince minutos se renueva; no autoriza usar indefinidamente un sí antiguo |\r\n| Pruebas focalizadas del agente/adaptador | Servicio, worker, idempotencia, guardas y PDF con transporte simulado comprobados previamente | No se convierten en evidencia nativa de todos los endpoints |\r\n| Resto de la guía | Lecturas y casos nativos registrados en la matriz estructurada y el informe vigente | La cobertura parcial no acredita todos los positivos y negativos de las 32 operaciones |\r\n\r\nEl piloto propio vigente está documentado en [el informe del agente](SIIE_AGENT_AUTOMATION_20261201.md) y su [evidencia agregada](../../artifacts/live/siie-agent-automation-20261201.json). Las referencias nominales permanecen privadas. Los antecedentes externos de la guía no se atribuyen a Rinova sin corroboración propia.\r\n\r\n## Diferencias entre la guía y el consumidor actual\r\n\r\n- La guía todavía describe la emisión/entrega automática como pendiente. El piloto financiado propio ya la acreditó; faltan su generalización y los demás casos.\r\n- Las variables `SIIE_PREICFES_AUTOMATION_TEST_*` y los archivos `siie_preicfes_automation.py` / `siie_preicfes_delivery.py` citados por la guía no existen en esta revisión de Rinova. No crearlos ni configurarlos por copia. La implementación vigente usa `siie_agent.py`, `siie_preicfes.py`, el worker de respuestas y una autorización revisada por trámite/entorno/remitente.\r\n- La guía declara que el emisor actual sólo publica `registration.created` del formulario público PRE-ICFES. Se verificará ese alcance; no se supondrá que las altas CRM, documentos o seguimientos emiten el mismo webhook.\r\n- Un 422 comercial por fuente incompleta requiere clasificar qué falta en SIIE. No completar precios o condiciones en Rinova para forzar una oferta cotizable.\r\n- Los POST de pago 35/36 sólo verifican el circuito cerrado si se acredita antes que la pasarela está apagada. El 503 contractual esperado cuenta como protección aprobada, no como un cobro fallido.\r\n\r\n## Entorno, datos y orden de ejecución\r\n\r\nSólo `https://siieplus.online/SIIEWebPlusTest/`, con barra final, la clave actual guardada en backend y catálogos del propio entorno. No se cambia la URL base productiva ni se migran trabajos pendientes. Mantener originales los IDs y referencias de pruebas ya conciliadas; no repetir la inscripción ni emisión de los pilotos anteriores.\r\n\r\nEjecutar desde RinovaPlus. Si falta un consumidor o control para una operación, registrar **Bloqueado por configuración / pendiente Rinova**, en vez de saltar el backend mediante llamadas ocultas del navegador. Los contratos Postman sirven de referencia; no se lanza una colección entera con escrituras abiertas.\r\n\r\n1. Preparar fixtures ficticios, dos chats controlados y un período ofrecido e histórico. Primero lecturas y catálogos.\r\n2. Admisiones y estudiantes: filtros, ficha, historial y paginación.\r\n3. Seguimientos: POST y PUT sólo sobre la fila ficticia de la integración; ninguna corrección sobre un seguimiento nativo ajeno.\r\n4. Inscripción CRM y documentos: cuerpo revisado, adjuntos sintéticos y cotejo del recibo nativo. La aceptación de políticas corresponde al participante cuando aplique.\r\n5. Formulario PRE-ICFES y webhook: correlación del evento y proyección CRM, sin confundir un ACK con un envío WhatsApp.\r\n6. Finanzas: probar financiado y contado sobre fixtures distintos; cada asignación y emisión conserva su intención y referencia. No usar otro registro para encubrir una operación incierta.\r\n7. Negativos de seguridad, concurrencia, fallos, aislamiento y control IA/Humano. Los fallos destructivos o de proveedor se simulan en fixtures aislados; no se provocan caídas de servicios compartidos.\r\n8. Cierre: conciliar conteos, conservar pendientes, gateway/escrituras OFF y chat del piloto en Humano. Deshabilitar el permiso temporal, o documentar expresamente una excepción revisada; una configuración de prueba no se generaliza por omisión.\r\n\r\n## Matriz por operación\r\n\r\nCada fila exige positivo y negativos pertinentes, además de releer el resultado nativo. Cuando haya paginación, comprobar segunda página y cierre. Los códigos siguientes provienen de la guía y deben cotejarse con el contrato efectivo.\r\n\r\n| Nº original | Método y ruta relativa | Esperado | Caso positivo | Negativos / límite | Estado de nueva corrida |\r\n|---|---|---|---|---|---|\r\n| 1 | GET `Api/CRM/v1/Periodos.aspx` | 200 | Período ofrecido/activo e históricos coherentes | incluirHistoricos=2; filtros duplicados | Pendiente |\r\n| 2 | GET `Api/CRM/v1/EstadosSeguimiento.aspx` | 200 | Estados con ID y tipo válidos | Clave inválida; estado ajeno al catálogo | Pendiente |\r\n| 3 | GET `Api/CRM/v1/FiltrosAdmisiones.aspx` | 200 | Filtros corresponden al período efectivo | Período inválido; filtros residuales | Pendiente |\r\n| 4 | GET `Api/CRM/v1/Aspirantes.aspx` | 200 | Filtros y primera/segunda/última página consistentes | offset fuera de rango; q excesivo; conjunto vacío | Pendiente |\r\n| 5 | GET `Api/CRM/v1/Aspirante.aspx` | 200 | Ficha coincide con ID y contexto del listado | ID cero, inexistente o ajeno | Pendiente |\r\n| 6 | GET `Api/CRM/v1/HistorialSeguimiento.aspx` | 200 | Historial ordenado y paginado; nativos identificados | Contexto ajeno; fila nativa protegida | Pendiente |\r\n| 7 | POST `Api/CRM/v1/Seguimientos.aspx` | 201 | Una observación ficticia y recibo persistidos | UUID/cuerpo repetidos o divergentes; revisión y estado inválidos | Bloqueado por configuración |\r\n| 8 | PUT `Api/CRM/v1/Seguimientos.aspx` | 200 | Corrección de la fila creada por la integración | Revisión obsoleta; fila ajena; actualización concurrente | Bloqueado por configuración |\r\n| 9 | GET `Api/CRM/v1/Commercial/Programs.aspx` | 200 | Programa, período, revisión y cursor coherentes | Cursor de otro período o filtro | Pendiente |\r\n| 10 | GET `Api/CRM/v1/Commercial/ProgramOffers.aspx` | 200 | Ofertas por programa; offer_id compuesto conservado | Confundir programa/oferta; cursor ajeno | Pendiente |\r\n| 11 | GET `Api/CRM/v1/Commercial/Offer.aspx` | 200 completa / 422 parcial | Oferta completa utilizable; parcial bloqueada | Datos incompletos; ID sin sufijo; 503 simulado | Bloqueado por configuración |\r\n| 12 | GET `Api/CRM/v1/Estudiantes.aspx` | 200 | Estado 0 y otros estados; dos páginas verificadas | Filtro inválido; confundir listado con corroboración financiera | Pendiente |\r\n| 13 | GET `Api/CRM/v1/Estudiante.aspx` | 200 | Matrículas, períodos, ofertas y nulos fieles | Estudiante ajeno o inexistente | Pendiente |\r\n| 14 | GET `Api/CRM/v1/FiltrosEstudiantes.aspx` | 200 | Filtros por período; preservar estado 0 | Período inválido y cambio de contexto | Pendiente |\r\n| 22 | POST `Api/CRM/v1/AspiranteRegistro.aspx` | 201 | Alta ficticia única; sin matrícula inferida | Duplicado; contexto cruzado; timeout sin repetir a ciegas | Pendiente · positivo nativo tras corrección Rinova; negativos abiertos |\r\n| 23 | GET `Api/CRM/v1/DocumentosRequeridos.aspx` | 200 | Iniciales/posteriores y reglas de menor verificadas | Estudiante ajeno; marca SQL no equivale a archivo | Pendiente |\r\n| 24 | POST `Api/CRM/v1/Inscripcion.aspx` | 201 | Once secciones y adjuntos; una inscripción corroborada | Campos/archivo inválidos; contexto cruzado; timeout | Bloqueado por configuración |\r\n| 25 | POST `Api/CRM/v1/Documentos.aspx` | 201 | Documento posterior asignado y releído | MIME/tamaño/requisito ajeno; archivo distinto en conflicto | Bloqueado por configuración |\r\n| 26 | GET `Api/CRM/v1/CatalogosInscripcion.aspx` | 200 | Campos y tipos; cascadas y paginación municipal | Padres incompatibles; q excesivo; catalog_limit | Pendiente |\r\n| 27 | GET `Api/CRM/v1/PreIcfes/Inscripcion.aspx` | 200 | Cuatro IDs y documento corresponden al evento | Uno de los IDs cruzado | Pendiente |\r\n| 28 | POST `Api/CRM/v1/PreIcfes/Conversacion.aspx` | 200 | Vínculo con evento, remitente y chat auténticos | Evento/remitente ajenos; revocación; celular compartido | Pendiente |\r\n| 29 | GET `Api/CRM/v1/PreIcfes/Plan.aspx` | 200 | Opciones y revisiones vigentes por modalidad | Vínculo vencido; canAssign=false; requiresConfiguration=true | Pendiente |\r\n| 30 | POST `Api/CRM/v1/PreIcfes/Plan.aspx` | 200 | Modalidad elegida; una asignación y cuotas nativas | Cotización vencida/cambiada; otro plan; UUID repetido | Pendiente |\r\n| 31 | POST `Api/CRM/v1/PreIcfes/Volante.aspx` | 200 | Una orden por cuota asignada; descriptor PDF válido | Cuota ajena/liquidada; orden existente; timeout con conciliación | Pendiente |\r\n| 32 | GET `Api/CRM/v1/PreIcfes/ConsultaOperacion.aspx` | 200 / 404 contractual | Variantes requestId y orderId con propiedad exacta | Combinación incompatible; chat ajeno; 404 no autoriza otro POST | Pendiente |\r\n| 33 | GET `Api/CRM/v1/PreIcfes/VolantePdf.aspx` | 200 | MIME, tamaño, cabecera, versión y SHA-256 válidos | Orden/chat/versión ajenos; PDF truncado o adulterado simulado | Pendiente |\r\n| 34 | GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx` | 200 | Estado real de orden sin efectuar pagos | Otros estados con fixtures; recibo anulado; contexto ajeno | Fallido |\r\n| 35 | POST `Api/CRM/v1/PreIcfes/PagoIniciar.aspx` | 503 esperado | Rechazo contractual antes de llamar a pasarela | Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar | Bloqueado por configuración |\r\n| 36 | POST `Api/CRM/v1/PreIcfes/PagoNotificacion.aspx` | 503 esperado | Callback sintético rechazado sin movimiento contable | Sin credencial de proveedor; gateway apagado verificado | Bloqueado por configuración |\r\n| 37 | GET `PreIcfes/Api/Inscripcion.ashx` | 200 | Catálogo/grupos/requisitos; sesión y CSRF correctos | Otra sesión o ambiente; ready no significa cupo | Fallido |\r\n| 38 | POST `PreIcfes/Api/Inscripcion.ashx` | 200 | Una inscripción ficticia y su evento correlacionados | CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto | Pendiente |\r\n| 39 | GET `PreIcfes/Api/Documento.ashx` | 200 | Adjunto correcto con sesión y permiso | API key sin sesión; IDs ajenos; archivo ausente | Bloqueado por configuración |\r\n\r\nWebhook entrante de Rinova `POST /hooks/siie/v1` y entrega WhatsApp se registran aparte: no aumentan artificialmente las 32 operaciones de negocio SIIE. OPTIONS tampoco se cuenta como negocio.\r\n\r\n## Casos transversales obligatorios\r\n\r\n- Autenticación del webhook en el modo configurado, encabezados/esquema válidos, duplicados, contenido divergente, secuencia anterior, ACK sólo después del commit y recuperación con el mismo evento.\r\n- Dos chats/cuentas, otra inscripción, teléfono compartido, vínculo vencido o revocado y documento de otra persona. Sin envío cruzado.\r\n- Confirmación de plan y PDF desde entrada auténtica; no desde citas, imágenes, inferencia del modelo o permisos del navegador.\r\n- Humano y No contactar antes de generación y antes de despacho. La recuperación no revive mensajes cancelados ni concede consentimiento.\r\n- UUID repetido con cuerpo igual/diferente, revisiones caducadas y concurrencia. Un timeout de escritura conserva intención y se concilia por consulta; un 404 no demuestra ausencia de efectos.\r\n- PDF incorrecto por MIME, longitud, cabecera, hash o versión; nunca se entrega un parcial ni un enlace público con credencial.\r\n- Estado contable leído sin pagar. Estados pagado/parcial requieren fixtures autorizados o mocks; no generar cobros para conseguir cobertura.\r\n- Sin inscripción Moodle, credenciales Moodle, cursos Moodle ni pruebas de enrolamiento Moodle.\r\n\r\n## Registro de resultados e incidencias\r\n\r\nLa [matriz estructurada](../../artifacts/live/siie-api-validation-plan-20261201.json) conserva las 32 filas y el corte de ejecución por caso; ninguna fila completamente aceptada en este corte. Por caso se conservarán: fecha UTC/Bogotá, entorno y build, operación, estímulo saneado, esperado, observado, HTTP/código seguro, tipo de evidencia (contrato, simulación, sitio publicado), recibo/efecto nativo y clasificación. Los identificadores necesarios para diagnóstico irán en anexo privado; no publicar cuerpos personales, firmas, claves, cookies ni PDFs.\r\n\r\nEstados: **Pendiente**, **Aprobado**, **Fallido**, **Bloqueado por configuración**. No probado no significa fallido. HTTP200 sin resultado de negocio no significa aprobado. Un negativo esperado se aprueba si rechazó correctamente y no produjo efectos indebidos.\r\n\r\nCada fallo se asigna con evidencia a **SIIE**, **Rinova**, **configuración/entorno** o **pendiente de atribución**. No trasladar automáticamente a SIIE un fallo del consumidor. El informe final debe explicar qué funcionó, qué falló, qué se corrigió, qué requiere reensayo y qué sigue bloqueado. El [handoff al equipo SIIE](P25_SIIE_TEAM_HANDOFF.md) se actualiza sólo con problemas corroborados.\r\n\r\n## Aspirantes y seguimientos de admisiones\r\n\r\nEn **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período correcto y selecciona **Gestionar seguimientos**. El alta del aspirante se prepara en **Inscripción y webhook**. Las escrituras de seguimiento requieren permisos de edición del CRM, revisión explícita y envíos revisados activos para SIIE Test.\r\n\r\n- SIIE registra `CRMRINOVAPLUS` como usuario nativo de `ACSeguimiento` en las ramas de alta y actualización de `dbo.CRMAdmisionesSUDI`. RinovaPlus envía el ID y nombre del asesor autenticado en `autorCrmId` y `autorCrmNombre`. El historial permite verificar ambos orígenes por separado.\r\n- RinovaPlus conserva un comprobante por operación. Un reintento usa el mismo método, destino y cuerpo. La edición conserva el ID del seguimiento, usa la revisión consultada y crea una nueva operación. Ante un conflicto se vuelve a consultar el historial y se resuelve la diferencia antes de editar.\r\n- El alta manual y los seguimientos usan las rutas de admisiones de la API de SIIE. RinovaPlus conserva en el comprobante del alta manual `data.idAspirante`, `data.idOferta` y `data.idPeriodo` cuando SIIE confirma la operación.\r\n\r\nEl 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta ficticia en PRE-ICFES G1, período 2027-A. La búsqueda de SIIE devolvió la misma ficha con historial vacío. El seguimiento `54499` obtuvo HTTP 201 y revisión 1. La actualización cambió la observación y la fecha de contacto sobre el mismo ID con HTTP 200 y revisión 2. Al volver a consultar el historial figuraba una sola fila, con `CRMRINOVAPLUS` y el asesor por separado. El reintento byte a byte, el plazo de espera, el conflicto con una operación pendiente y el bloqueo fuera de Test se comprobaron con un simulador local. No se ejercitaron todos los negativos de la guía contra el proveedor. La prueba no creó una matrícula, un volante ni un pago.\r\n\r\n### Webhook de aspirantes en Test\r\n\r\n**Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda únicamente el valor, con Build time desactivado, y vuelve a desplegar el backend. Este receptor acepta de 29 a 512 caracteres de letras ASCII, números, guion o guion bajo y compara el secreto exacto. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.\r\n\r\nSIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_Aspirante` el mismo ID que devuelve `AspiranteRegistro.aspx` como `data.idAspirante`, o el ID de la fila insertada cuando el alta entra por el formulario. `FechaRegistro` la asigna SIIE y se omite del cuerpo. `occurred_at` marca el momento del evento y lleva una zona horaria explícita. El documento y los teléfonos viajan como texto para conservar ceros iniciales. Los 13 campos permanecen en el objeto. `PrimerApellido`, `SegundoApellido`, `Telefono`, `Celular`, `Mail`, `Cnfrmdo` e `Interna` aceptan `null` o `\"\"` cuando falte el dato. RinovaPlus conserva ambas formas como dato ausente, y conserva el tipo JSON de los demás valores.\r\n\r\n```json\r\n{\r\n  \"schema_version\": \"siie-aspirantes-v1\",\r\n  \"event_type\": \"applicant.created\",\r\n  \"environment\": \"test\",\r\n  \"event_id\": \"b6fc55d5-5a5b-47cb-b42c-2864e4083678\",\r\n  \"occurred_at\": \"2026-12-05T15:00:00Z\",\r\n  \"data\": {\r\n    \"Id_Aspirante\": 451,\r\n    \"Id_DocAspirante\": \"0000000451\",\r\n    \"TipoId\": 1,\r\n    \"NombreAspirante\": \"PRUEBA RINOVA\",\r\n    \"PrimerApellido\": \"\",\r\n    \"SegundoApellido\": \"NO MATRICULAR\",\r\n    \"Telefono\": null,\r\n    \"Celular\": null,\r\n    \"Mail\": \"aspirante@example.invalid\",\r\n    \"Id_PrgOfrecido\": 123,\r\n    \"Cnfrmdo\": 0,\r\n    \"Id_Periodo\": 129,\r\n    \"Interna\": 0\r\n  }\r\n}\r\n```\r\n\r\nCambia los datos del ejemplo por los del alta ficticia de Test. Tras confirmar la transacción, RinovaPlus devuelve HTTP 200 con `received`, `event_id`, `idAspirante` y `duplicate`. Un reintento conserva cuerpo y `event_id` y devuelve `duplicate: true`. Un evento modificado con el mismo ID, o un alta con datos distintos sobre el mismo aspirante, devuelve 409. Ante timeout, 429 o 5xx reintenta con espera progresiva y respeta `Retry-After`. Comparte únicamente el `event_id`, el ID del aspirante, la hora y el código HTTP para conciliar el ensayo.\r\n\r\nEn **CRM → Preinscritos SIIE → Aspirantes recibidos · SIIE Test**, o desde **Admisiones → Inscripción y webhook**, busca por ID nativo para verificar el vínculo, el período y la oferta. Los recibos de este webhook de Test se conservan en una bandeja aislada de las campañas. El ID `2095225967` del emisor SIIE quedó recibido en Test con período `128` y oferta `1234`.\r\n\r\nLa subpestaña del CRM también filtra las fichas vinculadas con clasificación **Preinscrito de SIIE**. Cada 30 minutos el backend concilia la entrega o lectura de una campaña revisada de Mensajería masiva recibida en la etapa de entrada. Un recibo válido de Meta permite mover la ficha a **Seguimiento** con la operación CRM idempotente que ya usa Mensajería masiva. Se respeta la etapa guardada por el asesor, los contactos con exclusión de mensajes y la clasificación de inscritos. La conciliación no crea envíos ni convierte el recibo de Test en contacto de campaña.\r\n\r\n### Alta desde RinovaPlus y asesor de origen\r\n\r\nEl alta revisada en Test usa `AspiranteRegistro.aspx` y conserva el ID de SIIE. Para automatizar el alta desde una ficha del CRM, la persona debe haber pedido iniciar el trámite y tener documento y tipo, nombres, primer apellido, celular, correo, oferta y período válidos del mismo entorno. Una ficha incompleta queda pendiente de completar. La relación de sincronización debe conservar el contacto de RinovaPlus, el entorno y el `idAspirante` que confirme SIIE. Frente a `applicant_exists` o a un resultado incierto, se concilia el mismo documento y oferta antes de iniciar otro POST. Una ficha recibida desde SIIE ya tiene su ID de origen.\r\n\r\nSIIE debe indicar cómo asignar **Rinova** en el campo de asesor al crear el aspirante y cómo comprobarlo en la ficha devuelta. `AspiranteRegistro.aspx` acepta un cuerpo cerrado sin campo de asesor. La opción a confirmar es que SIIE resuelva el asesor desde la credencial de integración o documente un campo oficial, su catálogo y la respuesta que lo acredita. El usuario de sistema de seguimientos `CRMRINOVAPLUS` acredita el origen de esa escritura y se valida por separado del asesor del aspirante. El alta automática de contactos reales y su atribución quedan pendientes de este contrato y de la habilitación del flujo productivo.\r\n\r\n## Criterios de cierre de P25\r\n\r\n- [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.\r\n- [ ] 2. Lecturas de admisiones/estudiantes/comercial con filtros, paginación, nulos y parciales verificadas.\r\n- [ ] 3. POST/PUT de seguimiento conciliados, incluida revisión/idempotencia y protección de filas ajenas.\r\n- [ ] 4. Inscripción CRM, requisitos y documentos comprobados con recibos y límites.\r\n- [ ] 5. Formulario público, adjunto administrativo y webhook verificados dentro del alcance real del emisor.\r\n- [ ] 6. Planes, asignación, orden, consulta y PDF comprobados; contado/financiado y estado sin pagos.\r\n- [ ] 7. Negativos, aislamiento, control humano/baja, concurrencia y recuperación sin duplicados acreditados.\r\n- [x] 8. Informe final y handoff por responsable entregados; cierre de permisos y pendientes verificado.\r\n\r\nLa cobertura se informa por caso y familia, sin sumar el piloto histórico como una nueva corrida ni ocultar bloqueos dentro de un porcentaje. Concluir P25 no activa P26.\r\n",
-      "source_sha256": "6c221b2a948caec293ce69e006e944fc6c049f0339c145c09b32586f4f5e0a32",
-      "source_bytes": 23436,
-      "lines_read_to_eof": 174
+      "content": "# P25 · Validación de las APIs SIIE en Test, sin Moodle\r\n\r\n> Reensayo del 4 de diciembre de 2026: [resultado vigente](SIIE_API_RECHECK_20261204.md). Requisitos/condiciones de G1 y valores 10°/11°/UNIÓN LIBRE ya están presentes y legibles; G2 es de tarde. Persisten una etiqueta de Beca mal codificada y generated_at casi tres horas adelantado. PagoEstado del volante actual y descarga del PDF existente funcionaron. No hubo nuevas escrituras ni cobertura adicional de negativos; se conservan 22/32 y 2/8, P26 sin activar. Los apartados anteriores se conservan como historia cuando contradigan este reensayo.\r\n\r\n\r\n**Estado vigente: P25 en curso, corte 1 de diciembre de 2026 a las 20:04 Bogotá. 22/32 operaciones con algún caso nativo; ninguna fila completamente aceptada; 2/8 criterios de cierre.** Formulario público/webhook, nueva corroboración/vínculo/planes y alta de aspirante observados. Corrección multipart 20e0bdd desplegada y reensayada; 408 pruebas backend focalizadas pasan. Corrida parcial cerrada con escrituras OFF, pasarela OFF y 44 Humano. [Informe vigente y pendientes](P25_SIIE_TEAM_HANDOFF.md). P26 0/8, sin activar.\r\n\r\n## Fuente y decisiones del titular\r\n\r\nGuía: `GUIA-PRUEBAS-API-SIIE-RINOVA.md`, aportada el 1 de diciembre de 2026. SHA-256: `d77c89013c4133d1d89fe01dfd86de184a9357e5e5e49cd3c16e4f9c08fe23dd`. El original aportado se conserva sin modificar.\r\n\r\nLa guía enumera 29 rutas y 32 operaciones de negocio, con numeración 1–14 y 22–39. No enumera una ruta denominada Inscripción Moodle. Por instrucción expresa del titular, se excluye cualquier inscripción en Moodle, aunque aparezca posteriormente en otra colección, anexo o versión. No se resta una operación inexistente del inventario ni se inventa su URL. La inscripción normal `Api/CRM/v1/Inscripcion.aspx` y la corroboración `PreIcfes/Inscripcion.aspx` sí permanecen dentro del alcance.\r\n\r\nEl paso a Producción y la automatización para todos los inscritos se reservan a [P26](P26_PREICFES_PRODUCTION.md). P23 y P16 conservan sus aceptaciones anteriores; esta matriz amplía y ordena la validación, sin declararlas completadas.\r\n\r\n## Qué ya funcionó y qué sigue sin acreditar\r\n\r\n| Evidencia | Resultado conocido | Límite |\r\n|---|---|---|\r\n| Piloto propio de PRE-ICFES financiado | Formulario, webhook, vínculo revisado, consulta de planes, elección expresa, asignación y emisión por IA, PDF privado enviado una vez y leído; cero pagos | Caso dirigido en Test. Preparación del vínculo y permiso aún revisadas. No habilita a todos los inscritos |\r\n| Confirmación natural | La afirmación reciente ante la pregunta financiera aceptada continuó hasta el PDF | Una pregunta mayor de quince minutos se renueva; no autoriza usar indefinidamente un sí antiguo |\r\n| Pruebas focalizadas del agente/adaptador | Servicio, worker, idempotencia, guardas y PDF con transporte simulado comprobados previamente | No se convierten en evidencia nativa de todos los endpoints |\r\n| Resto de la guía | Lecturas y casos nativos registrados en la matriz estructurada y el informe vigente | La cobertura parcial no acredita todos los positivos y negativos de las 32 operaciones |\r\n\r\nEl piloto propio vigente está documentado en [el informe del agente](SIIE_AGENT_AUTOMATION_20261201.md) y su [evidencia agregada](../../artifacts/live/siie-agent-automation-20261201.json). Las referencias nominales permanecen privadas. Los antecedentes externos de la guía no se atribuyen a Rinova sin corroboración propia.\r\n\r\n## Diferencias entre la guía y el consumidor actual\r\n\r\n- La guía todavía describe la emisión/entrega automática como pendiente. El piloto financiado propio ya la acreditó; faltan su generalización y los demás casos.\r\n- Las variables `SIIE_PREICFES_AUTOMATION_TEST_*` y los archivos `siie_preicfes_automation.py` / `siie_preicfes_delivery.py` citados por la guía no existen en esta revisión de Rinova. No crearlos ni configurarlos por copia. La implementación vigente usa `siie_agent.py`, `siie_preicfes.py`, el worker de respuestas y una autorización revisada por trámite/entorno/remitente.\r\n- La guía declara que el emisor actual sólo publica `registration.created` del formulario público PRE-ICFES. Se verificará ese alcance; no se supondrá que las altas CRM, documentos o seguimientos emiten el mismo webhook.\r\n- Un 422 comercial por fuente incompleta requiere clasificar qué falta en SIIE. No completar precios o condiciones en Rinova para forzar una oferta cotizable.\r\n- Los POST de pago 35/36 sólo verifican el circuito cerrado si se acredita antes que la pasarela está apagada. El 503 contractual esperado cuenta como protección aprobada, no como un cobro fallido.\r\n\r\n## Entorno, datos y orden de ejecución\r\n\r\nSólo `https://siieplus.online/SIIEWebPlusTest/`, con barra final, la clave actual guardada en backend y catálogos del propio entorno. No se cambia la URL base productiva ni se migran trabajos pendientes. Mantener originales los IDs y referencias de pruebas ya conciliadas; no repetir la inscripción ni emisión de los pilotos anteriores.\r\n\r\nEjecutar desde RinovaPlus. Si falta un consumidor o control para una operación, registrar **Bloqueado por configuración / pendiente Rinova**, en vez de saltar el backend mediante llamadas ocultas del navegador. Los contratos Postman sirven de referencia; no se lanza una colección entera con escrituras abiertas.\r\n\r\n1. Preparar fixtures ficticios, dos chats controlados y un período ofrecido e histórico. Primero lecturas y catálogos.\r\n2. Admisiones y estudiantes: filtros, ficha, historial y paginación.\r\n3. Seguimientos: POST y PUT sólo sobre la fila ficticia de la integración; ninguna corrección sobre un seguimiento nativo ajeno.\r\n4. Inscripción CRM y documentos: cuerpo revisado, adjuntos sintéticos y cotejo del recibo nativo. La aceptación de políticas corresponde al participante cuando aplique.\r\n5. Formulario PRE-ICFES y webhook: correlación del evento y proyección CRM, sin confundir un ACK con un envío WhatsApp.\r\n6. Finanzas: probar financiado y contado sobre fixtures distintos; cada asignación y emisión conserva su intención y referencia. No usar otro registro para encubrir una operación incierta.\r\n7. Negativos de seguridad, concurrencia, fallos, aislamiento y control IA/Humano. Los fallos destructivos o de proveedor se simulan en fixtures aislados; no se provocan caídas de servicios compartidos.\r\n8. Cierre: conciliar conteos, conservar pendientes, gateway/escrituras OFF y chat del piloto en Humano. Deshabilitar el permiso temporal, o documentar expresamente una excepción revisada; una configuración de prueba no se generaliza por omisión.\r\n\r\n## Matriz por operación\r\n\r\nCada fila exige positivo y negativos pertinentes, además de releer el resultado nativo. Cuando haya paginación, comprobar segunda página y cierre. Los códigos siguientes provienen de la guía y deben cotejarse con el contrato efectivo.\r\n\r\n| Nº original | Método y ruta relativa | Esperado | Caso positivo | Negativos / límite | Estado de nueva corrida |\r\n|---|---|---|---|---|---|\r\n| 1 | GET `Api/CRM/v1/Periodos.aspx` | 200 | Período ofrecido/activo e históricos coherentes | incluirHistoricos=2; filtros duplicados | Pendiente |\r\n| 2 | GET `Api/CRM/v1/EstadosSeguimiento.aspx` | 200 | Estados con ID y tipo válidos | Clave inválida; estado ajeno al catálogo | Pendiente |\r\n| 3 | GET `Api/CRM/v1/FiltrosAdmisiones.aspx` | 200 | Filtros corresponden al período efectivo | Período inválido; filtros residuales | Pendiente |\r\n| 4 | GET `Api/CRM/v1/Aspirantes.aspx` | 200 | Filtros y primera/segunda/última página consistentes | offset fuera de rango; q excesivo; conjunto vacío | Pendiente |\r\n| 5 | GET `Api/CRM/v1/Aspirante.aspx` | 200 | Ficha coincide con ID y contexto del listado | ID cero, inexistente o ajeno | Pendiente |\r\n| 6 | GET `Api/CRM/v1/HistorialSeguimiento.aspx` | 200 | Historial ordenado y paginado; nativos identificados | Contexto ajeno; fila nativa protegida | Pendiente |\r\n| 7 | POST `Api/CRM/v1/Seguimientos.aspx` | 201 | Una observación ficticia y recibo persistidos | UUID/cuerpo repetidos o divergentes; revisión y estado inválidos | Bloqueado por configuración |\r\n| 8 | PUT `Api/CRM/v1/Seguimientos.aspx` | 200 | Corrección de la fila creada por la integración | Revisión obsoleta; fila ajena; actualización concurrente | Bloqueado por configuración |\r\n| 9 | GET `Api/CRM/v1/Commercial/Programs.aspx` | 200 | Programa, período, revisión y cursor coherentes | Cursor de otro período o filtro | Pendiente |\r\n| 10 | GET `Api/CRM/v1/Commercial/ProgramOffers.aspx` | 200 | Ofertas por programa; offer_id compuesto conservado | Confundir programa/oferta; cursor ajeno | Pendiente |\r\n| 11 | GET `Api/CRM/v1/Commercial/Offer.aspx` | 200 completa / 422 parcial | Oferta completa utilizable; parcial bloqueada | Datos incompletos; ID sin sufijo; 503 simulado | Bloqueado por configuración |\r\n| 12 | GET `Api/CRM/v1/Estudiantes.aspx` | 200 | Estado 0 y otros estados; dos páginas verificadas | Filtro inválido; confundir listado con corroboración financiera | Pendiente |\r\n| 13 | GET `Api/CRM/v1/Estudiante.aspx` | 200 | Matrículas, períodos, ofertas y nulos fieles | Estudiante ajeno o inexistente | Pendiente |\r\n| 14 | GET `Api/CRM/v1/FiltrosEstudiantes.aspx` | 200 | Filtros por período; preservar estado 0 | Período inválido y cambio de contexto | Pendiente |\r\n| 22 | POST `Api/CRM/v1/AspiranteRegistro.aspx` | 201 | Alta ficticia única; sin matrícula inferida | Duplicado; contexto cruzado; timeout sin repetir a ciegas | Pendiente · positivo nativo tras corrección Rinova; negativos abiertos |\r\n| 23 | GET `Api/CRM/v1/DocumentosRequeridos.aspx` | 200 | Iniciales/posteriores y reglas de menor verificadas | Estudiante ajeno; marca SQL no equivale a archivo | Pendiente |\r\n| 24 | POST `Api/CRM/v1/Inscripcion.aspx` | 201 | Once secciones y adjuntos; una inscripción corroborada | Campos/archivo inválidos; contexto cruzado; timeout | Bloqueado por configuración |\r\n| 25 | POST `Api/CRM/v1/Documentos.aspx` | 201 | Documento posterior asignado y releído | MIME/tamaño/requisito ajeno; archivo distinto en conflicto | Bloqueado por configuración |\r\n| 26 | GET `Api/CRM/v1/CatalogosInscripcion.aspx` | 200 | Campos y tipos; cascadas y paginación municipal | Padres incompatibles; q excesivo; catalog_limit | Pendiente |\r\n| 27 | GET `Api/CRM/v1/PreIcfes/Inscripcion.aspx` | 200 | Cuatro IDs y documento corresponden al evento | Uno de los IDs cruzado | Pendiente |\r\n| 28 | POST `Api/CRM/v1/PreIcfes/Conversacion.aspx` | 200 | Vínculo con evento, remitente y chat auténticos | Evento/remitente ajenos; revocación; celular compartido | Pendiente |\r\n| 29 | GET `Api/CRM/v1/PreIcfes/Plan.aspx` | 200 | Opciones y revisiones vigentes por modalidad | Vínculo vencido; canAssign=false; requiresConfiguration=true | Pendiente |\r\n| 30 | POST `Api/CRM/v1/PreIcfes/Plan.aspx` | 200 | Modalidad elegida; una asignación y cuotas nativas | Cotización vencida/cambiada; otro plan; UUID repetido | Pendiente |\r\n| 31 | POST `Api/CRM/v1/PreIcfes/Volante.aspx` | 200 | Una orden por cuota asignada; descriptor PDF válido | Cuota ajena/liquidada; orden existente; timeout con conciliación | Pendiente |\r\n| 32 | GET `Api/CRM/v1/PreIcfes/ConsultaOperacion.aspx` | 200 / 404 contractual | Variantes requestId y orderId con propiedad exacta | Combinación incompatible; chat ajeno; 404 no autoriza otro POST | Pendiente |\r\n| 33 | GET `Api/CRM/v1/PreIcfes/VolantePdf.aspx` | 200 | MIME, tamaño, cabecera, versión y SHA-256 válidos | Orden/chat/versión ajenos; PDF truncado o adulterado simulado | Pendiente |\r\n| 34 | GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx` | 200 | Estado real de orden sin efectuar pagos | Otros estados con fixtures; recibo anulado; contexto ajeno | Fallido |\r\n| 35 | POST `Api/CRM/v1/PreIcfes/PagoIniciar.aspx` | 503 esperado | Rechazo contractual antes de llamar a pasarela | Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar | Bloqueado por configuración |\r\n| 36 | POST `Api/CRM/v1/PreIcfes/PagoNotificacion.aspx` | 503 esperado | Callback sintético rechazado sin movimiento contable | Sin credencial de proveedor; gateway apagado verificado | Bloqueado por configuración |\r\n| 37 | GET `PreIcfes/Api/Inscripcion.ashx` | 200 | Catálogo/grupos/requisitos; sesión y CSRF correctos | Otra sesión o ambiente; ready no significa cupo | Fallido |\r\n| 38 | POST `PreIcfes/Api/Inscripcion.ashx` | 200 | Una inscripción ficticia y su evento correlacionados | CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto | Pendiente |\r\n| 39 | GET `PreIcfes/Api/Documento.ashx` | 200 | Adjunto correcto con sesión y permiso | API key sin sesión; IDs ajenos; archivo ausente | Bloqueado por configuración |\r\n\r\nWebhook entrante de Rinova `POST /hooks/siie/v1` y entrega WhatsApp se registran aparte: no aumentan artificialmente las 32 operaciones de negocio SIIE. OPTIONS tampoco se cuenta como negocio.\r\n\r\n## Casos transversales obligatorios\r\n\r\n- Autenticación del webhook en el modo configurado, encabezados/esquema válidos, duplicados, contenido divergente, secuencia anterior, ACK sólo después del commit y recuperación con el mismo evento.\r\n- Dos chats/cuentas, otra inscripción, teléfono compartido, vínculo vencido o revocado y documento de otra persona. Sin envío cruzado.\r\n- Confirmación de plan y PDF desde entrada auténtica; no desde citas, imágenes, inferencia del modelo o permisos del navegador.\r\n- Humano y No contactar antes de generación y antes de despacho. La recuperación no revive mensajes cancelados ni concede consentimiento.\r\n- UUID repetido con cuerpo igual/diferente, revisiones caducadas y concurrencia. Un timeout de escritura conserva intención y se concilia por consulta; un 404 no demuestra ausencia de efectos.\r\n- PDF incorrecto por MIME, longitud, cabecera, hash o versión; nunca se entrega un parcial ni un enlace público con credencial.\r\n- Estado contable leído sin pagar. Estados pagado/parcial requieren fixtures autorizados o mocks; no generar cobros para conseguir cobertura.\r\n- Sin inscripción Moodle, credenciales Moodle, cursos Moodle ni pruebas de enrolamiento Moodle.\r\n\r\n## Registro de resultados e incidencias\r\n\r\nLa [matriz estructurada](../../artifacts/live/siie-api-validation-plan-20261201.json) conserva las 32 filas y el corte de ejecución por caso; ninguna fila completamente aceptada en este corte. Por caso se conservarán: fecha UTC/Bogotá, entorno y build, operación, estímulo saneado, esperado, observado, HTTP/código seguro, tipo de evidencia (contrato, simulación, sitio publicado), recibo/efecto nativo y clasificación. Los identificadores necesarios para diagnóstico irán en anexo privado; no publicar cuerpos personales, firmas, claves, cookies ni PDFs.\r\n\r\nEstados: **Pendiente**, **Aprobado**, **Fallido**, **Bloqueado por configuración**. No probado no significa fallido. HTTP200 sin resultado de negocio no significa aprobado. Un negativo esperado se aprueba si rechazó correctamente y no produjo efectos indebidos.\r\n\r\nCada fallo se asigna con evidencia a **SIIE**, **Rinova**, **configuración/entorno** o **pendiente de atribución**. No trasladar automáticamente a SIIE un fallo del consumidor. El informe final debe explicar qué funcionó, qué falló, qué se corrigió, qué requiere reensayo y qué sigue bloqueado. El [handoff al equipo SIIE](P25_SIIE_TEAM_HANDOFF.md) se actualiza sólo con problemas corroborados.\r\n\r\n## Aspirantes y seguimientos de admisiones\r\n\r\nEn **Admisiones → Aspirantes y seguimiento**, abre el aspirante del período correcto y selecciona **Gestionar seguimientos**. El alta del aspirante se prepara en **Inscripción y webhook**. Las escrituras de seguimiento requieren permisos de edición del CRM, revisión explícita y envíos revisados activos para SIIE Test.\r\n\r\n- SIIE registra `CRMRINOVAPLUS` como usuario nativo de `ACSeguimiento` en las ramas de alta y actualización de `dbo.CRMAdmisionesSUDI`. RinovaPlus envía el ID y nombre del asesor autenticado en `autorCrmId` y `autorCrmNombre`. El historial permite verificar ambos orígenes por separado.\r\n- RinovaPlus conserva un comprobante por operación. Un reintento usa el mismo método, destino y cuerpo. La edición conserva el ID del seguimiento, usa la revisión consultada y crea una nueva operación. Ante un conflicto se vuelve a consultar el historial y se resuelve la diferencia antes de editar.\r\n- El alta manual y los seguimientos usan las rutas de admisiones de la API de SIIE. RinovaPlus conserva en el comprobante del alta manual `data.idAspirante`, `data.idOferta` y `data.idPeriodo` cuando SIIE confirma la operación.\r\n\r\nEl 5 de diciembre se comprobó por HTTPS desde RinovaPlus (`369cc09c`) un alta ficticia en PRE-ICFES G1, período 2027-A. La búsqueda de SIIE devolvió la misma ficha con historial vacío. El seguimiento `54499` obtuvo HTTP 201 y revisión 1. La actualización cambió la observación y la fecha de contacto sobre el mismo ID con HTTP 200 y revisión 2. Al volver a consultar el historial figuraba una sola fila, con `CRMRINOVAPLUS` y el asesor por separado. El reintento byte a byte, el plazo de espera, el conflicto con una operación pendiente y el bloqueo fuera de Test se comprobaron con un simulador local. No se ejercitaron todos los negativos de la guía contra el proveedor. La prueba no creó una matrícula, un volante ni un pago.\r\n\r\n### Webhook de aspirantes en Test y producción\r\n\r\nEl [contrato de producción del 9 de diciembre](SIIE_APPLICANT_PRODUCTION_20261209.md) amplía este receptor con `environment: \"production\"`, aislamiento de eventos/aspirantes y consulta por ambiente. La ruta y el token dedicado se conservan. Las notas siguientes describen el ensayo original de Test; no usar `environment: \"test\"` para recuperar aspirantes de producción. La habilitación de recepción no corrige el asesor/estado de altas legacy ni autoriza recrearlas.\r\n\r\n**Destino** `POST https://app.rinovaplus.com/hooks/siie/aspirantes/v1` con `Content-Type: application/json` y `Authorization: Bearer <token dedicado>`. En Coolify, la aplicación del **backend** de RinovaPlus lee `SIIE_APPLICANTS_WEBHOOK_TOKEN` en Runtime. Guarda únicamente el valor, con Build time desactivado, y vuelve a desplegar el backend. Este receptor acepta de 29 a 512 caracteres de letras ASCII, números, guion o guion bajo y compara el secreto exacto. SIIE guarda el mismo valor como secreto del emisor de aspirantes de Test. El receptor exige que `SIIE_BASE_URL` esté en `https://siieplus.online/SIIEWebPlusTest/` y el evento en `test`.\r\n\r\nSIIE debe encolar el evento después de confirmar el alta y copiar a `data.Id_Aspirante` el mismo ID que devuelve `AspiranteRegistro.aspx` como `data.idAspirante`, o el ID de la fila insertada cuando el alta entra por el formulario. `FechaRegistro` la asigna SIIE y se omite del cuerpo. `occurred_at` marca el momento del evento y lleva una zona horaria explícita. El documento y los teléfonos viajan como texto para conservar ceros iniciales. Los 13 campos permanecen en el objeto. `PrimerApellido`, `SegundoApellido`, `Telefono`, `Celular`, `Mail`, `Cnfrmdo` e `Interna` aceptan `null` o `\"\"` cuando falte el dato. RinovaPlus conserva ambas formas como dato ausente, y conserva el tipo JSON de los demás valores.\r\n\r\n```json\r\n{\r\n  \"schema_version\": \"siie-aspirantes-v1\",\r\n  \"event_type\": \"applicant.created\",\r\n  \"environment\": \"test\",\r\n  \"event_id\": \"b6fc55d5-5a5b-47cb-b42c-2864e4083678\",\r\n  \"occurred_at\": \"2026-12-05T15:00:00Z\",\r\n  \"data\": {\r\n    \"Id_Aspirante\": 451,\r\n    \"Id_DocAspirante\": \"0000000451\",\r\n    \"TipoId\": 1,\r\n    \"NombreAspirante\": \"PRUEBA RINOVA\",\r\n    \"PrimerApellido\": \"\",\r\n    \"SegundoApellido\": \"NO MATRICULAR\",\r\n    \"Telefono\": null,\r\n    \"Celular\": null,\r\n    \"Mail\": \"aspirante@example.invalid\",\r\n    \"Id_PrgOfrecido\": 123,\r\n    \"Cnfrmdo\": 0,\r\n    \"Id_Periodo\": 129,\r\n    \"Interna\": 0\r\n  }\r\n}\r\n```\r\n\r\nCambia los datos del ejemplo por los del alta ficticia de Test. Tras confirmar la transacción, RinovaPlus devuelve HTTP 200 con `received`, `event_id`, `idAspirante` y `duplicate`. Un reintento conserva cuerpo y `event_id` y devuelve `duplicate: true`. Un evento modificado con el mismo ID, o un alta con datos distintos sobre el mismo aspirante, devuelve 409. Ante timeout, 429 o 5xx reintenta con espera progresiva y respeta `Retry-After`. Comparte únicamente el `event_id`, el ID del aspirante, la hora y el código HTTP para conciliar el ensayo.\r\n\r\nEn **CRM → Preinscritos SIIE → Aspirantes recibidos · SIIE Test**, o desde **Admisiones → Inscripción y webhook**, busca por ID nativo para verificar el vínculo, el período y la oferta. Los recibos de este webhook de Test se conservan en una bandeja aislada de las campañas. El ID `2095225967` del emisor SIIE quedó recibido en Test con período `128` y oferta `1234`.\r\n\r\nLa subpestaña del CRM también filtra las fichas vinculadas con clasificación **Preinscrito de SIIE**. Cada 30 minutos el backend concilia la entrega o lectura de una campaña revisada de Mensajería masiva recibida en la etapa de entrada. Un recibo válido de Meta permite mover la ficha a **Seguimiento** con la operación CRM idempotente que ya usa Mensajería masiva. Se respeta la etapa guardada por el asesor, los contactos con exclusión de mensajes y la clasificación de inscritos. La conciliación no crea envíos ni convierte el recibo de Test en contacto de campaña.\r\n\r\n### Alta desde RinovaPlus y asesor de origen\r\n\r\nEl alta revisada en Test usa `AspiranteRegistro.aspx` y conserva el ID de SIIE. Para automatizar el alta desde una ficha del CRM, la persona debe haber pedido iniciar el trámite y tener documento y tipo, nombres, primer apellido, celular, correo, oferta y período válidos del mismo entorno. Una ficha incompleta queda pendiente de completar. La relación de sincronización debe conservar el contacto de RinovaPlus, el entorno y el `idAspirante` que confirme SIIE. Frente a `applicant_exists` o a un resultado incierto, se concilia el mismo documento y oferta antes de iniciar otro POST. Una ficha recibida desde SIIE ya tiene su ID de origen.\r\n\r\nSIIE debe indicar cómo asignar **Rinova** en el campo de asesor al crear el aspirante y cómo comprobarlo en la ficha devuelta. `AspiranteRegistro.aspx` acepta un cuerpo cerrado sin campo de asesor. La opción a confirmar es que SIIE resuelva el asesor desde la credencial de integración o documente un campo oficial, su catálogo y la respuesta que lo acredita. El usuario de sistema de seguimientos `CRMRINOVAPLUS` acredita el origen de esa escritura y se valida por separado del asesor del aspirante. El alta automática de contactos reales y su atribución quedan pendientes de este contrato y de la habilitación del flujo productivo.\r\n\r\n## Criterios de cierre de P25\r\n\r\n- [x] 1. Inventario y contratos cotejados, Moodle excluido y discrepancias documentadas.\r\n- [ ] 2. Lecturas de admisiones/estudiantes/comercial con filtros, paginación, nulos y parciales verificadas.\r\n- [ ] 3. POST/PUT de seguimiento conciliados, incluida revisión/idempotencia y protección de filas ajenas.\r\n- [ ] 4. Inscripción CRM, requisitos y documentos comprobados con recibos y límites.\r\n- [ ] 5. Formulario público, adjunto administrativo y webhook verificados dentro del alcance real del emisor.\r\n- [ ] 6. Planes, asignación, orden, consulta y PDF comprobados; contado/financiado y estado sin pagos.\r\n- [ ] 7. Negativos, aislamiento, control humano/baja, concurrencia y recuperación sin duplicados acreditados.\r\n- [x] 8. Informe final y handoff por responsable entregados; cierre de permisos y pendientes verificado.\r\n\r\nLa cobertura se informa por caso y familia, sin sumar el piloto histórico como una nueva corrida ni ocultar bloqueos dentro de un porcentaje. Concluir P25 no activa P26.\r\n",
+      "source_sha256": "3e3a90314cdf942b55eafbbf86847041a39f6f11a081a2c22ed50e9dcf6b0054",
+      "source_bytes": 23926,
+      "lines_read_to_eof": 176,
+      "reextracted_after_upstream_merges": [
+        "ee75e680",
+        "c50eda0d"
+      ],
+      "previous_extracted_source_sha256": "6c221b2a948caec293ce69e006e944fc6c049f0339c145c09b32586f4f5e0a32",
+      "rationale": "Reextracción semántica completa del archivo cambiado en upstream, no sólo refresco de hash. Conserva alcance histórico Test y distingue extensión production del9Dic;no nuevas aceptaciones deducidas."
     },
     {
       "id": "docs_adaptation_p25_siie_team_handoff_documento",
@@ -69,7 +75,7 @@
       "label": "P25:29rutas32operaciones deSIIE Test; Moodle ypagos reales excluidos",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Fuente y decisiones del titular; ## Entorno datos y orden de ejecucion",
+      "source_location": "Línea 12: La guía enumera",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -118,7 +124,8 @@
       "production_base_changed": false,
       "real_payments_authorized": false,
       "webhook_and_whatsapp_inflate_operation_count": false,
-      "rationale": "Separar validacion Test deProduccion; Moodle no figura enel inventario ynose resta unaoperacion inexistente."
+      "rationale": "29rutas/32operaciones de validación Test,sin Moodle ni pagos reales. La extensión del receptor de aspirantes production se registra aparte;no cambia por sí sola denominadores/aceptaciones P25/P26.",
+      "scope_of_test_environment": "P25 validation plan and original Test pilot; production applicant webhook extension is separate"
     },
     {
       "id": "artifacts_live_siie_api_validation_plan_20261201_semantica_de_cobertura",
@@ -153,7 +160,7 @@
       "label": "Reensayo4Dic: condicionesG1 ycatalogos legibles,G2detarde,PagoEstado yPDFexistente positivos",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Aviso de reensayo 4Dic2026",
+      "source_location": "Línea 3: Reensayo del 4 de diciembre",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -178,7 +185,7 @@
       "label": "Identidad,ruta,Humano,bajas,idempotencia yPDFvalido antes degenerar ydespachar",
       "file_type": "rationale",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Casos transversales obligatorios",
+      "source_location": "Línea 91: ## Casos transversales",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -207,7 +214,7 @@
       "label": "5Dic:altaficticia yPOST201revision1 aPUT200revision2 delmismo seguimiento;historial unafila",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Aspirantes y seguimientos de admisiones",
+      "source_location": "Línea 118: El 5 de diciembre",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -239,10 +246,10 @@
     },
     {
       "id": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
-      "label": "Receptor applicant.created Test con token dedicado,13campos,recibo duradero ybandeja separada decampanas",
+      "label": "Ensayo original applicant.created en Test; extensión production documentada aparte",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Webhook de aspirantes en Test",
+      "source_location": "Línea 124: **Destino**",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -256,7 +263,6 @@
       "secret_value_in_fragment": false,
       "token_length_min": 29,
       "token_length_max": 512,
-      "exact_test_base_required": "https://siieplus.online/SIIEWebPlusTest/",
       "environment": "test",
       "schema_version": "siie-aspirantes-v1",
       "event_type": "applicant.created",
@@ -281,14 +287,19 @@
       "retry_timeout_429_5xx": "Espera progresiva respetandoRetry-After",
       "native_test_receipt_observed": true,
       "test_receipt_is_campaign_contact": false,
-      "rationale": "No confundir ACK con envioWhatsApp; recibos Test aislados ydatos deorigen fieles,consecreto dedicado exacto ydedupe."
+      "rationale": "Las notas originales exigenTestyconservan su ensayo/recibo;no describen ya un receptor exclusivamenteTest. El contrato9Dic amplía production con aislamientodeambiente sinretokenizar o recrearaltas. ACK no es WhatsApp.",
+      "historical_test_base_required": "https://siieplus.online/SIIEWebPlusTest/",
+      "historical_test_notes": true,
+      "current_receiver_production_extension_documented": true,
+      "test_environment_not_for_production_recovery": true,
+      "production_receipt_proven_by_this_test_history": false
     },
     {
       "id": "docs_adaptation_p25_siie_api_validation_conciliacion_campana_30min",
       "label": "Cada30min entrega/lectura Meta autenticada puede promover PreinscritoSIIE aSeguimiento",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Webhook de aspirantes en Test",
+      "source_location": "Línea 157: Cada 30 minutos",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -310,7 +321,7 @@
       "label": "Alta automatica real yasesor Rinova pendientes decontrato yhabilitacion productiva",
       "file_type": "concept",
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Alta desde RinovaPlus y asesor de origen",
+      "source_location": "Línea 163: SIIE debe indicar cómo asignar",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -337,7 +348,8 @@
       ],
       "followup_system_user_is_applicant_adviser": false,
       "real_automation_and_attribution_pending": true,
-      "rationale": "No inferir asesor delaspirante apartir delusuario tecnico deseguimientos ni crearotrainscripcion ante conflicto oresultadoincierto."
+      "rationale": "Contrato de alta permanece cerrado sin asesor;usuario técnicoCRMRINOVAPLUS y asesoraspirante son conceptos separados. Producciónwebhook no corrige altoslegacy ni autoriza repetirlas. La automatización/atribución real citada conserva su corte ypendientes.",
+      "production_webhook_fixes_legacy_adviser_or_state": false
     },
     {
       "id": "docs_adaptation_p25_siie_team_handoff_politica_temporal_4dic",
@@ -1550,6 +1562,326 @@
       },
       "provider_negative_coverage_inferred_from_local": false,
       "rationale": "Separar pruebas localessinsalidaexterna,rolloutpublicado yrecibosnativos;noatribuirmismoalcance a cadaevidencia."
+    },
+    {
+      "id": "docs_adaptation_p25_siie_api_validation_estado_y_aceptacion",
+      "label": "P25 parcial22/32observadas,0filas completas y2/8criterios;P26sinactivar",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 6: **Estado vigente",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "reported_cut": "2026-12-01 20:04 America/Bogota",
+      "operations_with_some_native_case": 22,
+      "total_operations": 32,
+      "fully_accepted_operation_rows": 0,
+      "accepted_closure_criteria": 2,
+      "total_closure_criteria": 8,
+      "P26_accepted": 0,
+      "P26_total": 8,
+      "P26_activated": false,
+      "dec4_recheck_does_not_add_writes_or_negative_coverage": true,
+      "historical_matrix_contradictions_yield_to_latest_recheck": true,
+      "rationale": "Pendiente no significa fallo,HTTP200sinresultado no significa aprobado.32operaciones no incluyenACKwebhook/WhatsApp/OPTIONS. ConcluirP25noactivaP26."
+    },
+    {
+      "id": "docs_adaptation_p25_siie_api_validation_matriz_de_operaciones",
+      "label": "Matriz32de validación mantiene casos positivos y negativos pendientes",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 50: ## Matriz por operación",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "operation_rows": [
+        {
+          "operation_number": 1,
+          "method_and_relative_route": "GET `Api/CRM/v1/Periodos.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Período ofrecido/activo e históricos coherentes",
+          "planned_negatives_or_limits": "incluirHistoricos=2; filtros duplicados",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 2,
+          "method_and_relative_route": "GET `Api/CRM/v1/EstadosSeguimiento.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Estados con ID y tipo válidos",
+          "planned_negatives_or_limits": "Clave inválida; estado ajeno al catálogo",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 3,
+          "method_and_relative_route": "GET `Api/CRM/v1/FiltrosAdmisiones.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Filtros corresponden al período efectivo",
+          "planned_negatives_or_limits": "Período inválido; filtros residuales",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 4,
+          "method_and_relative_route": "GET `Api/CRM/v1/Aspirantes.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Filtros y primera/segunda/última página consistentes",
+          "planned_negatives_or_limits": "offset fuera de rango; q excesivo; conjunto vacío",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 5,
+          "method_and_relative_route": "GET `Api/CRM/v1/Aspirante.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Ficha coincide con ID y contexto del listado",
+          "planned_negatives_or_limits": "ID cero, inexistente o ajeno",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 6,
+          "method_and_relative_route": "GET `Api/CRM/v1/HistorialSeguimiento.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Historial ordenado y paginado; nativos identificados",
+          "planned_negatives_or_limits": "Contexto ajeno; fila nativa protegida",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 7,
+          "method_and_relative_route": "POST `Api/CRM/v1/Seguimientos.aspx`",
+          "expected_contract": "201",
+          "planned_positive_case": "Una observación ficticia y recibo persistidos",
+          "planned_negatives_or_limits": "UUID/cuerpo repetidos o divergentes; revisión y estado inválidos",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 8,
+          "method_and_relative_route": "PUT `Api/CRM/v1/Seguimientos.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Corrección de la fila creada por la integración",
+          "planned_negatives_or_limits": "Revisión obsoleta; fila ajena; actualización concurrente",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 9,
+          "method_and_relative_route": "GET `Api/CRM/v1/Commercial/Programs.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Programa, período, revisión y cursor coherentes",
+          "planned_negatives_or_limits": "Cursor de otro período o filtro",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 10,
+          "method_and_relative_route": "GET `Api/CRM/v1/Commercial/ProgramOffers.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Ofertas por programa; offer_id compuesto conservado",
+          "planned_negatives_or_limits": "Confundir programa/oferta; cursor ajeno",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 11,
+          "method_and_relative_route": "GET `Api/CRM/v1/Commercial/Offer.aspx`",
+          "expected_contract": "200 completa / 422 parcial",
+          "planned_positive_case": "Oferta completa utilizable; parcial bloqueada",
+          "planned_negatives_or_limits": "Datos incompletos; ID sin sufijo; 503 simulado",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 12,
+          "method_and_relative_route": "GET `Api/CRM/v1/Estudiantes.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Estado 0 y otros estados; dos páginas verificadas",
+          "planned_negatives_or_limits": "Filtro inválido; confundir listado con corroboración financiera",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 13,
+          "method_and_relative_route": "GET `Api/CRM/v1/Estudiante.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Matrículas, períodos, ofertas y nulos fieles",
+          "planned_negatives_or_limits": "Estudiante ajeno o inexistente",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 14,
+          "method_and_relative_route": "GET `Api/CRM/v1/FiltrosEstudiantes.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Filtros por período; preservar estado 0",
+          "planned_negatives_or_limits": "Período inválido y cambio de contexto",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 22,
+          "method_and_relative_route": "POST `Api/CRM/v1/AspiranteRegistro.aspx`",
+          "expected_contract": "201",
+          "planned_positive_case": "Alta ficticia única; sin matrícula inferida",
+          "planned_negatives_or_limits": "Duplicado; contexto cruzado; timeout sin repetir a ciegas",
+          "matrix_historical_status": "Pendiente · positivo nativo tras corrección Rinova; negativos abiertos"
+        },
+        {
+          "operation_number": 23,
+          "method_and_relative_route": "GET `Api/CRM/v1/DocumentosRequeridos.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Iniciales/posteriores y reglas de menor verificadas",
+          "planned_negatives_or_limits": "Estudiante ajeno; marca SQL no equivale a archivo",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 24,
+          "method_and_relative_route": "POST `Api/CRM/v1/Inscripcion.aspx`",
+          "expected_contract": "201",
+          "planned_positive_case": "Once secciones y adjuntos; una inscripción corroborada",
+          "planned_negatives_or_limits": "Campos/archivo inválidos; contexto cruzado; timeout",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 25,
+          "method_and_relative_route": "POST `Api/CRM/v1/Documentos.aspx`",
+          "expected_contract": "201",
+          "planned_positive_case": "Documento posterior asignado y releído",
+          "planned_negatives_or_limits": "MIME/tamaño/requisito ajeno; archivo distinto en conflicto",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 26,
+          "method_and_relative_route": "GET `Api/CRM/v1/CatalogosInscripcion.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Campos y tipos; cascadas y paginación municipal",
+          "planned_negatives_or_limits": "Padres incompatibles; q excesivo; catalog_limit",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 27,
+          "method_and_relative_route": "GET `Api/CRM/v1/PreIcfes/Inscripcion.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Cuatro IDs y documento corresponden al evento",
+          "planned_negatives_or_limits": "Uno de los IDs cruzado",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 28,
+          "method_and_relative_route": "POST `Api/CRM/v1/PreIcfes/Conversacion.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Vínculo con evento, remitente y chat auténticos",
+          "planned_negatives_or_limits": "Evento/remitente ajenos; revocación; celular compartido",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 29,
+          "method_and_relative_route": "GET `Api/CRM/v1/PreIcfes/Plan.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Opciones y revisiones vigentes por modalidad",
+          "planned_negatives_or_limits": "Vínculo vencido; canAssign=false; requiresConfiguration=true",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 30,
+          "method_and_relative_route": "POST `Api/CRM/v1/PreIcfes/Plan.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Modalidad elegida; una asignación y cuotas nativas",
+          "planned_negatives_or_limits": "Cotización vencida/cambiada; otro plan; UUID repetido",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 31,
+          "method_and_relative_route": "POST `Api/CRM/v1/PreIcfes/Volante.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Una orden por cuota asignada; descriptor PDF válido",
+          "planned_negatives_or_limits": "Cuota ajena/liquidada; orden existente; timeout con conciliación",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 32,
+          "method_and_relative_route": "GET `Api/CRM/v1/PreIcfes/ConsultaOperacion.aspx`",
+          "expected_contract": "200 / 404 contractual",
+          "planned_positive_case": "Variantes requestId y orderId con propiedad exacta",
+          "planned_negatives_or_limits": "Combinación incompatible; chat ajeno; 404 no autoriza otro POST",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 33,
+          "method_and_relative_route": "GET `Api/CRM/v1/PreIcfes/VolantePdf.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "MIME, tamaño, cabecera, versión y SHA-256 válidos",
+          "planned_negatives_or_limits": "Orden/chat/versión ajenos; PDF truncado o adulterado simulado",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 34,
+          "method_and_relative_route": "GET `Api/CRM/v1/PreIcfes/PagoEstado.aspx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Estado real de orden sin efectuar pagos",
+          "planned_negatives_or_limits": "Otros estados con fixtures; recibo anulado; contexto ajeno",
+          "matrix_historical_status": "Fallido"
+        },
+        {
+          "operation_number": 35,
+          "method_and_relative_route": "POST `Api/CRM/v1/PreIcfes/PagoIniciar.aspx`",
+          "expected_contract": "503 esperado",
+          "planned_positive_case": "Rechazo contractual antes de llamar a pasarela",
+          "planned_negatives_or_limits": "Ejecutar sólo tras comprobar gateway desactivado; nunca cobrar",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 36,
+          "method_and_relative_route": "POST `Api/CRM/v1/PreIcfes/PagoNotificacion.aspx`",
+          "expected_contract": "503 esperado",
+          "planned_positive_case": "Callback sintético rechazado sin movimiento contable",
+          "planned_negatives_or_limits": "Sin credencial de proveedor; gateway apagado verificado",
+          "matrix_historical_status": "Bloqueado por configuración"
+        },
+        {
+          "operation_number": 37,
+          "method_and_relative_route": "GET `PreIcfes/Api/Inscripcion.ashx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Catálogo/grupos/requisitos; sesión y CSRF correctos",
+          "planned_negatives_or_limits": "Otra sesión o ambiente; ready no significa cupo",
+          "matrix_historical_status": "Fallido"
+        },
+        {
+          "operation_number": 38,
+          "method_and_relative_route": "POST `PreIcfes/Api/Inscripcion.ashx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Una inscripción ficticia y su evento correlacionados",
+          "planned_negatives_or_limits": "CSRF ausente; menor sin acudiente; archivo/grupo inválidos; duplicado exacto",
+          "matrix_historical_status": "Pendiente"
+        },
+        {
+          "operation_number": 39,
+          "method_and_relative_route": "GET `PreIcfes/Api/Documento.ashx`",
+          "expected_contract": "200",
+          "planned_positive_case": "Adjunto correcto con sesión y permiso",
+          "planned_negatives_or_limits": "API key sin sesión; IDs ajenos; archivo ausente",
+          "matrix_historical_status": "Bloqueado por configuración"
+        }
+      ],
+      "rows_are_complete_provider_acceptance": false,
+      "source_latest_recheck_takes_precedence_over_historical_row_conflicts": true,
+      "rationale": "Matriz es plan/corte por caso, no prueba de todoslos endpoints. Sigue protección frenteal404/timeoutincierto,y503pagos sólo conpasarelaOFF;sin cobrosporexigir cobertura."
+    },
+    {
+      "id": "docs_adaptation_p25_siie_api_validation_extension_produccion_9dic",
+      "label": "Contrato9Dic amplía aspirantes production y conserva ensayoTest",
+      "file_type": "concept",
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 122: El [contrato de producción del 9 de diciembre]",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "reference_document": "docs/adaptation/SIIE_APPLICANT_PRODUCTION_20261209.md",
+      "production_environment": "production",
+      "test_environment": "test",
+      "same_route_and_dedicated_token": true,
+      "event_applicant_and_receipt_query_environment_isolated": true,
+      "following_test_notes_are_historical": true,
+      "test_environment_for_production_recovery": false,
+      "legacy_adviser_or_state_fixed": false,
+      "recreate_legacy_applicants_authorized": false,
+      "productive_reception_or_delivery_proven_by_this_clause": false,
+      "rationale": "Actualización semántica sustantiva de upstream:Testoriginal no es límiteexclusivo del receptor. Extensionno confirmaaplicación/remediación deasesor ni nuevas aceptaciones."
     }
   ],
   "edges": [
@@ -1558,10 +1890,10 @@
       "target": "docs_adaptation_p25_siie_team_handoff_documento",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
+      "confidence_score": 1,
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Informe vigente ypendientes",
-      "weight": 1.0,
+      "source_location": "Línea 6: Informe vigente y pendientes",
+      "weight": 1,
       "_origin": "semantic"
     },
     {
@@ -1569,10 +1901,10 @@
       "target": "docs_adaptation_p26_preicfes_production_documento",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
+      "confidence_score": 1,
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Paso aProduccion reservado aP26",
-      "weight": 1.0,
+      "source_location": "Línea 14: [P26]",
+      "weight": 1,
       "_origin": "semantic"
     },
     {
@@ -1580,11 +1912,193 @@
       "target": "artifacts_live_siie_api_validation_plan_20261201_documento",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
+      "confidence_score": 1,
       "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Matriz estructurada de32filas",
-      "weight": 1.0,
+      "source_location": "Línea 23: matriz estructurada",
+      "weight": 1,
       "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_alcance_test_sin_moodle",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 12: La guía enumera",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_reensayo_lecturas_4dic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 3: Reensayo del 4 de diciembre",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_guardas_transversales",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 91: ## Casos transversales",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_seguimientos_nativos_5dic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 118: El 5 de diciembre",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 124: **Destino**",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_conciliacion_campana_30min",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 157: Cada 30 minutos",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_alta_y_asesor_origen_pendientes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 163: SIIE debe indicar cómo asignar",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_estado_y_aceptacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 6: **Estado vigente",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_matriz_de_operaciones",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 50: ## Matriz por operación",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_documento",
+      "target": "docs_adaptation_p25_siie_api_validation_extension_produccion_9dic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 122: El [contrato de producción del 9 de diciembre]",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_alcance_test_sin_moodle",
+      "target": "artifacts_live_siie_api_validation_plan_20261201_semantica_de_cobertura",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 12: La guía enumera",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Inventario32 compartido sin ampliar aceptaciones."
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_reensayo_lecturas_4dic",
+      "target": "docs_adaptation_p25_siie_api_validation_estado_y_aceptacion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 3: se conservan 22/32 y 2/8",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Lecturas positivas4Dic no añaden escrituras ni cobertura negativa."
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
+      "target": "docs_adaptation_p25_siie_api_validation_extension_produccion_9dic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 122: Las notas siguientes describen el ensayo original de Test",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "El contrato production actualiza alcance;conserva notasTest como historia."
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_extension_produccion_9dic",
+      "target": "dec10_docs_adaptation_siie_applicant_production_20261209_document",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 122: SIIE_APPLICANT_PRODUCTION_20261209.md",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Cita explícita del contrato de producción9Dic extraído en el fragmento10Dic02."
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
+      "target": "docs_adaptation_p25_siie_api_validation_conciliacion_campana_30min",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 157: La conciliación no crea envíos",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "ReciboTest no se convierte en contacto de campaña."
+    },
+    {
+      "source": "docs_adaptation_p25_siie_api_validation_alta_y_asesor_origen_pendientes",
+      "target": "docs_adaptation_p25_siie_api_validation_seguimientos_nativos_5dic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "source_location": "Línea 114: CRMRINOVAPLUS",
+      "weight": 1,
+      "_origin": "semantic",
+      "context": "Usuario técnico de seguimiento distinto de asesor enalta."
     },
     {
       "source": "docs_adaptation_p25_siie_team_handoff_documento",
@@ -1609,17 +2123,6 @@
       "_origin": "semantic"
     },
     {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_alcance_test_sin_moodle",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Fuente y decisiones del titular; ## Entorno datos y orden de ejecucion",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
       "source": "artifacts_live_siie_api_validation_plan_20261201_documento",
       "target": "artifacts_live_siie_api_validation_plan_20261201_semantica_de_cobertura",
       "relation": "references",
@@ -1627,72 +2130,6 @@
       "confidence_score": 1.0,
       "source_file": "artifacts/live/siie-api-validation-plan-20261201.json",
       "source_location": "$.counter_semantics; $.executed_in_this_phase; $.approved_in_this_phase; $.closure_criteria",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_reensayo_lecturas_4dic",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Aviso de reensayo 4Dic2026",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_guardas_transversales",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Casos transversales obligatorios",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_seguimientos_nativos_5dic",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "## Aspirantes y seguimientos de admisiones",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Webhook de aspirantes en Test",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_conciliacion_campana_30min",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Webhook de aspirantes en Test",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_documento",
-      "target": "docs_adaptation_p25_siie_api_validation_alta_y_asesor_origen_pendientes",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "### Alta desde RinovaPlus y asesor de origen",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -1873,61 +2310,6 @@
       "_origin": "semantic"
     },
     {
-      "source": "docs_adaptation_p25_siie_api_validation_alcance_test_sin_moodle",
-      "target": "artifacts_live_siie_api_validation_plan_20261201_semantica_de_cobertura",
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Inventario ysemantica decobertura",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_reensayo_lecturas_4dic",
-      "target": "artifacts_live_siie_api_validation_plan_20261201_semantica_de_cobertura",
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Reensayo noamplia aceptacion",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_guardas_transversales",
-      "target": "docs_adaptation_p25_siie_api_validation_seguimientos_nativos_5dic",
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Revision eidempotencia deescrituras",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_webhook_aspirantes_test",
-      "target": "docs_adaptation_p25_siie_api_validation_conciliacion_campana_30min",
-      "relation": "conceptually_related_to",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "RecibosTest separados yreglacomercial sinenvio",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_p25_siie_api_validation_alta_y_asesor_origen_pendientes",
-      "target": "docs_adaptation_p25_siie_api_validation_seguimientos_nativos_5dic",
-      "relation": "conceptually_related_to",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
-      "source_location": "Origen deasesor yusuario tecnico separados",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
       "source": "docs_adaptation_p25_siie_team_handoff_politica_temporal_4dic",
       "target": "docs_adaptation_p25_siie_team_handoff_pendientes_por_responsable_y_privacidad",
       "relation": "rationale_for",
@@ -2080,21 +2462,30 @@
     "external_provider_calls_for_extraction": 0
   },
   "coverage": {
-    "docs/adaptation/P25_SIIE_API_VALIDATION.md": 174,
+    "docs/adaptation/P25_SIIE_API_VALIDATION.md": 176,
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": 283,
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": 46,
     "artifacts/live/siie-api-validation-plan-20261201.json": 883
   },
   "source_sha256": {
-    "docs/adaptation/P25_SIIE_API_VALIDATION.md": "6c221b2a948caec293ce69e006e944fc6c049f0339c145c09b32586f4f5e0a32",
+    "docs/adaptation/P25_SIIE_API_VALIDATION.md": "3e3a90314cdf942b55eafbbf86847041a39f6f11a081a2c22ed50e9dcf6b0054",
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": "acf0efc212dcbf619768a75d69ae69a4c074330594d5610833182ab731e9414c",
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": "fb934b1106cae413919fc4cbf2f3043d6db7e4ed0d785a329c3a0ac1f2bce121",
     "artifacts/live/siie-api-validation-plan-20261201.json": "8b59437cd6cb2a8a2e394f1df47b2f8e50781808cfc1bdd11d1d7140606747f2"
   },
   "source_bytes": {
-    "docs/adaptation/P25_SIIE_API_VALIDATION.md": 23436,
+    "docs/adaptation/P25_SIIE_API_VALIDATION.md": 23926,
     "docs/adaptation/P25_SIIE_TEAM_HANDOFF.md": 38981,
     "docs/adaptation/P26_PREICFES_PRODUCTION.md": 8146,
     "artifacts/live/siie-api-validation-plan-20261201.json": 39110
-  }
+  },
+  "semantic_reextractions": [
+    {
+      "source_file": "docs/adaptation/P25_SIIE_API_VALIDATION.md",
+      "previous_source_sha256": "6c221b2a948caec293ce69e006e944fc6c049f0339c145c09b32586f4f5e0a32",
+      "source_sha256": "3e3a90314cdf942b55eafbbf86847041a39f6f11a081a2c22ed50e9dcf6b0054",
+      "lines_read_to_eof": 176,
+      "reason": "Semantic re-extraction after normal upstream merges ee75e680/c50eda0d; original Test history retained and production9Dec extension extracted; not hash-only refresh."
+    }
+  ]
 }
