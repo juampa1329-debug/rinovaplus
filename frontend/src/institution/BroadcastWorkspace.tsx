@@ -6,6 +6,7 @@ import {
 import type { ImportCampaignDraft } from "./importCampaignDraft";
 import { BroadcastAudience } from "./BroadcastAudience";
 import { BroadcastProspectSetup } from "./BroadcastProspectSetup";
+import { BroadcastRegisteredReview } from "./BroadcastRegisteredReview";
 import { ReadableRecord } from "./ReadableRecord";
 import {
   BroadcastCampaignList,
@@ -969,6 +970,22 @@ function CampaignEditor({
       )}
       {initial && (
         <div hidden={showResults}>
+          {doc.purpose === "registered_preicfes_voucher" && !dirty && (
+            <BroadcastRegisteredReview campaign={key} />
+          )}
+          {doc.purpose === "registered_preicfes_voucher" &&
+            !dirty &&
+            editable && (
+              <BroadcastProspectSetup
+                key={`registered-setup-${key}`}
+                account={doc.integration_id}
+                registeredCampaign={{
+                  id: key,
+                  contactIds: doc.filters.contact_ids,
+                }}
+                changed={() => saved(key)}
+              />
+            )}
           <Field
             id="campaign-reason"
             label="Motivo de la operación"

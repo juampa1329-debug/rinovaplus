@@ -53,8 +53,15 @@ def check(c, s, recipient, *, controlled=False, queue=None):
         or campaign["Revision"] != recipient["CampaignRevision"]
     ):
         raise HTTPException(409, "broadcast_revision_changed")
+    if queue and (
+        not same(recipient["CurrentQueueId"], queue["QueueId"])
+        or not same(queue["IdentityId"], recipient["IdentityId"])
+        or not same(queue["IntegrationId"], campaign["IntegrationId"])
+    ):
+        raise HTTPException(409, "broadcast_queue_identity_mismatch")
     found, item = audience(c, s, campaign, controlled=controlled,
-                           target_identity=recipient["IdentityId"])
+                           target_identity=recipient["IdentityId"],
+                           **({"sending_queue": str(queue["QueueId"])} if queue else {}))
     candidate = next(
         (v for v in found if same(v["identity_id"], recipient["IdentityId"])), None
     )

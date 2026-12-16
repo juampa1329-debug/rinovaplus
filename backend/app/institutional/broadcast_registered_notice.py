@@ -59,7 +59,7 @@ def exclusion(document, template, person, progress, *, now=None):
     return None
 
 
-def prior_effects(c, settings, template_id, contact_ids):
+def prior_effects(c, settings, template_id, contact_ids, *, sending_queue=None):
     """Accepted or uncertain work is retained across campaigns and sender routes."""
     from app.institutional import db
 
@@ -76,7 +76,9 @@ def prior_effects(c, settings, template_id, contact_ids):
             "WHERE r.InstitutionId=? AND b.TemplateId=? "
             "AND COALESCE(g.TargetContactId,r.ContactId) IN "
             "(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?)) "
-            "AND (q.ExternalId IS NOT NULL OR q.State IN('sending','uncertain'))",
+            "AND (q.ExternalId IS NOT NULL OR q.State IN('sending','uncertain'))"
+            + (" AND (q.QueueId<>? OR q.ExternalId IS NOT NULL OR q.State<>'sending')" if sending_queue else ""),
             db.institution(settings), template_id, json.dumps(contact_ids),
+            *([sending_queue] if sending_queue else []),
         )
     }

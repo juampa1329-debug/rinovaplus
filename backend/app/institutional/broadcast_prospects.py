@@ -25,12 +25,19 @@ PROGRAMS = {
 
 class ProspectSetup(ConsentWrite):
     state: Literal["granted"] = "granted"
-    program: Literal["logistica", "aduanas", "all"]
+    program: Literal["logistica", "aduanas", "all", "registered_preicfes_voucher"]
+    campaign_id: str | None = None
     contact_ids: list[str] = Field(min_length=1, max_length=10)
     additional_phones: dict[str, str] = Field(default_factory=dict, max_length=10)
 
     @model_validator(mode="after")
     def bounded_setup(self):
+        if self.program == "registered_preicfes_voucher":
+            if not self.campaign_id or self.additional_phones:
+                raise ValueError("registered_notice_scope_required")
+            self.campaign_id = str(UUID(self.campaign_id))
+        elif self.campaign_id:
+            raise ValueError("registered_notice_scope_required")
         self.contact_ids = [str(UUID(v)) for v in self.contact_ids]
         if len(set(self.contact_ids)) != len(self.contact_ids):
             raise ValueError("prospect_contacts_duplicate")
@@ -170,6 +177,10 @@ def link(c, settings, integration, contact_id, program):
 
 
 def setup(service, auth, integration, body):
+    if body.program == "registered_preicfes_voucher":
+        from app.institutional.broadcast_registered_setup import setup as setup_registered
+
+        return setup_registered(service, auth, integration, body)
     from app.institutional.broadcasts import consent
 
     with service.tx(auth, True, recent=True) as (c, actor):
@@ -177,7 +188,7 @@ def setup(service, auth, integration, body):
         authorize(c, service.settings, auth, "inbox.write")
         digest, prior = db.replay(
             c, service.settings, actor["UserId"], str(body.operation_id),
-            "broadcast.prospect_setup", integration, body.model_dump(mode="json"),
+            "broadcast.prospect_setup", integration, body.model_dump(mode="json", exclude={"campaign_id"}),
         )
         if prior:
             result = prior
