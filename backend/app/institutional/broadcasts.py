@@ -235,7 +235,7 @@ def candidate_rows(c, s, document, *, target_identity=None):
     ]
 
 
-def audience(c, s, campaign, *, controlled=False, target_identity=None):
+def audience(c, s, campaign, *, controlled=False, target_identity=None, sending_queue=None):
     document = json.loads(campaign["Document"])
     if document["filters"].get("identity_ids"):
         from app.institutional.broadcast_routes import validate_selection
@@ -295,7 +295,7 @@ def audience(c, s, campaign, *, controlled=False, target_identity=None):
     from app.institutional import broadcast_registered_notice as registered_notice
 
     notice = document.get("purpose") == registered_notice.PURPOSE
-    notice_effects = registered_notice.prior_effects(c, s, campaign["TemplateId"], document["filters"].get("contact_ids", [])) if notice else set()
+    notice_effects = registered_notice.prior_effects(c, s, campaign["TemplateId"], document["filters"].get("contact_ids", []), **({"sending_queue": sending_queue} if sending_queue else {})) if notice else set()
     candidates = []
     scoped_candidates = (
         candidate_rows(c, s, document, target_identity=target_identity)

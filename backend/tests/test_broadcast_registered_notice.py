@@ -110,3 +110,32 @@ def test_prior_effect_query_is_scoped_portable_and_keeps_uncertain_work(monkeypa
     assert "q.ExternalId IS NOT NULL" in sql and "'sending','uncertain'" in sql
     translated = postgres_sql(sql, {name: "dbo." + name.split(".")[-1].lower() for name in ["crm_broadcast7.Recipient", "crm_broadcast7.Campaign", "crm_broadcast7.Attempt", "crm_channels2.SendJob", "crm_workspace.Merge"]})
     parse_sql(translated.replace("%s", "NULL"))
+
+
+def test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects(monkeypatch):
+    from app.institutional import db
+    from app.institutional.postgres_dialect import postgres_sql
+    from pglast import parse_sql
+    captured = []
+    monkeypatch.setattr(db, "institution", lambda _: "institution")
+    monkeypatch.setattr(db, "rows", lambda c, sql, *args: captured.append((sql, args)) or [])
+    own = str(uuid4())
+    notice.prior_effects(None, None, "template", ["contact"], sending_queue=own)
+    sql, args = captured.pop()
+    assert args == ("institution", "template", json.dumps(["contact"]), own)
+    assert "q.QueueId<>? OR q.ExternalId IS NOT NULL OR q.State<>'sending'" in sql
+    assert "q.State IN('sending','uncertain')" in sql
+    parse_sql(postgres_sql(sql, {name:"dbo."+name.split('.')[-1].lower() for name in ["crm_broadcast7.Recipient","crm_broadcast7.Campaign","crm_broadcast7.Attempt","crm_channels2.SendJob","crm_workspace.Merge"]}).replace("%s","NULL"))
+
+
+def test_dispatch_rejects_foreign_queue_before_relaxing_own_sending_guard(monkeypatch):
+    from fastapi import HTTPException
+    from app.institutional import broadcast_dispatch as dispatch
+    campaign = dict(CampaignId="campaign", State="running", ScheduledAt=None, Epoch=1, Revision=1, IntegrationId="account")
+    monkeypatch.setattr(dispatch, "current", lambda *a: campaign)
+    monkeypatch.setattr(dispatch, "authority", lambda *a: {})
+    monkeypatch.setattr(dispatch, "audience", lambda *a, **k: pytest.fail("foreign queue must never reach audience"))
+    recipient = dict(CampaignId="campaign", CampaignEpoch=1, CampaignRevision=1, IdentityId="identity", CurrentQueueId="own")
+    with pytest.raises(HTTPException) as error:
+        dispatch.check(None, SimpleNamespace(ticket={}), recipient, queue=dict(QueueId="foreign",IdentityId="identity",IntegrationId="account"))
+    assert error.value.detail == "broadcast_queue_identity_mismatch"
