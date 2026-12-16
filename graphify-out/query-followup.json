@@ -18,7 +18,7 @@
   ],
   "run_from": ".",
   "exit_code": 0,
-  "graph_sha256": "c7764a7a6de5c8d7ec0d0b9c1cbd786d9805cf7682175c4f49cceaf535e7f8f8",
+  "graph_sha256": "ce2349e9c8bbf8032d88548d86f7f74917ecfdc931caad2e4fe65d176cdfc6c8",
   "scope": {
     "sources": [
       "artifacts/live/advanced-followup-activation-20261127.json",

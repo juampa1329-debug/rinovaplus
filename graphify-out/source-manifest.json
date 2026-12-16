@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot_note": "Vista específica de continuidad compilada el 15 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
+  "snapshot_note": "Vista específica de continuidad compilada el 16 de diciembre de 2026. Conserva los cortes históricos y las fechas propias de nuevas fuentes; el AST refleja el checkout al construir. No equivale por sí sola a una lectura productiva en vivo ni a un inventario completo del repositorio o sus conversaciones.",
   "sources": {
     "artifacts/live/advanced-followup-activation-20261127.json": {
       "sha256": "0918f19e82d4657ab56e21a44cdb3c9357106d478574c7c2c03477f4a719658c",
@@ -295,6 +295,11 @@
     "artifacts/live/preicfes-new-contacts-launch-20261215.json": {
       "sha256": "253f84cb796a26aa336a6ed033265ee06101ed5516dbc46a3cb71abcf30dd1e5",
       "lines": 51,
+      "kind": "semantic"
+    },
+    "artifacts/live/preicfes-new-contacts-launch-20261216.json": {
+      "sha256": "6f38bae40502930941739d404548d9e1ab9e34cd2c66b72078c993f5e1eff848",
+      "lines": 49,
       "kind": "semantic"
     },
     "artifacts/live/preicfes-next-installment-20261202.json": {
@@ -1028,8 +1033,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "3bb9f2decbd86b40087bb5b1b429025da04a3f9aaec2fd40b3d01a602b88cdf5",
-      "lines": 792,
+      "sha256": "a7ef7ba89cfdebf9df1547e96344ba96164e1c3dea9f4daa0da3395a785e0717",
+      "lines": 793,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1469,6 +1474,11 @@
     },
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261215.md": {
       "sha256": "fa6fba8c3e0c17b071a4278477cc6aa4935d5ad892d416838333c426a5cc72ed",
+      "lines": 33,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261216.md": {
+      "sha256": "276b249ca893515755885e7e136ca8489664b587976d50c6f962a08edcb9a241",
       "lines": 33,
       "kind": "semantic"
     },
@@ -1992,6 +2002,11 @@
       "lines": 589,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261216-01.json": {
+      "sha256": "7b4f5a18298a264536b09e3f43a7ce736f90c7c79e1edc43d4d654c81f4a0d1e",
+      "lines": 604,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
       "lines": 360,
@@ -2297,6 +2312,7 @@
     "docs/adaptation/PREICFES_MATCHED_82_LAUNCH_20261202.md",
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261214.md",
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261215.md",
+    "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261216.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
@@ -2402,20 +2418,21 @@
     "docs/adaptation/fragments/continuity-20261210-03.json",
     "docs/adaptation/fragments/continuity-20261214-01.json",
     "docs/adaptation/fragments/continuity-20261214-02.json",
-    "docs/adaptation/fragments/continuity-20261215-01.json"
+    "docs/adaptation/fragments/continuity-20261215-01.json",
+    "docs/adaptation/fragments/continuity-20261216-01.json"
   ],
   "counts": {
-    "semantic_sources": 210,
+    "semantic_sources": 212,
     "code_sources": 163,
-    "semantic_nodes": 1301,
-    "semantic_edges": 1687,
+    "semantic_nodes": 1315,
+    "semantic_edges": 1702,
     "ast_nodes": 1883,
     "ast_edges": 6374,
     "literal_code_references": 48,
-    "raw_edges": 8109,
-    "nodes": 3184,
-    "edges": 6582,
-    "communities": 207
+    "raw_edges": 8124,
+    "nodes": 3198,
+    "edges": 6597,
+    "communities": 208
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1496,
@@ -2430,7 +2447,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "af80775ec3cf1a259abb7686cad898b73b350090b50b5b14a59fc535fcf459be",
+  "input_fingerprint": "a4b80b8d2102a5c478b087ffea5e737a957073385e695ace0d46f3db944e2e2f",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_recovery",
@@ -2805,12 +2822,12 @@
       ]
     }
   ],
-  "graph_sha256": "c7764a7a6de5c8d7ec0d0b9c1cbd786d9805cf7682175c4f49cceaf535e7f8f8",
+  "graph_sha256": "ce2349e9c8bbf8032d88548d86f7f74917ecfdc931caad2e4fe65d176cdfc6c8",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "38ce8b9134b3f23c22b7439fdc174e0fd2ec82999fde69b2f46e0c3d720ca3ee"
+  "query_sha256": "964ab25bfb778f63c733d23581e79e4fe0f9920f797c0203bd5f19a9e4f33bd0"
 }
