@@ -1873,5 +1873,15 @@
     "mtime": 1797427215.7377005,
     "ast_hash": "8c2ff90e2a519f971e6719984915a67c",
     "semantic_hash": "8c2ff90e2a519f971e6719984915a67c"
+  },
+  "artifacts/live/preicfes-registered-voucher-preparation-20261216.json": {
+    "mtime": 1797437056.352254,
+    "ast_hash": "344873387a3b905593d15604fd70d5c5",
+    "semantic_hash": "344873387a3b905593d15604fd70d5c5"
+  },
+  "docs/adaptation/PREICFES_REGISTERED_VOUCHER_PREPARATION_20261216.md": {
+    "mtime": 1797437055.9939668,
+    "ast_hash": "35f298da590355913eaa4476552b41f3",
+    "semantic_hash": "35f298da590355913eaa4476552b41f3"
   }
 }

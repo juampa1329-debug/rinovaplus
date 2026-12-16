@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "operation": "PREICFES_REGISTERED_VOUCHER_PREPARATION_20261216",
+  "audited_at_utc": "2026-12-16T16:03:29Z",
+  "source": {
+    "name": "Inscritos Pre icfes.xlsx",
+    "sha256": "1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e",
+    "original_unchanged": true,
+    "rows": 23,
+    "groups": {"G1 SABADOS M": 14, "G2 SABADOS T": 6, "G3 DOM ": 3},
+    "valid_unique_normalized_phones": 23,
+    "literal_state": "Inscrito",
+    "mapped_state": "Inscrito según origen",
+    "official_documents_omitted": true,
+    "dates_are_conversations": false,
+    "owner_scoped_discount_deadline": "2026-12-17"
+  },
+  "read_only_preview": {
+    "crm_ready_new": 3,
+    "crm_possible_existing": 20,
+    "phone_unique_match": 13,
+    "phone_multiple_roots": 5,
+    "no_exact_phone_match": 5,
+    "no_exact_phone_with_name_or_email_match": 2,
+    "all_23_refs_exact": true,
+    "individual_paid_optout_human_prior_notice_review_complete": false,
+    "eligible_recipient_count": null
+  },
+  "template": {
+    "name": "cbn_preicfes_inscritos_volante_17dic_juan_pablo_v1",
+    "sender": "WhatsApp CBN 311",
+    "language": "es",
+    "category": "MARKETING",
+    "observed_state": "local_draft",
+    "body": "Hola, {{1}} 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN. Ya completaste tu inscripción a PRE-ICFES y queremos acompañarte con el siguiente paso. 📄 Puedes solicitar tu volante de pago por este mismo WhatsApp respondiendo «Solicitar mi volante». Recuerda que tienes hasta el 17 de diciembre de 2026 para aprovechar el descuento. Si ya tienes tu volante, ten presente ese plazo para continuar tu proceso.",
+    "footer": "Juan Pablo · CBN | Puedes pedir no recibir mensajes.",
+    "buttons": ["Solicitar mi volante", "Ya tengo mi volante", "No recibir mensajes"],
+    "meta_submission_confirmed": false,
+    "automatic_review_rejected_confirmation": true,
+    "rejection_reason": "Explicit authorization to submit a new template to Meta was not established; preparation only",
+    "reauth_dialog_cancelled": true,
+    "submission_checkbox_unchecked": true
+  },
+  "effects": {
+    "new_crm_profiles": 0,
+    "integrations": 0,
+    "merges": 0,
+    "profile_or_stage_changes": 0,
+    "grants": 0,
+    "new_campaigns_saved": 0,
+    "campaigns_activated": 0,
+    "messages_sent": 0,
+    "financial_or_academic_writes": 0
+  },
+  "pending": ["Explicit approval for Meta review", "Resolve existing profiles without duplicates", "Review current optout, human control, payments and prior notices", "Prepare a scoped registered-voucher audience preserving general acquisition exclusions"],
+  "privacy": {"public_pii": false, "private_folder": ".local/preicfes-registered-20261216", "graph_separate_from_crm_memory": true},
+  "application_code_changed": false,
+  "backend_redeploy_required": false
+}
