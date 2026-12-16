@@ -100,3 +100,26 @@ def test_replaying_partial_setup_does_not_create_routes_again(monkeypatch):
     assert first["messages_sent"]==second["messages_sent"]==0
     assert calls[0].operation_id==calls[1].operation_id
     assert calls[0].revision==4
+
+
+def test_setup_history_is_readonly_scoped_and_uses_latest_outcome(monkeypatch):
+    from app.institutional import broadcasts
+    selected, other = str(uuid4()), str(uuid4())
+    @contextmanager
+    def tx(auth, write=False, recent=False):
+        assert not write and not recent
+        yield SimpleNamespace(execute=lambda *a: pytest.fail("read-only history")), {}
+    service = SimpleNamespace(tx=tx, settings=None)
+    monkeypatch.setattr(broadcasts, "current", lambda *a: {"Document": json.dumps({"purpose":setup.notice.PURPOSE,"sent_stage":"","filters":{"audience_mode":"contacts","contact_ids":[selected]}})})
+    monkeypatch.setattr(setup.db, "institution", lambda _: "institution")
+    def rows(c, sql, *args):
+        assert args == ("institution", setup.PURPOSE, "campaign")
+        return [{"Result":json.dumps({"items":[],"held":[{"contact_id":selected,"reason":"human_control"},{"contact_id":other,"reason":"no_contact"}]})}, {"Result":json.dumps({"items":[{"contact_id":selected,"identity_id":"private"}],"held":[]})}]
+    monkeypatch.setattr(setup.db, "rows", rows)
+    monkeypatch.setattr(setup.db, "one", lambda *a: {"Name":"Camila"})
+    result = setup.history(service, None, "campaign")
+    assert result == {"messages_sent":0,"items":[{"contact_id":selected,"name":"Camila","reason":"human_control"}]}
+    monkeypatch.setattr(broadcasts, "current", lambda *a: {"Document":"{}"})
+    with pytest.raises(HTTPException) as error:
+        setup.history(service, None, "campaign")
+    assert error.value.detail == "registered_notice_scope_required"

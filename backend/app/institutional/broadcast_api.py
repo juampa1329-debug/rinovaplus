@@ -147,6 +147,12 @@ def install(app, settings, gateway=None):
     def preview(request: Request, campaign: str):
         return service.preview(request.state.authority, uid(campaign))
 
+    @app.get("/api/institution/broadcasts/{campaign}/registered-setup-history")
+    def registered_setup_history(request: Request, campaign: str):
+        from app.institutional.broadcast_registered_setup import history
+
+        return history(service, request.state.authority, uid(campaign))
+
     @app.get("/api/institution/broadcasts/{campaign}")
     def get(request: Request, campaign: str):
         return service.get(request.state.authority, uid(campaign))

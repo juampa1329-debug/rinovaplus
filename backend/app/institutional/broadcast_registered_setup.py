@@ -15,6 +15,30 @@ SOURCE_SHA = "1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e"
 PURPOSE = "broadcast.registered_setup"
 
 
+def history(service, auth, campaign_id):
+    """Read the durable onboarding outcome; never repeat route or consent writes."""
+    from app.institutional.broadcasts import current
+
+    with service.tx(auth) as (c, _actor):
+        campaign = current(c, service.settings, campaign_id)
+        doc = json.loads(campaign["Document"])
+        if not notice.scoped(doc):
+            raise HTTPException(409, "registered_notice_scope_required")
+        allowed = set(doc["filters"]["contact_ids"])
+        operations = db.rows(c, "SELECT TOP(100) Result FROM crm_access.Operation WHERE InstitutionId=? AND Action=? AND ResourceRef=? ORDER BY CreatedAt DESC,OperationId DESC", db.institution(service.settings), PURPOSE, campaign_id)
+        seen, result = set(), []
+        for operation in operations:
+            outcome = json.loads(operation["Result"])
+            for item in [*outcome.get("items", []), *outcome.get("held", [])]:
+                contact = item["contact_id"]
+                if contact not in allowed or contact in seen:
+                    continue
+                seen.add(contact)
+                person = db.one(c, "SELECT Name FROM crm.Contact WHERE ContactId=?", contact)
+                result.append({"contact_id": contact, "name": person["Name"] if person else "Ficha no disponible", "reason": item.get("reason", "route_registered")})
+        return {"items": result, "messages_sent": 0}
+
+
 def source_phone(notes):
     numbers = set()
     for row in notes:
