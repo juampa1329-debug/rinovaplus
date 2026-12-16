@@ -33,6 +33,7 @@ from app.institutional.siie_commercial_vouchers import (
 from app.institutional.siie_identity import (
     document_declarations,
     document_input,
+    identity_input,
     type_input,
 )
 from app.institutional.siie_onboarding import recent_declarations
@@ -981,18 +982,30 @@ def _request(c, settings, data, body, grounded, pilot):
         "channelAccountId": data["integration"],
         "identity_id": data["identity"],
     }
-    notes = recent_declarations(c, settings, sender)
+    notes = recent_declarations(c, settings, sender)[:8]
+    current_document_input = bool(document_input(body) or type_input(body))
+    latest = next((note for note in notes if document_input(note["Body"]) or type_input(note["Body"])), None)
+    latest_id = str(latest["MessageId"]).lower() if latest else None
+    declarations = [
+        (value, (number_message, type_message))
+        for value, number_message, type_message in document_declarations(notes)
+        if not pilot or siie_chat_test.allows_document(pilot, value)
+    ]
+    if current_document_input:
+        declarations = [(value, messages) for value, messages in declarations
+                        if str(data["incoming"]).lower() in messages]
+    elif latest_id and not any(latest_id in messages for _, messages in declarations):
+        declarations = []
     documents = {
         (value["type"], value["number"])
-        for value, _, _ in document_declarations(notes[:8])
-        if not pilot or siie_chat_test.allows_document(pilot, value)
+        for value, _ in declarations
     }
     status_only = bool(guidance.get("voucher_status"))
     next_installment = bool(guidance.get("voucher_next_installment"))
     if len(documents) != 1:
         missing = (
             "type"
-            if not documents and document_input(body)
+            if not documents and document_input(body) and not identity_input(body)
             else ("number" if not documents and type_input(body) else "both")
         )
         return {

@@ -836,6 +836,28 @@ def test_split_document_accepts_a_known_transposition_without_guessing_type():
     assert list(document_declarations(text[:1])) == []
 
 
+def test_commercial_voucher_waits_for_the_new_documents_type_in_the_same_chat(monkeypatch):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "quote_selection", lambda *args: None)
+    notes = [{"MessageId": "previous", "Body": "CC FIXTURE42"}]
+    monkeypatch.setattr(agent, "recent_declarations", lambda *args: notes)
+    owner_checks = []
+    monkeypatch.setattr(agent, "owner_evidence", lambda _c, _s, _d, declaration: owner_checks.append(declaration))
+    data = {"conversation": "chat", "integration": "account", "identity": "contact"}
+    grounded = {"payment_guidance": {"other_program_voucher": True}, "commercial_voucher_programs": ("Inglés",)}
+
+    def inbound(message, body):
+        notes.insert(0, {"MessageId": message, "Body": body})
+        return agent._request(None, None, {**data, "incoming": message}, body, grounded, None)
+
+    assert inbound("number", "0009991122")["document_required"] == "type"
+    assert not owner_checks
+    assert agent._request(None, None, data, "Envíame mi volante", grounded, None)["document_required"] == "both"
+    assert not owner_checks
+    assert inbound("type", "Es tarjeta de identidad")["declaration"] == {"type": "TI", "number": "0009991122"}
+    assert owner_checks == [{"type": "TI", "number": "0009991122"}]
+
+
 def test_english_quote_explains_book_only_for_the_verified_plan():
     choice = {
         "label": "Inglés nocturno",
