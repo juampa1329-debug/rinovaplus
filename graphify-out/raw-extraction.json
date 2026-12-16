@@ -1,6 +1,214 @@
 {
   "nodes": [
     {
+      "id": "frontend_src_institution_broadcastregisteredreview",
+      "label": "BroadcastRegisteredReview.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_broadcastregisteredreview_item",
+      "label": "Item",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L5",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_broadcastregisteredreview_reasons",
+      "label": "reasons",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_institution_broadcastregisteredreview_broadcastregisteredreview",
+      "label": "BroadcastRegisteredReview()",
+      "file_type": "code",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_api",
+      "label": "broadcast_api.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_api_install",
+      "label": "install()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_api_rationale_1",
+      "label": "Institutional P7 API; no legacy campaign worker or alternate outbox.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup",
+      "label": "broadcast_registered_setup.py",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_history",
+      "label": "history()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_source_phone",
+      "label": "source_phone()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_plan",
+      "label": "plan()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_link",
+      "label": "link()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L107",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_setup",
+      "label": "setup()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L129",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_rationale_1",
+      "label": "Explicit route/consent onboarding for a saved, scoped registration notice.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_institutional_broadcast_registered_setup_rationale_19",
+      "label": "Read the durable onboarding outcome; never repeat route or consent writes.",
+      "file_type": "rationale",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup",
+      "label": "test_broadcast_registered_setup.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_command",
+      "label": "command()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L15",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_registered_onboarding_requires_campaign_and_cannot_add_unreviewed_phone",
+      "label": "test_registered_onboarding_requires_campaign_and_cannot_add_unreviewed_phone()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_only_exact_registered_source_is_a_destination_not_a_legal_identity",
+      "label": "test_only_exact_registered_source_is_a_destination_not_a_legal_identity()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_route_planning_never_writes_and_preserves_restrictions_across_accounts",
+      "label": "test_route_planning_never_writes_and_preserves_restrictions_across_accounts()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_reviewed_routes_validate_canonical_identity_without_allowing_another_person",
+      "label": "test_reviewed_routes_validate_canonical_identity_without_allowing_another_person()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L69",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "label": "test_replaying_partial_setup_does_not_create_routes_again()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_setup_test_setup_history_is_readonly_scoped_and_uses_latest_outcome",
+      "label": "test_setup_history_is_readonly_scoped_and_uses_latest_outcome()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L105",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_broadcasts",
       "label": "broadcasts.py",
       "file_type": "code",
@@ -637,6 +845,24 @@
       "file_type": "code",
       "source_file": "backend/tests/test_broadcast_registered_notice.py",
       "source_location": "L98",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_notice_test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects",
+      "label": "test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L115",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_broadcast_registered_notice_test_dispatch_rejects_foreign_queue_before_relaxing_own_sending_guard",
+      "label": "test_dispatch_rejects_foreign_queue_before_relaxing_own_sending_guard()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L131",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12602,7 +12828,7 @@
       "label": "with_voucher_invitation()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L16",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12611,7 +12837,7 @@
       "label": "facts_for()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L217",
+      "source_location": "L227",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12620,7 +12846,7 @@
       "label": "reviewed_sources()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L222",
+      "source_location": "L232",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12629,7 +12855,7 @@
       "label": "general_instructions()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L237",
+      "source_location": "L247",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12638,7 +12864,7 @@
       "label": "recommended_delivery()",
       "file_type": "code",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L260",
+      "source_location": "L270",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12651,11 +12877,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_institutional_cbn_profile_rationale_223",
+      "id": "backend_app_institutional_cbn_profile_rationale_233",
       "label": "Same approved facts in context, returned metadata and citation validation.",
       "file_type": "rationale",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L223",
+      "source_location": "L233",
       "_origin": "ast"
     },
     {
@@ -13296,7 +13522,7 @@
       "label": "ready()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L123",
+      "source_location": "L130",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13305,7 +13531,7 @@
       "label": "actor_allowed()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L153",
+      "source_location": "L160",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13314,7 +13540,7 @@
       "label": "Worker",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L164",
+      "source_location": "L171",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -13324,7 +13550,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L165",
+      "source_location": "L172",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13333,7 +13559,7 @@
       "label": ".once()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L169",
+      "source_location": "L176",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13342,7 +13568,7 @@
       "label": "reconcile_receipts()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L383",
+      "source_location": "L390",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13437,7 +13663,7 @@
       "label": ".bounded_setup()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L33",
+      "source_location": "L34",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13446,7 +13672,7 @@
       "label": "reviewed_contact()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L51",
+      "source_location": "L58",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13455,7 +13681,7 @@
       "label": "review_all()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L73",
+      "source_location": "L80",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13464,7 +13690,7 @@
       "label": "prior_opt_out()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L94",
+      "source_location": "L101",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13473,7 +13699,7 @@
       "label": "link()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L107",
+      "source_location": "L114",
       "_callable": true,
       "_origin": "ast"
     },
@@ -13482,7 +13708,7 @@
       "label": "setup()",
       "file_type": "code",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L172",
+      "source_location": "L179",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16694,7 +16920,7 @@
       "label": "Component",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16704,7 +16930,7 @@
       "label": "Template",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16714,7 +16940,7 @@
       "label": "Binding",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L78",
+      "source_location": "L79",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16724,7 +16950,7 @@
       "label": "Document",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16734,7 +16960,7 @@
       "label": "Campaign",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L95",
+      "source_location": "L96",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16744,7 +16970,7 @@
       "label": "Options",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L105",
+      "source_location": "L106",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16754,7 +16980,7 @@
       "label": "Preview",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L120",
+      "source_location": "L121",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16764,7 +16990,7 @@
       "label": "Report",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L131",
+      "source_location": "L132",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16774,7 +17000,7 @@
       "label": "stateLabel",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L173",
+      "source_location": "L174",
       "_origin": "ast"
     },
     {
@@ -16782,7 +17008,7 @@
       "label": "reasonLabel",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L187",
+      "source_location": "L188",
       "_origin": "ast"
     },
     {
@@ -16790,7 +17016,7 @@
       "label": "label()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L235",
+      "source_location": "L236",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16799,7 +17025,7 @@
       "label": "profileLabels",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L237",
+      "source_location": "L238",
       "_origin": "ast"
     },
     {
@@ -16807,7 +17033,7 @@
       "label": "sources",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L249",
+      "source_location": "L250",
       "_origin": "ast"
     },
     {
@@ -16815,7 +17041,7 @@
       "label": "sourceLabels",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L261",
+      "source_location": "L262",
       "_origin": "ast"
     },
     {
@@ -16823,7 +17049,7 @@
       "label": "variableKeys()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L273",
+      "source_location": "L274",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16832,7 +17058,7 @@
       "label": "blank()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L287",
+      "source_location": "L288",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16841,7 +17067,7 @@
       "label": "BroadcastWorkspace()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L307",
+      "source_location": "L308",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16850,7 +17076,7 @@
       "label": "CampaignEditor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L481",
+      "source_location": "L482",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16859,7 +17085,7 @@
       "label": "CampaignReport()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1087",
+      "source_location": "L1104",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16868,7 +17094,7 @@
       "label": "RecipientDeliveryDialog()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1428",
+      "source_location": "L1445",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16877,7 +17103,7 @@
       "label": "TemplatePanel()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1592",
+      "source_location": "L1609",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16886,7 +17112,7 @@
       "label": "TemplateForm()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1822",
+      "source_location": "L1839",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16895,7 +17121,7 @@
       "label": "Cadence",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2258",
+      "source_location": "L2275",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16905,7 +17131,7 @@
       "label": "Identity",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2265",
+      "source_location": "L2282",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16915,7 +17141,7 @@
       "label": "ConsentPanel()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2276",
+      "source_location": "L2293",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16924,7 +17150,7 @@
       "label": "CadenceEditor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2357",
+      "source_location": "L2374",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16933,7 +17159,7 @@
       "label": "ConsentEditor()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2437",
+      "source_location": "L2454",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16960,7 +17186,7 @@
       "label": "Route",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastProspectSetup.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16970,7 +17196,7 @@
       "label": "BroadcastProspectSetup()",
       "file_type": "code",
       "source_file": "frontend/src/institution/BroadcastProspectSetup.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "_callable": true,
       "_origin": "ast"
     },
@@ -45165,6 +45391,227 @@
       "financial_verification_claimed": false
     },
     {
+      "id": "dec16_registered_voucher_launch",
+      "label": "Inscritos PRE-ICFES: aviso activo y recuperación del despacho",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Documento completo hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "# PRE-ICFES inscritos: aviso de volante activo — 16Dic2026\n\n## Orden vigente y audiencia\n\nLa orden posterior del titular autoriza enviar el aviso a los inscritos pendientes de volante del Excel. Sustituye la prohibición anterior de envío, que permanece como evidencia histórica en la preparación y el borrador. Tras revisar las retenciones, el titular eligió expresamente dejar con el asesor las ocho conversaciones en modo Humano. No se cambia su control ni se les envía esta campaña. Las bajas, pagos detectados y coincidencias dudosas continúan excluidos.\n\nFuente intacta: Inscritos Pre icfes.xlsx, SHA256 1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e, 23 filas y teléfonos válidos únicos. Las 18 integraciones, cinco unificaciones reversibles y tres altas del trabajo anterior no se repitieron. Se mantienen 21 referencias asociadas y dos coincidencias sin teléfono exacto. No se transfieren documentos oficiales ni vínculos legales o académicos; Inscrito según origen no confirma pago ni matrícula SIIE.\n\nPartición exclusiva final de las 23 filas: 11 destinatarios de campaña, ocho con atención humana conservada para el asesor, dos coincidencias de identidad en revisión, una ficha de prueba interna y una ficha con pago informado o matrícula pendiente de comprobación. El último caso es una protección comercial, no una confirmación financiera realizada por esta tarea. No se fuerza un número diferente por coincidencia de nombre.\n\n## Habilitación acotada y nombres\n\nSe añadió la habilitación nativa para esta finalidad guardada: valida la fuente exacta, teléfono completo, ficha canónica, cuenta, plantilla, vencimiento, consentimiento revocado, bajas, historial Humano y efectos anteriores. Dos lotes nativos de diez y ocho registraron 18 procesados, 11 habilitados y siete retenidos por atención humana; sumados al Humano ya excluido, son ocho. Sólo se habilitaron los 11 aptos, sin renovar otros grupos históricos. Entrada local de vencimiento: 17Dic2026 20:59; no se reconsultó el UTC individual. Límite técnico de dos días y vencimiento de oferta conservados.\n\nLa consulta de historial implementada en backend/app/institutional/broadcast_registered_setup.py y backend/app/institutional/broadcast_api.py permite consultar esos recibos desde frontend/src/institution/BroadcastRegisteredReview.tsx. Es sólo lectura, limitada por institución, campaña, finalidad y selección; muestra el último resultado registrado por ficha, sin repetir rutas, consentimientos ni mensajes. La UI nativa confirmó 18 resultados y los siete motivos Humano. No se interpreta Ruta registrada como mensaje entregado.\n\nLa revisión automática rechazó el primer intento de activación porque se había configurado el saludo con la variable literal «¿cómo estás?». Esa acción no se ejecutó. Se creó mediante Configuración CRM el campo opcional de texto pre_nombre_inscrito, Nombre del inscrito para saludo, y se guardaron los once primeros nombres del Excel sin sustituir nombres visibles o apodos. Dos borradores locales requirieron completar su persistencia; la vista previa del servidor confirmó finalmente once saludos correctos. Se corrigió la variable de campaña para usar ese campo. La versión 4 canceló los once preparados de la versión anterior, todos con cero intentos, y preparó exactamente once destinatarios nuevos; se verificó CSV antes de activar. No se omitió la revisión automática ni se envió con el saludo rechazado.\n\n## Campaña, fallo detectado y recuperación\n\nPRE-ICFES · Inscritos · Solicitud de volante · Hasta 17Dic2026 quedó En curso, versión 4, activada una sola vez con confirmación reciente nativa. Remitente WhatsApp CBN 311 y plantilla cbn_preicfes_inscritos_volante_17dic_juan_pablo_v1, español, MARKETING, aprobada por Meta y activa en CRM. Se conservan texto aprobado, botones, plazo 17Dic2026 y etapa actual tras envío. No se genera volante ni se modifican importes, planes de pago o fechas de otros programas.\n\nLos once primeros intentos terminaron failed con registered_notice_prior_effect, sin identificador proveedor ni aceptación: la validación contaba el propio SendJob sending como efecto anterior. Se corrigió la comprobación en backend/app/institutional/broadcast_registered_notice.py, backend/app/institutional/broadcasts.py y backend/app/institutional/broadcast_dispatch.py. Sólo el despacho de su cola actual, con ficha, identidad y cuenta coincidentes, puede excluir de esa consulta su propio trabajo sending sin ExternalId. Se mantienen bloqueados otros trabajos sending, los inciertos y cualquier ExternalId aceptado, incluido el de esa misma cola. Vista previa, preparación y habilitación no reciben esta excepción.\n\nTras desplegar y verificar salud, se seleccionaron sólo los once fallos definitivos no aceptados y se reintentaron una vez por el comando nativo existente, que vuelve a exigir exclusiones actuales, cola fallida y ExternalId nulo. No hubo reintento de entregas, aceptados, inciertos ni fallos nuevos de proveedor. El original fallido y el nuevo intento permanecen auditados: dos intentos internos por destinatario que ya avanzó no representan dos mensajes aceptados.\n\n## Corte de recibos y límites\n\nCorte CSV 468 auditado 16Dic2026 17:56:22 UTC, 12:56 Bogotá: 11 destinatarios y teléfonos únicos, cuatro aceptados por Meta y cuatro entregados, incluyendo uno leído y una respuesta con referencia exacta. Siete permanecen prepared en la cola activa. Hay 15 intentos internos acumulados: once fallidos previos a Meta y cuatro nuevos aceptados. Máximo dos intentos por destinatario; cero errores actuales y cero inciertos en ese corte. No afirmar once entregados ni resultado final; los trabajadores continúan y estos recibos pueden avanzar.\n\nLos cortes anteriores se conservan: CSV 466 acredita los once fallos internos; CSV 467 acredita el primer entregado y diez preparados; CSV 468 ya incluye cuatro entregados. Una vista inmediatamente anterior al último export mostraba tres entregas y un aceptado; el CSV posterior es el corte documentado. Cadencia 3.000 por 24 horas, intervalo 30 segundos y horarios existentes intactos; otras campañas comparten la cuenta, por lo que no se promete una hora exacta de salida de cada preparado.\n\n## Publicación y validación\n\nHabilitación inicial b2e7e43f5, merge 696ca3b756f4bd836e25964c36c407bebb3f1a47, corrección SQL d539c21b1 y compatibilidad aa6f198898ee6f0b5e2507a2ce8fb303ece7708f conservaron el cambio concurrente de horario de atención de producción. El error PostgreSQL 42883 de CHARINDEX se corrigió con Body LIKE antes de completar los lotes; ocurrió en planificación previa a escrituras, no dejó una habilitación parcial. Se recuperó la solicitud nativa pendiente sin cambiar su operación. Los payloads históricos de habilitación mantienen su huella anterior sin el nuevo campo opcional.\n\nConsulta de recibos c5d40243af4716ea0b210e54ac9ba55fb6b10cd7 y corrección del despacho 28ea80ca1ab018e61fc222f047d16246343cf2e7 publicadas en rama de trabajo y deploy sin force o cambios en main. Backend final Coolify wxju9pwa256teaxzckdy0n8x, commit 28ea80c, observado Finished, New container is healthy y Rolling update completed antes del reintento. UI de revisión nueva y envío corregido verificados nativamente. Recargas durante actualización de archivos frontend mostraron aviso recuperable; se usó Recargar RinovaPlus al estar disponible la versión publicada. No se repitió activación ni habilitación por recargar.\n\nValidación final de despacho: 102 pruebas backend focales correctas, incluyendo rechazo de cola ajena, deduplicación y consulta SQL traducida y parseada. TypeScript, ESLint focal, Ruff F/E9, ocho pruebas frontend existentes y build workspace de 201 módulos correctos para la consulta de revisión. Las ejecuciones iniciales con carpeta temporal sin permisos o ruta de dependencias incompleta se corrigieron usando el entorno local existente; no se instalaron paquetes. Se mantiene el aviso previo de chunks mayores a 500 kB. No se declara suite global completa.\n\nDocumentación y grafo offline separados de la memoria CRM, con agregados públicos y CSV/recibos nominales sólo en .local/preicfes-registered-20261216. Fuentes históricas sin cambios. No hay DDL, acciones académicas o financieras SIIE, cambios de modelos, servicios apagados ni actualización global de permisos. La publicación documental posterior no necesita otro despliegue backend.\n"
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_5",
+      "label": "La orden posterior del titular autoriza enviar el aviso a los inscritos pendientes de volante del Ex",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 5",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "La orden posterior del titular autoriza enviar el aviso a los inscritos pendientes de volante del Excel. Sustituye la prohibición anterior de envío, que permanece como evidencia histórica en la preparación y el borrador. Tras revisar las retenciones, el titular eligió expresamente dejar con el asesor las ocho conversaciones en modo Humano. No se cambia su control ni se les envía esta campaña. Las bajas, pagos detectados y coincidencias dudosas continúan excluidos."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_7",
+      "label": "Fuente intacta: Inscritos Pre icfes.xlsx, SHA256 1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a1",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 7",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Fuente intacta: Inscritos Pre icfes.xlsx, SHA256 1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e, 23 filas y teléfonos válidos únicos. Las 18 integraciones, cinco unificaciones reversibles y tres altas del trabajo anterior no se repitieron. Se mantienen 21 referencias asociadas y dos coincidencias sin teléfono exacto. No se transfieren documentos oficiales ni vínculos legales o académicos; Inscrito según origen no confirma pago ni matrícula SIIE."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_9",
+      "label": "Partición exclusiva final de las 23 filas: 11 destinatarios de campaña, ocho con atención humana con",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 9",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Partición exclusiva final de las 23 filas: 11 destinatarios de campaña, ocho con atención humana conservada para el asesor, dos coincidencias de identidad en revisión, una ficha de prueba interna y una ficha con pago informado o matrícula pendiente de comprobación. El último caso es una protección comercial, no una confirmación financiera realizada por esta tarea. No se fuerza un número diferente por coincidencia de nombre."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_13",
+      "label": "Se añadió la habilitación nativa para esta finalidad guardada: valida la fuente exacta, teléfono com",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 13",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Se añadió la habilitación nativa para esta finalidad guardada: valida la fuente exacta, teléfono completo, ficha canónica, cuenta, plantilla, vencimiento, consentimiento revocado, bajas, historial Humano y efectos anteriores. Dos lotes nativos de diez y ocho registraron 18 procesados, 11 habilitados y siete retenidos por atención humana; sumados al Humano ya excluido, son ocho. Sólo se habilitaron los 11 aptos, sin renovar otros grupos históricos. Entrada local de vencimiento: 17Dic2026 20:59; no se reconsultó el UTC individual. Límite técnico de dos días y vencimiento de oferta conservados."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_15",
+      "label": "La consulta de historial implementada en backend/app/institutional/broadcast_registered_setup.py y b",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 15",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "La consulta de historial implementada en backend/app/institutional/broadcast_registered_setup.py y backend/app/institutional/broadcast_api.py permite consultar esos recibos desde frontend/src/institution/BroadcastRegisteredReview.tsx. Es sólo lectura, limitada por institución, campaña, finalidad y selección; muestra el último resultado registrado por ficha, sin repetir rutas, consentimientos ni mensajes. La UI nativa confirmó 18 resultados y los siete motivos Humano. No se interpreta Ruta registrada como mensaje entregado."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_17",
+      "label": "La revisión automática rechazó el primer intento de activación porque se había configurado el saludo",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 17",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "La revisión automática rechazó el primer intento de activación porque se había configurado el saludo con la variable literal «¿cómo estás?». Esa acción no se ejecutó. Se creó mediante Configuración CRM el campo opcional de texto pre_nombre_inscrito, Nombre del inscrito para saludo, y se guardaron los once primeros nombres del Excel sin sustituir nombres visibles o apodos. Dos borradores locales requirieron completar su persistencia; la vista previa del servidor confirmó finalmente once saludos correctos. Se corrigió la variable de campaña para usar ese campo. La versión 4 canceló los once preparados de la versión anterior, todos con cero intentos, y preparó exactamente once destinatarios nuevos; se verificó CSV antes de activar. No se omitió la revisión automática ni se envió con el saludo rechazado."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_21",
+      "label": "PRE-ICFES · Inscritos · Solicitud de volante · Hasta 17Dic2026 quedó En curso, versión 4, activada u",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 21",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "PRE-ICFES · Inscritos · Solicitud de volante · Hasta 17Dic2026 quedó En curso, versión 4, activada una sola vez con confirmación reciente nativa. Remitente WhatsApp CBN 311 y plantilla cbn_preicfes_inscritos_volante_17dic_juan_pablo_v1, español, MARKETING, aprobada por Meta y activa en CRM. Se conservan texto aprobado, botones, plazo 17Dic2026 y etapa actual tras envío. No se genera volante ni se modifican importes, planes de pago o fechas de otros programas."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_23",
+      "label": "Los once primeros intentos terminaron failed con registered_notice_prior_effect, sin identificador p",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 23",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Los once primeros intentos terminaron failed con registered_notice_prior_effect, sin identificador proveedor ni aceptación: la validación contaba el propio SendJob sending como efecto anterior. Se corrigió la comprobación en backend/app/institutional/broadcast_registered_notice.py, backend/app/institutional/broadcasts.py y backend/app/institutional/broadcast_dispatch.py. Sólo el despacho de su cola actual, con ficha, identidad y cuenta coincidentes, puede excluir de esa consulta su propio trabajo sending sin ExternalId. Se mantienen bloqueados otros trabajos sending, los inciertos y cualquier ExternalId aceptado, incluido el de esa misma cola. Vista previa, preparación y habilitación no reciben esta excepción."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_25",
+      "label": "Tras desplegar y verificar salud, se seleccionaron sólo los once fallos definitivos no aceptados y s",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 25",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Tras desplegar y verificar salud, se seleccionaron sólo los once fallos definitivos no aceptados y se reintentaron una vez por el comando nativo existente, que vuelve a exigir exclusiones actuales, cola fallida y ExternalId nulo. No hubo reintento de entregas, aceptados, inciertos ni fallos nuevos de proveedor. El original fallido y el nuevo intento permanecen auditados: dos intentos internos por destinatario que ya avanzó no representan dos mensajes aceptados."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_29",
+      "label": "Corte CSV 468 auditado 16Dic2026 17:56:22 UTC, 12:56 Bogotá: 11 destinatarios y teléfonos únicos, cu",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 29",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Corte CSV 468 auditado 16Dic2026 17:56:22 UTC, 12:56 Bogotá: 11 destinatarios y teléfonos únicos, cuatro aceptados por Meta y cuatro entregados, incluyendo uno leído y una respuesta con referencia exacta. Siete permanecen prepared en la cola activa. Hay 15 intentos internos acumulados: once fallidos previos a Meta y cuatro nuevos aceptados. Máximo dos intentos por destinatario; cero errores actuales y cero inciertos en ese corte. No afirmar once entregados ni resultado final; los trabajadores continúan y estos recibos pueden avanzar."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_31",
+      "label": "Los cortes anteriores se conservan: CSV 466 acredita los once fallos internos; CSV 467 acredita el p",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 31",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Los cortes anteriores se conservan: CSV 466 acredita los once fallos internos; CSV 467 acredita el primer entregado y diez preparados; CSV 468 ya incluye cuatro entregados. Una vista inmediatamente anterior al último export mostraba tres entregas y un aceptado; el CSV posterior es el corte documentado. Cadencia 3.000 por 24 horas, intervalo 30 segundos y horarios existentes intactos; otras campañas comparten la cuenta, por lo que no se promete una hora exacta de salida de cada preparado."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_35",
+      "label": "Habilitación inicial b2e7e43f5, merge 696ca3b756f4bd836e25964c36c407bebb3f1a47, corrección SQL d539c",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 35",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Habilitación inicial b2e7e43f5, merge 696ca3b756f4bd836e25964c36c407bebb3f1a47, corrección SQL d539c21b1 y compatibilidad aa6f198898ee6f0b5e2507a2ce8fb303ece7708f conservaron el cambio concurrente de horario de atención de producción. El error PostgreSQL 42883 de CHARINDEX se corrigió con Body LIKE antes de completar los lotes; ocurrió en planificación previa a escrituras, no dejó una habilitación parcial. Se recuperó la solicitud nativa pendiente sin cambiar su operación. Los payloads históricos de habilitación mantienen su huella anterior sin el nuevo campo opcional."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_37",
+      "label": "Consulta de recibos c5d40243af4716ea0b210e54ac9ba55fb6b10cd7 y corrección del despacho 28ea80ca1ab01",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 37",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Consulta de recibos c5d40243af4716ea0b210e54ac9ba55fb6b10cd7 y corrección del despacho 28ea80ca1ab018e61fc222f047d16246343cf2e7 publicadas en rama de trabajo y deploy sin force o cambios en main. Backend final Coolify wxju9pwa256teaxzckdy0n8x, commit 28ea80c, observado Finished, New container is healthy y Rolling update completed antes del reintento. UI de revisión nueva y envío corregido verificados nativamente. Recargas durante actualización de archivos frontend mostraron aviso recuperable; se usó Recargar RinovaPlus al estar disponible la versión publicada. No se repitió activación ni habilitación por recargar."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_39",
+      "label": "Validación final de despacho: 102 pruebas backend focales correctas, incluyendo rechazo de cola ajen",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 39",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Validación final de despacho: 102 pruebas backend focales correctas, incluyendo rechazo de cola ajena, deduplicación y consulta SQL traducida y parseada. TypeScript, ESLint focal, Ruff F/E9, ocho pruebas frontend existentes y build workspace de 201 módulos correctos para la consulta de revisión. Las ejecuciones iniciales con carpeta temporal sin permisos o ruta de dependencias incompleta se corrigieron usando el entorno local existente; no se instalaron paquetes. Se mantiene el aviso previo de chunks mayores a 500 kB. No se declara suite global completa."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_line_41",
+      "label": "Documentación y grafo offline separados de la memoria CRM, con agregados públicos y CSV/recibos nomi",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 41",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "Documentación y grafo offline separados de la memoria CRM, con agregados públicos y CSV/recibos nominales sólo en .local/preicfes-registered-20261216. Fuentes históricas sin cambios. No hay DDL, acciones académicas o financieras SIIE, cambios de modelos, servicios apagados ni actualización global de permisos. La publicación documental posterior no necesita otro despliegue backend."
+    },
+    {
+      "id": "dec16_registered_voucher_launch_receipts",
+      "label": "Corte agregado de 11 avisos: cuatro entregados, siete en cola",
+      "file_type": "document",
+      "source_file": "artifacts/live/preicfes-registered-voucher-launch-20261216.json",
+      "source_location": "Evidencia completa hasta EOF",
+      "source_url": null,
+      "captured_at": "2026-12-16T17:56:22Z",
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic",
+      "content": "{\n  \"schema\": 1,\n  \"operation\": \"PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216\",\n  \"audited_at_utc\": \"2026-12-16T17:56:22Z\",\n  \"authorization\": {\n    \"send_notice_explicit\": true,\n    \"supersedes_previous_no_send_instruction\": true,\n    \"eight_human_conversations_left_with_advisors_by_owner_choice\": true\n  },\n  \"source\": {\n    \"name\": \"Inscritos Pre icfes.xlsx\",\n    \"sha256\": \"1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e\",\n    \"rows\": 23,\n    \"valid_unique_phones\": 23,\n    \"original_unchanged\": true,\n    \"previous_imports_and_merges_not_repeated\": true,\n    \"official_documents_not_transmitted\": true\n  },\n  \"exclusive_source_partition\": {\n    \"campaign_recipients\": 11,\n    \"human_control_advisor\": 8,\n    \"unmatched_phone_identity_review\": 2,\n    \"internal_test\": 1,\n    \"payment_reported_or_enrolled_review\": 1\n  },\n  \"onboarding\": {\n    \"processed\": 18,\n    \"eligible_routes_registered\": 11,\n    \"held_human\": 7,\n    \"previously_excluded_human\": 1,\n    \"other_cohorts_renewed\": 0,\n    \"expiry_input_local\": \"2026-12-17T20:59\",\n    \"individual_utc_readback\": false,\n    \"readonly_history_ui_verified\": true,\n    \"history_does_not_repeat_writes\": true\n  },\n  \"personalization\": {\n    \"field\": \"pre_nombre_inscrito\",\n    \"source_first_names_saved\": 11,\n    \"display_names_preserved\": true,\n    \"incorrect_literal_activation_rejected_before_execution\": true,\n    \"corrected_preview_and_csv_verified\": true,\n    \"old_prepared_recipients_cancelled_without_attempts\": 11\n  },\n  \"campaign\": {\n    \"name\": \"PRE-ICFES · Inscritos · Solicitud de volante · Hasta 17Dic2026\",\n    \"purpose\": \"registered_preicfes_voucher\",\n    \"state\": \"running\",\n    \"version\": 4,\n    \"activation_count\": 1,\n    \"template\": \"cbn_preicfes_inscritos_volante_17dic_juan_pablo_v1\",\n    \"template_status\": \"APPROVED\",\n    \"language\": \"es\",\n    \"category\": \"MARKETING\",\n    \"sender\": \"WhatsApp CBN 311\",\n    \"current_stage_preserved\": true,\n    \"approved_copy_changed\": false\n  },\n  \"internal_dispatch_failure\": {\n    \"original_definitive_unaccepted_failures\": 11,\n    \"reason\": \"registered_notice_prior_effect\",\n    \"cause\": \"Current unaccepted sending queue was counted as prior effect\",\n    \"own_queue_exception_requires_matching_recipient_identity_account\": true,\n    \"accepted_or_uncertain_or_other_sending_jobs_still_block\": true,\n    \"single_native_retry_selected_recipients\": 11,\n    \"uncertain_or_accepted_retried\": 0\n  },\n  \"receipt_cut\": {\n    \"unique_recipients\": 11,\n    \"unique_phones\": 11,\n    \"accepted_by_meta\": 4,\n    \"delivered_including_read\": 4,\n    \"read\": 1,\n    \"replied_exact_reference\": 1,\n    \"prepared_queue\": 7,\n    \"current_failed\": 0,\n    \"current_uncertain\": 0,\n    \"internal_attempts_including_original_failures\": 15,\n    \"maximum_internal_attempts_per_recipient\": 2,\n    \"is_final_delivery_result\": false,\n    \"workers_continue\": true\n  },\n  \"safeguards\": {\n    \"optout_payment_human_identity_exclusions_preserved\": true,\n    \"canonical_cross_campaign_deduplication\": true,\n    \"daily_limit_3000_unchanged\": true,\n    \"interval_seconds_30_unchanged\": true,\n    \"existing_quiet_hours_unchanged\": true,\n    \"financial_or_academic_actions\": 0,\n    \"ddl_changes\": 0\n  },\n  \"deployment\": {\n    \"final_functional_commit\": \"28ea80ca1ab018e61fc222f047d16246343cf2e7\",\n    \"review_history_commit\": \"c5d40243af4716ea0b210e54ac9ba55fb6b10cd7\",\n    \"backend_deployment\": \"wxju9pwa256teaxzckdy0n8x\",\n    \"finished_healthy_rollout_observed\": true,\n    \"work_and_deploy_pushed_without_force\": true,\n    \"main_unchanged\": true,\n    \"docs_only_redeploy_required\": false\n  },\n  \"validation\": {\n    \"focused_backend_passed\": 102,\n    \"focused_frontend_passed\": 8,\n    \"typescript\": true,\n    \"focused_eslint\": true,\n    \"ruff_F_E9\": true,\n    \"workspace_build\": true,\n    \"postgres_query_parsed\": true,\n    \"global_suite_claimed\": false\n  },\n  \"privacy\": {\n    \"public_pii\": false,\n    \"private_folder\": \".local/preicfes-registered-20261216\",\n    \"offline_graph_separate_from_crm_memory\": true\n  }\n}\n"
+    },
+    {
       "id": "docs_adaptation_siie_commercial_chat_test_document",
       "label": "Piloto de volantes comerciales porchat — documentación concurrente",
       "file_type": "document",
@@ -45402,6 +45849,614 @@
     }
   ],
   "edges": [
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_institution_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_institution_api_useinstitution",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_institution_broadcastregisteredreview_item",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_institution_broadcastregisteredreview_reasons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_institution_broadcastregisteredreview_broadcastregisteredreview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "fastapi_responses",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_branding",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_consent_correction",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_institutional_db",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_institutional_template_library",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_api_install",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api_rationale_1",
+      "target": "backend_app_institutional_broadcast_api",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_models",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_prospect_import",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_source_phone",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_plan",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_link",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_broadcast_registered_setup_source_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_link",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_rationale_1",
+      "target": "backend_app_institutional_broadcast_registered_setup",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_rationale_19",
+      "target": "backend_app_institutional_broadcast_registered_setup_history",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_command",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_registered_onboarding_requires_campaign_and_cannot_add_unreviewed_phone",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_only_exact_registered_source_is_a_destination_not_a_legal_identity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_route_planning_never_writes_and_preserves_restrictions_across_accounts",
+      "target": "backend_tests_test_broadcast_registered_setup_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_route_planning_never_writes_and_preserves_restrictions_across_accounts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_reviewed_routes_validate_canonical_identity_without_allowing_another_person",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_tests_test_broadcast_registered_setup_test_setup_history_is_readonly_scoped_and_uses_latest_outcome",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_registered_onboarding_requires_campaign_and_cannot_add_unreviewed_phone",
+      "target": "backend_tests_test_broadcast_registered_setup_command",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "target": "backend_tests_test_broadcast_registered_setup_command",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_broadcasts",
       "target": "csv",
@@ -47237,6 +48292,26 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_broadcast_registered_notice.py",
       "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice",
+      "target": "backend_tests_test_broadcast_registered_notice_test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice",
+      "target": "backend_tests_test_broadcast_registered_notice_test_dispatch_rejects_foreign_queue_before_relaxing_own_sending_guard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81114,7 +82189,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81124,7 +82199,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L217",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81134,7 +82209,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L222",
+      "source_location": "L232",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81144,7 +82219,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L237",
+      "source_location": "L247",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81154,7 +82229,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L260",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81165,7 +82240,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L226",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -81180,12 +82255,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_institutional_cbn_profile_rationale_223",
+      "source": "backend_app_institutional_cbn_profile_rationale_233",
       "target": "backend_app_institutional_cbn_profile_reviewed_sources",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/cbn_profile.py",
-      "source_location": "L223",
+      "source_location": "L233",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82611,7 +83686,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L123",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82621,7 +83696,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L153",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82631,7 +83706,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L164",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82641,7 +83716,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82651,7 +83726,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L169",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82661,7 +83736,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L383",
+      "source_location": "L390",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82672,7 +83747,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L126",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82683,7 +83758,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L129",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -82694,7 +83769,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L223",
+      "source_location": "L230",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83004,7 +84079,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -83015,7 +84090,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83025,7 +84100,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L51",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83035,7 +84110,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L73",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83045,7 +84120,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L94",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83055,7 +84130,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83065,7 +84140,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L172",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83076,7 +84151,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L84",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83087,7 +84162,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L112",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83098,7 +84173,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L212",
+      "source_location": "L223",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83109,7 +84184,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L218",
+      "source_location": "L229",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -83120,7 +84195,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L284",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91889,12 +92964,34 @@
     },
     {
       "source": "frontend_src_institution_broadcastworkspace",
-      "target": "frontend_src_institution_readablerecord",
+      "target": "frontend_src_institution_broadcastregisteredreview",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastworkspace",
+      "target": "frontend_src_institution_broadcastregisteredreview_broadcastregisteredreview",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastworkspace",
+      "target": "frontend_src_institution_readablerecord",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91905,7 +93002,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91916,7 +93013,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91927,7 +93024,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91938,7 +93035,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91949,7 +93046,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91960,7 +93057,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91971,7 +93068,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91982,7 +93079,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -91993,7 +93090,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92004,7 +93101,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92015,7 +93112,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92026,7 +93123,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92037,7 +93134,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92048,7 +93145,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92059,7 +93156,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92070,7 +93167,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92081,7 +93178,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92092,7 +93189,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92103,7 +93200,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92114,7 +93211,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92125,7 +93222,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92136,7 +93233,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92147,7 +93244,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92158,7 +93255,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92169,7 +93266,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92180,7 +93277,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92191,7 +93288,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92202,7 +93299,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92213,7 +93310,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92224,7 +93321,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92235,7 +93332,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92246,7 +93343,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92257,7 +93354,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92268,7 +93365,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92279,7 +93376,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92290,7 +93387,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92301,7 +93398,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92312,7 +93409,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92323,7 +93420,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92334,7 +93431,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92345,7 +93442,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92356,7 +93453,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92367,7 +93464,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92378,7 +93475,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92389,7 +93486,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92400,7 +93497,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92411,7 +93508,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92422,7 +93519,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92433,7 +93530,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92444,7 +93541,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92455,7 +93552,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92465,7 +93562,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92475,7 +93572,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92485,7 +93582,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92495,7 +93592,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92505,7 +93602,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L95",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92515,7 +93612,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92525,7 +93622,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L120",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92535,7 +93632,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L131",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92545,7 +93642,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L173",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92555,7 +93652,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L187",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92565,7 +93662,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L235",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92575,7 +93672,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L237",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92585,7 +93682,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L249",
+      "source_location": "L250",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92595,7 +93692,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L261",
+      "source_location": "L262",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92605,7 +93702,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L273",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92615,7 +93712,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L287",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92625,7 +93722,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L307",
+      "source_location": "L308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92635,7 +93732,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L481",
+      "source_location": "L482",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92645,7 +93742,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1087",
+      "source_location": "L1104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92655,7 +93752,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1428",
+      "source_location": "L1445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92665,7 +93762,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1592",
+      "source_location": "L1609",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92675,7 +93772,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1822",
+      "source_location": "L1839",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92685,7 +93782,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2258",
+      "source_location": "L2275",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92695,7 +93792,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2265",
+      "source_location": "L2282",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92705,7 +93802,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2276",
+      "source_location": "L2293",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92715,7 +93812,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2357",
+      "source_location": "L2374",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92725,7 +93822,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2437",
+      "source_location": "L2454",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92736,7 +93833,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L499",
+      "source_location": "L500",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92747,7 +93844,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L555",
+      "source_location": "L556",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92758,7 +93855,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L686",
+      "source_location": "L687",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92769,7 +93866,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1152",
+      "source_location": "L1169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92780,7 +93877,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1470",
+      "source_location": "L1487",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92899,7 +93996,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastProspectSetup.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92909,7 +94006,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastProspectSetup.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -95606,6 +96703,281 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_cadencewrite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_campaignwrite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_command",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_consentwrite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_review",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_templatepause",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_templatewrite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_models_templatesample",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcasts_broadcasts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_consent_correction_consentrestore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_consent_correction_restore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_prospects_prospectsetup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_prospects_review_all",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_prospects_setup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "backend_app_institutional_broadcast_registered_setup_history",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_models_consentwrite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_prospect_import_phone",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcasts_current",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects_prior_opt_out",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcasts_consent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_commercial_followup_progress_map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_contact_preference_blocked_contacts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects_prospectsetup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcasts",
       "target": "backend_app_institutional_broadcast_models_scheduled",
       "relation": "imports",
@@ -97334,6 +98706,17 @@
     },
     {
       "source": "backend_app_institutional_api",
+      "target": "backend_app_institutional_broadcast_api_install",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/api.py",
+      "source_location": "L647",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_api",
       "target": "backend_app_institutional_campaign_api_install",
       "relation": "imports",
       "context": "import",
@@ -98846,7 +100229,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L170",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98857,7 +100240,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L235",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98868,7 +100251,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L235",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98945,7 +100328,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L55",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects",
+      "target": "backend_app_institutional_broadcast_registered_setup_setup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98956,7 +100350,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L173",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100655,6 +102049,94 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_notice",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_templates",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcasts",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_workspace",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_routes",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcasts",
       "target": "backend_app_institutional_broadcast_templates",
       "relation": "imports_from",
@@ -100805,6 +102287,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_broadcast_registered_notice.py",
       "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice",
+      "target": "backend_app_institutional_broadcast_dispatch",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103521,7 +105014,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L494",
+      "source_location": "L495",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103532,7 +105025,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L495",
+      "source_location": "L496",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103543,7 +105036,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L496",
+      "source_location": "L497",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103554,7 +105047,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1121",
+      "source_location": "L1138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103565,7 +105058,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1122",
+      "source_location": "L1139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103576,7 +105069,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1416",
+      "source_location": "L1433",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103587,7 +105080,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1605",
+      "source_location": "L1622",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103598,7 +105091,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1606",
+      "source_location": "L1623",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103609,7 +105102,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1607",
+      "source_location": "L1624",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103620,7 +105113,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1831",
+      "source_location": "L1848",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103631,7 +105124,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1832",
+      "source_location": "L1849",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103642,7 +105135,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L1833",
+      "source_location": "L1850",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103653,7 +105146,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2366",
+      "source_location": "L2383",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103664,7 +105157,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2367",
+      "source_location": "L2384",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103675,7 +105168,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2368",
+      "source_location": "L2385",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103686,7 +105179,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2446",
+      "source_location": "L2463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103697,7 +105190,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2447",
+      "source_location": "L2464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103708,7 +105201,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L2448",
+      "source_location": "L2465",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103944,6 +105437,204 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_api_install",
+      "target": "backend_app_institutional_broadcasts_broadcasts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api_install",
+      "target": "backend_app_institutional_broadcast_prospects_review_all",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api_install",
+      "target": "backend_app_institutional_broadcast_prospects_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api_install",
+      "target": "backend_app_institutional_broadcast_consent_correction_restore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api_install",
+      "target": "backend_app_institutional_broadcast_registered_setup_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_history",
+      "target": "backend_app_institutional_broadcasts_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_source_phone",
+      "target": "backend_app_institutional_prospect_import_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_workspace_primary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_prospect_import_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_broadcasts_consent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_broadcast_prospects_prior_opt_out",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcasts_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_commercial_followup_progress_map",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_contact_preference_blocked_contacts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcast_models_consentwrite",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_registered_onboarding_requires_campaign_and_cannot_add_unreviewed_phone",
+      "target": "backend_app_institutional_broadcast_prospects_prospectsetup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_reviewed_routes_validate_canonical_identity_without_allowing_another_person",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "target": "backend_app_institutional_broadcast_prospects_prospectsetup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcasts_consent",
       "target": "backend_app_institutional_broadcast_consent_correction_project",
       "relation": "calls",
@@ -104039,6 +105730,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_broadcast_registered_notice.py",
       "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice_test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105595,6 +107297,17 @@
     },
     {
       "source": "backend_app_institutional_api_create_app",
+      "target": "backend_app_institutional_broadcast_api_install",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/api.py",
+      "source_location": "L649",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_api_create_app",
       "target": "backend_app_institutional_campaign_api_install",
       "relation": "calls",
       "context": "call",
@@ -106805,23 +108518,23 @@
     },
     {
       "source": "backend_app_institutional_broadcast_dispatch_check",
-      "target": "backend_app_institutional_broadcasts_audience",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L56",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_app_institutional_broadcast_dispatch_check",
       "target": "backend_app_institutional_broadcasts_same",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L59",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_dispatch_check",
+      "target": "backend_app_institutional_broadcasts_audience",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_dispatch.py",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106832,7 +108545,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L155",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106843,7 +108556,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L156",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106854,7 +108567,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L157",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106887,7 +108600,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L56",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106898,7 +108611,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L58",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106909,7 +108622,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L67",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_prospects_setup",
+      "target": "backend_app_institutional_broadcast_registered_setup_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_prospects.py",
+      "source_location": "L183",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106920,7 +108644,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L202",
+      "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -106931,7 +108655,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L284",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -109220,6 +110944,66 @@
       "source_file": "backend/app/institutional/channel_workers.py",
       "source_location": "L227",
       "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview_broadcastregisteredreview",
+      "target": "frontend_src_institution_api_useinstitution",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_route_planning_never_writes_and_preserves_restrictions_across_accounts",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "target": "backend_app_institutional_broadcasts_broadcasts_tx",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_setup_history_is_readonly_scoped_and_uses_latest_outcome",
+      "target": "backend_app_institutional_broadcasts_broadcasts_tx",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_setup_history_is_readonly_scoped_and_uses_latest_outcome",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L118",
+      "weight": 1.0,
       "_origin": "ast"
     },
     {
@@ -113202,7 +114986,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L172",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113214,7 +114998,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L174",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113226,7 +115010,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L232",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113238,7 +115022,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L243",
+      "source_location": "L250",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113250,7 +115034,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L244",
+      "source_location": "L251",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113262,7 +115046,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_dispatch.py",
-      "source_location": "L324",
+      "source_location": "L331",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113274,7 +115058,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -113286,7 +115070,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/broadcast_prospects.py",
-      "source_location": "L37",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -115314,7 +117098,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L308",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -115326,7 +117110,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L310",
+      "source_location": "L311",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -115338,7 +117122,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/BroadcastProspectSetup.tsx",
-      "source_location": "L22",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -115411,6 +117195,102 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/ContactPreference.tsx",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_history",
+      "target": "backend_app_institutional_broadcast_registered_notice_scoped",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_plan",
+      "target": "backend_app_institutional_broadcast_registered_notice_exclusion",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcast_registered_notice_scoped",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup_setup",
+      "target": "backend_app_institutional_broadcast_registered_notice_prior_effects",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_only_exact_registered_source_is_a_destination_not_a_legal_identity",
+      "target": "backend_app_institutional_broadcast_registered_setup_source_phone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_route_planning_never_writes_and_preserves_restrictions_across_accounts",
+      "target": "backend_app_institutional_broadcast_registered_setup_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_replaying_partial_setup_does_not_create_routes_again",
+      "target": "backend_app_institutional_broadcast_registered_setup_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup_test_setup_history_is_readonly_scoped_and_uses_latest_outcome",
+      "target": "backend_app_institutional_broadcast_registered_setup_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -115531,6 +117411,30 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_broadcast_registered_notice.py",
       "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice_test_dispatch_excludes_only_its_own_unaccepted_sending_job_from_prior_effects",
+      "target": "backend_app_institutional_broadcast_registered_notice_prior_effects",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_notice_test_dispatch_rejects_foreign_queue_before_relaxing_own_sending_guard",
+      "target": "backend_app_institutional_broadcast_dispatch_check",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_broadcast_registered_notice.py",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -138702,6 +140606,193 @@
       "confidence_score": 1,
       "source_file": "artifacts/live/preicfes-registered-voucher-draft-20261216.json",
       "source_location": "Línea 24: \"technical_recipient_preparation_count\": 0",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_5",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 5",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_21",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 21",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_23",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 23",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_25",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 25",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_29",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 29",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_31",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 31",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_35",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 35",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_37",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 37",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_39",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 39",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_line_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 41",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_registered_voucher_launch_receipts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "artifacts/live/preicfes-registered-voucher-launch-20261216.json",
+      "source_location": "receipt_cut",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec16_registered_voucher_launch",
+      "target": "dec16_docs_adaptation_preicfes_registered_voucher_draft_20261216_document",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
+      "source_location": "Línea 5: orden posterior sustituye prohibición anterior de envío",
       "weight": 1,
       "_origin": "semantic"
     },

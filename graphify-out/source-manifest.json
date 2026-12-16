@@ -317,6 +317,11 @@
       "lines": 36,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-registered-voucher-launch-20261216.json": {
+      "sha256": "9f07f3c82ad7f2b1946f25358d8b9869da46804b6a221006bc33bcd04fdc9608",
+      "lines": 116,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-registered-voucher-preparation-20261216.json": {
       "sha256": "7cef3b55c6fe083a1639d84bd3fcebdb4d1bafbfb495d407433a73214a74c392",
       "lines": 59,
@@ -452,6 +457,11 @@
       "lines": 132,
       "kind": "code"
     },
+    "backend/app/institutional/broadcast_api.py": {
+      "sha256": "d81b4bb2bf1f149207f3d81fd67707ae15f8edf61c29741c0b1265946eb76131",
+      "lines": 166,
+      "kind": "code"
+    },
     "backend/app/institutional/broadcast_audience.py": {
       "sha256": "30d1d7d89853d0a08d7feb4463cb011cc1ed7cb401a6fbbfe1ca70ad21b92e15",
       "lines": 175,
@@ -468,8 +478,8 @@
       "kind": "code"
     },
     "backend/app/institutional/broadcast_dispatch.py": {
-      "sha256": "468403d025611d8dbcb37999a9522fd3ff967ebdcc2abab8ce08257d6f0afc7a",
-      "lines": 400,
+      "sha256": "da88d6933d33bd4411aa6da04010e2e282bf3a2b7626eaf3f165daa2d065fc12",
+      "lines": 407,
       "kind": "code"
     },
     "backend/app/institutional/broadcast_followup.py": {
@@ -488,13 +498,18 @@
       "kind": "code"
     },
     "backend/app/institutional/broadcast_prospects.py": {
-      "sha256": "8230f06655a57d2ef6ebebc82af2fdbb33b95a8ccf75d10b07a519f0fa973002",
-      "lines": 291,
+      "sha256": "0b26621a34264e4b532e717222897f0a93b71578505682807a4cb9e5037847d6",
+      "lines": 302,
       "kind": "code"
     },
     "backend/app/institutional/broadcast_registered_notice.py": {
-      "sha256": "d3aec4939fee8cc3458d5476ee157a3e8b2883590b9fc0ab4e9a42d53de663d8",
-      "lines": 82,
+      "sha256": "6ea3f13d95427be37a608bb5a8eb640a87965849db64dba0374f21ba76d31e9b",
+      "lines": 84,
+      "kind": "code"
+    },
+    "backend/app/institutional/broadcast_registered_setup.py": {
+      "sha256": "3a91229173d9eb0b7e8782bdfe25ede0bf6a3fd362d40b5039136b0064a04a06",
+      "lines": 175,
       "kind": "code"
     },
     "backend/app/institutional/broadcast_report.py": {
@@ -508,7 +523,7 @@
       "kind": "code"
     },
     "backend/app/institutional/broadcasts.py": {
-      "sha256": "29490082d3f292f51363e8437e05b9025e20da4e01f617daacd81c3bab05d4ec",
+      "sha256": "aeb27b26365a02e4c8749b027edc446163ad26cf8a93ad9e2daf69f7b5d49e34",
       "lines": 1803,
       "kind": "code"
     },
@@ -568,8 +583,8 @@
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
-      "sha256": "38f07afab43e22e203feaf56eb118a697bc698ae02ab3002ada077a6a9693b31",
-      "lines": 271,
+      "sha256": "2565c066a84870f2d5c9c0122afad626afc4eefc4fc376eecb636137f79081cc",
+      "lines": 281,
       "kind": "code"
     },
     "backend/app/institutional/channel_edits.py": {
@@ -893,8 +908,13 @@
       "kind": "code"
     },
     "backend/tests/test_broadcast_registered_notice.py": {
-      "sha256": "758fd77ab4ad6d8fcf95b1f6c4871717e1ccb6019a81f2499b486da57732b218",
-      "lines": 112,
+      "sha256": "ff1ff0a1a54643c53b8055309e52f6f104f0dd2664acac01a7d2d833b008d043",
+      "lines": 141,
+      "kind": "code"
+    },
+    "backend/tests/test_broadcast_registered_setup.py": {
+      "sha256": "d6ee5a6db3445c6acd4e0cca6a9084311f161544b390de2028c59f336382c73b",
+      "lines": 125,
       "kind": "code"
     },
     "backend/tests/test_campaign_bounded_worker.py": {
@@ -1063,8 +1083,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "61d4228d39380c7a9b1cd0dc68a49571e111b4cc62654f5ebf61f5ca3e66dcac",
-      "lines": 797,
+      "sha256": "6231e549ed50bc5e9344be58a7714c9e926b84d0f19fd8a061426223853a44a6",
+      "lines": 801,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1535,6 +1555,11 @@
     "docs/adaptation/PREICFES_REGISTERED_VOUCHER_DRAFT_20261216.md": {
       "sha256": "f1492cefe158ac37e2810ef7be5a6fef818a8e2f29d8d2a0a1c99d77fdf4392e",
       "lines": 35,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md": {
+      "sha256": "5908f7272185e0e90e377f865e6403bad1753915bacd23d6c99614befde1541a",
+      "lines": 41,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_REGISTERED_VOUCHER_PREPARATION_20261216.md": {
@@ -2067,19 +2092,29 @@
       "lines": 577,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261216-04.json": {
+      "sha256": "4f4c66ba94342f1e40f6a1d47374172e6e8508dcd9c4d79fc04cbecd3e9ee942",
+      "lines": 434,
+      "kind": "build_input"
+    },
     "docs/adaptation/fragments/continuity-20261216-upstream.json": {
       "sha256": "2fbf4104bf46b644d0a67cd363ceb0503bb0c3872f68352046ee125f687ef1f0",
       "lines": 350,
       "kind": "build_input"
     },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
-      "sha256": "8a310aead288c643ef6ff333e2e576c7ac7adb376e276a837c6b71a43bcf80cf",
-      "lines": 360,
+      "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
+      "lines": 405,
+      "kind": "code"
+    },
+    "frontend/src/institution/BroadcastRegisteredReview.tsx": {
+      "sha256": "b60b2d5a1f4fad326681bcee92ad55777a85daf26718cb82dec2f7ca1b4fe27f",
+      "lines": 82,
       "kind": "code"
     },
     "frontend/src/institution/BroadcastWorkspace.tsx": {
-      "sha256": "ea39d38c6e7258c2ea14f49f466ecfb98c4364e4dad014545439f537aa5f6854",
-      "lines": 2597,
+      "sha256": "3d00160c728213081173441cbb1b1e55766d82307cef6bced0314ee0c3f8dd41",
+      "lines": 2614,
       "kind": "code"
     },
     "frontend/src/institution/CampaignWorkspace.tsx": {
@@ -2383,6 +2418,7 @@
     "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
     "docs/adaptation/PREICFES_PROSPECTS_20261125.md",
     "docs/adaptation/PREICFES_REGISTERED_VOUCHER_DRAFT_20261216.md",
+    "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md",
     "docs/adaptation/PREICFES_REGISTERED_VOUCHER_PREPARATION_20261216.md",
     "docs/adaptation/PREICFES_WEBHOOK_CHAT_START_20261204.md",
     "docs/adaptation/PRICES_AGENT_ATTENTION_20261204.md",
@@ -2489,36 +2525,51 @@
     "docs/adaptation/fragments/continuity-20261216-01.json",
     "docs/adaptation/fragments/continuity-20261216-02.json",
     "docs/adaptation/fragments/continuity-20261216-03.json",
+    "docs/adaptation/fragments/continuity-20261216-04.json",
     "docs/adaptation/fragments/continuity-20261216-upstream.json"
   ],
   "counts": {
-    "semantic_sources": 218,
-    "code_sources": 167,
-    "semantic_nodes": 1350,
-    "semantic_edges": 1736,
-    "ast_nodes": 1991,
-    "ast_edges": 6838,
+    "semantic_sources": 220,
+    "code_sources": 171,
+    "semantic_nodes": 1367,
+    "semantic_edges": 1753,
+    "ast_nodes": 2017,
+    "ast_edges": 6971,
     "literal_code_references": 49,
-    "raw_edges": 8623,
-    "nodes": 3341,
-    "edges": 7057,
-    "communities": 222
+    "raw_edges": 8773,
+    "nodes": 3384,
+    "edges": 7179,
+    "communities": 217
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1535,
+    "excluded_dangling_edges": 1562,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 490,
-      "imports_from": 1028,
+      "imports_from": 1050,
+      "imports": 495,
       "calls": 17
     },
-    "duplicate_pair_groups": 26,
-    "compacted_parallel_edges": 28,
+    "duplicate_pair_groups": 27,
+    "compacted_parallel_edges": 29,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "6d392c8359c1f630f4eec6b3fbc10139e047abb44d13dc468d55740dc54bc050",
+  "input_fingerprint": "96babcc644b779ba6b338a47948ab1e712a1b00ed60675f713a097d8b8af38da",
   "parallel_pair_summary": [
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects",
+      "locations": [
+        {
+          "source_file": "backend/tests/test_broadcast_registered_setup.py",
+          "source_location": "L12"
+        },
+        {
+          "source_file": "backend/tests/test_broadcast_registered_setup.py",
+          "source_location": "L37"
+        }
+      ]
+    },
     {
       "source": "backend_app_institutional_followup_recovery",
       "target": "backend_app_institutional_followup_recovery_register",
@@ -2813,11 +2864,11 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/broadcast_prospects.py",
-          "source_location": "L284"
+          "source_location": "L295"
         },
         {
           "source_file": "backend/app/institutional/broadcast_prospects.py",
-          "source_location": "L284"
+          "source_location": "L295"
         }
       ]
     },
@@ -2892,12 +2943,12 @@
       ]
     }
   ],
-  "graph_sha256": "31efe9ed6425eefa94099bc2fa3973b0567ba0594ba085206500ee170534d222",
+  "graph_sha256": "f4f529b4f754bf6ef71a03a2f8621c076557f4354f98da6faf9a195c4b39534e",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "a7d01ca944d77c7836fa79935f3c4af41560752aafec3645f14167f7549c075c"
+  "query_sha256": "fb15c7bdbd867d11fe0eaa663801ccf35e1197255673b065802a636c414e9b3a"
 }

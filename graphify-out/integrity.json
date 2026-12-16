@@ -1,26 +1,26 @@
 {
   "raw_graphify_diagnostic": {
-    "node_count": 3341,
+    "node_count": 3384,
     "unverified_node_count": 0,
-    "raw_edge_count": 8623,
+    "raw_edge_count": 8773,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
-    "dangling_endpoint_edges": 1535,
+    "dangling_endpoint_edges": 1562,
     "self_loop_edges": 2,
-    "valid_candidate_edges": 7088,
+    "valid_candidate_edges": 7211,
     "exact_duplicate_edges": 1,
-    "directed_unique_endpoint_pairs": 7060,
-    "directed_same_endpoint_collapsed_edges": 28,
-    "undirected_unique_endpoint_pairs": 7056,
-    "undirected_same_endpoint_collapsed_edges": 32,
-    "same_endpoint_group_count": 26,
+    "directed_unique_endpoint_pairs": 7182,
+    "directed_same_endpoint_collapsed_edges": 29,
+    "undirected_unique_endpoint_pairs": 7178,
+    "undirected_same_endpoint_collapsed_edges": 33,
+    "same_endpoint_group_count": 27,
     "relation_variant_groups": 4,
     "source_file_variant_groups": 0,
-    "source_location_variant_groups": 21,
-    "context_variant_groups": 2,
+    "source_location_variant_groups": 22,
+    "context_variant_groups": 3,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 3341,
-    "post_build_edge_count": 7058,
+    "post_build_node_count": 3384,
+    "post_build_edge_count": 7180,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",
@@ -117,6 +117,25 @@
         ]
       },
       {
+        "source": "backend_tests_test_broadcast_registered_setup",
+        "target": "backend_app_institutional_broadcast_prospects",
+        "edge_count": 2,
+        "relations": [
+          "imports_from"
+        ],
+        "source_files": [
+          "backend/tests/test_broadcast_registered_setup.py"
+        ],
+        "source_locations": [
+          "L12",
+          "L37"
+        ],
+        "contexts": [
+          "import",
+          "submodule_import"
+        ]
+      },
+      {
         "source": "backend_app_institutional_followup_recovery",
         "target": "backend_app_institutional_followup_recovery_register",
         "edge_count": 2,
@@ -169,42 +188,287 @@
         "contexts": [
           ""
         ]
-      },
-      {
-        "source": "backend_tests_test_campaign_replacement",
-        "target": "backend_app_institutional_campaigns",
-        "edge_count": 2,
-        "relations": [
-          "imports_from"
-        ],
-        "source_files": [
-          "backend/tests/test_campaign_replacement.py"
-        ],
-        "source_locations": [
-          "L16",
-          "L261"
-        ],
-        "contexts": [
-          "import",
-          "submodule_import"
-        ]
       }
     ]
   },
   "counts": {
-    "excluded_dangling_edges": 1535,
+    "excluded_dangling_edges": 1562,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 490,
-      "imports_from": 1028,
+      "imports_from": 1050,
+      "imports": 495,
       "calls": 17
     },
-    "duplicate_pair_groups": 26,
-    "compacted_parallel_edges": 28,
+    "duplicate_pair_groups": 27,
+    "compacted_parallel_edges": 29,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
   "excluded_edges": [
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_institution_broadcastregisteredreview",
+      "target": "frontend_src_shared_ui_notice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/institution/BroadcastRegisteredReview.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "fastapi_responses",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_branding",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_institutional_db",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_api",
+      "target": "app_institutional_template_library",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_api.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "app_institutional_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "contextlib",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "uuid",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "pytest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "app_institutional",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_broadcasts",
       "target": "csv",
@@ -14006,7 +14270,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14017,7 +14281,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14028,7 +14292,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14039,7 +14303,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14050,7 +14314,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14061,7 +14325,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14072,7 +14336,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14083,7 +14347,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14094,7 +14358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14105,7 +14369,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14116,7 +14380,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14127,7 +14391,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14138,7 +14402,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14149,7 +14413,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14160,7 +14424,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14171,7 +14435,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14182,7 +14446,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14193,7 +14457,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14204,7 +14468,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14215,7 +14479,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14226,7 +14490,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14237,7 +14501,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14248,7 +14512,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14259,7 +14523,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14270,7 +14534,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14281,7 +14545,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14292,7 +14556,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14303,7 +14567,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14314,7 +14578,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14325,7 +14589,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14336,7 +14600,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14347,7 +14611,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14358,7 +14622,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14369,7 +14633,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14380,7 +14644,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14391,7 +14655,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14402,7 +14666,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14413,7 +14677,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14424,7 +14688,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14435,7 +14699,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14446,7 +14710,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14457,7 +14721,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14468,7 +14732,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14479,7 +14743,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14490,7 +14754,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14501,7 +14765,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/BroadcastWorkspace.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15848,6 +16112,39 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_db",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_templates",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/broadcast_registered_setup.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_routes",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_broadcast_registered_setup.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_broadcasts",
       "target": "backend_app_institutional_broadcast_templates",
       "relation": "imports_from",
@@ -17117,6 +17414,30 @@
   ],
   "duplicate_pairs": [
     {
+      "source": "backend_tests_test_broadcast_registered_setup",
+      "target": "backend_app_institutional_broadcast_prospects",
+      "assertions": [
+        {
+          "relation": "imports_from",
+          "context": "import",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_broadcast_registered_setup.py",
+          "source_location": "L12",
+          "weight": 1.0,
+          "_origin": "ast"
+        },
+        {
+          "relation": "imports_from",
+          "context": "submodule_import",
+          "confidence": "EXTRACTED",
+          "source_file": "backend/tests/test_broadcast_registered_setup.py",
+          "source_location": "L37",
+          "weight": 1.0,
+          "_origin": "ast"
+        }
+      ]
+    },
+    {
       "source": "backend_app_institutional_followup_recovery",
       "target": "backend_app_institutional_followup_recovery_register",
       "assertions": [
@@ -17605,7 +17926,7 @@
           "context": "call",
           "confidence": "EXTRACTED",
           "source_file": "backend/app/institutional/broadcast_prospects.py",
-          "source_location": "L284",
+          "source_location": "L295",
           "weight": 1.0,
           "_origin": "ast"
         },
@@ -17614,7 +17935,7 @@
           "context": "call",
           "confidence": "EXTRACTED",
           "source_file": "backend/app/institutional/broadcast_prospects.py",
-          "source_location": "L284",
+          "source_location": "L295",
           "weight": 1.0,
           "_origin": "ast"
         }
@@ -17744,18 +18065,18 @@
     }
   ],
   "view_graphify_diagnostic": {
-    "node_count": 3341,
+    "node_count": 3384,
     "unverified_node_count": 0,
-    "raw_edge_count": 7058,
+    "raw_edge_count": 7180,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 7058,
+    "valid_candidate_edges": 7180,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 7058,
+    "directed_unique_endpoint_pairs": 7180,
     "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 7054,
+    "undirected_unique_endpoint_pairs": 7176,
     "undirected_same_endpoint_collapsed_edges": 4,
     "same_endpoint_group_count": 0,
     "relation_variant_groups": 0,
@@ -17763,8 +18084,8 @@
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 3341,
-    "post_build_edge_count": 7057,
+    "post_build_node_count": 3384,
+    "post_build_edge_count": 7179,
     "post_build_error": "",
     "producer_suppression": {
       "path": "graphify/extract.py",

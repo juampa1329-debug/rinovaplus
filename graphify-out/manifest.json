@@ -20,9 +20,9 @@
     "semantic_hash": "a6354ccb8b7272824f3316f3cf3fc9ee"
   },
   "backend/app/institutional/broadcast_dispatch.py": {
-    "mtime": 1795793934.7832315,
-    "ast_hash": "f042396b7d634394c9104cf61e51a58d",
-    "semantic_hash": "f042396b7d634394c9104cf61e51a58d"
+    "mtime": 1797443476.4411466,
+    "ast_hash": "18cca1a7579cd085793f3e61c1ed48dd",
+    "semantic_hash": "18cca1a7579cd085793f3e61c1ed48dd"
   },
   "backend/app/institutional/broadcast_consent_correction.py": {
     "mtime": 1795722628.958024,
@@ -30,9 +30,9 @@
     "semantic_hash": "e346ec53fab2394e85f2bddc8ad54eea"
   },
   "backend/app/institutional/broadcast_prospects.py": {
-    "mtime": 1795712135.3342216,
-    "ast_hash": "5b114f4264ea6ce7c9412c128c808ef8",
-    "semantic_hash": "5b114f4264ea6ce7c9412c128c808ef8"
+    "mtime": 1797441995.1797643,
+    "ast_hash": "6ec680579aba7825292a2228a5671f11",
+    "semantic_hash": "6ec680579aba7825292a2228a5671f11"
   },
   "backend/app/institutional/broadcast_report.py": {
     "mtime": 1795645191.1069112,
@@ -80,14 +80,14 @@
     "semantic_hash": "c6f8db7f4bbd28cd94819d9c36c1f2d6"
   },
   "frontend/src/institution/BroadcastWorkspace.tsx": {
-    "mtime": 1797438595.3368583,
-    "ast_hash": "41955e2e20540bb96142aacb4fdf410d",
-    "semantic_hash": "41955e2e20540bb96142aacb4fdf410d"
+    "mtime": 1797443221.204414,
+    "ast_hash": "392d56ed721646c5b584dc57425adeab",
+    "semantic_hash": "392d56ed721646c5b584dc57425adeab"
   },
   "frontend/src/institution/BroadcastProspectSetup.tsx": {
-    "mtime": 1795637449.5265894,
-    "ast_hash": "6f9455ea9e518b0b9cfabc81857e36e8",
-    "semantic_hash": "6f9455ea9e518b0b9cfabc81857e36e8"
+    "mtime": 1797441314.355882,
+    "ast_hash": "c6c3bac439513be8743d08a739413d12",
+    "semantic_hash": "c6c3bac439513be8743d08a739413d12"
   },
   "artifacts/live/campaign-launch-2026-20261126.json": {
     "mtime": 1795725233.3009162,
@@ -375,9 +375,9 @@
     "semantic_hash": "749a5c51aa7de9443e741cc35d859625"
   },
   "backend/app/institutional/cbn_profile.py": {
-    "mtime": 1797438653.186639,
-    "ast_hash": "3d3947589f4501f0e23af5fce351e176",
-    "semantic_hash": "3d3947589f4501f0e23af5fce351e176"
+    "mtime": 1797441427.3476748,
+    "ast_hash": "8efc483252484ead23aaaf44aacfff5d",
+    "semantic_hash": "8efc483252484ead23aaaf44aacfff5d"
   },
   "backend/app/institutional/program_commercial.py": {
     "mtime": 1797438653.1916392,
@@ -1885,9 +1885,9 @@
     "semantic_hash": "35f298da590355913eaa4476552b41f3"
   },
   "backend/app/institutional/broadcasts.py": {
-    "mtime": 1797438446.3037257,
-    "ast_hash": "9c5a55e330ff1c65c55bd4a1a253f77c",
-    "semantic_hash": "9c5a55e330ff1c65c55bd4a1a253f77c"
+    "mtime": 1797443476.0945618,
+    "ast_hash": "e5ca66e3fbf070f9eea08682505d411a",
+    "semantic_hash": "e5ca66e3fbf070f9eea08682505d411a"
   },
   "backend/app/institutional/broadcast_models.py": {
     "mtime": 1797438352.9135685,
@@ -1895,14 +1895,14 @@
     "semantic_hash": "dd657098b5fbe7fd34c7c053cfa4729d"
   },
   "backend/app/institutional/broadcast_registered_notice.py": {
-    "mtime": 1797438445.9447262,
-    "ast_hash": "a2e5c49cf0af8119e0a0467a7303a167",
-    "semantic_hash": "a2e5c49cf0af8119e0a0467a7303a167"
+    "mtime": 1797443475.748426,
+    "ast_hash": "d463ce07651354c5b770e7dfb39cafc4",
+    "semantic_hash": "d463ce07651354c5b770e7dfb39cafc4"
   },
   "backend/tests/test_broadcast_registered_notice.py": {
-    "mtime": 1797438594.393244,
-    "ast_hash": "a854eabf13a6e83103877c21d29d2bde",
-    "semantic_hash": "a854eabf13a6e83103877c21d29d2bde"
+    "mtime": 1797443489.6359813,
+    "ast_hash": "a385018ee50a6ae05df391c3f66901f4",
+    "semantic_hash": "a385018ee50a6ae05df391c3f66901f4"
   },
   "artifacts/live/preicfes-registered-voucher-draft-20261216.json": {
     "mtime": 1797439383.2948494,
@@ -1923,5 +1923,35 @@
     "mtime": 1797438653.2146397,
     "ast_hash": "3172f94ca9db42f468a2cd662e478f0e",
     "semantic_hash": "3172f94ca9db42f468a2cd662e478f0e"
+  },
+  "frontend/src/institution/BroadcastRegisteredReview.tsx": {
+    "mtime": 1797443246.8543472,
+    "ast_hash": "00f9fe963e335076ab477021b2d2228e",
+    "semantic_hash": "00f9fe963e335076ab477021b2d2228e"
+  },
+  "backend/app/institutional/broadcast_api.py": {
+    "mtime": 1797443220.4854138,
+    "ast_hash": "110412c1a62a9a4d96bcfd97a9faec2f",
+    "semantic_hash": "110412c1a62a9a4d96bcfd97a9faec2f"
+  },
+  "backend/app/institutional/broadcast_registered_setup.py": {
+    "mtime": 1797443220.1315317,
+    "ast_hash": "518bdbc7e7c27fe61f3576af46538337",
+    "semantic_hash": "518bdbc7e7c27fe61f3576af46538337"
+  },
+  "backend/tests/test_broadcast_registered_setup.py": {
+    "mtime": 1797443244.9791675,
+    "ast_hash": "0af3d2e75e23475bb609141646e75e17",
+    "semantic_hash": "0af3d2e75e23475bb609141646e75e17"
+  },
+  "artifacts/live/preicfes-registered-voucher-launch-20261216.json": {
+    "mtime": 1797443913.367285,
+    "ast_hash": "6f5bc41ea40d04102756a8b559cf2cd1",
+    "semantic_hash": "6f5bc41ea40d04102756a8b559cf2cd1"
+  },
+  "docs/adaptation/PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216.md": {
+    "mtime": 1797443875.4858093,
+    "ast_hash": "fcd9bd10679130580688a31c2fbed2ba",
+    "semantic_hash": "fcd9bd10679130580688a31c2fbed2ba"
   }
 }

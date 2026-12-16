@@ -34,6 +34,8 @@ FRAGMENT_GLOBS = (
     "continuity-20261216*.json",
 )
 CODE_SOURCES = (
+    "frontend/src/institution/BroadcastRegisteredReview.tsx",
+    "backend/app/institutional/broadcast_api.py",
     "backend/app/institutional/broadcast_registered_setup.py",
     "backend/tests/test_broadcast_registered_setup.py",
     "backend/app/institutional/broadcasts.py",

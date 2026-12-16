@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "operation": "PREICFES_REGISTERED_VOUCHER_LAUNCH_20261216",
+  "audited_at_utc": "2026-12-16T17:56:22Z",
+  "authorization": {
+    "send_notice_explicit": true,
+    "supersedes_previous_no_send_instruction": true,
+    "eight_human_conversations_left_with_advisors_by_owner_choice": true
+  },
+  "source": {
+    "name": "Inscritos Pre icfes.xlsx",
+    "sha256": "1d1f73a14864ee2dcc09a7a533092c96cddd73c87414e3515a112965bad6ab3e",
+    "rows": 23,
+    "valid_unique_phones": 23,
+    "original_unchanged": true,
+    "previous_imports_and_merges_not_repeated": true,
+    "official_documents_not_transmitted": true
+  },
+  "exclusive_source_partition": {
+    "campaign_recipients": 11,
+    "human_control_advisor": 8,
+    "unmatched_phone_identity_review": 2,
+    "internal_test": 1,
+    "payment_reported_or_enrolled_review": 1
+  },
+  "onboarding": {
+    "processed": 18,
+    "eligible_routes_registered": 11,
+    "held_human": 7,
+    "previously_excluded_human": 1,
+    "other_cohorts_renewed": 0,
+    "expiry_input_local": "2026-12-17T20:59",
+    "individual_utc_readback": false,
+    "readonly_history_ui_verified": true,
+    "history_does_not_repeat_writes": true
+  },
+  "personalization": {
+    "field": "pre_nombre_inscrito",
+    "source_first_names_saved": 11,
+    "display_names_preserved": true,
+    "incorrect_literal_activation_rejected_before_execution": true,
+    "corrected_preview_and_csv_verified": true,
+    "old_prepared_recipients_cancelled_without_attempts": 11
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Inscritos · Solicitud de volante · Hasta 17Dic2026",
+    "purpose": "registered_preicfes_voucher",
+    "state": "running",
+    "version": 4,
+    "activation_count": 1,
+    "template": "cbn_preicfes_inscritos_volante_17dic_juan_pablo_v1",
+    "template_status": "APPROVED",
+    "language": "es",
+    "category": "MARKETING",
+    "sender": "WhatsApp CBN 311",
+    "current_stage_preserved": true,
+    "approved_copy_changed": false
+  },
+  "internal_dispatch_failure": {
+    "original_definitive_unaccepted_failures": 11,
+    "reason": "registered_notice_prior_effect",
+    "cause": "Current unaccepted sending queue was counted as prior effect",
+    "own_queue_exception_requires_matching_recipient_identity_account": true,
+    "accepted_or_uncertain_or_other_sending_jobs_still_block": true,
+    "single_native_retry_selected_recipients": 11,
+    "uncertain_or_accepted_retried": 0
+  },
+  "receipt_cut": {
+    "unique_recipients": 11,
+    "unique_phones": 11,
+    "accepted_by_meta": 4,
+    "delivered_including_read": 4,
+    "read": 1,
+    "replied_exact_reference": 1,
+    "prepared_queue": 7,
+    "current_failed": 0,
+    "current_uncertain": 0,
+    "internal_attempts_including_original_failures": 15,
+    "maximum_internal_attempts_per_recipient": 2,
+    "is_final_delivery_result": false,
+    "workers_continue": true
+  },
+  "safeguards": {
+    "optout_payment_human_identity_exclusions_preserved": true,
+    "canonical_cross_campaign_deduplication": true,
+    "daily_limit_3000_unchanged": true,
+    "interval_seconds_30_unchanged": true,
+    "existing_quiet_hours_unchanged": true,
+    "financial_or_academic_actions": 0,
+    "ddl_changes": 0
+  },
+  "deployment": {
+    "final_functional_commit": "28ea80ca1ab018e61fc222f047d16246343cf2e7",
+    "review_history_commit": "c5d40243af4716ea0b210e54ac9ba55fb6b10cd7",
+    "backend_deployment": "wxju9pwa256teaxzckdy0n8x",
+    "finished_healthy_rollout_observed": true,
+    "work_and_deploy_pushed_without_force": true,
+    "main_unchanged": true,
+    "docs_only_redeploy_required": false
+  },
+  "validation": {
+    "focused_backend_passed": 102,
+    "focused_frontend_passed": 8,
+    "typescript": true,
+    "focused_eslint": true,
+    "ruff_F_E9": true,
+    "workspace_build": true,
+    "postgres_query_parsed": true,
+    "global_suite_claimed": false
+  },
+  "privacy": {
+    "public_pii": false,
+    "private_folder": ".local/preicfes-registered-20261216",
+    "offline_graph_separate_from_crm_memory": true
+  }
+}
