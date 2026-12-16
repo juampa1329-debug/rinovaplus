@@ -34,6 +34,8 @@ FRAGMENT_GLOBS = (
     "continuity-20261216*.json",
 )
 CODE_SOURCES = (
+    "backend/app/institutional/broadcast_registered_notice.py",
+    "backend/tests/test_broadcast_registered_notice.py",
     "backend/app/institutional/channel_reservations.py",
     "backend/tests/test_channel_preflight_reservations.py",
     "backend/app/institutional/followup_recovery_report.py",

@@ -77,6 +77,7 @@ type Template = {
 };
 type Binding = VariableBinding;
 type Document = {
+  purpose?: "promotion" | "registered_preicfes_voucher";
   name: string;
   integration_id: string;
   template_id: string;
@@ -184,6 +185,18 @@ const stateLabel: Record<string, string> = {
   blocked: "Bloqueado",
 };
 const reasonLabel: Record<string, string> = {
+  registered_notice_scope_required:
+    "El aviso de inscritos requiere una selección de hasta 100 fichas y conservar la etapa",
+  registered_notice_template_required:
+    "Selecciona la plantilla aprobada del volante de inscritos",
+  registered_notice_expired: "El aviso del descuento venció el 17 de diciembre",
+  registered_notice_source_required:
+    "Falta confirmar la inscripción y el origen de este grupo",
+  registered_notice_payment_review_or_enrolled:
+    "Pago informado o matrícula: excluir y verificar con Admisiones",
+  registered_notice_internal_test: "Ficha de prueba interna: excluida",
+  registered_notice_prior_effect:
+    "Este aviso ya tiene un envío aceptado o incierto: no repetir",
   commercial_progress_requires_case_followup:
     "Ya avanzó: requiere seguimiento de su caso, sin reactivación general",
   advanced_stage_no_reactivation:
@@ -580,6 +593,41 @@ function CampaignEditor({
             value={doc.name}
             onChange={(e) => update({ name: e.target.value })}
           />
+          <SelectField
+            id="campaign-purpose"
+            label="Finalidad del mensaje"
+            value={doc.purpose || "promotion"}
+            options={[
+              { value: "promotion", label: "Información y captación" },
+              {
+                value: "registered_preicfes_voucher",
+                label:
+                  "Inscritos PRE-ICFES · Aviso de volante hasta el 17 de diciembre",
+              },
+            ]}
+            onChange={(e) =>
+              update({
+                purpose: e.target.value as Document["purpose"],
+                ...(e.target.value === "registered_preicfes_voucher"
+                  ? {
+                      sent_stage: "",
+                      filters: {
+                        ...doc.filters,
+                        audience_mode: "contacts" as const,
+                      },
+                    }
+                  : {}),
+              })
+            }
+          />
+          {doc.purpose === "registered_preicfes_voucher" && (
+            <Notice>
+              Sólo el grupo inscrito verificado y la plantilla de volante.
+              Conserva la etapa, excluye bajas, atención humana, pagos
+              informados o matrícula y envíos anteriores. No genera volantes ni
+              confirma pagos. El envío vence el 17 de diciembre.
+            </Notice>
+          )}
           <SelectField
             id="campaign-account"
             label="Cuenta de envío"
