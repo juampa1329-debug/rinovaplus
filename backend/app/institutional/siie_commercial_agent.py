@@ -1239,6 +1239,13 @@ def _run(settings, data, intent, guard, pilot):
         if not str(error.detail).startswith("siie_commercial_"):
             raise
         data["siie_tool_error_code"] = error.detail
+        if error.detail == "siie_commercial_plan_lookup_unavailable":
+            if pilot:
+                return ("Encontré tu inscripción, pero SIIE Test no pudo consultar el plan en este momento. "
+                        "Cuando se restablezca la consulta, puedes pedirme el volante en este chat. "
+                        "Ya tengo el documento que usaste en el formulario.")
+            data["siie_needs_review"] = True
+            return "Encontré tu inscripción. Admisiones revisará el plan con SIIE para continuar con el volante."
         if error.detail == "siie_commercial_voucher_review":
             if pilot:
                 return "Tu plan está asignado. SIIE Test aún no permite emitir el volante de ese plan."

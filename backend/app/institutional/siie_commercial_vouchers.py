@@ -104,7 +104,16 @@ class VoucherFlow:
     def lookup(self, registration):
         identity = enrollment_key(self.client.environment, registration)
         self.guard()
-        current = self.client.assigned_plan(registration)
+        try:
+            current = self.client.assigned_plan(registration)
+        except HTTPException as error:
+            if error.detail not in {"siie_commercial_plan_lookup_unavailable", "siie_commercial_unavailable"}:
+                raise
+            from time import sleep
+
+            sleep(1)
+            self.guard()
+            current = self.client.assigned_plan(registration)
         with self.tx(True) as cursor:
             self.actor(cursor)
             record = self._state(cursor, identity, registration)

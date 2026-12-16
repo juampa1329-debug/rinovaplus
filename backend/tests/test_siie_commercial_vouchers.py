@@ -741,7 +741,8 @@ def test_consults_once_before_assignment_and_again_before_generation(consulted_s
 
 
 @pytest.mark.parametrize("case", ["blocked", "other_program", "other_period", "lookup_unavailable", "ambiguous_pdf"])
-def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flow, case):
+def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flow, case, monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda _: None)
     _, calls, routes = consulted_source
     workflow, _ = flow
     status, response = 200, consult_response()
@@ -758,7 +759,7 @@ def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flo
     routes["Commercial/ConsultarPlan.aspx"] = lambda _: (status, response)
     with pytest.raises(HTTPException):
         workflow.issue(ENGLISH, PLAN)
-    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"]
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"] * (2 if case == "lookup_unavailable" else 1)
 
 
 def test_consultation_does_not_retry_an_unconfirmed_assignment_after_an_empty_lookup(consulted_source, flow):

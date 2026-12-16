@@ -410,7 +410,14 @@ def context(
     if not public and conversation:
         selected_program = material.get("selected")
         candidates = commercial_interest.get("candidates", [])
-        intake = preicfes_intake_context(history, selected_program, candidates)
+        from app.institutional.broadcast_conversation import VOUCHER_BUTTONS, contextual_entry
+
+        from_registered_notice = bool(
+            campaign_context and campaign_context.get("registered_voucher")
+            and campaign_context["sequence"] == sequence and contextual_entry(question) in VOUCHER_BUTTONS
+        )
+        intake = preicfes_intake_context(history, {"name": "PRE-ICFES"} if from_registered_notice else selected_program,
+                                        candidates)
         if intake:
             payment_guidance["preicfes_intake"] = intake
         elif material.get("selected") or commercial_interest.get("candidates"):

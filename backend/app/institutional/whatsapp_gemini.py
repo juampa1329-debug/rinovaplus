@@ -729,7 +729,7 @@ class Worker:
                     elif commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
                         reviewed_answer = other_program_voucher_notice()
                     else:
-                        notice = preicfes_intake_notice(grounded, context["Body"])
+                        notice = preicfes_intake_notice(grounded, grounded.get("siie_request_body", context["Body"]))
                         if notice:
                             reviewed_answer = notice["text"]
                             if notice["review"]:

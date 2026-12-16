@@ -33,13 +33,13 @@ def campaign_db():
         CREATE TABLE crm_channels2.SendJob(InstitutionId TEXT,IntegrationId TEXT,QueueId TEXT,MessageId TEXT,ExternalId TEXT,State TEXT);
         CREATE TABLE crm_broadcast7.Attempt(InstitutionId TEXT,QueueId TEXT,RecipientId TEXT);
         CREATE TABLE crm_broadcast7.Recipient(InstitutionId TEXT,RecipientId TEXT,CampaignId TEXT,IdentityId TEXT,CurrentQueueId TEXT,Snapshot TEXT);
-        CREATE TABLE crm_broadcast7.Campaign(InstitutionId TEXT,IntegrationId TEXT,CampaignId TEXT,Name TEXT);
+        CREATE TABLE crm_broadcast7.Campaign(InstitutionId TEXT,IntegrationId TEXT,CampaignId TEXT,Name TEXT,Document TEXT);
         INSERT INTO crm.Message VALUES('out','thread','outgoing',1),('in','thread','incoming',2);
         INSERT INTO crm_channels2.ExternalMessage VALUES('i','account','in','wamid.in');
         INSERT INTO crm_channels2.MessageRoute VALUES('i','account','in','person');
         INSERT INTO crm_channels2.SendJob VALUES('i','account','queue','out','wamid.out','delivered');
         INSERT INTO crm_broadcast7.Attempt VALUES('i','queue','recipient');
-        INSERT INTO crm_broadcast7.Campaign VALUES('i','account','campaign','Software');
+        INSERT INTO crm_broadcast7.Campaign VALUES('i','account','campaign','Software','{}');
     """)
     snapshot = {"audience_profile": {"program": "Software", "schedule": "DIURNA"}, "body": "Conoce Software. Valor antiguo 12345"}
     connection.execute("INSERT INTO crm_broadcast7.Recipient VALUES('i','recipient','campaign','person','queue',?)", (json.dumps(snapshot),))
@@ -108,6 +108,39 @@ def test_verified_information_buttons_keep_program_context_without_human_excepti
     value = entry.origin(cursor, None, "thread", history)
     assert value["program_hint"] == "Software" and value["button"] == title
     assert entry.entry_turn(value, title, 2) is False
+
+
+@pytest.mark.parametrize("title", ["Solicitar mi volante", "Quiero mi volante"])
+def test_registered_voucher_button_routes_to_preicfes_intake(campaign_db, monkeypatch, title):
+    from app.institutional.financial_guidance import preicfes_intake_notice
+    from app.institutional.broadcast_registered_notice import PURPOSE
+
+    connection, cursor, payload = campaign_db
+    monkeypatch.setattr(entry.db, "institution", lambda _: "i")
+    payload["provider"]["button"]["text"] = title
+    connection.execute("UPDATE crm_channels2.WebhookEvent SET Payload=?", (json.dumps(payload),))
+    history = [{"MessageId": "in", "Direction": "incoming", "Body": title, "Sequence": 2}]
+    assert entry.origin(cursor, None, "thread", history) is None
+    connection.execute("UPDATE crm_broadcast7.Campaign SET Document=?", (json.dumps({"purpose": PURPOSE}),))
+    campaign = entry.origin(cursor, None, "thread", history)
+    assert campaign["registered_voucher"] and campaign["program_hint"] == "PRE-ICFES"
+    assert not campaign["academic_confirmation"]
+
+    monkeypatch.setattr(grounding, "setting", lambda *_: {"revision": 1, "document": {}})
+    monkeypatch.setattr(grounding, "Catalog", lambda *_: SimpleNamespace(
+        read_context=lambda *_: {"material": {"selected": {"name": "Software"}}}))
+    monkeypatch.setattr(grounding, "search", lambda *_: [])
+    monkeypatch.setattr(grounding, "effective", lambda *_: {"shared": []})
+    monkeypatch.setattr(grounding, "rows", lambda *_: history)
+    context = grounding.context(None, SimpleNamespace(), title, conversation="thread", sequence=2,
+                                selection={"configuration": {}, "campaign_reply": campaign})
+    prompt = preicfes_intake_notice(context, title)
+    assert "tipo y número de documento" in prompt["text"] and "PRE-ICFES" in prompt["text"]
+    assert not context["payment_guidance"].get("other_program_voucher")
+
+    payload["provider"].pop("context")
+    connection.execute("UPDATE crm_channels2.WebhookEvent SET Payload=?", (json.dumps(payload),))
+    assert entry.origin(cursor, None, "thread", history) is None
 
 
 @pytest.mark.parametrize("native,body", [

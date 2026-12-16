@@ -53,6 +53,7 @@ CODES = frozenset({
     "siie_finance_unavailable", "siie_finance_verified_sender_required",
     "siie_finance_payment_confirmation_required",
     "siie_finance_assignment_changed", "siie_finance_installment_settled",
+    "siie_finance_assignment_not_confirmed",
     "siie_finance_plan_settled", "siie_finance_partial_receipt_requires_review",
     "siie_finance_accounting_review_required", "siie_finance_order_cancelled",
     "siie_document_type_unavailable", "siie_document_lookup_not_found", "siie_document_lookup_review",

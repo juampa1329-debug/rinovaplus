@@ -157,7 +157,8 @@ def test_natural_cash_choices_are_unambiguous(body):
     assert not agent.explicit_mode(body + " si hay descuento", "CONTADO")
 
 
-@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF", "¿Me podrían enviar el volante de pago?"])
+@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF", "¿Me podrían enviar el volante de pago?",
+                                  "Solicitar mi volante", "Quiero mi volante", "Por favor me envía el volante"])
 def test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(text):
     current = {"public": {"plan_asignado": "CONTADO"}}
     assert agent.forced_action(current, "[audio]", text) == "enviar_volante"
@@ -1001,6 +1002,44 @@ def test_real_voucher_includes_reviewed_payment_followups_only_outside_test(tool
     if not test:
         assert "Davivienda" in CASH_MESSAGE and "impresora láser" in CASH_MESSAGE
         assert "únicamente tarjetas débito o crédito" in CARD_MESSAGE
+
+
+def test_voucher_request_with_no_confirmed_plan_queues_options_without_assigning(monkeypatch):
+    monkeypatch.setattr(agent.finance.source, "document_identity_enabled", lambda _: True)
+    jobs = []
+    service = SimpleNamespace(data={"incoming": str(uuid4())}, resolve_pending_voucher=lambda *_: None,
+                              queue_quote_refresh=lambda: jobs.append("quote") or True)
+    response = agent.deliver_voucher(service, "verified-flow", {"environment": {}})
+    assert jobs == ["quote"] and "opciones vigentes" in response["text"]
+
+
+@pytest.mark.parametrize("kind,status,detail,attempts", [
+    ("pending_order", 502, "siie_finance_unavailable", 2),
+    ("pdf", 502, "siie_finance_unavailable", 2),
+    ("pending_order", 409, "siie_finance_assignment_not_confirmed", 1),
+    ("order", 502, "siie_finance_unavailable", 1),
+])
+def test_ai_retries_only_transient_reads_with_a_fresh_guard(monkeypatch, kind, status, detail, attempts):
+    checks, calls = [], []
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    service = agent.AgentFinance(None, {}, "operation", "lease", {}, lambda: checks.append("guard"))
+    monkeypatch.setattr(service, "tx", lambda: nullcontext(None))
+    monkeypatch.setattr(service, "actor", lambda _: checks.append("actor"))
+
+    def provider(_service, name, request, environment):
+        calls.append((name, request, environment))
+        if len(calls) == 1:
+            raise HTTPException(status, detail)
+        return {"state": "confirmed"}
+
+    monkeypatch.setattr(agent.finance.Finance, "request", provider)
+    if attempts == 2:
+        assert service.request(kind, {"idInscripcion": 10}, {"base_url": "test"}) == {"state": "confirmed"}
+    else:
+        with pytest.raises(HTTPException, match=detail):
+            service.request(kind, {"idInscripcion": 10}, {"base_url": "test"})
+    assert calls == [(kind, {"idInscripcion": 10}, {"base_url": "test"})] * attempts
+    assert checks == ["guard", "actor"] * attempts
 
 
 @pytest.mark.parametrize("kind,media_ok,valid", [("document", True, True), (None, True, True),

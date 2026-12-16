@@ -513,10 +513,16 @@ def request(kind, values, environment, *, pdf=None, transport=None):
         if kind in WRITES:
             return {"state": "uncertain", "code": "siie_finance_outcome_unknown"}
         raise HTTPException(502, "siie_finance_invalid_response") from None
-    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError, httpx.HTTPError) as error:
+    except httpx.HTTPError:
+        log("transport_failed", state="uncertain" if kind in WRITES else None, validation_stage=stage,
+            code="siie_finance_outcome_unknown" if kind in WRITES else "siie_finance_unavailable")
+        if kind in WRITES:
+            return {"state": "uncertain", "code": "siie_finance_outcome_unknown"}
+        raise HTTPException(502, "siie_finance_unavailable") from None
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError):
         if kind == "existing_order":
             logger.warning("siie_existing_order_invalid_response stage=%s", stage)
-        log("transport_failed" if isinstance(error, httpx.HTTPError) else "response_invalid",
+        log("response_invalid",
             state="uncertain" if kind in WRITES else None, validation_stage=stage,
             code="siie_finance_outcome_unknown" if kind in WRITES else "siie_finance_invalid_response")
         if kind in WRITES:

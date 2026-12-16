@@ -148,6 +148,9 @@ class CommercialClient:
         )
         if route == "registration" and status == 404:
             raise HTTPException(404, "siie_commercial_registration_not_found")
+        if route == "assigned_plan" and status >= 500:
+            logger.warning("siie_commercial_plan_lookup_unavailable endpoint=%s status=%d", path, status)
+            raise HTTPException(503, "siie_commercial_plan_lookup_unavailable")
         try:
             value = strict_json(raw)
         except (ValueError, RecursionError):

@@ -295,7 +295,8 @@ def pdf_request(body):
     return bool(re.fullmatch(
         r"\s*¿?(?:por favor[,!]?\s+)?"
         r"(?:ya (?:(?:hice|realice|complete) (?:mi|la) inscripcion|me inscribi|estoy inscrit[oa])[,!.]?\s+)?"
-        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|"
+        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|solicitar|pedir|"
+        r"me\s+(?:envia|manda|comparte|facilita|genera|regala)|"
         r"(?:quiero|necesito|quisiera|deseo)(?:\s+(?:generar|solicitar|obtener|recibir|descargar|"
         r"que me (?:envien|manden|generen|faciliten|compartan)))?|"
         r"(?:me\s+)?(?:puedes|podrias|pueden|podrian)\s+(?:enviar|mandar|generar|compartir)(?:me)?)\s+"
@@ -465,6 +466,18 @@ class AgentFinance(finance.Finance):
         self.guard()
         with self.tx() as c:
             self.actor(c)
+        try:
+            return super().request(kind, request, environment, **kwargs)
+        except HTTPException as error:
+            if (kind not in {"assignment_state", "plans", "pending_order", "existing_order", "payment", "pdf"}
+                    or error.detail != "siie_finance_unavailable" or error.status_code not in {502, 503, 504}):
+                raise
+        from time import sleep
+
+        sleep(1)
+        self.guard()
+        with self.tx() as c:
+            self.actor(c)
         return super().request(kind, request, environment, **kwargs)
 
     def scoped_job(self, c):
@@ -590,6 +603,14 @@ class AgentFinance(finance.Finance):
         return confirmation_matches(row, self.scope, self.data, incoming)
 
 
+def offer_payment_options(service, identity):
+    if getattr(service, "queue_quote_refresh", lambda: False)():
+        return {"text": "Voy a consultar en SIIE las opciones vigentes de tu inscripción. Te las envío por aquí."}
+    work = service.query(identity, "plans")
+    return {"text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
+                    + payment_options_message(work["plans"]["options"])}
+
+
 def invoke(service, action, incoming):
     """State-based tools: never reassign an existing plan or re-POST an uncertain effect."""
     identity = service.scope["flow_id"]
@@ -634,13 +655,7 @@ def invoke(service, action, incoming):
     if action == "consultar_planes":
         if document_mode and service.confirmed_assignment(identity) is not None:
             return {"text": "Tu plan ya está asignado en SIIE. Si necesitas el volante de la cuota pendiente, puedes pedírmelo aquí."}
-        if getattr(service, "queue_quote_refresh", lambda: False)():
-            return {"text": "Voy a consultar en SIIE las opciones vigentes de tu inscripción. Te las envío por aquí."}
-        work = service.query(identity, "plans")
-        return {
-            "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
-            + payment_options_message(work["plans"]["options"])
-        }
+        return offer_payment_options(service, identity)
     if action in {"elegir_financiado", "elegir_contado"}:
         mode = "FINANCIADO" if action == "elegir_financiado" else "CONTADO"
         numbered = option_mode(incoming) == mode
@@ -716,9 +731,7 @@ def deliver_voucher(service, identity, work, *, reconciled=False):
                 return {"text": "✅ SIIE confirma que todas las cuotas del plan están pagadas. Actualmente no hay un volante pendiente."}
             raise
     if not work or not document_mode and not work.get("assignment"):
-        return {
-            "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."
-        }
+        return offer_payment_options(service, identity)
     if document_mode and not work.get("order"):
         raise HTTPException(409, "siie_finance_order_required")
     if not work.get("order"):
@@ -798,6 +811,7 @@ def tool_failure(error, action):
         "siie_finance_pending_reconciliation": "Tu plan sigue registrado. Estamos verificando el resultado de la emisión anterior antes de continuar; no generaré otro volante mientras siga pendiente.",
         "siie_finance_operation_not_found": "Tu plan sigue registrado. La emisión anterior aún no aparece confirmada; dejé el trámite para revisión sin repetirla.",
         "siie_finance_installment_settled": "SIIE confirmó el pago de esa cuota mientras consultábamos el volante. Puedes pedirme la siguiente cuota.",
+        "siie_finance_assignment_not_confirmed": "Tu inscripción está verificada. SIIE muestra un plan, pero aún no confirma la cuota para emitir el volante. Admisiones revisará esa diferencia.",
         "ai_processing_deadline": "Tu plan sigue registrado. La verificación del volante superó el tiempo disponible; dejé el trámite para revisar su estado antes de continuar.",
     }
     return code, messages.get(code, "Tu inscripción sigue registrada. El trámite del volante requiere revisión antes de continuar; no repetí la inscripción ni realicé pagos.")
