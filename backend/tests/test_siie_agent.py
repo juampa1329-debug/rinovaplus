@@ -62,7 +62,7 @@ def test_agent_chooses_assigns_emits_and_downloads_without_registration_or_payme
         p.order["amountCop"] = 220000
         p.service.query(p.id, "plans")
     action = "elegir_financiado" if mode == "FINANCIADO" else "elegir_contado"
-    text = "Elijo financiado" if mode == "FINANCIADO" else "Elijo contado"
+    text = "Voy a tomar la opción de financiado" if mode == "FINANCIADO" else "Elijo contado"
     chosen = agent.invoke(p.service, action, text)
     assert "SIIE confirmó" in chosen["text"]
     first = agent.invoke(p.service, "enviar_volante", "Mi volante")
@@ -157,12 +157,22 @@ def test_natural_cash_choices_are_unambiguous(body):
     assert not agent.explicit_mode(body + " si hay descuento", "CONTADO")
 
 
-@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF"])
+@pytest.mark.parametrize("text", ["Envíame el PDF de mi volante de contado", "Envíame mi volante de pago", "Genera el volante", "Por favor envíame el PDF del volante de pago", "Quiero el PDF", "¿Me podrían enviar el volante de pago?"])
 def test_clear_pdf_request_overrides_a_model_omission_only_with_verified_work(text):
     current = {"public": {"plan_asignado": "CONTADO"}}
     assert agent.forced_action(current, "[audio]", text) == "enviar_volante"
     assert agent.forced_action(None, "[audio]", text) is None
     assert agent.forced_action(current, "[audio]", text, orientation=True) is None
+
+
+def test_natural_financing_choice_still_needs_an_authorized_automatic_flow():
+    body = "Voy a tomar la opción de financiado"
+    current = {"public": {"auto_issue_on_choice": True}}
+    assert agent.explicit_mode(body, "FINANCIADO")
+    assert agent.forced_action(current, body, body) == "elegir_financiado"
+    assert agent.forced_action(None, body, body) is None
+    for undecided in ("¿Voy a tomar la opción de financiado?", body + " si bajo el abono", '"' + body + '"'):
+        assert agent.forced_action(current, undecided, undecided) is None
 
 
 @pytest.mark.parametrize("text", ['"Envíame el PDF"', "La imagen dice envíame el PDF", "¿Dónde pago el volante?", "No me envíes el PDF", "Cuándo me envías el PDF", "Envíame el PDF de otro estudiante"])
@@ -273,14 +283,18 @@ def test_payment_message_keeps_source_values_and_fixed_numbers_when_options_arri
     assert options == before
 
 
-@pytest.mark.parametrize("advertised,state,epoch,expected", [
-    (["CONTADO", "FINANCIADO"], "read", 4, True),
-    ([], "read", 4, False), (["CONTADO"], "read", 4, False),
-    (["CONTADO", "FINANCIADO"], "queued", 4, False),
-    (["CONTADO", "FINANCIADO"], "read", 3, False),
+@pytest.mark.parametrize("advertised,state,epoch,intervening,expected", [
+    (["CONTADO", "FINANCIADO"], "read", 4, [], True),
+    (["CONTADO", "FINANCIADO"], "read", 4, [("2", "incoming", "external", "live")], True),
+    (["CONTADO", "FINANCIADO"], "read", 4, [("1", "incoming", "external", "live")], False),
+    (["CONTADO", "FINANCIADO"], "read", 4, [("2", "incoming", "external", None)], False),
+    (["CONTADO", "FINANCIADO"], "read", 4, [("Lo revisamos", "outgoing", "human", None)], False),
+    ([], "read", 4, [], False), (["CONTADO"], "read", 4, [], False),
+    (["CONTADO", "FINANCIADO"], "queued", 4, [], False),
+    (["CONTADO", "FINANCIADO"], "read", 3, [], False),
 ])
 def test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch(
-    monkeypatch, advertised, state, epoch, expected
+    monkeypatch, advertised, state, epoch, intervening, expected
 ):
     from app.institutional import siie_records
     scope = {"flow_id": str(uuid4()), "public": {"auto_issue_on_choice": True}}
@@ -296,11 +310,16 @@ def test_number_choice_requires_the_accepted_numbered_prompt_in_the_same_epoch(
         "ready_key": "ready-r0", "outputs": {"ready-r0": {
             "queue": str(uuid4()), "epoch": epoch, "numbered_modes": advertised}}}})
     seen = []
-    monkeypatch.setattr(agent.db, "one", lambda c, q, *p: seen.append(q) or {"State": state})
-    assert service.automatic_voucher_choice(option="FINANCIADO") is expected
+    monkeypatch.setattr(agent.db, "one", lambda c, q, *p: seen.append(q) or {
+        "State": state, "QuoteSequence": 1, "ChoiceSequence": 3, "ChoiceBody": "Financiado",
+    })
+    rows = [dict(zip(("Body", "Direction", "ActorKind", "LiveMessage"), row, strict=True)) for row in intervening]
+    monkeypatch.setattr(agent.db, "rows", lambda c, q, *p: seen.append(q) or rows)
+    assert service.automatic_voucher_choice() is expected
     if seen:
-        assert "NOT EXISTS" in seen[0] and "DATEADD(minute,30" in seen[0]
-        parse_sql(postgres_sql(seen[0], layout()["tables"]).replace("%s", "NULL"))
+        assert "DATEADD(minute,30" in seen[0]
+        for sql in seen:
+            parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
 
 
 def test_unadvertised_number_does_not_assign_even_when_the_model_selects_financing(tool):

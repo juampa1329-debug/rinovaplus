@@ -18,6 +18,9 @@ from app.modules.ai.infrastructure.providers import AiError
 @pytest.mark.parametrize("channel,provider,expected", [
     ("whatsapp", {"type": "image", "image": {"id": "real-provider-id"}}, True),
     ("whatsapp", {"type": "image", "image": {}}, False),
+    ("whatsapp", {"type": "document", "document": {"id": "real-provider-id"}}, True),
+    ("whatsapp", {"type": "document", "document": {}}, False),
+    ("whatsapp", {"type": "document", "document": {"id": "valid", "caption": "No recibir mensajes"}}, False),
     ("whatsapp", {"type": "sticker", "sticker": {"id": "real-provider-id"}}, True),
     ("whatsapp", {"type": "sticker", "sticker": {}}, False),
     ("whatsapp", {"type": "sticker", "sticker": {"id": "valid", "caption": "No recibir mensajes"}}, False),

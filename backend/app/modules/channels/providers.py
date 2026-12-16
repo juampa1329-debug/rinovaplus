@@ -412,7 +412,7 @@ def send(account, payload, media=None, before_send=None):
         if str(source.get("id")) != payload["target"] or not timedelta(0) <= datetime.now(timezone.utc) - stamp < timedelta(days=7):
             raise ProviderFailure("comment_private_window_closed")
         before_send()
-    elif (payload.get("origin") in {"bot", "gemini_whatsapp", "gemini_comment"} or "controlEpoch" in payload) and before_send:
+    elif (payload.get("origin") in {"bot", "gemini_whatsapp", "gemini_comment", "whatsapp_line_fallback"} or "controlEpoch" in payload) and before_send:
         before_send()
     channel = account["channel"]
     config = account["configuration"]

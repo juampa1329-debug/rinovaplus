@@ -396,7 +396,7 @@ def scoped_sources(cursor, question, selected, configuration):
     ]
 
 
-def preflight(cursor, agent, agents, stages):
+def preflight(cursor, agent, agents, stages, *, runtime=False):
     problems = []
     try:
         validate_hierarchy(agent, agents, stages)
@@ -418,6 +418,7 @@ def preflight(cursor, agent, agents, stages):
         scopes = (
             {s["id"]: s for s in source_rows(cursor)} if config["document_ids"] else {}
         )
+        approved_documents = []
         for doc_id in config["document_ids"]:
             source = scopes.get(doc_id)
             if (
@@ -430,7 +431,14 @@ def preflight(cursor, agent, agents, stages):
                 or source["program_id"] not in (None, agent["program_id"])
                 or source["stage_id"] not in (None, agent["stage_id"])
             ):
-                problems.append("agents_source_not_approved_for_scope")
+                if not runtime:
+                    problems.append("agents_source_not_approved_for_scope")
+                continue
+            approved_documents.append(doc_id)
+        if runtime:
+            # A source can expire or be revoked after an agent is approved.
+            # Keep the conversation available using only its remaining sources.
+            config["document_ids"] = approved_documents
         parents = chain_for(agent, agents)[:-1]
         if any(a["state"] != "active" or not a["enabled"] for a in parents):
             problems.append("agents_parent_or_agent_unavailable")
@@ -549,9 +557,15 @@ def resolve_conversation(cursor, conversation_id, channel, *, for_draft=False):
     if resolution is None:
         resolution = resolve(agents, stages, draft_assignment, context, channel, "ai" if for_draft else conversation[0])
     selected = agents[resolution["agent_id"]]
-    check = preflight(cursor, selected, agents, stages)
+    check = preflight(cursor, selected, agents, stages, runtime=True)
     if not check["ready"]:
         raise AiError(check["checks"][0], 409)
+    config = resolution["configuration"]
+    approved = set(check["effective"]["document_ids"])
+    documents = [doc for doc in config["document_ids"] if doc in approved]
+    if config["document_ids"] != documents:
+        resolution["configuration"] = {**config, "document_ids": documents}
+        resolution["binding"] = digest([resolution["binding"], documents])
     resolution["context"] = context
     resolution["assignment"] = assignment
     return resolution

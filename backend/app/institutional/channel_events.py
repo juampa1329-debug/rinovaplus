@@ -57,7 +57,7 @@ def replyable_message(channel, provider):
         # A sticker advances Message.Sequence just like an image. It must also
         # create a new turn, or it invalidates the preceding question's worker
         # without scheduling anything to answer that still-pending question.
-        asset = provider.get(kind) if kind in {"audio", "image", "sticker"} else None
+        asset = provider.get(kind) if kind in {"audio", "image", "sticker", "document"} else None
         return isinstance(asset, dict) and valid_external(asset.get("id")) and not opted_out(asset.get("caption", ""))
     text = (provider.get("message") or {}).get("text")
     if channel not in {"messenger", "instagram"}:
@@ -519,7 +519,7 @@ def incoming(c, settings, item, effect):
             conversation,
         )
     valid = c.execute(
-        ("SELECT 1,State FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
+        ("SELECT 1,State,ControlMode FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
         linked["ConversationId"],
         linked["ContactId"],
     ).fetchone()
@@ -543,6 +543,9 @@ def incoming(c, settings, item, effect):
         edit_verified = bool(edited and len(targets(c, settings, linked["ConversationId"], integration,
                                                    linked["IdentityId"], edited["external"])) == 1)
         message_body = edited["text"] if edit_verified else "[edit]"
+    # Previously queued effects may already contain NUL in their JSON text.
+    # Clean the CRM projection so one external message cannot stop the queue.
+    message_body = sql_text(message_body, 4000) or "[evento]"
     message = str(uuid4())
     from app.institutional.comment_private import incoming_source
     comment_source = incoming_source(c, settings, item, effect["author"])
@@ -626,14 +629,26 @@ def incoming(c, settings, item, effect):
                 and (item["Channel"] != "whatsapp" or kind in {"text", "button", "interactive", "audio", "image"})):
             from app.institutional.service_resumption import receive as resume_service
             resume_service(c, settings, linked["IdentityId"], message)
+        if (len(valid) > 2 and valid[2] == "human"
+                and getattr(settings, "postgres_deployment", False) and not human_requested(message_body)):
+            from app.institutional.phone_handoff import restore_legacy
+            from app.institutional.settings import setting
+
+            options = setting(c, settings, "ai")["document"]
+            if options.get("enabled"):
+                restore_legacy(c, settings, str(linked["ConversationId"]).lower(), options, recover_pending=False)
         from app.institutional.whatsapp_gemini import schedule
 
         if form:
             schedule(c, settings, item, linked, message, input_kind="whatsapp_contact_form")
         else:
+            from app.institutional.siie_chat_test import requested_command
+
+            input_kind = {"unsupported": "unsupported", "document": "whatsapp_document"}.get(kind)
             schedule(c, settings, item, linked, message,
-                     **({"input_kind": "unsupported"} if item["Channel"] == "whatsapp"
-                        and effect["provider"].get("type") == "unsupported" else {}))
+                     **({"test_command": (message_body, observed)} if item["Channel"] == "whatsapp"
+                        and kind == "text" and requested_command(message_body) else {}),
+                     **({"input_kind": input_kind} if item["Channel"] == "whatsapp" and input_kind else {}))
     if not retired and settings.ticket.get("version") in {'cbn-institutional-ads-p9-v1', 'cbn-institutional-campaign-p8-v1', 'cbn-institutional-learning-p10-v1', 'cbn-institutional-operations-p11-v1'}:
         from app.institutional.campaign_runtime import observe_identity
 
@@ -788,6 +803,10 @@ def project(c, settings, item, effect):
                 inst,
                 job["QueueId"],
             )
+            if item["Channel"] == "whatsapp" and state == "failed" and reason and job["State"] != "failed":
+                from app.institutional.whatsapp_line_fallback import on_status_failure
+
+                on_status_failure(c, settings, item, job["QueueId"], reason)
             if item["Channel"] == "whatsapp" and effect["text"] in {
                 "sent", "delivered", "read",
             }:

@@ -226,6 +226,122 @@ def agent_facts(profile):
     return facts
 
 
+def tariff_signature(facts):
+    cash = tuple(facts.get(key) for key in (
+        "price_concept", "price_cop", "full_cost_cash_cop",
+        "price_valid_from", "price_valid_until",
+    ))
+    plans = sorted(json.dumps({
+        key: plan.get(key) for key in (
+            "valid_from", "valid_until", "valid_until_confirmed_open",
+            "initial_payment_cop", "initial_payment_due_date",
+            "total_cost_cop", "installments",
+        )
+    }, sort_keys=True) for plan in facts.get("financial_plans", []))
+    return (cash, plans) if any(type(value) is int for value in cash) or plans else None
+
+
+def price_request(question, history):
+    from app.institutional.agent_catalog import normalized
+
+    text = normalized(question).strip()
+    if re.search(
+        r"\b(?:volante|recibos?|conciliar|reembolso|devolucion|"
+        r"certificad\w*|homolog\w*|pensum|"
+        r"asesor|humano|ajust\w*|reajust\w*|uniforme|libro|materiales|"
+        r"inscripci[oó]n|becas?|descuent\w*)\b|\bno (?:quiero|necesito)\b",
+        text,
+    ):
+        return False
+    if re.search(
+        r"\b(?:precios?|costos?|cuesta|cuanto vale|"
+        r"valor (?:del|de la|del primer)|(?:opciones?|planes?) de (?:pagos?|financiacion)|"
+        r"como (?:seria|serian|son) los pagos)\b",
+        text,
+    ):
+        return True
+    if re.search(r"\bcuanto es\b", text) and not re.search(
+        r"\b(?:horarios?|jornadas?|duracion|requisitos?)\b", text,
+    ):
+        return True
+    if not re.fullmatch(r"\W*(?:si+|claro|dale|si+ por favor|si+ claro)\W*", text):
+        return False
+    previous = history[-1] if history else {}
+    return previous.get("direction") == "outgoing" and bool(re.search(
+        r"\b(?:conocer|ver|revisar|confirmemos|compart\w*)\b.{0,70}"
+        r"\b(?:precios?|valores?|costos?|financiacion|(?:opciones|planes) de pago)\b",
+        normalized(previous.get("text") or ""),
+    ))
+
+
+def reviewed_price_reply(question, history, material, *, comparison=False, requested=False):
+    if comparison or not (requested or price_request(question, history)):
+        return None
+    from app.institutional.agent_catalog import normalized, preparatory_program
+
+    selected = material.get("selected")
+    matches = material.get("queried_programs", [])
+    if not selected and (
+        not matches or len({normalized(item["name"]) for item in matches}) != 1
+    ):
+        return None
+    item = selected or matches[0]
+    if (item.get("available") is False or item.get("commercial_details_omitted")
+            or preparatory_program(item)):
+        return None
+    if not selected and len(matches) > 1 and not item.get("shared_day_night_tariff"):
+        return None
+    facts = item.get("commercial") or {}
+    if not facts.get("price_concept"):
+        return None
+    if re.search(r"\b(?:pre[\s-]*icfes|saber 11|noveno|nivel b[12]|nivel c[12])\b", normalized(question)):
+        return None
+    lines = []
+
+    def pesos(value):
+        return f"${value:,}".replace(",", ".")
+
+    def day(value):
+        return date.fromisoformat(value).strftime("%d/%m/%Y")
+
+    cash = facts.get("full_cost_cash_cop", facts.get("price_cop"))
+    if type(cash) is int:
+        until = facts.get("price_valid_until")
+        lines.append(f"💳 De contado, *{pesos(cash)} COP*"
+                     + (f" hasta el {day(until)}." if until else "."))
+    for plan in facts.get("financial_plans", []):
+        initial, total = plan.get("initial_payment_cop"), plan.get("total_cost_cop")
+        parts = plan.get("installments", [])
+        if type(initial) is not int or type(total) is not int or not parts or any(
+            type(part.get("amount_cop")) is not int for part in parts
+        ):
+            continue
+        due = plan.get("initial_payment_due_date")
+        detail = ", ".join(
+            pesos(part["amount_cop"]) + (f" el {day(part['due_date'])}" if part.get("due_date") else "")
+            for part in parts
+        )
+        conditions = re.split(
+            r"\b(?:el propietario corrigi[oó]|la hoja no indica|fuente:)",
+            plan.get("conditions") or "", maxsplit=1, flags=re.I,
+        )[0].strip()
+        lines.append(
+            f"🗓️ Abono de *{pesos(initial)}*"
+            + (f" hasta el {day(due)}" if due else "")
+            + f" y {len(parts)} cuotas ({detail}). Total *{pesos(total)} COP*."
+            + (f" {conditions}" if conditions else "")
+        )
+    if not lines:
+        return None
+    heading = f"*{item['name']}* · {facts['price_concept']}."
+    if item.get("shared_day_night_tariff"):
+        heading += " Los valores son iguales en jornada diurna y nocturna."
+    if facts.get("cost_exclusions"):
+        lines.append(facts["cost_exclusions"])
+    text = "\n\n".join([heading, *lines])
+    return text if len(text) <= 1600 else None
+
+
 def approved_url(raw, hosts):
     value = raw.strip()
     try:

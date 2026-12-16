@@ -77,13 +77,16 @@ def test_human_control_only_allows_explicit_reviewed_drafts(monkeypatch):
 
     monkeypatch.setattr(agent_service, "load", lambda *_: ({"agent": {}}, {}))
     monkeypatch.setattr(agent_service, "context_row", lambda *_: None)
-    monkeypatch.setattr(agent_service, "preflight", lambda *_: {"ready": True})
+    monkeypatch.setattr(
+        agent_service, "preflight",
+        lambda *_, runtime: {"ready": runtime, "effective": {"document_ids": []}},
+    )
 
     def resolve(_agents, _stages, assignment, _context, _channel, control):
         if control == "human":
             raise AiError("agents_human_control", 409)
         assert assignment["mode"] == "automatic"
-        return {"agent_id": "agent"}
+        return {"agent_id": "agent", "configuration": {"document_ids": []}}
 
     monkeypatch.setattr(agent_service, "resolve", resolve)
     with pytest.raises(AiError, match="agents_human_control"):
@@ -244,7 +247,7 @@ def test_publication_topic_precedes_generic_welcome_even_outside_catalog(monkeyp
 @pytest.mark.parametrize("with_backup", [False, "rejected", "timeout"])
 @pytest.mark.parametrize("with_projection", [False, True])
 @pytest.mark.parametrize("interrupted", [False, True])
-def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None):
+def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, with_backup, with_projection, interrupted, payment_case=None, voice_case=None, department_question=None, preicfes_intake=None, other_program_voucher=False, reviewed_price=False, price_followup=None):
     from app.institutional import channel_outbox, email_notifications
     from app.modules.ai.domain.models import ModelInfo
     from app.modules.ai.infrastructure.providers import AiError
@@ -255,6 +258,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
                         **({"siie_service_context": {"entorno": "test"}} if payment_case[1] == "paused_test" else
                            {"siie_tool_context": {"public": {"entorno": payment_case[1]}}}
                            if payment_case[1] else {})} if payment_case else {})
+    if preicfes_intake:
+        payment_context["payment_guidance"]["preicfes_intake"] = preicfes_intake
+    if other_program_voucher:
+        payment_context["payment_guidance"]["other_program_voucher"] = True
     route = {"provider": "openrouter", "model": "fixture:free", "input_usd_per_million": 0, "output_usd_per_million": 0}
     monkeypatch.setattr(messaging.language_resilience, "snapshot", lambda *_, **__: {"routes": [route] if with_backup else [], "keys": {"openrouter": "fixture"}, "fallback_on_timeout": with_backup == "timeout"})
     monkeypatch.setattr(messaging.language_resilience, "assert_snapshot", lambda *_: None)
@@ -354,6 +361,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
             "fingerprint": "after-own-projection" if projected[0] else "reviewed",
             **payment_context,
             **({"department_reply": answer} if department_question else {}),
+            **({"reviewed_price_reply": answer} if reviewed_price else {}),
+            **({"reviewed_price_followup": price_followup} if price_followup else {}),
             **({"reply_turn": {"pending": ["Gracias"], "can_wait": True, "quote_incoming": operation, "quote_external": "wamid.incoming"}} if answer == "__wait__" else {}),
         },
     )
@@ -374,10 +383,14 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     from app.modules.inbox.application import state
 
     monkeypatch.setattr(state, "change_control", lambda *_: handoffs.append(True))
+    from app.institutional import phone_handoff
+
+    timers = []
+    monkeypatch.setattr(phone_handoff, "start_ai_handoff", lambda *args: timers.append(args[2:]))
 
     class Gateway:
         def __init__(self, *_):
-            assert not department_question, "A reviewed directory reply needs no language inference"
+            assert not (department_question or preicfes_intake or other_program_voucher or reviewed_price), "Reviewed replies need no language inference"
             self.catalog_details = {"openrouter": {"fixture:free": {"context_length": 100000, "supported_parameters": ["response_format"], "input_usd_per_million": 0, "output_usd_per_million": 0}}}
 
         async def models(self, *_a, **_kw):
@@ -408,6 +421,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert "response_parts" not in recorded[-1]
         return
     expected = answer if answer and answer != "__wait__" else ""
+    if price_followup and expected:
+        expected += "\n\n" + price_followup
     recover_orientation = payment_case and answer != "__wait__" and (answer is None or payment_case[1] == "test" or bool(tool_answer))
     recovered = financial_guidance.review_fallback(payment_context) if recover_orientation else None
     if recovered:
@@ -418,6 +433,13 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     if unavailable:
         recovered = expected = unavailable
         assert recorded[-1]["siie_service_unavailable_notice"] is True
+    if preicfes_intake:
+        recovered = expected = financial_guidance.preicfes_intake_notice(payment_context, question)["text"]
+        assert "tipo y número de documento" in expected
+        assert not recorded[-1].get("siie_tool_action")
+    if other_program_voucher:
+        recovered = expected = financial_guidance.other_program_voucher_notice()
+        assert not handoffs and not recorded[-1].get("siie_tool_action")
     if handoffs:
         assert sent == [messaging.HANDOFF_NOTICE]
         assert intents == [{"origin": messaging.ORIGIN, "automationId": operation, "body": messaging.HANDOFF_NOTICE, "handoffNotice": True}]
@@ -433,6 +455,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         if voice_case:
             assert not audio_attachments and all("mediaId" not in v for v in intents)
     assert bool(handoffs) == (answer is None and not recovered)
+    assert bool(timers) == bool(handoffs)
     tasks = [v for v in statements if v[0].startswith("INSERT crm_workspace.Task")]
     assert bool(tasks) == bool(handoffs)
     if tasks:
@@ -467,7 +490,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         assert rebound[-1]["modelBinding"] == {**binding, "binding": "customer-declared-interest"}
         assert rebound[-1]["own_projection_binding_refreshed"] is True
     assert recorded[-1]["generation"] == "grounded-v1"
-    assert recorded[-1]["generated_text"] == (recovered or (answer.strip() if answer and answer != "__wait__" else None))
+    generated = answer.strip() if answer and answer != "__wait__" else None
+    if generated and price_followup:
+        generated += "\n\n" + price_followup
+    assert recorded[-1]["generated_text"] == (recovered or generated)
     assert len(backup_reservations) == int(bool(with_backup))
     if with_backup:
         assert recorded[-1]["language_execution"]["fallback_used"]
@@ -560,7 +586,12 @@ def test_voice_worker_sends_a_link_only_answer_as_text_without_synthesis(monkeyp
     )
 
 
-@pytest.mark.parametrize("question", ["¿Dónde puedo solicitar mi diploma?", "¿Qué correo tiene Tesorería?"])
+@pytest.mark.parametrize("question", [
+    "¿Dónde puedo solicitar mi diploma?",
+    "Certificado de notas",
+    "Sábana de notas",
+    "¿Qué correo tiene Tesorería?",
+])
 def test_department_reply_is_sent_through_regular_outbox_without_inference(monkeypatch, question):
     from app.institutional.institution_contacts import department_reply
 
@@ -568,6 +599,21 @@ def test_department_reply_is_sent_through_regular_outbox_without_inference(monke
     assert answer
     test_message_worker_sends_generated_text_or_hands_off(
         monkeypatch, answer, False, False, False, department_question=question,
+    )
+
+
+def test_reviewed_price_uses_regular_outbox_without_handoff(monkeypatch):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, "El primer semestre cuesta $4.796.000 COP en ambas jornadas.",
+        False, False, False, reviewed_price=True,
+    )
+
+
+def test_mixed_turn_keeps_the_schedule_reply_and_adds_the_verified_prices(monkeypatch):
+    test_message_worker_sends_generated_text_or_hands_off(
+        monkeypatch, "La jornada diurna puede tener clases por la tarde.",
+        False, False, False,
+        price_followup="El plan financiado comienza con un abono de $490.000 COP.",
     )
 
 

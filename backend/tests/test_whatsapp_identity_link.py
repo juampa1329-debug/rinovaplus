@@ -74,3 +74,36 @@ def test_case_and_spacing_normalization_is_exact_without_fuzzy_names():
     assert link.full_name(" María  EJEMPLO ")==link.full_name("María Ejemplo")
     assert link.full_name("Maria Ejemplo")!=link.full_name("María Ejemplo")
     assert link.full_name("@Maria.ejemplo")==""
+
+
+@pytest.mark.parametrize("risk", [None, "historical_alias", "other_sender", "different_phone", "stored_fields", "reported_payment", "human"])
+def test_blank_profile_is_linked_only_for_live_exact_meta_pair(case, monkeypatch, risk):
+    alias = case.aliases[1]
+    alias["ExternalId"] = "CO.scoped123"
+    case.effect.update(
+        whatsapp_user_id=alias["ExternalId"], kind="message", normalizer_version=3,
+        provider={"from": case.effect["author"]},
+    )
+    placeholder = case.people[1]
+    placeholder.update(Name=".", Phone="", Type="")
+    state = "payment_reported" if risk == "reported_payment" else "form_sent"
+    monkeypatch.setattr(commercial_followup, "read", lambda _, __, contact: (
+        {"state": state} if contact == alias["ContactId"] else {}, 0,
+    ))
+    if risk == "historical_alias":
+        case.effect["whatsapp_user_id"] = "CO.other123"
+    if risk == "other_sender":
+        case.effect["provider"]["from"] = "573009999999"
+    if risk == "different_phone":
+        placeholder["Phone"] = "573009999999"
+    if risk == "stored_fields":
+        placeholder["CustomValues"] = '{"externalId":"unrelated"}'
+    if risk == "human":
+        alias["ControlMode"] = "human"
+
+    assert link.link_exact_person(case.c, None, case.aliases, case.effect) is (risk is None)
+    if risk is None:
+        assert case.c.execute.call_args_list[0].args[-2:] == (alias["ContactId"], case.aliases[0]["ContactId"])
+        assert not any("UPDATE crm.Contact" in c.args[0] for c in case.c.execute.call_args_list)
+    else:
+        case.c.execute.assert_not_called()

@@ -28,6 +28,8 @@ TOKEN = "SIIE_API_TOKEN"
 
 
 def credential():
+    if siie_environment.chat_test_active():
+        return os.getenv("SIIE_COMMERCIAL_TEST_API_TOKEN", "").strip(), "commercial_test"
     # One authority for every CRM read. Presence, including an empty value,
     # overrides the old Catalog setting so a failed rotation cannot fall back.
     if TOKEN in os.environ:

@@ -61,6 +61,24 @@ export function ClientFields({
           hint="Dato de contacto; no vincula automáticamente una identidad académica."
           onChange={(event) => change("phone", event.target.value)}
         />
+        {!config.fields.some((field) => field.key === "telefono_2" && field.active) && (
+          <Field
+            id="client-phone-2"
+            label="Teléfono 2"
+            type="tel"
+            maxLength={40}
+            value={client.customValues.telefono_2 ?? ""}
+            error={fieldErrors.telefono_2}
+            hint="Número alternativo de contacto."
+            onChange={(event) => {
+              setDraft({
+                ...client,
+                customValues: { ...client.customValues, telefono_2: event.target.value },
+              });
+              setFeedback("");
+            }}
+          />
+        )}
         <Field
           id="client-city"
           label="Ciudad"
@@ -206,7 +224,7 @@ export function ClientFields({
         }}
       />
       {Object.keys(client.customValues).some(
-        (key) => !config.fields.some((field) => field.key === key),
+        (key) => key !== "telefono_2" && !config.fields.some((field) => field.key === key),
       ) && (
         <details className="scope-note">
           <summary>Valores sin definición conservados</summary>

@@ -26,10 +26,20 @@ def test_document_proof_requires_unambiguous_plain_text(body, expected):
 
 @pytest.mark.parametrize("body,expected", [
     ("CC 999999999", {"type": "CC", "number": "999999999"}),
+    ("Tipo documento T I 123456789", {"type": "TI", "number": "123456789"}),
+    ("Tipo documento T I\n123456789", {"type": "TI", "number": "123456789"}),
+    ("Tipo de documento:\r\nTI\r\n123456789", {"type": "TI", "number": "123456789"}),
+    ("Tipo de documento: C C 123456789", {"type": "CC", "number": "123456789"}),
     ("Tarjeta de identidad 123456789", {"type": "TI", "number": "123456789"}),
+    ("Qué pena, fue con la tarjeta indentidad 123456789", {"type": "TI", "number": "123456789"}),
     ("Pasaporte FIXTURE123", {"type": "PASAPORTE", "number": "FIXTURE123"}),
     ("999999999", None), ("¿Es CC 999999999?", None), ('"CC 999999999"', None),
     ("CC 999999999 o TI 123456789", None),
+    ("¿Fue con la tarjeta indentidad 123456789?", None),
+    ("No fue con la tarjeta indentidad 123456789", None),
+    ("Tipo documento T I 123456789 o CC 999999999", None),
+    ("TI 123456789\nCC 999999999", None),
+    ("Mi nota dice:\nTI 123456789", None),
 ])
 def test_identity_requires_both_type_and_number(body, expected):
     assert intake.identity_input(body) == expected
@@ -188,6 +198,300 @@ def test_missing_work_is_located_by_current_phone_but_only_a_challenge_is_prepar
     assert not any(kind == "sf" for kind, _ in p.values)
 
 
+def test_document_policy_voucher_request_does_not_lookup_by_phone(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: pytest.fail("Do not look up a request by phone"))
+    assert not p.start()
+
+
+def test_application_document_recovery_works_without_receipt_or_form_phone(recovery_case, monkeypatch):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["initial_vouchers"] = True
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", "siie_app_" + "a" * 32)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    monkeypatch.setattr(intake, "receipt_for_route", lambda *args: pytest.fail("No phone lookup"))
+    p.sender["waId"] = "573111111111"
+    p.incoming["Body"] = "Cédula de ciudadanía"
+    notes = [
+        p.incoming,
+        {"MessageId": str(uuid4()), "Body": "FIXTURE123"},
+        {"MessageId": str(uuid4()), "Body": "Envíame el volante de consignación de PRE-ICFES"},
+    ]
+    monkeypatch.setattr(intake.db, "rows", lambda *_: notes)
+    assert p.start()
+    assert not p.start()
+    job = next(v["private"] for k, v in p.values.items() if k[0] == "so")
+    assert job["application_access"] and job["event_id"] is None
+    assert job["voucher_request"] == notes[-1]["MessageId"]
+    assert intake.proof_valid(None, p.settings, job)
+    notes[0]["Body"] = "tarjeta de identidad"
+    assert not intake.proof_valid(None, p.settings, job)
+
+
+def test_preicfes_catalogue_uses_decimal_string_ids_for_document_lookup(monkeypatch):
+    from app.institutional import siie_document_voucher as direct
+
+    pages = {"programs": [{"name": "PRE-ICFES", "program_id": 5}],
+             "offers": [{"active": True, "source_offer_id": "1232", "period_id": "129"}]}
+    monkeypatch.setattr(direct, "catalogue_pages", lambda route, *_: [{"items": pages[route]}])
+    monkeypatch.setattr(direct.source, "document_type_id", lambda *_: 2)
+    registration = {"idInscripcion": 10, "idEstudiante": 11, "idOferta": 1232,
+                    "idPeriodo": 129, "documento": "FIXTURE123", "programa": "PRE-ICFES G1",
+                    "programName": "PRE-ICFES G1"}
+
+    def request(kind, values, _environment):
+        if kind == "document_lookup":
+            assert values == {"idOferta": 1232, "idPeriodo": 129, "tipoId": 2, "documento": "FIXTURE123"}
+        return {"data": registration}
+
+    ids, verified = direct.lookup(SimpleNamespace(request=request), {}, {"type": "TI", "number": "FIXTURE123"})
+    assert ids["idOferta"] == 1232 and verified is registration
+
+
+@pytest.mark.parametrize("changed", [None, "amount", "due", "new_preference", "different_document", "not_delivered"])
+def test_reviewed_document_can_resume_a_financed_choice_after_internal_failure(recovery_case, monkeypatch, changed):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    policy = p.values[("sp", intake.policy_id(p.environment))]
+    policy["private"]["initial_vouchers"] = True
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *_: bytes(32))
+    latest = {**p.incoming, "Body": "TI FIXTURE123", "Sequence": 5}
+    choice = {"MessageId": str(uuid4()), "Body": "Financiado", "Sequence": 3}
+    later = {"MessageId": str(uuid4()), "Body": "Por el momento quedo atenta al volante para más tardar mañana hacer el pago", "Sequence": 4}
+    if changed == "new_preference":
+        later["Body"] = "Ahora prefiero contado"
+    elif changed == "different_document":
+        later["Body"] = "TI FIXTURE456"
+    messages = [latest, later, choice]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: messages)
+    monkeypatch.setattr(intake, "chat", lambda *_: ({}, {"Epoch": 1}, latest))
+    assert intake.start_document_job(None, p.settings, p.sender, p.environment, policy, offers=[[10, 11]])
+    identity, job = next((ref, value) for (kind, ref), value in p.values.items() if kind == "so")
+    notice = str(uuid4())
+    job["metadata"].update(state="review_required", code="siie_preparation_internal_error")
+    job["private"]["outputs"] = {"review": {"message": notice, "epoch": 1, "anchor": 5}}
+    timeline = [
+        {"MessageId": notice, "Sequence": 6, "Direction": "outgoing", "ActorKind": "bot",
+         "State": "failed" if changed == "not_delivered" else "read"},
+        *[{**msg, "Direction": "incoming", "ActorKind": "external"} for msg in messages],
+        {"MessageId": str(uuid4()), "Sequence": 2, "Direction": "outgoing", "ActorKind": "bot",
+         "State": "delivered", "Body": "• **Financiado:** total de 880.000 pesos, iniciando con un abono de "
+         "220.000 pesos y tres cuotas de 220.000 pesos (la siguiente cuota queda para el 10 de febrero de 2027)."},
+    ]
+    monkeypatch.setattr(intake.db, "rows", lambda *_: timeline)
+    resumed = intake.reopen_document_job(None, p.settings, identity, job, p.sender, p.environment, policy, [[10, 11]])
+    assert resumed is (changed in {None, "amount", "due"})
+    if not resumed:
+        return
+    private = p.values[("so", identity)]["private"]
+    assert private["reviewed_choice"]["message"] == choice["MessageId"]
+    assert private["proof"]["message"] == latest["MessageId"]
+    schedule = [{"concept": "ABONO INICIAL", "amountCop": 220000, "dueDate": "2026-12-15", "installmentId": 1}]
+    schedule += [{"concept": "CUOTA", "amountCop": 220000, "dueDate": f"2027-0{n}-10", "installmentId": n}
+                 for n in (2, 3, 4)]
+    option = {"mode": "FINANCIADO", "installments": schedule}
+    work = {"plans": {"options": [option]}}
+    if changed in {"amount", "due"}:
+        schedule[1].update({"amountCop": 240000} if changed == "amount" else {"dueDate": "2027-02-15"})
+        with pytest.raises(HTTPException, match="siie_case_plan_mismatch"):
+            intake.reviewed_financed_plan(work, private["reviewed_choice"])
+    else:
+        assert intake.reviewed_financed_plan(work, private["reviewed_choice"]) == option
+
+
+@pytest.mark.parametrize("receipt", ["delivered", "cancelled"])
+def test_split_preicfes_form_and_document_prompt_scope_the_lookup(recovery_case, monkeypatch, receipt):
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    p.values[("sp", intake.policy_id(p.environment))]["private"]["initial_vouchers"] = True
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setenv("SIIE_PREICFES_APPLICATION_TOKEN", "siie_app_" + "a" * 32)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    p.incoming["Body"] = "FIXTURE123"
+    request = {"MessageId": str(uuid4()), "Body": "Ya me registre como hago para pagar?"}
+    notes = [p.incoming, {"MessageId": str(uuid4()), "Body": "Tarjeta identidad"}, request]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: notes)
+    monkeypatch.setattr(intake.db, "rows", lambda *_: [
+        {"Direction": "incoming", "Body": "FIXTURE123"},
+        {"Direction": "outgoing", "SendState": receipt,
+         "Body": "Compárteme el tipo y número de documento para gestionar tu volante."},
+        {"Direction": "outgoing", "SendState": "delivered",
+         "Body": p.environment["base_url"] + "PreIcfes/Inscripcion.html"},
+    ])
+    assert p.start() is (receipt == "delivered")
+    if receipt == "delivered":
+        assert not p.start()
+        job = next(v["private"] for k, v in p.values.items() if k[0] == "so")
+        assert job["declaration"] == {"type": "TI", "number": "FIXTURE123"}
+        assert job["voucher_request"] == request["MessageId"]
+
+
+def test_document_worker_uses_verified_application_flow_and_preserves_form_phone(recovery_case, monkeypatch):
+    import json
+    from contextlib import nullcontext
+    from app.institutional import siie_classification, siie_document_voucher as direct
+
+    p = recovery_case
+    p.values.pop(("se", p.event))
+    saved = p.values[("sp", intake.policy_id(p.environment))]
+    saved["private"]["initial_vouchers"] = True
+    identifier = p.incoming["MessageId"]
+    notes = [{"MessageId": identifier, "Body": "CC FIXTURE123"}]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *_: notes)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *_: bytes(32))
+    c = SimpleNamespace(execute=lambda *_: None)
+    p.sender["waId"] = "573111111111"
+    assert intake.start_document_job(c, p.settings, p.sender, p.environment, saved, offers=[[10, 11]])
+    identity = next(ref for kind, ref in p.values if kind == "so")
+    job = p.values[("so", identity)]
+    job["metadata"].update(state="running", lease="lease")
+
+    ids = dict(zip(intake.finance.source.IDS, (12, 13, 10, 11), strict=True))
+    registration = {**ids, "programName": "PRE-ICFES", "documento": "FIXTURE123", "celular": "3000000000"}
+    monkeypatch.setattr(direct, "lookup", lambda *_args, **_kwargs: (ids, registration))
+    crm = {"Phone": registration["celular"], "CustomValues": '{"city":"Santa Marta"}'}
+    def update(sql, *args):
+        if "SET CustomValues" in sql:
+            crm["CustomValues"] = args[0]
+    c.execute = update
+    monkeypatch.setattr(intake.db, "one", lambda *_: crm)
+    monkeypatch.setattr(intake.db, "audit", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(siie_classification, "phone_hash", lambda *_: "")
+    monkeypatch.setattr(siie_classification, "one", lambda *_: crm)
+    monkeypatch.setattr(siie_classification, "institution", lambda *_: "fixture")
+    monkeypatch.setattr(intake.PreparationFinance, "read", lambda _, identity: {"id": identity})
+    worker = intake.Worker(p.settings)
+    worker.identity, worker.lease, worker.tx = identity, "lease", lambda *_: nullcontext(c)
+    offered = []
+    worker.offer_plans = lambda _, work, private, number: offered.append((work, number))
+    worker.advance_document(job["private"])
+    flow = next(v["private"] for k, v in p.values.items() if k[0] == "sf")
+    assert flow["application_access"] and flow["event_id"] is None
+    assert intake.finance.payload(flow) == ids
+    assert offered[0][1] == "FIXTURE123"
+    assert crm["Phone"] == registration["celular"]
+    assert json.loads(crm["CustomValues"]) == {"city": "Santa Marta", "telefono_2": "+573111111111"}
+
+
+def test_split_declaration_in_the_same_chat_links_a_different_whatsapp(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    p.sender["waId"] = "573111111111"
+    p.incoming["Body"] = "FIXTURE123"
+    message, type_message, earlier = p.incoming["MessageId"], str(uuid4()), str(uuid4())
+    declarations = [{"MessageId": identity, "Body": body} for identity, body in
+                    [(message, "FIXTURE123"), (type_message, "Cédula de ciudadanía"), (earlier, "FIXTURE123")]]
+    monkeypatch.setattr(intake, "recent_declarations", lambda *args: declarations)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    assert p.start()
+    work = next(value["private"] for (kind, _), value in p.values.items() if kind == "so")
+    assert work["recovery"] == {"basis": "document", "source_message": message}
+    assert work["proof"]["document_type"] == "CC" and work["proof"]["type_message"] == type_message
+    assert intake.proof_valid(None, p.settings, work)
+    declarations[1]["Body"] = "TI"
+    assert not intake.proof_valid(None, p.settings, work)
+
+
+@pytest.mark.parametrize("blocked", [None, "other_document", "wrong_name", "attempted", "unreviewed"])
+def test_reviewed_resume_uses_prior_native_document_without_grant_or_replay(recovery_case, monkeypatch, blocked):
+    p = recovery_case
+    p.sender["waId"] = "573111111111"
+    event = p.values[("se", p.event)]["private"]["event"]
+    event.update(idInscripcion=400, idEstudiante=500, idOferta=600, idPeriodo=700,
+                 documento="1234567890", persona={
+                     "celular": "3000000000", "nombres": "Persona Ejemplo",
+                     "primerApellido": "Prueba", "segundoApellido": "Fixture",
+                 })
+    identity = intake.enqueue(None, p.settings, p.event)
+    waiting = p.values[("so", identity)]
+    waiting["metadata"]["state"] = "waiting_chat"
+    if blocked == "attempted":
+        waiting["private"]["outputs"] = {"challenge": {"queue": str(uuid4())}}
+    message = str(uuid4())
+    body = "Tarjeta identidad 1234567890 Persona Prueba"
+    declarations = [{"MessageId": message, "Body": body}]
+    if blocked == "wrong_name":
+        declarations[0]["Body"] = "Tarjeta identidad 1234567890 Otro Nombre"
+    elif blocked == "other_document":
+        declarations.insert(0, {"MessageId": str(uuid4()), "Body": "TI 999999999"})
+    monkeypatch.setattr(intake.db, "rows", lambda *_: declarations)
+    audits = []
+    monkeypatch.setattr(intake.db, "audit", lambda *args: audits.append(args))
+    scope = intake.ResumeVerification(event_id=p.event, conversation_id=p.sender["conversationId"],
+                                      environment=p.environment, reviewed=blocked != "unreviewed")
+    before = deepcopy(p.values)
+    if blocked:
+        with pytest.raises(HTTPException):
+            intake.resume_verification(None, p.settings, scope, "reviewer")
+        assert p.values == before and not audits
+        return
+    assert intake.resume_verification(None, p.settings, scope, "reviewer") == {"id": identity, "state": "pending"}
+    private = p.values[("so", identity)]["private"]
+    assert private["pending_number"] == {"number": "1234567890", "message": message}
+    assert private["recovery"] == {"basis": "document", "source_message": message, "reviewed": True}
+    assert private["sender"] == p.sender and private["outputs"] == {}
+    assert not any(private.get(k) for k in ("proof", "flow_id", "case_review"))
+    monkeypatch.setattr(intake.db, "one", lambda *_: {"Body": body})
+    assert intake.recovery_receiver(None, p.settings, private)[1] == p.sender
+    assert intake.prior_number(None, p.settings, p.sender, message, str(uuid4()), event) == "1234567890"
+    assert intake.resume_verification(None, p.settings, scope, "reviewer")["state"] == "pending"
+    assert len(audits) == 1 and not any(kind in {"sf", "sx"} for kind, _ in p.values)
+
+
+def test_document_mode_reuses_a_recent_typed_message_after_an_old_challenge(recovery_case, monkeypatch):
+    p = recovery_case
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    p.sender["waId"] = "573111111111"
+    event = p.values[("se", p.event)]["private"]["event"]
+    event.update(idInscripcion=400, idEstudiante=500, idOferta=600, idPeriodo=700,
+                 documento="1234567890", persona={"celular": "3000000000", "nombres": "Persona", "primerApellido": "Prueba"})
+    identity = intake.enqueue(None, p.settings, p.event)
+    waiting = p.values[("so", identity)]
+    waiting["metadata"]["state"] = "identity_requested"
+    waiting["private"].update(sender=p.sender, recovery={"reviewed": True},
+                              outputs={"challenge": {"queue": str(uuid4())}})
+    message = str(uuid4())
+    body = "Tarjeta identidad 1234567890 Persona Prueba"
+    monkeypatch.setattr(intake.db, "rows", lambda *_: [{"MessageId": message, "Body": body}])
+    monkeypatch.setattr(intake.db, "one", lambda *_: {"Body": body})
+    monkeypatch.setattr(intake.db, "audit", lambda *args: None)
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    scope = intake.ResumeVerification(event_id=p.event, conversation_id=p.sender["conversationId"],
+                                      environment=p.environment, reviewed=True)
+    assert intake.resume_verification(None, p.settings, scope, "reviewer") == {"id": identity, "state": "pending"}
+    current = p.values[("so", identity)]["private"]
+    assert current["proof"]["message"] == message
+    assert current["proof"]["document_type"] == "TI"
+    assert intake.proof_valid(None, p.settings, current)
+    assert list(current["outputs"]) == ["challenge"]
+    assert not any(kind in {"sf", "sx"} for kind, _ in p.values)
+
+
+@pytest.mark.parametrize("newer_document", [False, True])
+def test_worker_recovers_already_reviewed_document_without_another_type_question(recovery_case, monkeypatch, newer_document):
+    p = recovery_case
+    message = str(uuid4())
+    current = {"environment": p.environment, "event_id": p.event, "sender": p.sender,
+               "resuming_state": "identity_requested", "pending_number": {"number": "FIXTURE123", "message": message},
+               "recovery": {"basis": "document", "source_message": message, "reviewed": True}}
+    event = p.values[("se", p.event)]["private"]["event"]
+    rows = [{"MessageId": message, "Body": "TI FIXTURE123"}]
+    if newer_document:
+        rows.insert(0, {"MessageId": str(uuid4()), "Body": "CC OTHER001"})
+    monkeypatch.setenv("SIIE_PREICFES_DOCUMENT_IDENTITY_URLS", p.environment["base_url"])
+    monkeypatch.setattr(intake, "recent_declarations", lambda *args: rows)
+    monkeypatch.setattr(intake, "recovery_receiver", lambda *args: (event, p.sender))
+    monkeypatch.setattr(intake.db, "bound_hash", lambda *args: bytes(32))
+    recovered = intake.recover_pending_proof(None, p.settings, current)
+    if newer_document:
+        assert recovered is None
+    else:
+        assert recovered["message"] == message and recovered["document_type"] == "TI"
+
+
 @pytest.mark.parametrize("state,code", [
     ("waiting_chat", None), ("waiting_message", None),
     ("review_required", "siie_automation_recipient_ambiguous"),
@@ -311,9 +615,10 @@ def test_phone_discovery_is_bounded_authenticated_and_never_confirms_identity(re
         assert queries[1][1][-1] == "keyed-fixture" and p.sender["waId"] not in queries[1][1]
 
 
-def test_another_whatsapp_can_request_an_exact_document_check_without_replacing_the_source_owner(recovery_case):
+@pytest.mark.parametrize("event_phone", ["3000000000", "3111111111", ""])
+def test_document_takes_precedence_over_phone_without_replacing_the_source_owner(recovery_case, event_phone):
     p = recovery_case
-    p.sender["waId"] = "573111111111"
+    p.values[("se", p.event)]["private"]["event"]["persona"]["celular"] = event_phone
     p.incoming["Body"] = "Mi cédula es FIXTURE123"
     original = deepcopy(p.values[("sl", p.source_link)])
     assert p.start()
@@ -447,6 +752,7 @@ def test_preparation_dispatch_rechecks_control_identity_history_and_policy(memor
     ("CONTADO", "contado"), ("CONTADO", "contando"), ("CONTADO", "todo de una"),
     ("CONTADO", "todo de una vez"), ("CONTADO", "Pago de contado"),
     ("FINANCIADO", "financiado"), ("FINANCIADO", "Elijo financiado"),
+    ("FINANCIADO", "Si por favor es financiado"),
 ])
 def test_financial_choice_aliases_are_explicit(mode, body):
     assert agent.explicit_mode(body, mode)
@@ -666,6 +972,47 @@ def test_no_assignment_before_the_payment_options_are_accepted_by_the_channel(pi
     assert ("POST", "Volante.aspx") not in p.calls
 
 
+def test_stale_financed_choice_requests_one_fresh_quote_without_writing_to_siie(pilot):  # noqa: F811
+    p = pilot
+    p.service.scope = {"flow_id": p.id, "public": {"auto_issue_on_choice": True}}
+    p.service.data = {"incoming": p.choice}
+    p.service.automatic_voucher_choice = lambda: False
+    refresh = []
+    p.service.queue_quote_refresh = lambda: refresh.append(p.choice) or True
+    p.command("binding")
+    p.service.query(p.id, "plans")
+    before = list(p.calls)
+    result = agent.invoke(p.service, "elegir_financiado", "Si por favor es financiado")
+    assert refresh == [p.choice]
+    assert "actualizar las opciones del plan en SIIE" in result["text"]
+    assert p.calls == before
+
+
+def test_quote_refresh_reuses_same_job_and_keeps_delivered_evidence(memory, monkeypatch):
+    p = memory
+    flow, job, message = (str(uuid4()) for _ in range(3))
+    proof = {"message": str(uuid4())}
+    outputs = {"ready-r0": {"epoch": 4, "queue": str(uuid4())}}
+    p.values[("sf", flow)] = {"private": {"agent_permission": {"preparation_job": job}}}
+    p.values[("so", job)] = {"revision": 1, "metadata": {"state": "completed"}, "private": {
+        "flow_id": flow, "ready_key": "ready-r0", "outputs": outputs, "proof": proof,
+    }}
+    monkeypatch.setattr(agent.finance, "flow", lambda c, s, identity: p.values[("sf", identity)])
+    monkeypatch.setattr(intake.db, "audit", lambda *args: None)
+    service = agent.AgentFinance(p.settings, {"flow_id": flow, "public": {"auto_issue_on_choice": True}},
+                                 None, None, {"epoch": 4, "incoming": message}, None)
+    service.actor = lambda c: None
+    service.tx = lambda *args: nullcontext(None)
+    assert service.queue_quote_refresh()
+    assert service.queue_quote_refresh()
+    saved = p.values[("so", job)]
+    assert saved["revision"] == 2
+    assert saved["metadata"]["state"] == "pending"
+    assert saved["private"]["quote_refresh"] == {"message": message, "epoch": 4}
+    assert saved["private"]["outputs"] == outputs
+    assert saved["private"]["proof"] == proof
+
+
 def test_leased_work_cannot_advance_after_policy_revocation(memory):
     p = memory
     identity = intake.enqueue(None, p.settings, p.event)
@@ -734,7 +1081,10 @@ def test_preparation_corroborates_and_binds_before_grant_without_assigning_or_or
 
 
 @pytest.mark.parametrize("separate_number", [False, True])
-def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monkeypatch, separate_number):  # noqa: F811
+@pytest.mark.parametrize("recovery_basis", [None, "document"])
+def test_challenge_is_sent_only_after_read_only_source_corroboration(
+    pilot, monkeypatch, separate_number, recovery_basis,  # noqa: F811
+):
     p = pilot
     event_id = next(i for k, i in p.store if k == "se")
     event = p.store[("se", event_id)]["private"]["event"]
@@ -743,6 +1093,12 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     p.store[("sp", intake.policy_id(p.env))] = {"revision": 1, "metadata": {}, "private": {"enabled": True, "environment": p.env}}
     p.store[("so", job_id)] = {"revision": 1, "metadata": {"state": "running", "lease": lease}, "private": {
         "event_id": event_id, "environment": p.env, "policy_revision": 1, "outputs": {}, "attempts": 1}}
+    if recovery_basis:
+        p.proof["waId"] = "573111111111"
+        event["persona"]["celular"] = "3222222222"
+        p.store[("so", job_id)]["private"].update(
+            sender=p.proof, recovery={"basis": recovery_basis, "source_message": p.choice},
+        )
     if separate_number:
         p.store[("so", job_id)]["private"]["pending_number"] = {"message": p.choice, "number": "FIXTURE123"}
     worker = intake.Worker(p.service.settings)
@@ -750,6 +1106,7 @@ def test_challenge_is_sent_only_after_read_only_source_corroboration(pilot, monk
     monkeypatch.setattr(worker, "tx", lambda write=False: p.service.tx(write))
     monkeypatch.setattr(intake, "chat", lambda *args: (None, {"Epoch": 2}, None))
     monkeypatch.setattr(intake, "receiver", lambda *args: (event, p.proof))
+    monkeypatch.setattr(intake, "recovery_receiver", lambda *args: (event, p.proof))
     notices = []
     monkeypatch.setattr(worker, "notify", lambda phase, body, state, **kw: notices.append((phase, body, state)))
     before = len(p.calls)

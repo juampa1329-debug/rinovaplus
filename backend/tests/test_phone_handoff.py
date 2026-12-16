@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from uuid import uuid4
@@ -106,6 +107,51 @@ def test_manual_control_cancels_deadline_even_without_an_epoch_change(monkeypatc
     c, settings, conversation, _, changes, writes, _ = setup(monkeypatch, previous=timer())
     handoff.cancel(c, settings, conversation)
     assert writes[0][4] == {"active": False} and not changes
+
+
+@pytest.mark.parametrize("elapsed,reply_elapsed,back_to_ai", [(3.99, None, False), (4, None, True), (5, 1, False)])
+def test_automatic_handoff_uses_four_hours_since_last_advisor_response(monkeypatch, elapsed, reply_elapsed, back_to_ai):
+    c, settings, conversation, _, changes, writes, _ = setup(monkeypatch, mode="human", epoch=3)
+    value = handoff.start_ai_handoff(c, settings, conversation, 3, "¿Dónde queda CBN?",
+                                    started_at=(TIME - timedelta(hours=elapsed)).isoformat())
+    recent = (TIME - timedelta(hours=reply_elapsed)).isoformat() if reply_elapsed is not None else None
+    monkeypatch.setattr(handoff, "last_advisor_response", lambda *_: recent)
+    handoff.resume(c, settings, conversation, value, {"phone_handoff_hours": 2})
+    assert bool(changes) is back_to_ai
+    if back_to_ai:
+        assert writes[-1][5]["state"] == "resumed"
+    elif recent:
+        assert writes[-1][5]["last_sent_at"] == recent
+    else:
+        assert len(writes) == 1
+
+
+def test_explicit_human_request_and_manual_switch_preserve_human_control(monkeypatch):
+    c, settings, conversation, _, _, writes, _ = setup(monkeypatch)
+    assert handoff.start_ai_handoff(c, settings, conversation, 3, "Quiero hablar con un asesor") is None
+    assert not writes
+    value = handoff.start_ai_handoff(c, settings, conversation, 3, "Necesito el formulario")
+    monkeypatch.setattr(handoff.records, "get", lambda *_: value)
+    handoff.cancel(c, settings, conversation, phone_only=True)
+    assert len(writes) == 1
+    handoff.cancel(c, settings, conversation)
+    assert writes[-1][4] == {"active": False}
+
+
+@pytest.mark.parametrize("original_epoch,restored", [(2, True), (1, False)])
+def test_legacy_adoption_requires_the_current_automatic_handoff_epoch(monkeypatch, original_epoch, restored):
+    c, settings, conversation, _, changes, _, _ = setup(monkeypatch, mode="human", epoch=3)
+
+    def one(cursor, sql, *args):
+        cursor.execute(sql, *args)
+        assert "workspace.control" in sql and "workspace.conversation" in sql
+        return {"CompletedAt": TIME - timedelta(days=14), "ResultMetadata": json.dumps({"epoch": original_epoch}),
+                "Body": "Sí, por favor"}
+
+    monkeypatch.setattr(handoff.db, "one", one)
+    monkeypatch.setattr(handoff, "last_advisor_response", lambda *_: None)
+    handoff.restore_legacy(c, settings, conversation, {}, recover_pending=False)
+    assert bool(changes) is restored
 
 
 def test_timer_configuration_defaults_to_two_hours_and_remains_opt_in():

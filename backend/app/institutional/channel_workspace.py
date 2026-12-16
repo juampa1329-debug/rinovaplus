@@ -237,7 +237,7 @@ class Workspace(Parent):
         previous = self.exists(c, resource) if action in {"conversation", "control"} else None
         if action in {"conversation", "control", "message"}:
             from app.institutional.phone_handoff import cancel
-            cancel(c, self.profile, resource)
+            cancel(c, self.profile, resource, phone_only=action == "message")
         if action == "message":
             from app.institutional.channel_media import attach
 
@@ -590,9 +590,10 @@ class Workspace(Parent):
                         "JOIN crm_channels2.WebhookEvent e ON e.InstitutionId=x.InstitutionId "
                         "AND e.IntegrationId=x.IntegrationId AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId "
                         "WHERE x.InstitutionId=? AND x.MessageId IN(" + ",".join("?" for _ in ids) + ") AND e.Kind IN('message','message_echo')", db.institution(self.profile), *ids)
-                    social = {str(v["MessageId"]).lower(): presentation(json.loads(v["Payload"]).get("provider", {})) for v in sources}
+                    providers = {str(v["MessageId"]).lower(): json.loads(v["Payload"]).get("provider", {}) for v in sources}
+                    social = {message_id: presentation(provider) for message_id, provider in providers.items()}
                     from app.institutional.sales_referrals import card
-                    ads = {str(v["MessageId"]).lower(): card(json.loads(v["Payload"]).get("provider", {})) for v in sources}
+                    ads = {message_id: card(provider) for message_id, provider in providers.items()}
             except HTTPException as failure:
                 if failure.status_code != 503:
                     raise
@@ -600,6 +601,12 @@ class Workspace(Parent):
                 result["socialPresentationUnavailable"] = True
                 return result
             for message in result["items"]:
+                provider = providers.get(message["id"], {})
+                interactive = provider.get("interactive")
+                if (message.get("direction") == "incoming" and message["body"] == "[interactive]"
+                        and provider.get("type") == "interactive" and isinstance(interactive, dict)
+                        and interactive.get("type") == "nfm_reply"):
+                    message["body"] = "Respuesta de formulario de WhatsApp"
                 if message.get("direction") == "incoming" and ads.get(message["id"]):
                     message["adReferral"] = ads[message["id"]]
                 if social.get(message["id"]):

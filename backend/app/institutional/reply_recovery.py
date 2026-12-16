@@ -39,10 +39,11 @@ def missing(c, s, conversation=None, *, include_contact_forms=False):
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
         "AND ((m.Body<>'' AND LEFT(m.Body,1)<>'[') "
         + ("OR (a.Channel='whatsapp' AND m.Body='[interactive]') " if include_contact_forms else "")
-        + "OR EXISTS(SELECT 1 FROM crm_channels4.MediaAsset image "
-        "WHERE image.InstitutionId=r.InstitutionId AND image.IntegrationId=r.IntegrationId "
-        "AND image.IdentityId=r.IdentityId AND image.ConversationId=m.ConversationId "
-        "AND image.MessageId=m.MessageId AND image.SourceKind='provider' AND image.Kind='image')) "
+        + "OR EXISTS(SELECT 1 FROM crm_channels4.MediaAsset asset "
+        "WHERE asset.InstitutionId=r.InstitutionId AND asset.IntegrationId=r.IntegrationId "
+        "AND asset.IdentityId=r.IdentityId AND asset.ConversationId=m.ConversationId "
+        "AND asset.MessageId=m.MessageId AND asset.SourceKind='provider' AND (asset.Kind='image' "
+        "OR (a.Channel='whatsapp' AND m.Body='[document]' AND asset.Kind='document')))) "
         "AND NOT EXISTS(SELECT 1 FROM crm.Message newer WHERE newer.ConversationId=m.ConversationId AND newer.Sequence>m.Sequence) "
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ProviderOperation op WHERE op.InstitutionId=r.InstitutionId AND op.OperationId=m.MessageId) "
         + ("AND m.ConversationId=? " if conversation else "")
@@ -139,6 +140,8 @@ def install(app, s):
                         raise HTTPException(409, "reply_recovery_source_changed")
                     whatsapp_contact_form.apply(c, row, contact)
                     schedule(c, s, item, row, str(selected.id), input_kind="whatsapp_contact_form")
+                elif row["Body"] == "[document]" and row["Channel"] == "whatsapp":
+                    schedule(c, s, item, row, str(selected.id), input_kind="whatsapp_document")
                 else:
                     schedule(c, s, item, row, str(selected.id))
                 if not c.execute(

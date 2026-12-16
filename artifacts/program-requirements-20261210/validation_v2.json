@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "revision": "requirement-only context",
+  "root_cause_extension": "hay que ser bachiller para estudiar was also wrongly interpreted as a syllabus question; Cocina brochure exceeded context before calling provider",
+  "passed": 124,
+  "new_regressions_total": 15,
+  "known_baseline_failure": "Large-comparison context limit reproduced unchanged baseline",
+  "ruff_F_E9": "passed",
+  "live_first_deployment": {
+    "success": [
+      "Inglés diurno",
+      "Inglés nocturno",
+      "Repostería",
+      "Orientador institucional"
+    ],
+    "before_provider_context_limit": [
+      "Cocina diurna",
+      "Cocina nocturna"
+    ]
+  },
+  "runtime_sha256": "8545760990b513aae9f973c94f2253f6d86c36b132cca7cd79f8a6bfe0694c3d",
+  "followup_live_check": "pending final deployment"
+}

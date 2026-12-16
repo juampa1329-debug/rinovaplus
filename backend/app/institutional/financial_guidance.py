@@ -30,11 +30,12 @@ POLICY = (
     "matrícula: conservarlo y usar canal revisado, sin pedir datos bancarios personales. Confirmar, "
     "conciliar, devolver, modificar, excepciones o persona: revisión humana. No afirmes gestiones "
     "que el backend no ejecutó."
-    " Si pide un volante y todavía no hay un trámite verificado, solicita el documento que usó "
+    " La gestión automática de volantes está disponible para PRE-ICFES. Si pide un volante "
+    "de otro programa, orienta a Tesorería y evita pedirle el documento por este chat. "
+    "Para un volante de PRE-ICFES sin trámite verificado, solicita el documento que usó "
     "en el formulario y su tipo, sin exigir un formato: un número solo requiere preguntar si "
-    "es cédula, tarjeta de identidad u otro. El backend intenta localizar la inscripción por el "
-    "WhatsApp autenticado y, como alternativa, por ese documento exacto. Un teléfono distinto "
-    "requiere confirmar el documento antes de consultar planes o enviar PDF. No adivines tipo, "
+    "es cédula, tarjeta de identidad u otro. La inscripción se verifica por ese documento exacto. "
+    "Si el WhatsApp es distinto del registrado en el formulario, usa el documento declarado en este chat. No adivines tipo, "
     "no pidas repetir el formulario y no muestres nombre o documento de un tercero antes de verificar."
 )
 
@@ -66,6 +67,7 @@ def for_turn(question, *, public=False, reply_turn=None):
     )
     procedural = re.search(
         r"\bdonde\b.{0,65}(?:pag|consign|banco)|"
+        r"\b(?:formas?|medios?|maneras?)\s+de\s+pago\b|"
         r"(?:en\s+que|en\s+cual|cualquier|cuales?|que)\s+bancos?\b|"
         r"\bcomo\b.{0,40}(?:pagar|consignar|usar.{0,15}volante)|"
         r"\bque\b.{0,45}(?:despues|una vez|luego).{0,45}(?:pag|consign)|"
@@ -73,6 +75,172 @@ def for_turn(question, *, public=False, reply_turn=None):
         text,
     )
     return {"version": VERSION, "informational_only": bool(procedural and not excluded)}
+
+
+def preicfes_intake_context(history, selected, candidates):
+    from app.institutional.agent_catalog import preparatory_program
+    from app.institutional.siie_agent import pdf_request
+
+    programs = [selected] if selected and selected.get("name") else candidates
+    if not programs or not all(p.get("name") and preparatory_program(p) for p in programs):
+        return {}
+    registered = False
+    asked = False
+    for message in history:
+        text = _normalized(message["text"])
+        if message["direction"] == "incoming" and not re.search(r"\bno\s+(?:me inscribi|llene|diligencie|complete)\b", text):
+            registered |= bool(re.search(r"\b(?:me inscribi|ya (?:estoy inscrit[oa]|(?:llene|diligencie|complete) (?:el|mi) formulario))\b", text))
+        if message["direction"] == "outgoing":
+            asked |= bool(re.search(r"\btipo y (?:el )?numero de documento\b", text))
+    return {
+        "declared_registration": registered,
+        "document_requested": asked,
+        "recent_voucher_request": any(
+            message["direction"] == "incoming" and pdf_request(message["text"])
+            for message in history[-8:]
+        ),
+    }
+
+
+def other_program_voucher_status(question, history):
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    text = _normalized(question)
+    if re.search(
+        r"\b(?:estado de|como va|que paso con|que ha pasado con|"
+        r"(?:ya )?(?:esta listo|esta disponible|salio|emitieron|generaron))"
+        r".{0,35}\bvolante\b|\bvolante\b.{0,32}"
+        r"\b(?:esta listo|esta disponible|esta emitido|sigue pendiente)\b",
+        text,
+    ):
+        return True
+    previous = next((_normalized(v["text"]) for v in reversed(history[-6:])
+                     if v["direction"] == "outgoing"), "")
+    return "para consultar el estado de tu volante" in previous and bool(
+        document_input(question) or identity_input(question) or type_input(question)
+    )
+
+
+def other_program_voucher_next(question, history):
+    from app.institutional.siie_agent import next_voucher_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    text = _normalized(question)
+    return bool(
+        next_voucher_request(question)
+        or "volante" in text
+        and re.search(r"\b(?:siguiente|proxima|segunda|tercera|cuarta) cuota\b", text)
+        or (document_input(question) or identity_input(question) or type_input(question))
+        and next(
+            ("estado de la siguiente cuota" in _normalized(message["text"])
+             for message in reversed(history[-6:]) if message["direction"] == "outgoing"),
+            False,
+        )
+    )
+
+
+def other_program_voucher_context(question, history, selected, candidates):
+    """Recognize a current request outside the PRE-ICFES payment integration."""
+    from app.institutional.agent_catalog import preparatory_program
+    from app.institutional.siie_agent import pdf_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    programs = [selected] if selected and selected.get("name") else candidates
+    text = _normalized(str(question))
+    if (not programs or any(not p.get("name") or preparatory_program(p) for p in programs)
+            or preparatory_program({"name": text})
+            or re.search(r"\b(?:no quiero|no necesito|si necesito|reembolso|devolucion|ya pague|ya hice el pago|ya consigne)\b", text)):
+        return False
+    if other_program_voucher_status(question, history) or pdf_request(text) or other_program_voucher_next(question, history) or re.search(
+        r"\b(?:quiero|necesito|solicito|enviame|mandame|generame|puedes|podrias)\b.{0,48}\bvolante\b",
+        text,
+    ):
+        return True
+    previous = next((_normalized(v["text"]) for v in reversed(history[-6:])
+                     if v["direction"] == "outgoing"), "")
+    next_step = re.search(
+        r"\b(?:que (?:sigue|hago|debo hacer)(?: ahora| despues)?|siguiente paso|"
+        r"como (?:puedo |debo |hago para )?(?:pagar|consignar|hacer el pago)|"
+        r"donde (?:puedo |debo )?(?:pagar|consignar))\b", text,
+    )
+    declaration = (
+        r"(?:me inscribi|me acabo de inscribir|estoy inscrit[oa]|hice mi inscripcion|"
+        r"(?:llene|diligencie|complete|envie) (?:el|mi) formulario)"
+    )
+    inputs = [_normalized(v["text"]) for v in history[-12:] if v["direction"] == "incoming"]
+    registered = next((not re.search(r"\bno\s+(?:ya\s+)?" + declaration, value)
+                       for value in [text, *reversed(inputs)]
+                       if re.search(r"\b" + declaration + r"\b", value)), False)
+    if next_step and registered and not re.search(
+        r"\b(?:con el volante|tengo (?:el|mi) volante|despues de pagar|aqui tienes el volante)\b",
+        text + "\n" + previous,
+    ):
+        return True
+    if "volante" not in previous or preparatory_program({"name": previous}):
+        return False
+    if re.fullmatch(r"\s*(?:si|claro|de acuerdo)(?:[, ]+por favor)?[.!\s]*", text):
+        return bool(re.search(r"\b(?:deseas|quieres|gustaria)\b.{0,65}\bvolante\b", previous))
+    return bool(re.search(r"\b(?:cedula|documento|identidad)\b", previous)
+                and (document_input(question) or identity_input(question) or type_input(question)))
+
+
+def other_program_voucher_notice():
+    from app.institutional.institution_contacts import CBN_AREAS
+
+    area = CBN_AREAS["Tesorería"]
+    return (
+        "Para obtener el volante de ese programa, comunícate con Tesorería de CBN para que "
+        "revise tu inscripción y te indique cómo recibir el PDF. "
+        "Menciona el programa, la jornada y el plan de pago que elegiste. "
+        "Si ya compartiste tu documento aquí, evita enviarlo de nuevo por este chat.\n\n"
+        f"📞 {area['phone']}\n✉️ {area['emails'][0]}"
+    )
+
+
+def preicfes_intake_notice(context, question):
+    """Guide a private payment request before a scoped SIIE grant exists."""
+    guidance = context.get("payment_guidance", {})
+    stage = guidance.get("preicfes_intake")
+    if (context.get("siie_tool_context") or context.get("siie_preparation_pending")
+            or context.get("siie_service_context", {}).get("entorno") == "test"):
+        return None
+    value = _normalized(str(question))
+    if len(value) > 1500 or re.search(
+        r"\b(?:humano|asesor|tesoreria|contabilidad|reembolso|devolucion|reajuste|renegociar)\b|"
+        r"\b(?:ya pague|ya hice el pago|no me contacten)\b", value,
+    ):
+        return None
+    from app.institutional.siie_agent import explicit_mode, next_voucher_request, pdf_request
+    from app.institutional.siie_identity import document_input, identity_input, type_input
+
+    requested = pdf_request(question) or next_voucher_request(question)
+    if not stage:
+        if requested and not guidance.get("other_program_identified"):
+            return {"text": "Si el volante es de PRE-ICFES, compárteme el tipo y número de documento que usaste en el formulario "
+                            "para verificar tu inscripción. Si es de otro programa, dime cuál para orientarte.", "review": False}
+        return None
+    if stage["document_requested"]:
+        if identity_input(question) or context.get("siie_document_declared"):
+            return {"text": "Gracias. La verificación de tu inscripción de PRE-ICFES quedó pendiente. "
+                            "Admisiones revisará la coincidencia en SIIE antes de enviarte el volante.", "review": True}
+        if document_input(question):
+            return {"text": "Gracias. ¿Ese número es de cédula de ciudadanía, tarjeta de identidad u otro documento? "
+                            "Puedes responder sólo el tipo.", "review": False}
+        if type_input(question):
+            return {"text": "Gracias. Compárteme sólo el número del documento que usaste en el formulario.", "review": False}
+    continued = stage.get("recent_voucher_request") and re.fullmatch(
+        r"\s*(?:si[,!.]?\s+)?(?:ya (?:me inscribi|estoy inscrit[oa]|"
+        r"(?:hice|realice|complete) (?:mi|la) inscripcion|(?:llene|diligencie|complete) (?:el|mi) formulario)"
+        r"|(?:el |la )?(?:volante|consignacion|primer abono))[.!\s]*", value,
+    )
+    if (requested or continued
+            or stage["declared_registration"] and (
+                any(explicit_mode(question, mode) for mode in ("CONTADO", "FINANCIADO"))
+                or guidance["informational_only"])):
+        return {"text": "Para verificar tu inscripción y continuar con el volante de PRE-ICFES, "
+                        "¿me confirmas el tipo y número de documento que usaste en el formulario? "
+                        "Puedes enviarlos por este chat sin llenar el formulario otra vez.", "review": False}
+    return None
 
 
 def environment_name(environment):

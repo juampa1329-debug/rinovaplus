@@ -7,8 +7,9 @@ from cryptography.exceptions import InvalidTag
 
 from app.institutional.channel_events import normalize, valid_external
 from app.institutional.channel_ingress import body_owner, strict_json
+from app.institutional.channel_text import sql_text
 from app.institutional.crypto import unseal
-from app.institutional.db import institution, key, rows
+from app.institutional.db import institution, key, one, rows
 
 
 def reference(provider):
@@ -24,7 +25,8 @@ def reference(provider):
     body = text.get("body") if isinstance(text, dict) else None
     if not isinstance(body, str) or not body.strip() or len(body) > 4000:
         return None
-    return {"external": edit["original_message_id"], "text": body}
+    text = sql_text(body, 4000)
+    return {"external": edit["original_message_id"], "text": text} if text.strip() else None
 
 
 def recovered_provider(saved, receipt, settings):
@@ -54,43 +56,40 @@ def project(c, settings, conversation, messages):
     ids = [v["id"] for v in messages if v.get("direction") == "incoming"]
     if not ids:
         return {}
-    postgres = bool(getattr(settings, "postgres_profile", False))
-    query = (
-        "WITH base AS MATERIALIZED (SELECT MessageId,InstitutionId,IntegrationId,ExternalId "
-        "FROM crm_channels2.ExternalMessage WHERE InstitutionId=? AND MessageId IN(" + ",".join("?" for _ in ids) + ")), "
-        "routed AS MATERIALIZED (SELECT x.MessageId,x.InstitutionId,x.IntegrationId,x.ExternalId,r.IdentityId "
-        "FROM base x JOIN crm.Message m ON m.MessageId=x.MessageId "
-        "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=x.InstitutionId AND r.IntegrationId=x.IntegrationId "
-        "AND r.MessageId=x.MessageId WHERE m.ConversationId=?), "
-        "edits AS MATERIALIZED (SELECT e.InstitutionId,e.IntegrationId,e.ProviderEventId,e.Payload,e.ReceiptId "
-        "FROM crm_channels2.WebhookEvent e WHERE e.InstitutionId=? AND e.Kind='message' "
-        "AND e.IntegrationId IN(SELECT IntegrationId FROM routed) AND JSON_VALUE(e.Payload,'$.provider.type')='edit') "
-        "SELECT x.MessageId,x.IntegrationId,x.IdentityId,e.Payload,w.ReceiptId,w.EndpointId,w.BodyNonce,w.BodyCiphertext "
-        "FROM routed x JOIN edits e ON e.InstitutionId=x.InstitutionId AND e.IntegrationId=x.IntegrationId "
-        "AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId "
-        "JOIN crm_channels2.WebhookReceipt w ON w.InstitutionId=e.InstitutionId AND w.ReceiptId=e.ReceiptId "
-        "AND w.Authentication='verified'"
-    ) if postgres else (
+    inst = institution(settings)
+    sources = rows(c,
         "WITH base AS " + ("MATERIALIZED " if getattr(settings, "postgres_profile", False) else "") + "("
         "SELECT x.MessageId,x.InstitutionId,x.IntegrationId,x.ExternalId,r.IdentityId "
         "FROM crm_channels2.ExternalMessage x JOIN crm.Message m ON m.MessageId=x.MessageId "
         "JOIN crm_channels2.MessageRoute r ON r.InstitutionId=x.InstitutionId AND r.IntegrationId=x.IntegrationId AND r.MessageId=x.MessageId "
         "WHERE x.InstitutionId=? AND m.ConversationId=? "
         "AND x.MessageId IN(" + ",".join("?" for _ in ids) + ")) "
-        "SELECT x.MessageId,x.IntegrationId,x.IdentityId,e.Payload,w.ReceiptId,w.EndpointId,w.BodyNonce,w.BodyCiphertext "
+        "SELECT x.MessageId,x.IntegrationId,x.IdentityId,e.Payload,w.ReceiptId "
         "FROM base x "
         "JOIN crm_channels2.WebhookEvent e ON e.InstitutionId=x.InstitutionId AND e.IntegrationId=x.IntegrationId "
         "AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId AND e.Kind='message' "
-        "JOIN crm_channels2.WebhookReceipt w ON w.InstitutionId=e.InstitutionId AND w.ReceiptId=e.ReceiptId AND w.Authentication='verified' "
-        "WHERE JSON_VALUE(e.Payload,'$.provider.type')='edit'")
-    params = (institution(settings), *ids, conversation, institution(settings)) if postgres else (institution(settings), conversation, *ids)
-    sources = rows(c, query, *params)
+        "JOIN crm_channels2.WebhookReceipt w ON w.InstitutionId=e.InstitutionId AND w.ReceiptId=e.ReceiptId AND w.Authentication='verified'",
+        inst, conversation, *ids)
     result = {}
     for source in sources:
+        # Old text payloads may contain JSON-escaped NUL, which PostgreSQL
+        # rejects when casting the entire document to jsonb.
         try:
-            value = reference(recovered_provider(json.loads(source["Payload"]), source, settings))
-        except (InvalidTag, ValueError, KeyError, TypeError, RecursionError):
-            value = None
+            saved = json.loads(source["Payload"])
+        except (ValueError, TypeError, RecursionError):
+            continue
+        provider = saved.get("provider") if isinstance(saved, dict) else None
+        if not isinstance(provider, dict) or provider.get("type") != "edit":
+            continue
+        value = reference(provider)
+        if not value:
+            receipt = one(c, "SELECT ReceiptId,EndpointId,BodyNonce,BodyCiphertext "
+                          "FROM crm_channels2.WebhookReceipt WHERE InstitutionId=? AND ReceiptId=? "
+                          "AND Authentication='verified'", inst, source["ReceiptId"])
+            try:
+                value = reference(recovered_provider(saved, receipt or {}, settings))
+            except (InvalidTag, ValueError, KeyError, TypeError, RecursionError):
+                value = None
         identity = str(source["MessageId"]).lower()
         found = targets(c, settings, conversation, source["IntegrationId"], source["IdentityId"], value["external"]) if value else []
         if len(found) != 1:

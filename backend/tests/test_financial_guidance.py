@@ -15,6 +15,119 @@ from test_grounded_social_replies import test_message_worker_sends_generated_tex
 JOHNNY = "Gracias donde debo pagar este volante, se puede en cualquier banco? Y que debo hacer una vez que lo pague?"
 
 
+def test_registered_preicfes_contact_is_guided_to_identity_before_payment():
+    program = {"name": "PRE-ICFES CBN ALTA COMPETENCIA"}
+    history = [{"direction": "incoming", "text": "Sí, yo me inscribí para estudiar los sábados en la tarde"}]
+    for question in ("Voy a tomar la opción de financiado", "¿Me podrían enviar el volante de pago?",
+                     "Quisiera que me colaboraran con las formas de pago para avanzar con mi proceso"):
+        context = {"payment_guidance": {**guide.for_turn(question),
+                   "preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+        reply = guide.preicfes_intake_notice(context, question)
+        assert "tipo y número de documento" in reply["text"]
+        assert "mañana" not in reply["text"] and not reply["review"]
+        assert guide.preicfes_intake_notice({**context, "siie_tool_context": {"flow_id": "verified"}}, question) is None
+        assert guide.preicfes_intake_notice({**context, "siie_preparation_pending": True}, question) is None
+        assert guide.preicfes_intake_notice(context, "Quiero un asesor para elegir financiado") is None
+    assert guide.preicfes_intake_context(history, {"name": "Aduanas"}, []) == {}
+
+
+def test_declared_document_without_matched_receipt_is_reviewed_without_repeating_data():
+    program = {"name": "PRE ICFES SABADO G2"}
+    history = [{"direction": "outgoing", "text": "¿Me confirmas el tipo y número de documento que usaste?"}]
+    context = {"payment_guidance": {**guide.for_turn("TI 9900111222"),
+               "preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+    pending = guide.preicfes_intake_notice(context, "TI 9900111222")
+    assert pending["review"] and "9900111222" not in pending["text"]
+    missing_type = guide.preicfes_intake_notice(context, "9900111222")
+    assert not missing_type["review"] and "sólo el tipo" in missing_type["text"]
+    assert guide.preicfes_intake_notice({**context, "siie_document_declared": True}, "9900111222")["review"]
+    assert "sólo el número" in guide.preicfes_intake_notice(context, "Cédula de ciudadanía")["text"]
+    direct = guide.preicfes_intake_notice({}, "¿Me podrían enviar el volante de pago?")
+    assert "tipo y número de documento" in direct["text"]
+
+
+def test_worker_requests_preicfes_identity_without_calling_language_or_finance(monkeypatch):
+    run_worker(monkeypatch, answer="Mañana te enviarán el volante", with_backup=False,
+               with_projection=False, interrupted=False,
+               payment_case=("Voy a tomar la opción de financiado", None),
+               preicfes_intake={"declared_registration": True, "document_requested": False})
+
+
+@pytest.mark.parametrize("voucher_request", [
+    "Quisiera generar un volante de pago para el curso de pre-icfes",
+    "Quisiera que me faciliten el volante de pago",
+    "Buenos días. Ya realicé la inscripción. Deseo el volante de consignación",
+])
+def test_preicfes_voucher_conversation_advances_after_confirming_enrollment(voucher_request):
+    program = {"name": "PRE-ICFES CBN"}
+    history = [
+        {"direction": "incoming", "text": voucher_request},
+        {"direction": "outgoing", "text": "¿Ya habías diligenciado este formulario?"},
+    ]
+    context = {"payment_guidance": {"preicfes_intake": guide.preicfes_intake_context(history, program, [])}}
+    for message in (voucher_request, "Ya hice la inscripción", "La consignación"):
+        answer = guide.preicfes_intake_notice(context, message)
+        assert answer and "tipo y número de documento" in answer["text"] and not answer["review"]
+    for message in ("Todavía no me inscribí", "No quiero mi volante", "Hola"):
+        assert guide.preicfes_intake_notice(context, message) is None
+    assert guide.preicfes_intake_notice({**context, "siie_preparation_pending": True}, voucher_request) is None
+
+
+@pytest.mark.parametrize("question,prior", [
+    ("Envíame el volante de pago", ""),
+    ("Sí", "¿Deseas que gestionemos tu volante de consignación para que puedas realizar el pago?"),
+    ("Cédula de ciudadanía", "Indícame el tipo y número de documento para ayudarte con el volante."),
+    ("9900111222", "Indícame el número de tu cédula para ayudarte con el volante."),
+])
+def test_other_program_voucher_has_service_guidance_even_after_a_document_prompt(question, prior):
+    program = {"name": "Proeficiencia en Inglés"}
+    history = [{"direction": "outgoing", "text": prior}]
+    assert guide.other_program_voucher_context(question, history, program, [])
+    assert not guide.other_program_voucher_context(question, history, {"name": "PRE-ICFES"}, [])
+    assert not guide.other_program_voucher_context(question, history, None, [program, {"name": "PRE-ICFES"}])
+    answer = guide.other_program_voucher_notice()
+    assert "tesoreria@cbn.edu.co" in answer and "9900111222" not in answer
+
+
+def test_document_without_a_voucher_question_keeps_normal_conversation():
+    program = {"name": "Proeficiencia en Inglés"}
+    assert not guide.other_program_voucher_context("9900111222", [], program, [])
+    assert not guide.other_program_voucher_context("Envíame mi volante de PRE-ICFES", [], program, [])
+    assert not guide.other_program_voucher_context("¿Dónde puedo pagar?", [], program, [])
+
+
+@pytest.mark.parametrize("question", ["¿Cuál es el siguiente paso?", "¿Cómo puedo pagar?", "¿Qué hago ahora?"])
+def test_commercial_payment_guidance_can_continue_a_declared_registration(question):
+    program = {"name": "Proeficiencia en Inglés"}
+    start = [{"direction": "incoming", "text": "Hola, ya me inscribí."}]
+    assert guide.other_program_voucher_context(question, start, program, [])
+    assert not guide.other_program_voucher_context(question, [], program, [])
+    assert not guide.other_program_voucher_context(question, start + [
+        {"direction": "incoming", "text": "No llené el formulario."}
+    ], program, [])
+
+
+def test_commercial_status_keeps_the_intent_through_document_confirmation():
+    program = {"name": "Inglés Nocturno"}
+    first = "¿Cómo va mi volante de Inglés?"
+    assert guide.other_program_voucher_context(first, [], program, [])
+    assert guide.other_program_voucher_status(first, [])
+    prompt = [
+        {
+            "direction": "outgoing",
+            "text": "Para consultar el estado de tu volante, dime el tipo de documento.",
+        }
+    ]
+    assert guide.other_program_voucher_context("Cédula de ciudadanía", prompt, program, [])
+    assert guide.other_program_voucher_status("Cédula de ciudadanía", prompt)
+    assert not guide.other_program_voucher_status("Quiero mi volante de Inglés", prompt)
+    assert not guide.other_program_voucher_context(first, [], {"name": "PRE-ICFES"}, [])
+
+
+def test_worker_sends_other_program_voucher_guidance_without_inference_or_handoff(monkeypatch):
+    run_worker(monkeypatch, answer=None, with_backup=False, with_projection=False,
+               interrupted=False, payment_case=("9900111222", None), other_program_voucher=True)
+
 @pytest.mark.parametrize("question", [
     JOHNNY,
     "¿En qué banco debo pagar?",

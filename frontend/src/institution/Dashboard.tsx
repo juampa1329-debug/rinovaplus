@@ -20,11 +20,34 @@ export type DashboardData = {
     channels: { channel: string; count: number }[];
     modes: { mode: string; count: number }[];
   };
-  followups: null | { pending: number; overdue: number; completed: number };
+  followups: null | {
+    pending: number;
+    overdue: number;
+    completed: number;
+    overdue_unassigned?: number;
+    answered_pending?: number;
+    overdue_attention?: number;
+    overdue_attention_unassigned?: number;
+    review_pending?: number;
+    overdue_breakdown?: Partial<
+      Record<
+        | (typeof overdueGroups)[number][0]
+        | "confirmed_reply"
+        | "closed"
+        | "unverified",
+        number
+      >
+    >;
+  };
   comments: null | { received: number };
 };
 const number = (value: number | undefined) =>
   value === undefined ? "—" : new Intl.NumberFormat("es-CO").format(value);
+const overdueGroups = [
+  ["recent_unanswered", "Sin respuesta registrada, hasta 24 h"],
+  ["human_unanswered", "Sin respuesta registrada, en modo Humano"],
+  ["older_unanswered", "Sin respuesta registrada, más de 24 h"],
+] as const;
 const channelNames: Record<string, string> = {
   whatsapp: "WhatsApp",
   messenger: "Messenger",
@@ -77,28 +100,39 @@ export function Dashboard({ name }: { name: string }) {
   const [barDetail, setBarDetail] = useState("");
   useEffect(() => {
     let active = true;
-    void send<DashboardData>(`dashboard?days=${days}`).then(
-      (value) => {
+    let inFlight = false;
+    const load = async () => {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const value = await send<DashboardData>(`dashboard?days=${days}`);
         if (active) {
           setResult(value);
           setError("");
-          setLoading(false);
         }
-      },
-      () => {
+      } catch {
         if (active) {
-          setError(
-            "No pudimos actualizar el resumen. Reintenta para consultar los indicadores actuales.",
-          );
-          setLoading(false);
+          setError("No pudimos actualizar las cifras del tablero.");
         }
-      },
-    );
+      } finally {
+        inFlight = false;
+        if (active) setLoading(false);
+      }
+    };
+    const refreshVisible = () => {
+      if (!document.hidden) void load();
+    };
+    void load();
+    const timer = window.setInterval(refreshVisible, 120_000);
+    document.addEventListener("visibilitychange", refreshVisible);
     return () => {
       active = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refreshVisible);
     };
   }, [days, refresh]);
   const data = result?.days === Number(days) ? result : null;
+  const overdueBreakdown = data?.followups?.overdue_breakdown;
   const points = data ? dailySeries(data) : [];
   const { peak, ticks } = messageScale(
     points.flatMap((row) => [row.incoming, row.sent]),
@@ -135,7 +169,7 @@ export function Dashboard({ name }: { name: string }) {
     {
       label: "Seguimientos completados",
       value: data?.followups?.completed,
-      hint: "Tareas hoy completadas y actualizadas en el período",
+      hint: "Tareas completadas con actualización en el período",
       icon: "review",
       href: "#/clients",
     },
@@ -176,7 +210,14 @@ export function Dashboard({ name }: { name: string }) {
           </Button>
         </div>
       </header>
-      {error && <Notice error>{error}</Notice>}
+      {error && (
+        <Notice error>
+          {error}{" "}
+          {data
+            ? "Se muestra el último corte disponible."
+            : "Vuelve a intentar la consulta."}
+        </Notice>
+      )}
       {data && (
         <p className="operations-freshness">
           Datos del CRM ·{" "}
@@ -400,23 +441,61 @@ export function Dashboard({ name }: { name: string }) {
       <div className="operations-bottom">
         <section className="panel">
           <span className="operations-eyebrow">LO QUE SIGUE</span>
-          <h2>Tu agenda de seguimiento</h2>
+          <h2>Agenda de tareas del CRM</h2>
+          <p>
+            La agenda abarca todas las fechas, incluidas las anteriores al
+            período del tablero.
+          </p>
           <div className="operations-agenda">
             <a href="#/clients">
               <strong>{number(data?.followups?.pending)}</strong>
-              <span>Pendientes ahora</span>
+              <span>Tareas abiertas</span>
             </a>
-            <a href="#/clients">
-              <strong className="operations-warning">
-                {number(data?.followups?.overdue)}
-              </strong>
-              <span>Con fecha vencida</span>
-            </a>
-            <a href="#/comments">
-              <strong>{number(data?.comments?.received)}</strong>
-              <span>Comentarios recibidos en el período</span>
-            </a>
+            {data?.followups?.overdue_attention !== undefined && (
+              <a href="#/clients">
+                <strong className="operations-warning">
+                  {number(data.followups.overdue_attention)}
+                </strong>
+                <span>Vencidas sin respuesta</span>
+              </a>
+            )}
+            {data?.followups?.answered_pending !== undefined && (
+              <a href="#/clients">
+                <strong>{number(data.followups.answered_pending)}</strong>
+                <span>Con respuesta, por revisar cierre</span>
+              </a>
+            )}
           </div>
+          {overdueBreakdown &&
+            data?.followups?.overdue_attention !== undefined && (
+              <>
+                <div className="operations-table operations-task-breakdown">
+                  <table>
+                    <caption>Detalle de vencidas sin respuesta</caption>
+                    <tbody>
+                      {overdueGroups.map(([key, label]) => (
+                        <tr key={key}>
+                          <th scope="row">{label}</th>
+                          <td>{number(overdueBreakdown[key] ?? 0)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {!!data.followups.overdue_attention_unassigned && (
+                  <p>
+                    {number(data.followups.overdue_attention_unassigned)} de
+                    estas tareas están sin responsable.
+                  </p>
+                )}
+              </>
+            )}
+          {!!data?.followups?.review_pending && (
+            <p>
+              {number(data.followups.review_pending)} tareas abiertas requieren
+              revisar el historial de chats cerrados o sin entrada verificable.
+            </p>
+          )}
         </section>
         <section className="panel">
           <span className="operations-eyebrow">EQUIPO HÍBRIDO</span>
@@ -438,6 +517,10 @@ export function Dashboard({ name }: { name: string }) {
                 </span>
               </a>
             ))}
+            <a href="#/comments">
+              <strong>{number(data?.comments?.received)}</strong>
+              <span>Comentarios recibidos en el período</span>
+            </a>
           </div>
         </section>
       </div>

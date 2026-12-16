@@ -75,7 +75,10 @@ def experiment(cursor, selection, agents, key, *, explicit_variant=None):
             old.pop("instruction_template", None)
             old.pop("template_variables", None)
         old_agent = {**agent, "configuration": old}
-        selection["configuration"] = effective_configuration(chain_for(old_agent, {**agents, agent["id"]: old_agent}))
+        historical = effective_configuration(chain_for(old_agent, {**agents, agent["id"]: old_agent}))
+        # Inheritance must not restore sources excluded by live authorization.
+        historical["document_ids"] = [value for value in historical["document_ids"] if value in current["document_ids"]]
+        selection["configuration"] = historical
         selection["variant_version"] = baseline["version"]
         selection["variant"] = "Comparación v" + str(baseline["version"])
     selection["binding"] = digest([selection["binding"], selection["variant"], selection["variant_version"], current["ab_compare_version"]])

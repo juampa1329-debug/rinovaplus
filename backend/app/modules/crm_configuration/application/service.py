@@ -196,6 +196,10 @@ def validate_contact(cursor, contact, previous=None, *, foundation=False):
     fields = {f.key: f for f in config.fields}
     for key in set(old_values) | set(contact.customValues):
         field = fields.get(key)
+        if key == "telefono_2" and (field is None or not field.active):
+            if len(contact.customValues.get(key, "")) > 40:
+                raise HTTPException(422, "invalid_crm_value")
+            continue
         if (field is None or not field.active) and contact.customValues.get(
             key
         ) != old_values.get(key):

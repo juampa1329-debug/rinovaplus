@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 from app.institutional.db import institution, rows, one
-from app.institutional.program_commercial import agent_facts, read_profile
+from app.institutional.program_commercial import agent_facts, read_profile, tariff_signature
 from app.modules.agents.domain import digest
 from app.modules.ai.infrastructure.providers import AiError
 
@@ -147,6 +147,28 @@ def verify_price_context(selected, informational):
             "programs": list(checked.values()), "ad_copy_is_price_source": False}
 
 
+def mark_shared_shift_tariffs(items, profiles, requested):
+    families = {normalized(item["name"]): [] for item in requested}
+    for item in items:
+        family = families.get(normalized(item["name"]))
+        if family is not None:
+            family.append(item)
+    for item in requested:
+        variants = families[normalized(item["name"])]
+        shifts = {
+            shift
+            for variant in variants
+            for shift in re.findall(
+                r"\b(?:diurna|nocturna)\b",
+                normalized(variant.get("schedule") or "").split(" ·", 1)[0],
+            )
+        }
+        if {"diurna", "nocturna"} <= shifts:
+            terms = [tariff_signature(agent_facts(profiles.get(v["program_id"]))) for v in variants]
+            if terms[0] and all(value == terms[0] for value in terms[1:]):
+                item["shared_day_night_tariff"] = True
+
+
 class Catalog:
     def __init__(self, settings):
         self.settings = settings
@@ -193,7 +215,7 @@ class Catalog:
             "authority": "declared_CRM_catalog_not_verified_SIIE",
         }
 
-    def read_context(self, c, question, program_id=None, semester=None):
+    def read_context(self, c, question, program_id=None, semester=None, *, queried_program_ids=()):
         from app.modules.agents.skill_policy import for_turn, project_facts
         skill_policy = getattr(c, "agent_turn_policy", None) or for_turn(question)
         catalog = self.programs(c, 0, 300)
@@ -205,8 +227,13 @@ class Catalog:
             int(v["Section"].removeprefix("program-commercial-")): json.loads(v["Document"])
             for v in profiles if v["Section"].removeprefix("program-commercial-").isdigit()
         }
+        if queried_program_ids:
+            by_id = {item["program_id"]: item for item in catalog["items"]}
+            relevant = [by_id[pid] for pid in queried_program_ids if pid in by_id]
+        else:
+            relevant = relevant_programs(catalog["items"], commercial_profiles, question)
         informational = []
-        for value in relevant_programs(catalog["items"], commercial_profiles, question):
+        for value in relevant:
             if getattr(self.settings, "postgres_deployment", False) and value["authority"] == "synthetic_demo":
                 continue
             informational.append({**value, "commercial": agent_facts(commercial_profiles.get(value["program_id"]))})
@@ -246,6 +273,11 @@ class Catalog:
                     "Sus horarios y precios históricos no son una oferta vigente. "
                     "La ficha CRM no confirma ni modifica un expediente de matrícula en SIIE."
                 )
+        if skill_policy.get("turn_plan", {}).get("money_relevant"):
+            mark_shared_shift_tariffs(
+                catalog["items"], commercial_profiles,
+                ([selected] if selected and selected.get("available") else []) + informational,
+            )
         fingerprint = digest([catalog, selected, informational, skill_policy])
         selected = project_facts(selected, skill_policy)
         informational = project_facts(informational, skill_policy)

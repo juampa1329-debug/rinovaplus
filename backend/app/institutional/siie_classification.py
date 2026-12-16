@@ -33,7 +33,7 @@ def mark(c, settings, contact, registered, event_id):
             "contact_id": contact,
             "phone_hash": phone_hash(settings, person["Phone"]) if person else "",
         },
-        {**(old["private"] if old else {}), "event_id": event_id},
+        {**(old["private"] if old else {}), **({"event_id": event_id} if event_id else {})},
         old,
     )
 

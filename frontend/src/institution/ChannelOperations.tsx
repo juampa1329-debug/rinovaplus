@@ -613,7 +613,7 @@ export function ChannelOperations({
       {session.actions.includes("settings.ai.write") && (
         <CommentAiPricing identity={account.id} />
       )}
-      <ChannelHistory identity={account.id} />
+      <ChannelHistory identity={account.id} channel={account.channel} />
       <Button
         variant="quiet"
         disabled={!writable || task.busy}
@@ -926,7 +926,60 @@ function CommentAiPricing({ identity }: { identity: string }) {
   );
 }
 
-function ChannelHistory({ identity }: { identity: string }) {
+type FailedChatPage = {
+  items: {
+    conversation_id: string;
+    name: string;
+    code: string | null;
+    created_at: string;
+    last_incoming_at: string | null;
+  }[];
+  next_cursor: string | null;
+};
+
+function FailedChats({ identity }: { identity: string }) {
+  const { call } = useInstitution();
+  const task = useTask();
+  const [page, setPage] = useState<FailedChatPage | null>(null);
+  const load = (cursor?: string) => void task.run(async () => {
+    const query = cursor ? `?${new URLSearchParams({ cursor })}` : "";
+    const result = await call<FailedChatPage>(`channels/${identity}/failed-chats${query}`);
+    setPage((previous) => ({
+      ...result,
+      items: cursor && previous
+        ? [...previous.items, ...result.items.filter((item) =>
+            !previous.items.some((old) => old.conversation_id === item.conversation_id))]
+        : result.items,
+    }));
+  }, "");
+  return (
+    <section aria-label="Chats con fallos de envío">
+      <Button variant="secondary" disabled={task.busy} onClick={() => load()}>
+        {page ? "Actualizar fallos anteriores" : "Consultar fallos anteriores"}
+      </Button>
+      {task.notices}
+      {page && <>
+        <p>Último fallo registrado por chat abierto, ordenado del más antiguo al más reciente. Revisa el hilo y sus recibos antes de responder.</p>
+        {page.items.length === 0 && <p>Sin fallos de envío en chats abiertos.</p>}
+        <ul>
+          {page.items.map((item) => (
+            <li key={item.conversation_id}>
+              <a href={`#/inbox/${item.conversation_id}`}>{item.name}</a>
+              {" · "}Fallo del {new Date(item.created_at).toLocaleString("es-CO")}
+              {item.code ? ` · ${item.code}` : ""}
+              {item.last_incoming_at &&
+                ` · Último mensaje del contacto ${new Date(item.last_incoming_at).toLocaleString("es-CO")}`}
+            </li>
+          ))}
+        </ul>
+        {page.next_cursor && <Button variant="secondary" disabled={task.busy}
+          onClick={() => load(page.next_cursor ?? undefined)}>Ver más chats con fallos</Button>}
+      </>}
+    </section>
+  );
+}
+
+function ChannelHistory({ identity, channel }: { identity: string; channel: string }) {
   const data = useResource<{
       oauth?: (OAuthStatus & { started_at: string }) | null;
       queue: {
@@ -990,6 +1043,8 @@ function ChannelHistory({ identity }: { identity: string }) {
       <Button variant="secondary" onClick={() => void data.reload()}>
         Actualizar actividad
       </Button>
+      {channel === "whatsapp" && session.actions.includes("inbox.read") &&
+        <FailedChats key={identity} identity={identity} />}
       {data.error && <Notice error>{data.error}</Notice>}
       {data.value && (
         <>

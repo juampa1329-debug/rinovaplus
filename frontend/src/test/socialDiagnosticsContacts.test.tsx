@@ -46,3 +46,24 @@ it("explains a cancelled response without retrying or sending it", () => {
   expect(report.mock.calls[0][0].code).toBe("gemini_reply_context_changed");
   expect(report).toHaveBeenCalledTimes(1);
 });
+
+it("distinguishes the WhatsApp recipient receipt from the phone's chat history", () => {
+  const { rerender } = render(<MessageDelivery state="delivered" whatsapp />);
+  expect(screen.getByText("Entregado al contacto")).toHaveAttribute(
+    "title",
+    expect.stringContaining("sincronización con el teléfono de la línea"),
+  );
+  rerender(
+    <MessageDelivery
+      state="read"
+      whatsapp
+      readReceiptAt="2026-12-10T19:04:20Z"
+    />,
+  );
+  expect(screen.getByText("Leído por el contacto")).toHaveAttribute(
+    "title",
+    expect.stringContaining("Recibo de lectura del proveedor registrado"),
+  );
+  rerender(<MessageDelivery state="delivered" />);
+  expect(screen.getByText("Entregado")).not.toHaveAttribute("title");
+});

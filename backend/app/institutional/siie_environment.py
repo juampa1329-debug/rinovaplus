@@ -3,11 +3,30 @@
 import hashlib
 import os
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit
 
 from fastapi import HTTPException
 from app.institutional.program_commercial import approved_url
+
+
+TEST_ORIGIN = "https://siieplus.online/SIIEWebPlusTest/"
+_chat_test = ContextVar("siie_preicfes_chat_test", default=False)
+
+
+@contextmanager
+def chat_test(enabled):
+    token = _chat_test.set(bool(enabled))
+    try:
+        yield
+    finally:
+        _chat_test.reset(token)
+
+
+def chat_test_active():
+    return _chat_test.get()
 
 
 @dataclass(frozen=True)
@@ -29,6 +48,12 @@ class Environment:
 
 
 def current():
+    if chat_test_active():
+        return Environment(TEST_ORIGIN)
+    return primary()
+
+
+def primary():
     value = os.getenv("SIIE_BASE_URL", "").strip()
     hosts = {v.strip().lower() for v in os.getenv("SIIE_API_HOSTS", "siieplus.online").split(",") if v.strip()}
     try:

@@ -85,10 +85,21 @@ def available(settings, integration, channel="whatsapp"):
     )
 
 
-def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None):
+def schedule(c, settings, item, linked, message, *, operation_id=None, input_kind=None, finance_notice=None, test_command=None):
     if not available(settings, item["IntegrationId"], item["Channel"]):
         return
-    if input_kind is None:
+    from app.institutional import siie_chat_test
+
+    route = {
+        "conversation": uid(str(linked["ConversationId"])),
+        "identity": uid(str(linked["IdentityId"])),
+        "integration": uid(str(item["IntegrationId"])),
+        "channel": item["Channel"],
+    }
+    pilot, test_generation, blocked = siie_chat_test.route(route, c, settings)
+    if blocked:
+        return
+    if input_kind is None and not pilot and not test_command:
         from app.institutional.siie_onboarding import capture
         if capture(c, settings, item, linked, message):
             return
@@ -119,17 +130,39 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         operation_id,
     ).fetchone():
         return
+    test_notice = None
+    if test_command and (item.get("RequestedStatus"), item.get("VerifiedStatus")) == ("connected", "verified"):
+        test_notice = siie_chat_test.receive_command(c, settings, route, *test_command, message)
+        if test_notice:
+            pilot, test_generation, blocked = siie_chat_test.route(route, c, settings)
+            if blocked:
+                return
+    finance_wait = 0
+    if item["Channel"] == "whatsapp" and input_kind is None and not pilot and not test_notice:
+        from app.institutional.siie_agent import explicit_mode, granted_flows, next_voucher_request, option_mode, pdf_request
+
+        incoming = one(c, "SELECT Body FROM crm.Message WHERE MessageId=? AND ConversationId=?",
+                       message, linked["ConversationId"])
+        body = incoming["Body"] if incoming else ""
+        if ((option_mode(body) or any(explicit_mode(body, mode) for mode in ("CONTADO", "FINANCIADO"))
+             or pdf_request(body) or next_voucher_request(body))
+                and granted_flows(c, settings, str(linked["ConversationId"]))):
+            finance_wait = 50
     data = {
         "conversation": uid(str(linked["ConversationId"])),
         "identity": uid(str(linked["IdentityId"])),
         "incoming": message,
         "epoch": control["Epoch"],
         "channel": item["Channel"],
+        **({"siie_chat_test": pilot["tag"]} if pilot else {}),
+        **({"siie_chat_test_generation": test_generation} if test_generation else {}),
+        **({"siie_chat_test_notice": test_notice} if test_notice else {}),
         **(
             {"input_kind": input_kind}
-            if input_kind in {"unsupported", "whatsapp_contact_form"}
+            if input_kind in {"unsupported", "whatsapp_contact_form", "whatsapp_document", "siie_verified_document", "siie_resume_choice", "siie_commercial_resume"}
             else {}
         ),
+        **({"finance_resume_notice": finance_notice} if finance_notice else {}),
     }
     digest = bound_hash(settings, data, ACTION)
     # A guarded context replan is a new generation of the same authenticated
@@ -146,8 +179,8 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
     c.execute(
         "INSERT crm_channels2.ProviderOperation(InstitutionId,OperationId,"
         "ApplicationId,IntegrationId,"
-        "ActorRef,Action,RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt) "
-        "VALUES(?,?,?,?,?,?,?,?,'pending',?,SYSUTCDATETIME())",
+        "ActorRef,Action,RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt,LeaseUntil) "
+        "VALUES(?,?,?,?,?,?,?,?,'pending',?,SYSUTCDATETIME(),CASE WHEN ?>0 THEN DATEADD(second,?,SYSUTCDATETIME()) END)",
         inst,
         operation_id,
         item["ApplicationId"],
@@ -157,6 +190,8 @@ def schedule(c, settings, item, linked, message, *, operation_id=None, input_kin
         digest,
         effect_key,
         json.dumps(data),
+        finance_wait,
+        finance_wait,
     )
 
 
@@ -179,6 +214,9 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         raise HTTPException(409, "gemini_whatsapp_disabled")
     item = account(c, settings, uid(str(integration)))
     data["integration"] = uid(str(integration))
+    from app.institutional import siie_chat_test
+
+    siie_chat_test.require(data, c, settings)
     if (item["Channel"], item["RequestedStatus"], item["VerifiedStatus"]) != (
         channel,
         "connected",
@@ -190,6 +228,8 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         [reply] if reply else []
     )
     reply_ids += [identity for attempt in data.get("cancelled_generations", []) for identity in attempt.get("reply_ids", [])]
+    if data.get("input_kind") in {"siie_resume_choice", "siie_commercial_resume", "siie_verified_document"} and data.get("finance_resume_notice"):
+        reply_ids.append(data["finance_resume_notice"])
     if handoff_notice:
         reply_ids = [handoff_notice]
     context = one(
@@ -418,7 +458,10 @@ def _dispatch_authorized(c, settings, job, payload):
                           json.dumps(data), institution(settings), payload["automationId"])
             raise HTTPException(409, "gemini_reply_context_changed")
     if data.get("siie_document"):
-        from app.institutional.siie_agent import authorize_dispatch
+        if data["siie_document"].get("commercial"):
+            from app.institutional.siie_commercial_agent import authorize_dispatch
+        else:
+            from app.institutional.siie_agent import authorize_dispatch
         authorize_dispatch(c, settings, data, payload, part)
     else:
         voice_audio.authorize_dispatch(c, settings, data, payload, part)
@@ -434,6 +477,7 @@ def reply_context(c, settings, data, source_value):
 def _reply_context(c, settings, data, source_value):
     from app.institutional.sales_context import configure as configure_sales
     from app.institutional.whatsapp_contact_form import MESSAGE as CONTACT_FORM_MESSAGE
+    from app.institutional.whatsapp_line_fallback import prior_question
 
     configure_sales(c, settings)
     interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], [
@@ -463,6 +507,7 @@ def _reply_context(c, settings, data, source_value):
         reply_turn=reply_turns.snapshot(c, settings, data, source_value),
         accepted_continuation={"ids": data.get("accepted_continuation_ids", []),
                                "integration": data["integration"], "identity": data["identity"]},
+        prior_line_question=prior_question(c, settings, data),
     )
     result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["reply_turn"]])
     from app.institutional.whatsapp_notices import UNAVAILABLE, enrich
@@ -528,9 +573,28 @@ def _reply_context(c, settings, data, source_value):
                 [result["fingerprint"], result["system"], profile.model_dump()]
             )
     from app.institutional import siie_agent
-    from app.institutional.siie_onboarding import hint
+    from app.institutional.siie_onboarding import hint, recent_declarations
     result["siie_request_body"] = interpreted["Body"] if interpreted.get("body_origin") == "automatic_audio_transcription" else source_value["Body"]
+    if data.get("siie_chat_test"):
+        return result
+    if result.get("payment_guidance", {}).get("other_program_voucher"):
+        # A prior PRE-ICFES grant cannot authorize action on another program's request.
+        return result
     result = siie_agent.enrich(hint(c, settings, result, data), siie_agent.snapshot(c, settings, data))
+    if (channel == "whatsapp" and not result.get("siie_tool_context") and not result.get("siie_preparation_pending")
+            and result.get("payment_guidance", {}).get("preicfes_intake", {}).get("document_requested")):
+        from app.institutional.siie_identity import document_declarations, document_input, type_input
+
+        original = source_value["Body"]
+        if document_input(original) or type_input(original):
+            notes = recent_declarations(c, settings, {"conversationId": data["conversation"],
+                "channelAccountId": data["integration"], "identity_id": data["identity"]})
+            if any(data["incoming"] in {number_message, type_message}
+                   for _, number_message, type_message in document_declarations(notes)):
+                result["siie_document_declared"] = True
+                evidence = grounded_replies.digest(True)
+                result["components"]["declaracion_documental_preicfes"] = evidence
+                result["fingerprint"] = grounded_replies.digest([result["fingerprint"], evidence])
     from app.institutional.financial_guidance import unavailable_fallback
     if not result.get("siie_tool_context") and (
         unavailable_fallback({}, result["siie_request_body"])
@@ -644,7 +708,31 @@ class Worker:
                     incoming_external["ExternalId"] if incoming_external else None
                 )
                 grounded = reply_context(c, settings, data, context)
-                reviewed_answer = grounded.get("department_reply") or grounded.get("school_overview")
+                from app.institutional.siie_chat_test import NOTICES as TEST_NOTICES
+
+                reviewed_answer = (TEST_NOTICES.get(data.get("siie_chat_test_notice"))
+                                   or grounded.get("department_reply") or grounded.get("school_overview"))
+                commercial_intent = None
+                if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
+                    from app.institutional.financial_guidance import other_program_voucher_notice, preicfes_intake_notice
+                    from app.institutional import siie_commercial_agent
+
+                    commercial_intent = siie_commercial_agent.request(c, settings, data, context["Body"], grounded)
+                    if data.get("input_kind") == "whatsapp_document" and context["Body"] == "[document]" and not commercial_intent:
+                        reviewed_answer = "Recibí tu archivo. Cuéntame por escrito qué necesitas que revisemos para poder orientarte."
+                    elif data.get("siie_chat_test") and not commercial_intent:
+                        reviewed_answer = ("🧪 SIIE Test. No realices pagos. Dime de qué programa necesitas el volante "
+                                           "y usa el tipo y número de documento de la inscripción de prueba.")
+                    elif commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
+                        reviewed_answer = other_program_voucher_notice()
+                    else:
+                        notice = preicfes_intake_notice(grounded, context["Body"])
+                        if notice:
+                            reviewed_answer = notice["text"]
+                            if notice["review"]:
+                                data["siie_needs_review"] = True
+                if not reviewed_answer:
+                    reviewed_answer = grounded.get("reviewed_price_reply")
                 data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)
@@ -783,8 +871,14 @@ class Worker:
                     before=before_attempt,
                     enabled=delivery_options.get("show_typing", True),
                 )
-            if reviewed_answer:
+            if commercial_intent:
+                generated = siie_commercial_agent.run(settings, data, commercial_intent, before_attempt)
+                result = None
+            elif reviewed_answer:
                 generated = reviewed_answer
+                result = None
+            elif (grounded.get("siie_tool_context", {}).get("document_voucher_continuation")
+                  or data.get("input_kind") == "siie_resume_choice"):
                 result = None
             elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
                 from app.institutional import voice_transcripts
@@ -961,6 +1055,9 @@ class Worker:
         parts = []
         if state == "confirmed" and generated:
             try:
+                price_followup = grounded.get("reviewed_price_followup")
+                if price_followup and not reviewed_answer and action == "ninguna":
+                    generated = generated.rstrip() + "\n\n" + price_followup
                 generated, skipped = reply_turns.continuation_text(
                     generated, grounded.get("reply_turn"), delivery_options, data.get("channel", "whatsapp"))
                 if skipped:
@@ -968,6 +1065,10 @@ class Worker:
             except HTTPException as error:
                 state, code = "failed", error.detail
         if state == "confirmed" and generated:
+            from app.institutional.cbn_profile import with_voucher_invitation
+
+            if not data.get("siie_chat_test") and not data.get("siie_chat_test_notice"):
+                generated = with_voucher_invitation(generated)
             # The grounded text is the sole speech source; no second model invents facts.
             from app.institutional.voice_links import separate as separate_links
             spoken, links = separate_links(generated)
@@ -985,9 +1086,20 @@ class Worker:
             ) if spoken and not (data.get("siie_document") or reviewed_answer) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
                 if data.get("siie_document"):
-                    parts = reply_delivery.plan_document(generated, data.get("siie_document_followups", []),
-                        delivery_options, data.get("channel", "whatsapp"))
+                    parts = reply_delivery.plan_document(
+                        generated,
+                        data.get("siie_document_followups", []),
+                        delivery_options,
+                        data.get("channel", "whatsapp"),
+                        preface=data.get("siie_document_preface", ""),
+                    )
                     generated = "\n\n".join(part["text"] for part in parts)
+                elif data.get("siie_commercial_quote"):
+                    parts = reply_delivery.plan(
+                        generated,
+                        {**delivery_options, "split_responses": True, "human_reply_style_enabled": True},
+                        "whatsapp",
+                    )
                 elif audio:
                     parts = reply_delivery.plan_voice(spoken, links, delivery_options, data.get("channel", "whatsapp"))
                 else:
@@ -1066,6 +1178,7 @@ class Worker:
             if handoff:
                 from app.institutional.channel_outbox import enqueue
                 from app.institutional.email_notifications import queue_handoff_alert
+                from app.institutional.phone_handoff import start_ai_handoff
                 from app.modules.inbox.application.state import change_control
 
                 change_control(c, data["conversation"], "ai", "human")
@@ -1074,6 +1187,7 @@ class Worker:
                     "UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?",
                     data["conversation"],
                 )
+                start_ai_handoff(c, settings, data["conversation"], context["Epoch"] + 1, context["Body"])
                 inst = institution(settings)
                 assigned = one(c, "SELECT UserId FROM crm_workspace.Assignment "
                                "WHERE InstitutionId=? AND ConversationId=?", inst, data["conversation"])
@@ -1162,10 +1276,15 @@ class Worker:
                     data["conversation"],
                 )
                 if data.get("siie_needs_review"):
+                    title = (
+                        "Revisar volante de programa pendiente en SIIE"
+                        if commercial_intent
+                        else "Revisar volante PRE-ICFES pendiente en SIIE"
+                    )
                     c.execute("INSERT crm_workspace.Task(TaskId,InstitutionId,ConversationId,UserId,Title,Status,Priority,DueAt) "
                         "SELECT ?,?,?,NULL,?,'pending','high',SYSUTCDATETIME() "
                         "WHERE NOT EXISTS(SELECT 1 FROM crm_workspace.Task WHERE InstitutionId=? AND TaskId=?)",
-                        handoff_task, institution(settings), data["conversation"], "Revisar volante PRE-ICFES pendiente en SIIE",
+                        handoff_task, institution(settings), data["conversation"], title,
                         institution(settings), handoff_task)
             c.execute(
                 "UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1"

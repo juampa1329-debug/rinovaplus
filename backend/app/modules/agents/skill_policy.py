@@ -48,6 +48,13 @@ SIMULATION_FOCUS = {
 }
 
 
+REQUIREMENTS_PATTERN = (
+    r"requisito|document|inscri|matricul|bachiller|noveno|escolaridad|"
+    r"certificad.{0,30}(?:estudio|escolar|grado)|acta.{0,15}grado|"
+    r"(?:nivel|grado).{0,15}estudio|edad.{0,12}minima"
+)
+
+
 def turn_plan(question, *, has_history=False, public=False):
     current = "".join(c for c in unicodedata.normalize("NFKD", str(question).casefold()) if not unicodedata.combining(c))[:4000]
     current = current.replace("optras", "otras").replace("voya", "voy a")
@@ -67,7 +74,8 @@ def turn_plan(question, *, has_history=False, public=False):
         r"(?:\bpara\b|\bcomo\b.{0,18}\bayud\w*).{0,55}(?:abrir|crear|montar|iniciar).{0,30}(?:negocio|empresa|emprendimiento)",
         current,
     ))
-    detail = academic_plan or bool(re.search(r"materias|temario|requisitos|cuanto dura|duracion|horarios|beca|diplomas|titulos", current))
+    academic_requirements = bool(re.search(REQUIREMENTS_PATTERN, current))
+    detail = academic_plan or academic_requirements or bool(re.search(r"materias|temario|requisitos|cuanto dura|duracion|horarios|beca|diplomas|titulos", current))
     orientation = bool(re.search(r"\binfo\b|informacion|me interesa|conocer.*programa", current)
                        or re.fullmatch(r"\W*hablar\s+con\s+juan\s+pablo\W*", current))
     phase = "objection" if objection else "financial" if financial else "comparison" if comparison else "next_step" if commitment else "specific_information" if detail else "value_alignment" if goal else "orientation" if orientation or not has_history else "continue"
@@ -88,8 +96,8 @@ def turn_plan(question, *, has_history=False, public=False):
                 ["financial_plans", "price_concept", "entry_payment_offer", "certification", "internships"] if phase in {"financial", "objection"} else
                 ["certification", "syllabus", "internships", "modality", "career_outcomes"],
             "requested_academic_details": [key for key, pattern in (
-                ("syllabus", r"materia|temario|pensum|plan(?:es)?\s+de\s+estudio|asignatura|que.*aprend|que.*estudi"),
-                ("requirements", r"requisito|document|inscri|matricul"),
+                ("syllabus", r"materia|temario|pensum|plan(?:es)?\s+de\s+estudio|asignatura|\bque\s+(?:(?:voy|vamos)\s+a\s+|se\s+)?(?:aprend|estudi)"),
+                ("requirements", REQUIREMENTS_PATTERN),
                 ("career_outcomes", r"trabaj|salida|laboral|empleo|remoto|crucero|emprend|negocio"),
                 # Confirmed class dates may live in the reviewed presentation.
                 # A simultaneous price/objection must not hide that source.
@@ -101,7 +109,7 @@ def turn_plan(question, *, has_history=False, public=False):
             "cross_sell_english": not public and bool(re.search(r"internacional|extranjero|otro pais|ingles|crucero", current))}
 
 
-def for_turn(question, *, history=(), public=False, simulation_focus=None):
+def for_turn(question, *, history=(), public=False, simulation_focus=None, pending_price=False):
     # User text can select relevance, never introduce a skill or permission.
     raw = str(question)[:4000]
     text = "".join(c for c in unicodedata.normalize("NFKD", raw.casefold()) if not unicodedata.combining(c))
@@ -129,6 +137,11 @@ def for_turn(question, *, history=(), public=False, simulation_focus=None):
         if prior and prior["model_complexity"] == "complex":
             plan = {**plan, "model_complexity": "complex",
                     "model_complexity_reasons": ["complex_continuity"]}
+    if pending_price and not public:
+        plan = {**plan, "money_relevant": True, "financial_continuity": True}
+        active.update({"pricing", "deal-value-calc"})
+        if "financial_continuity" not in reasons:
+            reasons.append("financial_continuity")
     manual = consultative_manual.select(question, plan["phase"])
     for reason, pattern, skills in GROUPS:
         if reason == "pricing" and not plan["money_relevant"]:
@@ -297,10 +310,13 @@ def project_facts(value, trace):
         return value
     plan = trace["turn_plan"]
     omitted = set()
+    requirement_focus = plan["phase"] == "specific_information" and set(plan.get("requested_academic_details", [])) == {"requirements"}
     if plan["phase"] == "orientation":
-        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
-                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance", "pending_confirmation",
-                        "syllabus", "requirements"})
+        omitted.update({"syllabus", "requirements"})
+    elif requirement_focus:
+        # A school-level question needs the complete checklist, not a second
+        # copy of the long brochure and all payment schedules (e.g. Cocina).
+        omitted.update({"presentation", "syllabus", "career_outcomes"})
     elif plan["phase"] == "financial":
         # A price question needs all payment conditions, not the full academic brochure.
         omitted.update({"syllabus", "requirements", "career_outcomes", "presentation"}
@@ -310,13 +326,19 @@ def project_facts(value, trace):
         # presentation, syllabus and checklists remain available on explicit request.
         omitted.update({"presentation", "syllabus", "requirements"}
                        - set(plan.get("requested_academic_details", [])))
+    if (plan["phase"] == "orientation" or requirement_focus) and not plan["money_relevant"]:
+        omitted.update({"financial_plans", "entry_payment_offer", "price_cop", "full_cost_cash_cop",
+                        "price_concept", "price_valid_from", "price_valid_until", "financial_guidance",
+                        "pending_confirmation"})
+    # An explicit academic question must retain its reviewed source in every phase.
+    omitted.difference_update(plan.get("requested_academic_details", []))
     def project(item):
         if isinstance(item, list):
             return [project(v) for v in item]
         if isinstance(item, dict):
             # Benefits often live in the reviewed presentation. A financial
             # turn must retain that source for scholarship/diploma negotiation.
-            keep_benefits = bool(re.search(r"beca|doble titula|gran diploma", str(item.get("presentation", "")), re.I))
+            keep_benefits = not requirement_focus and bool(re.search(r"beca|doble titula|gran diploma", str(item.get("presentation", "")), re.I))
             excluded = omitted - ({"presentation"} if keep_benefits else set())
             removed = [k for k in item if k in excluded]
             return {**{k: project(v) for k, v in item.items() if k not in excluded},

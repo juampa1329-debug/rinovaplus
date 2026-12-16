@@ -18,6 +18,74 @@ def test_generic_first_step_in_campaign_is_not_a_preschool_program_reference():
     assert matches(programs, {}, "Quiero preescolar") == programs
 
 
+def test_a_later_shift_choice_focuses_the_latest_program():
+    from app.institutional.sales_context import interest
+
+    programs = [
+        {"program_id": 17, "name": "Repostería y Pastelería", "schedule": "Diurna"},
+        {"program_id": 11, "name": "Cocina Nacional e Internacional", "schedule": "Diurna"},
+        {"program_id": 15, "name": "Cocina Nacional e Internacional", "schedule": "Nocturna"},
+    ]
+    messages = [
+        ("incoming", "Hola, quiero información sobre Repostería y Pastelería"),
+        ("incoming", "Quiero información sobre gastronomía nacional e internacional"),
+        ("outgoing", "¿Prefieres la jornada diurna o nocturna?"),
+        ("incoming", "Nocturna"),
+        ("outgoing", "¿Te gustaría conocer las opciones de pago y financiación vigentes?"),
+        ("incoming", "Sí"),
+    ]
+    history = [
+        {"Direction": direction, "Body": body, "Sequence": n, "MessageId": str(n)}
+        for n, (direction, body) in enumerate(messages, 1)
+    ]
+    result = interest(programs, {}, history)
+    assert result["program_id"] == 15
+    assert [p["program_id"] for p in result["candidates"]] == [15]
+    assert result["academic_confirmation"] is False
+
+
+def test_price_reply_uses_same_shift_amounts_only_after_comparing_current_fiches():
+    from app.institutional.program_commercial import agent_facts, reviewed_price_reply
+
+    programs = [
+        {"program_id": 11, "name": "Cocina Nacional e Internacional", "schedule": "Diurna"},
+        {"program_id": 15, "name": "Cocina Nacional e Internacional", "schedule": "Nocturna"},
+    ]
+    daytime = {
+        "price_cop": 4796000,
+        "price_concept": "Primer semestre",
+        "price_valid_until": "2099-12-17",
+        "financial_plans": [{
+            "external_id": "day-plan", "initial_payment_cop": 1300000,
+            "total_cost_cop": 5200000, "initial_payment_due_date": "2099-12-17",
+            "installments": [
+                {"number": n, "amount_cop": 1300000, "due_date": f"2100-0{n+2}-08"}
+                for n in (1, 2, 3)
+            ],
+        }],
+    }
+    night = {**daytime, "financial_plans": [
+        {**daytime["financial_plans"][0], "external_id": "same-night-plan"}
+    ]}
+    selected = {**programs[1], "commercial": agent_facts(night)}
+    agent_catalog.mark_shared_shift_tariffs(programs, {11: daytime, 15: night}, [selected])
+    material = {"selected": selected}
+    prior = [{"direction": "outgoing",
+              "text": "¿Te gustaría conocer las opciones de pago y financiación vigentes?"}]
+    answer = reviewed_price_reply("Sii", prior, material)
+    assert "$4.796.000" in answer and "$5.200.000" in answer
+    assert "iguales en jornada diurna y nocturna" in answer
+    assert reviewed_price_reply("Quiero mi volante de Cocina", prior, material) is None
+    assert reviewed_price_reply("¿Cuánto cuesta el uniforme?", prior, material) is None
+    changed = {**night, "price_cop": 4900000}
+    other = {**programs[1], "commercial": agent_facts(changed)}
+    agent_catalog.mark_shared_shift_tariffs(programs, {11: daytime, 15: changed}, [other])
+    assert "shared_day_night_tariff" not in other
+    combined = {**programs[0], "schedule": "DIURNA Y NOCTURNA · Presencial"}
+    agent_catalog.mark_shared_shift_tariffs([combined], {11: daytime}, [combined])
+    assert combined["shared_day_night_tariff"] is True
+
+
 @pytest.mark.parametrize("customer,reset,expected", [
     ("cual es el valor", 0, 1),
     ("YA TERMINE", 0, 1),
@@ -135,6 +203,43 @@ def test_accepting_assistant_payment_offer_keeps_prices(answer, expected):
     assert for_turn(answer, history=history, public=True)["turn_plan"]["money_relevant"] is False
 
 
+@pytest.mark.parametrize("second,expected", [
+    ("¿Y en horarios de la tarde?", True),
+    ("¿Cuáles son los requisitos?", True),
+    ("No quiero saber los precios, sólo quiero conocer los horarios.", False),
+])
+def test_payment_acceptance_and_followup_stay_in_the_same_reply(monkeypatch, second, expected):
+    history = [
+        {"MessageId": "last", "Direction": "incoming", "Body": second},
+        {"MessageId": "first", "Direction": "incoming", "Body": "Sii"},
+        {"MessageId": "offer", "Direction": "outgoing",
+         "Body": "¿Te gustaría conocer las opciones de pago y financiación para el primer semestre?"},
+    ]
+    material = {"selected": {
+        "name": "Turismo", "schedule": "Diurna",
+        "commercial": {"price_concept": "Primer semestre", "price_cop": 1860000,
+                       "financial_plans": [{"initial_payment_cop": 490000, "total_cost_cop": 1960000,
+                                            "installments": [{"amount_cop": 490000}],
+                                            "conditions": "Fechas sujetas a cambio. Fuente: anotación interna."}]},
+    }}
+    monkeypatch.setattr(replies, "rows", lambda *_: history)
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "search", lambda *_: [])
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=lambda *_: {"material": material}))
+    value = replies.context(SimpleNamespace(), SimpleNamespace(), second, conversation="thread", sequence=3,
+                            reply_turn={"pending": ["Sii", second], "incoming_ids": ["first", "last"]})
+    assert json.loads(value["query"])["mensajes_pendientes"] == ["Sii", second]
+    assert "reviewed_price_reply" not in value
+    assert bool(value.get("reviewed_price_followup")) is expected
+    if expected:
+        assert value["skill_policy"]["turn_plan"]["money_relevant"]
+        assert "$1.860.000" in value["reviewed_price_followup"]
+        assert "$490.000" in value["reviewed_price_followup"]
+        assert "anotación interna" not in value["reviewed_price_followup"]
+        assert "responde las demás preguntas" in value["system"]
+
+
 def test_payment_rules_reach_general_and_specialists_without_inventing_bank_details():
     from app.institutional.cbn_profile import PAYMENT_POLICY, facts_for
     from app.modules.agents.conversation_style import instructions
@@ -142,6 +247,74 @@ def test_payment_rules_reach_general_and_specialists_without_inventing_bank_deta
     assert PAYMENT_POLICY in instructions() and PAYMENT_POLICY in INSTITUTIONAL_SAFETY
     assert any(v["topic"] == "pagos_y_tarifas_por_semestre" for v in facts_for("Addi"))
     assert "no multipliques" in PAYMENT_POLICY and "PRE-ICFES" in PAYMENT_POLICY
+
+
+@pytest.mark.parametrize("tourism_available", [True, False])
+def test_comparison_combines_exact_program_facts_and_available_specialist_sources(monkeypatch, tourism_available):
+    from app.institutional import sales_context, masterclass_interests, broadcast_conversation, sales_referrals, conversation_scope
+    from app.institutional import institution_contacts, sales_contact
+    from app.modules.ai.infrastructure.providers import AiError
+
+    programs = [{"program_id": 7, "name": "Inglés", "schedule": "Diurna"},
+                {"program_id": 8, "name": "Turismo", "schedule": "Diurna"}]
+    question = "¿Cuánto cuestan Inglés y Turismo?"
+    messages = [{"Direction": "incoming", "Body": question, "Sequence": 4, "MessageId": "query"}]
+    monkeypatch.setattr(sales_context, "catalog_data", lambda *_: (programs, {}))
+    monkeypatch.setattr(sales_context, "history", lambda *_: messages)
+    monkeypatch.setattr(masterclass_interests, "orientation", lambda *_: None)
+    monkeypatch.setattr(broadcast_conversation, "origin", lambda *_: None)
+    monkeypatch.setattr(sales_referrals, "origin", lambda *_: None)
+    monkeypatch.setattr(institution_contacts, "directory", lambda *_: {"items": []})
+    monkeypatch.setattr(sales_contact, "personalization", lambda *_: None)
+    monkeypatch.setattr(conversation_scope, "configure", lambda c, _: setattr(c, "context_cutoff", lambda _: 0))
+
+    def resolver(agents, stages, assignment, scope, channel):
+        assert assignment["mode"] == "automatic" and channel == "whatsapp"
+        pid = scope["program_id"] if scope else None
+        if pid == 8 and not tourism_available:
+            raise AiError("agents_parent_or_agent_unavailable", 409)
+        return {
+            "agent_id": pid or "guide", "binding": str(pid),
+            "configuration": {"document_ids": [pid] if pid else [],
+                              "capabilities": ["program.read", "sources.read"],
+                              "memories": ["knowledge"]},
+        }
+
+    monkeypatch.setattr(sales_context, "resolve", resolver)
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    monkeypatch.setattr(replies, "rows", lambda *_: messages)
+    seen = []
+
+    def search(cursor, settings, query, scope, stage, allowed):
+        seen.append((scope, allowed))
+        return [{"id": f"source-{scope}", "title": f"Ficha {scope}"}] if allowed else []
+
+    prices = {7: 1_250_000, 8: 1_450_000}
+
+    def retrieve(cursor, query, program, *, queried_program_ids):
+        assert program is None
+        assert queried_program_ids == (7, 8)
+        return {"material": {"queried_programs": [
+            {**p, "commercial": {"price_cop": prices[p["program_id"]]}} for p in programs
+        ]}}
+
+    monkeypatch.setattr(replies, "search", search)
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=retrieve))
+    c = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchval=lambda: 4))
+    settings = SimpleNamespace()
+    sales_context.configure(c, settings)
+    guide = {"level": "guide", "state": "active", "enabled": True, "configuration": {"sales_routing_enabled": True}}
+    selected = c.agent_commercial_resolution({"guide": guide}, {}, {"mode": "automatic"}, "whatsapp", "own")
+    assert selected["agent_id"] == "guide" and not selected["commercial_interest"]["academic_confirmation"]
+
+    reply = replies.context(c, settings, question, conversation="own", selection=selected)
+    payload = json.loads(reply["query"])
+    assert {p["program_id"]: p["commercial"]["price_cop"] for p in payload["catalogo"]["queried_programs"]} == prices
+    assert seen == [(None, []), (7, [7]), (8, [8] if tourism_available else [])]
+    assert [(v["program_id"], v["agent_id"]) for v in payload["fuentes_revisadas"]] == (
+        [(7, 7), (8, 8)] if tourism_available else [(7, 7)]
+    )
 
 
 def test_owner_schedule_and_internships_supersede_old_counts_without_changing_english_or_pre():

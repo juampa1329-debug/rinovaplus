@@ -105,3 +105,22 @@ def test_provider_retry_after_is_respected_instead_of_polling_too_early(monkeypa
     record["language_execution"]["attempts"][-1]["retry_after_seconds"] = 3600
     assert r.defer(c, None, str(uuid4()), "integration", record, lease="lease")
     assert c.statements[0][1][1] == 3600
+
+
+def test_rejected_transcription_retries_only_before_any_reply_or_financial_effect(monkeypatch):
+    import json
+
+    c = setup(monkeypatch)
+    record = data()
+    record["interpreting_audio"] = True
+    record["transcription_execution"] = record.pop("language_execution")
+    incompatible = {"state": "failed", "role": "fallback", "code": "language_backup_model_unavailable"}
+    record["transcription_execution"]["attempts"].append(incompatible)
+    assert r.defer(c, None, str(uuid4()), "integration", record, lease="lease")
+    scheduled = json.loads(c.statements[0][1][0])
+    assert scheduled["language_retry_history"] == [record["transcription_execution"]]
+    assert "transcription_execution" not in scheduled
+    assert not r.eligible({**record, "response_parts": [{"id": "existing"}]})
+    assert not r.eligible({**record, "transcription_execution": {"attempts": [incompatible]}})
+    record["transcription_execution"]["attempts"].append({"state": "uncertain"})
+    assert not r.eligible(record)

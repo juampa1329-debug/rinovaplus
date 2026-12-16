@@ -275,11 +275,13 @@ export function MessageDelivery({
   reason,
   readReceiptAt,
   unsentDraft,
+  whatsapp,
 }: {
   state: string;
   reason?: string;
   readReceiptAt?: string | null;
   unsentDraft?: boolean;
+  whatsapp?: boolean;
 }) {
   const report = useContext(ErrorFeedbackContext);
   if (state === "queued" && reason === "outbound_storage_wait") {
@@ -341,13 +343,27 @@ export function MessageDelivery({
       </button>
     );
   }
-  const [text, icon] = Object.hasOwn(statuses, state)
+  const [label, icon] = Object.hasOwn(statuses, state)
     ? statuses[state]
     : ["Pendiente de confirmar"];
-  const detail =
+  const whatsappReceipt = whatsapp && (state === "delivered" || state === "read");
+  const text = whatsappReceipt
+    ? state === "read"
+      ? "Leído por el contacto"
+      : "Entregado al contacto"
+    : label;
+  const readDate =
     state === "read" && readReceiptAt
       ? `Recibo de lectura del proveedor registrado ${new Date(readReceiptAt).toLocaleString("es-CO")}`
-      : undefined;
+      : "";
+  const detail = whatsappReceipt
+    ? [
+        readDate,
+        "Estado informado por WhatsApp para el destinatario. La sincronización con el teléfono de la línea se gestiona por separado.",
+      ]
+        .filter(Boolean)
+        .join(". ")
+    : readDate || undefined;
   return (
     <small className="inbox-delivery" data-state={state} title={detail}>
       {icon && <Icon name={icon} />}

@@ -18,7 +18,8 @@ trace = ContextVar("siie_preicfes_trace", default=None)
 
 KINDS = frozenset({
     "registration", "binding", "plans", "assign", "order", "operation", "pdf",
-    "payment", "existing_order", "reconcile", "review_order", "prepare", "webhook", "agent",
+    "payment", "existing_order", "pending_order", "assignment_state", "document_lookup",
+    "reconcile", "review_order", "prepare", "webhook", "agent",
 })
 STAGES = frozenset({
     "service_started", "service_failed", "service_completed", "intent_saved",
@@ -51,6 +52,10 @@ CODES = frozenset({
     "siie_finance_route_not_found", "siie_finance_sender_changed",
     "siie_finance_unavailable", "siie_finance_verified_sender_required",
     "siie_finance_payment_confirmation_required",
+    "siie_finance_assignment_changed", "siie_finance_installment_settled",
+    "siie_finance_plan_settled", "siie_finance_partial_receipt_requires_review",
+    "siie_finance_accounting_review_required", "siie_finance_order_cancelled",
+    "siie_document_type_unavailable", "siie_document_lookup_not_found", "siie_document_lookup_review",
     "context_mismatch", "hash_mismatch", "hex64_required", "literal_mismatch",
     "object_required", "positive_integer_required", "size_out_of_range",
     "true_required", "invalid_amount", "invalid_pdf_descriptor", "invalid_envelope",
@@ -79,6 +84,7 @@ PROVIDER_CODES = frozenset({
     "recipient_binding_required", "recipient_binding_revoked", "recipient_review_required",
     "reference_schema_limit", "registration_event_mismatch", "registration_not_found",
     "replacement_requires_review", "requires_configuration", "unsupported_media_type",
+    "plan_settled", "identity_document_mismatch", "registration_ambiguous",
 })
 FIELDS = frozenset({
     "status", "schemaVersion", "data", "data.amountCop", "data.assignmentId",

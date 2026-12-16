@@ -87,6 +87,53 @@ def test_single_owner_uses_confirmed_context(hierarchy, context, expected):
     )
 
 
+def test_live_reply_omits_unapproved_sources_without_blocking_the_agent(monkeypatch, hierarchy):
+    agents, stages = hierarchy
+    expired, out_of_scope, stale, missing, approved = (str(uuid4()) for _ in range(5))
+    guide, specialist = agents["guide"], agents["program-a"]
+    guide["configuration"]["document_ids"] = [expired, out_of_scope, stale, missing]
+    specialist["configuration"]["document_ids"] = [approved]
+    current_source = {
+        "state": "published", "owner": "fixture", "valid_until": "2099-01-01",
+        "revision": 2, "approved_document_revision": 2, "program_id": 7, "stage_id": None,
+    }
+    monkeypatch.setattr(service, "source_rows", lambda _: [
+        {**current_source, "id": approved},
+        {**current_source, "id": expired, "valid_until": "2000-01-01"},
+        {**current_source, "id": out_of_scope, "program_id": 9},
+        {**current_source, "id": stale, "approved_document_revision": 1},
+    ])
+    monkeypatch.setattr(service, "load", lambda _: (agents, stages))
+    monkeypatch.setattr(service, "check_program", lambda *_: None)
+    cursor = SimpleNamespace(
+        execute=lambda sql, *_: SimpleNamespace(
+            fetchone=lambda: ("ai", "open") if "ControlMode" in sql else None,
+        ),
+        agent_commercial_resolution=lambda a, s, assignment, channel, _: resolve(
+            a, s, assignment, {"program_id": 7}, channel,
+        ),
+    )
+
+    assert service.preflight(cursor, specialist, agents, stages)["checks"] == [
+        "agents_source_not_approved_for_scope",
+    ]
+    original = resolve(agents, stages, {"mode": "automatic"}, {"program_id": 7}, "whatsapp")
+    selection = service.resolve_conversation(cursor, "fixture-chat", "whatsapp")
+    assert selection["agent_id"] == specialist["id"]
+    assert selection["configuration"]["document_ids"] == [approved]
+    assert selection["binding"] != original["binding"]
+    assert guide["configuration"]["document_ids"] == [expired, out_of_scope, stale, missing]
+
+    from app.modules.agents import runtime
+    historical = {**specialist, "configuration": {
+        **specialist["configuration"], "document_ids": [expired, approved],
+    }}
+    selection["configuration"].update(ab_enabled=True, ab_compare_version=1)
+    monkeypatch.setattr(runtime, "historical_profile", lambda *_: historical)
+    compared = runtime.experiment(cursor, selection, agents, "fixture-chat", explicit_variant="comparison")
+    assert compared["configuration"]["document_ids"] == [approved]
+
+
 @pytest.mark.parametrize(
     "change,code",
     [
