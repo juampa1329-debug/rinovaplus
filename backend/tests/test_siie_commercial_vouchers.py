@@ -844,6 +844,76 @@ def test_ordinary_cash_choice_preserves_the_siie_id_without_inventing_a_schedule
     assert agent.quote_selection(None, None, {}, "De contado")["choice"]["plan"] == payable
 
 
+@pytest.mark.parametrize("case", ["accepted", "rejected_concept", "production", "changed_date"])
+def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow, monkeypatch, case):
+    client, calls, routes = source
+    if case == "production":
+        monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWEBPLUS/")
+        client = CommercialClient(siie_environment.current(), transport=client.transport)
+    registration = {**ENGLISH, "idOferta": 1191}
+    raw = {
+        "idPlan": "749", "nombrePlan": "Plan B1: G-2 FS 2026", "valorOrdinario": 1374500,
+        "cronograma": [
+            {"concepto": "ABONO INICIAL", "valor": 688000,
+             "fechaPago": "2026-12-18T00:00:00" if case == "changed_date" else "2026-12-17T00:00:00"},
+            {"concepto": "1/3 CUOTA", "valor": 253000, "fechaPago": "2027-03-08T00:00:00"},
+            {"concepto": "2/3 CUOTA", "valor": 253000, "fechaPago": "2027-04-12T00:00:00"},
+            {"concepto": "3/3 CUOTA", "valor": 253000, "fechaPago": "2027-05-11T00:00:00"},
+        ],
+    }
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {
+        "idProgramaOfrecido": "1191", "idPeriodo": "129", "planes": [raw],
+    })
+    options, unresolved = agent.quote_options(client, [(registration, "Aduanas")], [])
+    assert unresolved == []
+    assert options[0]["plan"] == plan(raw)
+    if case in {"production", "changed_date"}:
+        assert options[1]["cash_request"] == {"idPlan": 749, "amount_cop": 1374500}
+        assert len(calls) == 1 and calls[0][0] == "GET"
+        return
+
+    detail = {"concepto": "PAGO DE MATRÍCULA", "fechaPago": "2026-12-17", "valor": 1374500}
+    assert options[1]["plan"]["detalles"] == [detail]
+    assert "17 de diciembre de 2026" in agent.quote_message(options, unresolved)
+    # A quote delivered before this change can still be answered by modality.
+    previous_cash_choice = {
+        "registration": registration, "label": "Aduanas",
+        "cash_request": {"idPlan": 749, "amount_cop": 1374500},
+    }
+    monkeypatch.setattr(agent, "accepted_quote",
+                        lambda *args: [options[0], previous_cash_choice] if args[-1] is None else previous_cash_choice)
+    intent = agent.quote_selection(None, None, {}, "De contado")
+    routes["Commercial/AsignarPlan.aspx"] = lambda sent: (
+        (422, {"code": "invalid_concept"}) if case == "rejected_concept"
+        else (201, {"planes": [{**sent["plan"], "idPlanEstudiante": 901}]})
+    )
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
+        "idVolante": 1911, "idDetallePlanEst": 211, "pdfUrl": "Commercial/VolantePdf.aspx",
+        "valor": 1374500, "moneda": "COP",
+    })
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+    monkeypatch.setattr(agent, "CommercialClient", lambda _: client)
+    monkeypatch.setattr(agent, "actor", lambda *_: None)
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
+                        lambda *args, **kwargs: {"media_id": "verified"})
+    data = {"incoming": "cash-request"}
+    agent.run(None, data, intent, lambda: None)
+    assignment = next(body for _, path, body in calls if path == "Commercial/AsignarPlan.aspx")
+    assert assignment == {
+        "idEstudiante": registration["idEstudiante"], "idProgramaOfrecido": 1191,
+        "plan": {"idPlan": 749, "detalles": [detail]},
+    }
+    last_route = calls[-1][1]
+    if case == "accepted":
+        assert last_route == "Commercial/VolantePdf.aspx"
+        assert data["siie_document"]["media_id"] == "verified"
+    else:
+        assert last_route == "Commercial/AsignarPlan.aspx"
+        assert "siie_document" not in data
+        agent.run(None, data, intent, lambda: None)
+        assert sum(path == "Commercial/AsignarPlan.aspx" for _, path, _ in calls) == 1
+
+
 @pytest.mark.parametrize("provider", ["financed_only", "cash_confirmed", "wrong_voucher_amount"])
 def test_cash_selection_checks_siie_then_assigns_only_the_exact_confirmation(source, flow, monkeypatch, provider):
     client, calls, routes = source

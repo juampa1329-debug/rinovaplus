@@ -50,3 +50,9 @@ Envía **Salir de modo Test** o **Test finalizado** para volver a Producción. L
 2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test.
 3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y el recibo de entrega. Si el volante ya existe, comprueba que se recupere la misma orden.
 4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera de la automatización mientras quede configurada. Los trabajos que nacieron en Test conservan su entorno y se bloquean si cambia el permiso.
+
+## Contado de Aduanas en Test
+
+Para Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Envía el mismo `idPlan` con un solo detalle, `PAGO DE MATRÍCULA`, para comprobar que SIIE admite ese concepto. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo.
+
+Las pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el importe y la detención ante un rechazo del concepto. La emisión real de esta variante depende de que SIIE confirme el detalle en una inscripción ficticia de la oferta 1191 sin plan asignado. En Producción la opción de contado conserva el importe del catálogo y espera un cronograma de pago único de SIIE.

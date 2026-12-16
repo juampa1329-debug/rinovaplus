@@ -206,6 +206,9 @@ class CommercialClient:
         }
         if len(options) != len(schedules):
             invalid()
+        if self.environment.base_url == siie_environment.TEST_ORIGIN:
+            if cash := customs_cash_test_option(registration, options):
+                options.append(cash)
         return options
 
     def assign(self, registration, option):
@@ -361,3 +364,26 @@ def plan(item):
     if type(ordinary) is int and 1 <= ordinary <= 2147483647:
         result["valorOrdinario"] = ordinary
     return result
+
+
+def customs_cash_test_option(registration, options):
+    # CBN confirmed this due date. Test the proposed concept with SIIE before
+    # enabling a derived single-payment schedule in production.
+    if (registration["idOferta"], registration["idPeriodo"]) != (1191, 129) or len(options) != 1:
+        return None
+    option = options[0]
+    details = option["detalles"]
+    if option["idPlan"] != 749 or not option.get("valorOrdinario") or len(details) < 2:
+        return None
+    deposits = [row for row in details if row["concepto"].strip().casefold() == "abono inicial"]
+    if len(deposits) != 1 or deposits[0]["fechaPago"] != "2026-12-17":
+        return None
+    return {
+        **option,
+        "nombre": "Contado",
+        "detalles": [{
+            "concepto": "PAGO DE MATRÍCULA",
+            "fechaPago": deposits[0]["fechaPago"],
+            "valor": option["valorOrdinario"],
+        }],
+    }
