@@ -1,7 +1,7 @@
 import json
 from uuid import uuid4
 
-from app.institutional.cbn_profile import PROGRAM_VALUE_POLICY, reviewed_sources
+from app.institutional.cbn_profile import ADMISSIONS_LOCATION, PROGRAM_VALUE_POLICY, SCHOLARSHIP_OFFICE_GUIDANCE, reviewed_sources
 from app.modules.agents.conversation_style import instructions
 from app.modules.ai.application.admissions_prompt import AdmissionsPolicy, assemble_prompt, validate_reply
 
@@ -29,6 +29,20 @@ def test_live_style_and_admissions_share_single_authoritative_value_policy():
     assert "tres meses de prácticas para carreras excepto Cocina" in source["text"]
     assert "faltan costo completo e ingreso" in source["text"]
     assert "no un resultado garantizado" in messages[0]["content"]
+
+
+def test_assigned_scholarship_procedure_uses_the_reviewed_admissions_office():
+    question = "Ya me otorgaron la beca. ¿Dónde hago el trámite?"
+    messages = assemble_prompt(AdmissionsPolicy(), question, {}, [], [])
+    context = json.loads(messages[1]["content"].split("\n", 1)[1])
+    sources = context["institutional_sources_sql_primary_documents_supplemental"]
+    scholarship = next(v for v in sources if "scholarship-office-procedure" in v["provenance"])
+    assert ADMISSIONS_LOCATION in scholarship["text"]
+    assert "debe realizar el trámite presencialmente en la oficina de Admisiones" in instructions()
+    assert not any(v["id"] == scholarship["id"] for v in reviewed_sources([], "¿Cuánto dura Cocina?"))
+    reply = {"answer": SCHOLARSHIP_OFFICE_GUIDANCE, "handoff": False,
+             "references": [scholarship["id"]], "memory": []}
+    validate_reply(json.dumps(reply), sources, [])
 
 
 def test_value_source_is_citable_and_unknown_evidence_is_rejected():

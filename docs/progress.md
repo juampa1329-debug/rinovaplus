@@ -1,3 +1,7 @@
+## Trámite presencial para becas asignadas — 2026-12-16
+
+La política común de los agentes de CBN indica que una persona con beca asignada debe realizar el trámite en Admisiones, en Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta. Las consultas sobre becas incluyen una fuente institucional revisada que también indica el horario vigente. Pasaron 1.170 pruebas focalizadas, incluida la consulta con cita de la oficina, y Ruff. Las ocho pruebas amplias de ayuda de inscripción que superan el presupuesto de contexto también fallan en la revisión anterior.
+
 ## Contactos: eliminación y restauración nativas verificadas — 2026-12-02
 
 a0cbbb5d publicado trabajo/despliegue/mainintacta. Backend ddbtfulfsxsdss5yr583ynt1 Finished/Success274s; frontend4cjoqpykxoros87vbbzuyyjz Finished/Success64s. Una ficha de prueba/una conversación/una identidad: eliminación→contraseña→Inbox0/papelera1; restauración nativa→Humano/cerrado/sinpromociones; segunda revisión/eliminación vuelveapedircontraseña peseaautenticaciónreciente. Estadofinalpapelera/númeroliberado; siguienteentradaauténticaparaotrosIDs aúnpendiente. Doseliminacionesrecuperables/unarestauración,0SIIEcalls/0inscripciones/asignaciones/órdenes/envíos/pagos/Moodle nuevos. RecepciónON/writesOFF/pasarelaOFF/políticageneralOFF/grantprevioOFF. No borrar registrosSIIE ni repetirformulario/orden.551backend/9UI/tipos/lint/build comprobados;sin suiteglobalverde. Informe/evidencia/grafo offlineactualizados;P25=22/32,2/8/P26=0/8sinProducciónconservados. No correos/apagadoshistóricos.

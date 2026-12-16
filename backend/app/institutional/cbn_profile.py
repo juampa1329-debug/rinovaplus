@@ -7,6 +7,10 @@ from app.institutional.financial_guidance import BANK, BANK_LOCATIONS, POLICY as
 REVIEWED = "2026-11-20"
 ADMISSIONS_LOCATION = "Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta"
 ADMISSIONS_SERVICE_HOURS = "de 8:00 a. m. a 6:00 p. m., en jornada continua"
+SCHOLARSHIP_OFFICE_GUIDANCE = (
+    "Si ya tienes una beca asignada, debes hacer el trámite presencialmente en la oficina de Admisiones de CBN, "
+    "ubicada en " + ADMISSIONS_LOCATION + "."
+)
 REGISTRATION_URL = "https://siieplus.online/SIIEWebPlus/inscripciones"
 PREICFES_REGISTRATION_URL = "https://siieplus.online/SIIEWEBPLUS/PreIcfes/Inscripcion.html"
 VOUCHER_AFTER_REGISTRATION = (
@@ -114,7 +118,15 @@ PROGRAM_VALUE_POLICY = (
     "inventar costo total. Confirma seis meses de prácticas según programa. Sí es posible homologar; "
     "cada universidad fija requisitos. Confirma universidad, convenio, destino y créditos; sin "
     "homologación automática ni todas las universidades."
+    " Si la persona indica que ya tiene una beca asignada, dile que debe realizar el trámite presencialmente "
+    "en la oficina de Admisiones y comparte la dirección confirmada."
 )
+SCHOLARSHIP_OFFICE_FACT = {
+    "topic": "tramite_presencial_beca_asignada",
+    "reviewed_at": "2026-12-16",
+    "source": "owner_reviewed:2026-12-16:scholarship-office-procedure",
+    "text": SCHOLARSHIP_OFFICE_GUIDANCE + " La oficina atiende " + ADMISSIONS_SERVICE_HOURS + ".",
+}
 FACTS = [
     {
         "topic": "beneficios_beca_opcional_practicas_articulacion",
@@ -226,7 +238,12 @@ FACTS = [
 
 def facts_for(question=None):
     from app.institutional.registration_guidance import FACTS as help_facts, relevant
-    return [*FACTS, *(help_facts if relevant(question) else [])]
+    facts = list(FACTS)
+    if "beca" in (question or "").casefold():
+        facts.append(SCHOLARSHIP_OFFICE_FACT)
+    if relevant(question):
+        facts.extend(help_facts)
+    return facts
 
 
 def reviewed_sources(sources, question=None):
