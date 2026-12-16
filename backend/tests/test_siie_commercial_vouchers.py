@@ -873,7 +873,7 @@ def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow,
         assert len(calls) == 1 and calls[0][0] == "GET"
         return
 
-    detail = {"concepto": "PAGO DE MATRÍCULA", "fechaPago": "2026-12-17", "valor": 1374500}
+    detail = {"concepto": "MATRICULA", "fechaPago": "2026-12-17", "valor": 1374500}
     assert options[1]["plan"]["detalles"] == [detail]
     assert "17 de diciembre de 2026" in agent.quote_message(options, unresolved)
     # A quote delivered before this change can still be answered by modality.
@@ -885,7 +885,7 @@ def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow,
                         lambda *args: [options[0], previous_cash_choice] if args[-1] is None else previous_cash_choice)
     intent = agent.quote_selection(None, None, {}, "De contado")
     routes["Commercial/AsignarPlan.aspx"] = lambda sent: (
-        (422, {"code": "invalid_concept"}) if case == "rejected_concept"
+        (422, {"code": "concepto_incompatible"}) if case == "rejected_concept"
         else (201, {"planes": [{**sent["plan"], "idPlanEstudiante": 901}]})
     )
     routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
@@ -916,7 +916,7 @@ def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow,
         assert "siie_document" not in data
         assert "El PDF del volante sigue pendiente" in response
         assert "Revisa que la inscripción" not in response
-        assert "endpoint=Commercial/AsignarPlan.aspx status=422 provider_code=unknown" in caplog.text
+        assert "endpoint=Commercial/AsignarPlan.aspx status=422 provider_code=concepto_incompatible" in caplog.text
         agent.run(None, data, intent, lambda: None)
         assert sum(path == "Commercial/AsignarPlan.aspx" for _, path, _ in calls) == 1
 

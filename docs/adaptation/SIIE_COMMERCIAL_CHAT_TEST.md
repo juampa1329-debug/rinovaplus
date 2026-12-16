@@ -53,6 +53,6 @@ Envía **Salir de modo Test** o **Test finalizado** para volver a Producción. L
 
 ## Contado de Aduanas en Test
 
-Para Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Envía el mismo `idPlan` con un solo detalle, `PAGO DE MATRÍCULA`, para comprobar que SIIE admite ese concepto. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo.
+Para Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Para contado envía el mismo `idPlan` con un solo detalle, `MATRICULA`. Para financiado conserva los conceptos del catálogo `ABONO INICIAL`, `1/3 CUOTA`, `2/3 CUOTA` y `3/3 CUOTA`. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo.
 
 Las pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el importe y la detención ante un rechazo del concepto. La emisión real de esta variante depende de que SIIE confirme el detalle en una inscripción ficticia de la oferta 1191 sin plan asignado. En Producción la opción de contado conserva el importe del catálogo y espera un cronograma de pago único de SIIE.

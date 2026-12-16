@@ -156,9 +156,10 @@ class CommercialClient:
             route == "assignment" and status == 409 and code == "plan_existente"
         ):
             if method == "POST":
+                safe_code = "concepto_incompatible" if code == "concepto_incompatible" else provider_error_code(code)
                 logger.warning(
                     "siie_commercial_response_rejected endpoint=%s status=%d provider_code=%s",
-                    path, status, provider_error_code(code) or "unknown",
+                    path, status, safe_code or "unknown",
                 )
             raise HTTPException(502, "siie_commercial_operation_unconfirmed")
         return status, data
@@ -378,7 +379,7 @@ def plan(item):
 
 
 def customs_cash_test_option(registration, options):
-    # CBN confirmed this due date. Test the proposed concept with SIIE before
+    # CBN confirmed this due date and concept. Validate the assignment before
     # enabling a derived single-payment schedule in production.
     if (registration["idOferta"], registration["idPeriodo"]) != (1191, 129) or len(options) != 1:
         return None
@@ -393,7 +394,7 @@ def customs_cash_test_option(registration, options):
         **option,
         "nombre": "Contado",
         "detalles": [{
-            "concepto": "PAGO DE MATRÍCULA",
+            "concepto": "MATRICULA",
             "fechaPago": deposits[0]["fechaPago"],
             "valor": option["valorOrdinario"],
         }],
