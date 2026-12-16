@@ -752,19 +752,21 @@ def test_voucher_quote_compares_the_current_program_card_with_the_siie_offer(mon
         native.extend([plan(750, a2), {**plan(751, [1374500]), "nombre": "Contado"}])
     client = SimpleNamespace(plans=lambda registration: native if registration == scope else [])
     options, unresolved = agent.quote_options(client, [(scope, label)], [])
-    references = agent.program_financial_references(None, {}, [(scope, label)], options)
-    answer = agent.quote_message(options, unresolved, references)
-    assert "$1.374.500 COP" in answer and "$1.460.000 COP" in answer and "$1.447.000 COP" in answer
+    agent.apply_program_financial_labels(None, {}, [(scope, label)], options)
+    answer = agent.quote_message(options, unresolved)
+    assert "$1.447.000 COP" in answer
+    assert ("$1.374.500 COP" in answer) is all_in_siie
+    assert ("$1.460.000 COP" in answer) is all_in_siie
     assert "Plan vencido" not in answer
     assert len(options) == (3 if all_in_siie else 1)
-    assert ("Ficha del programa" in answer) is not all_in_siie
-    assert ("hace falta confirmar el plan correspondiente en SIIE" in answer) is not all_in_siie
+    assert "Ficha del programa" not in answer
     assert ("Opción 2 ·" in answer) is all_in_siie
     parts = reply_delivery.plan(answer, {}, "whatsapp")
     assert any("Opción 1*" in part["text"] for part in parts)
 
     monkeypatch.setattr(agent, "accepted_quote", lambda _c, _s, _d, index: options[index - 1] if index else options)
-    assert agent.quote_selection(None, None, {}, "financiado") == {"choice_unclear": True}
+    selection = agent.quote_selection(None, None, {}, "financiado")
+    assert selection == ({"choice_unclear": True} if all_in_siie else {"choice": options[0], "index": 1})
     assert agent.quote_selection(None, None, {}, "Opción 1")["choice"]["plan"]["idPlan"] == 749
     assert agent.quote_selection(None, None, {}, "Elijo el Plan A1")["choice"] == options[0]
     assert options[0]["crm_plan"] == {"program_id": 26, "external_id": "Plan A1", "name": "Plan A1"}
@@ -821,9 +823,8 @@ def test_ordinary_cash_choice_preserves_the_siie_id_without_inventing_a_schedule
     }]})
     monkeypatch.setattr(agent, "read_profile", lambda *_: {"price_concept": "Primer semestre de contado",
                                                            "price_cop": 1374500})
-    references = agent.program_financial_references(None, {}, [(scope, label)], options)
-    assert references == []
-    quote = agent.quote_message(options, unresolved, references)
+    agent.apply_program_financial_labels(None, {}, [(scope, label)], options)
+    quote = agent.quote_message(options, unresolved)
     assert quote.count("$1.374.500 COP") == 1
     assert "Contado · $1.374.500 COP" in quote and "consultaré el detalle del pago único" in quote
     assert "Opción 2 ·" in quote
@@ -845,7 +846,7 @@ def test_ordinary_cash_choice_preserves_the_siie_id_without_inventing_a_schedule
 
 
 @pytest.mark.parametrize("case", ["accepted", "rejected_concept", "production", "changed_date"])
-def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow, monkeypatch, case):
+def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow, monkeypatch, caplog, case):
     client, calls, routes = source
     if case == "production":
         monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWEBPLUS/")
@@ -894,10 +895,13 @@ def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow,
     routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
     monkeypatch.setattr(agent, "CommercialClient", lambda _: client)
     monkeypatch.setattr(agent, "actor", lambda *_: None)
+    monkeypatch.setenv("SIIE_COMMERCIAL_TEST_API_TOKEN", "fixture-value-that-is-not-a-real-key")
+    monkeypatch.setattr(agent.siie_chat_test, "require",
+                        lambda *_: {"registration_ids": [registration["idInscripcion"]]})
     monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
                         lambda *args, **kwargs: {"media_id": "verified"})
     data = {"incoming": "cash-request"}
-    agent.run(None, data, intent, lambda: None)
+    response = agent.run(None, data, intent, lambda: None)
     assignment = next(body for _, path, body in calls if path == "Commercial/AsignarPlan.aspx")
     assert assignment == {
         "idEstudiante": registration["idEstudiante"], "idProgramaOfrecido": 1191,
@@ -910,6 +914,9 @@ def test_customs_cash_uses_the_confirmed_deposit_date_in_test_only(source, flow,
     else:
         assert last_route == "Commercial/AsignarPlan.aspx"
         assert "siie_document" not in data
+        assert "El PDF del volante sigue pendiente" in response
+        assert "Revisa que la inscripción" not in response
+        assert "endpoint=Commercial/AsignarPlan.aspx status=422 provider_code=unknown" in caplog.text
         agent.run(None, data, intent, lambda: None)
         assert sum(path == "Commercial/AsignarPlan.aspx" for _, path, _ in calls) == 1
 

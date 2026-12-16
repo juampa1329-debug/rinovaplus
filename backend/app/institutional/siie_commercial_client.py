@@ -1,5 +1,6 @@
 """SIIE payment vouchers for existing registrations outside PRE-ICFES."""
 
+import logging
 import re
 from datetime import date
 from urllib.parse import unquote, urljoin, urlsplit
@@ -9,6 +10,9 @@ from fastapi import HTTPException
 
 from app.institutional import siie_environment, siie_identity, siie_registration_client
 from app.institutional.channel_ingress import strict_json
+from app.institutional.siie_preicfes_log import provider_error_code
+
+logger = logging.getLogger("uvicorn.error.siie_commercial")
 
 ROUTES = {
     "catalogs": ("GET", "CatalogosInscripcion.aspx", {200}),
@@ -137,6 +141,8 @@ class CommercialClient:
         try:
             value = strict_json(raw)
         except (ValueError, RecursionError):
+            if method == "POST" and status not in accepted:
+                logger.warning("siie_commercial_response_rejected endpoint=%s status=%d", path, status)
             invalid()
         if not isinstance(value, dict):
             invalid()
@@ -149,6 +155,11 @@ class CommercialClient:
         if status not in accepted and not (
             route == "assignment" and status == 409 and code == "plan_existente"
         ):
+            if method == "POST":
+                logger.warning(
+                    "siie_commercial_response_rejected endpoint=%s status=%d provider_code=%s",
+                    path, status, provider_error_code(code) or "unknown",
+                )
             raise HTTPException(502, "siie_commercial_operation_unconfirmed")
         return status, data
 

@@ -195,14 +195,13 @@ def program_title(value):
     return "ingles" if title in {"proeficiencia en ingles", "proficiencia en ingles"} else title
 
 
-def program_financial_references(settings, data, verified, choices):
+def apply_program_financial_labels(settings, data, verified, choices):
     """Match the current CRM card to the live SIIE catalogue of each verified enrollment."""
     if not verified:
-        return []
+        return
     with transaction(settings, anonymous=True) as c:
         actor(c, settings, data)
         programs = Catalog(settings).programs(c, 0, 300)["items"]
-        references = []
         for registration, label in verified:
             title = program_title(label)
             shift = re.search(r"\b(diurn|nocturn)[ao]\b", normalized(label))
@@ -223,9 +222,8 @@ def program_financial_references(settings, data, verified, choices):
             native = [option for option in choices
                       if option["registration"] == registration and "plan" in option and not option.get("assigned")]
             local = card_payment_options(facts)
-            unlinked = match_card_options(program_id, local, native)
+            match_card_options(program_id, local, native)
             if any(option["plan"].get("valorOrdinario") for option in native):
-                unlinked = [option for option in unlinked if option["mode"] != "contado"]
                 cash_tariff = next((tariff for tariff in local if tariff["mode"] == "contado"), None)
                 if cash_tariff and cash_tariff["valid_until"]:
                     for option in choices:
@@ -234,13 +232,6 @@ def program_financial_references(settings, data, verified, choices):
                         amount = (option.get("cash_request") or {}).get("amount_cop") or option.get("plan", {}).get("valorOrdinario")
                         if amount == cash_tariff["total"]:
                             option["crm_cash_valid_until"] = cash_tariff["valid_until"]
-            if unlinked:
-                references.append((label, reference_prices(unlinked)))
-            if any(option["mode"] == "financiado" for option in unlinked):
-                for option in native:
-                    if quoted_mode(option["plan"]) == "financiado":
-                        option["number_required"] = True
-    return references
 
 
 def card_payment_options(facts):
@@ -288,24 +279,6 @@ def match_card_options(program_id, local, native):
             "program_id": program_id, "external_id": option["external_id"], "name": option["name"],
         }
     return unlinked
-
-
-def reference_prices(options):
-    from app.institutional.siie_agent import payment_amount, payment_date
-
-    lines = []
-    for plan in options:
-        amounts = [payment_amount(plan["total"])] if plan["mode"] == "contado" else [
-            ("abono" if not index else f"cuota {index}") + f" {payment_amount(amount)}"
-            + (f" el {payment_date(due)}" if due else "")
-            for index, (amount, due) in enumerate(plan["schedule"]) if type(amount) is int
-        ]
-        if plan["mode"] == "financiado" and plan["total"] is not None:
-            amounts.append(f"total {payment_amount(plan['total'])}")
-        if plan.get("valid_until"):
-            amounts.append(f"vigencia hasta el {payment_date(plan['valid_until'])}")
-        lines.append(f"• {plan['name']}: " + " · ".join(amounts))
-    return lines
 
 
 def cash_catalog_references(choices):
@@ -422,7 +395,7 @@ def assigned_plan_message(label, enrollment, plan, *, local_name=None):
     return f"💳 *Plan asignado en SIIE · {label}*\n{local_name or name}\n\n" + "\n".join(rows)
 
 
-def quote_message(choices, unresolved, references=()):
+def quote_message(choices, unresolved):
     from app.institutional.siie_agent import payment_amount, payment_date
 
     all_assigned = bool(choices) and all(option.get("assigned") for option in choices)
@@ -433,7 +406,7 @@ def quote_message(choices, unresolved, references=()):
         if not all_assigned
         else "✅ Encontré tus inscripciones y sus planes asignados en SIIE."
     ]
-    if choices and (references or cash_references or cash_request_available) and not all_assigned:
+    if choices and cash_references and not all_assigned:
         lines = ["✅ Encontré tu inscripción en SIIE. Estas son las opciones habilitadas para emitir tu volante."]
     if cash_request_available:
         lines = ["✅ Encontré tu inscripción en SIIE. Estas son tus modalidades de pago."]
@@ -455,9 +428,6 @@ def quote_message(choices, unresolved, references=()):
             total = sum(row["valor"] for row in option["plan"]["detalles"])
             lines.append(title + name + "\n" + "\n".join([*rows, f"Total: {payment_amount(total)}"]))
     lines.extend(cash_references)
-    for label, prices in references:
-        lines.append(f"ℹ️ *Ficha del programa · {label}*\n" + "\n".join(prices)
-                     + "\nPara emitir estos volantes hace falta confirmar el plan correspondiente en SIIE.")
     if unresolved:
         lines.append(
             "Un asesor revisará la inscripción de " + ", ".join(unresolved) + "."
@@ -465,7 +435,7 @@ def quote_message(choices, unresolved, references=()):
     if all_assigned:
         lines.append(ASSIGNED_OPTIONS_INSTRUCTIONS)
     elif choices:
-        lines.append(REFERENCES_INSTRUCTIONS if references or cash_references or cash_request_available else QUOTE_INSTRUCTIONS)
+        lines.append(REFERENCES_INSTRUCTIONS if cash_references or cash_request_available else QUOTE_INSTRUCTIONS)
     return "\n\n".join(lines)
 
 
@@ -1095,14 +1065,13 @@ def _run(settings, data, intent, guard, pilot):
                     if item["state"] != "pending" and not item["assigned"]
                 ]
                 options, unresolved = quote_options(client, available, unresolved, assigned=assigned)
-                references = program_financial_references(settings, data, available, options)
                 if not options:
                     if pending:
-                        status = voucher_status_message(pending, unresolved)
-                        return status + "\n\n" + quote_message([], [], references) if references else status
+                        return voucher_status_message(pending, unresolved)
                     if not pilot:
                         data["siie_needs_review"] = True
-                    return quote_message([], unresolved, references)
+                    return quote_message([], unresolved)
+                apply_program_financial_labels(settings, data, available, options)
                 data["siie_commercial_quote"] = {
                     "environment": environment.document(),
                     "choices": options,
@@ -1110,7 +1079,7 @@ def _run(settings, data, intent, guard, pilot):
                 }
                 if unresolved and not pilot:
                     data["siie_needs_review"] = True
-                quote = quote_message(options, unresolved, references)
+                quote = quote_message(options, unresolved)
                 if pending:
                     return voucher_status_message(pending, []) + "\n\n" + quote
                 return quote
@@ -1223,8 +1192,14 @@ def _run(settings, data, intent, guard, pilot):
             if error.detail == "siie_commercial_assignment_review":
                 return ("Recibí tu elección. SIIE todavía debe confirmar qué plan quedó asignado a esta "
                         "inscripción para poder recuperar o emitir el volante de prueba.")
-            if error.detail == "siie_commercial_operation_needs_reconciliation":
-                return "Tu solicitud de volante ya está registrada y quedó pendiente de confirmación en SIIE Test."
+            if error.detail in {
+                "siie_commercial_operation_unconfirmed",
+                "siie_commercial_operation_needs_reconciliation",
+            }:
+                if choice and not reuse_assignment:
+                    return ("Registré tu elección. SIIE Test aún no confirmó el trámite. "
+                            "El PDF del volante sigue pendiente.")
+                return "Tu solicitud de volante quedó pendiente de confirmación en SIIE Test."
             return ("No pude continuar con el volante de prueba. Revisa que la inscripción ficticia, "
                     "el programa y el período coincidan con el piloto.")
         data["siie_needs_review"] = True
