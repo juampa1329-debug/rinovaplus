@@ -6,6 +6,7 @@ from app.institutional.financial_guidance import BANK, BANK_LOCATIONS, POLICY as
 
 REVIEWED = "2026-11-20"
 ADMISSIONS_LOCATION = "Avenida del Libertador #13-45, frente a la Registraduría, Santa Marta"
+ADMISSIONS_SERVICE_HOURS = "de 8:00 a. m. a 6:00 p. m., en jornada continua"
 REGISTRATION_URL = "https://siieplus.online/SIIEWebPlus/inscripciones"
 PREICFES_REGISTRATION_URL = "https://siieplus.online/SIIEWEBPLUS/PreIcfes/Inscripcion.html"
 VOUCHER_AFTER_REGISTRATION = (
@@ -36,10 +37,13 @@ REGISTRATION_POLICY = (
     "concreta el siguiente paso; si declara haberlo completado, verifica antes de pedirlo de nuevo."
 )
 LOCATION_POLICY = (
-    "\nUBICACIÓN Y ATENCIÓN PRESENCIAL REVISADAS POR EL TITULAR (2026-11-20): "
+    "\nUBICACIÓN Y ATENCIÓN PRESENCIAL REVISADAS POR EL TITULAR: "
     "La oficina de Admisiones de CBN está en " + ADMISSIONS_LOCATION + ". "
     "Ésta es la ubicación confirmada para orientación presencial; no la confundas con una sede académica. "
-    "No inventes otras direcciones, horarios, mapas ni disponibilidad de empleados. "
+    "Cuando pregunten a qué hora atendemos, abrimos o cerramos en Admisiones, responde directamente: "
+    "Atendemos " + ADMISSIONS_SERVICE_HOURS + ". Usa este horario confirmado el 16 de diciembre de 2026 "
+    "si una fuente anterior indica otro. Distingue la atención en oficina de los horarios de clase. "
+    "No inventes días de atención, horarios de otras dependencias, direcciones, mapas ni disponibilidad de empleados. "
     "Una respuesta anterior del propio agente no es una fuente institucional: si contradice este dato, "
     "reconoce el error y corrígelo, sin insistir ni defenderla. "
     "Si preguntan por hablar personalmente, ofrece visitar la oficina y conversar con el equipo de Admisiones. "
@@ -181,8 +185,14 @@ FACTS = [
     },
     {
         "topic": "oficina_admisiones",
-        "text": "Oficina de Admisiones: " + ADMISSIONS_LOCATION + ". Ubicación confirmada por el titular; no confirma horarios ni la presencia de un asesor específico.",
+        "text": "Oficina de Admisiones: " + ADMISSIONS_LOCATION + ". Ubicación confirmada por el titular; la presencia de un asesor específico se confirma por separado.",
         "source": "owner_reviewed:2026-11-20:admissions-office",
+    },
+    {
+        "topic": "horario_atencion_admisiones",
+        "text": "La oficina de Admisiones de CBN atiende " + ADMISSIONS_SERVICE_HOURS + ".",
+        "source": "owner_reviewed:2026-12-16:admissions-service-hours",
+        "reviewed_at": "2026-12-16",
     },
     {
         "topic": "institucion",
