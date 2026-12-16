@@ -44,7 +44,14 @@ def test_route_planning_never_writes_and_preserves_restrictions_across_accounts(
     monkeypatch.setattr(setup.db,"institution",lambda s:"institution")
     monkeypatch.setattr(setup.db,"one",lambda c,sql,*a: person if "FROM crm.Contact" in sql else existing)
     def rows(c,sql,*args):
-        if "crm_workspace.Note" in sql:return []
+        if "crm_workspace.Note" in sql:
+            from app.institutional.postgres_dialect import postgres_sql
+            from pglast import parse_sql
+            translated=postgres_sql(sql,{"crm_workspace.Note":"dbo.note"})
+            assert "CHARINDEX" not in translated
+            assert args==(contact,"%"+setup.SOURCE_SHA+"%")
+            parse_sql(translated.replace("%s","NULL"))
+            return []
         if "ExternalIdentity" in sql:return [existing]
         return [dict(ConversationId=conversation,ContactId=contact,State="open",ControlMode="human" if guard=="human" else "ai",ControlEpoch=1,HasHistory=1)]
     monkeypatch.setattr(setup.db,"rows",rows)

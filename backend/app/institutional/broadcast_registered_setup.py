@@ -47,7 +47,7 @@ def plan(c, s, document, template, contact, progress, blocked, effects):
     reason = notice.exclusion(document, template, person, progress.get(contact, {}))
     if reason or contact in blocked or contact in effects:
         raise HTTPException(409, reason or ("no_contact" if contact in blocked else "registered_notice_prior_effect"))
-    notes = db.rows(c, "SELECT TOP(40) Body FROM crm_workspace.Note WHERE ContactId=? AND CHARINDEX(?,Body)>0 ORDER BY CreatedAt DESC", contact, SOURCE_SHA)
+    notes = db.rows(c, "SELECT TOP(40) Body FROM crm_workspace.Note WHERE ContactId=? AND Body LIKE ? ORDER BY CreatedAt DESC", contact, "%" + SOURCE_SHA + "%")
     destination = source_phone(notes)
     related = db.rows(c,
         "SELECT i.* FROM crm_channels2.ExternalIdentity i LEFT JOIN crm_workspace.Merge g "
