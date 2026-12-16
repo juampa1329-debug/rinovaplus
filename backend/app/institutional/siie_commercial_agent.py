@@ -315,8 +315,28 @@ def cash_catalog_references(choices):
     return messages
 
 
-def current_voucher_states(settings, data, environment, verified):
+def current_voucher_states(settings, data, environment, verified, *, flow=None):
     states = []
+    if flow:
+        for registration, label in verified:
+            try:
+                current = flow.lookup(registration)
+            except HTTPException as error:
+                if error.detail not in {"siie_commercial_assignment_review", "siie_commercial_voucher_review"}:
+                    raise
+                current = {"can_assign": False}
+            assigned = bool(current.get("assignment"))
+            if current.get("pending"):
+                state = "pending"
+            elif current.get("voucher"):
+                state = "issued"
+            elif assigned:
+                state = "assigned"
+            else:
+                state = "unconfirmed" if current["can_assign"] else "review"
+            states.append({"registration": registration, "label": label, "state": state,
+                           "plan": current.get("plan"), "assigned": assigned})
+        return states
     with transaction(settings, anonymous=True) as c:
         actor(c, settings, data)
         for registration, label in verified:
@@ -353,6 +373,7 @@ def voucher_status_message(verified, unresolved):
         "issued": "Rinova tiene un volante emitido para esta inscripción.",
         "assigned": "el plan está asignado y el volante sigue pendiente.",
         "unconfirmed": "Rinova aún no tiene un volante confirmado.",
+        "review": "SIIE debe confirmar el plan correspondiente a este programa.",
     }
     lines = ["Encontré tu inscripción en SIIE. 📄"]
     lines.extend(
@@ -1052,9 +1073,18 @@ def _run(settings, data, intent, guard, pilot):
                 )
             if not verified:
                 raise HTTPException(409, "siie_commercial_offer_review")
-            states = current_voucher_states(settings, data, environment, verified)
+            def verify_lookup(cursor):
+                actor(cursor, settings, data)
+                if catalog_pilot:
+                    require_document_binding(cursor, settings, data, binding)
+
+            lookup_flow = VoucherFlow(settings, client, verify_lookup, guard) if client.plan_lookup_enabled else None
+            states = current_voucher_states(settings, data, environment, verified, flow=lookup_flow)
             if intent.get("status_only") or intent.get("next_installment"):
-                return voucher_status_message(states, unresolved)
+                message = voucher_status_message(states, unresolved)
+                if lookup_flow and intent.get("next_installment"):
+                    message += "\n\nPara continuar con la siguiente cuota, SIIE debe confirmar el pago de la anterior."
+                return message
             if len(states) == 1 and not unresolved and (
                 states[0]["state"] in {"assigned", "issued"} and states[0]["assigned"]
             ):
@@ -1069,8 +1099,9 @@ def _run(settings, data, intent, guard, pilot):
                 available = [
                     (item["registration"], item["label"])
                     for item in states
-                    if item["state"] != "pending" and not item["assigned"]
+                    if item["state"] == "unconfirmed"
                 ]
+                unresolved.extend(item["label"] for item in states if item["state"] == "review")
                 options, unresolved = quote_options(client, available, unresolved, assigned=assigned)
                 if not options:
                     if pending:

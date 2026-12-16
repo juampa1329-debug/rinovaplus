@@ -70,6 +70,15 @@ def test_test_chat_uses_its_own_origin_and_credential(chat_pilot):
     assert enrollment_key(primary, ENGLISH) != enrollment_key(siie_environment.Environment(siie_environment.TEST_ORIGIN), ENGLISH)
 
 
+def test_commercial_plan_lookup_is_active_in_test_and_explicit_in_production(monkeypatch):
+    monkeypatch.delenv("SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION", raising=False)
+    production = CommercialClient(siie_environment.Environment("https://siieplus.online/SIIEWEBPLUS/"))
+    test = CommercialClient(siie_environment.Environment(siie_environment.TEST_ORIGIN))
+    assert test.plan_lookup_enabled and not production.plan_lookup_enabled
+    monkeypatch.setenv("SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION", "true")
+    assert production.plan_lookup_enabled
+
+
 def test_unselected_chat_and_expired_test_jobs_cannot_cross_environments(chat_pilot, monkeypatch):
     data, _, config, configure = chat_pilot
     other = {key: value for key, value in data.items() if key != "siie_chat_test"}
@@ -243,6 +252,7 @@ def test_native_commands_switch_only_the_allowlisted_route_and_fence_pending_job
 
 @pytest.fixture
 def source(monkeypatch):
+    monkeypatch.setattr(CommercialClient, "plan_lookup_enabled", property(lambda self: False))
     monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWebPlusTest/")
     monkeypatch.setenv("SIIE_API_TOKEN", "fixture-value-that-is-not-a-real-key")
     calls = []
@@ -673,6 +683,112 @@ def test_existing_assignment_path_never_creates_a_plan(source, flow):
     with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
         workflow.issue(ENGLISH, PLAN, require_assignment=True)
     assert not calls
+
+
+@pytest.fixture
+def consulted_source(source, monkeypatch):
+    monkeypatch.setattr(CommercialClient, "plan_lookup_enabled", property(lambda self: True))
+    return source
+
+
+def consult_response(*, existing=True, allowed=False, compatible=True, voucher=None):
+    return {
+        "idEstudiante": "320", "idProgramaOfrecidoSolicitado": "111",
+        "idProgramaSolicitado": "145", "idPeriodo": "129", "tienePlan": existing, "puedeAsignar": allowed,
+        "planes": [{"idPlanEstudiante": "901", "idEstudiante": "320", "idPlan": "15",
+                    "idPrograma": "145", "idPeriodo": "129", "coincidePrograma": compatible,
+                    "detalles": [{**term, "idDetallePlanEst": str(2911 + i),
+                                  "volantes": [{"idVolante": str(voucher)}] if i == 0 and voucher else None}
+                                 for i, term in enumerate(PLAN["detalles"])]}] if existing else [],
+    }
+
+
+def test_consulted_voucher_recovers_existing_pdf_and_settles_a_pending_receipt(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    identity = enrollment_key(client.environment, ENGLISH)
+    records[identity] = {"revision": 1, "private": {"registration": ENGLISH, "plan": PLAN,
+                         "assignment": {"idPlanEstudiante": 901}, "pending": "voucher"}}
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(voucher=1911))
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+
+    receipt, assigned = workflow.issue(ENGLISH, PLAN)
+    assert assigned == PLAN
+    assert workflow.pdf(receipt) == b"%PDF-1.7\n"
+    assert records[identity]["private"]["voucher"] == receipt
+    assert "pending" not in records[identity]["private"]
+    assert calls == [
+        ("GET", "Commercial/ConsultarPlan.aspx", {"idEstudiante": "320", "idProgramaOfrecido": "111"}),
+        ("GET", "Commercial/VolantePdf.aspx", {"idEstudiante": "320", "idPlanEstudiante": "901",
+                                                "idDetallePlanEst": "2911", "idVolante": "1911"}),
+    ]
+
+
+def test_consults_once_before_assignment_and_again_before_generation(consulted_source, flow):
+    _, calls, routes = consulted_source
+    workflow, _ = flow
+    states = iter([consult_response(existing=False, allowed=True), consult_response()])
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, next(states))
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (201, {"planes": [{**PLAN, "idPlanEstudiante": 901}]})
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {"idVolante": 1911, "idDetallePlanEst": 2911,
+                                                              "pdfUrl": "Commercial/VolantePdf.aspx?id=1911"})
+    receipt, assigned = workflow.issue(ENGLISH, PLAN)
+    assert receipt["idVolante"] == 1911 and assigned == PLAN
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx", "Commercial/FinancialPlans.aspx",
+                                               "Commercial/AsignarPlan.aspx", "Commercial/ConsultarPlan.aspx",
+                                               "Commercial/GenerarVolante.aspx"]
+
+
+@pytest.mark.parametrize("case", ["blocked", "other_program", "other_period", "lookup_unavailable", "ambiguous_pdf"])
+def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flow, case):
+    _, calls, routes = consulted_source
+    workflow, _ = flow
+    status, response = 200, consult_response()
+    if case == "blocked":
+        response = consult_response(existing=False, allowed=False)
+    elif case == "other_program":
+        response = consult_response(compatible=False)
+    elif case == "other_period":
+        response["planes"][0]["idPeriodo"] = "128"
+    elif case == "lookup_unavailable":
+        status = 503
+    else:
+        response["planes"][0]["detalles"][0]["volantes"] = [{"idVolante": "1910"}, {"idVolante": "1911"}]
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (status, response)
+    with pytest.raises(HTTPException):
+        workflow.issue(ENGLISH, PLAN)
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"]
+
+
+def test_consultation_does_not_retry_an_unconfirmed_assignment_after_an_empty_lookup(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    identity = enrollment_key(client.environment, ENGLISH)
+    records[identity] = {"revision": 1, "private": {"registration": ENGLISH, "plan": PLAN, "pending": "assignment"}}
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(existing=False, allowed=True))
+    with pytest.raises(HTTPException, match="siie_commercial_operation_needs_reconciliation"):
+        workflow.issue(ENGLISH, PLAN)
+    assert records[identity]["revision"] == 1
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"]
+
+
+def test_chat_uses_the_remote_assignment_without_a_local_receipt(consulted_source, flow, monkeypatch):
+    client, calls, routes = consulted_source
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés Nocturno")], []))
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
+                        lambda *args, **kw: {"order_id": args[-1]["order"]["orderId"]})
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(voucher=1911))
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+    data = {}
+    response = agent.run(None, data, {"declaration": {"type": "CC", "number": "FIXTURE42"},
+                                     "programs": ["Inglés"], "owner": {}}, lambda: None)
+    assert "Aquí tienes el volante" in response
+    assert data["siie_document"]["order_id"] == "1911"
+    assert not data.get("siie_commercial_quote")
+    assert all(method == "GET" for method, _, _ in calls)
 
 
 def test_mixed_enrollments_only_show_payment_plans_for_the_unassigned_program(source):

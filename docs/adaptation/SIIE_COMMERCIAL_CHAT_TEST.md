@@ -6,6 +6,10 @@ Una ruta permite probar Inglés y los demás programas del flujo comercial en el
 
 En Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de SIIE Test. La ruta usa `https://siieplus.online/SIIEWebPlusTest/` y el contrato comercial de catálogos, consulta por documento, planes, asignación, emisión y descarga. La base general `SIIE_BASE_URL` sigue apuntando a Producción. La automatización comercial debe estar habilitada.
 
+Rinova consulta `Commercial/ConsultarPlan.aspx` con `idEstudiante` e `idProgramaOfrecido` antes de asignar o emitir un volante. Usa la asignación cuyo programa y período coinciden. Si la cuota inicial tiene un volante único, lo recupera con `Commercial/VolantePdf.aspx`. El catálogo sólo se ofrece si SIIE confirma que el estudiante puede elegir un plan. La presencia de un volante confirma su emisión. El endpoint de consulta actual de Test no confirma pagos.
+
+El 16 de diciembre de 2026 se verificó la ruta en Test y se recibió un 404 HTML en SIIE Producción. La consulta se activa en Producción con `SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION=true` cuando SIIE publique la misma ruta y se confirme su contrato por HTTPS.
+
 Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada.
 
 ```json
