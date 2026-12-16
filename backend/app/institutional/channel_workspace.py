@@ -237,7 +237,7 @@ class Workspace(Parent):
         previous = self.exists(c, resource) if action in {"conversation", "control"} else None
         if action in {"conversation", "control", "message"}:
             from app.institutional.phone_handoff import cancel
-            cancel(c, self.profile, resource)
+            cancel(c, self.profile, resource, phone_only=action == "message")
         if action == "message":
             from app.institutional.channel_media import attach
 

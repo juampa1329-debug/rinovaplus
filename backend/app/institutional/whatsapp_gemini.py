@@ -1178,6 +1178,7 @@ class Worker:
             if handoff:
                 from app.institutional.channel_outbox import enqueue
                 from app.institutional.email_notifications import queue_handoff_alert
+                from app.institutional.phone_handoff import start_ai_handoff
                 from app.modules.inbox.application.state import change_control
 
                 change_control(c, data["conversation"], "ai", "human")
@@ -1186,6 +1187,7 @@ class Worker:
                     "UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?",
                     data["conversation"],
                 )
+                start_ai_handoff(c, settings, data["conversation"], context["Epoch"] + 1, context["Body"])
                 inst = institution(settings)
                 assigned = one(c, "SELECT UserId FROM crm_workspace.Assignment "
                                "WHERE InstitutionId=? AND ConversationId=?", inst, data["conversation"])

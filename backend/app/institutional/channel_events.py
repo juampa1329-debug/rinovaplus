@@ -519,7 +519,7 @@ def incoming(c, settings, item, effect):
             conversation,
         )
     valid = c.execute(
-        ("SELECT 1,State FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
+        ("SELECT 1,State,ControlMode FROM crm.Conversation WHERE ConversationId=? AND ContactId=?"),
         linked["ConversationId"],
         linked["ContactId"],
     ).fetchone()
@@ -629,6 +629,14 @@ def incoming(c, settings, item, effect):
                 and (item["Channel"] != "whatsapp" or kind in {"text", "button", "interactive", "audio", "image"})):
             from app.institutional.service_resumption import receive as resume_service
             resume_service(c, settings, linked["IdentityId"], message)
+        if (len(valid) > 2 and valid[2] == "human"
+                and getattr(settings, "postgres_deployment", False) and not human_requested(message_body)):
+            from app.institutional.phone_handoff import restore_legacy
+            from app.institutional.settings import setting
+
+            options = setting(c, settings, "ai")["document"]
+            if options.get("enabled"):
+                restore_legacy(c, settings, str(linked["ConversationId"]).lower(), options, recover_pending=False)
         from app.institutional.whatsapp_gemini import schedule
 
         if form:

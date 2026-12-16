@@ -383,6 +383,10 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
     from app.modules.inbox.application import state
 
     monkeypatch.setattr(state, "change_control", lambda *_: handoffs.append(True))
+    from app.institutional import phone_handoff
+
+    timers = []
+    monkeypatch.setattr(phone_handoff, "start_ai_handoff", lambda *args: timers.append(args[2:]))
 
     class Gateway:
         def __init__(self, *_):
@@ -451,6 +455,7 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         if voice_case:
             assert not audio_attachments and all("mediaId" not in v for v in intents)
     assert bool(handoffs) == (answer is None and not recovered)
+    assert bool(timers) == bool(handoffs)
     tasks = [v for v in statements if v[0].startswith("INSERT crm_workspace.Task")]
     assert bool(tasks) == bool(handoffs)
     if tasks:

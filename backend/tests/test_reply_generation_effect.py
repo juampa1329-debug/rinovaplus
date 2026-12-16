@@ -18,7 +18,7 @@ def test_guarded_generations_have_distinct_effects_and_stable_operation_dedupe(
     connection.execute("ATTACH DATABASE ':memory:' AS crm_channels2")
     connection.execute("""CREATE TABLE crm_channels2.ProviderOperation(
         InstitutionId,OperationId,ApplicationId,IntegrationId,ActorRef,Action,
-        RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt,
+        RequestDigest,EffectKey,Status,ResultMetadata,CreatedAt,LeaseUntil,
         PRIMARY KEY(InstitutionId,OperationId),
         UNIQUE(InstitutionId,ApplicationId,Action,EffectKey))""")
 
@@ -27,7 +27,8 @@ def test_guarded_generations_have_distinct_effects_and_stable_operation_dedupe(
             return connection.execute(
                 sql.replace("INSERT crm_channels2.", "INSERT INTO crm_channels2.")
                 .replace(" WITH(UPDLOCK,HOLDLOCK)", "")
-                .replace("SYSUTCDATETIME()", "'2026-11-26'"),
+                .replace("SYSUTCDATETIME()", "'2026-11-26'")
+                .replace("DATEADD(second,?,'2026-11-26')", "datetime('2026-11-26', '+' || ? || ' seconds')"),
                 params,
             )
 
@@ -48,7 +49,7 @@ def test_guarded_generations_have_distinct_effects_and_stable_operation_dedupe(
         },
     )
     monkeypatch.setattr(replies, "institution", lambda *args: inst)
-    monkeypatch.setattr(replies, "one", lambda *args: {"Epoch": 7})
+    monkeypatch.setattr(replies, "one", lambda _c, sql, *args: {"Body": "Hola"} if sql.startswith("SELECT Body") else {"Epoch": 7})
     monkeypatch.setattr(
         replies,
         "bound_hash",

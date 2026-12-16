@@ -62,8 +62,8 @@ def test_incoming_media_registers_then_schedules_once_on_webhook_replay(monkeypa
         def fetchone(self):
             if "SELECT 1 FROM crm_channels2.ExternalMessage" in self.sql:
                 return (1,) if self.saved else None
-            if "SELECT 1,State FROM crm.Conversation" in self.sql:
-                return (1, "open")
+            if "SELECT 1,State,ControlMode FROM crm.Conversation" in self.sql:
+                return (1, "open", "ai")
             return None
     monkeypatch.setattr(channel_events, "one", lambda *args: linked)
     # This fixture models a live identity, not the separately tested recycle bin.
