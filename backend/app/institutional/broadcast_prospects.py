@@ -188,7 +188,7 @@ def setup(service, auth, integration, body):
         authorize(c, service.settings, auth, "inbox.write")
         digest, prior = db.replay(
             c, service.settings, actor["UserId"], str(body.operation_id),
-            "broadcast.prospect_setup", integration, body.model_dump(mode="json"),
+            "broadcast.prospect_setup", integration, body.model_dump(mode="json", exclude={"campaign_id"}),
         )
         if prior:
             result = prior
