@@ -356,7 +356,12 @@ def voucher_status_message(verified, unresolved):
     }
     lines = ["Encontré tu inscripción en SIIE. 📄"]
     lines.extend(
-        f"• {item['label']}: {captions[item['state']]}" for item in verified
+        f"• {item['label']}: " + (
+            "el plan está asignado y SIIE tiene pendiente confirmar el volante."
+            if item["state"] == "pending" and item["assigned"]
+            else captions[item["state"]]
+        )
+        for item in verified
     )
     if unresolved:
         lines.append(
@@ -390,6 +395,8 @@ def plan_details(enrollment, plan):
 
 def assigned_plan_message(label, enrollment, plan, *, local_name=None):
     name, rows = plan_details(enrollment, plan)
+    if not rows:
+        return f"💳 *Plan asignado en SIIE · {label}*\n{local_name or name}"
     if len("\n".join(rows)) > 3000:
         rows = [*rows[:8], f"Primeros 8 de {len(plan['detalles'])} conceptos del cronograma."]
     return f"💳 *Plan asignado en SIIE · {label}*\n{local_name or name}\n\n" + "\n".join(rows)
@@ -1185,6 +1192,11 @@ def _run(settings, data, intent, guard, pilot):
         if not str(error.detail).startswith("siie_commercial_"):
             raise
         data["siie_tool_error_code"] = error.detail
+        if error.detail == "siie_commercial_voucher_review":
+            if pilot:
+                return "Tu plan está asignado. SIIE Test aún no permite emitir el volante de ese plan."
+            data["siie_needs_review"] = True
+            return "Tu plan está asignado. Un asesor revisará con SIIE la emisión de tu volante."
         if pilot:
             if pilot.get("search_test_catalog") is True and error.detail == "siie_commercial_offer_review":
                 return ("No encontré una inscripción comercial de Test con ese documento en las ofertas "

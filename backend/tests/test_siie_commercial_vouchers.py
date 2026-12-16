@@ -461,10 +461,11 @@ def test_localized_conflict_uses_the_native_program_only_for_a_unique_offer(sour
         client.assign(ENGLISH, PLAN)
 
 
-def test_assignment_conflict_keeps_a_verified_existing_plan_when_catalog_changed(source, flow):
+@pytest.mark.parametrize("schedule_returned", [True, False])
+def test_assignment_conflict_keeps_a_verified_existing_plan_when_catalog_changed(source, flow, schedule_returned):
     client, calls, routes = source
     workflow, records = flow
-    previous_schedule = [{**PLAN["detalles"][0], "valor": 250000}, PLAN["detalles"][1]]
+    previous_schedule = [{**PLAN["detalles"][0], "valor": 250000}, PLAN["detalles"][1]] if schedule_returned else []
     existing = {
         "idPlanEstudiante": "901",
         "idEstudiante": "320",
@@ -497,8 +498,36 @@ def test_assignment_conflict_keeps_a_verified_existing_plan_when_catalog_changed
     with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
         client.assign(ENGLISH, PLAN)
     routes["Commercial/AsignarPlan.aspx"] = lambda _: (201, {"planes": [existing]})
-    with pytest.raises(HTTPException, match="siie_commercial_assignment_review"):
+    error = "siie_commercial_assignment_review" if schedule_returned else "siie_commercial_invalid_response"
+    with pytest.raises(HTTPException, match=error):
         client.assign(ENGLISH, PLAN)
+
+
+def test_voucher_conflict_reports_assigned_plan_without_repeating_assignment(source, flow, monkeypatch):
+    client, calls, routes = source
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (409, {"code": "plan_existente", "planes": [{
+        "idPlan": 18, "idPlanEstudiante": 901, "idProgramaOfrecido": 111, "idPeriodo": 129, "detalles": [],
+    }]})
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (409, {"code": "accounting_review_required"})
+    monkeypatch.setenv("SIIE_COMMERCIAL_TEST_API_TOKEN", "fixture-value-that-is-not-a-real-key")
+    monkeypatch.setattr(agent.siie_chat_test, "require", lambda *_: {"registration_ids": [610]})
+    monkeypatch.setattr(agent, "CommercialClient", lambda _: client)
+    monkeypatch.setattr(agent, "actor", lambda *_: None)
+    monkeypatch.setattr(agent, "transaction", lambda *args, **kwargs: nullcontext())
+    choice = {"registration": ENGLISH, "plan": PLAN, "label": "Inglés"}
+    monkeypatch.setattr(agent, "accepted_quote", lambda *_: choice)
+    data = {"incoming": "confirmed-option"}
+    reply = agent.run(None, data, {"choice": choice, "index": 1}, lambda: None)
+    assert "Tu plan está asignado" in reply
+    assert "SIIE Test aún no permite emitir el volante" in reply
+    assert "siie_document" not in data
+    assert data["siie_tool_error_code"] == "siie_commercial_voucher_review"
+    state = agent.current_voucher_states(None, data, client.environment, [(ENGLISH, "Inglés")])
+    assert state[0]["assigned"] and state[0]["state"] == "pending"
+    assert "el plan está asignado y SIIE tiene pendiente confirmar el volante" in agent.voucher_status_message(state, [])
+    assert sum(path == "Commercial/AsignarPlan.aspx" for _, path, _ in calls) == 1
+    assert sum(path == "Commercial/GenerarVolante.aspx" for _, path, _ in calls) == 1
 
 
 def test_uncertain_assignment_blocks_only_that_registration(source, flow):

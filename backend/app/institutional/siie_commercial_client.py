@@ -161,6 +161,8 @@ class CommercialClient:
                     "siie_commercial_response_rejected endpoint=%s status=%d provider_code=%s",
                     path, status, safe_code or "unknown",
                 )
+            if route == "voucher" and status == 409:
+                raise HTTPException(409, "siie_commercial_voucher_review")
             raise HTTPException(502, "siie_commercial_operation_unconfirmed")
         return status, data
 
@@ -263,7 +265,8 @@ class CommercialClient:
                     if offers != {offer}:
                         continue
             plan_id = native_id(scope["idPlan"]) if "idPlan" in scope else option["idPlan"]
-            details = schedule(item.get("detalles", item.get("cronograma")))
+            installments = item.get("detalles", item.get("cronograma"))
+            details = [] if status == 409 and installments == [] else schedule(installments)
             same_plan = plan_id == option["idPlan"] and details == option["detalles"]
             if status == 201 and not same_plan:
                 continue
