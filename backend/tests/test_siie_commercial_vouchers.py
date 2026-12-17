@@ -632,9 +632,10 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
         "private": {"registration": ENGLISH, "plan": PLAN, **stored},
     }
 
-    def attachment(settings, data, tx, actor, guard, result, *, filename):
+    def attachment(settings, data, tx, actor, guard, result, *, filename, reserve_exact_size=False):
         assert result["order"]["orderId"] == "1911"
         assert result["pdf"] == b"%PDF-1.7\n"
+        assert not reserve_exact_size
         return {"media_id": "verified"}
 
     monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", attachment)
@@ -804,7 +805,8 @@ def test_uncertain_next_voucher_reconciles_the_later_native_receipt(consulted_so
     assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
 
 
-def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeypatch):
+@pytest.mark.parametrize("storage_full", [False, True])
+def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeypatch, storage_full):
     client, _, routes = consulted_source
     declaration = {"type": "CC", "number": "FIXTURE42"}
     pilot = {"registration_ids": [ENGLISH["idInscripcion"]],
@@ -812,8 +814,13 @@ def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeyp
     monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
     monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés")], []))
     monkeypatch.setattr(agent, "actor", lambda *args: None)
-    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
-                        lambda *args, **kw: {"order_id": args[-1]["order"]["orderId"]})
+    def attach(*args, reserve_exact_size, **kwargs):
+        assert reserve_exact_size
+        if storage_full:
+            raise HTTPException(413, "media_storage_quota")
+        return {"order_id": args[-1]["order"]["orderId"]}
+
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", attach)
     state = consult_response(voucher=1911)
     routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
     routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
@@ -824,8 +831,13 @@ def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeyp
     data = {}
     response = agent._run(None, data, {"declaration": declaration, "programs": ["Inglés"], "owner": {},
                                       "next_installment": True, "next_voucher_requested": True}, lambda: None, pilot)
-    assert "cuota pendiente que indicó SIIE" in response
-    assert data["siie_document"]["order_id"] == "1912"
+    if storage_full:
+        assert "Tu volante ya está disponible en SIIE Test" in response
+        assert data["siie_tool_error_code"] == "media_storage_quota"
+        assert "siie_document" not in data
+    else:
+        assert "cuota pendiente que indicó SIIE" in response
+        assert data["siie_document"]["order_id"] == "1912"
 
 
 @pytest.mark.parametrize("case", ["blocked", "other_program", "other_period", "lookup_unavailable", "ambiguous_pdf"])

@@ -722,7 +722,7 @@ def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting
         return {"MessageId":str(uuid4())} if len(looked_up)==1 else None
     monkeypatch.setattr(agent.db,"one",existing)
     monkeypatch.setattr(agent.db,"institution",lambda *_:"institution")
-    monkeypatch.setattr(channel_media,"quota",lambda *_:None)
+    monkeypatch.setattr(channel_media,"quota",lambda *_, **__:None)
     monkeypatch.setattr(channel_media,"mark_ready",lambda *_:None)
     monkeypatch.setattr(files,"path",lambda identity,suffix:tmp_path/(identity+suffix))
     monkeypatch.setattr(files,"inspect_file",lambda *_:{"hash":bytes.fromhex(digest),"mime":"application/pdf"})
@@ -731,6 +731,45 @@ def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting
     copied=agent.store_pdf(service,result)
     assert looked_up[0]!=copied["media_id"]==looked_up[1]
     assert len(inserted)==1 and copied["order_id"]==result["order"]["orderId"]
+
+
+@pytest.mark.parametrize("available_bytes", [4_659_127, 576_938])
+def test_verified_test_pdf_reserves_its_actual_size(monkeypatch, tmp_path, available_bytes):
+    import hashlib
+    from app.institutional import channel_media
+    from app.modules.inbox.infrastructure import media_files as files
+
+    content = b"%PDF-1.7\n".ljust(576_939, b" ")
+    digest = hashlib.sha256(content).hexdigest()
+    reservations = []
+
+    def execute(sql, *args):
+        if sql.startswith("SELECT"):
+            return SimpleNamespace(fetchone=lambda: (files.TOTAL_BYTES - available_bytes, 4_053_551))
+        reservations.append(args[6])
+
+    cursor = SimpleNamespace(execute=execute)
+    data = {key: str(uuid4()) for key in ("conversation", "integration", "identity", "incoming")}
+    result = {"flow_id": str(uuid4()), "pdf": content,
+              "order": {"orderId": "166337", "pdf": {"version": digest, "sha256": digest}}}
+    monkeypatch.setattr(agent.db, "one", lambda *_: None)
+    monkeypatch.setattr(agent.db, "institution", lambda *_: "institution")
+    monkeypatch.setattr(channel_media, "institution", lambda *_: "institution")
+    monkeypatch.setattr(channel_media, "mark_ready", lambda *_: None)
+    monkeypatch.setattr(files, "path", lambda identity, suffix: tmp_path / (identity + suffix))
+    monkeypatch.setattr(files, "inspect_file", lambda *_: {"hash": bytes.fromhex(digest), "mime": "application/pdf"})
+    args = (None, data, lambda *_: nullcontext(cursor), lambda _: None, lambda: None, result)
+    with pytest.raises(HTTPException, match="media_storage_quota"):
+        agent.store_verified_pdf(*args, filename="volante.pdf")
+
+    if available_bytes < len(content):
+        with pytest.raises(HTTPException, match="media_storage_quota"):
+            agent.store_verified_pdf(*args, filename="volante.pdf", reserve_exact_size=True)
+        assert not reservations
+    else:
+        attachment = agent.store_verified_pdf(*args, filename="volante.pdf", reserve_exact_size=True)
+        assert attachment["order_id"] == "166337"
+        assert reservations == [len(content)]
 
 
 @pytest.mark.parametrize("body,model_action,voice,followups", [("Mi volante", "enviar_volante", False, False),

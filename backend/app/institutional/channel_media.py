@@ -104,7 +104,11 @@ def inspect_attachment(identity, name, kind=None, *, incoming=False):
     return files.inspect_file(identity, name)
 
 
-def quota(c, settings, conversation):
+def quota(c, settings, conversation, *, reservation_bytes=None):
+    if reservation_bytes is None:
+        reservation_bytes = files.MAX_BYTES
+    if not 0 < reservation_bytes <= files.MAX_BYTES:
+        raise HTTPException(413, "media_size_limit")
     total, own = c.execute(
         (
             "SELECT ISNULL(SUM(ISNULL(ByteLength,5000000)),0),ISNULL(SUM("
@@ -116,8 +120,8 @@ def quota(c, settings, conversation):
         institution(settings),
     ).fetchone()
     if (
-        total + files.MAX_BYTES > files.TOTAL_BYTES
-        or own + files.MAX_BYTES > files.CONVERSATION_BYTES
+        total + reservation_bytes > files.TOTAL_BYTES
+        or own + reservation_bytes > files.CONVERSATION_BYTES
     ):
         raise HTTPException(413, "media_storage_quota")
 

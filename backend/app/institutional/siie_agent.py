@@ -822,7 +822,7 @@ def store_pdf(service, result):
                               lambda: service.guard(), result, filename="volante-preicfes.pdf")
 
 
-def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename):
+def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename, reserve_exact_size=False):
     from app.institutional.channel_media import quota, mark_ready
     from app.modules.inbox.infrastructure import media_files as files
 
@@ -845,17 +845,19 @@ def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename):
             if existing["MessageId"] is not None:
                 return {"already_queued": True}
         else:
-            quota(c, settings, data["conversation"])
+            reserved = len(result["pdf"]) if reserve_exact_size else None
+            quota(c, settings, data["conversation"], reservation_bytes=reserved)
             c.execute(
                 "INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,IntegrationId,IdentityId,ConversationId,"
-                "SourceKind,State,Kind,FileName,ProviderReference,ExpiresAt) "
-                "VALUES(?,?,?,?,?,'provider','processing','document',?,?,DATEADD(hour,24,SYSUTCDATETIME()))",
+                "SourceKind,State,Kind,FileName,ByteLength,ProviderReference,ExpiresAt) "
+                "VALUES(?,?,?,?,?,'provider','processing','document',?,?,?,DATEADD(hour,24,SYSUTCDATETIME()))",
                 identity,
                 db.institution(settings),
                 data["integration"],
                 data["identity"],
                 data["conversation"],
                 filename,
+                reserved,
                 json.dumps(
                     {
                         "generatedBy": "siie",

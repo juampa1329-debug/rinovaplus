@@ -1234,6 +1234,7 @@ def _run(settings, data, intent, guard, pilot):
                 },
             },
             filename="volante-cbn-test.pdf" if pilot else "volante-cbn.pdf",
+            reserve_exact_size=bool(pilot),
         )
         if document.get("already_queued"):
             if still_pending:
@@ -1268,6 +1269,10 @@ def _run(settings, data, intent, guard, pilot):
             else " Es un volante de prueba. Por favor, no realices ningún pago."
         )
     except HTTPException as error:
+        if pilot and error.detail == "media_storage_quota":
+            data["siie_tool_error_code"] = error.detail
+            return ("Tu volante ya está disponible en SIIE Test. RinovaPlus alcanzó el límite de "
+                    "almacenamiento y no pudo adjuntar el PDF. Podrás pedir el mismo volante cuando haya espacio.")
         if not str(error.detail).startswith("siie_commercial_"):
             raise
         data["siie_tool_error_code"] = error.detail
