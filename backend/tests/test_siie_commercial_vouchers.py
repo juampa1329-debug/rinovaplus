@@ -740,6 +740,94 @@ def test_consults_once_before_assignment_and_again_before_generation(consulted_s
                                                "Commercial/GenerarVolante.aspx"]
 
 
+@pytest.mark.parametrize("same_installment", [False, True])
+def test_next_voucher_uses_the_installment_selected_by_siie(consulted_source, flow, same_installment):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    state = consult_response(voucher=1911)
+    detail_id, voucher_id = (2911, 1911) if same_installment else (2912, 1912)
+
+    def issue(sent):
+        assert sent == {"idEstudiante": 320, "idPlanEstudiante": 901}
+        state["planes"][0]["detalles"][detail_id - 2911]["volantes"] = [{"idVolante": voucher_id}]
+        return (200 if same_installment else 201), {
+            "idVolante": voucher_id, "idDetallePlanEst": detail_id, "reutilizado": same_installment,
+            "pdfUrl": f"Commercial/VolantePdf.aspx?id={voucher_id}",
+        }
+
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = issue
+    receipt, _ = workflow.issue(ENGLISH, PLAN, require_assignment=True, next_installment=True)
+    assert receipt["previous_detail"] == 2911
+    assert receipt["idDetallePlanEst"] == detail_id
+    assert records[enrollment_key(client.environment, ENGLISH)]["private"]["voucher"]["idVolante"] == voucher_id
+    assert workflow.issue(ENGLISH, PLAN)[0]["idVolante"] == voucher_id
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+def test_no_pending_installment_with_null_details_has_a_specific_answer(consulted_source, flow, monkeypatch):
+    client, calls, routes = consulted_source
+    _, records = flow
+    state = consult_response()
+    state["planes"][0]["detalles"] = None
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (409, {"codigo": "plan_pagado"})
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés")], []))
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+
+    data = {}
+    reply = agent._run(None, data, {"declaration": {"type": "CC", "number": "FIXTURE42"},
+                                  "programs": ["Inglés"], "owner": {}, "next_installment": True,
+                                  "next_voucher_requested": True},
+                       lambda: None, {"registration_ids": [ENGLISH["idInscripcion"]],
+                                      "document_sha256": siie_chat_test.document_hash({"type": "CC", "number": "FIXTURE42"})})
+    assert "SIIE no encontró una cuota pendiente" in reply
+    assert not data.get("siie_document")
+    assert "pending" not in records[enrollment_key(client.environment, ENGLISH)]["private"]
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+def test_uncertain_next_voucher_reconciles_the_later_native_receipt(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    state = consult_response(voucher=1911)
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (503, {"codigo": "service_unavailable"})
+    with pytest.raises(HTTPException, match="siie_commercial_operation_unconfirmed"):
+        workflow.issue(ENGLISH, PLAN, next_installment=True)
+    with pytest.raises(HTTPException, match="siie_commercial_operation_needs_reconciliation"):
+        workflow.issue(ENGLISH, PLAN, next_installment=True)
+    state["planes"][0]["detalles"][1]["volantes"] = [{"idVolante": 1912}]
+    assert workflow.issue(ENGLISH, PLAN, next_installment=True)[0]["idVolante"] == 1912
+    assert "pending" not in records[enrollment_key(client.environment, ENGLISH)]["private"]
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeypatch):
+    client, _, routes = consulted_source
+    declaration = {"type": "CC", "number": "FIXTURE42"}
+    pilot = {"registration_ids": [ENGLISH["idInscripcion"]],
+             "document_sha256": siie_chat_test.document_hash(declaration)}
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés")], []))
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
+                        lambda *args, **kw: {"order_id": args[-1]["order"]["orderId"]})
+    state = consult_response(voucher=1911)
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
+        "idVolante": 1912, "idDetallePlanEst": 2912, "pdfUrl": "Commercial/VolantePdf.aspx?id=1912",
+    })
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+
+    data = {}
+    response = agent._run(None, data, {"declaration": declaration, "programs": ["Inglés"], "owner": {},
+                                      "next_installment": True, "next_voucher_requested": True}, lambda: None, pilot)
+    assert "cuota pendiente que indicó SIIE" in response
+    assert data["siie_document"]["order_id"] == "1912"
+
+
 @pytest.mark.parametrize("case", ["blocked", "other_program", "other_period", "lookup_unavailable", "ambiguous_pdf"])
 def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flow, case, monkeypatch):
     monkeypatch.setattr("time.sleep", lambda _: None)
@@ -1191,6 +1279,19 @@ def test_test_audio_can_request_a_voucher_from_the_document_already_in_chat(monk
     }
     monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 0})
     assert agent._request(None, None, context, "[audio]", spoken, pilot) == {"document_required": "both"}
+
+
+@pytest.mark.parametrize("body,expected", [
+    ("Ya pagué la primera cuota, envíame mi volante", True),
+    ("Envíame el volante de la siguiente cuota", True),
+    ("Ya pagué, no me envíes el volante de la siguiente cuota", False),
+])
+def test_test_chat_requires_an_explicit_request_to_issue_the_next_voucher(monkeypatch, body, expected):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "test_financial_refresh", lambda *a, **kw: ({"type": "CC", "number": "FIXTURE42"}, "doc", None))
+    monkeypatch.setattr(agent, "document_binding", lambda *_: "document")
+    assert bool(agent._request(None, None, {}, body, {}, {"search_test_catalog": True}).get("next_voucher_requested")) is expected
 
 
 @pytest.mark.parametrize("transcript", ["Opción 1", "Opción uno"])

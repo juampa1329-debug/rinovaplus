@@ -8,6 +8,10 @@ En Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Run
 
 Rinova consulta `Commercial/ConsultarPlan.aspx` con `idEstudiante` e `idProgramaOfrecido` antes de asignar o emitir un volante. Usa la asignación cuyo programa y período coinciden. Si la cuota inicial tiene un volante único, lo recupera con `Commercial/VolantePdf.aspx`. El catálogo sólo se ofrece si SIIE confirma que el estudiante puede elegir un plan. La presencia de un volante confirma su emisión. El endpoint de consulta actual de Test no confirma pagos.
 
+El flujo de Test delega la selección de la cuota pendiente a `Commercial/GenerarVolante.aspx` cuando el contacto pide la siguiente cuota. Envía los identificadores verificados del estudiante y la asignación. SIIE puede devolver el PDF de la misma cuota si sigue pendiente o seleccionar la siguiente. Rinova conserva el recibo y consulta el estado si una emisión queda sin confirmar. Si SIIE responde `plan_pagado`, informa que no encontró otra cuota pendiente. Cuando el plan viene sin detalle de cuotas, Rinova no acredita el pago de un volante concreto.
+
+Se comprobó por HTTPS que la asignación Test `43882` devuelve `plan_pagado` y `detalles: null`. Las pruebas automatizadas cubren el reenvío de la misma cuota, el PDF de la siguiente y la recuperación tras una respuesta incierta. La comprobación de una cuota siguiente con datos completos de SIIE Test sigue pendiente.
+
 El 16 de diciembre de 2026 se verificó la ruta en Test y se recibió un 404 HTML en SIIE Producción. La consulta se activa en Producción con `SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION=true` cuando SIIE publique la misma ruta y se confirme su contrato por HTTPS.
 
 Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada.

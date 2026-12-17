@@ -169,12 +169,14 @@ class CommercialClient:
             route == "assignment" and status == 409 and code == "plan_existente"
         ):
             if method == "POST":
-                safe_code = "concepto_incompatible" if code == "concepto_incompatible" else provider_error_code(code)
+                safe_code = code if code in ("concepto_incompatible", "plan_pagado") else provider_error_code(code)
                 logger.warning(
                     "siie_commercial_response_rejected endpoint=%s status=%d provider_code=%s",
                     path, status, safe_code or "unknown",
                 )
             if route == "voucher" and status == 409:
+                if code == "plan_pagado" and self.environment.base_url == siie_environment.TEST_ORIGIN:
+                    raise HTTPException(409, "siie_commercial_no_pending_installments")
                 raise HTTPException(409, "siie_commercial_voucher_review")
             raise HTTPException(502, "siie_commercial_operation_unconfirmed")
         return status, data
@@ -266,28 +268,34 @@ class CommercialClient:
             raise HTTPException(409, "siie_commercial_assignment_review")
         assignment_id = native_id(item.get("idPlanEstudiante"))
         plan_id = native_id(item.get("idPlan"))
-        details = rows(item.get("detalles"))
-        terms = schedule(details)
+        test = self.environment.base_url == siie_environment.TEST_ORIGIN
+        missing_details = test and "detalles" in item and item["detalles"] in (None, [])
+        details = [] if missing_details else rows(item.get("detalles"))
+        terms = [] if missing_details else schedule(details)
         detail_ids = [native_id(detail.get("idDetallePlanEst")) for detail in details]
         if len(set(detail_ids)) != len(detail_ids):
             invalid()
-        first = min(range(len(terms)), key=lambda index: terms[index]["fechaPago"])
         # ConsultarPlan shows issued vouchers, but it does not confirm payments.
-        # Never select a later installment just because the first has a voucher.
-        linked = details[first].get("volantes")
-        volantes = rows(linked if linked is not None else [])
-        if len(volantes) > 1:
-            raise HTTPException(409, "siie_commercial_voucher_review")
-        voucher = None
-        if volantes:
+        # Use later vouchers only to reconcile a receipt, not as proof of payment.
+        by_date = sorted(range(len(terms)), key=lambda index: terms[index]["fechaPago"])
+        vouchers = {}
+        for index in by_date if test else by_date[:1]:
+            linked = details[index].get("volantes")
+            volantes = rows(linked if linked is not None else [])
+            if len(volantes) > 1 and index == by_date[0]:
+                raise HTTPException(409, "siie_commercial_voucher_review")
+            if len(volantes) != 1:
+                continue
             voucher_id = native_id(volantes[0].get("idVolante"))
             query = urlencode({"idEstudiante": student, "idPlanEstudiante": assignment_id,
-                               "idDetallePlanEst": detail_ids[first], "idVolante": voucher_id})
-            voucher = {"idVolante": voucher_id, "idDetallePlanEst": detail_ids[first],
+                               "idDetallePlanEst": detail_ids[index], "idVolante": voucher_id})
+            vouchers[detail_ids[index]] = {"idVolante": voucher_id, "idDetallePlanEst": detail_ids[index],
                        "pdfUrl": self.environment.endpoint("Api/CRM/v1/Commercial/VolantePdf.aspx") + "?" + query}
         return {"can_assign": False, "assignment": {"idPlanEstudiante": assignment_id},
                 "plan": {"idPlan": plan_id, "nombre": f"Plan {plan_id}", "detalles": terms},
-                "voucher": voucher, "detail_ids": tuple(detail_ids)}
+                "voucher": vouchers.get(detail_ids[by_date[0]]) if by_date else None,
+                "detail_ids": tuple(detail_ids[index] for index in by_date),
+                **({"vouchers": vouchers} if test else {})}
 
     def assign(self, registration, option):
         student = positive(registration["idEstudiante"])
