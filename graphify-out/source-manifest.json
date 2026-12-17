@@ -302,6 +302,11 @@
       "lines": 49,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-new-contacts-launch-20261217.json": {
+      "sha256": "0cd99ab7b16248dba90aa73535c906dec5e126f4c36e5cf76e840c04dc10a49d",
+      "lines": 107,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-next-installment-20261202.json": {
       "sha256": "1b5dc7de1759ed51f5a78c76b61461f696504536a17229bbd5d960a4a433ebe4",
       "lines": 127,
@@ -1083,8 +1088,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "6231e549ed50bc5e9344be58a7714c9e926b84d0f19fd8a061426223853a44a6",
-      "lines": 801,
+      "sha256": "cf4c5aa8823dbd455bdccd4790e7fc79ef257fadc2ca71edd7ff72574ee00985",
+      "lines": 802,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1530,6 +1535,11 @@
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261216.md": {
       "sha256": "276b249ca893515755885e7e136ca8489664b587976d50c6f962a08edcb9a241",
       "lines": 33,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261217.md": {
+      "sha256": "07ffde524754751a41eb8e552da216d0439f6cf46f26e0d37aad44a498fd719c",
+      "lines": 35,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md": {
@@ -2102,6 +2112,11 @@
       "lines": 350,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261217-01.json": {
+      "sha256": "f3ad9bba943ff8d40f56250645cd4868b67c1eff1d44f4ef6f8222d0311bbfb7",
+      "lines": 375,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2413,6 +2428,7 @@
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261214.md",
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261215.md",
     "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261216.md",
+    "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261217.md",
     "docs/adaptation/PREICFES_NEW_SUPPORT_RECOVERY_20261202.md",
     "docs/adaptation/PREICFES_NEXT_INSTALLMENT_20261202.md",
     "docs/adaptation/PREICFES_PAYMENT_MESSAGES_20261204.md",
@@ -2526,19 +2542,20 @@
     "docs/adaptation/fragments/continuity-20261216-02.json",
     "docs/adaptation/fragments/continuity-20261216-03.json",
     "docs/adaptation/fragments/continuity-20261216-04.json",
-    "docs/adaptation/fragments/continuity-20261216-upstream.json"
+    "docs/adaptation/fragments/continuity-20261216-upstream.json",
+    "docs/adaptation/fragments/continuity-20261217-01.json"
   ],
   "counts": {
-    "semantic_sources": 220,
+    "semantic_sources": 222,
     "code_sources": 171,
-    "semantic_nodes": 1367,
-    "semantic_edges": 1753,
+    "semantic_nodes": 1382,
+    "semantic_edges": 1767,
     "ast_nodes": 2017,
     "ast_edges": 6971,
     "literal_code_references": 49,
-    "raw_edges": 8773,
-    "nodes": 3384,
-    "edges": 7179,
+    "raw_edges": 8787,
+    "nodes": 3399,
+    "edges": 7193,
     "communities": 217
   },
   "integrity_counts": {
@@ -2554,7 +2571,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "96babcc644b779ba6b338a47948ab1e712a1b00ed60675f713a097d8b8af38da",
+  "input_fingerprint": "5b85877f4864b9b3724acfbfb5334ea1cccb05a3b59790a34907473ae9270f05",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_broadcast_registered_setup",
@@ -2943,12 +2960,12 @@
       ]
     }
   ],
-  "graph_sha256": "f4f529b4f754bf6ef71a03a2f8621c076557f4354f98da6faf9a195c4b39534e",
+  "graph_sha256": "4fa7119fff0b3bcdf26490ff487cb1aabdc67125848aceef095927fba481924d",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "fb15c7bdbd867d11fe0eaa663801ccf35e1197255673b065802a636c414e9b3a"
+  "query_sha256": "6a63478fe5e7b3232a33264abac8da968371224908da09e48bde23cdda9fae2a"
 }

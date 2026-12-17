@@ -1953,5 +1953,15 @@
     "mtime": 1797443875.4858093,
     "ast_hash": "fcd9bd10679130580688a31c2fbed2ba",
     "semantic_hash": "fcd9bd10679130580688a31c2fbed2ba"
+  },
+  "artifacts/live/preicfes-new-contacts-launch-20261217.json": {
+    "mtime": 1797527455.9531615,
+    "ast_hash": "2277c7e93638a1af8a35c5a8e96fc4f2",
+    "semantic_hash": "2277c7e93638a1af8a35c5a8e96fc4f2"
+  },
+  "docs/adaptation/PREICFES_NEW_CONTACTS_LAUNCH_20261217.md": {
+    "mtime": 1797527455.6101608,
+    "ast_hash": "9668c314c938a2ac04e5fd41944f48b4",
+    "semantic_hash": "9668c314c938a2ac04e5fd41944f48b4"
   }
 }

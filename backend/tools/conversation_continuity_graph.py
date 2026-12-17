@@ -32,6 +32,7 @@ FRAGMENT_GLOBS = (
     "continuity-20261214*.json",
     "continuity-20261215*.json",
     "continuity-20261216*.json",
+    "continuity-20261217*.json",
 )
 CODE_SOURCES = (
     "frontend/src/institution/BroadcastRegisteredReview.tsx",
@@ -511,7 +512,7 @@ def current_sources(semantic_sources: dict, fragments: list[str]) -> dict:
 
 def discover_document_scope() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix()
-                  for pattern in ("*2026112[45678].md", "*20261130.md", "*2026120[124579].md", "*20261210.md", "*20261214.md", "*20261215.md", "*20261216.md")
+                  for pattern in ("*2026112[45678].md", "*20261130.md", "*2026120[124579].md", "*20261210.md", "*20261214.md", "*20261215.md", "*20261216.md", "*20261217.md")
                   for p in (ROOT / "docs/adaptation").glob(pattern))
 
 
