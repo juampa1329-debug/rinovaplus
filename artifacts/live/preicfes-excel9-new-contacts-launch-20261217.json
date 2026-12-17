@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "operation": "PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217",
+  "audited_at_utc": "2026-12-17T20:37:35Z",
+  "source": {
+    "file": "PREICFES ALTA COMPETENCIA (9).xlsx",
+    "sha256": "493f17148c02ebf602dd25f1b79fd07510f36c08dc458eeba3c1b744883dec4f",
+    "sheet": "Inscritos",
+    "first_row": 2, "last_row": 226,
+    "data_rows": 225, "grouped_entries": 221, "valid_unique_phones": 217,
+    "additional_phones_vs_excel8": 3,
+    "all_pending_policy_yes": true,
+    "official_documents_omitted": true, "original_unchanged": true
+  },
+  "classification": {
+    "native_ready": 3, "held": 218, "possible_existing_crm": 212,
+    "invalid_or_absent_phone": 4, "conflicting_names_and_emails": 1, "conflicting_emails": 1,
+    "existing_not_assumed_informed_or_duplicate": true,
+    "precreation_exact_phone_matches": 0, "integrations_or_merges": 0
+  },
+  "crm": {"new_profiles_created": 3, "unique_contact_ids": 3, "source_refs_exact": true, "disjoint_from_excel8_eight_new_profiles": true, "existing_overwritten_or_merged": 0, "legal_academic_links_created": 0},
+  "authorization": {"source_policy_form_and_owner_order": true, "processed": 3, "enabled": 3, "held": 0, "expiry_input_local": "2026-12-18T20:59", "individual_utc_readback": false, "other_contacts_renewed": 0, "revocations_overridden": 0},
+  "campaign": {
+    "name": "PRE-ICFES · Alta Competencia · Nuevos Excel (9) · 17Dic2026",
+    "version": 1, "state": "running", "activation_count": 1,
+    "sender": "WhatsApp CBN 311",
+    "template": "cbn_bienvenida_cursos_interes_juan_pablo_v4",
+    "category": "MARKETING", "language": "es", "approved_active": true,
+    "expired_or_registered_voucher_templates_not_reused": true,
+    "approved_copy_unchanged": true, "new_meta_submissions": 0,
+    "variables": ["Primer nombre", "Campo CRM · Programas de interés en origen"],
+    "resolved_program": "PRE-ICFES CBN · Alta Competencia",
+    "selected": 3, "preflight_eligible": 3, "preflight_excluded": 0,
+    "prepared_before_activation": 3, "attempts_before_activation": 0,
+    "exact_unique_contact_identity_recipient_phone_sets": true,
+    "sent_stage": "Seguimiento", "later_advisor_stage_changes_protected": true
+  },
+  "receipt_cut": {"recipients": 3, "attempts": 1, "accepted": 1, "delivered": 1, "read": 0, "reply_exact_reference": 0, "prepared": 2, "queued": 0, "failed": 0, "uncertain": 0, "max_attempts": 1, "manual_retries": 0, "workers_continue": true, "is_final_delivery_result": false},
+  "safety": {"optout_human_progress_siie_deduplication_preserved": true, "daily_3000_interval_30_quiet_hours_unchanged": true, "source_dates_not_conversation_dates": true, "prices_dates_models_limits_services_pilots_unchanged": true, "application_code_changes": 0, "ddl_academic_financial_actions": 0, "backend_redeploy_required": false},
+  "privacy": {"public_pii": false, "private_folder": ".local/preicfes-20261217-excel9", "offline_graph_separate_from_crm_memory": true}
+}

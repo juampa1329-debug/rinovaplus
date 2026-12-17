@@ -1963,5 +1963,15 @@
     "mtime": 1797527455.6101608,
     "ast_hash": "9668c314c938a2ac04e5fd41944f48b4",
     "semantic_hash": "9668c314c938a2ac04e5fd41944f48b4"
+  },
+  "artifacts/live/preicfes-excel9-new-contacts-launch-20261217.json": {
+    "mtime": 1797543948.6931179,
+    "ast_hash": "3ed41ccf49c84f8b1c6869edf85d52d8",
+    "semantic_hash": "3ed41ccf49c84f8b1c6869edf85d52d8"
+  },
+  "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md": {
+    "mtime": 1797543948.3499181,
+    "ast_hash": "897aa05e07fb800782e0bbc8384528c3",
+    "semantic_hash": "897aa05e07fb800782e0bbc8384528c3"
   }
 }
