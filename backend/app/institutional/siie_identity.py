@@ -130,6 +130,9 @@ def identity_input(body):
         # A complete, anchored declaration may put its label and number on separate lines.
         body = body.replace("\r", " ").replace("\n", " ")
     value = text(body)
+    value = re.sub(
+        r"^(?:HOLA|BUEN DIA|BUENOS DIAS|BUENAS TARDES|BUENAS NOCHES)[,!. ]+", "", value
+    )
     prefix = (
         r"(?:(?:ES |TENGO )|(?:(?:QUE PENA|PERDON|DISCULPA)[, ]+)?"
         r"(?:FUE CON|USE|LO LLENE CON) )?"
