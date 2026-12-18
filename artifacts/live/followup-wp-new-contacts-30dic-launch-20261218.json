@@ -1,0 +1,416 @@
+{
+  "audited_at_utc": "2026-12-18T16:32:38.895087+00:00",
+  "source": {
+    "filename": "PREICFES (3).xlsx",
+    "sha256": "37a1ce223210efa768974fa835ed9211f979040bf51bc00648ca94a5b757fef6",
+    "sheet": "SEGUIMIENTO WP",
+    "first_row": 3,
+    "last_row": 621,
+    "mapped_data_rows": 617,
+    "grouped_entries": 608,
+    "columns": {
+      "name": 0,
+      "phone": 1,
+      "program": 2,
+      "notes": 3
+    },
+    "unrequested_preicfes_sheet_untouched": true,
+    "red_row": 202,
+    "scope": "Whole requested sheet; no instruction to restrict this new file to below the red line."
+  },
+  "classification": {
+    "new_imported": 71,
+    "held": 537,
+    "possible_crm_match": 383,
+    "missing_or_invalid_phone": 152,
+    "shared_phone_name_conflict": 2,
+    "new_without_name": 22,
+    "new_multi_interest": 0
+  },
+  "phone_check": {
+    "exact_matches": 0,
+    "no_phone_match": 71,
+    "integrations": 0,
+    "merges": 0
+  },
+  "routes": {
+    "processed": 71,
+    "enabled": 71,
+    "held": 0,
+    "account": "WhatsApp · CBN 311",
+    "evidence": "Explicit owner order and previously confirmed CBN policies for information requests; spreadsheet has no individual consent column, not fabricated.",
+    "expiry_input_browser_local": "2026-12-19T20:59",
+    "individual_utc_not_requeried": true,
+    "rejected_attempt": "Origin length208 exceeded limit200 before batch processing; corrected origin within200 then71/71/0. No historical renewals."
+  },
+  "template": {
+    "name": "cbn_retoma_programa_descuento_30dic_juan_pablo_v1",
+    "language": "es",
+    "category": "MARKETING",
+    "submissions": 1,
+    "observed_state": "APPROVED",
+    "presentation": "Juan Pablo; generic greeting accommodates22 nameless records",
+    "body_variables": {
+      "1": "Reviewed canonical program",
+      "2": "Program-specific supported benefit",
+      "3": "Same existing finance conditions; owner-confirmed30Dec deadline"
+    },
+    "footer": "Juan Pablo · CBN | Puedes pedir no recibir mensajes.",
+    "buttons": [
+      "Conocer el programa",
+      "Ver plan de pagos",
+      "No recibir mensajes"
+    ]
+  },
+  "campaigns": {
+    "reposteria": {
+      "program": "Repostería y Pastelería",
+      "selected": 13,
+      "eligible_before_prepare": 13,
+      "excluded_before_prepare": 0,
+      "version": 4,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 13,
+        "states": {
+          "delivered": 1,
+          "prepared": 12
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Repostería y Pastelería y quiero acompañarte a dar el siguiente paso.\n\nEn 3 semestres puedes desarrollar tus creaciones y complementar tu formación con una beca opcional del 100 % para Negocios del Sector Gastronómico. Obtienes un diploma adicional al completar esa carrera.\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $770.000 COP hasta el 30/12/2026 y 3 cuotas de $770.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $3.080.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "electronica": {
+      "program": "Mantenimiento Electrónico y Energías Renovables",
+      "selected": 15,
+      "eligible_before_prepare": 15,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 15,
+        "states": {
+          "prepared": 15
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Mantenimiento Electrónico y Energías Renovables y quiero acompañarte a dar el siguiente paso.\n\nSon 3 semestres de formación para orientar tu curiosidad por los equipos y las nuevas formas de energía. 🔧\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $490.000 COP hasta el 30/12/2026 y 3 cuotas de $490.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.960.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "enfermeria": {
+      "program": "Auxiliar en Enfermería",
+      "selected": 2,
+      "eligible_before_prepare": 2,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Auxiliar en Enfermería y quiero acompañarte a dar el siguiente paso.\n\nSon 3 semestres presenciales, con seis meses de prácticas incluidos en clínicas y empresas del área de la salud. Una ruta para darle formación a tu vocación de cuidar. 🩺\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $550.000 COP hasta el 30/12/2026 y 3 cuotas de $550.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $2.200.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "barismo": {
+      "program": "Barismo y Bartender",
+      "selected": 7,
+      "eligible_before_prepare": 7,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 7,
+        "states": {
+          "prepared": 7
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Barismo y Bartender y quiero acompañarte a dar el siguiente paso.\n\nCombina el arte del café con la coctelería: 2 diplomas en 2 semestres. Además, puedes elegir una beca opcional del 100 % para Negocios del Sector Gastronómico y obtener otro diploma al completar esa carrera. ☕🍸\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $770.000 COP hasta el 30/12/2026 y 3 cuotas de $770.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $3.080.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "administrativo": {
+      "program": "Asistente Administrativo",
+      "selected": 2,
+      "eligible_before_prepare": 2,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Asistente Administrativo y quiero acompañarte a dar el siguiente paso.\n\nSon 3 semestres de formación para orientar tu interés hacia la organización y el funcionamiento de una empresa. 📋\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $365.000 COP hasta el 30/12/2026 y 3 cuotas de $365.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.460.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "cocina": {
+      "program": "Cocina Nacional e Internacional",
+      "selected": 2,
+      "eligible_before_prepare": 2,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Cocina Nacional e Internacional y quiero acompañarte a dar el siguiente paso.\n\nSon 4 semestres y puedes elegir una beca opcional del 100 % para toda la carrera de Negocios del Sector Gastronómico. Al completar ambas carreras, obtienes el Gran Diploma en Arte Gastronómico. 🍳\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $1.300.000 COP hasta el 30/12/2026 y 3 cuotas de $1.300.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $5.200.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "logistica": {
+      "program": "Logística Portuaria y Marítima",
+      "selected": 2,
+      "eligible_before_prepare": 2,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Logística Portuaria y Marítima y quiero acompañarte a dar el siguiente paso.\n\nPuedes complementar tu formación con una beca opcional del 100 % para toda la carrera de Gestión Ambiental y obtener un diploma adicional al completar esa segunda carrera. 🚢\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $490.000 COP hasta el 30/12/2026 y 3 cuotas de $490.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.960.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "general": {
+      "program": "Oferta académica general",
+      "selected": 11,
+      "eligible_before_prepare": 11,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 11,
+        "states": {
+          "prepared": 11
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre la oferta académica de CBN y quiero acompañarte a dar el siguiente paso.\n\nPodemos comparar las áreas de gastronomía, salud, administración, tecnología, idiomas y logística para elegir una formación que conecte con tu proyecto. CBN está en Santa Marta y cuenta con calidad institucional certificada por ICONTEC.\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nEl descuento y la financiación se revisan según el programa que elijas. Te explicaré el valor total y el abono inicial de cada opción antes de inscribirte; las becas complementarias sólo aplican a los programas que las ofrecen y son opcionales.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "primera_infancia": {
+      "program": "Atención Integral a Primera Infancia / Preescolar",
+      "selected": 2,
+      "eligible_before_prepare": 2,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 2,
+        "states": {
+          "prepared": 2
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Atención Integral a Primera Infancia / Preescolar y quiero acompañarte a dar el siguiente paso.\n\nSon 4 semestres para darle una ruta a tu interés por acompañar a los niños en sus primeros años. 🌱\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $365.000 COP hasta el 30/12/2026 y 3 cuotas de $365.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.460.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "administrativo_salud": {
+      "program": "Auxiliar Administrativo en Salud",
+      "selected": 7,
+      "eligible_before_prepare": 7,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 7,
+        "states": {
+          "prepared": 7
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Auxiliar Administrativo en Salud y quiero acompañarte a dar el siguiente paso.\n\nSon 3 semestres para orientar tu interés hacia la gestión y la atención al usuario en el sector salud. 🏥\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $550.000 COP hasta el 30/12/2026 y 3 cuotas de $550.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $2.200.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "software": {
+      "program": "Desarrollo de Software y Aplicaciones Móviles",
+      "selected": 1,
+      "eligible_before_prepare": 1,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 1,
+        "states": {
+          "prepared": 1
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "delivered": 0,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Desarrollo de Software y Aplicaciones Móviles y quiero acompañarte a dar el siguiente paso.\n\nSon 4 semestres para aprender a diseñar y crear aplicaciones a partir de tus ideas. 💻\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $490.000 COP hasta el 30/12/2026 y 3 cuotas de $490.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.960.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "ingles": {
+      "program": "Inglés A1 y A2",
+      "selected": 5,
+      "eligible_before_prepare": 5,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 5,
+        "states": {
+          "delivered": 1,
+          "prepared": 4
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Inglés A1 y A2 y quiero acompañarte a dar el siguiente paso.\n\nPuedes cursar A1 y A2 juntos en un solo semestre, trabajando comprensión auditiva, lectura, escritura y conversación, con certificación por nivel. Después puedes continuar con los niveles superiores. 🗣️\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nRevisemos la inversión y las opciones de pago de tu bloque A1-A2 para elegir la jornada que te conviene. Te confirmaré el valor total y las condiciones antes de iniciar la inscripción.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "aduanas": {
+      "program": "Aduanas y Procesos Logísticos y Automatización",
+      "selected": 1,
+      "eligible_before_prepare": 1,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre Aduanas y Procesos Logísticos y Automatización y quiero acompañarte a dar el siguiente paso.\n\nPuedes elegir una beca opcional del 100 % para toda la carrera de Gestión Ambiental y obtener un diploma adicional al completar esa segunda formación. 📦\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nPara el primer semestre de 2027: abono inicial de $365.000 COP hasta el 30/12/2026 y 3 cuotas de $365.000 el 08/03, 12/04 y 11/05 de 2027. Total del semestre: $1.460.000. Fechas sujetas a cambio.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    },
+    "preicfes": {
+      "program": "PRE-ICFES Alta Competencia",
+      "selected": 1,
+      "eligible_before_prepare": 1,
+      "excluded_before_prepare": 0,
+      "version": 1,
+      "activations": 1,
+      "receipt_cut": {
+        "recipients": 1,
+        "states": {
+          "delivered": 1
+        },
+        "attempts": 1,
+        "accepted": 1,
+        "delivered": 1,
+        "read": 0,
+        "reply": 0,
+        "errors": {}
+      },
+      "message": "Hola 👋 Mi nombre es Juan Pablo, del equipo de Admisiones de CBN.\n\nNos pediste información sobre PRE-ICFES CBN · Alta Competencia y quiero acompañarte a dar el siguiente paso.\n\nPrepárate para Saber 11 con 120 horas presenciales, simulacros, material de estudio y una plataforma con más de 5.000 preguntas y tutor de IA 24/7. 🎯\n\nExtendimos hasta el 30 de diciembre de 2026 el plazo para aprovechar el descuento, conservando los mismos valores y condiciones de esta oferta.\n\nCon 50 % de descuento, el precio base de $1.600.000 COP queda en $800.000 de contado. Si financias: abono de $220.000 y 3 cuotas de $220.000; total financiado de $880.000.\n\nAntes de decidir, revisemos juntos qué aprenderías, los horarios y cómo organizar tu inversión. ¿Te comparto el programa o prefieres empezar por el plan de pagos?"
+    }
+  },
+  "preparation": {
+    "campaigns": 14,
+    "recipients": 71,
+    "unique_phones": 71,
+    "unique_recipient_ids": 71,
+    "attempts_before_activation": 0,
+    "excel10_phone_overlap": 0
+  },
+  "receipt_cut": {
+    "recipients": 71,
+    "states": {
+      "prepared": 67,
+      "delivered": 4
+    },
+    "attempts": 4,
+    "accepted": 4,
+    "delivered": 4,
+    "read": 0,
+    "reply": 0,
+    "errors": {}
+  },
+  "observed_campaign_states": {
+    "completed": [
+      "aduanas",
+      "preicfes"
+    ],
+    "running": [
+      "reposteria",
+      "electronica",
+      "enfermeria",
+      "barismo",
+      "administrativo",
+      "cocina",
+      "logistica",
+      "general",
+      "primera_infancia",
+      "administrativo_salud",
+      "software",
+      "ingles"
+    ]
+  },
+  "guardrails": [
+    "Only new profiles",
+    "No opt-outs",
+    "No advanced or enrolled contacts",
+    "Respect human control",
+    "One message per canonical person",
+    "Retain original interests and provenance",
+    "Move to Seguimiento on confirmed sent/delivered/read, protect advisor changes",
+    "3000 per24h,30seconds,existing quiet hours unchanged",
+    "No manual retries"
+  ],
+  "scope": "Configuration and offline documentation only; global prices/dates and historical campaigns unchanged; no backend redeploy."
+}

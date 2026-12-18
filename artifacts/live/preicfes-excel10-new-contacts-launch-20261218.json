@@ -1,0 +1,94 @@
+{
+  "audited_at_utc": "2026-12-18T16:36:08.265600+00:00",
+  "source": {
+    "sha256": "83e62873f7fcba4e1d33493c13e8992e45ced39b385beadececec39b47946994",
+    "source_rows": 230,
+    "first_row": 2,
+    "last_row": 231,
+    "entries": 226,
+    "unique_valid_phones": 222,
+    "additional_phones_vs_excel9": 5,
+    "stage_counts": {
+      "Pendiente": 230
+    },
+    "policy_counts": {
+      "Sí": 230
+    },
+    "source_review": 6,
+    "source_review_reasons": {
+      "Número ausente o inválido; un @usuario no permite envío sin una ruta auténtica": 4,
+      "Nombres distintos comparten teléfono: revisar sin fusionar": 1,
+      "Correos distintos para el mismo teléfono": 2
+    },
+    "mapping": {
+      "sheet": "Inscritos",
+      "first_row": 2,
+      "last_row": 231,
+      "columns": {
+        "name": 0,
+        "email": 1,
+        "phone": 4,
+        "notes": 7,
+        "last_date": 8
+      },
+      "default_program": "PRE-ICFES CBN · Alta Competencia",
+      "default_stage": "Pendiente de calificación"
+    },
+    "official_ids_not_mapped": true
+  },
+  "classification": {
+    "native_ready": 4,
+    "imported": 4,
+    "held": 222,
+    "possible_existing_crm": 216,
+    "invalid_phone": 4,
+    "name_email_conflict": 1,
+    "email_conflict": 1
+  },
+  "phone_check": {
+    "exact_matches": 0,
+    "no_phone_match": 4,
+    "integrations": 0,
+    "merges": 0
+  },
+  "routes": {
+    "processed": 4,
+    "enabled": 4,
+    "held": 0,
+    "account": "WhatsApp · CBN 311",
+    "expiry_input_browser_local": "2026-12-19T20:59",
+    "individual_utc_not_requeried": true
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Alta Competencia · Nuevos Excel (10) · 18Dic2026",
+    "version": 1,
+    "observed_final_state": "completed",
+    "activations": 1,
+    "template": "cbn_bienvenida_cursos_interes_juan_pablo_v4",
+    "language": "es",
+    "category": "MARKETING",
+    "meta_approved": true,
+    "recipient_preparation_count": 1,
+    "prepared_before_activation": 4,
+    "attempts_before_activation": 0,
+    "sent_stage": "Seguimiento"
+  },
+  "receipt_cut": {
+    "recipients": 4,
+    "states": {
+      "delivered": 3,
+      "read": 1
+    },
+    "attempts": 4,
+    "accepted": 4,
+    "delivered": 4,
+    "read": 1,
+    "reply": 2,
+    "errors": {},
+    "max_attempts_per_recipient": 1
+  },
+  "receipt_csv": 475,
+  "manual_retries": 0,
+  "session_recovery": "First session-mismatch attempt created no campaign or routes; fresh read-only preflight confirmed zero routes before corrected setup. Four imported profiles were preserved, never reimported.",
+  "scope": "Configuration and documentation only; no application code, DDL, SIIE academic/financial actions, global prices/dates, model, service or cadence changes. No backend redeploy."
+}

@@ -1973,5 +1973,25 @@
     "mtime": 1797543948.3499181,
     "ast_hash": "897aa05e07fb800782e0bbc8384528c3",
     "semantic_hash": "897aa05e07fb800782e0bbc8384528c3"
+  },
+  "artifacts/live/followup-wp-new-contacts-30dic-launch-20261218.json": {
+    "mtime": 1797611786.2543385,
+    "ast_hash": "2e8fee10801abddda954d2676cba8023",
+    "semantic_hash": "2e8fee10801abddda954d2676cba8023"
+  },
+  "artifacts/live/preicfes-excel10-new-contacts-launch-20261218.json": {
+    "mtime": 1797611768.2675982,
+    "ast_hash": "4ec5c95c19bf5b30b23e34e9aca123c6",
+    "semantic_hash": "4ec5c95c19bf5b30b23e34e9aca123c6"
+  },
+  "docs/adaptation/FOLLOWUP_WP_NEW_CONTACTS_30DIC_LAUNCH_20261218.md": {
+    "mtime": 1797611768.2785983,
+    "ast_hash": "6137de976ab581680613d94c84a1c974",
+    "semantic_hash": "6137de976ab581680613d94c84a1c974"
+  },
+  "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md": {
+    "mtime": 1797611768.2675982,
+    "ast_hash": "868b4e8f40f057d249d7ec8b0f367f38",
+    "semantic_hash": "868b4e8f40f057d249d7ec8b0f367f38"
   }
 }

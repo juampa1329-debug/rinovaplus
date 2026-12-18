@@ -112,6 +112,11 @@
       "lines": 80,
       "kind": "semantic"
     },
+    "artifacts/live/followup-wp-new-contacts-30dic-launch-20261218.json": {
+      "sha256": "ade210485f40c103717ac857b5038797a3d733f41a8ec00a1c785c563c0cba22",
+      "lines": 416,
+      "kind": "semantic"
+    },
     "artifacts/live/form-payment-closure-followup-20261127.json": {
       "sha256": "8d89881297d987caa45ca46e23a2725780946738b5878463efc5a40e458cd760",
       "lines": 20,
@@ -245,6 +250,11 @@
     "artifacts/live/preicfes-campaign-launch-20261125.json": {
       "sha256": "7d67e4b272b3b383b8403d3771aaed56c3f9b8c1fd56a0c25a7a7bb922abdf66",
       "lines": 23,
+      "kind": "semantic"
+    },
+    "artifacts/live/preicfes-excel10-new-contacts-launch-20261218.json": {
+      "sha256": "65ef6ddb07356b21f32f6c4a0873cd0c40170d4c22f668a3ae5ae86a96110559",
+      "lines": 94,
       "kind": "semantic"
     },
     "artifacts/live/preicfes-excel9-new-contacts-launch-20261217.json": {
@@ -1093,8 +1103,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "cf4c5aa8823dbd455bdccd4790e7fc79ef257fadc2ca71edd7ff72574ee00985",
-      "lines": 802,
+      "sha256": "a7d50dee3e7732fdf2073b1b447044a137ecc80a548c10488802b181d4f4684a",
+      "lines": 803,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1240,6 +1250,11 @@
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md": {
       "sha256": "d4348e629e9750c43753469fb18ee7b14f1abe4e3fefec94cca537ab74dab943",
       "lines": 59,
+      "kind": "semantic"
+    },
+    "docs/adaptation/FOLLOWUP_WP_NEW_CONTACTS_30DIC_LAUNCH_20261218.md": {
+      "sha256": "4f24e7e33d826511fa0b63cd61501a4364e1d1d5f410790c1495e2283e4a5428",
+      "lines": 40,
       "kind": "semantic"
     },
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md": {
@@ -1485,6 +1500,11 @@
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md": {
       "sha256": "b682319189b4824fc0e2508ae13eee6767aa6e8dc2b9174cd269338b61fa1337",
       "lines": 33,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md": {
+      "sha256": "e64fb91962cfe1c1a338044ab6161cf6c08c06a333d9b36e8ea21f687014826c",
+      "lines": 17,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md": {
@@ -2132,6 +2152,11 @@
       "lines": 303,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261218-01.json": {
+      "sha256": "95e790bfca2967685154e223305dbf78923957e85a2c670363a9f1bbe92175f8",
+      "lines": 946,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2389,6 +2414,7 @@
     "docs/adaptation/FOLLOWUP_RECOVERY_DELIVERY_20261207.md",
     "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
+    "docs/adaptation/FOLLOWUP_WP_NEW_CONTACTS_30DIC_LAUNCH_20261218.md",
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md",
     "docs/adaptation/GAIRA_CAMPAIGN_LAUNCH_20261202.md",
     "docs/adaptation/GAIRA_MATCHED_15_LAUNCH_20261202.md",
@@ -2432,6 +2458,7 @@
     "docs/adaptation/PENDING_CHAT_REPLIES_20261207.md",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md",
+    "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md",
     "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md",
     "docs/adaptation/PREICFES_EXISTING_CONTACTS_REVIEW_20261214.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -2560,20 +2587,21 @@
     "docs/adaptation/fragments/continuity-20261216-04.json",
     "docs/adaptation/fragments/continuity-20261216-upstream.json",
     "docs/adaptation/fragments/continuity-20261217-01.json",
-    "docs/adaptation/fragments/continuity-20261217-02.json"
+    "docs/adaptation/fragments/continuity-20261217-02.json",
+    "docs/adaptation/fragments/continuity-20261218-01.json"
   ],
   "counts": {
-    "semantic_sources": 224,
+    "semantic_sources": 228,
     "code_sources": 171,
-    "semantic_nodes": 1394,
-    "semantic_edges": 1778,
+    "semantic_nodes": 1433,
+    "semantic_edges": 1815,
     "ast_nodes": 2017,
     "ast_edges": 6971,
     "literal_code_references": 49,
-    "raw_edges": 8798,
-    "nodes": 3411,
-    "edges": 7204,
-    "communities": 221
+    "raw_edges": 8835,
+    "nodes": 3450,
+    "edges": 7241,
+    "communities": 218
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1562,
@@ -2588,7 +2616,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "edf1ef9e4167cd5ab92e040fb2c5cca3648f02333737397cf10cf9485b05c855",
+  "input_fingerprint": "69075d1b05f62dc19d96cc065f00fe79ab9df02259ebf55f76401c213a4bb441",
   "parallel_pair_summary": [
     {
       "source": "backend_tests_test_broadcast_registered_setup",
@@ -2977,12 +3005,12 @@
       ]
     }
   ],
-  "graph_sha256": "5cf18c023a4a0e3a55801a1961119e79792432825f73c714049dd3f12b1e3b23",
+  "graph_sha256": "2972c3e4001e26f36c91649812a1abd5bf17a331bc4cee4a1848ffd34e7b3eaa",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "175b679031f76e67003417e2d31a13ef3ef277494b489c061ac8dc748d6e3a71"
+  "query_sha256": "42a6cba6601aa523011fab88b6e5dd1563d8fd466e8236a6b9d9903281b91127"
 }
