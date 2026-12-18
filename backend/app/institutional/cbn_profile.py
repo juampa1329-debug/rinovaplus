@@ -1,5 +1,6 @@
 """Small editorial review of public institutional sources; never a financial source."""
 
+import re
 from uuid import NAMESPACE_URL, uuid5
 
 from app.institutional.financial_guidance import BANK, BANK_LOCATIONS, POLICY as FINANCIAL_GUIDANCE
@@ -19,6 +20,8 @@ VOUCHER_AFTER_REGISTRATION = (
 
 
 def with_voucher_invitation(text):
+    if family_rate_question(text):
+        return text
     if not any(url.casefold() in text.casefold() for url in (REGISTRATION_URL, PREICFES_REGISTRATION_URL)):
         return text
     if VOUCHER_AFTER_REGISTRATION.casefold() in text.casefold():
@@ -55,6 +58,39 @@ LOCATION_POLICY = (
     "No prometas que encontrarán físicamente al nombre de atención de la IA, ni que ya concertaste una cita. "
     "Si preguntan expresamente si eres IA, responde con transparencia."
 )
+FAMILY_RATE_GUIDANCE = (
+    "CBN ofrece una tarifa especial para hermanos, madres o padres con sus hijos y esposos. "
+    "Para solicitarla, deben diligenciar el formulario de inscripción del programa y tramitarla "
+    "presencialmente en la oficina de Admisiones de CBN, en " + ADMISSIONS_LOCATION + "."
+)
+FAMILY_RATE_POLICY = (
+    "\nTARIFA FAMILIAR: cuando pregunten por precio especial, tarifa o descuento familiar, "
+    "responde directamente. " + FAMILY_RATE_GUIDANCE + " "
+    "Comparte el formulario oficial cuando el programa esté identificado. Si ya lo diligenció, continúa desde ahí. "
+    "Para este trámite no ofrezcas el volante automático al compartir el formulario. "
+    "Admisiones confirma el valor y las condiciones en la oficina. No inventes porcentajes, importes ni acumulación "
+    "con otras promociones, ni afirmes que la tarifa ya se aplicó."
+)
+FAMILY_RATE_FACT = {
+    "topic": "tarifa_especial_familiar",
+    "source": "owner_reviewed:2026-12-18:family-rate",
+    "reviewed_at": "2026-12-18",
+    "text": FAMILY_RATE_GUIDANCE + " El valor y las condiciones se confirman en Admisiones.",
+}
+
+
+def family_rate_question(question):
+    relation = (
+        r"\b(?:familia(?:r(?:es)?)?|herman[oa]s?|madres?|padres?|mam[aá]s?|pap[aá]s?|"
+        r"hij[oa]s?|espos[oa]s?|c[oó]nyuges?|matrimonios?|maridos?)\b"
+    )
+    benefit = (
+        r"\b(?:descuentos?|rebajas?|beneficios?|promoci[oó]n|promociones)\b|"
+        r"\b(?:precios?|tarifas?|valor(?:es)?|costos?)\s+(?:especial(?:es)?|familiar(?:es)?|por\b)"
+    )
+    return bool(question and re.search(relation, question, re.I) and re.search(benefit, question, re.I))
+
+
 PAYMENT_POLICY = (
     "\nPAGOS Y ALCANCE DE TARIFAS REVISADOS POR EL TITULAR (2026-12-04): "
     "CBN no recibe pagos por Addi ni Sistecrédito. Efectivo sólo en banco; sólo débito o crédito "
@@ -241,6 +277,8 @@ def facts_for(question=None):
     facts = list(FACTS)
     if "beca" in (question or "").casefold():
         facts.append(SCHOLARSHIP_OFFICE_FACT)
+    if family_rate_question(question):
+        facts.append(FAMILY_RATE_FACT)
     if relevant(question):
         facts.extend(help_facts)
     return facts

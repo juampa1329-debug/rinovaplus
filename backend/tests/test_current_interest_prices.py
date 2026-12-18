@@ -190,6 +190,35 @@ def test_unresolved_campaign_fallback_and_public_isolation(monkeypatch, public):
     assert "COCINA" not in queries[0]
 
 
+@pytest.mark.parametrize("public,question", [
+    (False, "¿Hay precio especial para hermanos?"),
+    (False, "¿Mi hija y yo tenemos descuento si estudiamos juntas?"),
+    (False, "¿Tienen tarifa familiar para padres e hijos?"),
+    (False, "¿Qué valor especial manejan para cónyuges?"),
+    (True, "¿Hay descuento para esposos?"),
+])
+def test_family_rate_uses_shared_guidance_instead_of_the_standard_tariff(monkeypatch, public, question):
+    from app.institutional.cbn_profile import ADMISSIONS_LOCATION, FAMILY_RATE_POLICY
+    from app.institutional.program_commercial import price_request
+
+    monkeypatch.setattr(replies, "setting", lambda *_: {"document": {}, "revision": 1})
+    monkeypatch.setattr(replies, "search", lambda *_: [])
+    monkeypatch.setattr(replies, "effective", lambda *_: {"shared": [], "conversation": []})
+    material = {"selected": {"name": "Cocina", "commercial": {
+        "price_cop": 1200000, "price_concept": "Primer semestre",
+    }}}
+    monkeypatch.setattr(replies, "Catalog", lambda *_: SimpleNamespace(read_context=lambda *_: {"material": material}))
+    result = replies.context(SimpleNamespace(), SimpleNamespace(), question, public=public,
+                             selection={"configuration": {"instructions": "Orienta sobre Cocina."}})
+    facts = json.loads(result["query"])["institucion_revisada"]["facts"]
+    source = next(fact for fact in facts if fact["topic"] == "tarifa_especial_familiar")
+    assert FAMILY_RATE_POLICY in result["system"]
+    assert ADMISSIONS_LOCATION in source["text"] and "diligenciar el formulario" in source["text"]
+    assert "reviewed_price_reply" not in result
+    assert not price_request(question, [])
+    assert price_request("¿Cuál es el precio del semestre para mi hijo?", [])
+
+
 @pytest.mark.parametrize("answer,expected", [("Sí", True), ("Sí por favor", True), ("No", False),
                                              ("Gracias", False), ("Ahora quiero Turismo", False)])
 def test_accepting_assistant_payment_offer_keeps_prices(answer, expected):

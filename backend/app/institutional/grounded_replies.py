@@ -9,7 +9,7 @@ from app.institutional.knowledge import effective, search
 from app.institutional.settings import setting
 from app.modules.agents.domain import digest
 from app.modules.agents.conversation_style import instructions as style_instructions
-from app.institutional.cbn_profile import REVIEWED, facts_for
+from app.institutional.cbn_profile import FAMILY_RATE_POLICY, REVIEWED, facts_for, family_rate_question
 from app.institutional.reply_delivery import pending_bot_history
 
 RULES = (
@@ -323,6 +323,8 @@ def context(
     )
     system += skill_instructions(skill_policy)
     system += style_instructions(config)
+    if family_rate_question(retrieval):
+        system += FAMILY_RATE_POLICY
     if material.get("price_verification"):
         system += PRICE_VERIFICATION_RULES
     if comparison:

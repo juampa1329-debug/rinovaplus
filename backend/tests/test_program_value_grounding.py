@@ -45,6 +45,29 @@ def test_assigned_scholarship_procedure_uses_the_reviewed_admissions_office():
     validate_reply(json.dumps(reply), sources, [])
 
 
+def test_family_rate_is_citable_and_uses_an_in_person_process():
+    from app.institutional.cbn_profile import (
+        FAMILY_RATE_GUIDANCE,
+        FAMILY_RATE_POLICY,
+        PREICFES_REGISTRATION_URL,
+        REGISTRATION_URL,
+        VOUCHER_AFTER_REGISTRATION,
+        with_voucher_invitation,
+    )
+
+    question = "¿Hay descuento si estudio con mi hermana?"
+    messages = assemble_prompt(AdmissionsPolicy(), question, {}, [], [])
+    context = json.loads(messages[1]["content"].split("\n", 1)[1])
+    sources = context["institutional_sources_sql_primary_documents_supplemental"]
+    source = next(v for v in sources if "family-rate" in v["provenance"])
+    assert messages[0]["content"].count(FAMILY_RATE_POLICY) == 1
+    assert source["text"].startswith(FAMILY_RATE_GUIDANCE)
+    assert not any("family-rate" in v["provenance"] for v in reviewed_sources([], "¿Cuánto dura Cocina?"))
+    for url in (REGISTRATION_URL, PREICFES_REGISTRATION_URL):
+        assert with_voucher_invitation(f"{FAMILY_RATE_GUIDANCE}\n\n{url}").endswith(url)
+        assert with_voucher_invitation(f"Completa el formulario aquí {url}").endswith(VOUCHER_AFTER_REGISTRATION)
+
+
 def test_value_source_is_citable_and_unknown_evidence_is_rejected():
     from app.modules.ai.infrastructure.providers import AiError
     import pytest
