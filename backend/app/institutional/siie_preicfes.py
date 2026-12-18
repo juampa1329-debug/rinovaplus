@@ -788,12 +788,14 @@ class Finance:
         self.settle(identity,operation,result)
         return self.read(identity)
 
-    def pdf(self, identity):
+    def pdf(self, identity, *, expected_order=None):
         with self.tx() as c:
             self.actor(c); value=flow(c,self.settings,identity); private=live(c,self.settings,value)
             order=private.get("order")
             if not order:
                 raise HTTPException(409,"siie_finance_order_required")
+            if expected_order is not None and (order["orderId"], order["pdf"]["version"]) != expected_order:
+                raise HTTPException(409, "siie_finance_pdf_order_changed")
             request={**payload(private),"orderId":order["orderId"],"pdfVersion":order["pdf"]["version"]}
         data=self.request("pdf",request,private["environment"],pdf=order["pdf"])
         with self.tx() as c:

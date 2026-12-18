@@ -93,6 +93,8 @@ def replan(c, settings, operation, integration, reason):
         accepted_continuation_ids=sorted(accepted))
     if data.get("input_kind") in {"unsupported", "whatsapp_document"}:
         new_data["input_kind"] = data["input_kind"]
+    if data.get("siie_pdf_retry"):
+        new_data["siie_pdf_retry"] = data["siie_pdf_retry"]
     c.execute(
         "UPDATE crm_channels2.ProviderOperation SET ResultMetadata=? WHERE InstitutionId=? "
         "AND OperationId=? AND Status='pending'",

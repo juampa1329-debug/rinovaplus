@@ -734,7 +734,7 @@ def test_fresh_explicit_copy_request_gets_its_own_attachment_without_overwriting
 
 
 @pytest.mark.parametrize("available_bytes", [4_659_127, 576_938])
-def test_verified_test_pdf_reserves_its_actual_size(monkeypatch, tmp_path, available_bytes):
+def test_verified_preicfes_pdf_reserves_its_actual_size(monkeypatch, tmp_path, available_bytes):
     import hashlib
     from app.institutional import channel_media
     from app.modules.inbox.infrastructure import media_files as files
@@ -758,27 +758,35 @@ def test_verified_test_pdf_reserves_its_actual_size(monkeypatch, tmp_path, avail
     monkeypatch.setattr(channel_media, "mark_ready", lambda *_: None)
     monkeypatch.setattr(files, "path", lambda identity, suffix: tmp_path / (identity + suffix))
     monkeypatch.setattr(files, "inspect_file", lambda *_: {"hash": bytes.fromhex(digest), "mime": "application/pdf"})
-    args = (None, data, lambda *_: nullcontext(cursor), lambda _: None, lambda: None, result)
-    with pytest.raises(HTTPException, match="media_storage_quota"):
-        agent.store_verified_pdf(*args, filename="volante.pdf")
+    service = SimpleNamespace(settings=None, data=data, tx=lambda *_: nullcontext(cursor),
+                              actor=lambda _: None, guard=lambda: None)
 
     if available_bytes < len(content):
-        with pytest.raises(HTTPException, match="media_storage_quota"):
-            agent.store_verified_pdf(*args, filename="volante.pdf", reserve_exact_size=True)
+        with pytest.raises(agent.VoucherRetryableError, match="media_storage_quota") as failure:
+            agent.store_pdf(service, result)
+        assert failure.value.reference["order_id"] == "166337"
         assert not reservations
     else:
-        attachment = agent.store_verified_pdf(*args, filename="volante.pdf", reserve_exact_size=True)
+        attachment = agent.store_pdf(service, result)
         assert attachment["order_id"] == "166337"
         assert reservations == [len(content)]
 
 
-@pytest.mark.parametrize("body,model_action,voice,followups", [("Mi volante", "enviar_volante", False, False),
-    ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False, False),
-    ("Envíame el PDF de mi volante de contado", "ninguna", False, False),
-    ("[audio]", "ninguna", True, False), ("Envíame el PDF", "ninguna", False, True),
-    ("[audio]", "ninguna", "test", False)])
+@pytest.mark.parametrize("body,model_action,voice,followups,recovery", [
+    ("Mi volante", "enviar_volante", False, False, None),
+    ("Por favor me pueden regalar el volante de la siguiente cuota ?", "ninguna", False, False, None),
+    ("Envíame el PDF de mi volante de contado", "ninguna", False, False, None),
+    ("[audio]", "ninguna", True, False, None),
+    ("Envíame el PDF", "ninguna", False, True, None),
+    ("[audio]", "ninguna", "test", False, None),
+    ("Envíame el PDF", "ninguna", False, True, "retry"),
+    ("Envíame el PDF", "ninguna", False, True, "storage"),
+    ("Envíame el PDF", "ninguna", False, True, "already_queued"),
+    ("Envíame el PDF", "ninguna", False, True, "human"),
+    ("Envíame el PDF", "ninguna", False, True, "exhausted"),
+])
 def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fences_dispatch(
-    monkeypatch, body, model_action, voice, followups,
+    monkeypatch, body, model_action, voice, followups, recovery,
 ):
     from app.institutional import channel_outbox, siie_commercial_agent, voice_transcripts
 
@@ -795,6 +803,8 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
     state = {"revision": 1, "human": False, "finished": False}
     statements, queued, recorded, actions, authorized, attached = [], [], [], [], [], []
     transcriptions = []
+    downloads, retry_waits, generations = [], [], []
+    reference = {"flow_id": flow_id, "order_id": str(uuid4()), "version": "b" * 64}
     test_audio = voice == "test"
     if test_audio:
         data["siie_chat_test"] = "fixture-test-route"
@@ -804,6 +814,10 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
 
         def execute(self, *args):
             statements.append(args)
+            if "ResultCode='siie_pdf_retry_wait'" in args[0]:
+                data.update(json.loads(args[1]))
+                retry_waits.append(args[2])
+                parse_sql(postgres_sql(args[0], layout()["tables"]).replace("%s", "NULL"))
             return self
 
         def fetchone(self):
@@ -903,21 +917,49 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         agent, "AgentFinance", lambda *args: SimpleNamespace(guard=args[-1])
     )
 
-    def invoke(service, action, text):
-        service.guard()
-        actions.append((action, text))
-        state["revision"] += 1
-        service.guard()
+    def document_outcome():
         return {
             "pdf": b"fixture-pdf",
             "text": "Volante confirmado por SIIE. Prueba: no realizar pagos.",
             "followups": ["Banco e impresión láser.", "Tarjetas sólo en sede."] if followups else [],
         }
 
+    def temporary_error():
+        return agent.VoucherRetryableError(
+            HTTPException(502, "siie_finance_unavailable"),
+            flow_id, {"orderId": reference["order_id"], "pdf": {"version": reference["version"]}},
+        )
+
+    def invoke(service, action, text):
+        service.guard()
+        actions.append((action, text))
+        state["revision"] += 1
+        service.guard()
+        if recovery and recovery != "storage":
+            raise temporary_error()
+        return document_outcome()
+
+    def resume(service, retry):
+        service.guard()
+        assert all(retry[key] == value for key, value in reference.items())
+        downloads.append(retry["count"])
+        if recovery == "exhausted":
+            raise temporary_error()
+        return document_outcome()
+
     monkeypatch.setattr(agent, "invoke", invoke)
-    monkeypatch.setattr(
-        agent, "store_pdf", lambda *_: {"media_id": media, "flow_id": flow_id}
-    )
+    monkeypatch.setattr(agent, "resume_voucher_download", resume)
+    def store_pdf(*_):
+        if recovery == "already_queued":
+            return {"already_queued": True}
+        if recovery == "storage" and not downloads:
+            raise agent.VoucherRetryableError(
+                HTTPException(413, "media_storage_quota"),
+                flow_id, {"orderId": reference["order_id"], "pdf": {"version": reference["version"]}},
+            )
+        return {"media_id": media, "flow_id": flow_id}
+
+    monkeypatch.setattr(agent, "store_pdf", store_pdf)
     monkeypatch.setattr(agent, "attach", lambda *args: attached.append(args[4]) or media)
     monkeypatch.setattr(
         channel_outbox,
@@ -959,6 +1001,7 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
             return interpreted
 
         async def gemini_generation(self, model, body, before_attempt):
+            generations.append(model)
             before_attempt()
             return {
                 "candidates": [
@@ -988,6 +1031,25 @@ def test_real_reply_worker_uses_tool_result_and_queues_pdf_as_bot_then_human_fen
         assert worker.once()
         assert transcriptions == [interpreted] and not queued and not actions
     assert worker.once()
+    if recovery:
+        assert not queued and not recorded and retry_waits == [15]
+        if recovery == "human":
+            state["human"] = True
+        if recovery == "exhausted":
+            assert worker.once() and worker.once()
+            assert retry_waits == [15, 45, 120] and not queued
+        assert worker.once()
+        assert len(generations) == 1 and len(actions) == 1
+        if recovery == "exhausted":
+            assert downloads == [1, 2, 3]
+            assert recorded[-1]["siie_tool_error_code"] == "siie_finance_unavailable"
+            assert len(queued) == 1 and "mediaId" not in queued[0][0] and not attached
+            return
+        if recovery in {"human", "already_queued"}:
+            assert not queued and not attached and not worker.once()
+            assert downloads == ([] if recovery == "human" else [1])
+            return
+        assert downloads == [1]
     assert actions == [("enviar_siguiente_cuota" if agent.next_voucher_request(interpreted) else "enviar_volante", interpreted)]
     assert len(queued) == (3 if followups else 1) and queued[0][0]["mediaId"] == media
     assert len(attached) == 1
@@ -1034,13 +1096,46 @@ def test_real_voucher_includes_reviewed_payment_followups_only_outside_test(tool
         # Only render a synthetic confirmed result; no external production IO.
         p.service.read = lambda _: {"assignment": p.assignment, "order": p.order,
                                     "environment": {"base_url": "https://siieplus.online/SIIEWEBPLUS/"}}
-        p.service.pdf = lambda _: SimpleNamespace(body=p.pdf)
+        p.service.pdf = lambda _identity, **_kwargs: SimpleNamespace(body=p.pdf)
     result = agent.deliver_voucher(p.service, p.id, p.service.read(p.id))
     assert result["followups"] == ([] if test else [CASH_MESSAGE, CARD_MESSAGE])
     assert ("no realices pagos" in result["text"]) is test
     if not test:
         assert "Davivienda" in CASH_MESSAGE and "impresora láser" in CASH_MESSAGE
         assert "únicamente tarjetas débito o crédito" in CARD_MESSAGE
+
+
+def test_resume_voucher_reads_same_order_without_financial_writes(tool):
+    p = tool
+    agent.invoke(p.service, "elegir_contado", "Contado")
+    p.fail["pdf_unavailable"] = True
+    with pytest.raises(agent.VoucherRetryableError) as failure:
+        agent.invoke(p.service, "enviar_volante", "Mi volante")
+    assert failure.value.reference == {
+        "flow_id": p.id, "order_id": p.order["orderId"], "version": p.order["pdf"]["version"],
+    }
+    assert p.service.read(p.id)["order"]["orderId"] == p.order["orderId"]
+    first_download = p.calls[-1]
+    p.calls.clear()
+    p.fail.update(pdf_unavailable=False, writes=False)
+    retry = failure.value.reference
+    for key, invalid in (("flow_id", str(uuid4())), ("order_id", str(uuid4())), ("version", "f" * 64)):
+        with pytest.raises(HTTPException, match="siie_finance_pdf_order_changed"):
+            agent.resume_voucher_download(p.service, {**retry, key: invalid})
+    assert not p.calls
+    result = agent.resume_voucher_download(p.service, retry)
+    assert result["pdf"] == p.pdf and result["order"]["idVolante"] == p.order["idVolante"]
+    assert p.calls == [first_download]
+
+
+def test_pdf_read_rejects_a_different_stored_order_before_download(tool):
+    p = tool
+    agent.invoke(p.service, "elegir_contado", "Contado")
+    agent.invoke(p.service, "enviar_volante", "Mi volante")
+    p.calls.clear()
+    with pytest.raises(HTTPException, match="siie_finance_pdf_order_changed"):
+        p.service.pdf(p.id, expected_order=(str(uuid4()), p.order["pdf"]["version"]))
+    assert not p.calls
 
 
 def test_voucher_request_with_no_confirmed_plan_queues_options_without_assigning(monkeypatch):

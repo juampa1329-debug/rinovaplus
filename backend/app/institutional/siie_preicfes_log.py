@@ -56,6 +56,7 @@ CODES = frozenset({
     "siie_finance_assignment_not_confirmed",
     "siie_finance_plan_settled", "siie_finance_partial_receipt_requires_review",
     "siie_finance_accounting_review_required", "siie_finance_order_cancelled",
+    "siie_finance_pdf_order_changed",
     "siie_document_type_unavailable", "siie_document_lookup_not_found", "siie_document_lookup_review",
     "context_mismatch", "hash_mismatch", "hex64_required", "literal_mismatch",
     "object_required", "positive_integer_required", "size_out_of_range",
@@ -67,7 +68,8 @@ CODES = frozenset({
     "siie_webhook_not_configured", "siie_webhook_signature_rejected", "siie_webhook_json_required",
     "siie_webhook_too_large", "siie_webhook_invalid_event", "siie_webhook_disabled",
     "siie_webhook_person_conflict", "siie_webhook_stage_review_required", "siie_webhook_event_conflict",
-    "storage_busy", "general_storage_unavailable", "secret_not_configured", "timestamp_format",
+    "storage_busy", "general_storage_unavailable", "media_storage_quota", "media_size_limit",
+    "secret_not_configured", "timestamp_format",
     "signature_format", "clock_skew", "clock_skew_and_signature_mismatch", "signature_mismatch",
     "siie_webhook_token_rejected", "token_not_configured",
 })

@@ -469,7 +469,8 @@ class AgentFinance(finance.Finance):
         try:
             return super().request(kind, request, environment, **kwargs)
         except HTTPException as error:
-            if (kind not in {"assignment_state", "plans", "pending_order", "existing_order", "payment", "pdf"}
+            if ((kind == "pdf" and self.data.get("siie_pdf_retry"))
+                    or kind not in {"assignment_state", "plans", "pending_order", "existing_order", "payment", "pdf"}
                     or error.detail != "siie_finance_unavailable" or error.status_code not in {502, 503, 504}):
                 raise
         from time import sleep
@@ -759,8 +760,39 @@ def deliver_voucher(service, identity, work, *, reconciled=False):
         )
         require_confirmed(outcome)
         work = service.read(identity)
-    pdf = service.pdf(identity).body
+    return download_voucher(service, identity, work)
+
+
+PDF_RETRY_DELAYS = (15, 45, 120)
+
+
+class VoucherRetryableError(HTTPException):
+    def __init__(self, error, flow_id, order):
+        super().__init__(error.status_code, error.detail, error.headers)
+        self.reference = {"flow_id": flow_id, "order_id": order["orderId"], "version": order["pdf"]["version"]}
+
+
+def resume_voucher_download(service, retry):
+    identity = service.scope["flow_id"]
+    if identity != retry["flow_id"]:
+        raise HTTPException(409, "siie_finance_pdf_order_changed")
+    work = service.read(identity)
+    order = work.get("order")
+    if (not order or work.get("pending") or
+            (order["orderId"], order["pdf"]["version"]) != (retry["order_id"], retry["version"])):
+        raise HTTPException(409, "siie_finance_pdf_order_changed")
+    return download_voucher(service, identity, work)
+
+
+def download_voucher(service, identity, work):
     order = work["order"]
+    version = order["pdf"]["version"]
+    try:
+        pdf = service.pdf(identity, expected_order=(order["orderId"], version)).body
+    except HTTPException as error:
+        if error.detail != "siie_finance_unavailable" or error.status_code not in {502, 503, 504}:
+            raise
+        raise VoucherRetryableError(error, identity, order) from error
     plan = work.get("assignment", {}).get("plan", {})
     installment = next((v for v in plan.get("installments", []) if v["installmentId"] == order["installmentId"]), None)
     label = "de la cuota identificada en SIIE"
@@ -805,6 +837,10 @@ def tool_failure(error, action):
 
     code = error.detail if isinstance(error.detail, str) and error.detail in CODES else "siie_finance_unavailable"
     finance_event("agent", "service_failed", http_status=error.status_code, code=code)
+    if isinstance(error, VoucherRetryableError):
+        if code == "media_storage_quota":
+            return code, "Tu volante ya está emitido. Dejé el envío para revisión porque RinovaPlus no tiene espacio para adjuntarlo en este momento."
+        return code, "Tu volante ya está emitido, pero no pude descargarlo de SIIE en este momento. Dejé el envío para revisión."
     messages = {
         "siie_finance_expired": "El vínculo de seguridad con tu inscripción venció. Admisiones debe renovarlo para continuar con tu volante; tu plan sigue registrado.",
         "siie_registration_writes_disabled": "Tu plan sigue registrado. La emisión del volante está temporalmente desactivada en RinovaPlus; dejé el trámite para revisión.",
@@ -818,8 +854,14 @@ def tool_failure(error, action):
 
 
 def store_pdf(service, result):
-    return store_verified_pdf(service.settings, service.data, service.tx, service.actor,
-                              lambda: service.guard(), result, filename="volante-preicfes.pdf")
+    try:
+        return store_verified_pdf(service.settings, service.data, service.tx, service.actor,
+                                  lambda: service.guard(), result, filename="volante-preicfes.pdf",
+                                  reserve_exact_size=True)
+    except HTTPException as error:
+        if error.detail != "media_storage_quota":
+            raise
+        raise VoucherRetryableError(error, result["flow_id"], result["order"]) from error
 
 
 def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename, reserve_exact_size=False):
