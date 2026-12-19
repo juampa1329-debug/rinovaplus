@@ -96,6 +96,7 @@ LABELS = {
     "daily_usd_micros": "Presupuesto diario (microunidades de USD)",
     "requests_per_minute": "Solicitudes por minuto y usuario",
     "max_active_integrations": "Máximo de cuentas configuradas",
+    "attachment_storage_mb": "Cuota institucional de adjuntos (MB)",
 }
 READONLY = {
     "model",
@@ -134,7 +135,9 @@ def field_specs(model):
             nullable = any(part.get("type") == "null" for part in value["anyOf"])
         kind = value.get("type", "string")
         group = (
-            "Voz y multimedia"
+            "Almacenamiento"
+            if path == "attachment_storage_mb"
+            else "Voz y multimedia"
             if path.startswith("media.")
             or path in {"voice_name", "vision_analysis_provider"}
             else "Mensajes y contexto"

@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse
 from pydantic import Field
 
 from app.institutional.campaigns import event, key
-from app.institutional.channel_media import file_for, mark_ready
+from app.institutional.channel_media import ATTACHMENT_QUOTA_SQL, attachment_storage_bytes, file_for, mark_ready
 from app.institutional.channel_media import quota as native_quota
 from app.institutional.db import institution, one, record_operation, replay, uid
 from app.institutional.models import Strict
@@ -40,13 +40,13 @@ class Upload(Strict):
 
 
 def quota(c, s, conversation):
-    native_quota(c, s, conversation)
+    limit = native_quota(c, s, conversation)
     total = c.execute(
         "SELECT (SELECT ISNULL(SUM(ISNULL(ByteLength,5000000)),0) FROM crm_channels4.MediaAsset WHERE InstitutionId=? AND State NOT IN('deleted','rejected','failed')) + (SELECT ISNULL(SUM(TRY_CONVERT(bigint,JSON_VALUE(Document,'$.size'))),0) FROM crm_campaign8.Event WHERE InstitutionId=? AND Kind='template_asset')",
         institution(s),
         institution(s),
     ).fetchval()
-    if total + files.MAX_BYTES > files.TOTAL_BYTES:
+    if total + files.MAX_BYTES > limit:
         raise HTTPException(413, "media_storage_quota")
 
 
@@ -128,11 +128,13 @@ def upload(service, auth, body):
                 "SELECT COUNT(*),ISNULL(SUM(TRY_CONVERT(bigint,JSON_VALUE(Document,'$.size'))),0) FROM crm_campaign8.Event WHERE InstitutionId=? AND Kind='template_asset'",
                 institution(service.settings),
             ).fetchone()
-            other = c.execute(
-                "SELECT ISNULL(SUM(ISNULL(ByteLength,5000000)),0) FROM crm_channels4.MediaAsset WHERE InstitutionId=? AND State NOT IN('deleted','rejected','failed')",
+            other, configured_mb = c.execute(
+                "SELECT ISNULL(SUM(ISNULL(ByteLength,5000000)),0)," + ATTACHMENT_QUOTA_SQL
+                + " FROM crm_channels4.MediaAsset WHERE InstitutionId=? AND State NOT IN('deleted','rejected','failed')",
                 institution(service.settings),
-            ).fetchval()
-            if count >= 500 or total + other + info["size"] > files.TOTAL_BYTES:
+                institution(service.settings),
+            ).fetchone()
+            if count >= 500 or total + other + info["size"] > attachment_storage_bytes(configured_mb):
                 raise HTTPException(413, "media_storage_quota")
             value = dict(
                 id=id,

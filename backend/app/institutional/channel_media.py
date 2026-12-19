@@ -19,13 +19,21 @@ from app.institutional.channel_operations import account, configuration
 from app.institutional.channel_provider import provider_account
 from app.institutional.channel_text import sql_text
 from app.institutional.db import institution, one, record_operation, replay, uid
-from app.institutional.models import Strict
+from app.institutional.models import DEFAULT_ATTACHMENT_STORAGE_MB, Strict
 from app.institutional.store import transaction
 from app.modules.inbox.infrastructure import media_files as files
 from app.modules.inbox.infrastructure.media_remote import retrieve
 
 
 AUDIO_RESERVATION_BYTES = 1
+ATTACHMENT_QUOTA_SQL = (
+    "(SELECT JSON_VALUE(Document,'$.attachment_storage_mb') FROM crm_access.Setting "
+    "WHERE InstitutionId=? AND Section='budgets')"
+)
+
+
+def attachment_storage_bytes(configured_mb):
+    return int(DEFAULT_ATTACHMENT_STORAGE_MB if configured_mb is None else configured_mb) * 1_000_000
 
 
 class Upload(Strict):
@@ -112,21 +120,25 @@ def quota(c, settings, conversation, *, reservation_bytes=None):
         reservation_bytes = files.MAX_BYTES
     if not 0 < reservation_bytes <= files.MAX_BYTES:
         raise HTTPException(413, "media_size_limit")
-    total, own = c.execute(
+    inst = institution(settings)
+    total, own, configured_mb = c.execute(
         (
             "SELECT ISNULL(SUM(ISNULL(ByteLength,5000000)),0),ISNULL(SUM("
             "CASE WHEN ConversationId=? THEN ISNULL(ByteLength,5000000) E"
-            "LSE 0 END),0) FROM crm_channels4.MediaAsset WHERE Institutio"
+            "LSE 0 END),0)," + ATTACHMENT_QUOTA_SQL + " FROM crm_channels4.MediaAsset WHERE Institutio"
             "nId=? AND State NOT IN('deleted','rejected','failed')"
         ),
         conversation,
-        institution(settings),
+        inst,
+        inst,
     ).fetchone()
+    limit = attachment_storage_bytes(configured_mb)
     if (
-        total + reservation_bytes > files.TOTAL_BYTES
+        total + reservation_bytes > limit
         or own + reservation_bytes > files.CONVERSATION_BYTES
     ):
         raise HTTPException(413, "media_storage_quota")
+    return limit
 
 
 def mark_ready(c, settings, identity, info, reference=None):

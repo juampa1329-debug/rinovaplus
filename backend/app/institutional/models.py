@@ -281,6 +281,9 @@ class Availability(Strict):
         return value
 
 
+DEFAULT_ATTACHMENT_STORAGE_MB = 2_000
+
+
 class Budgets(Strict):
     ai_budget_unlimited: bool = False
     openrouter_balance_alert_enabled: bool = False
@@ -291,6 +294,7 @@ class Budgets(Strict):
     daily_usd_micros: int = Field(default=0, ge=0, le=10_000_000_000)
     requests_per_minute: int = Field(default=120, ge=10, le=10000)
     max_active_integrations: int = Field(default=20, ge=1, le=1000)
+    attachment_storage_mb: int = Field(default=DEFAULT_ATTACHMENT_STORAGE_MB, ge=1, le=100_000)
 
 
 class Webhook(Strict):

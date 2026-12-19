@@ -265,11 +265,12 @@ def test_materialized_media_includes_template_library_in_total_quota(monkeypatch
 
     from app.institutional import campaign_assets
 
-    monkeypatch.setattr(campaign_assets, "native_quota", lambda *a: None)
+    limit = 2_000_000_000
+    monkeypatch.setattr(campaign_assets, "native_quota", lambda *a: limit)
     monkeypatch.setattr(campaign_assets, "institution", lambda s: "institution")
     c = SimpleNamespace(
         execute=lambda *a: SimpleNamespace(
-            fetchval=lambda: campaign_assets.files.TOTAL_BYTES
+            fetchval=lambda: limit
         )
     )
     with pytest.raises(HTTPException) as e:

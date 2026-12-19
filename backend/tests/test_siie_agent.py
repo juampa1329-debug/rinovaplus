@@ -745,7 +745,7 @@ def test_verified_preicfes_pdf_reserves_its_actual_size(monkeypatch, tmp_path, a
 
     def execute(sql, *args):
         if sql.startswith("SELECT"):
-            return SimpleNamespace(fetchone=lambda: (files.TOTAL_BYTES - available_bytes, 4_053_551))
+            return SimpleNamespace(fetchone=lambda: (files.TOTAL_BYTES - available_bytes, 4_053_551, "250"))
         reservations.append(args[6])
 
     cursor = SimpleNamespace(execute=execute)

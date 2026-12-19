@@ -153,6 +153,11 @@ class Settings:
             current = setting(c, self.settings, section)
             if current["revision"] != body.revision:
                 raise HTTPException(409, "revision_conflict")
+            if section == "budgets" and "attachment_storage_mb" not in body.document:
+                # Older settings clients omit this field when saving another limit.
+                document["attachment_storage_mb"] = current["document"].get(
+                    "attachment_storage_mb", document["attachment_storage_mb"],
+                )
             if section == "ai" and document.get("language_resilience", {}).get("enabled") and document.get("language_resilience") != current["document"].get("language_resilience"):
                 authorize(c, self.settings, authority, action, recent=True)
             if section == "ai" and document.get("voice", {}).get("enabled") and document.get("voice") != current["document"].get("voice"):

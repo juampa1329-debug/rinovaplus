@@ -235,7 +235,7 @@ def test_incoming_voice_uses_the_real_size_without_weakening_the_quota(monkeypat
 
     def execute(statement, *args):
         statements.append((statement, args))
-        return SimpleNamespace(fetchone=lambda: (media.files.TOTAL_BYTES - available + 1, 1))
+        return SimpleNamespace(fetchone=lambda: (media.files.TOTAL_BYTES - available + 1, 1, "250"))
 
     cursor = SimpleNamespace(execute=execute)
     item = {"Channel": "whatsapp", "IntegrationId": str(uuid4()), "RequestedStatus": "connected"}
