@@ -25,6 +25,9 @@ from app.modules.inbox.infrastructure import media_files as files
 from app.modules.inbox.infrastructure.media_remote import retrieve
 
 
+AUDIO_RESERVATION_BYTES = 1
+
+
 class Upload(Strict):
     operation_id: str
     conversation_id: str
@@ -262,8 +265,11 @@ def register_incoming(c, settings, item, effect, linked, message):
     }:
         return
     error = None
+    # The signed provider reference does not always contain a file size.
+    # Count audio only after the bounded downloader and inspector know its size.
+    reservation = AUDIO_RESERVATION_BYTES if kind == "audio" else None
     try:
-        quota(c, settings, str(linked["ConversationId"]))
+        quota(c, settings, str(linked["ConversationId"]), reservation_bytes=reservation)
     except HTTPException as failure:
         if failure.detail != "media_storage_quota":
             raise
@@ -272,8 +278,8 @@ def register_incoming(c, settings, item, effect, linked, message):
         (
             "INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,Integr"
             "ationId,IdentityId,ConversationId,MessageId,SourceKind,State"
-            ",Kind,FileName,ProviderReference,LastErrorCode) "
-            "VALUES(?,?,?,?,?,?,'provider',?,?,?,?,?)"
+            ",Kind,FileName,ProviderReference,LastErrorCode,ByteLength) "
+            "VALUES(?,?,?,?,?,?,'provider',?,?,?,?,?,?)"
         ),
         str(uuid4()),
         institution(settings),
@@ -288,6 +294,7 @@ def register_incoming(c, settings, item, effect, linked, message):
         sql_text(files.filename(reference.get("filename") or "adjunto"), 160),
         json.dumps(reference),
         error,
+        reservation,
     )
 
 
@@ -479,18 +486,25 @@ class MediaWorker:
                 identity, value["FileName"], kind, incoming=True,
             )
             with transaction(self.settings, True, anonymous=True) as c:
+                if value["Kind"] == "audio" and value["ByteLength"] == AUDIO_RESERVATION_BYTES:
+                    quota(c, self.settings, value["ConversationId"],
+                          reservation_bytes=info["size"] - AUDIO_RESERVATION_BYTES)
                 mark_ready(c, self.settings, identity, info, reference)
                 c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
-        except Exception:
+        except Exception as error:
             for suffix in [".part", ".checked", ".bin"]:
                 files.path(identity, suffix).unlink(missing_ok=True)
             with transaction(self.settings, True, anonymous=True) as c:
+                code = "media_download_or_inspection_failed"
+                if isinstance(error, HTTPException) and error.detail == "media_storage_quota":
+                    code = error.detail
                 c.execute(
                     (
                         "UPDATE crm_channels4.MediaAsset SET State='failed',LastError"
-                        "Code='media_download_or_inspection_failed',UpdatedAt=SYSUTCD"
+                        "Code=?,UpdatedAt=SYSUTCD"
                         "ATETIME() WHERE InstitutionId=? AND MediaId=?"
                     ),
+                    code,
                     institution(self.settings),
                     value["MediaId"],
                 )
