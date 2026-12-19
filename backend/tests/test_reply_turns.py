@@ -145,6 +145,45 @@ def test_pending_input_defers_its_turn_without_blocking_other_chats_or_spending(
     assert all("Attempts=Attempts+1" not in sql and "INSERT" not in sql for sql, _ in statements)
 
 
+def test_unconfirmed_prior_audio_defers_the_text_turn_once_for_sixty_seconds(monkeypatch):
+    settings, data, _ = fixture()
+    operation = str(uuid4())
+    statements = []
+
+    class Cursor:
+        def execute(self, sql, *args):
+            sql_check(sql, args)
+            statements.append((sql, args))
+            return self
+
+    def one(_, sql, *args):
+        if "Status='pending'" in sql:
+            return {"OperationId": operation, "IntegrationId": data["integration"], "ResultMetadata": json.dumps(data)}
+        return None
+
+    monkeypatch.setattr(whatsapp_gemini, "transaction", lambda *_a, **_k: nullcontext(Cursor()))
+    monkeypatch.setattr(whatsapp_gemini, "setting", lambda *_: {"document": {}})
+    monkeypatch.setattr(whatsapp_gemini, "one", one)
+    monkeypatch.setattr(reply_turns, "supersede_queued", lambda *_: False)
+    monkeypatch.setattr(reply_turns, "require_settled", lambda *_: [])
+    monkeypatch.setattr(whatsapp_gemini, "provider_account", lambda *_: ({}, None))
+    monkeypatch.setattr(whatsapp_gemini, "source", lambda *_: ({}, {"Body": "¿Cuánto cuesta el programa?"}, {}))
+    monkeypatch.setattr(whatsapp_gemini, "reply_context", lambda *_: (_ for _ in ()).throw(
+        HTTPException(409, "voice_prior_audio_review_required")))
+    finishes = []
+    monkeypatch.setattr(whatsapp_gemini, "finish", lambda *args: finishes.append(args))
+
+    worker = whatsapp_gemini.Worker(settings, gateway_factory=lambda *_: pytest.fail("No model during the delay"))
+    assert worker.once()
+    sql, args = statements[-1]
+    assert "LeaseUntil=DATEADD(second,60,SYSUTCDATETIME())" in sql
+    assert args[0] == "voice_prior_audio_retry_wait"
+    data.update(json.loads(args[1]))
+    assert data["prior_audio_retry"] is True and not finishes
+    assert worker.once()
+    assert finishes[-1][3:5] == ("failed", "voice_prior_audio_review_required")
+
+
 def response(decision, text="", **extra):
     return {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": json.dumps({"decision": decision, "text": text, **extra})}]}}]}
 

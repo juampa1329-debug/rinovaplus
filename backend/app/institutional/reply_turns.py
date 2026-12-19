@@ -213,6 +213,7 @@ def snapshot(c, settings, data, source):
         "LEFT JOIN crm_channels2.ExternalMessage e ON e.InstitutionId=r.InstitutionId "
         "AND e.IntegrationId=r.IntegrationId AND e.MessageId=m.MessageId "
         "WHERE m.ConversationId=? AND m.Direction='incoming' AND m.Sequence>? AND m.Sequence<=? "
+        "AND COALESCE(JSON_VALUE(e.Payload,'$.source'),'')<>'wa_system_notice' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) ORDER BY m.Sequence",
         inst, integration, data["identity"], conversation, boundary, source["Sequence"])
     messages = getattr(c, "audio_history", lambda _, values: values)(conversation, messages)

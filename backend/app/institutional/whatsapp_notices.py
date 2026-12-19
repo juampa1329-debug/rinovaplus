@@ -4,11 +4,12 @@ import json
 
 DELETED = "Mensaje eliminado por el contacto"
 UNAVAILABLE = "Contenido no disponible en la API de WhatsApp"
+SYSTEM = "Aviso de WhatsApp · sin mensaje del contacto"
 
 
 def display(body, direction="incoming"):
     deleted = DELETED if direction == "incoming" else "Mensaje eliminado"
-    return {"[revoke]": deleted, "[unsupported]": UNAVAILABLE}.get(body, body)
+    return {"[revoke]": deleted, "[unsupported]": UNAVAILABLE, "[system]": SYSTEM}.get(body, body)
 
 
 def guidance(body, origin=None):
@@ -46,6 +47,8 @@ def enrich(context, body):
 def diagnostic_code(provider):
     """Only a closed set of structural facts, never message/referral/error text."""
     kind = provider.get("type")
+    if kind == "system":
+        return "whatsapp_system_notice"
     if kind not in {"unsupported", "revoke"}:
         return None
     subtype = (provider.get("unsupported") or {}).get("type") if isinstance(provider.get("unsupported"), dict) else None
@@ -74,7 +77,7 @@ def diagnostics(c, settings, conversation):
         "AND e.ProviderEventId COLLATE Latin1_General_100_BIN2=x.ExternalId AND e.Kind='message' "
         "JOIN crm_channels2.Integration i ON i.InstitutionId=r.InstitutionId AND i.IntegrationId=r.IntegrationId AND i.Channel='whatsapp' "
         "JOIN crm_channels2.WebhookReceipt w ON w.InstitutionId=e.InstitutionId AND w.ReceiptId=e.ReceiptId AND w.Authentication='verified' "
-        "WHERE m.ConversationId=? AND m.Direction='incoming' AND JSON_VALUE(e.Payload,'$.provider.type') IN('unsupported','revoke') "
+        "WHERE m.ConversationId=? AND m.Direction='incoming' AND JSON_VALUE(e.Payload,'$.provider.type') IN('unsupported','revoke','system') "
         "ORDER BY m.Sequence DESC", db.institution(settings), db.uid(conversation))
     result = []
     for row in sources:

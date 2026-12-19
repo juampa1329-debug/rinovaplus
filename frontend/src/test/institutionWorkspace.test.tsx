@@ -685,7 +685,7 @@ it("distinguishes an unsent AI draft from the actual read message without a fals
   ).closest("li");
   expect(draft).toHaveAttribute("data-unsent-draft", "true");
   expect(within(draft!).getByText("Borrador de IA · no enviado")).toBeVisible();
-  expect(within(draft!).getByText("Descartado · no enviado")).toBeVisible();
+  expect(within(draft!).getByText("Descartado · conversación actualizada")).toBeVisible();
   expect(within(draft!).queryByRole("button")).not.toBeInTheDocument();
   const sent = screen
     .getByText("Respuesta que sí recibió el contacto")

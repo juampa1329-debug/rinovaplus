@@ -249,7 +249,7 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historicalSource "
         "WHERE historicalSource.InstitutionId=i.InstitutionId AND historicalSource.IntegrationId=i.IntegrationId "
         "AND historicalSource.MessageId=m.MessageId "
-        "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out')) "
+        "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out','wa_system_notice')) "
         + ("AND v.ControlMode='human' " if handoff_notice else "AND v.ControlMode='ai' ")
         + "AND v.State<>'closed' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
@@ -260,7 +260,7 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         + "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historical "
         "WHERE historical.InstitutionId=i.InstitutionId AND historical.IntegrationId=i.IntegrationId "
         "AND historical.MessageId=other.MessageId "
-        "AND JSON_VALUE(historical.Payload,'$.source') IN('wa_history_in','wa_history_out'))"
+        "AND JSON_VALUE(historical.Payload,'$.source') IN('wa_history_in','wa_history_out','wa_system_notice'))"
         + (
             " AND other.MessageId NOT IN(" + ",".join("?" for _ in reply_ids) + ")"
             if reply_ids
@@ -531,7 +531,18 @@ def _reply_context(c, settings, data, source_value):
         else []
     )
     from app.institutional import voice_transcripts
-    pending_audio = voice_transcripts.pending_input(c, settings, {**data, "reply_turn": result["reply_turn"]}, source_value["Sequence"])
+    continue_with_text = bool(data.get("prior_audio_retry") and question.strip() and not question.lstrip().startswith("["))
+    pending_audio = voice_transcripts.pending_input(c, settings, {
+        **data, "reply_turn": result["reply_turn"], "continue_with_text": continue_with_text,
+    }, source_value["Sequence"])
+    if continue_with_text:
+        result["system"] += (
+            "\nResponde la consulta escrita con la ficha vigente y los datos legibles del hilo. "
+            "Si una nota de voz carece de transcripción, no deduzcas su contenido. "
+            "Pide aclarar por escrito sólo lo que haga falta para continuar."
+        )
+        result["components"]["system"] = grounded_replies.digest(result["system"])
+        result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["system"]])
     audio = pending_audio["audio"] if pending_audio else voice_audio.input_audio(c, settings, data)
     if audio:
         audio_source = pending_audio["message_id"] if pending_audio else data["incoming"]
@@ -678,6 +689,7 @@ class Worker:
             data["integration"] = uid(str(integration))
             data["quote_first_reply"] = delivery_options.get("quote_first_reply", False)
             c.execute("SAVE TRANSACTION whatsapp_gemini")
+            context = None
             try:
                 item, context, budget = source(c, settings, integration, data)
                 if reply_turns.supersede_queued(c, settings, data, context):
@@ -789,6 +801,18 @@ class Worker:
                     reserve_budget(c, settings, "usd", cost_micros / 1_000_000, budget["daily_usd_micros"] / 1_000_000)
             except (HTTPException, AiError) as error:
                 c.execute("ROLLBACK TRANSACTION whatsapp_gemini")
+                if (isinstance(error, HTTPException) and error.detail == "voice_prior_audio_review_required"
+                        and not data.get("prior_audio_retry") and context and context["Body"].strip()
+                        and not context["Body"].lstrip().startswith("[")):
+                    # Only this text turn is rescheduled. The attempted audio
+                    # operation and all channel receipts remain untouched.
+                    data["prior_audio_retry"] = True
+                    c.execute(
+                        "UPDATE crm_channels2.ProviderOperation SET LeaseUntil=DATEADD(second,60,SYSUTCDATETIME()),"
+                        "ResultCode=?,ResultMetadata=? WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
+                        "voice_prior_audio_retry_wait", json.dumps(data), institution(settings), operation,
+                    )
+                    return True
                 if isinstance(error, HTTPException) and error.detail == "reply_turn_waiting_previous":
                     c.execute("UPDATE crm_channels2.ProviderOperation SET LeaseUntil=DATEADD(second,3,SYSUTCDATETIME()),ResultCode=? "
                               "WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
