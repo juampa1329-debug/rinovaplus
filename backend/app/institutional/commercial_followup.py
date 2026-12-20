@@ -21,6 +21,7 @@ from app.institutional.policy import request_authority
 from app.institutional.store import transaction
 
 PURPOSE = "crm.commercial_followup"
+BATCH = 12
 CASES = {
     "interest_confirmed": (
         "Interés confirmado",
@@ -191,6 +192,8 @@ def person(c, s, contact):
 
 
 def signals(c, s, contact=None):
+    if contact is None:
+        raise ValueError("commercial_followup_contact_required")
     # Authenticated incoming, acknowledged jobs or provider-confirmed imports. Canceled
     # drafts and mere mentions of a form never count. Read-only bounded review.
     return db.rows(
@@ -560,17 +563,29 @@ class Apply(Strict):
         return self
 
 
+def candidates(c, s, after=None):
+    # Page identities before opening histories. Unlike the baseline conversation
+    # review, include every channel, stage and saved progress state: a closed
+    # conversation or an older form/payment statement still needs review.
+    return db.rows(
+        c,
+        "SELECT TOP(12) i.IdentityId,COALESCE(g.TargetContactId,i.ContactId) AS ContactId "
+        "FROM crm_channels2.ExternalIdentity i "
+        "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+        "WHERE i.InstitutionId=? "
+        + ("AND i.IdentityId>? " if after else "")
+        + "ORDER BY i.IdentityId",
+        db.institution(s), *((db.uid(after),) if after else ()),
+    )
+
+
 def preview(s, cursor=None):
     with transaction(s, False, permission="crm.read") as c:
         authorize(c, s, request_authority.get(), "crm.read")
-        proposals = [
-            plan(c, s, contact, found)
-            for contact, found in evidence(c, s, signals(c, s)).items()
-        ] if not cursor else []
-        from app.institutional.conversation_followup import signals as conversation_signals, candidates, BATCH
-        selected = {v["contact_id"] for v in proposals if v}
+        proposals = []
+        from app.institutional.conversation_followup import signals as conversation_signals
         batch = candidates(c, s, cursor)
-        seen = set(selected)
+        seen = set()
         for candidate in batch:
             contact = db.uid(str(candidate["ContactId"]))
             if contact in seen:

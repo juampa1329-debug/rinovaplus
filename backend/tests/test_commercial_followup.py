@@ -285,8 +285,50 @@ def test_history_search_uses_portable_case_insensitive_collation(monkeypatch):
     sqls = []
     monkeypatch.setattr(f.db, "institution", lambda s: "institution")
     monkeypatch.setattr(f.db, "rows", lambda c, sql, *args: sqls.append(sql) or [])
-    f.signals(None, None)
+    f.signals(None, None, "contact")
     converted = postgres_sql(sqls[0], layout()["tables"])
     assert "LOWER(m.Body) LIKE" not in converted
     assert '(m.Body COLLATE "default") ILIKE' in converted
     assert "meta_confirmed_outgoing" in converted
+
+
+def test_commercial_review_pages_all_identities_without_scanning_message_bodies(monkeypatch):
+    from pglast import parse_sql
+    from app.institutional.campaign_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+
+    queries = []
+    cursor = str(uuid4())
+    monkeypatch.setattr(f.db, "institution", lambda s: "institution")
+    monkeypatch.setattr(f.db, "rows", lambda c, sql, *args: queries.append((sql, args)) or [])
+    f.candidates(None, None, cursor)
+    sql, args = queries[0]
+    assert args == ("institution", cursor)
+    assert f"TOP({f.BATCH})" in sql and "i.IdentityId>?" in sql
+    assert "crm.Message" not in sql and "ORDER BY i.IdentityId" in sql
+    assert "Stage" not in sql and "LastIncomingAt" not in sql and "Channel" not in sql
+    parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+    with pytest.raises(ValueError, match="contact_required"):
+        f.signals(None, None)
+
+
+def test_first_and_later_review_pages_only_open_scoped_contact_histories(monkeypatch):
+    from contextlib import nullcontext
+    from app.institutional import conversation_followup
+
+    contact = str(uuid4())
+    identities = [{"IdentityId": str(uuid4()), "ContactId": contact} for _ in range(f.BATCH)]
+    seen = []
+    cursors = []
+    monkeypatch.setattr(f, "transaction", lambda *a, **kw: nullcontext(None))
+    monkeypatch.setattr(f, "authorize", lambda *a: None)
+    monkeypatch.setattr(f, "candidates", lambda c, s, cursor: cursors.append(cursor) or identities)
+    monkeypatch.setattr(f, "signals", lambda c, s, contact: seen.append(contact) or [])
+    monkeypatch.setattr(f, "evidence", lambda *a: {})
+    monkeypatch.setattr(conversation_followup, "signals", lambda *a: [])
+    first = f.preview(None)
+    later = f.preview(None, first["next_cursor"])
+    assert seen == [contact, contact]  # one canonical contact per page, never a global scan
+    assert cursors == [None, identities[-1]["IdentityId"]]
+    assert first["scanned"] == later["scanned"] == f.BATCH
+    assert first["next_cursor"] == later["next_cursor"] == identities[-1]["IdentityId"]
