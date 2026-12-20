@@ -70,6 +70,15 @@ def test_test_chat_uses_its_own_origin_and_credential(chat_pilot):
     assert enrollment_key(primary, ENGLISH) != enrollment_key(siie_environment.Environment(siie_environment.TEST_ORIGIN), ENGLISH)
 
 
+def test_commercial_plan_lookup_is_active_in_test_and_explicit_in_production(monkeypatch):
+    monkeypatch.delenv("SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION", raising=False)
+    production = CommercialClient(siie_environment.Environment("https://siieplus.online/SIIEWEBPLUS/"))
+    test = CommercialClient(siie_environment.Environment(siie_environment.TEST_ORIGIN))
+    assert test.plan_lookup_enabled and not production.plan_lookup_enabled
+    monkeypatch.setenv("SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION", "true")
+    assert production.plan_lookup_enabled
+
+
 def test_unselected_chat_and_expired_test_jobs_cannot_cross_environments(chat_pilot, monkeypatch):
     data, _, config, configure = chat_pilot
     other = {key: value for key, value in data.items() if key != "siie_chat_test"}
@@ -243,6 +252,7 @@ def test_native_commands_switch_only_the_allowlisted_route_and_fence_pending_job
 
 @pytest.fixture
 def source(monkeypatch):
+    monkeypatch.setattr(CommercialClient, "plan_lookup_enabled", property(lambda self: False))
     monkeypatch.setenv("SIIE_BASE_URL", "https://siieplus.online/SIIEWebPlusTest/")
     monkeypatch.setenv("SIIE_API_TOKEN", "fixture-value-that-is-not-a-real-key")
     calls = []
@@ -622,9 +632,10 @@ def test_document_lookup_checks_and_reuses_the_same_enrollment(
         "private": {"registration": ENGLISH, "plan": PLAN, **stored},
     }
 
-    def attachment(settings, data, tx, actor, guard, result, *, filename):
+    def attachment(settings, data, tx, actor, guard, result, *, filename, reserve_exact_size=False):
         assert result["order"]["orderId"] == "1911"
         assert result["pdf"] == b"%PDF-1.7\n"
+        assert not reserve_exact_size
         return {"media_id": "verified"}
 
     monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", attachment)
@@ -675,6 +686,212 @@ def test_existing_assignment_path_never_creates_a_plan(source, flow):
     assert not calls
 
 
+@pytest.fixture
+def consulted_source(source, monkeypatch):
+    monkeypatch.setattr(CommercialClient, "plan_lookup_enabled", property(lambda self: True))
+    return source
+
+
+def consult_response(*, existing=True, allowed=False, compatible=True, voucher=None):
+    return {
+        "idEstudiante": "320", "idProgramaOfrecidoSolicitado": "111",
+        "idProgramaSolicitado": "145", "idPeriodo": "129", "tienePlan": existing, "puedeAsignar": allowed,
+        "planes": [{"idPlanEstudiante": "901", "idEstudiante": "320", "idPlan": "15",
+                    "idPrograma": "145", "idPeriodo": "129", "coincidePrograma": compatible,
+                    "detalles": [{**term, "idDetallePlanEst": str(2911 + i),
+                                  "volantes": [{"idVolante": str(voucher)}] if i == 0 and voucher else None}
+                                 for i, term in enumerate(PLAN["detalles"])]}] if existing else [],
+    }
+
+
+def test_consulted_voucher_recovers_existing_pdf_and_settles_a_pending_receipt(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    identity = enrollment_key(client.environment, ENGLISH)
+    records[identity] = {"revision": 1, "private": {"registration": ENGLISH, "plan": PLAN,
+                         "assignment": {"idPlanEstudiante": 901}, "pending": "voucher"}}
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(voucher=1911))
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+
+    receipt, assigned = workflow.issue(ENGLISH, PLAN)
+    assert assigned == PLAN
+    assert workflow.pdf(receipt) == b"%PDF-1.7\n"
+    assert records[identity]["private"]["voucher"] == receipt
+    assert "pending" not in records[identity]["private"]
+    assert calls == [
+        ("GET", "Commercial/ConsultarPlan.aspx", {"idEstudiante": "320", "idProgramaOfrecido": "111"}),
+        ("GET", "Commercial/VolantePdf.aspx", {"idEstudiante": "320", "idPlanEstudiante": "901",
+                                                "idDetallePlanEst": "2911", "idVolante": "1911"}),
+    ]
+
+
+def test_consults_once_before_assignment_and_again_before_generation(consulted_source, flow):
+    _, calls, routes = consulted_source
+    workflow, _ = flow
+    states = iter([consult_response(existing=False, allowed=True), consult_response()])
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, next(states))
+    routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
+    routes["Commercial/AsignarPlan.aspx"] = lambda _: (201, {"planes": [{**PLAN, "idPlanEstudiante": 901}]})
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {"idVolante": 1911, "idDetallePlanEst": 2911,
+                                                              "pdfUrl": "Commercial/VolantePdf.aspx?id=1911"})
+    receipt, assigned = workflow.issue(ENGLISH, PLAN)
+    assert receipt["idVolante"] == 1911 and assigned == PLAN
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx", "Commercial/FinancialPlans.aspx",
+                                               "Commercial/AsignarPlan.aspx", "Commercial/ConsultarPlan.aspx",
+                                               "Commercial/GenerarVolante.aspx"]
+
+
+@pytest.mark.parametrize("same_installment", [False, True])
+def test_next_voucher_uses_the_installment_selected_by_siie(consulted_source, flow, same_installment):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    state = consult_response(voucher=1911)
+    detail_id, voucher_id = (2911, 1911) if same_installment else (2912, 1912)
+
+    def issue(sent):
+        assert sent == {"idEstudiante": 320, "idPlanEstudiante": 901}
+        state["planes"][0]["detalles"][detail_id - 2911]["volantes"] = [{"idVolante": voucher_id}]
+        return (200 if same_installment else 201), {
+            "idVolante": voucher_id, "idDetallePlanEst": detail_id, "reutilizado": same_installment,
+            "pdfUrl": f"Commercial/VolantePdf.aspx?id={voucher_id}",
+        }
+
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = issue
+    receipt, _ = workflow.issue(ENGLISH, PLAN, require_assignment=True, next_installment=True)
+    assert receipt["previous_detail"] == 2911
+    assert receipt["idDetallePlanEst"] == detail_id
+    assert records[enrollment_key(client.environment, ENGLISH)]["private"]["voucher"]["idVolante"] == voucher_id
+    assert workflow.issue(ENGLISH, PLAN)[0]["idVolante"] == voucher_id
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+def test_no_pending_installment_with_null_details_has_a_specific_answer(consulted_source, flow, monkeypatch):
+    client, calls, routes = consulted_source
+    _, records = flow
+    state = consult_response()
+    state["planes"][0]["detalles"] = None
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (409, {"codigo": "plan_pagado"})
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés")], []))
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+
+    data = {}
+    reply = agent._run(None, data, {"declaration": {"type": "CC", "number": "FIXTURE42"},
+                                  "programs": ["Inglés"], "owner": {}, "next_installment": True,
+                                  "next_voucher_requested": True},
+                       lambda: None, {"registration_ids": [ENGLISH["idInscripcion"]],
+                                      "document_sha256": siie_chat_test.document_hash({"type": "CC", "number": "FIXTURE42"})})
+    assert "SIIE no encontró una cuota pendiente" in reply
+    assert not data.get("siie_document")
+    assert "pending" not in records[enrollment_key(client.environment, ENGLISH)]["private"]
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+def test_uncertain_next_voucher_reconciles_the_later_native_receipt(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    state = consult_response(voucher=1911)
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (503, {"codigo": "service_unavailable"})
+    with pytest.raises(HTTPException, match="siie_commercial_operation_unconfirmed"):
+        workflow.issue(ENGLISH, PLAN, next_installment=True)
+    with pytest.raises(HTTPException, match="siie_commercial_operation_needs_reconciliation"):
+        workflow.issue(ENGLISH, PLAN, next_installment=True)
+    state["planes"][0]["detalles"][1]["volantes"] = [{"idVolante": 1912}]
+    assert workflow.issue(ENGLISH, PLAN, next_installment=True)[0]["idVolante"] == 1912
+    assert "pending" not in records[enrollment_key(client.environment, ENGLISH)]["private"]
+    assert [path for method, path, _ in calls if method == "POST"] == ["Commercial/GenerarVolante.aspx"]
+
+
+@pytest.mark.parametrize("storage_full", [False, True])
+def test_delivery_attaches_the_next_test_voucher(consulted_source, flow, monkeypatch, storage_full):
+    client, _, routes = consulted_source
+    declaration = {"type": "CC", "number": "FIXTURE42"}
+    pilot = {"registration_ids": [ENGLISH["idInscripcion"]],
+             "document_sha256": siie_chat_test.document_hash(declaration)}
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés")], []))
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    def attach(*args, reserve_exact_size, **kwargs):
+        assert reserve_exact_size
+        if storage_full:
+            raise HTTPException(413, "media_storage_quota")
+        return {"order_id": args[-1]["order"]["orderId"]}
+
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf", attach)
+    state = consult_response(voucher=1911)
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, state)
+    routes["Commercial/GenerarVolante.aspx"] = lambda _: (201, {
+        "idVolante": 1912, "idDetallePlanEst": 2912, "pdfUrl": "Commercial/VolantePdf.aspx?id=1912",
+    })
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+
+    data = {}
+    response = agent._run(None, data, {"declaration": declaration, "programs": ["Inglés"], "owner": {},
+                                      "next_installment": True, "next_voucher_requested": True}, lambda: None, pilot)
+    if storage_full:
+        assert "Tu volante ya está disponible en SIIE Test" in response
+        assert data["siie_tool_error_code"] == "media_storage_quota"
+        assert "siie_document" not in data
+    else:
+        assert "cuota pendiente que indicó SIIE" in response
+        assert data["siie_document"]["order_id"] == "1912"
+
+
+@pytest.mark.parametrize("case", ["blocked", "other_program", "other_period", "lookup_unavailable", "ambiguous_pdf"])
+def test_consultation_fences_unsafe_assignment_or_issuance(consulted_source, flow, case, monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    _, calls, routes = consulted_source
+    workflow, _ = flow
+    status, response = 200, consult_response()
+    if case == "blocked":
+        response = consult_response(existing=False, allowed=False)
+    elif case == "other_program":
+        response = consult_response(compatible=False)
+    elif case == "other_period":
+        response["planes"][0]["idPeriodo"] = "128"
+    elif case == "lookup_unavailable":
+        status = 503
+    else:
+        response["planes"][0]["detalles"][0]["volantes"] = [{"idVolante": "1910"}, {"idVolante": "1911"}]
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (status, response)
+    with pytest.raises(HTTPException):
+        workflow.issue(ENGLISH, PLAN)
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"] * (2 if case == "lookup_unavailable" else 1)
+
+
+def test_consultation_does_not_retry_an_unconfirmed_assignment_after_an_empty_lookup(consulted_source, flow):
+    client, calls, routes = consulted_source
+    workflow, records = flow
+    identity = enrollment_key(client.environment, ENGLISH)
+    records[identity] = {"revision": 1, "private": {"registration": ENGLISH, "plan": PLAN, "pending": "assignment"}}
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(existing=False, allowed=True))
+    with pytest.raises(HTTPException, match="siie_commercial_operation_needs_reconciliation"):
+        workflow.issue(ENGLISH, PLAN)
+    assert records[identity]["revision"] == 1
+    assert [path for _, path, _ in calls] == ["Commercial/ConsultarPlan.aspx"]
+
+
+def test_chat_uses_the_remote_assignment_without_a_local_receipt(consulted_source, flow, monkeypatch):
+    client, calls, routes = consulted_source
+    monkeypatch.setattr(agent, "CommercialClient", lambda environment: client)
+    monkeypatch.setattr(agent, "actor", lambda *args: None)
+    monkeypatch.setattr(agent, "registered_programs", lambda *args: ([(ENGLISH, "Inglés Nocturno")], []))
+    monkeypatch.setattr("app.institutional.siie_agent.store_verified_pdf",
+                        lambda *args, **kw: {"order_id": args[-1]["order"]["orderId"]})
+    routes["Commercial/ConsultarPlan.aspx"] = lambda _: (200, consult_response(voucher=1911))
+    routes["Commercial/VolantePdf.aspx"] = lambda _: (200, b"%PDF-1.7\n")
+    data = {}
+    response = agent.run(None, data, {"declaration": {"type": "CC", "number": "FIXTURE42"},
+                                     "programs": ["Inglés"], "owner": {}}, lambda: None)
+    assert "Aquí tienes el volante" in response
+    assert data["siie_document"]["order_id"] == "1911"
+    assert not data.get("siie_commercial_quote")
+    assert all(method == "GET" for method, _, _ in calls)
+
+
 def test_mixed_enrollments_only_show_payment_plans_for_the_unassigned_program(source):
     client, calls, routes = source
     routes["Commercial/FinancialPlans.aspx"] = lambda _: (200, {"planes": [PLAN]})
@@ -717,6 +934,28 @@ def test_split_document_accepts_a_known_transposition_without_guessing_type():
         ({"type": "CC", "number": "0009991122"}, "number", "type")
     ]
     assert list(document_declarations(text[:1])) == []
+
+
+def test_commercial_voucher_waits_for_the_new_documents_type_in_the_same_chat(monkeypatch):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "quote_selection", lambda *args: None)
+    notes = [{"MessageId": "previous", "Body": "CC FIXTURE42"}]
+    monkeypatch.setattr(agent, "recent_declarations", lambda *args: notes)
+    owner_checks = []
+    monkeypatch.setattr(agent, "owner_evidence", lambda _c, _s, _d, declaration: owner_checks.append(declaration))
+    data = {"conversation": "chat", "integration": "account", "identity": "contact"}
+    grounded = {"payment_guidance": {"other_program_voucher": True}, "commercial_voucher_programs": ("Inglés",)}
+
+    def inbound(message, body):
+        notes.insert(0, {"MessageId": message, "Body": body})
+        return agent._request(None, None, {**data, "incoming": message}, body, grounded, None)
+
+    assert inbound("number", "0009991122")["document_required"] == "type"
+    assert not owner_checks
+    assert agent._request(None, None, data, "Envíame mi volante", grounded, None)["document_required"] == "both"
+    assert not owner_checks
+    assert inbound("type", "Es tarjeta de identidad")["declaration"] == {"type": "TI", "number": "0009991122"}
+    assert owner_checks == [{"type": "TI", "number": "0009991122"}]
 
 
 def test_english_quote_explains_book_only_for_the_verified_plan():
@@ -1035,6 +1274,47 @@ def test_refresh_uses_only_the_document_sent_after_test_activation(monkeypatch):
     assert agent.test_financial_refresh(None, None, context, "quiero un volante") is None
     monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 0})
     assert agent.test_financial_refresh(None, None, context, "Muéstrame todos los planes") is None
+
+
+def test_test_audio_can_request_a_voucher_from_the_document_already_in_chat(monkeypatch):
+    declaration = ({"type": "CC", "number": "FIXTURE123"}, "document", None)
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "catalog_document", lambda *_: declaration)
+    monkeypatch.setattr(agent, "document_binding", lambda *_: "same-document")
+    context = {"conversation": "chat", "siie_chat_test_generation": "activation"}
+    spoken = {"audio_transcribed": True, "siie_request_body": "¿Me puedes enviar el PDF de mi volante?"}
+    pilot = {"search_test_catalog": True}
+    monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 1})
+    assert agent._request(None, None, context, "[audio]", spoken, pilot) == {
+        "declaration": declaration[0], "test_document": "same-document", "status_only": False,
+        "next_installment": False,
+    }
+    monkeypatch.setattr(agent.db, "one", lambda *_: {"Matches": 0})
+    assert agent._request(None, None, context, "[audio]", spoken, pilot) == {"document_required": "both"}
+
+
+@pytest.mark.parametrize("body,expected", [
+    ("Ya pagué la primera cuota, envíame mi volante", True),
+    ("Envíame el volante de la siguiente cuota", True),
+    ("Ya pagué, no me envíes el volante de la siguiente cuota", False),
+])
+def test_test_chat_requires_an_explicit_request_to_issue_the_next_voucher(monkeypatch, body, expected):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "test_financial_refresh", lambda *a, **kw: ({"type": "CC", "number": "FIXTURE42"}, "doc", None))
+    monkeypatch.setattr(agent, "document_binding", lambda *_: "document")
+    assert bool(agent._request(None, None, {}, body, {}, {"search_test_catalog": True}).get("next_voucher_requested")) is expected
+
+
+@pytest.mark.parametrize("transcript", ["Opción 1", "Opción uno"])
+def test_test_audio_plan_choice_requires_confirmation_by_text(monkeypatch, transcript):
+    monkeypatch.setattr(agent, "enabled", lambda _: True)
+    monkeypatch.setattr(agent, "accepted_quote", lambda *_: [{"plan": PLAN}])
+    pilot = {"search_test_catalog": True}
+    spoken = {"audio_transcribed": True, "siie_request_body": transcript}
+    intent = agent._request(None, None, {}, "[audio]", spoken, pilot)
+    assert intent == {"written_choice_required": True}
+    assert agent._request(None, None, {}, "Opción 1", {}, pilot) == {"choice": {"plan": PLAN}, "index": 1}
 
 
 def test_selection_uses_only_the_accepted_quote_for_this_chat(monkeypatch, source):

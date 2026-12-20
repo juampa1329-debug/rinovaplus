@@ -26,6 +26,8 @@ def test_document_proof_requires_unambiguous_plain_text(body, expected):
 
 @pytest.mark.parametrize("body,expected", [
     ("CC 999999999", {"type": "CC", "number": "999999999"}),
+    ("Buen día, CC: 999999999", {"type": "CC", "number": "999999999"}),
+    ("Buenas tardes. TI\n123456789", {"type": "TI", "number": "123456789"}),
     ("Tipo documento T I 123456789", {"type": "TI", "number": "123456789"}),
     ("Tipo documento T I\n123456789", {"type": "TI", "number": "123456789"}),
     ("Tipo de documento:\r\nTI\r\n123456789", {"type": "TI", "number": "123456789"}),
@@ -35,6 +37,8 @@ def test_document_proof_requires_unambiguous_plain_text(body, expected):
     ("Pasaporte FIXTURE123", {"type": "PASAPORTE", "number": "FIXTURE123"}),
     ("999999999", None), ("¿Es CC 999999999?", None), ('"CC 999999999"', None),
     ("CC 999999999 o TI 123456789", None),
+    ("Buen día, CC 999999999 o TI 123456789", None),
+    ("Hola, la cédula de mi prima es CC 999999999", None),
     ("¿Fue con la tarjeta indentidad 123456789?", None),
     ("No fue con la tarjeta indentidad 123456789", None),
     ("Tipo documento T I 123456789 o CC 999999999", None),

@@ -1,9 +1,10 @@
 """SIIE payment vouchers for existing registrations outside PRE-ICFES."""
 
 import logging
+import os
 import re
 from datetime import date
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlencode, urljoin, urlsplit
 
 import httpx2 as httpx
 from fastapi import HTTPException
@@ -18,6 +19,7 @@ ROUTES = {
     "catalogs": ("GET", "CatalogosInscripcion.aspx", {200}),
     "registration": ("POST", "ConsultaInscripcion.aspx", {200}),
     "plans": ("GET", "Commercial/FinancialPlans.aspx", {200}),
+    "assigned_plan": ("GET", "Commercial/ConsultarPlan.aspx", {200}),
     "assignment": ("POST", "Commercial/AsignarPlan.aspx", {201}),
     "voucher": ("POST", "Commercial/GenerarVolante.aspx", {200, 201}),
 }
@@ -103,6 +105,14 @@ class CommercialClient:
         self.environment = environment
         self.transport = transport
 
+    @property
+    def plan_lookup_enabled(self):
+        origin = self.environment.base_url.casefold()
+        return origin == siie_environment.TEST_ORIGIN.casefold() or (
+            origin == "https://siieplus.online/siiewebplus/"
+            and os.getenv("SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION") == "true"
+        )
+
     def _stream(self, method, url, headers, limit, **kwargs):
         siie_environment.require(self.environment.document())
         try:
@@ -138,6 +148,9 @@ class CommercialClient:
         )
         if route == "registration" and status == 404:
             raise HTTPException(404, "siie_commercial_registration_not_found")
+        if route == "assigned_plan" and status >= 500:
+            logger.warning("siie_commercial_plan_lookup_unavailable endpoint=%s status=%d", path, status)
+            raise HTTPException(503, "siie_commercial_plan_lookup_unavailable")
         try:
             value = strict_json(raw)
         except (ValueError, RecursionError):
@@ -156,12 +169,14 @@ class CommercialClient:
             route == "assignment" and status == 409 and code == "plan_existente"
         ):
             if method == "POST":
-                safe_code = "concepto_incompatible" if code == "concepto_incompatible" else provider_error_code(code)
+                safe_code = code if code in ("concepto_incompatible", "plan_pagado") else provider_error_code(code)
                 logger.warning(
                     "siie_commercial_response_rejected endpoint=%s status=%d provider_code=%s",
                     path, status, safe_code or "unknown",
                 )
             if route == "voucher" and status == 409:
+                if code == "plan_pagado" and self.environment.base_url == siie_environment.TEST_ORIGIN:
+                    raise HTTPException(409, "siie_commercial_no_pending_installments")
                 raise HTTPException(409, "siie_commercial_voucher_review")
             raise HTTPException(502, "siie_commercial_operation_unconfirmed")
         return status, data
@@ -225,6 +240,63 @@ class CommercialClient:
                 options.append(cash)
         return options
 
+    def assigned_plan(self, registration):
+        student, offer, period = (positive(registration[key]) for key in ("idEstudiante", "idOferta", "idPeriodo"))
+        _, data = self._request("assigned_plan", {"idEstudiante": student, "idProgramaOfrecido": offer})
+        has_plan, can_assign = data.get("tienePlan"), data.get("puedeAsignar")
+        if type(has_plan) is not bool or type(can_assign) is not bool or (has_plan and can_assign):
+            invalid()
+        if any(native_id(data.get(key)) != expected for key, expected in {
+            "idEstudiante": student, "idProgramaOfrecidoSolicitado": offer, "idPeriodo": period,
+        }.items()):
+            raise HTTPException(409, "siie_commercial_assignment_review")
+        plans = rows(data.get("planes") if data.get("planes") is not None else [])
+        if not has_plan:
+            if plans:
+                invalid()
+            return {"can_assign": can_assign}
+        program = native_id(data.get("idProgramaSolicitado"))
+        matching = [value for value in plans if value.get("coincidePrograma") is True]
+        if len(matching) != 1:
+            raise HTTPException(409, "siie_commercial_assignment_review")
+        item = matching[0]
+        if any(native_id(item.get(key)) != expected for key, expected in {
+            "idEstudiante": student, "idPrograma": program, "idPeriodo": period,
+        }.items()) or any(key in item and native_id(item[key]) != expected for key, expected in {
+            "idProgramaOfrecido": offer, "idInscripcion": registration["idInscripcion"],
+        }.items()):
+            raise HTTPException(409, "siie_commercial_assignment_review")
+        assignment_id = native_id(item.get("idPlanEstudiante"))
+        plan_id = native_id(item.get("idPlan"))
+        test = self.environment.base_url == siie_environment.TEST_ORIGIN
+        missing_details = test and "detalles" in item and item["detalles"] in (None, [])
+        details = [] if missing_details else rows(item.get("detalles"))
+        terms = [] if missing_details else schedule(details)
+        detail_ids = [native_id(detail.get("idDetallePlanEst")) for detail in details]
+        if len(set(detail_ids)) != len(detail_ids):
+            invalid()
+        # ConsultarPlan shows issued vouchers, but it does not confirm payments.
+        # Use later vouchers only to reconcile a receipt, not as proof of payment.
+        by_date = sorted(range(len(terms)), key=lambda index: terms[index]["fechaPago"])
+        vouchers = {}
+        for index in by_date if test else by_date[:1]:
+            linked = details[index].get("volantes")
+            volantes = rows(linked if linked is not None else [])
+            if len(volantes) > 1 and index == by_date[0]:
+                raise HTTPException(409, "siie_commercial_voucher_review")
+            if len(volantes) != 1:
+                continue
+            voucher_id = native_id(volantes[0].get("idVolante"))
+            query = urlencode({"idEstudiante": student, "idPlanEstudiante": assignment_id,
+                               "idDetallePlanEst": detail_ids[index], "idVolante": voucher_id})
+            vouchers[detail_ids[index]] = {"idVolante": voucher_id, "idDetallePlanEst": detail_ids[index],
+                       "pdfUrl": self.environment.endpoint("Api/CRM/v1/Commercial/VolantePdf.aspx") + "?" + query}
+        return {"can_assign": False, "assignment": {"idPlanEstudiante": assignment_id},
+                "plan": {"idPlan": plan_id, "nombre": f"Plan {plan_id}", "detalles": terms},
+                "voucher": vouchers.get(detail_ids[by_date[0]]) if by_date else None,
+                "detail_ids": tuple(detail_ids[index] for index in by_date),
+                **({"vouchers": vouchers} if test else {})}
+
     def assign(self, registration, option):
         student = positive(registration["idEstudiante"])
         offer = positive(registration["idOferta"])
@@ -280,7 +352,7 @@ class CommercialClient:
             raise HTTPException(409, "siie_commercial_assignment_review")
         return matches[0]
 
-    def voucher(self, registration, assignment, *, expected_amount=None):
+    def voucher(self, registration, assignment, *, expected_amount=None, detail_ids=()):
         student = positive(registration["idEstudiante"])
         assignment_id = positive(assignment["idPlanEstudiante"])
         status, data = self._request(
@@ -303,9 +375,12 @@ class CommercialClient:
             )
         ):
             invalid()
+        detail_id = native_id(data.get("idDetallePlanEst"))
+        if detail_ids and detail_id not in detail_ids:
+            invalid()
         return {
             "idVolante": native_id(data.get("idVolante")),
-            "idDetallePlanEst": native_id(data.get("idDetallePlanEst")),
+            "idDetallePlanEst": detail_id,
             "pdfUrl": pdf_location(self.environment, data.get("pdfUrl")),
         }
 

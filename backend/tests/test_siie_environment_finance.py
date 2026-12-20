@@ -161,6 +161,8 @@ def pilot(monkeypatch,env):
                 return httpx.Response(409,json={'detail':'private@example.invalid'})
             data={**order,'conversationId':conv,'channelAccountId':proof['channelAccountId']}
         elif name=='VolantePdf.aspx':
+            if fail.get('pdf_unavailable'):
+                return httpx.Response(503, json={'status': 'error', 'code': 'service_unavailable'})
             content=pdf+b'bad' if fail['pdf'] else pdf
             return httpx.Response(200,content=content,headers={'Content-Type':'application/pdf','Content-Length':str(len(content)),
                  'X-Content-SHA256':sha,'X-PDF-Version':sha,'Content-Disposition':'attachment; filename="test.pdf"'})

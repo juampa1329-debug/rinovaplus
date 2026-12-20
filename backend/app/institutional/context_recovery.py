@@ -93,8 +93,14 @@ def replan(c, settings, operation, integration, reason):
         accepted_continuation_ids=sorted(accepted))
     if data.get("input_kind") in {"unsupported", "whatsapp_document"}:
         new_data["input_kind"] = data["input_kind"]
+    if data.get("prior_audio_retry"):
+        new_data["prior_audio_retry"] = True
+    if data.get("siie_pdf_retry"):
+        new_data["siie_pdf_retry"] = data["siie_pdf_retry"]
     c.execute(
-        "UPDATE crm_channels2.ProviderOperation SET ResultMetadata=? WHERE InstitutionId=? "
+        "UPDATE crm_channels2.ProviderOperation SET ResultMetadata=?,"
+        "LeaseUntil=CASE WHEN LeaseUntil>DATEADD(second,60,SYSUTCDATETIME()) THEN LeaseUntil "
+        "ELSE DATEADD(second,60,SYSUTCDATETIME()) END WHERE InstitutionId=? "
         "AND OperationId=? AND Status='pending'",
         json.dumps(new_data), inst, recovery)
     data["recovery_operation"] = recovery

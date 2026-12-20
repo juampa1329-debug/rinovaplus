@@ -531,9 +531,12 @@ class Workspace(Parent):
                     if value:
                         message.update(
                             deliveryState=value["State"],
-                            deliveryUnsentDraft=(value["State"] == "cancelled" and value.get("Attempts") == 0
-                                                 and not value.get("ExternalId")
-                                                 and value.get("Origin") in {"gemini_whatsapp", "gemini_comment"}),
+                            deliveryUnsentDraft=(not value.get("ExternalId") and (
+                                value["State"] == "cancelled" and value.get("Attempts") == 0
+                                and value.get("Origin") in {"gemini_whatsapp", "gemini_comment"}
+                                or value["State"] == "failed" and value.get("Origin") == "gemini_whatsapp"
+                                and value["LastErrorCode"] == "gemini_whatsapp_control_or_history_changed"
+                            )),
                             deliveryAttempts=value.get("Attempts"),
                             queueId=str(value["QueueId"]).lower(),
                             deliveryError=(paused if value["State"] == "queued" and paused else value["LastErrorCode"]),

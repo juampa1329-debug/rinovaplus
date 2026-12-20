@@ -196,15 +196,24 @@ def generate(settings, item, data, text, agent, schools, guard, *, incoming_voic
             if not profile:
                 return None, "voice_profile_unavailable"
             value, secret_id = stored_key(c, settings)
-            from app.institutional.channel_media import quota
-            quota(c, settings, data["conversation"])
+            from app.institutional.channel_media import AUDIO_RESERVATION_BYTES, quota
+            # Check that storage is available before paid synthesis. The
+            # inspected output size is charged atomically when it is ready.
+            quota(c, settings, data["conversation"], reservation_bytes=AUDIO_RESERVATION_BYTES)
             record = {"conversation": uid(data["conversation"]), "incoming": uid(data["incoming"]),
                 "profile": profile.model_dump(), "characters": len(speech_text(profile.model_dump(), text)), "media": media_id,
                 "credential": secret_id, "text_hash": hashlib.sha256(text.encode()).hexdigest(),
                 "estimated_seconds": estimate_seconds(text), "max_audio_seconds": options.max_audio_seconds}
             if not reserve(c, settings, operation, item["ApplicationId"], item["IntegrationId"], ACTOR, record):
                 return None, "voice_already_attempted"
-            c.execute("INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,IntegrationId,IdentityId,ConversationId,SourceKind,State,Kind,FileName,ProviderReference,ExpiresAt) VALUES(?,?,?,?,?,'provider','processing','audio','nota-de-voz.ogg',?,DATEADD(hour,24,SYSUTCDATETIME()))", media_id, institution(settings), item["IntegrationId"], data["identity"], data["conversation"], json.dumps({"voice": True, "generatedBy": "elevenlabs", "voiceOperation": operation}))
+            c.execute(
+                "INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,IntegrationId,IdentityId,"
+                "ConversationId,SourceKind,State,Kind,FileName,ByteLength,ProviderReference,ExpiresAt) "
+                "VALUES(?,?,?,?,?,'provider','processing','audio','nota-de-voz.ogg',?,?,"
+                "DATEADD(hour,24,SYSUTCDATETIME()))",
+                media_id, institution(settings), item["IntegrationId"], data["identity"], data["conversation"],
+                AUDIO_RESERVATION_BYTES, json.dumps({"voice": True, "generatedBy": "elevenlabs", "voiceOperation": operation}),
+            )
             reserved = True
         # Recheck after durable reservation, immediately before paid network IO.
         guard()
@@ -222,6 +231,7 @@ def generate(settings, item, data, text, agent, schools, guard, *, incoming_voic
             if policy(c, settings) != options or stored_key(c, settings)[1] != secret_id:
                 raise HTTPException(409, "voice_configuration_changed")
             from app.institutional.channel_media import mark_ready
+            quota(c, settings, data["conversation"], reservation_bytes=info["size"] - AUDIO_RESERVATION_BYTES)
             mark_ready(c, settings, media_id, info, {"voice": True, "generatedBy": "elevenlabs", "voiceOperation": operation})
             complete(c, settings, operation, "confirmed", None, {**record, "receipt": receipt,
                 "duration": info["duration"], "bytes": info["size"], "hash": info["hash"].hex()})

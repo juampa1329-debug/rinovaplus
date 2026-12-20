@@ -17,10 +17,20 @@ def pending_input(c, settings, data, sequence):
     from app.institutional import voice_audio
     boundary = getattr(c, "context_cutoff", lambda _: 0)(data["conversation"])
     turn = data.get("reply_turn")
-    floor_sql = "AND m.Sequence>? " if turn else (
-        "AND m.Sequence>COALESCE((SELECT MAX(sent.Sequence) FROM crm.Message sent "
-        "WHERE sent.ConversationId=m.ConversationId AND sent.Direction='outgoing' AND sent.Sequence<=?),0) "
-    )
+    if turn:
+        # The sequence boundary can predate the 24-hour window by several days.
+        # Only transcribe messages selected by the current unanswered turn.
+        incoming = turn["incoming_ids"]
+        if not incoming:
+            return None
+        floor_sql = "AND m.Sequence>? AND m.MessageId IN(" + ",".join("?" for _ in incoming) + ") "
+        floor_values = (turn["after_sequence"], *incoming)
+    else:
+        floor_sql = (
+            "AND m.Sequence>COALESCE((SELECT MAX(sent.Sequence) FROM crm.Message sent "
+            "WHERE sent.ConversationId=m.ConversationId AND sent.Direction='outgoing' AND sent.Sequence<=?),0) "
+        )
+        floor_values = (sequence,)
     messages = db.rows(c,
         "SELECT TOP(7) m.MessageId,m.Sequence,m.Direction,m.Body,op.Attempts AS PriorAttempts "
         "FROM crm.Message m JOIN crm_channels4.MediaAsset a ON a.MessageId=m.MessageId "
@@ -32,9 +42,14 @@ def pending_input(c, settings, data, sequence):
         + floor_sql +
         "ORDER BY m.Sequence",
         db.institution(settings), data["identity"], data["conversation"], sequence, boundary,
-        turn["after_sequence"] if turn else sequence)
+        *floor_values)
     interpreted = getattr(c, "audio_history", lambda _, values: values)(data["conversation"], messages)
     pending = [m for m in interpreted if m.get("body_origin") != "automatic_audio_transcription"]
+    if data.get("continue_with_text"):
+        pending = [
+            m for m in pending
+            if str(m["MessageId"]).lower() == data["incoming"] or not m.get("PriorAttempts")
+        ]
     if not pending:
         return None
     if len(messages) >= 7:

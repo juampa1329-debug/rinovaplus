@@ -42,6 +42,34 @@ def test_transport_diagnostic_exposes_structure_without_customer_or_ad_copy():
     assert notices.diagnostic_code({"type": "text"}) is None
 
 
+def test_whatsapp_system_notice_is_visible_without_starting_a_customer_turn(monkeypatch):
+    from datetime import datetime
+    from app.institutional import contact_lifecycle, comment_private
+
+    statements = []
+
+    def execute(sql, *args):
+        statements.append((sql, args))
+        return SimpleNamespace(fetchone=lambda: (1, "open", "ai") if "SELECT 1,State" in sql else None)
+
+    monkeypatch.setattr(channel_events, "institution", lambda _: "institution")
+    monkeypatch.setattr(channel_events, "message_time", lambda *_: datetime(2026, 12, 19))
+    monkeypatch.setattr(channel_events, "one", lambda *_: {"IdentityId": "identity", "ContactId": "contact", "ConversationId": "chat"})
+    monkeypatch.setattr(contact_lifecycle, "retired_identity", lambda *_: None)
+    monkeypatch.setattr(comment_private, "incoming_source", lambda *_: None)
+    provider = {"type": "system", "id": "wamid.synthetic"}
+    channel_events.incoming(SimpleNamespace(execute=execute), SimpleNamespace(), {
+        "Channel": "whatsapp", "IntegrationId": "account",
+    }, {"author": "CO.synthetic", "text": "[system]", "external": provider["id"], "provider": provider})
+
+    assert notices.display("[system]") == notices.SYSTEM
+    assert notices.diagnostic_code(provider) == "whatsapp_system_notice"
+    assert not channel_events.replyable_message("whatsapp", provider)
+    assert any("[system]" in args for _, args in statements)
+    assert any("wa_system_notice" in str(args) for _, args in statements)
+    assert not any("LastIncomingAt" in sql or "Unread" in sql for sql, _ in statements)
+
+
 def test_new_routes_use_existing_inbox_and_administrative_permissions():
     from app.institutional.api import core_permission
     assert core_permission("/api/institution/service-recovery", "GET") == ("inbox.read", "inbox")

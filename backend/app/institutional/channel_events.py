@@ -531,7 +531,8 @@ def incoming(c, settings, item, effect):
             "AND (Name='' OR Name=?)",
             contact_name, linked["ContactId"], linked["ExternalId"],
         )
-    message_body = effect["text"] or "[evento]"
+    system_notice = item["Channel"] == "whatsapp" and effect["provider"].get("type") == "system"
+    message_body = "[system]" if system_notice else effect["text"] or "[evento]"
     form = effect.get("form_contact_details") if item["Channel"] == "whatsapp" and not retired else None
     if form:
         whatsapp_contact_form.apply(c, linked, form)
@@ -574,6 +575,7 @@ def incoming(c, settings, item, effect):
         effect["external"],
         message,
         json.dumps({**({"whatsappUserId": user_id, "whatsappPhone": phone or None} if user_id else {}),
+                    **({"source": "wa_system_notice"} if system_notice else {}),
                     **({"comment_source": comment_source} if comment_source else {}),
                     **({"referral": referral} if item["Channel"] == "whatsapp" and (referral := sanitize_referral(effect["provider"].get("referral"))) else {})}),
     )
@@ -589,6 +591,12 @@ def incoming(c, settings, item, effect):
         integration,
         linked["IdentityId"],
     )
+    if system_notice:
+        # Keep the provider notice visible without refreshing the customer
+        # service window or treating it as engagement in a campaign.
+        c.execute("UPDATE crm.Conversation SET UpdatedAt=SYSUTCDATETIME() WHERE ConversationId=?",
+                  linked["ConversationId"])
+        return
     c.execute(
         (
             "UPDATE crm_channels2.ExternalIdentity "

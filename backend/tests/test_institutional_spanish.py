@@ -46,6 +46,81 @@ def test_object_probes_map_only_known_fixed_objects():
 
 
 @pytest.mark.parametrize(
+    "stored_mb,total,own,limit",
+    [
+        (None, 247_500_000, 18_000_000, 2_000_000_000),
+        ("750", 745_000_000, 45_000_000, 750_000_000),
+        ("300", 295_000_001, 20_000_000, None),
+        ("3000", 247_500_000, 45_000_001, None),
+    ],
+)
+def test_attachment_quota_applies_the_current_institution_setting(stored_mb, total, own, limit, monkeypatch):
+    from fastapi import HTTPException
+    from pglast import parse_sql
+    from app.institutional import channel_media
+    from app.institutional.operations_policy import layout as operation_layout
+    from app.institutional.postgres_dialect import postgres_sql
+
+    def execute(sql, *params):
+        assert params == ("conversation", "institution", "institution")
+        parsed = postgres_sql(sql, operation_layout()["tables"]).replace("%s", "NULL")
+        assert "attachment_storage_mb" in parsed
+        parse_sql(parsed)
+        return SimpleNamespace(fetchone=lambda: (total, own, stored_mb))
+
+    monkeypatch.setattr(channel_media, "institution", lambda *_: "institution")
+    args = (SimpleNamespace(execute=execute), None, "conversation")
+    if limit is None:
+        with pytest.raises(HTTPException, match="media_storage_quota"):
+            channel_media.quota(*args)
+    else:
+        assert channel_media.quota(*args) == limit
+
+
+def test_attachment_quota_is_editable_in_technical_settings():
+    from pydantic import ValidationError
+    from app.institutional.models import Budgets
+    from app.institutional.ui_contract import contract
+
+    assert Budgets().attachment_storage_mb == 2_000
+    assert Budgets.model_validate({"attachment_storage_mb": 3500}).attachment_storage_mb == 3500
+    with pytest.raises(ValidationError):
+        Budgets.model_validate({"attachment_storage_mb": 0})
+    spec = next(field for field in contract()["fields"]["budgets"] if field["path"] == "attachment_storage_mb")
+    assert spec["group"] == "Almacenamiento" and spec["type"] == "integer" and not spec["read_only"]
+
+
+@pytest.mark.parametrize("edit,expected", [({}, 3500), ({"attachment_storage_mb": 4500}, 4500)])
+def test_budget_save_preserves_or_updates_the_attachment_quota(monkeypatch, edit, expected):
+    from contextlib import nullcontext
+    import json
+    from app.institutional import settings
+    from app.institutional.models import SettingEdit
+
+    current = {"document": {"attachment_storage_mb": 3500}, "revision": 12}
+    actions = []
+
+    def execute(sql, *params):
+        if sql.startswith("UPDATE crm_access.Setting"):
+            current.update(document=json.loads(params[0]), revision=13)
+
+    cursor = SimpleNamespace(execute=execute, rowcount=1)
+    monkeypatch.setattr(settings, "setting", lambda *_: current.copy())
+    monkeypatch.setattr(settings, "transaction", lambda *_, **_kw: nullcontext(cursor))
+    monkeypatch.setattr(settings, "authorize", lambda *args, **kw: actions.append((args[-1], kw)) or {"UserId": "owner"})
+    monkeypatch.setattr(settings, "institution", lambda *_: "institution")
+    monkeypatch.setattr(settings, "replay", lambda *_: (b"digest", None))
+    monkeypatch.setattr(settings, "audit", lambda *_, **_kw: None)
+    monkeypatch.setattr(settings, "record_operation", lambda *_: None)
+    result = settings.Settings(SimpleNamespace(ticket={"version": "fixture"})).save(
+        {}, "budgets", SettingEdit(operation_id=str(uuid4()), revision=12, document={"daily_messages": 100, **edit}),
+    )
+    assert result["revision"] == 13 and result["document"]["daily_messages"] == 100
+    assert result["document"]["attachment_storage_mb"] == expected
+    assert actions == [("settings.budgets.write", {"recent": True})]
+
+
+@pytest.mark.parametrize(
     "query",
     [
         "SELECT * FROM crm.ContactExtra",

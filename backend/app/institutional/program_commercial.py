@@ -243,9 +243,10 @@ def tariff_signature(facts):
 
 def price_request(question, history):
     from app.institutional.agent_catalog import normalized
+    from app.institutional.cbn_profile import family_rate_question
 
     text = normalized(question).strip()
-    if re.search(
+    if family_rate_question(text) or re.search(
         r"\b(?:volante|recibos?|conciliar|reembolso|devolucion|"
         r"certificad\w*|homolog\w*|pensum|"
         r"asesor|humano|ajust\w*|reajust\w*|uniforme|libro|materiales|"

@@ -295,14 +295,21 @@ export function MessageDelivery({
       </small>
     );
   }
-  if (state === "cancelled" && unsentDraft) {
+  if ((state === "cancelled" || state === "failed") && unsentDraft) {
+    const contextChanged =
+      reason === "gemini_whatsapp_control_or_history_changed" ||
+      reason === "reply_turn_superseded";
     return (
       <small
         className="inbox-delivery"
         data-state="discarded"
-        title="Borrador descartado antes del primer intento de envío. El historial se conserva; consulta el diagnóstico para ver el motivo."
+        title={
+          contextChanged
+            ? "Rinova descartó este fragmento antes de enviarlo al contacto porque cambió el hilo. Consulta la respuesta posterior."
+            : "Borrador descartado antes de enviarlo al contacto. El historial se conserva para diagnóstico."
+        }
       >
-        Descartado · no enviado
+        {contextChanged ? "Descartado · conversación actualizada" : "Descartado · no enviado"}
       </small>
     );
   }

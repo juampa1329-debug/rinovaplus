@@ -7,6 +7,7 @@ import unicodedata
 from app.institutional import db
 
 LABEL = "Hablar con Juan Pablo"
+VOUCHER_BUTTONS = {"quiero mi volante", "solicitar mi volante"}
 POLICY = (
     "\nINICIO COMERCIAL DESDE CAMPAÑA: sólo cuando inicio_comercial_campana con entry_turn=true acredita el botón "
     "'Hablar con Juan Pablo', ese botón por sí solo solicita iniciar la atención comercial de IA, "
@@ -42,7 +43,7 @@ def contextual_entry(text):
     title = " ".join(re.findall(r"\w+", value))
     return title if title in {
         "hablar con juan pablo", "conocer el programa", "ver plan de pagos",
-        "ver jornadas", "ver proxima oferta",
+        "ver jornadas", "ver proxima oferta", *VOUCHER_BUTTONS,
     } else ""
 
 
@@ -60,7 +61,8 @@ def origin(c, settings, conversation, history):
         ("WITH base AS MATERIALIZED (SELECT MessageId,ConversationId,Sequence FROM crm.Message "
          "WHERE ConversationId=? AND MessageId=? AND Direction='incoming') " if postgres else "")
         + ("SELECT " if postgres else "SELECT TOP(1) ")
-        + "m.MessageId,m.Sequence,e.Payload,r.Snapshot,b.CampaignId,b.Name FROM "
+        + "m.MessageId,m.Sequence,e.Payload,r.Snapshot,b.CampaignId,b.Name,"
+        "JSON_VALUE(b.Document,'$.purpose') AS Purpose FROM "
         + ("base" if postgres else "crm.Message") + " m "
         "JOIN crm_channels2.ExternalMessage x ON x.MessageId=m.MessageId "
         "JOIN crm_channels2.MessageRoute ir ON ir.InstitutionId=x.InstitutionId "
@@ -93,8 +95,16 @@ def origin(c, settings, conversation, history):
     if not row:
         return None
     from app.institutional.channel_events import whatsapp_reply_text
-    native_title = whatsapp_reply_text(json.loads(row["Payload"]).get("provider", {}))
-    if not contextual_entry(native_title) or contextual_entry(native_title) != contextual_entry(incoming["Body"]):
+    provider = json.loads(row["Payload"]).get("provider", {})
+    native_title = whatsapp_reply_text(provider)
+    title = contextual_entry(native_title)
+    if not title or title != contextual_entry(incoming["Body"]):
+        return None
+    from app.institutional.broadcast_registered_notice import PURPOSE
+
+    registered_voucher = title in VOUCHER_BUTTONS
+    reply_to = provider.get("context")
+    if registered_voucher and (row["Purpose"] != PURPOSE or not isinstance(reply_to, dict) or not reply_to.get("id")):
         return None
     snapshot = json.loads(row["Snapshot"])
     profile = snapshot.get("audience_profile", {})
@@ -102,9 +112,11 @@ def origin(c, settings, conversation, history):
         "authority": "accepted_broadcast_button_v1", "button": native_title[:100],
         "campaign_id": str(row["CampaignId"]), "campaign_name": row["Name"][:160],
         "source_message_id": str(row["MessageId"]), "sequence": row["Sequence"],
-        "program_hint": profile.get("program", "")[:200], "schedule_hint": profile.get("schedule", "")[:100],
+        "program_hint": "PRE-ICFES" if registered_voucher else profile.get("program", "")[:200],
+        "schedule_hint": profile.get("schedule", "")[:100],
         "routing_text": snapshot.get("body", "")[:1600],
         "academic_confirmation": False,
+        **({"registered_voucher": True} if registered_voucher else {}),
     }
 
 

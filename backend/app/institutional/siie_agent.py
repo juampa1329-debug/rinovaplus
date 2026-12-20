@@ -295,7 +295,8 @@ def pdf_request(body):
     return bool(re.fullmatch(
         r"\s*¿?(?:por favor[,!]?\s+)?"
         r"(?:ya (?:(?:hice|realice|complete) (?:mi|la) inscripcion|me inscribi|estoy inscrit[oa])[,!.]?\s+)?"
-        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|"
+        r"(?:enviame|mandame|generame|genera|envia|manda|comparteme|solicitar|pedir|"
+        r"me\s+(?:envia|manda|comparte|facilita|genera|regala)|"
         r"(?:quiero|necesito|quisiera|deseo)(?:\s+(?:generar|solicitar|obtener|recibir|descargar|"
         r"que me (?:envien|manden|generen|faciliten|compartan)))?|"
         r"(?:me\s+)?(?:puedes|podrias|pueden|podrian)\s+(?:enviar|mandar|generar|compartir)(?:me)?)\s+"
@@ -465,6 +466,19 @@ class AgentFinance(finance.Finance):
         self.guard()
         with self.tx() as c:
             self.actor(c)
+        try:
+            return super().request(kind, request, environment, **kwargs)
+        except HTTPException as error:
+            if ((kind == "pdf" and self.data.get("siie_pdf_retry"))
+                    or kind not in {"assignment_state", "plans", "pending_order", "existing_order", "payment", "pdf"}
+                    or error.detail != "siie_finance_unavailable" or error.status_code not in {502, 503, 504}):
+                raise
+        from time import sleep
+
+        sleep(1)
+        self.guard()
+        with self.tx() as c:
+            self.actor(c)
         return super().request(kind, request, environment, **kwargs)
 
     def scoped_job(self, c):
@@ -590,6 +604,14 @@ class AgentFinance(finance.Finance):
         return confirmation_matches(row, self.scope, self.data, incoming)
 
 
+def offer_payment_options(service, identity):
+    if getattr(service, "queue_quote_refresh", lambda: False)():
+        return {"text": "Voy a consultar en SIIE las opciones vigentes de tu inscripción. Te las envío por aquí."}
+    work = service.query(identity, "plans")
+    return {"text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
+                    + payment_options_message(work["plans"]["options"])}
+
+
 def invoke(service, action, incoming):
     """State-based tools: never reassign an existing plan or re-POST an uncertain effect."""
     identity = service.scope["flow_id"]
@@ -634,13 +656,7 @@ def invoke(service, action, incoming):
     if action == "consultar_planes":
         if document_mode and service.confirmed_assignment(identity) is not None:
             return {"text": "Tu plan ya está asignado en SIIE. Si necesitas el volante de la cuota pendiente, puedes pedírmelo aquí."}
-        if getattr(service, "queue_quote_refresh", lambda: False)():
-            return {"text": "Voy a consultar en SIIE las opciones vigentes de tu inscripción. Te las envío por aquí."}
-        work = service.query(identity, "plans")
-        return {
-            "text": "Estas son las opciones que SIIE confirmó para tu inscripción:\n"
-            + payment_options_message(work["plans"]["options"])
-        }
+        return offer_payment_options(service, identity)
     if action in {"elegir_financiado", "elegir_contado"}:
         mode = "FINANCIADO" if action == "elegir_financiado" else "CONTADO"
         numbered = option_mode(incoming) == mode
@@ -716,9 +732,7 @@ def deliver_voucher(service, identity, work, *, reconciled=False):
                 return {"text": "✅ SIIE confirma que todas las cuotas del plan están pagadas. Actualmente no hay un volante pendiente."}
             raise
     if not work or not document_mode and not work.get("assignment"):
-        return {
-            "text": "Para generar tu volante primero necesitamos confirmar si prefieres contado o financiado."
-        }
+        return offer_payment_options(service, identity)
     if document_mode and not work.get("order"):
         raise HTTPException(409, "siie_finance_order_required")
     if not work.get("order"):
@@ -746,8 +760,39 @@ def deliver_voucher(service, identity, work, *, reconciled=False):
         )
         require_confirmed(outcome)
         work = service.read(identity)
-    pdf = service.pdf(identity).body
+    return download_voucher(service, identity, work)
+
+
+PDF_RETRY_DELAYS = (15, 45, 120)
+
+
+class VoucherRetryableError(HTTPException):
+    def __init__(self, error, flow_id, order):
+        super().__init__(error.status_code, error.detail, error.headers)
+        self.reference = {"flow_id": flow_id, "order_id": order["orderId"], "version": order["pdf"]["version"]}
+
+
+def resume_voucher_download(service, retry):
+    identity = service.scope["flow_id"]
+    if identity != retry["flow_id"]:
+        raise HTTPException(409, "siie_finance_pdf_order_changed")
+    work = service.read(identity)
+    order = work.get("order")
+    if (not order or work.get("pending") or
+            (order["orderId"], order["pdf"]["version"]) != (retry["order_id"], retry["version"])):
+        raise HTTPException(409, "siie_finance_pdf_order_changed")
+    return download_voucher(service, identity, work)
+
+
+def download_voucher(service, identity, work):
     order = work["order"]
+    version = order["pdf"]["version"]
+    try:
+        pdf = service.pdf(identity, expected_order=(order["orderId"], version)).body
+    except HTTPException as error:
+        if error.detail != "siie_finance_unavailable" or error.status_code not in {502, 503, 504}:
+            raise
+        raise VoucherRetryableError(error, identity, order) from error
     plan = work.get("assignment", {}).get("plan", {})
     installment = next((v for v in plan.get("installments", []) if v["installmentId"] == order["installmentId"]), None)
     label = "de la cuota identificada en SIIE"
@@ -792,23 +837,34 @@ def tool_failure(error, action):
 
     code = error.detail if isinstance(error.detail, str) and error.detail in CODES else "siie_finance_unavailable"
     finance_event("agent", "service_failed", http_status=error.status_code, code=code)
+    if isinstance(error, VoucherRetryableError):
+        if code == "media_storage_quota":
+            return code, "Tu volante ya está emitido. Dejé el envío para revisión porque RinovaPlus no tiene espacio para adjuntarlo en este momento."
+        return code, "Tu volante ya está emitido, pero no pude descargarlo de SIIE en este momento. Dejé el envío para revisión."
     messages = {
         "siie_finance_expired": "El vínculo de seguridad con tu inscripción venció. Admisiones debe renovarlo para continuar con tu volante; tu plan sigue registrado.",
         "siie_registration_writes_disabled": "Tu plan sigue registrado. La emisión del volante está temporalmente desactivada en RinovaPlus; dejé el trámite para revisión.",
         "siie_finance_pending_reconciliation": "Tu plan sigue registrado. Estamos verificando el resultado de la emisión anterior antes de continuar; no generaré otro volante mientras siga pendiente.",
         "siie_finance_operation_not_found": "Tu plan sigue registrado. La emisión anterior aún no aparece confirmada; dejé el trámite para revisión sin repetirla.",
         "siie_finance_installment_settled": "SIIE confirmó el pago de esa cuota mientras consultábamos el volante. Puedes pedirme la siguiente cuota.",
+        "siie_finance_assignment_not_confirmed": "Tu inscripción está verificada. SIIE muestra un plan, pero aún no confirma la cuota para emitir el volante. Admisiones revisará esa diferencia.",
         "ai_processing_deadline": "Tu plan sigue registrado. La verificación del volante superó el tiempo disponible; dejé el trámite para revisar su estado antes de continuar.",
     }
     return code, messages.get(code, "Tu inscripción sigue registrada. El trámite del volante requiere revisión antes de continuar; no repetí la inscripción ni realicé pagos.")
 
 
 def store_pdf(service, result):
-    return store_verified_pdf(service.settings, service.data, service.tx, service.actor,
-                              lambda: service.guard(), result, filename="volante-preicfes.pdf")
+    try:
+        return store_verified_pdf(service.settings, service.data, service.tx, service.actor,
+                                  lambda: service.guard(), result, filename="volante-preicfes.pdf",
+                                  reserve_exact_size=True)
+    except HTTPException as error:
+        if error.detail != "media_storage_quota":
+            raise
+        raise VoucherRetryableError(error, result["flow_id"], result["order"]) from error
 
 
-def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename):
+def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename, reserve_exact_size=False):
     from app.institutional.channel_media import quota, mark_ready
     from app.modules.inbox.infrastructure import media_files as files
 
@@ -831,17 +887,19 @@ def store_verified_pdf(settings, data, tx, actor, guard, result, *, filename):
             if existing["MessageId"] is not None:
                 return {"already_queued": True}
         else:
-            quota(c, settings, data["conversation"])
+            reserved = len(result["pdf"]) if reserve_exact_size else None
+            quota(c, settings, data["conversation"], reservation_bytes=reserved)
             c.execute(
                 "INSERT crm_channels4.MediaAsset(MediaId,InstitutionId,IntegrationId,IdentityId,ConversationId,"
-                "SourceKind,State,Kind,FileName,ProviderReference,ExpiresAt) "
-                "VALUES(?,?,?,?,?,'provider','processing','document',?,?,DATEADD(hour,24,SYSUTCDATETIME()))",
+                "SourceKind,State,Kind,FileName,ByteLength,ProviderReference,ExpiresAt) "
+                "VALUES(?,?,?,?,?,'provider','processing','document',?,?,?,DATEADD(hour,24,SYSUTCDATETIME()))",
                 identity,
                 db.institution(settings),
                 data["integration"],
                 data["identity"],
                 data["conversation"],
                 filename,
+                reserved,
                 json.dumps(
                     {
                         "generatedBy": "siie",

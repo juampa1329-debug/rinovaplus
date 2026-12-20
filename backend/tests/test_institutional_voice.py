@@ -147,7 +147,7 @@ def runtime(monkeypatch, tmp_path):
     monkeypatch.setattr(voice, "usage", lambda *_: {"used": len(record), "pinned": record[0]["profile"] if record else None})
     monkeypatch.setattr(voice, "stored_key", lambda *_: ("fake-key", "secret-id"))
     from app.institutional import channel_media
-    monkeypatch.setattr(channel_media, "quota", lambda *_: None)
+    monkeypatch.setattr(channel_media, "quota", lambda *_, **_kw: None)
     monkeypatch.setattr(channel_media, "mark_ready", lambda *_: None)
     monkeypatch.setattr(voice, "reserve", lambda *a, **_k: record.append(a[6]) or True)
     completed = []
@@ -208,6 +208,61 @@ def test_human_takeover_after_synthesis_prevents_audio_publication(runtime, monk
     audio, code = voice.generate(None, item, data, "Hola", None, [], guard, incoming_voice=True)
     assert audio is None and code == "gemini_whatsapp_control_or_history_changed"
     assert len(record) == 1 and completed[0][0] == "abandoned"
+
+
+def test_reply_audio_uses_the_inspected_size_for_storage(runtime, monkeypatch):
+    from app.institutional import channel_media
+
+    _, _, completed, data, item = runtime
+    checked = []
+    monkeypatch.setattr(channel_media, "quota", lambda *_, reservation_bytes: checked.append(reservation_bytes))
+
+    async def generated(*_):
+        return {"duration": 4, "size": 35_000, "hash": b"x" * 32}, {}
+
+    monkeypatch.setattr(voice, "synthesize", generated)
+    result, error = voice.generate(None, item, data, "Hola", None, [], lambda: None, incoming_voice=True)
+    assert error is None and result["info"]["size"] == 35_000
+    assert checked == [1, 34_999] and completed[0][0] == "confirmed"
+
+
+@pytest.mark.parametrize("available,expected", [(50_000, "ready"), (39_999, "media_storage_quota")])
+def test_incoming_voice_uses_the_real_size_without_weakening_the_quota(monkeypatch, tmp_path, available, expected):
+    from app.institutional import channel_media as media
+
+    statements, marked = [], []
+    size = 40_000
+
+    def execute(statement, *args):
+        statements.append((statement, args))
+        return SimpleNamespace(fetchone=lambda: (media.files.TOTAL_BYTES - available + 1, 1, "250"))
+
+    cursor = SimpleNamespace(execute=execute)
+    item = {"Channel": "whatsapp", "IntegrationId": str(uuid4()), "RequestedStatus": "connected"}
+    source = {"IdentityId": str(uuid4()), "ConversationId": str(uuid4())}
+    reference = {"id": "1234", "voice": True}
+    monkeypatch.setattr(media, "institution", lambda *_: "institution")
+    media.register_incoming(cursor, None, item, {"provider": {"type": "audio", "audio": reference}}, source, str(uuid4()))
+    args = statements[-1][1]
+    assert args[6] == "pending" and args[-1] == 1
+    row = {"MediaId": args[0], **source, "IntegrationId": item["IntegrationId"], "ProviderReference": args[9],
+           "Kind": "audio", "FileName": "nota-de-voz.ogg", "ByteLength": 1}
+    settings = SimpleNamespace(postgres_profile=True)
+    monkeypatch.setattr(media, "transaction", lambda *a, **kw: nullcontext(cursor))
+    monkeypatch.setattr(media, "configuration", lambda *_: {"IngressEnabled": True, "ModuleEnabled": True})
+    monkeypatch.setattr(media.postgres_queue, "media", lambda *_: row)
+    monkeypatch.setattr(media, "account", lambda *_: item)
+    monkeypatch.setattr(media, "provider_account", lambda *_: (None, None))
+    monkeypatch.setattr(media, "inspect_attachment", lambda *a, **kw: {"size": size, "kind": "audio"})
+    monkeypatch.setattr(media, "mark_ready", lambda *args: marked.append(args))
+    monkeypatch.setattr(media.files, "path", lambda identity, suffix=".bin": tmp_path / (identity + suffix))
+    worker = media.MediaWorker(settings, downloader=lambda _, original, path: path.write_bytes(b"fixture"))
+    assert worker.once()
+    if expected == "ready":
+        assert len(marked) == 1 and marked[0][3]["size"] == size
+    else:
+        assert not marked and statements[-1][1][0] == expected
+        assert not list(tmp_path.iterdir())
 
 
 def test_audio_payload_preserves_grounded_text_and_adds_trusted_bytes_only():

@@ -8,6 +8,7 @@ import json
 import re
 import unicodedata
 
+from app.institutional.cbn_profile import family_rate_question
 from app.modules.agents.sales_skills import IDS, SKILLS, VERSION
 from app.modules.agents import consultative_manual
 
@@ -58,6 +59,7 @@ REQUIREMENTS_PATTERN = (
 def turn_plan(question, *, has_history=False, public=False):
     current = "".join(c for c in unicodedata.normalize("NFKD", str(question).casefold()) if not unicodedata.combining(c))[:4000]
     current = current.replace("optras", "otras").replace("voya", "voy a")
+    family_rate = family_rate_question(current)
     academic_plan = bool(re.search(r"plan(?:es)?\s+de\s+estudio|pensum|temario|malla\s+(?:academica|curricular)", current))
     cost_scope_ambiguity = academic_plan and bool(re.search(r"gratis|gratuit|costo|pagar|cobran", current)) and not bool(
         re.search(r"\bsemestre|matricul|inscrip|mensualidad|(?:programa|curso|carrera)\s+(?:es\s+)?(?:gratis|gratuit)", current)
@@ -67,7 +69,8 @@ def turn_plan(question, *, has_history=False, public=False):
                      or re.search(r"\bcuanto\s+(?:puedo\s+)?(?:empez|inici|pag|abon|invert|necesit)", current)
                      or re.search(r"\bcuanto\b", current) and not re.search(r"cuanto\s+(?:dura|tiempo|tarda)", current))
     commitment = bool(re.search(r"quiero.*(?:matricular|inscribir)|como.*(?:matricul|inscri)|listo para", current))
-    objection = bool(re.search(r"caro|costoso|no puedo|no tengo|preocupa|descuento|pensarlo|barat", current))
+    objection = bool(re.search(r"caro|costoso|no puedo|no tengo|preocupa|pensarlo|barat", current)
+                     or not family_rate and "descuento" in current)
     comparison = bool(re.search(r"competencia|otra.*institucion|otra.*corporacion|(?:mirar|ver|revisar|buscar|comparar).{0,40}(?:otras? opciones|otro lado|alternativas)", current))
     goal = bool(re.search(r"(?:quiero|gustaria|busco|meta|idea|deseo).{0,55}(?:trabaj|crucero|viaj|emprend|negocio|remoto)", current))
     goal = goal or bool(re.search(
@@ -79,6 +82,8 @@ def turn_plan(question, *, has_history=False, public=False):
     orientation = bool(re.search(r"\binfo\b|informacion|me interesa|conocer.*programa", current)
                        or re.fullmatch(r"\W*hablar\s+con\s+juan\s+pablo\W*", current))
     phase = "objection" if objection else "financial" if financial else "comparison" if comparison else "next_step" if commitment else "specific_information" if detail else "value_alignment" if goal else "orientation" if orientation or not has_history else "continue"
+    if family_rate and not (objection or comparison):
+        phase = "specific_information"
     price_objection = bool(re.search(r"caro|costoso|barat|presupuesto|plata|dinero|no puedo pagar", current))
     # Fixed routing signals, never customer-supplied model IDs or permissions.
     # Standard prices and enrolment steps are routine; negotiation is not.
@@ -146,7 +151,12 @@ def for_turn(question, *, history=(), public=False, simulation_focus=None, pendi
     for reason, pattern, skills in GROUPS:
         if reason == "pricing" and not plan["money_relevant"]:
             continue
-        if re.search(pattern, text):
+        # A published family rate is an admissions question. A separate
+        # affordability concern still uses the objection guides.
+        signal = text
+        if reason == "objection" and family_rate_question(text):
+            signal = re.sub(r"\b(?:descuent\w*|rebaj\w*)\b", "", text)
+        if re.search(pattern, signal):
             active.update(skills)
             reasons.append(reason)
     if not history:

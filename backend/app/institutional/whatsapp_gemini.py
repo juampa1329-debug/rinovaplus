@@ -249,7 +249,7 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historicalSource "
         "WHERE historicalSource.InstitutionId=i.InstitutionId AND historicalSource.IntegrationId=i.IntegrationId "
         "AND historicalSource.MessageId=m.MessageId "
-        "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out')) "
+        "AND JSON_VALUE(historicalSource.Payload,'$.source') IN('wa_history_in','wa_history_out','wa_system_notice')) "
         + ("AND v.ControlMode='human' " if handoff_notice else "AND v.ControlMode='ai' ")
         + "AND v.State<>'closed' "
         "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
@@ -260,7 +260,7 @@ def source(c, settings, integration, data, *, handoff_notice=None):
         + "AND NOT EXISTS(SELECT 1 FROM crm_channels2.ExternalMessage historical "
         "WHERE historical.InstitutionId=i.InstitutionId AND historical.IntegrationId=i.IntegrationId "
         "AND historical.MessageId=other.MessageId "
-        "AND JSON_VALUE(historical.Payload,'$.source') IN('wa_history_in','wa_history_out'))"
+        "AND JSON_VALUE(historical.Payload,'$.source') IN('wa_history_in','wa_history_out','wa_system_notice'))"
         + (
             " AND other.MessageId NOT IN(" + ",".join("?" for _ in reply_ids) + ")"
             if reply_ids
@@ -531,7 +531,18 @@ def _reply_context(c, settings, data, source_value):
         else []
     )
     from app.institutional import voice_transcripts
-    pending_audio = voice_transcripts.pending_input(c, settings, {**data, "reply_turn": result["reply_turn"]}, source_value["Sequence"])
+    continue_with_text = bool(data.get("prior_audio_retry") and question.strip() and not question.lstrip().startswith("["))
+    pending_audio = voice_transcripts.pending_input(c, settings, {
+        **data, "reply_turn": result["reply_turn"], "continue_with_text": continue_with_text,
+    }, source_value["Sequence"])
+    if continue_with_text:
+        result["system"] += (
+            "\nResponde la consulta escrita con la ficha vigente y los datos legibles del hilo. "
+            "Si una nota de voz carece de transcripción, no deduzcas su contenido. "
+            "Pide aclarar por escrito sólo lo que haga falta para continuar."
+        )
+        result["components"]["system"] = grounded_replies.digest(result["system"])
+        result["fingerprint"] = grounded_replies.digest([result["fingerprint"], result["system"]])
     audio = pending_audio["audio"] if pending_audio else voice_audio.input_audio(c, settings, data)
     if audio:
         audio_source = pending_audio["message_id"] if pending_audio else data["incoming"]
@@ -674,9 +685,11 @@ class Worker:
                 return False
             integration = row["IntegrationId"]
             operation, data = row["OperationId"], json.loads(row["ResultMetadata"])
+            pdf_retry = data.get("siie_pdf_retry")
             data["integration"] = uid(str(integration))
             data["quote_first_reply"] = delivery_options.get("quote_first_reply", False)
             c.execute("SAVE TRANSACTION whatsapp_gemini")
+            context = None
             try:
                 item, context, budget = source(c, settings, integration, data)
                 if reply_turns.supersede_queued(c, settings, data, context):
@@ -708,12 +721,17 @@ class Worker:
                     incoming_external["ExternalId"] if incoming_external else None
                 )
                 grounded = reply_context(c, settings, data, context)
+                if pdf_retry and grounded.get("siie_tool_context", {}).get("flow_id") != pdf_retry["flow_id"]:
+                    raise HTTPException(409, "siie_finance_pdf_order_changed")
                 from app.institutional.siie_chat_test import NOTICES as TEST_NOTICES
 
-                reviewed_answer = (TEST_NOTICES.get(data.get("siie_chat_test_notice"))
-                                   or grounded.get("department_reply") or grounded.get("school_overview"))
+                data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
+                reviewed_answer = None
                 commercial_intent = None
-                if not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
+                if not pdf_retry and not data["interpreting_audio"]:
+                    reviewed_answer = (TEST_NOTICES.get(data.get("siie_chat_test_notice"))
+                                       or grounded.get("department_reply") or grounded.get("school_overview"))
+                if not pdf_retry and not data["interpreting_audio"] and not reviewed_answer and data.get("channel", "whatsapp") == "whatsapp":
                     from app.institutional.financial_guidance import other_program_voucher_notice, preicfes_intake_notice
                     from app.institutional import siie_commercial_agent
 
@@ -726,14 +744,13 @@ class Worker:
                     elif commercial_intent or grounded.get("payment_guidance", {}).get("other_program_voucher"):
                         reviewed_answer = other_program_voucher_notice()
                     else:
-                        notice = preicfes_intake_notice(grounded, context["Body"])
+                        notice = preicfes_intake_notice(grounded, grounded.get("siie_request_body", context["Body"]))
                         if notice:
                             reviewed_answer = notice["text"]
                             if notice["review"]:
                                 data["siie_needs_review"] = True
-                if not reviewed_answer:
+                if not pdf_retry and not data["interpreting_audio"] and not reviewed_answer:
                     reviewed_answer = grounded.get("reviewed_price_reply")
-                data["interpreting_audio"] = bool(grounded.get("input_audio") and not grounded.get("audio_transcribed"))
                 data["interpreting_images"] = bool(grounded.get("input_images"))
                 config, secret, binding = model_config(c, settings, data)
                 media_route = {"provider": binding["provider"], "model": binding["model"],
@@ -758,7 +775,7 @@ class Worker:
                     },
                     secret["Nonce"],
                     secret["Ciphertext"],
-                ) if secret else None
+                ) if secret and not pdf_retry else None
                 input_tokens = (
                     len((grounded["system"] + grounded["query"]).encode()) + 512
                 )
@@ -777,13 +794,25 @@ class Worker:
                         + output_tokens * config["output_usd_per_million"]
                     ),
                 )
-                if not reviewed_answer and (not backup.get("primary") or binding.get("provider") == "groq"):
+                if not pdf_retry and not reviewed_answer and (not backup.get("primary") or binding.get("provider") == "groq"):
                     # Explicit language routes reserve after catalog/price checks.
                     # Do not charge their full envelope a second time here.
                     reserve_budget(c, settings, "tokens", input_tokens + output_tokens, budget["daily_tokens"])
                     reserve_budget(c, settings, "usd", cost_micros / 1_000_000, budget["daily_usd_micros"] / 1_000_000)
             except (HTTPException, AiError) as error:
                 c.execute("ROLLBACK TRANSACTION whatsapp_gemini")
+                if (isinstance(error, HTTPException) and error.detail == "voice_prior_audio_review_required"
+                        and not data.get("prior_audio_retry") and context and context["Body"].strip()
+                        and not context["Body"].lstrip().startswith("[")):
+                    # Only this text turn is rescheduled. The attempted audio
+                    # operation and all channel receipts remain untouched.
+                    data["prior_audio_retry"] = True
+                    c.execute(
+                        "UPDATE crm_channels2.ProviderOperation SET LeaseUntil=DATEADD(second,60,SYSUTCDATETIME()),"
+                        "ResultCode=?,ResultMetadata=? WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
+                        "voice_prior_audio_retry_wait", json.dumps(data), institution(settings), operation,
+                    )
+                    return True
                 if isinstance(error, HTTPException) and error.detail == "reply_turn_waiting_previous":
                     c.execute("UPDATE crm_channels2.ProviderOperation SET LeaseUntil=DATEADD(second,3,SYSUTCDATETIME()),ResultCode=? "
                               "WHERE InstitutionId=? AND OperationId=? AND Status='pending'",
@@ -863,7 +892,7 @@ class Worker:
                 data["lease_renewals"] = data.get("lease_renewals", 0) + 1
 
         try:
-            if recipient and data.get("external_incoming") and not reviewed_answer:
+            if recipient and data.get("external_incoming") and not reviewed_answer and not pdf_retry:
                 data["typing_status"] = self.typing_transport(
                     typing_adapter,
                     recipient["ExternalId"],
@@ -871,16 +900,18 @@ class Worker:
                     before=before_attempt,
                     enabled=delivery_options.get("show_typing", True),
                 )
-            if commercial_intent:
+            if pdf_retry:
+                result = None
+            elif commercial_intent:
                 generated = siie_commercial_agent.run(settings, data, commercial_intent, before_attempt)
                 result = None
             elif reviewed_answer:
                 generated = reviewed_answer
                 result = None
             elif (grounded.get("siie_tool_context", {}).get("document_voucher_continuation")
-                  or data.get("input_kind") == "siie_resume_choice"):
+                  or data.get("input_kind") == "siie_resume_choice") and not data["interpreting_audio"]:
                 result = None
-            elif grounded.get("input_audio") and not grounded.get("audio_transcribed"):
+            elif data["interpreting_audio"]:
                 from app.institutional import voice_transcripts
                 gateway = self.gateway_factory({binding.get("provider", "gemini"): secret_value})
                 request_body = voice_transcripts.request_body(grounded["input_audio"])
@@ -923,7 +954,7 @@ class Worker:
                             raise HTTPException(409, "gemini_whatsapp_claim_changed")
                         c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
                     return True
-                generated = "No alcancé a entender bien esa nota de voz. ¿Me la repites o me escribes tu pregunta para poder orientarte con precisión?"
+                reviewed_answer = generated = "No alcancé a entender bien esa nota de voz. ¿Me la repites o me escribes tu pregunta?"
                 result = None
             else:
                 request_body = voice_audio.request_with_audio(
@@ -965,7 +996,7 @@ class Worker:
             no_reply = str(raw.get("decision", "")).strip().casefold() == "esperar"
             from app.institutional import siie_agent
             orientation = grounded.get("payment_guidance", {}).get("informational_only") is True
-            forced = None if reviewed_answer else siie_agent.forced_action(
+            forced = None if reviewed_answer or pdf_retry else siie_agent.forced_action(
                 grounded.get("siie_tool_context"), context["Body"],
                 grounded.get("siie_request_body", context["Body"]), orientation)
             if forced:
@@ -973,7 +1004,7 @@ class Worker:
                 no_reply = False
             requested_action = raw.get("siie_action", "ninguna")
             from app.institutional.financial_guidance import unavailable_fallback
-            unavailable = None if reviewed_answer else unavailable_fallback(
+            unavailable = None if reviewed_answer or pdf_retry else unavailable_fallback(
                 grounded, grounded.get("siie_request_body", context["Body"]))
             if unavailable and not no_reply:
                 # A closed pilot or missing grant must not silently turn every
@@ -984,7 +1015,7 @@ class Worker:
             if orientation and requested_action in siie_agent.ACTIONS:
                 # A bank/procedure question never authorizes a financial action.
                 raw = {**raw, "siie_action": "ninguna"}
-            action = siie_agent.requested(raw, grounded.get("siie_tool_context"))
+            action = pdf_retry["action"] if pdf_retry else siie_agent.requested(raw, grounded.get("siie_tool_context"))
             test_orientation = orientation and grounded.get("siie_tool_context", {}).get("public", {}).get("entorno") == "test"
             if action == "ninguna" and not no_reply and (not generated or test_orientation or orientation and requested_action != "ninguna"):
                 from app.institutional.financial_guidance import review_fallback
@@ -998,15 +1029,22 @@ class Worker:
                 finance_active = True
                 service = siie_agent.AgentFinance(settings, grounded["siie_tool_context"], operation, lease, data, before_attempt)
                 try:
-                    with transaction(settings, anonymous=True) as c:
-                        _, tool_incoming, _ = source(c, settings, integration, data)
-                        tool_body = siie_agent.tool_input(c, data, tool_incoming, action)
-                    outcome = siie_agent.invoke(service, action, tool_body)
+                    if pdf_retry:
+                        outcome = siie_agent.resume_voucher_download(service, pdf_retry)
+                    else:
+                        with transaction(settings, anonymous=True) as c:
+                            _, tool_incoming, _ = source(c, settings, integration, data)
+                            tool_body = siie_agent.tool_input(c, data, tool_incoming, action)
+                        outcome = siie_agent.invoke(service, action, tool_body)
+                    no_reply = False
                     if outcome.get("pdf"):
                         document = siie_agent.store_pdf(service, outcome)
                         if document.get("already_queued"):
-                            data["siie_needs_review"] = True
-                            generated = "Ese volante ya tiene un envío registrado en esta conversación. Revisaremos su estado antes de volver a enviarlo."
+                            if pdf_retry:
+                                no_reply, generated = True, None
+                            else:
+                                data["siie_needs_review"] = True
+                                generated = "Ese volante ya tiene un envío registrado en esta conversación. Revisaremos su estado antes de volver a enviarlo."
                         else:
                             data["siie_document"] = document
                             data["siie_document_followups"] = outcome.get("followups", [])
@@ -1014,13 +1052,27 @@ class Worker:
                     else:
                         generated = outcome["text"]
                     data["siie_tool_action"] = action
-                    no_reply = False
                 except HTTPException as error:
-                    # Keep uncertain intents and report a real pending review,
-                    # never repeat a POST or let the model invent a receipt.
                     if error.detail in {"gemini_whatsapp_control_or_history_changed", "gemini_whatsapp_claim_changed",
                             "gemini_reply_context_changed", "contact_opted_out", "siie_agent_permission_required"}:
                         raise
+                    if isinstance(error, siie_agent.VoucherRetryableError):
+                        count = pdf_retry["count"] if pdf_retry else 0
+                        if count < len(siie_agent.PDF_RETRY_DELAYS):
+                            retry = {**error.reference, "action": action, "count": count + 1}
+                            with transaction(settings, True, anonymous=True) as c:
+                                c.execute(
+                                    "UPDATE crm_channels2.ProviderOperation SET Status='pending',"
+                                    "ResultCode='siie_pdf_retry_wait',ResultMetadata=?,LeaseId=NULL,"
+                                    "LeaseUntil=DATEADD(second,?,SYSUTCDATETIME()) "
+                                    "WHERE InstitutionId=? AND OperationId=? AND Status='running' "
+                                    "AND LeaseId=? AND LeaseUntil>SYSUTCDATETIME()",
+                                    json.dumps({**data, "siie_pdf_retry": retry}),
+                                    siie_agent.PDF_RETRY_DELAYS[count], institution(settings), operation, lease,
+                                )
+                                if c.rowcount != 1:
+                                    raise HTTPException(409, "gemini_whatsapp_claim_changed")
+                            return True
                     data["siie_needs_review"] = True
                     data["siie_tool_error_code"], generated = siie_agent.tool_failure(error, action)
                     no_reply = False
@@ -1083,7 +1135,7 @@ class Worker:
                 before_attempt,
                 incoming_voice=bool(grounded.get("input_audio", {}).get("voice")),
                 selected_profile=grounded.get("voice_profile_id", ""),
-            ) if spoken and not (data.get("siie_document") or reviewed_answer) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
+            ) if spoken and not (data.get("siie_document") or reviewed_answer or pdf_retry) else (None, "siie_document_delivery" if data.get("siie_document") else "voice_links_text_only")
             try:
                 if data.get("siie_document"):
                     parts = reply_delivery.plan_document(

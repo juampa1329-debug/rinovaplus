@@ -9,7 +9,7 @@ from app.institutional.knowledge import effective, search
 from app.institutional.settings import setting
 from app.modules.agents.domain import digest
 from app.modules.agents.conversation_style import instructions as style_instructions
-from app.institutional.cbn_profile import REVIEWED, facts_for
+from app.institutional.cbn_profile import FAMILY_RATE_POLICY, REVIEWED, facts_for, family_rate_question
 from app.institutional.reply_delivery import pending_bot_history
 
 RULES = (
@@ -323,6 +323,8 @@ def context(
     )
     system += skill_instructions(skill_policy)
     system += style_instructions(config)
+    if family_rate_question(retrieval):
+        system += FAMILY_RATE_POLICY
     if material.get("price_verification"):
         system += PRICE_VERIFICATION_RULES
     if comparison:
@@ -410,7 +412,14 @@ def context(
     if not public and conversation:
         selected_program = material.get("selected")
         candidates = commercial_interest.get("candidates", [])
-        intake = preicfes_intake_context(history, selected_program, candidates)
+        from app.institutional.broadcast_conversation import VOUCHER_BUTTONS, contextual_entry
+
+        from_registered_notice = bool(
+            campaign_context and campaign_context.get("registered_voucher")
+            and campaign_context["sequence"] == sequence and contextual_entry(question) in VOUCHER_BUTTONS
+        )
+        intake = preicfes_intake_context(history, {"name": "PRE-ICFES"} if from_registered_notice else selected_program,
+                                        candidates)
         if intake:
             payment_guidance["preicfes_intake"] = intake
         elif material.get("selected") or commercial_interest.get("candidates"):

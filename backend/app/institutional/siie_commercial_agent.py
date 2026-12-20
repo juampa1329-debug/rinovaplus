@@ -33,6 +33,7 @@ from app.institutional.siie_commercial_vouchers import (
 from app.institutional.siie_identity import (
     document_declarations,
     document_input,
+    identity_input,
     type_input,
 )
 from app.institutional.siie_onboarding import recent_declarations
@@ -315,8 +316,29 @@ def cash_catalog_references(choices):
     return messages
 
 
-def current_voucher_states(settings, data, environment, verified):
+def current_voucher_states(settings, data, environment, verified, *, flow=None):
     states = []
+    if flow:
+        for registration, label in verified:
+            try:
+                current = flow.lookup(registration)
+            except HTTPException as error:
+                if error.detail not in {"siie_commercial_assignment_review", "siie_commercial_voucher_review"}:
+                    raise
+                current = {"can_assign": False}
+            assigned = bool(current.get("assignment"))
+            if current.get("pending"):
+                state = "pending"
+            elif current.get("voucher"):
+                state = "issued"
+            elif assigned:
+                state = "assigned"
+            else:
+                state = "unconfirmed" if current["can_assign"] else "review"
+            states.append({"registration": registration, "label": label, "state": state,
+                           "plan": current.get("plan"), "assigned": assigned,
+                           **({"reconciled_next": True} if current.get("reconciled_next") else {})})
+        return states
     with transaction(settings, anonymous=True) as c:
         actor(c, settings, data)
         for registration, label in verified:
@@ -353,6 +375,7 @@ def voucher_status_message(verified, unresolved):
         "issued": "Rinova tiene un volante emitido para esta inscripción.",
         "assigned": "el plan está asignado y el volante sigue pendiente.",
         "unconfirmed": "Rinova aún no tiene un volante confirmado.",
+        "review": "SIIE debe confirmar el plan correspondiente a este programa.",
     }
     lines = ["Encontré tu inscripción en SIIE. 📄"]
     lines.extend(
@@ -382,6 +405,7 @@ def plan_details(enrollment, plan):
     if (
         (enrollment["idOferta"], enrollment["idPeriodo"], plan["idPlan"])
         == (1207, 129, 745)
+        and plan["detalles"]
         and plan["detalles"][0]["valor"] == 700_000
         and normalized(plan["detalles"][0]["concepto"]) == "abono inicial"
     ):
@@ -464,12 +488,12 @@ def catalog_document(c, settings, data):
     return None
 
 
-def test_financial_refresh(c, settings, data, body):
+def test_financial_refresh(c, settings, data, body, *, voucher_request=False):
     generation = data.get("siie_chat_test_generation")
-    if not generation or not re.fullmatch(
+    if not generation or not (voucher_request or re.fullmatch(
         r"(?:muestrame|quiero ver|consultar|ver) (?:todos los |todas las |los |las )?"
         r"(?:planes|opciones)(?: de pago)?(?: por favor)?", normalized(body)
-    ):
+    )):
         return None
     candidate = catalog_document(c, settings, data)
     if not candidate:
@@ -920,16 +944,36 @@ def _request(c, settings, data, body, grounded, pilot):
             raise HTTPException(409, "siie_commercial_quote_changed")
     guidance = grounded.get("payment_guidance", {})
     if pilot and pilot.get("search_test_catalog") is True:
+        from app.institutional.siie_agent import next_voucher_request, pdf_request
+
+        heard = grounded.get("siie_request_body", body) if grounded.get("audio_transcribed") else body
+        if heard != body and (
+            re.fullmatch(r"(?:opcion|plan) (?:uno|dos|tres|cuatro|cinco|seis|siete|ocho)", selection_text(heard))
+            or quote_selection(c, settings, data, heard)
+            or confirms_voucher(heard) and recover_choice(c, settings, data, heard)
+        ):
+            return {"written_choice_required": True}
+        status_only = bool(guidance.get("voucher_status") or financial_guidance.other_program_voucher_status(heard, []))
+        paid_and_requested = re.fullmatch(
+            r"\s*(?:ya\s+)?pagu[eé](?:\s+(?:el abono|el volante|(?:la|esta|esa) (?:primera |segunda |tercera )?cuota))?\s*[,!.]\s*(.+)",
+            heard, re.I | re.S,
+        )
+        explicit_next = next_voucher_request(heard) or bool(paid_and_requested and pdf_request(paid_and_requested[1]))
+        next_installment = bool(guidance.get("voucher_next_installment") or explicit_next)
         candidate = catalog_document(c, settings, data) if document_input(body) or type_input(body) else None
         if candidate and str(data["incoming"]).lower() not in candidate[1:]:
             candidate = None
-        candidate = candidate or test_financial_refresh(c, settings, data, body)
+        candidate = candidate or test_financial_refresh(
+            c, settings, data, heard,
+            voucher_request=status_only or next_installment or pdf_request(heard) or bool(guidance.get("other_program_voucher")),
+        )
         if candidate:
             return {
                 "declaration": candidate[0],
                 "test_document": document_binding(settings, candidate),
-                "status_only": bool(guidance.get("voucher_status")),
-                "next_installment": bool(guidance.get("voucher_next_installment")),
+                "status_only": status_only,
+                "next_installment": next_installment,
+                **({"next_voucher_requested": True} if explicit_next else {}),
             }
         if document_input(body):
             return {"document_required": "type"}
@@ -946,18 +990,30 @@ def _request(c, settings, data, body, grounded, pilot):
         "channelAccountId": data["integration"],
         "identity_id": data["identity"],
     }
-    notes = recent_declarations(c, settings, sender)
+    notes = recent_declarations(c, settings, sender)[:8]
+    current_document_input = bool(document_input(body) or type_input(body))
+    latest = next((note for note in notes if document_input(note["Body"]) or type_input(note["Body"])), None)
+    latest_id = str(latest["MessageId"]).lower() if latest else None
+    declarations = [
+        (value, (number_message, type_message))
+        for value, number_message, type_message in document_declarations(notes)
+        if not pilot or siie_chat_test.allows_document(pilot, value)
+    ]
+    if current_document_input:
+        declarations = [(value, messages) for value, messages in declarations
+                        if str(data["incoming"]).lower() in messages]
+    elif latest_id and not any(latest_id in messages for _, messages in declarations):
+        declarations = []
     documents = {
         (value["type"], value["number"])
-        for value, _, _ in document_declarations(notes[:8])
-        if not pilot or siie_chat_test.allows_document(pilot, value)
+        for value, _ in declarations
     }
     status_only = bool(guidance.get("voucher_status"))
     next_installment = bool(guidance.get("voucher_next_installment"))
     if len(documents) != 1:
         missing = (
             "type"
-            if not documents and document_input(body)
+            if not documents and document_input(body) and not identity_input(body)
             else ("number" if not documents and type_input(body) else "both")
         )
         return {
@@ -992,6 +1048,8 @@ def _run(settings, data, intent, guard, pilot):
 
     if pilot and not siie_api.configured("admissions"):
         return "La conexión con SIIE Test aún está pendiente de configuración."
+    if intent.get("written_choice_required"):
+        return "Escuché tu elección. Confírmame por texto la opción que prefieres para continuar con el mismo trámite."
     if intent.get("document_required"):
         purpose = "Para consultar tu volante"
         if intent.get("next_installment"):
@@ -1032,6 +1090,7 @@ def _run(settings, data, intent, guard, pilot):
         catalog_pilot = bool(pilot and pilot.get("search_test_catalog") is True)
         binding = (choice or intent).get("test_document") if catalog_pilot else None
         reuse_assignment = False
+        request_next = False
         if not choice:
             if pilot and not siie_chat_test.allows_document(pilot, intent["declaration"]):
                 raise HTTPException(409, "siie_commercial_test_document_mismatch")
@@ -1052,12 +1111,23 @@ def _run(settings, data, intent, guard, pilot):
                 )
             if not verified:
                 raise HTTPException(409, "siie_commercial_offer_review")
-            states = current_voucher_states(settings, data, environment, verified)
-            if intent.get("status_only") or intent.get("next_installment"):
-                return voucher_status_message(states, unresolved)
-            if len(states) == 1 and not unresolved and (
+            def verify_lookup(cursor):
+                actor(cursor, settings, data)
+                if catalog_pilot:
+                    require_document_binding(cursor, settings, data, binding)
+
+            lookup_flow = VoucherFlow(settings, client, verify_lookup, guard) if client.plan_lookup_enabled else None
+            states = current_voucher_states(settings, data, environment, verified, flow=lookup_flow)
+            one_assignment = len(states) == 1 and not unresolved and (
                 states[0]["state"] in {"assigned", "issued"} and states[0]["assigned"]
-            ):
+            )
+            request_next = bool(pilot and lookup_flow and one_assignment and intent.get("next_voucher_requested"))
+            if intent.get("status_only") or (intent.get("next_installment") and not request_next):
+                message = voucher_status_message(states, unresolved)
+                if lookup_flow and intent.get("next_installment"):
+                    message += "\n\nPara continuar con la siguiente cuota, SIIE debe confirmar el pago de la anterior."
+                return message
+            if one_assignment:
                 choice = states[0]
                 reuse_assignment = True
             else:
@@ -1069,8 +1139,9 @@ def _run(settings, data, intent, guard, pilot):
                 available = [
                     (item["registration"], item["label"])
                     for item in states
-                    if item["state"] != "pending" and not item["assigned"]
+                    if item["state"] == "unconfirmed"
                 ]
+                unresolved.extend(item["label"] for item in states if item["state"] == "review")
                 options, unresolved = quote_options(client, available, unresolved, assigned=assigned)
                 if not options:
                     if pending:
@@ -1141,7 +1212,9 @@ def _run(settings, data, intent, guard, pilot):
         receipt, assigned_plan = flow.issue(
             registration, selected_plan, require_assignment=reuse_assignment or choice.get("assigned", False),
             **({"cash_amount": cash_amount} if cash_amount is not None else {}),
+            **({"next_installment": True} if request_next and not choice.get("reconciled_next") else {}),
         )
+        still_pending = request_next and receipt.get("previous_detail") == receipt["idDetallePlanEst"]
         pdf = flow.pdf(receipt)
         digest = hashlib.sha256(pdf).hexdigest()
         # Follow the same validated MediaAsset and outbox path as PRE-ICFES.
@@ -1161,8 +1234,11 @@ def _run(settings, data, intent, guard, pilot):
                 },
             },
             filename="volante-cbn-test.pdf" if pilot else "volante-cbn.pdf",
+            reserve_exact_size=bool(pilot),
         )
         if document.get("already_queued"):
+            if still_pending:
+                return "SIIE indica que la misma cuota sigue pendiente. Ya hay un envío registrado para su volante."
             return "Ya hay un envío registrado para ese volante."
         data["siie_document"] = {
             **document, "commercial": True,
@@ -1183,15 +1259,34 @@ def _run(settings, data, intent, guard, pilot):
             if production
             else []
         )
+        if request_next:
+            if still_pending:
+                return f"SIIE indica que la misma cuota sigue pendiente. Aquí tienes su volante de *{choice['label']}*."
+            return f"📄 Aquí tienes el volante de la cuota pendiente que indicó SIIE para *{choice['label']}*."
         return f"📄 Aquí tienes el volante de *{choice['label']}*." + (
             ""
             if production or pilot
             else " Es un volante de prueba. Por favor, no realices ningún pago."
         )
     except HTTPException as error:
+        if pilot and error.detail == "media_storage_quota":
+            data["siie_tool_error_code"] = error.detail
+            return ("Tu volante ya está disponible en SIIE Test. RinovaPlus alcanzó el límite de "
+                    "almacenamiento y no pudo adjuntar el PDF. Podrás pedir el mismo volante cuando haya espacio.")
         if not str(error.detail).startswith("siie_commercial_"):
             raise
         data["siie_tool_error_code"] = error.detail
+        if error.detail == "siie_commercial_no_pending_installments":
+            if (choice or {}).get("plan", {}).get("detalles"):
+                return "SIIE informa que tu plan está pagado. Actualmente no hay otra cuota para generar un volante."
+            return "SIIE no encontró una cuota pendiente para tu plan. La consulta de la inscripción no trajo el detalle de las cuotas para verificar el estado del pago."
+        if error.detail == "siie_commercial_plan_lookup_unavailable":
+            if pilot:
+                return ("Encontré tu inscripción, pero SIIE Test no pudo consultar el plan en este momento. "
+                        "Cuando se restablezca la consulta, puedes pedirme el volante en este chat. "
+                        "Ya tengo el documento que usaste en el formulario.")
+            data["siie_needs_review"] = True
+            return "Encontré tu inscripción. Admisiones revisará el plan con SIIE para continuar con el volante."
         if error.detail == "siie_commercial_voucher_review":
             if pilot:
                 return "Tu plan está asignado. SIIE Test aún no permite emitir el volante de ese plan."
