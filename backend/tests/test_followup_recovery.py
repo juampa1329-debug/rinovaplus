@@ -119,6 +119,25 @@ def test_another_recovery_cohort_cannot_schedule_the_same_execution_again(case,m
         f.plan(None,None,case.scope,case.identity,[case.dst])
 
 
+def test_corrected_flow_version_uses_immutable_source_and_current_destination(case, monkeypatch):
+    case.old["CurrentVersion"] = 2
+    read = f.db.one
+
+    def query(c, sql, *args):
+        if "FROM crm_campaign8.Version" in sql:
+            case.validate(sql, args)
+            assert args == ("institution", case.flow, 1)
+            return {"Document": json.dumps(case.doc)}
+        return read(c, sql, *args)
+
+    monkeypatch.setattr(f.db, "one", query)
+    value, _, _ = f.plan(None, None, case.scope, case.identity, [case.dst])
+    assert value["source_version"] == 1
+    assert value["target_version"] == case.dst["CurrentVersion"]
+    runtime.guard.assert_called_once()
+    assert value["original_closure_due"] == (case.moment - timedelta(hours=36)).isoformat()
+
+
 @pytest.mark.parametrize("protection",["advanced","revoked","optout","new_reply","uncertain","old_version","context","step_finished","unapproved","another_flow","no_route","deleted"])
 def test_review_holds_protected_or_ambiguous_work(case,monkeypatch,protection):
     if protection=="advanced":monkeypatch.setattr(commercial_followup,"read",lambda *_:({"state":"form_sent"},1))

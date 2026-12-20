@@ -153,7 +153,8 @@ def test_signal_queries_are_scoped_and_exclude_unsent_drafts(monkeypatch):
     )
     f.signals(None, None, "contact")
     sql, args = queries[0]
-    assert args == ("institution", "contact")
+    assert args == ("institution", "contact", "institution")
+    assert "ORDER BY scoped.IdentityId OFFSET 0 ROWS) i" in sql
     assert "r.InstitutionId=?" in sql and "r.ActorKind='external'" in sql
     assert (
         "q.ExternalId IS NOT NULL" in sql

@@ -204,7 +204,14 @@ def signals(c, s, contact=None):
         "WHEN JSON_VALUE(xm.Payload,'$.meta_outgoing')='true' "
         "AND JSON_VALUE(xm.Payload,'$.source')='meta_confirmed_outgoing' "
         "AND xm.ExternalId IS NOT NULL THEN 'accepted' END AS ReceiptState "
-        "FROM crm_channels2.MessageRoute r JOIN crm_channels2.ExternalIdentity i "
+        # OFFSET 0 keeps the identity scope ahead of message/body joins on
+        # PostgreSQL too, rather than searching the institution's full history
+        # and only then applying the canonical-contact expression.
+        "FROM (SELECT scoped.* FROM crm_channels2.ExternalIdentity scoped "
+        "LEFT JOIN crm_workspace.Merge sg ON sg.SourceContactId=scoped.ContactId AND sg.Active=1 "
+        "WHERE scoped.InstitutionId=? AND COALESCE(sg.TargetContactId,scoped.ContactId)=? "
+        "ORDER BY scoped.IdentityId OFFSET 0 ROWS) i "
+        "JOIN crm_channels2.MessageRoute r "
         "ON i.InstitutionId=r.InstitutionId AND i.IdentityId=r.IdentityId "
         "JOIN crm.Message m ON m.MessageId=r.MessageId AND "
         "m.ConversationId=i.ConversationId "
@@ -216,8 +223,7 @@ def signals(c, s, contact=None):
         "LEFT JOIN crm_workspace.Merge g ON "
         "g.SourceContactId=i.ContactId AND g.Active=1 "
         "WHERE r.InstitutionId=? AND m.CreatedAt>=DATEADD(day,-90,SYSUTCDATETIME()) "
-        + ("AND COALESCE(g.TargetContactId,i.ContactId)=? " if contact else "")
-        + "AND ((m.Direction='incoming' AND r.ActorKind='external' AND "
+        "AND ((m.Direction='incoming' AND r.ActorKind='external' AND "
         "(LOWER(m.Body) IN('si','sí','si por favor','sí por "
         "favor','claro','de acuerdo','listo','quiero "
         "aprovecharlo') "
@@ -241,8 +247,7 @@ def signals(c, s, contact=None):
         "'%siieplus.online/siiewebplus/preicfes/inscripcion.html%')"
         ")) "
         "ORDER BY m.CreatedAt,m.MessageId",
-        db.institution(s),
-        *((contact,) if contact else ()),
+        db.institution(s), contact, db.institution(s),
     )
 
 

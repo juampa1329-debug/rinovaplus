@@ -114,8 +114,18 @@ def plan(c, s, scope, identity, flows):
         raise HTTPException(409, "recovery_sequence_already_finished")
     old = get(c, s, str(run["FlowId"]))
     old_doc = json.loads(old["Document"])
+    if old["CurrentVersion"] != run["VersionNo"]:
+        # A corrected deadline creates a new version on the same flow. Review
+        # the immutable version actually used by this cancelled enrollment;
+        # the destination below must still pass all current dispatch guards.
+        source = db.one(c, "SELECT Document FROM crm_campaign8.Version WHERE InstitutionId=? "
+                        "AND RecordId=? AND VersionNo=? AND Kind='flow'",
+                        db.institution(s), run["FlowId"], run["VersionNo"])
+        if not source:
+            raise HTTPException(409, "recovery_original_version_changed")
+        old_doc = json.loads(source["Document"])
     from app.institutional.campaign_replacement import shape
-    if old["CurrentVersion"] != run["VersionNo"] or not shape(old_doc):
+    if not shape(old_doc):
         raise HTTPException(409, "recovery_original_version_changed")
     steps = db.rows(c, "SELECT * FROM crm_campaign8.Step WHERE InstitutionId=? AND EnrollmentId=? ORDER BY StepIndex",
                     db.institution(s), run["EnrollmentId"])
