@@ -86,15 +86,18 @@ def test_case_followup_can_prepare_same_profile_route_without_becoming_general(s
     assert value and value["progress"]["state"]==state
 
 
-def test_changed_review_aborts_before_any_route_write(setup,monkeypatch):
+def test_changed_review_is_held_before_any_route_write(setup,monkeypatch):
     target,identity,_=setup
     cursor=Mock()
     monkeypatch.setattr(routes,"transaction",lambda *a,**k:nullcontext(cursor))
     monkeypatch.setattr(routes,"authorize",lambda *a,**k:{"UserId":"owner"})
     monkeypatch.setattr(routes.db,"replay",lambda *a:("digest",None))
     monkeypatch.setattr(routes,"review",lambda *a:None)
+    monkeypatch.setattr(routes.db,"record_operation",Mock())
+    monkeypatch.setattr(routes.db,"audit",Mock())
     body=routes.Prepare(operation_id=str(uuid4()),target=target,items=[{"identity_id":identity,"signature":"a"*64}],confirmed=True)
-    with pytest.raises(HTTPException,match="followup_route_review_changed"):routes.prepare(None,body)
+    result = routes.prepare(None,body)
+    assert result["held"] == 1 and result["routes_created"] == 0
     cursor.execute.assert_not_called()
 
 

@@ -1097,7 +1097,8 @@ class Worker:
         # and periodic review cannot postpone this already-due work.
         worked = self.advance_due()
         from app.institutional.followup_recovery import process_one
-        for maintenance in (lambda: process_one(self.settings), self.review_pending, self.maintenance):
+        from app.institutional.followup_assignment import process_one as assign_followup
+        for maintenance in (lambda: process_one(self.settings), lambda: assign_followup(self.settings), self.review_pending, self.maintenance):
             try:
                 worked = bool(maintenance()) or worked
             except HTTPException as error:

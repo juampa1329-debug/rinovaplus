@@ -1,0 +1,129 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import { FollowupAssignments } from "./FollowupAssignments";
+
+const mock = vi.hoisted(() => ({ call: vi.fn() }));
+vi.mock("./api", () => ({
+  useInstitution: () => ({
+    call: mock.call,
+    session: {
+      actions: ["crm.read", "crm.write", "inbox.write", "campaigns.manage"],
+    },
+  }),
+}));
+vi.mock("./drafts", () => ({ useDraftGuard: () => undefined }));
+vi.mock("./Settings", () => ({
+  useResource: () => ({
+    value: {
+      accounts: [{ id: "sender", name: "CBN 311", channel: "whatsapp" }],
+    },
+    error: "",
+  }),
+}));
+const item = {
+  source_identity: "source",
+  contact_id: "contact",
+  name: "Ejemplo sintético",
+  flow: "Flujo Cocina",
+  step: 4,
+  due_at: "2026-12-20T10:00:00Z",
+  message: "Mensaje de cierre revisado.",
+  signature: "a".repeat(64),
+};
+const page = {
+  items: [item],
+  held: {},
+  scanned: 1,
+  next_cursor: null,
+  read_only: true,
+};
+const status = {
+  registered: 1,
+  pending: 1,
+  enrolled: 0,
+  duplicates: 0,
+  held: {},
+  read_only: true,
+};
+beforeEach(() => mock.call.mockReset());
+
+function open() {
+  render(<FollowupAssignments />);
+  fireEvent.click(
+    screen.getByText("Asignar seguimientos revisados a sus campañas"),
+  );
+  fireEvent.change(
+    screen.getByLabelText("Remitente de los seguimientos revisados"),
+    { target: { value: "sender" } },
+  );
+  fireEvent.change(
+    screen.getByLabelText("Vigencia de los seguimientos revisados (Bogotá)"),
+    { target: { value: "2026-12-30T23:59" } },
+  );
+  fireEvent.change(
+    screen.getByLabelText("Evidencia y autorización para estos seguimientos"),
+    { target: { value: "Autorización sintética del titular para este grupo" } },
+  );
+}
+
+it("reviews without writing and requires separate confirmation before registering", async () => {
+  mock.call
+    .mockResolvedValueOnce(page)
+    .mockResolvedValueOnce({ registered: 1, held: {}, duplicates: 0 })
+    .mockResolvedValueOnce(status);
+  open();
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await screen.findByText(/Fichas aptas: 1/);
+  expect(mock.call).toHaveBeenCalledTimes(1);
+  expect(mock.call.mock.calls[0][0]).toContain("followup-assignments/preview?");
+  expect(screen.getByText("Registrar asignaciones revisadas")).toBeDisabled();
+  fireEvent.click(screen.getByText("Ejemplo sintético · Flujo Cocina"));
+  expect(screen.getByText("Mensaje de cierre revisado.")).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByLabelText(/Renovar sólo las fichas aptas revisadas/),
+  );
+  fireEvent.click(screen.getByText("Registrar asignaciones revisadas"));
+  await screen.findByText(/Registradas: 1 · En cola de revalidación: 1/);
+  const batch = mock.call.mock.calls[1][2];
+  expect(batch.target).toBe("sender");
+  expect(batch.expires).toBe("2026-12-31T04:59:00.000Z");
+  expect(batch.items).toEqual([
+    { source_identity: "source", signature: item.signature },
+  ]);
+  expect(
+    screen.getByText(/Asignado no significa enviado ni entregado/),
+  ).toBeInTheDocument();
+});
+
+it("continues the identical operation after an uncertain response", async () => {
+  mock.call
+    .mockResolvedValueOnce(page)
+    .mockRejectedValueOnce(new Error("Servidor ocupado"));
+  open();
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await screen.findByText(/Fichas aptas: 1/);
+  fireEvent.click(
+    screen.getByLabelText(/Renovar sólo las fichas aptas revisadas/),
+  );
+  fireEvent.click(screen.getByText("Registrar asignaciones revisadas"));
+  await screen.findByText("Servidor ocupado");
+  const pending = structuredClone(mock.call.mock.calls[1][2]);
+  mock.call
+    .mockResolvedValueOnce({ registered: 1, held: {}, duplicates: 0 })
+    .mockResolvedValueOnce(status);
+  fireEvent.click(screen.getByText("Continuar la misma asignación pendiente"));
+  await waitFor(() => expect(mock.call).toHaveBeenCalledTimes(4));
+  expect(mock.call.mock.calls[2][2]).toEqual(pending);
+});
+
+it("deduplicates the same CRM person across source routes before registration", async () => {
+  mock.call.mockResolvedValueOnce({
+    ...page,
+    items: [item, { ...item, source_identity: "other-source" }],
+    scanned: 2,
+  });
+  open();
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await screen.findByText(/Rutas revisadas: 2 · Fichas aptas: 1/);
+  expect(mock.call).toHaveBeenCalledTimes(1);
+});

@@ -123,11 +123,12 @@ def prepare(s, body):
         digest, prior = db.replay(c, s, actor["UserId"], body.operation_id, PURPOSE, body.target, body.model_dump())
         if prior is not None:
             return prior
-        values = []
+        values, held = [], 0
         for chosen in body.items:
             value = review(c, s, body.target, chosen.identity_id)
             if not value or not hmac.compare_digest(proof(s, value), chosen.signature):
-                raise HTTPException(409, "followup_route_review_changed")
+                held += 1
+                continue
             values.append(value)
         destinations = {}
         for value in values:
@@ -147,7 +148,7 @@ def prepare(s, body):
                           value["external_id"], value["original_contact_id"], value["conversation_id"])
                 linked[value["external_id"]] = identity
             created.append({"source_identity_id":value["source_identity_id"],"target_identity_id":identity})
-        result = {"created":created,"routes_created":len(linked),"consents_created":0,"messages_created":0,"contacts_created":0}
+        result = {"created":created,"routes_created":len(linked),"held":held,"consents_created":0,"messages_created":0,"contacts_created":0}
         db.audit(c, s, actor["UserId"], PURPOSE, body.target, count=len(created), reason="reviewed_existing_contact_sender_route")
         db.record_operation(c, s, actor["UserId"], body.operation_id, PURPOSE, body.target, digest, result)
         return result

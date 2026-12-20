@@ -36,6 +36,7 @@ export function FollowupRoutes({
   const [held, setHeld] = useState(0);
   const [confirmed, setConfirmed] = useState(false);
   const [done, setDone] = useState<string[]>([]);
+  const [createdCount, setCreatedCount] = useState(0);
   const [checked, setChecked] = useState<string[]>([]);
   const pending = useRef<Batch | null>(null);
   const [uncertain, setUncertain] = useState(false);
@@ -136,7 +137,7 @@ export function FollowupRoutes({
         <>
           <p role="status">
             Rutas claras: {reviewed.length} · Retenidas: {held} · Preparadas:{" "}
-            {done.length}
+            {createdCount} · Procesadas: {done.length}
           </p>
           <div style={{ maxHeight: "16rem", overflow: "auto" }}>
             <ul>
@@ -181,11 +182,13 @@ export function FollowupRoutes({
                   const batch = pending.current;
                   setUncertain(true);
                   try {
-                    await call(
+                    const result = await call<{ routes_created: number; held?: number }>(
                       "workspace/followup-routes/prepare",
                       "POST",
                       batch,
                     );
+                    setCreatedCount(count => count + result.routes_created);
+                    setHeld(count => count + (result.held || 0));
                   } catch (error) {
                     if (error instanceof ApiError && error.status === 409) {
                       pending.current = null;

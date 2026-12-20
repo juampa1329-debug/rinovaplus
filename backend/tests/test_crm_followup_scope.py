@@ -17,7 +17,10 @@ from app.institutional.postgres_dialect import postgres_sql
 @pytest.fixture(autouse=True)
 def separate_siie_gate(monkeypatch):
     from app.institutional import siie_classification
+    from app.institutional import followup_recovery, followup_assignment
     monkeypatch.setattr(siie_classification, "blocked", lambda *_: False)
+    monkeypatch.setattr(followup_recovery,"process_one",Mock(return_value=False))
+    monkeypatch.setattr(followup_assignment,"process_one",Mock(return_value=False))
 
 
 @pytest.mark.parametrize("types,observe,inactivity,triggers", [

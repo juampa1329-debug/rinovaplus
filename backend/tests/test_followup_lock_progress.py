@@ -59,6 +59,9 @@ def test_snapshot_failure_cannot_cancel_a_concurrently_restored_context(monkeypa
 
 
 def test_transient_review_failure_does_not_cancel_or_postpone_due_work(monkeypatch):
+    from app.institutional import followup_recovery, followup_assignment
+    monkeypatch.setattr(followup_recovery,"process_one",Mock(return_value=False))
+    monkeypatch.setattr(followup_assignment,"process_one",Mock(return_value=False))
     worker=runtime.Worker(SimpleNamespace())
     order=[]
     worker.advance_due=Mock(side_effect=lambda:order.append("due") or True)
