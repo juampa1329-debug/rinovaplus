@@ -55,9 +55,9 @@
     "semantic_hash": "4c73c015114da7d2cb9d48b76d3804c0"
   },
   "backend/app/institutional/campaign_runtime.py": {
-    "mtime": 1797811104.2951934,
-    "ast_hash": "3ecc42f65d1be2ca37f717f643b5c4b5",
-    "semantic_hash": "3ecc42f65d1be2ca37f717f643b5c4b5"
+    "mtime": 1797864120.267419,
+    "ast_hash": "fede2475bf40ccb826c24a41a37f805c",
+    "semantic_hash": "fede2475bf40ccb826c24a41a37f805c"
   },
   "backend/app/institutional/campaign_delivery.py": {
     "mtime": 1795456400.8393705,
@@ -415,9 +415,9 @@
     "semantic_hash": "447f5a565f954495ab7056dd4b5225f1"
   },
   "backend/app/institutional/channel_workers.py": {
-    "mtime": 1796923566.5161655,
-    "ast_hash": "7cfeeb6c7ca61322a23f27c83c4ecd4a",
-    "semantic_hash": "7cfeeb6c7ca61322a23f27c83c4ecd4a"
+    "mtime": 1797864681.1133647,
+    "ast_hash": "c720cb84728b97538f64e8c48d8eee60",
+    "semantic_hash": "c720cb84728b97538f64e8c48d8eee60"
   },
   "backend/app/institutional/voice_transcripts.py": {
     "mtime": 1797807385.7162127,
@@ -520,9 +520,9 @@
     "semantic_hash": "43c7efed8c037174e9b87ce011f89240"
   },
   "backend/app/institutional/postgres_dialect.py": {
-    "mtime": 1797438653.1916392,
-    "ast_hash": "f8401bd04609f9c849cf55d973b97aa3",
-    "semantic_hash": "f8401bd04609f9c849cf55d973b97aa3"
+    "mtime": 1797865033.7980952,
+    "ast_hash": "c9847bc7519ce6ed72bc5822ede7c940",
+    "semantic_hash": "c9847bc7519ce6ed72bc5822ede7c940"
   },
   "artifacts/live/scholarship-followup-activation-20261128.json": {
     "mtime": 1795877406.3404942,
@@ -680,9 +680,9 @@
     "semantic_hash": "eae08da4216c59dd966f1ae4a4e8c4a8"
   },
   "backend/tests/test_campaign_bounded_worker.py": {
-    "mtime": 1797811104.3781939,
-    "ast_hash": "70cb24214df0fc7d578952c972a71a4e",
-    "semantic_hash": "70cb24214df0fc7d578952c972a71a4e"
+    "mtime": 1797864120.3194199,
+    "ast_hash": "b227ba911e8f02a3fa47cac9a5a5009d",
+    "semantic_hash": "b227ba911e8f02a3fa47cac9a5a5009d"
   },
   "docs/adaptation/FOLLOWUP_LOCK_CONTENTION_20261128.md": {
     "mtime": 1795885505.9327261,
@@ -1995,24 +1995,24 @@
     "semantic_hash": "868b4e8f40f057d249d7ec8b0f367f38"
   },
   "backend/app/institutional/followup_assignment.py": {
-    "mtime": 1797814030.830021,
-    "ast_hash": "bdf95cce4a28d1b00122a7cd30863055",
-    "semantic_hash": "bdf95cce4a28d1b00122a7cd30863055"
+    "mtime": 1797864120.2944188,
+    "ast_hash": "bd9f19173c96d9c95ef62f1460c1cad9",
+    "semantic_hash": "bd9f19173c96d9c95ef62f1460c1cad9"
   },
   "backend/tests/test_followup_assignment.py": {
-    "mtime": 1797814048.5619826,
-    "ast_hash": "8e1987fc2a2884af7b591cc5b8f79fd9",
-    "semantic_hash": "8e1987fc2a2884af7b591cc5b8f79fd9"
+    "mtime": 1797865033.8220935,
+    "ast_hash": "b764cdb2a780aec12888196bcbee4c02",
+    "semantic_hash": "b764cdb2a780aec12888196bcbee4c02"
   },
   "frontend/src/institution/FollowupAssignments.tsx": {
-    "mtime": 1797812947.0053883,
-    "ast_hash": "103f9873b1d3fdd7f6de0bd0406658a3",
-    "semantic_hash": "103f9873b1d3fdd7f6de0bd0406658a3"
+    "mtime": 1797864120.3694196,
+    "ast_hash": "e47830e7a217cec246bc7838d315918c",
+    "semantic_hash": "e47830e7a217cec246bc7838d315918c"
   },
   "frontend/src/institution/FollowupAssignments.test.tsx": {
-    "mtime": 1797811069.7134428,
-    "ast_hash": "f67392966436a3cb86a4013304670a6d",
-    "semantic_hash": "f67392966436a3cb86a4013304670a6d"
+    "mtime": 1797864681.1393645,
+    "ast_hash": "1d8679c1d6d249537be36171df57b681",
+    "semantic_hash": "1d8679c1d6d249537be36171df57b681"
   },
   "artifacts/live/followup-rescue-30dic-20261220.json": {
     "mtime": 1797828712.8121758,
@@ -2023,5 +2023,25 @@
     "mtime": 1797828712.8131776,
     "ast_hash": "aa38b09fbef5713069f1f4b78f3c4112",
     "semantic_hash": "aa38b09fbef5713069f1f4b78f3c4112"
+  },
+  "backend/tests/test_campaign_preparation_isolation.py": {
+    "mtime": 1797864636.0152988,
+    "ast_hash": "4f764fb126cd5c5844def4c7e2e8b10e",
+    "semantic_hash": "4f764fb126cd5c5844def4c7e2e8b10e"
+  },
+  "backend/tests/test_postgres_rehearsal.py": {
+    "mtime": 1797865033.8460934,
+    "ast_hash": "806313e9717a04836be1959887e820e9",
+    "semantic_hash": "806313e9717a04836be1959887e820e9"
+  },
+  "artifacts/live/preicfes-excel11-new-contacts-20261221.json": {
+    "mtime": 1797865227.5038261,
+    "ast_hash": "560bd5bb6f08c0dfbb07b5550edd2c46",
+    "semantic_hash": "560bd5bb6f08c0dfbb07b5550edd2c46"
+  },
+  "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md": {
+    "mtime": 1797865227.5048258,
+    "ast_hash": "cf32fb6c970f1a7fd7f2721fd5c25ffb",
+    "semantic_hash": "cf32fb6c970f1a7fd7f2721fd5c25ffb"
   }
 }

@@ -1,0 +1,94 @@
+{
+  "actual_processing_date": "2026-12-21",
+  "campaign_label": "PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026",
+  "note_label_date": "Label says20; native operation occurred21. Do not rename/version/reprepare active campaign.",
+  "source": {
+    "sha256": "0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5",
+    "source_rows": 248,
+    "first_row": 2,
+    "last_row": 249,
+    "entries": 243,
+    "unique_valid_phones": 239,
+    "additional_phones_vs_excel10": 17,
+    "stage_counts": {
+      "Pendiente": 248
+    },
+    "policy_counts": {
+      "Sí": 248
+    },
+    "source_review": 7,
+    "source_review_reasons": {
+      "Nombres distintos comparten teléfono: revisar sin fusionar": 2,
+      "Número ausente o inválido; un @usuario no permite envío sin una ruta auténtica": 4,
+      "Correos distintos para el mismo teléfono": 2
+    },
+    "mapping": {
+      "sheet": "Inscritos",
+      "first_row": 2,
+      "last_row": 249,
+      "columns": {
+        "name": 0,
+        "email": 1,
+        "phone": 4,
+        "notes": 7,
+        "last_date": 8
+      },
+      "default_program": "PRE-ICFES CBN · Alta Competencia",
+      "default_stage": "Pendiente de calificación"
+    },
+    "official_ids_not_mapped": true
+  },
+  "preview": {
+    "total": 243,
+    "ready": 15,
+    "review": 228,
+    "possible_crm": 221,
+    "invalid_phone": 4,
+    "shared_name_or_email": 3
+  },
+  "phone_preview": {
+    "matches": 0,
+    "no_phone_match": 15,
+    "merges": 0
+  },
+  "imported": 15,
+  "enabled": 15,
+  "enable_held": 0,
+  "enable_expiry_input": "2026-12-21T20:59",
+  "sender": "WhatsApp · CBN 311",
+  "template": "cbn_bienvenida_cursos_interes_juan_pablo_v4/es",
+  "template_approved": true,
+  "body1": "customer_first_name",
+  "body2": "custom:pre_programas",
+  "campaign_version": 1,
+  "activated_once": true,
+  "preflight": {
+    "eligible": 15,
+    "excluded": 0
+  },
+  "prepared_once": {
+    "recipients": 15,
+    "attempts": 0
+  },
+  "initial_ui_delivery": {
+    "recipients": 15,
+    "accepted": 1,
+    "prepared": 14,
+    "attempts": 1,
+    "not_all_sent": true
+  },
+  "no_manual_provider_retries": true,
+  "source_unchanged": true,
+  "delivery_cut_20261221": {
+    "source": "native campaign results, sequential UI observation",
+    "recipients": 15,
+    "attempts": 15,
+    "delivered_including_read": 13,
+    "read": 1,
+    "sent_not_delivered": 1,
+    "failed": 1,
+    "prepared": 0,
+    "manual_retries": 0,
+    "failure_ui_reason": "El canal informó un problema con este envío; no specific provider code exposed in native diagnostic."
+  }
+}

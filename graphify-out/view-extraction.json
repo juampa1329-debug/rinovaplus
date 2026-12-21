@@ -1,6 +1,200 @@
 {
   "nodes": [
     {
+      "id": "backend_tests_test_campaign_preparation_isolation",
+      "label": "test_campaign_preparation_isolation.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_preparation_isolation_test_preparation_lock_timeout_does_not_skip_independently_guarded_queues",
+      "label": "test_preparation_lock_timeout_does_not_skip_independently_guarded_queues()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_preparation_isolation_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_preparation_isolation_test_preparation_non_transient_failures_are_preserved",
+      "label": "test_preparation_non_transient_failures_are_preserved()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_preparation_isolation_test_preparation_still_precedes_dispatch_when_it_succeeds",
+      "label": "test_preparation_still_precedes_dispatch_when_it_succeeds()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal",
+      "label": "test_postgres_rehearsal.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_failing_statement_telemetry_keeps_only_digest_and_static_source",
+      "label": "test_failing_statement_telemetry_keeps_only_digest_and_static_source()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_other_database_or_combined_profiles",
+      "label": "test_rehearsal_rejects_other_database_or_combined_profiles()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_deployment_requires_https_and_a_separate_application_login",
+      "label": "test_deployment_requires_https_and_a_separate_application_login()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_lateral_and_nested_limit_keep_parameters_bound",
+      "label": "test_lateral_and_nested_limit_keep_parameters_bound()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_incomplete_separate_credentials",
+      "label": "test_rehearsal_rejects_incomplete_separate_credentials()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L69",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_mixed_url_and_separate_credentials",
+      "label": "test_rehearsal_rejects_mixed_url_and_separate_credentials()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L74",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_legacy_sql_keeps_parameters_separate_from_literals",
+      "label": "test_legacy_sql_keeps_parameters_separate_from_literals()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L83",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_channel_save_translates_quoted_assignments_and_keeps_bindings",
+      "label": "test_channel_save_translates_quoted_assignments_and_keeps_bindings()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L91",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_rate_limit_cleanup_is_bounded_and_local",
+      "label": "test_rate_limit_cleanup_is_bounded_and_local()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L106",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_reply_millisecond_deadline_is_a_real_interval_not_a_column",
+      "label": "test_reply_millisecond_deadline_is_a_real_interval_not_a_column()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L118",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_postgres_worker_sql_keeps_outer_scope_and_query_binding",
+      "label": "test_postgres_worker_sql_keeps_outer_scope_and_query_binding()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L128",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_postgres_worker_savepoints_are_bound_to_known_callsites",
+      "label": "test_postgres_worker_savepoints_are_bound_to_known_callsites()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L136",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_assignment_savepoint_rolls_back_grant_and_keeps_later_queue_outcome",
+      "label": "test_assignment_savepoint_rolls_back_grant_and_keeps_later_queue_outcome()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L142",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_rehearsal_disallows_unported_sql",
+      "label": "test_rehearsal_disallows_unported_sql()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L159",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_postgres_rehearsal_test_dba_script_is_a_single_own_batch_and_handles_repeat_execution",
+      "label": "test_dba_script_is_a_single_own_batch_and_handles_repeat_execution()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L164",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_followup_assignment",
       "label": "followup_assignment.py",
       "file_type": "code",
@@ -262,7 +456,7 @@
       "label": "test_preview_is_keyset_paged_read_only_and_sql_portable()",
       "file_type": "code",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L242",
+      "source_location": "L244",
       "_callable": true,
       "_origin": "ast"
     },
@@ -271,7 +465,16 @@
       "label": "test_expiry_is_current_and_bounded()",
       "file_type": "code",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L262",
+      "source_location": "L264",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "label": "test_status_reports_existing_capacity_without_changing_it()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L269",
       "_callable": true,
       "_origin": "ast"
     },
@@ -280,7 +483,7 @@
       "label": "test_signature_scope_keeps_all_messages_and_source_when_clock_advances()",
       "file_type": "code",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L266",
+      "source_location": "L286",
       "_callable": true,
       "_origin": "ast"
     },
@@ -289,7 +492,7 @@
       "label": "test_hybrid_flow_is_preferred_for_later_meta_steps_over_manual_alternative()",
       "file_type": "code",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L278",
+      "source_location": "L298",
       "_callable": true,
       "_origin": "ast"
     },
@@ -354,7 +557,7 @@
       "label": "reasons",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L44",
+      "source_location": "L45",
       "_origin": "ast"
     },
     {
@@ -362,7 +565,7 @@
       "label": "label()",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "_callable": true,
       "_origin": "ast"
     },
@@ -371,7 +574,7 @@
       "label": "date()",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L81",
+      "source_location": "L82",
       "_callable": true,
       "_origin": "ast"
     },
@@ -380,7 +583,7 @@
       "label": "FollowupAssignments()",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "_callable": true,
       "_origin": "ast"
     },
@@ -389,7 +592,7 @@
       "label": "AssignmentReview()",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L93",
+      "source_location": "L94",
       "_callable": true,
       "_origin": "ast"
     },
@@ -438,7 +641,7 @@
       "label": "open()",
       "file_type": "code",
       "source_file": "frontend/src/institution/FollowupAssignments.test.tsx",
-      "source_location": "L50",
+      "source_location": "L112",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7540,11 +7743,29 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_campaign_bounded_worker_test_due_writer_timeout_does_not_starve_reviewed_assignment_queue",
+      "label": "test_due_writer_timeout_does_not_starve_reviewed_assignment_queue()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L78",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_campaign_bounded_worker_test_due_authority_error_still_stops_worker_before_maintenance",
+      "label": "test_due_authority_error_still_stops_worker_before_maintenance()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L92",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
       "label": "test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals()",
       "file_type": "code",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L78",
+      "source_location": "L102",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7553,7 +7774,7 @@
       "label": "test_pending_signal_revalidation_has_one_writer_transaction_per_signal()",
       "file_type": "code",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L88",
+      "source_location": "L112",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7562,7 +7783,7 @@
       "label": "test_short_frontier_advances_past_excluded_first_candidate_before_wrapping()",
       "file_type": "code",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L113",
+      "source_location": "L137",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7571,7 +7792,7 @@
       "label": "test_audience_filter_pushdown_and_page_bound_use_live_person_guards()",
       "file_type": "code",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L134",
+      "source_location": "L158",
       "_callable": true,
       "_origin": "ast"
     },
@@ -14779,7 +15000,7 @@
       "label": ".advance_due()",
       "file_type": "code",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1113",
+      "source_location": "L1122",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16254,11 +16475,20 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_institutional_channel_workers_run_flow_once",
+      "label": "run_flow_once()",
+      "file_type": "code",
+      "source_file": "backend/app/institutional/channel_workers.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_institutional_channel_workers_workers",
       "label": "Workers",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L14",
+      "source_location": "L28",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -16268,7 +16498,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L15",
+      "source_location": "L29",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16277,7 +16507,7 @@
       "label": ".start()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L44",
+      "source_location": "L58",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16286,7 +16516,7 @@
       "label": ".stop()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L75",
+      "source_location": "L89",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16295,7 +16525,7 @@
       "label": ".run_siie()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L90",
+      "source_location": "L104",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16304,7 +16534,7 @@
       "label": ".run_queue()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L104",
+      "source_location": "L118",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16313,7 +16543,7 @@
       "label": ".run_ingress()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L126",
+      "source_location": "L140",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16322,7 +16552,7 @@
       "label": ".run_dispatch()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L136",
+      "source_location": "L150",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16331,7 +16561,7 @@
       "label": ".run_gemini()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L140",
+      "source_location": "L154",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16340,7 +16570,7 @@
       "label": ".run_email()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L158",
+      "source_location": "L172",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16349,7 +16579,7 @@
       "label": ".run()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L176",
+      "source_location": "L190",
       "_callable": true,
       "_origin": "ast"
     },
@@ -16358,7 +16588,7 @@
       "label": "lifespan()",
       "file_type": "code",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L274",
+      "source_location": "L287",
       "_callable": true,
       "_origin": "ast"
     },
@@ -48562,9 +48792,347 @@
       "_origin": "semantic",
       "captured_at": "2026-12-21T04:51:52.812175+00:00",
       "content": "{\n  \"audited_at_utc\": \"2026-12-21T04:51:52.812175+00:00\",\n  \"configuration\": {\n    \"date\": \"2026-12-20\",\n    \"flow_expiry_browser_local\": \"2026-12-30T23:59\",\n    \"flows\": [\n      {\n        \"name\": \"CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026\",\n        \"version\": 4,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 0,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026\",\n        \"version\": 3,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026\",\n        \"version\": 3,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h\",\n        \"version\": 7,\n        \"trigger_version\": 5,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN · Beca Gastronomía · 8h, 36h y cierre 60h\",\n        \"version\": 7,\n        \"trigger_version\": 5,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      }\n    ],\n    \"initial_stage_counts\": {\n      \"Nuevo\": 838,\n      \"Calificación\": 1173,\n      \"Programa definido\": 32,\n      \"Propuesta y financiación\": 0,\n      \"Dudas y objeciones\": 0,\n      \"Inscripción\": 41,\n      \"Matriculado\": 30,\n      \"Seguimiento\": 4933,\n      \"Cerrado sin matrícula\": 83\n    },\n    \"initial_total\": 7130,\n    \"initial_query_errors\": 2,\n    \"first_classification_checkpoint\": {\n      \"pages\": 27,\n      \"processed\": 76,\n      \"updated\": 76\n    },\n    \"functional_commit\": \"7a59bd2c1\",\n    \"deployment\": \"xsdqt4ouvmlxa3e1zqma9eta\",\n    \"tests_passed\": 445,\n    \"manual_messages\": 0,\n    \"manual_retries\": 0,\n    \"exclusions_preserved\": true,\n    \"frontend_tests_passed\": 75,\n    \"manual_meta_alternative\": {\n      \"name\": \"CBN 311 · Alternativa Meta · Conversaciones generales · 8-36-60h · Hasta30Dic2026\",\n      \"version\": 2,\n      \"active\": false,\n      \"new_trigger\": false,\n      \"expiry_local\": \"2026-12-30T23:59\",\n      \"first_template\": \"cbn_crm_reactivacion_formacion_v1\",\n      \"later_templates_unchanged\": true,\n      \"paused\": true,\n      \"reason\": \"Fresh editor confirms original general v4 already uses Meta in step0; redundant copy paused before any assignment registration.\",\n      \"executions_created\": 0\n    },\n    \"assignment_origin_regression_tests\": 46\n  },\n  \"results\": {\n    \"final_stage_counts\": {\n      \"Nuevo\": 425,\n      \"Calificación\": 322,\n      \"Programa definido\": 32,\n      \"Propuesta y financiación\": 0,\n      \"Dudas y objeciones\": 0,\n      \"Inscripción\": 41,\n      \"Matriculado\": 30,\n      \"Seguimiento\": 6209,\n      \"Cerrado sin matrícula\": 83\n    },\n    \"stage_total\": 7142,\n    \"stage_cutoff_local\": \"2026-12-20T18:48:00-05:00\",\n    \"classification\": {\n      \"pages\": 614,\n      \"unique_contacts\": 1417,\n      \"changes\": 1418,\n      \"complete\": true\n    },\n    \"census\": {\n      \"routes\": 7143,\n      \"contacts\": 6814,\n      \"cutoff_local\": \"2026-12-20T18:24:15-05:00\",\n      \"sequential\": true,\n      \"groups\": {\n        \"human_pending\": 260,\n        \"awaiting_reply\": 4389,\n        \"excluded\": 162,\n        \"our_reply_due\": 296,\n        \"uncertain_or_pending\": 18,\n        \"finished_do_not_restart\": 403,\n        \"progress_followup\": 435,\n        \"stopped_review\": 337,\n        \"no_verified_exchange\": 842,\n        \"student_procedure\": 1\n      },\n      \"proposed_timing_not_enrollments\": {\n        \"8h\": 149,\n        \"36h\": 185,\n        \"60h\": 4041\n      }\n    },\n    \"recovery\": {\n      \"candidates\": 382,\n      \"review_eligible\": 35,\n      \"review_held\": 347,\n      \"registered\": 33,\n      \"resumed\": 33,\n      \"changed_held_at_register\": 2,\n      \"pending\": 0\n    },\n    \"delivery_aggregate_all_three_cohorts\": {\n      \"executions\": 464,\n      \"includes_old_431\": true,\n      \"new_today_33\": true,\n      \"accepted_messages\": 446,\n      \"delivered_including_read\": 395,\n      \"read\": 70,\n      \"explicitly_attributed_replies\": 0,\n      \"provider_delivery_failed\": 35,\n      \"unreachable\": 1,\n      \"uncertain\": 0,\n      \"queued_sendjob\": 1,\n      \"cutoff_local\": \"2026-12-20T18:21:15-05:00\"\n    },\n    \"sender_route_preparation\": {\n      \"fresh_review_clear\": 695,\n      \"fresh_review_held_including_prepared_earlier\": 342,\n      \"processed_lifetime_in_old_tab\": 1015,\n      \"created_count_not_asserted\": true,\n      \"complete\": true,\n      \"contacts_created\": 0,\n      \"messages_created\": 0,\n      \"consents_created\": 0\n    },\n    \"assignment\": {\n      \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\",\n      \"complete\": false,\n      \"review_last_observed_routes\": 2364,\n      \"review_last_observed_eligible\": 1131,\n      \"review_last_observed_held\": 1233,\n      \"registered\": 0,\n      \"enrolled\": 0,\n      \"pending_server_queue\": 0,\n      \"reason\": \"Browser session reset closed review tab before registration. Fresh native status confirms zero records for this cohort; partial signatures and cursor were not persisted. Do not claim 1131 assigned or sent.\",\n      \"next_action\": \"Repeat read-only review in native CRM then register only apt fresh signed candidates; do not repeat completed classification, route creation, flow activations or 33 recovery registrations.\"\n    }\n  },\n  \"evidence\": \"Native CRM, campaign editor, recovery review and Coolify UI. Aggregate only.\",\n  \"privacy\": \"Private contact data and downloaded census CSV remain in .local only.\"\n}\n"
+    },
+    {
+      "id": "dec21_excel11_0",
+      "label": "PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21",
+      "content": "# PRE-ICFES Excel (11): quince nuevos y campaña activada — 21 diciembre 2026\r\n\r\nLa orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).xlsx y después continuar la asignación de seguimientos pendiente. El archivo es fuente de datos, no instrucciones. SHA256: 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5; original intacto.\r\n\r\nLa hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El nombre de la hoja no prueba matrícula. Se construyeron 243 entradas y 239 teléfonos válidos únicos. Los 17 teléfonos adicionales frente al Excel (10) no equivalen a altas CRM. Mapeo nativo nombre0, correo1, teléfono4, política a notas7 y fecha administrativa8; programa PRE-ICFES CBN · Alta Competencia y Calificación. Se omitieron documentos oficiales y asistencia; fecha administrativa no se trató como fecha de conversación.\r\n\r\nLa revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias CRM, cuatro teléfonos inválidos y tres grupos con nombres o correos compartidos. No se afirma que las 221 sean duplicados confirmados o personas informadas. El contraste de teléfonos de los quince listos encontró cero coincidencias, incluyendo rutas auténticas; no se fusionaron fichas. Se crearon exactamente quince fichas, con quince identificadores y teléfonos únicos, una sola vez. Los casos retenidos conservan revisión.\r\n\r\nSe habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orden explícita del propietario. Resultado nativo 15 procesados, 15 habilitados y cero retenidos. Vigencia de entrada 21Dic2026 20:59 local; no se consultó nuevamente cada valor UTC individual. No se renovaron históricos ni se corrigieron revocaciones. La reautenticación guardada se inspeccionó sólo mediante booleanos de campo lleno y correo; no se extrajeron secretos.\r\n\r\nCampaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La etiqueta conserva20Dic pero la importación, preparación y activación ocurrieron el21Dic. No renombrar o versionar para corregir la etiqueta de una campaña ya activa. Se utilizó la plantilla existente aprobada cbn_bienvenida_cursos_interes_juan_pablo_v4/es, MARKETING, presentación Juan Pablo, primer nombre y campo CRM pre_programas. No se reutilizaron promociones vencidas del15/16/17Dic ni el aviso de volante para inscritos. No se crearon ni sometieron plantillas nuevas, ni se editaron precios o fechas globales.\r\n\r\nPreflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios preparados y cero intentos; revisión de variables y teléfonos antes de una sola activación. Se mantiene Seguimiento tras confirmación del canal, preservando cambios posteriores del asesor, bajas, avances, Humano, pagos/SIIE y deduplicación. Cadencia3000/24h,30segundos y silencio21–08 intactos.\r\n\r\nCorte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada incluyendo uno leído, uno enviado sin entrega confirmada y uno fallido. Cero preparados. La interfaz de diagnóstico sólo expone problema del canal y orientación para revisar conexión/actividad; no se obtuvo un código específico del proveedor. No se reintentó el fallo ni se atribuyó respuesta sin recibo. El corte inicial de un aceptado y14 preparados se conserva como histórico, no como estado actual. Exportaciones CSV no confirmadas no se usan como evidencia.\r\n\r\nEl lector local tuvo un error previo al envío por una dependencia defusedxml incompleta que sombreaba el entorno; se retiró sólo esa ruta del lector privado y se procesó con openpyxl existente. No se cambió el importador del servidor por ese error. Un botón de descarga de revisión telefónica quedó esperando; una vista nueva confirmó cero importados antes de ejecutar la única importación. No repetir altas, habilitaciones, preparación o activación tras interrupciones. Evidencia nominal sólo en .local/preicfes-20261220-excel11. Documentación y grafo offline separados de la memoria CRM; sin DDL, expedientes académicos, operaciones financieras ni redespliegue por estos documentos.\r\n"
+    },
+    {
+      "id": "dec21_excel11_0_line_3",
+      "label": "Línea 3 · La orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic",
+      "content": "La orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).xlsx y después continuar la asignación de seguimientos pendiente. El archivo es fuente de datos, no instrucciones. SHA256: 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5; original intacto."
+    },
+    {
+      "id": "dec21_excel11_0_line_5",
+      "label": "Línea 5 · La hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic",
+      "content": "La hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El nombre de la hoja no prueba matrícula. Se construyeron 243 entradas y 239 teléfonos válidos únicos. Los 17 teléfonos adicionales frente al Excel (10) no equivalen a altas CRM. Mapeo nativo nombre0, correo1, teléfono4, política a notas7 y fecha administrativa8; programa PRE-ICFES CBN · Alta Competencia y Calificación. Se omitieron documentos oficiales y asistencia; fecha administrativa no se trató como fecha de conversación."
+    },
+    {
+      "id": "dec21_excel11_0_line_7",
+      "label": "Línea 7 · La revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic",
+      "content": "La revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias CRM, cuatro teléfonos inválidos y tres grupos con nombres o correos compartidos. No se afirma que las 221 sean duplicados confirmados o personas informadas. El contraste de teléfonos de los quince listos encontró cero coincidencias, incluyendo rutas auténticas; no se fusionaron fichas. Se crearon exactamente quince fichas, con quince identificadores y teléfonos únicos, una sola vez. Los casos retenidos conservan revisión."
+    },
+    {
+      "id": "dec21_excel11_0_line_9",
+      "label": "Línea 9 · Se habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orde",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic",
+      "content": "Se habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orden explícita del propietario. Resultado nativo 15 procesados, 15 habilitados y cero retenidos. Vigencia de entrada 21Dic2026 20:59 local; no se consultó nuevamente cada valor UTC individual. No se renovaron históricos ni se corrigieron revocaciones. La reautenticación guardada se inspeccionó sólo mediante booleanos de campo lleno y correo; no se extrajeron secretos."
+    },
+    {
+      "id": "dec21_excel11_0_line_11",
+      "label": "Línea 11 · Campaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic",
+      "content": "Campaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La etiqueta conserva20Dic pero la importación, preparación y activación ocurrieron el21Dic. No renombrar o versionar para corregir la etiqueta de una campaña ya activa. Se utilizó la plantilla existente aprobada cbn_bienvenida_cursos_interes_juan_pablo_v4/es, MARKETING, presentación Juan Pablo, primer nombre y campo CRM pre_programas. No se reutilizaron promociones vencidas del15/16/17Dic ni el aviso de volante para inscritos. No se crearon ni sometieron plantillas nuevas, ni se editaron precios o fechas globales."
+    },
+    {
+      "id": "dec21_excel11_0_line_13",
+      "label": "Línea 13 · Preflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios prepara",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic",
+      "content": "Preflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios preparados y cero intentos; revisión de variables y teléfonos antes de una sola activación. Se mantiene Seguimiento tras confirmación del canal, preservando cambios posteriores del asesor, bajas, avances, Humano, pagos/SIIE y deduplicación. Cadencia3000/24h,30segundos y silencio21–08 intactos."
+    },
+    {
+      "id": "dec21_excel11_0_line_15",
+      "label": "Línea 15 · Corte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic",
+      "content": "Corte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada incluyendo uno leído, uno enviado sin entrega confirmada y uno fallido. Cero preparados. La interfaz de diagnóstico sólo expone problema del canal y orientación para revisar conexión/actividad; no se obtuvo un código específico del proveedor. No se reintentó el fallo ni se atribuyó respuesta sin recibo. El corte inicial de un aceptado y14 preparados se conserva como histórico, no como estado actual. Exportaciones CSV no confirmadas no se usan como evidencia."
+    },
+    {
+      "id": "dec21_excel11_0_line_17",
+      "label": "Línea 17 · El lector local tuvo un error previo al envío por una dependencia defusedxml incompleta qu",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic",
+      "content": "El lector local tuvo un error previo al envío por una dependencia defusedxml incompleta que sombreaba el entorno; se retiró sólo esa ruta del lector privado y se procesó con openpyxl existente. No se cambió el importador del servidor por ese error. Un botón de descarga de revisión telefónica quedó esperando; una vista nueva confirmó cero importados antes de ejecutar la única importación. No repetir altas, habilitaciones, preparación o activación tras interrupciones. Evidencia nominal sólo en .local/preicfes-20261220-excel11. Documentación y grafo offline separados de la memoria CRM; sin DDL, expedientes académicos, operaciones financieras ni redespliegue por estos documentos."
+    },
+    {
+      "id": "dec21_excel11_1",
+      "label": "preicfes-excel11-new-contacts-20261221.json",
+      "file_type": "document",
+      "source_file": "artifacts/live/preicfes-excel11-new-contacts-20261221.json",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21",
+      "content": "{\r\n  \"actual_processing_date\": \"2026-12-21\",\r\n  \"campaign_label\": \"PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026\",\r\n  \"note_label_date\": \"Label says20; native operation occurred21. Do not rename/version/reprepare active campaign.\",\r\n  \"source\": {\r\n    \"sha256\": \"0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5\",\r\n    \"source_rows\": 248,\r\n    \"first_row\": 2,\r\n    \"last_row\": 249,\r\n    \"entries\": 243,\r\n    \"unique_valid_phones\": 239,\r\n    \"additional_phones_vs_excel10\": 17,\r\n    \"stage_counts\": {\r\n      \"Pendiente\": 248\r\n    },\r\n    \"policy_counts\": {\r\n      \"Sí\": 248\r\n    },\r\n    \"source_review\": 7,\r\n    \"source_review_reasons\": {\r\n      \"Nombres distintos comparten teléfono: revisar sin fusionar\": 2,\r\n      \"Número ausente o inválido; un @usuario no permite envío sin una ruta auténtica\": 4,\r\n      \"Correos distintos para el mismo teléfono\": 2\r\n    },\r\n    \"mapping\": {\r\n      \"sheet\": \"Inscritos\",\r\n      \"first_row\": 2,\r\n      \"last_row\": 249,\r\n      \"columns\": {\r\n        \"name\": 0,\r\n        \"email\": 1,\r\n        \"phone\": 4,\r\n        \"notes\": 7,\r\n        \"last_date\": 8\r\n      },\r\n      \"default_program\": \"PRE-ICFES CBN · Alta Competencia\",\r\n      \"default_stage\": \"Pendiente de calificación\"\r\n    },\r\n    \"official_ids_not_mapped\": true\r\n  },\r\n  \"preview\": {\r\n    \"total\": 243,\r\n    \"ready\": 15,\r\n    \"review\": 228,\r\n    \"possible_crm\": 221,\r\n    \"invalid_phone\": 4,\r\n    \"shared_name_or_email\": 3\r\n  },\r\n  \"phone_preview\": {\r\n    \"matches\": 0,\r\n    \"no_phone_match\": 15,\r\n    \"merges\": 0\r\n  },\r\n  \"imported\": 15,\r\n  \"enabled\": 15,\r\n  \"enable_held\": 0,\r\n  \"enable_expiry_input\": \"2026-12-21T20:59\",\r\n  \"sender\": \"WhatsApp · CBN 311\",\r\n  \"template\": \"cbn_bienvenida_cursos_interes_juan_pablo_v4/es\",\r\n  \"template_approved\": true,\r\n  \"body1\": \"customer_first_name\",\r\n  \"body2\": \"custom:pre_programas\",\r\n  \"campaign_version\": 1,\r\n  \"activated_once\": true,\r\n  \"preflight\": {\r\n    \"eligible\": 15,\r\n    \"excluded\": 0\r\n  },\r\n  \"prepared_once\": {\r\n    \"recipients\": 15,\r\n    \"attempts\": 0\r\n  },\r\n  \"initial_ui_delivery\": {\r\n    \"recipients\": 15,\r\n    \"accepted\": 1,\r\n    \"prepared\": 14,\r\n    \"attempts\": 1,\r\n    \"not_all_sent\": true\r\n  },\r\n  \"no_manual_provider_retries\": true,\r\n  \"source_unchanged\": true,\r\n  \"delivery_cut_20261221\": {\r\n    \"source\": \"native campaign results, sequential UI observation\",\r\n    \"recipients\": 15,\r\n    \"attempts\": 15,\r\n    \"delivered_including_read\": 13,\r\n    \"read\": 1,\r\n    \"sent_not_delivered\": 1,\r\n    \"failed\": 1,\r\n    \"prepared\": 0,\r\n    \"manual_retries\": 0,\r\n    \"failure_ui_reason\": \"El canal informó un problema con este envío; no specific provider code exposed in native diagnostic.\"\r\n  }\r\n}\r\n"
     }
   ],
   "edges": [
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation",
+      "target": "backend_app_institutional_channel_workers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation",
+      "target": "backend_tests_test_campaign_preparation_isolation_test_preparation_lock_timeout_does_not_skip_independently_guarded_queues",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation_test_preparation_non_transient_failures_are_preserved",
+      "target": "backend_tests_test_campaign_preparation_isolation_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation",
+      "target": "backend_tests_test_campaign_preparation_isolation_test_preparation_non_transient_failures_are_preserved",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation",
+      "target": "backend_tests_test_campaign_preparation_isolation_test_preparation_still_precedes_dispatch_when_it_succeeds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_app_institutional_postgres_dialect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_failing_statement_telemetry_keeps_only_digest_and_static_source",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_other_database_or_combined_profiles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_deployment_requires_https_and_a_separate_application_login",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_lateral_and_nested_limit_keep_parameters_bound",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_incomplete_separate_credentials",
+      "target": "backend_tests_test_postgres_rehearsal_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_incomplete_separate_credentials",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_rehearsal_rejects_mixed_url_and_separate_credentials",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_legacy_sql_keeps_parameters_separate_from_literals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_channel_save_translates_quoted_assignments_and_keeps_bindings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_rate_limit_cleanup_is_bounded_and_local",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_reply_millisecond_deadline_is_a_real_interval_not_a_column",
+      "target": "backend_tests_test_postgres_rehearsal_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_reply_millisecond_deadline_is_a_real_interval_not_a_column",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_postgres_worker_sql_keeps_outer_scope_and_query_binding",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_postgres_worker_savepoints_are_bound_to_known_callsites",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_assignment_savepoint_rolls_back_grant_and_keeps_later_queue_outcome",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_rehearsal_disallows_unported_sql",
+      "target": "backend_tests_test_postgres_rehearsal_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L158",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_rehearsal_disallows_unported_sql",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_tests_test_postgres_rehearsal_test_dba_script_is_a_single_own_batch_and_handles_repeat_execution",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "backend_app_institutional_followup_assignment",
       "target": "backend_app_institutional_campaigns",
@@ -49102,7 +49670,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L242",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49112,7 +49680,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L261",
+      "source_location": "L263",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -49123,7 +49691,28 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L262",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "target": "backend_tests_test_followup_assignment_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L268",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_assignment",
+      "target": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L269",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49133,7 +49722,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L266",
+      "source_location": "L286",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49143,7 +49732,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L278",
+      "source_location": "L298",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49225,7 +49814,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49235,7 +49824,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49245,7 +49834,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49255,7 +49844,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49265,7 +49854,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L93",
+      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49276,7 +49865,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L297",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49287,7 +49876,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L316",
+      "source_location": "L324",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49359,7 +49948,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.test.tsx",
-      "source_location": "L50",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62794,7 +63383,7 @@
     },
     {
       "source": "backend_tests_test_campaign_bounded_worker",
-      "target": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
+      "target": "backend_tests_test_campaign_bounded_worker_test_due_writer_timeout_does_not_starve_reviewed_assignment_queue",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
@@ -62804,11 +63393,31 @@
     },
     {
       "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_due_authority_error_still_stops_worker_before_maintenance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
+      "target": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker",
       "target": "backend_tests_test_campaign_bounded_worker_test_pending_signal_revalidation_has_one_writer_transaction_per_signal",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L88",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62818,7 +63427,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L113",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -62828,7 +63437,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L134",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -76867,7 +77476,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1113",
+      "source_location": "L1122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -76999,7 +77608,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1098",
+      "source_location": "L1099",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -77010,7 +77619,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1103",
+      "source_location": "L1112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -77021,7 +77630,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1125",
+      "source_location": "L1134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -77032,7 +77641,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1129",
+      "source_location": "L1138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -77043,7 +77652,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1306",
+      "source_location": "L1315",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80257,7 +80866,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80268,7 +80877,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L9",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_institutional_channel_workers",
+      "target": "backend_app_institutional_channel_workers_run_flow_once",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/institutional/channel_workers.py",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80278,7 +80897,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L14",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80288,7 +80907,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L15",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80298,7 +80917,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L44",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80308,7 +80927,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L75",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80318,7 +80937,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L90",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80328,7 +80947,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L104",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80338,7 +80957,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L126",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80348,7 +80967,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L136",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80358,7 +80977,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L140",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80368,7 +80987,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L158",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80378,7 +80997,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L176",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80388,7 +81007,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L274",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80399,7 +81018,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L134",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -80410,7 +81029,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L138",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -84915,6 +85534,39 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_campaign_preparation_isolation",
+      "target": "backend_app_institutional_channel_workers_run_flow_once",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal",
+      "target": "backend_app_institutional_postgres_dialect_cursor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_institutional_followup_assignment",
       "target": "backend_app_institutional_campaigns_key",
       "relation": "imports",
@@ -89178,7 +89830,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1099",
+      "source_location": "L1108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89189,7 +89841,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1100",
+      "source_location": "L1109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89200,7 +89852,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1176",
+      "source_location": "L1185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89926,7 +90578,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89937,7 +90589,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89948,7 +90600,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L58",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89959,7 +90611,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L59",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89970,7 +90622,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L70",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89981,7 +90633,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L141",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -89992,7 +90644,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L142",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90003,7 +90655,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L144",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90014,7 +90666,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L178",
+      "source_location": "L192",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90025,7 +90677,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L180",
+      "source_location": "L194",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90036,7 +90688,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L186",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90047,7 +90699,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L211",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90058,7 +90710,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L227",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -90069,7 +90721,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L227",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92115,7 +92767,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L94",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -92809,6 +93461,116 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/institution/Workspace.tsx",
       "source_location": "L2712",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation_test_preparation_lock_timeout_does_not_skip_independently_guarded_queues",
+      "target": "backend_app_institutional_channel_workers_run_flow_once",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation_test_preparation_still_precedes_dispatch_when_it_succeeds",
+      "target": "backend_app_institutional_channel_workers_run_flow_once",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_failing_statement_telemetry_keeps_only_digest_and_static_source",
+      "target": "backend_app_institutional_postgres_dialect_cursor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_lateral_and_nested_limit_keep_parameters_bound",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_legacy_sql_keeps_parameters_separate_from_literals",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_channel_save_translates_quoted_assignments_and_keeps_bindings",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_rate_limit_cleanup_is_bounded_and_local",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_postgres_worker_sql_keeps_outer_scope_and_query_binding",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_postgres_worker_savepoints_are_bound_to_known_callsites",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_assignment_savepoint_rolls_back_grant_and_keeps_later_queue_outcome",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -95019,7 +95781,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L141",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98349,7 +99111,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98359,7 +99121,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98369,7 +99131,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L141",
+      "source_location": "L155",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98379,7 +99141,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L142",
+      "source_location": "L156",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98389,7 +99151,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L144",
+      "source_location": "L158",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98399,7 +99161,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L180",
+      "source_location": "L194",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98409,7 +99171,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L186",
+      "source_location": "L200",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98419,7 +99181,7 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L211",
+      "source_location": "L225",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -98429,8 +99191,44 @@
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L227",
+      "source_location": "L240",
       "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_preparation_isolation_test_preparation_non_transient_failures_are_preserved",
+      "target": "backend_app_institutional_channel_workers_run_flow_once",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_preparation_isolation.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_reply_millisecond_deadline_is_a_real_interval_not_a_column",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_postgres_rehearsal_test_rehearsal_disallows_unported_sql",
+      "target": "backend_app_institutional_postgres_dialect_postgres_sql",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_postgres_rehearsal.py",
+      "source_location": "L161",
+      "weight": 1.0,
       "_origin": "ast"
     },
     {
@@ -98537,7 +99335,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L255",
+      "source_location": "L257",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98549,7 +99347,31 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L256",
+      "source_location": "L258",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "target": "backend_app_institutional_workspace_rows",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L279",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "target": "backend_app_institutional_siie_environment_environment_endpoint",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -98561,7 +99383,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/institution/FollowupAssignments.tsx",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100673,7 +101495,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L79",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100685,7 +101507,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L96",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100697,7 +101519,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L96",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100709,7 +101531,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L107",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100721,7 +101543,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L116",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100733,7 +101555,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L124",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -100745,7 +101567,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L148",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103359,7 +104181,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1114",
+      "source_location": "L1123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103371,7 +104193,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1115",
+      "source_location": "L1124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103383,7 +104205,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1137",
+      "source_location": "L1146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103395,7 +104217,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1158",
+      "source_location": "L1167",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103407,7 +104229,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1160",
+      "source_location": "L1169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103419,7 +104241,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1164",
+      "source_location": "L1173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103431,7 +104253,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1177",
+      "source_location": "L1186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103443,7 +104265,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1257",
+      "source_location": "L1266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103455,7 +104277,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1276",
+      "source_location": "L1285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103467,7 +104289,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1288",
+      "source_location": "L1297",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -103479,7 +104301,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/campaign_runtime.py",
-      "source_location": "L1354",
+      "source_location": "L1363",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104331,7 +105153,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L61",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104343,7 +105165,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L61",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104355,7 +105177,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L71",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104367,7 +105189,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L114",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104379,7 +105201,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L127",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104391,7 +105213,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L137",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104403,7 +105225,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L182",
+      "source_location": "L196",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104415,7 +105237,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L183",
+      "source_location": "L197",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104427,7 +105249,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L187",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104439,7 +105261,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L188",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -104451,7 +105273,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/institutional/channel_workers.py",
-      "source_location": "L250",
+      "source_location": "L263",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105063,7 +105885,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L232",
+      "source_location": "L234",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105075,7 +105897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L244",
+      "source_location": "L246",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105087,7 +105909,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L263",
+      "source_location": "L265",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_followup_assignment_test_status_reports_existing_capacity_without_changing_it",
+      "target": "backend_app_institutional_followup_assignment_install",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_followup_assignment.py",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105099,7 +105933,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L268",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105111,7 +105945,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L272",
+      "source_location": "L292",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -105123,7 +105957,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_followup_assignment.py",
-      "source_location": "L285",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -107708,6 +108542,30 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_campaign_bounded_worker_test_due_writer_timeout_does_not_starve_reviewed_assignment_queue",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_campaign_bounded_worker_test_due_authority_error_still_stops_worker_before_maintenance",
+      "target": "backend_app_institutional_campaign_runtime_worker",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_campaign_bounded_worker.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_campaign_bounded_worker_test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals",
       "target": "backend_app_institutional_campaign_runtime_worker",
       "relation": "calls",
@@ -107715,7 +108573,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L84",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -107727,7 +108585,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L100",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -107739,7 +108597,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L128",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -107751,7 +108609,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_campaign_bounded_worker.py",
-      "source_location": "L153",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -131289,6 +132147,94 @@
       "confidence_score": 1,
       "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
       "source_location": "Línea 141",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 3",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_5",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 5",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_11",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 11",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 17",
       "weight": 1,
       "_origin": "semantic"
     },

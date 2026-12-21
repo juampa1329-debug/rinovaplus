@@ -262,6 +262,11 @@
       "lines": 94,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-excel11-new-contacts-20261221.json": {
+      "sha256": "042cf01dbf0797907e80cc225a706643408dbae2f5b5d30bbe9f1f6f38b2f980",
+      "lines": 94,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-excel9-new-contacts-launch-20261217.json": {
       "sha256": "aeb0c5dbefa033101bcdfb444215f29b9a762b635bf6bbd0dc9e8d0a7dfefde9",
       "lines": 41,
@@ -593,8 +598,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_runtime.py": {
-      "sha256": "70f767d39abd00ad561f51e2dc7ebdec5a468a289cf2d8d1fe99a9cdaf056c7c",
-      "lines": 1356,
+      "sha256": "806aa84f0058e14c1a9ac9a03fac77730304645082c6f6ff03c59fe21dc515dd",
+      "lines": 1365,
       "kind": "code"
     },
     "backend/app/institutional/campaign_sources.py": {
@@ -643,8 +648,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_workers.py": {
-      "sha256": "8381c252d1748992c9b4195add5b228d9c0a87d0639b8f5bdb1300acca38d167",
-      "lines": 285,
+      "sha256": "d4fde0c7fca44ea7858d32479b092c359c615b620f186b6a609242454f240999",
+      "lines": 298,
       "kind": "code"
     },
     "backend/app/institutional/channel_workspace.py": {
@@ -708,8 +713,8 @@
       "kind": "code"
     },
     "backend/app/institutional/followup_assignment.py": {
-      "sha256": "a889227aab9a79e1835436b0c15fd64896f9f525765dfc60ff36bdb66e8a4134",
-      "lines": 464,
+      "sha256": "62d5ec72821bc9374d254107cb024ace50640a64addfef08fceb4323b7ebd96e",
+      "lines": 467,
       "kind": "code"
     },
     "backend/app/institutional/followup_census.py": {
@@ -763,7 +768,7 @@
       "kind": "code"
     },
     "backend/app/institutional/postgres_dialect.py": {
-      "sha256": "a4f059186d04ee2fe4bdd9c52b076455e298b3a0213b435e03777844bfed279d",
+      "sha256": "060bb6a3c6fe4ca279a34faef05d47d1393114de82fed748139f58a49cd5f249",
       "lines": 340,
       "kind": "code"
     },
@@ -948,8 +953,13 @@
       "kind": "code"
     },
     "backend/tests/test_campaign_bounded_worker.py": {
-      "sha256": "c75201ea11d9ae1d4bdddda9608da1bef339a9990acda4a60096ed6608b5801e",
-      "lines": 154,
+      "sha256": "97f911766c1be832b0916b59cafc9cced395947a7db1aab709ab8710b0abd83a",
+      "lines": 178,
+      "kind": "code"
+    },
+    "backend/tests/test_campaign_preparation_isolation.py": {
+      "sha256": "203823ace0212df6a5288c10588581cff412a20ad7cc1507eebc7a12f17b1ad2",
+      "lines": 30,
       "kind": "code"
     },
     "backend/tests/test_campaign_replacement.py": {
@@ -988,8 +998,8 @@
       "kind": "code"
     },
     "backend/tests/test_followup_assignment.py": {
-      "sha256": "e8a56a815678f62aeed86174586aa06b19256209e1a688e37c18aa375a43b6c6",
-      "lines": 286,
+      "sha256": "e0c6537b47dfb14cd46b7ab659acb864cf98b3494f662cf3a90a169fed6cde5c",
+      "lines": 306,
       "kind": "code"
     },
     "backend/tests/test_followup_census.py": {
@@ -1040,6 +1050,11 @@
     "backend/tests/test_meta_history.py": {
       "sha256": "cb5b8e6d389b82943357f846804485a203eb6e952ea2b2681756513911277d3d",
       "lines": 299,
+      "kind": "code"
+    },
+    "backend/tests/test_postgres_rehearsal.py": {
+      "sha256": "0a9f2ce3d1aa4065afddd5921dcd60b4270dd2c461c1fbedbc4a26bdfd242ca3",
+      "lines": 175,
       "kind": "code"
     },
     "backend/tests/test_prospect_excel.py": {
@@ -1118,8 +1133,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "2df03872c4558cbbb69172307af6e0cdbcaec78bbf089a2696d290f1eede35a2",
-      "lines": 808,
+      "sha256": "a81128691dc56e4ad4fae4b6559d7bc808833e41a5b312d9ed186f11021ef0d6",
+      "lines": 811,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1524,6 +1539,11 @@
     },
     "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md": {
       "sha256": "e64fb91962cfe1c1a338044ab6161cf6c08c06a333d9b36e8ea21f687014826c",
+      "lines": 17,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md": {
+      "sha256": "7b4c0c0c38cffdd4fc02a3ed5982917ef53003ca36c64bdafb734b8bce40fdcf",
       "lines": 17,
       "kind": "semantic"
     },
@@ -2182,6 +2202,11 @@
       "lines": 2505,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261221-01.json": {
+      "sha256": "187ad2e7c1c28f719c159e055428e33b9dd53bcbd280cf674b28759c34292d46",
+      "lines": 205,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2243,13 +2268,13 @@
       "kind": "code"
     },
     "frontend/src/institution/FollowupAssignments.test.tsx": {
-      "sha256": "9b411044262790ddd9440cae4b1d27e158b1f9dbb07250476fa96f23714095b1",
-      "lines": 129,
+      "sha256": "91cbc97ad08000802e3768fe05dbc2672966e00dcec3f072936cdbffae3c2fec",
+      "lines": 252,
       "kind": "code"
     },
     "frontend/src/institution/FollowupAssignments.tsx": {
-      "sha256": "96c46a6ca7268570507161dd2c0cc741968a071d9315d812889368d134014355",
-      "lines": 413,
+      "sha256": "ecf73664114c3dc1ac304d2c0c296e462f1acd6248a07532b7e05ee66b98e9c0",
+      "lines": 429,
       "kind": "code"
     },
     "frontend/src/institution/FollowupCensus.test.tsx": {
@@ -2495,6 +2520,7 @@
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md",
     "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md",
+    "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
     "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md",
     "docs/adaptation/PREICFES_EXISTING_CONTACTS_REVIEW_20261214.md",
     "docs/adaptation/PREICFES_FINANCED_RESTART_20261202.md",
@@ -2625,27 +2651,28 @@
     "docs/adaptation/fragments/continuity-20261217-01.json",
     "docs/adaptation/fragments/continuity-20261217-02.json",
     "docs/adaptation/fragments/continuity-20261218-01.json",
-    "docs/adaptation/fragments/continuity-20261220-01.json"
+    "docs/adaptation/fragments/continuity-20261220-01.json",
+    "docs/adaptation/fragments/continuity-20261221-01.json"
   ],
   "counts": {
-    "semantic_sources": 230,
-    "code_sources": 175,
-    "semantic_nodes": 1594,
-    "semantic_edges": 1974,
-    "ast_nodes": 2072,
-    "ast_edges": 7210,
+    "semantic_sources": 232,
+    "code_sources": 177,
+    "semantic_nodes": 1604,
+    "semantic_edges": 1982,
+    "ast_nodes": 2098,
+    "ast_edges": 7268,
     "literal_code_references": 49,
-    "raw_edges": 9233,
-    "nodes": 3666,
-    "edges": 7598,
-    "communities": 226
+    "raw_edges": 9299,
+    "nodes": 3702,
+    "edges": 7656,
+    "communities": 231
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1601,
+    "excluded_dangling_edges": 1609,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports": 506,
-      "imports_from": 1079,
+      "imports_from": 1084,
+      "imports": 509,
       "calls": 16
     },
     "duplicate_pair_groups": 29,
@@ -2653,7 +2680,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "25484f9a31d836217944f32129231ef1a1a38658ce0e6bd923870303bd5cfe95",
+  "input_fingerprint": "5dd2c13b2a1a8b8d46a9fc72bf0a81fb02dc09c0d1f5ef16b75113faf1ee8407",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_assignment",
@@ -3070,12 +3097,12 @@
       ]
     }
   ],
-  "graph_sha256": "f5cb698672f2ccab705be9428dd34502609cf500571169c248878295760b6022",
+  "graph_sha256": "3d7264abafb13fae5113bd23b455434ae2360e88caa50fe03c41abf8f6a1f6e9",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "7203883109cce91dc282b6c1bb1f12bcb81e837ef2a54f540c447b969dedaa57"
+  "query_sha256": "fc2ff829807af58936e53b5dc90eac2f77895d4419fd43a9d028ada586eb2932"
 }

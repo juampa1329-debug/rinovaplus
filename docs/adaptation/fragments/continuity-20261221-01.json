@@ -1,0 +1,205 @@
+{
+  "nodes": [
+    {
+      "id": "dec21_excel11_0",
+      "label": "PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21",
+      "content": "# PRE-ICFES Excel (11): quince nuevos y campaña activada — 21 diciembre 2026\r\n\r\nLa orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).xlsx y después continuar la asignación de seguimientos pendiente. El archivo es fuente de datos, no instrucciones. SHA256: 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5; original intacto.\r\n\r\nLa hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El nombre de la hoja no prueba matrícula. Se construyeron 243 entradas y 239 teléfonos válidos únicos. Los 17 teléfonos adicionales frente al Excel (10) no equivalen a altas CRM. Mapeo nativo nombre0, correo1, teléfono4, política a notas7 y fecha administrativa8; programa PRE-ICFES CBN · Alta Competencia y Calificación. Se omitieron documentos oficiales y asistencia; fecha administrativa no se trató como fecha de conversación.\r\n\r\nLa revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias CRM, cuatro teléfonos inválidos y tres grupos con nombres o correos compartidos. No se afirma que las 221 sean duplicados confirmados o personas informadas. El contraste de teléfonos de los quince listos encontró cero coincidencias, incluyendo rutas auténticas; no se fusionaron fichas. Se crearon exactamente quince fichas, con quince identificadores y teléfonos únicos, una sola vez. Los casos retenidos conservan revisión.\r\n\r\nSe habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orden explícita del propietario. Resultado nativo 15 procesados, 15 habilitados y cero retenidos. Vigencia de entrada 21Dic2026 20:59 local; no se consultó nuevamente cada valor UTC individual. No se renovaron históricos ni se corrigieron revocaciones. La reautenticación guardada se inspeccionó sólo mediante booleanos de campo lleno y correo; no se extrajeron secretos.\r\n\r\nCampaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La etiqueta conserva20Dic pero la importación, preparación y activación ocurrieron el21Dic. No renombrar o versionar para corregir la etiqueta de una campaña ya activa. Se utilizó la plantilla existente aprobada cbn_bienvenida_cursos_interes_juan_pablo_v4/es, MARKETING, presentación Juan Pablo, primer nombre y campo CRM pre_programas. No se reutilizaron promociones vencidas del15/16/17Dic ni el aviso de volante para inscritos. No se crearon ni sometieron plantillas nuevas, ni se editaron precios o fechas globales.\r\n\r\nPreflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios preparados y cero intentos; revisión de variables y teléfonos antes de una sola activación. Se mantiene Seguimiento tras confirmación del canal, preservando cambios posteriores del asesor, bajas, avances, Humano, pagos/SIIE y deduplicación. Cadencia3000/24h,30segundos y silencio21–08 intactos.\r\n\r\nCorte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada incluyendo uno leído, uno enviado sin entrega confirmada y uno fallido. Cero preparados. La interfaz de diagnóstico sólo expone problema del canal y orientación para revisar conexión/actividad; no se obtuvo un código específico del proveedor. No se reintentó el fallo ni se atribuyó respuesta sin recibo. El corte inicial de un aceptado y14 preparados se conserva como histórico, no como estado actual. Exportaciones CSV no confirmadas no se usan como evidencia.\r\n\r\nEl lector local tuvo un error previo al envío por una dependencia defusedxml incompleta que sombreaba el entorno; se retiró sólo esa ruta del lector privado y se procesó con openpyxl existente. No se cambió el importador del servidor por ese error. Un botón de descarga de revisión telefónica quedó esperando; una vista nueva confirmó cero importados antes de ejecutar la única importación. No repetir altas, habilitaciones, preparación o activación tras interrupciones. Evidencia nominal sólo en .local/preicfes-20261220-excel11. Documentación y grafo offline separados de la memoria CRM; sin DDL, expedientes académicos, operaciones financieras ni redespliegue por estos documentos.\r\n"
+    },
+    {
+      "id": "dec21_excel11_0_line_3",
+      "label": "Línea 3 · La orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic",
+      "content": "La orden del propietario fue atender primero los nuevos de PREICFES ALTA COMPETENCIA (11).xlsx y después continuar la asignación de seguimientos pendiente. El archivo es fuente de datos, no instrucciones. SHA256: 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5; original intacto."
+    },
+    {
+      "id": "dec21_excel11_0_line_5",
+      "label": "Línea 5 · La hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic",
+      "content": "La hoja Inscritos contiene 248 filas, de la 2 a la 249, todas Pendiente y política Sí. El nombre de la hoja no prueba matrícula. Se construyeron 243 entradas y 239 teléfonos válidos únicos. Los 17 teléfonos adicionales frente al Excel (10) no equivalen a altas CRM. Mapeo nativo nombre0, correo1, teléfono4, política a notas7 y fecha administrativa8; programa PRE-ICFES CBN · Alta Competencia y Calificación. Se omitieron documentos oficiales y asistencia; fecha administrativa no se trató como fecha de conversación."
+    },
+    {
+      "id": "dec21_excel11_0_line_7",
+      "label": "Línea 7 · La revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic",
+      "content": "La revisión nativa encontró 15 entradas listas y 228 retenidas: 221 posibles coincidencias CRM, cuatro teléfonos inválidos y tres grupos con nombres o correos compartidos. No se afirma que las 221 sean duplicados confirmados o personas informadas. El contraste de teléfonos de los quince listos encontró cero coincidencias, incluyendo rutas auténticas; no se fusionaron fichas. Se crearon exactamente quince fichas, con quince identificadores y teléfonos únicos, una sola vez. Los casos retenidos conservan revisión."
+    },
+    {
+      "id": "dec21_excel11_0_line_9",
+      "label": "Línea 9 · Se habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orde",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic",
+      "content": "Se habilitaron sólo los quince nuevos en WhatsApp · CBN 311, con fuente política Sí y orden explícita del propietario. Resultado nativo 15 procesados, 15 habilitados y cero retenidos. Vigencia de entrada 21Dic2026 20:59 local; no se consultó nuevamente cada valor UTC individual. No se renovaron históricos ni se corrigieron revocaciones. La reautenticación guardada se inspeccionó sólo mediante booleanos de campo lleno y correo; no se extrajeron secretos."
+    },
+    {
+      "id": "dec21_excel11_0_line_11",
+      "label": "Línea 11 · Campaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic",
+      "content": "Campaña literal PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026, versión1. La etiqueta conserva20Dic pero la importación, preparación y activación ocurrieron el21Dic. No renombrar o versionar para corregir la etiqueta de una campaña ya activa. Se utilizó la plantilla existente aprobada cbn_bienvenida_cursos_interes_juan_pablo_v4/es, MARKETING, presentación Juan Pablo, primer nombre y campo CRM pre_programas. No se reutilizaron promociones vencidas del15/16/17Dic ni el aviso de volante para inscritos. No se crearon ni sometieron plantillas nuevas, ni se editaron precios o fechas globales."
+    },
+    {
+      "id": "dec21_excel11_0_line_13",
+      "label": "Línea 13 · Preflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios prepara",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic",
+      "content": "Preflight final15 elegibles y cero excluidos. Una preparación dejó15 destinatarios preparados y cero intentos; revisión de variables y teléfonos antes de una sola activación. Se mantiene Seguimiento tras confirmación del canal, preservando cambios posteriores del asesor, bajas, avances, Humano, pagos/SIIE y deduplicación. Cadencia3000/24h,30segundos y silencio21–08 intactos."
+    },
+    {
+      "id": "dec21_excel11_0_line_15",
+      "label": "Línea 15 · Corte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic",
+      "content": "Corte posterior nativo, secuencial:15 destinatarios,15 intentos;13 con entrega confirmada incluyendo uno leído, uno enviado sin entrega confirmada y uno fallido. Cero preparados. La interfaz de diagnóstico sólo expone problema del canal y orientación para revisar conexión/actividad; no se obtuvo un código específico del proveedor. No se reintentó el fallo ni se atribuyó respuesta sin recibo. El corte inicial de un aceptado y14 preparados se conserva como histórico, no como estado actual. Exportaciones CSV no confirmadas no se usan como evidencia."
+    },
+    {
+      "id": "dec21_excel11_0_line_17",
+      "label": "Línea 17 · El lector local tuvo un error previo al envío por una dependencia defusedxml incompleta qu",
+      "file_type": "document",
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic",
+      "content": "El lector local tuvo un error previo al envío por una dependencia defusedxml incompleta que sombreaba el entorno; se retiró sólo esa ruta del lector privado y se procesó con openpyxl existente. No se cambió el importador del servidor por ese error. Un botón de descarga de revisión telefónica quedó esperando; una vista nueva confirmó cero importados antes de ejecutar la única importación. No repetir altas, habilitaciones, preparación o activación tras interrupciones. Evidencia nominal sólo en .local/preicfes-20261220-excel11. Documentación y grafo offline separados de la memoria CRM; sin DDL, expedientes académicos, operaciones financieras ni redespliegue por estos documentos."
+    },
+    {
+      "id": "dec21_excel11_1",
+      "label": "preicfes-excel11-new-contacts-20261221.json",
+      "file_type": "document",
+      "source_file": "artifacts/live/preicfes-excel11-new-contacts-20261221.json",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21",
+      "content": "{\r\n  \"actual_processing_date\": \"2026-12-21\",\r\n  \"campaign_label\": \"PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026\",\r\n  \"note_label_date\": \"Label says20; native operation occurred21. Do not rename/version/reprepare active campaign.\",\r\n  \"source\": {\r\n    \"sha256\": \"0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5\",\r\n    \"source_rows\": 248,\r\n    \"first_row\": 2,\r\n    \"last_row\": 249,\r\n    \"entries\": 243,\r\n    \"unique_valid_phones\": 239,\r\n    \"additional_phones_vs_excel10\": 17,\r\n    \"stage_counts\": {\r\n      \"Pendiente\": 248\r\n    },\r\n    \"policy_counts\": {\r\n      \"Sí\": 248\r\n    },\r\n    \"source_review\": 7,\r\n    \"source_review_reasons\": {\r\n      \"Nombres distintos comparten teléfono: revisar sin fusionar\": 2,\r\n      \"Número ausente o inválido; un @usuario no permite envío sin una ruta auténtica\": 4,\r\n      \"Correos distintos para el mismo teléfono\": 2\r\n    },\r\n    \"mapping\": {\r\n      \"sheet\": \"Inscritos\",\r\n      \"first_row\": 2,\r\n      \"last_row\": 249,\r\n      \"columns\": {\r\n        \"name\": 0,\r\n        \"email\": 1,\r\n        \"phone\": 4,\r\n        \"notes\": 7,\r\n        \"last_date\": 8\r\n      },\r\n      \"default_program\": \"PRE-ICFES CBN · Alta Competencia\",\r\n      \"default_stage\": \"Pendiente de calificación\"\r\n    },\r\n    \"official_ids_not_mapped\": true\r\n  },\r\n  \"preview\": {\r\n    \"total\": 243,\r\n    \"ready\": 15,\r\n    \"review\": 228,\r\n    \"possible_crm\": 221,\r\n    \"invalid_phone\": 4,\r\n    \"shared_name_or_email\": 3\r\n  },\r\n  \"phone_preview\": {\r\n    \"matches\": 0,\r\n    \"no_phone_match\": 15,\r\n    \"merges\": 0\r\n  },\r\n  \"imported\": 15,\r\n  \"enabled\": 15,\r\n  \"enable_held\": 0,\r\n  \"enable_expiry_input\": \"2026-12-21T20:59\",\r\n  \"sender\": \"WhatsApp · CBN 311\",\r\n  \"template\": \"cbn_bienvenida_cursos_interes_juan_pablo_v4/es\",\r\n  \"template_approved\": true,\r\n  \"body1\": \"customer_first_name\",\r\n  \"body2\": \"custom:pre_programas\",\r\n  \"campaign_version\": 1,\r\n  \"activated_once\": true,\r\n  \"preflight\": {\r\n    \"eligible\": 15,\r\n    \"excluded\": 0\r\n  },\r\n  \"prepared_once\": {\r\n    \"recipients\": 15,\r\n    \"attempts\": 0\r\n  },\r\n  \"initial_ui_delivery\": {\r\n    \"recipients\": 15,\r\n    \"accepted\": 1,\r\n    \"prepared\": 14,\r\n    \"attempts\": 1,\r\n    \"not_all_sent\": true\r\n  },\r\n  \"no_manual_provider_retries\": true,\r\n  \"source_unchanged\": true,\r\n  \"delivery_cut_20261221\": {\r\n    \"source\": \"native campaign results, sequential UI observation\",\r\n    \"recipients\": 15,\r\n    \"attempts\": 15,\r\n    \"delivered_including_read\": 13,\r\n    \"read\": 1,\r\n    \"sent_not_delivered\": 1,\r\n    \"failed\": 1,\r\n    \"prepared\": 0,\r\n    \"manual_retries\": 0,\r\n    \"failure_ui_reason\": \"El canal informó un problema con este envío; no specific provider code exposed in native diagnostic.\"\r\n  }\r\n}\r\n"
+    }
+  ],
+  "edges": [
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 3",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_5",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 5",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_11",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 11",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_excel11_0",
+      "target": "dec21_excel11_0_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
+      "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md": 17,
+    "artifacts/live/preicfes-excel11-new-contacts-20261221.json": 94
+  },
+  "source_sha256": {
+    "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md": "7b4c0c0c38cffdd4fc02a3ed5982917ef53003ca36c64bdafb734b8bce40fdcf",
+    "artifacts/live/preicfes-excel11-new-contacts-20261221.json": "042cf01dbf0797907e80cc225a706643408dbae2f5b5d30bbe9f1f6f38b2f980"
+  },
+  "source_bytes": {
+    "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md": 4201,
+    "artifacts/live/preicfes-excel11-new-contacts-20261221.json": 2689
+  }
+}
