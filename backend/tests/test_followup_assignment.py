@@ -212,6 +212,8 @@ def test_worker_rechecks_before_grant_and_rolls_back_grant_on_rejected_enrollmen
     document=dict(items=[frozen],index=0,state="pending",cohort=str(uuid4()),target=case.target,evidence="Synthetic owner review",outcomes=[],held={},approval={})
     queued=dict(Section="fa-example",Document=json.dumps(document),Revision=1)
     cursor=Mock();cursor.execute.return_value=cursor;cursor.fetchval.return_value=500 if outcome=="capacity" else 0;cursor.rowcount=1
+    # Validate every direct cursor statement, including transactional savepoints.
+    cursor.execute.side_effect=lambda sql,*args:(case.validate(sql,args),cursor)[1]
     monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
     monkeypatch.setattr(f.db,"one",lambda *_:queued)
     monkeypatch.setattr(f,"flows",lambda *_:case.available)

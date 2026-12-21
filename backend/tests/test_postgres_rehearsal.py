@@ -139,6 +139,22 @@ def test_postgres_worker_savepoints_are_bound_to_known_callsites():
         postgres_sql("ROLLBACK TRANSACTION unknown", MAP)
 
 
+def test_assignment_savepoint_rolls_back_grant_and_keeps_later_queue_outcome():
+    import sqlite3
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE consent(id INTEGER)")
+    connection.execute("CREATE TABLE outcome(reason TEXT)")
+    connection.execute(postgres_sql("SAVE TRANSACTION followup_assignment_item", MAP))
+    connection.execute("INSERT INTO consent VALUES (1)")
+    # Enrollment rejection must remove its grant, while permitting the held outcome.
+    connection.execute(postgres_sql("ROLLBACK TRANSACTION followup_assignment_item", MAP))
+    connection.execute("INSERT INTO outcome VALUES ('enrollment_rejected')")
+    connection.commit()
+    assert connection.execute("SELECT COUNT(*) FROM consent").fetchone()[0] == 0
+    assert connection.execute("SELECT reason FROM outcome").fetchall() == [("enrollment_rejected",)]
+    connection.close()
+
+
 @pytest.mark.parametrize("query", ["ALTER TABLE crm.Contact DROP COLUMN Name", "SELECT * FROM crm.Academic"])
 def test_rehearsal_disallows_unported_sql(query):
     with pytest.raises(ValueError):
