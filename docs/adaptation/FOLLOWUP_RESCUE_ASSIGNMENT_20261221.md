@@ -1,0 +1,51 @@
+# Rescate de seguimientos: revisión y registro completos — 21 diciembre 2026
+
+El propietario pidió atender primero los contactos nuevos del Excel PREICFES ALTA COMPETENCIA (11) y después terminar la asignación pendiente. La campaña de quince nuevos se activó una sola vez antes de este rescate; su informe cerrado es PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md. No repetir sus altas, habilitaciones, preparación o activación. El archivo original conserva SHA-256 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5, recontrastado al terminar. Su corte nativo conserva 13 entregas incluyendo una lectura, un enviado sin entrega confirmada y un fallo posterior a aceptación de Meta; cero preparados y cero reintentos manuales. El historial de ese fallo muestra preparado 09:21:05, en cola 09:34:03, aceptado 09:34:06 y fallo observado 09:34:14, 21 Dic, Bogotá. No se obtuvo un código específico del proveedor en la interfaz.
+
+La revisión de asignación y el registro de todos sus aptos quedaron completos. No equivale a 100% de envíos ni de entregas. El censo de asignación comprende las rutas WhatsApp con salida auténtica verificable y conversación abierta en IA; no es un nuevo censo global de todos los contactos CRM. Las protecciones también excluyen casos antes de entrar a este alcance. Se revisaron 5.825 rutas, con 2.886 fichas canónicas aptas, 2.938 casos retenidos y una ruta adicional ya representada por la misma ficha. No se creó otra ficha por esa ruta ni se fusionaron identidades en este rescate.
+
+Se registraron 2.886 aptos mediante la interfaz nativa y revisiones firmadas actuales. Cero duplicados y cero retenidos al registrar o revalidar en el corte observado. Se utilizó el mismo cohorte dfa67233-e5ee-46d2-ae73-19aa43af9a92. El estado inicial confirmado era cero registros: las 1.131 aptas de la revisión perdida del 20 Dic nunca fueron asignaciones ni mensajes. No se repitieron las 1.417 fichas clasificadas, 1.418 cambios, 1.015 filas de preparación de rutas ya procesadas ni 33 recuperaciones reanudadas del trabajo anterior.1.015 procesadas no acredita 1.015 rutas creadas.
+
+Los bloques duraderos fueron 53, 274, 130, 220, 385, 357, 331, 392, 408, 289 y 47. La interfaz excluye de cada bloque las identidades ya procesadas. El servidor aplica replay de operación y una cerca por ficha canónica y salida original, incluso entre cohortes. Ante el aviso de servidor ocupado se consultó el estado y se continuó la MISMA operación pendiente: no se generaron otro identificador, otro grant o un reintento del proveedor. Las confirmaciones periódicas usaron los campos guardados; sólo se inspeccionaron booleanos de campo lleno y correo, sin extraer secretos. No se eliminaron correcciones de autorización sin registrar, revocaciones ni modos Humano.
+
+Corte secuencial documentado el 21 Dic 2026, 16:45 UTC aproximadamente 11:45 Bogotá:2.886 registrados, 297 seguimientos asignados y 2.589 pendientes de revalidación. La cola duradera sigue ejecutándose; no espera al final del trabajo documental. Antes de cada inscripción vuelve a comprobar contacto, cuenta, autoridad, contexto, plantilla aprobada, bajas, respuestas, avances, pagos/SIIE, atención humana, recorrido previo y duplicados. Sólo una inscripción válida conserva la habilitación acotada al 30 Dic 23:59 Bogotá. Si rechaza la inscripción, el savepoint revierte el grant. No presentar los 2.886 como habilitados o enviados al momento del registro.
+
+| Lista abierta del cohorte al corte | Ejecuciones | Primera fecha pendiente registrada, Bogotá |
+|---|---:|---|
+|8 horas|22|21 Dic 2026, 10:31:34|
+|36 horas|5|21 Dic 2026, 10:43:28|
+|Cierre 60 horas|226|21 Dic 2026, 10:31:11|
+
+Estas 253 ejecuciones abiertas son un subconjunto de las 297 asignadas históricas; las restantes no se presentan como entregas ni como respuestas. Una fecha vencida indica trabajo pendiente en cola, sujeto al despacho. No se promete una hora de entrega para las 2.589 aún en revalidación. El reloj parte de la salida auténtica original; si transcurre tiempo durante la cola puede avanzar 8→36→60, nunca retroceder ni comenzar otra vez la secuencia. Un cierre ya realizado permanece excluido. Los tres seguimientos por avance conservan sus recorridos específicos; datos de pago o pago informado no reciben recordatorios de llenar formulario.
+
+| Motivo de retención nativo | Rutas |
+|---|---:|
+| Seguimiento ya registrado; conservar sin repetir | 981 |
+| Sin un único flujo con plantilla Meta aprobada | 930 |
+| Varios intereses; revisar programa | 432 |
+| Destinatario en otra ficha; revisar identidad | 327 |
+| Nos corresponde responder primero | 171 |
+| Falta recibo verificable del último envío | 59 |
+| Avance necesita seguimiento específico | 11 |
+| Persona ya respondió | 7 |
+| Excluido de seguimiento comercial | 4 |
+| Revisión individual; motivo genérico en la interfaz | 8 |
+| Conversación vinculada con asesor o cerrada | 8 |
+
+Los 930 sin un único flujo aprobado no se describen como 930 sin consentimiento o 930 sin programa: la interfaz expone ese motivo agregado, no el rechazo individual de cada alternativa. Los 327 conflictos de identidad tampoco son duplicados fusionados. Las 981 rutas con recorrido previo lo conservan; no se reabren automáticamente. Los 171 donde corresponde responder primero necesitan atención, no un recordatorio comercial. Los 432 intereses múltiples conservan su revisión de programa. Humano, bajas, matrículas, pagos y otros avances protegidos siguen excluidos aunque la ficha tenga la etapa general Seguimiento.
+
+La etapa CRM Seguimiento, una inscripción al flujo, la preparación de un mensaje, la aceptación de Meta, la entrega, la lectura y una respuesta son hechos distintos. Al consultar el porcentaje se informó primero el 91% (2550/2801) y luego el 96% (2738/2839) del registro de los aptos detectados en esos cortes, NO del universo completo o de las entregas. El resultado final es 100% de revisión y registro de este alcance. No se obtuvo un informe de recibos por cohorte para los 2.886; no inferirlo de métricas históricas.
+
+Se comprobó nativamente el flujo CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60 h · 07 Dic 2026, v4: acumulado de TODAS las versiones 130 ejecuciones, 93 intentos, 93 aceptados, 91 entregados, 15 leídos, 6 respuestas atribuibles, 2 fallidos y 0 inciertos. Estas cifras no son el lote nuevo. Un detalle de hoy acredita inscripción 10:05:30, preparación 10:28:22, paso completado 11:30:11 y seguimiento completado 11:31:22 Bogotá. Confirma procesamiento antes del cierre de la tarea, sin afirmar una entrega individual que el detalle no muestra. No se reactivó ni reintentó ese flujo al consultar sus resultados.
+
+Se conservaron los cinco flujos y cinco activadores corregidos el 20 Dic, la vigencia 30 Dic 23:59 Bogotá, los mensajes de 8/36/cierre 60 horas y las variables de beca 17→30 ya verificadas. La copia alternativa general Meta v2 permanece pausada; el general original v4 ya usa Meta en 8 horas. No crear otra copia ni provocar ambigüedad. Se mantiene el remitente CBN 311 para las rutas aptas, también cuando la salida original provino del 0202 o 4060. Sin subir el máximo 500 ejecuciones activas, 3000 mensajes/24 h, 30 segundos entre mensajes o silencio 21–08.
+
+Corrección 77b5e3ed4: el registro puede persistir un bloque revisado mientras el censo está pausado, conservando confirmación, evidencia, firma y lista de procesadas. Pruebas cubren pausa/registro/continuación y dos bloques que no vuelven a enviar la primera selección.
+
+Corrección b6248ad68: un 503 de descubrimiento no impide intentar las etapas independientes de recuperación, asignación y mantenimiento; cada una conserva su transacción y guardas. El estado nativo informa capacidad real sin elevar el máximo 500. Corrección 909443f69: un 503 de preparación anterior a once tampoco impide esa oportunidad de trabajo independiente; 403 y errores inesperados siguen propagándose. No se alteró el dispatcher para repetir efectos del proveedor.
+
+La causa concreta que mantenía los primeros 327 registros sin avanzar era SAVE TRANSACTION followup_assignment_item: el adaptador PostgreSQL no tenía ese nombre en su lista cerrada y rechazaba la instrucción con unported_statement antes de la habilitación. Corrección 8ebc800dd añade sólo ese callsite conocido a la traducción de SAVEPOINT/ROLLBACK TO SAVEPOINT. No elimina el rollback ni permite SQL arbitrario. Las pruebas del worker ahora pasan toda sentencia directa por el traductor y el parser PostgreSQL en los ocho desenlaces; una prueba con savepoints reales SQLite verifica que el rechazo de inscripción elimina el grant pero permite guardar el resultado retenido. El rechazo de nombres desconocidos continúa activo. Tras el despliegue la MISMA cola avanzó hasta 297 asignaciones en el corte; no se registraron nuevamente los 327 iniciales.
+
+Las correcciones se publicaron con push normal a codex/preinscritos-segmentacion y deploy/coolify-rinovaplus; main y trabajo ajeno preservados. Backend final 8ebc800ddd7871ae15c4348babd3ea808b49aa3a, despliegue wxnstdj3zekbmzcdrynywkkf healthy y Rolling update completed. Frontend xehnxfsg13plljdpvkg021jc healthy y Rolling update completed; no hay cambio funcional frontend posterior que requiera otro despliegue.473 pruebas backend focales y 7 pruebas de asignación frontend correctas; TypeScript, ESLint focal, RuffF/E 9 y build workspace 202 módulos correctos. La suite global no fue ejecutada. El informe del Excel y su grafo se guardaron en c92a2a826 sólo en trabajo, sin redesplegar por documentación.
+
+Evidencia nominal y checkpoints únicamente en.local/followup-rescue-20261221 y.local/preicfes-20261220-excel 11. Estos documentos y su grafo son agregados offline separados de la memoria CRM. No contienen teléfonos, nombres de destinatarios o secretos. Sin DDL, expedientes académicos, documentos legales, pagos/volantes SIIE, precios globales, modelos, límites, servicios o pilotos. La tarea operativa de revisión/registro está completa; la cola de revalidación y los envíos continúan automáticamente. Consultar el MISMO cohorte para ver progreso; no repetir altas, grants, preparación, activaciones, registro o reintentos para acelerar el contador.

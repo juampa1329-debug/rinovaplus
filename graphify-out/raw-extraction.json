@@ -48884,6 +48884,323 @@
       "_origin": "semantic",
       "captured_at": "2026-12-21",
       "content": "{\r\n  \"actual_processing_date\": \"2026-12-21\",\r\n  \"campaign_label\": \"PRE-ICFES · Alta Competencia · Nuevos Excel (11) · 20Dic2026\",\r\n  \"note_label_date\": \"Label says20; native operation occurred21. Do not rename/version/reprepare active campaign.\",\r\n  \"source\": {\r\n    \"sha256\": \"0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5\",\r\n    \"source_rows\": 248,\r\n    \"first_row\": 2,\r\n    \"last_row\": 249,\r\n    \"entries\": 243,\r\n    \"unique_valid_phones\": 239,\r\n    \"additional_phones_vs_excel10\": 17,\r\n    \"stage_counts\": {\r\n      \"Pendiente\": 248\r\n    },\r\n    \"policy_counts\": {\r\n      \"Sí\": 248\r\n    },\r\n    \"source_review\": 7,\r\n    \"source_review_reasons\": {\r\n      \"Nombres distintos comparten teléfono: revisar sin fusionar\": 2,\r\n      \"Número ausente o inválido; un @usuario no permite envío sin una ruta auténtica\": 4,\r\n      \"Correos distintos para el mismo teléfono\": 2\r\n    },\r\n    \"mapping\": {\r\n      \"sheet\": \"Inscritos\",\r\n      \"first_row\": 2,\r\n      \"last_row\": 249,\r\n      \"columns\": {\r\n        \"name\": 0,\r\n        \"email\": 1,\r\n        \"phone\": 4,\r\n        \"notes\": 7,\r\n        \"last_date\": 8\r\n      },\r\n      \"default_program\": \"PRE-ICFES CBN · Alta Competencia\",\r\n      \"default_stage\": \"Pendiente de calificación\"\r\n    },\r\n    \"official_ids_not_mapped\": true\r\n  },\r\n  \"preview\": {\r\n    \"total\": 243,\r\n    \"ready\": 15,\r\n    \"review\": 228,\r\n    \"possible_crm\": 221,\r\n    \"invalid_phone\": 4,\r\n    \"shared_name_or_email\": 3\r\n  },\r\n  \"phone_preview\": {\r\n    \"matches\": 0,\r\n    \"no_phone_match\": 15,\r\n    \"merges\": 0\r\n  },\r\n  \"imported\": 15,\r\n  \"enabled\": 15,\r\n  \"enable_held\": 0,\r\n  \"enable_expiry_input\": \"2026-12-21T20:59\",\r\n  \"sender\": \"WhatsApp · CBN 311\",\r\n  \"template\": \"cbn_bienvenida_cursos_interes_juan_pablo_v4/es\",\r\n  \"template_approved\": true,\r\n  \"body1\": \"customer_first_name\",\r\n  \"body2\": \"custom:pre_programas\",\r\n  \"campaign_version\": 1,\r\n  \"activated_once\": true,\r\n  \"preflight\": {\r\n    \"eligible\": 15,\r\n    \"excluded\": 0\r\n  },\r\n  \"prepared_once\": {\r\n    \"recipients\": 15,\r\n    \"attempts\": 0\r\n  },\r\n  \"initial_ui_delivery\": {\r\n    \"recipients\": 15,\r\n    \"accepted\": 1,\r\n    \"prepared\": 14,\r\n    \"attempts\": 1,\r\n    \"not_all_sent\": true\r\n  },\r\n  \"no_manual_provider_retries\": true,\r\n  \"source_unchanged\": true,\r\n  \"delivery_cut_20261221\": {\r\n    \"source\": \"native campaign results, sequential UI observation\",\r\n    \"recipients\": 15,\r\n    \"attempts\": 15,\r\n    \"delivered_including_read\": 13,\r\n    \"read\": 1,\r\n    \"sent_not_delivered\": 1,\r\n    \"failed\": 1,\r\n    \"prepared\": 0,\r\n    \"manual_retries\": 0,\r\n    \"failure_ui_reason\": \"El canal informó un problema con este envío; no specific provider code exposed in native diagnostic.\"\r\n  }\r\n}\r\n"
+    },
+    {
+      "id": "dec21_assignment_1",
+      "label": "followup-rescue-assignment-20261221.json",
+      "file_type": "document",
+      "source_file": "artifacts/live/followup-rescue-assignment-20261221.json",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21T16:45:15Z",
+      "content": "{\n  \"documented_at_utc\": \"2026-12-21T16:45:15Z\",\n  \"observation\": \"Sequential native UI observations; not an atomic census or a provider delivery report.\",\n  \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\",\n  \"sender\": \"WhatsApp · CBN 311\",\n  \"expiry_input_bogota\": \"2026-12-30T23:59\",\n  \"review\": {\n    \"complete\": true,\n    \"routes_scanned\": 5825,\n    \"unique_eligible_contacts\": 2886,\n    \"held_routes\": 2938,\n    \"additional_route_already_represented_by_same_canonical_contact\": 1,\n    \"held_reasons_ui\": [\n      {\n        \"reason\": \"Seguimiento ya registrado; conservar sin repetir\",\n        \"count\": 981\n      },\n      {\n        \"reason\": \"Sin un único flujo con plantilla Meta aprobada\",\n        \"count\": 930\n      },\n      {\n        \"reason\": \"Varios intereses; revisar programa\",\n        \"count\": 432\n      },\n      {\n        \"reason\": \"Destinatario en otra ficha; revisar identidad\",\n        \"count\": 327\n      },\n      {\n        \"reason\": \"Nos corresponde responder primero\",\n        \"count\": 171\n      },\n      {\n        \"reason\": \"Falta recibo verificable del último envío\",\n        \"count\": 59\n      },\n      {\n        \"reason\": \"Avance necesita seguimiento específico\",\n        \"count\": 11\n      },\n      {\n        \"reason\": \"Persona ya respondió\",\n        \"count\": 7\n      },\n      {\n        \"reason\": \"Excluido de seguimiento comercial\",\n        \"count\": 4\n      },\n      {\n        \"reason\": \"Revisión individual; motivo genérico en la interfaz\",\n        \"count\": 8\n      },\n      {\n        \"reason\": \"Conversación vinculada con asesor o cerrada\",\n        \"count\": 8\n      }\n    ]\n  },\n  \"registration\": {\n    \"complete\": true,\n    \"evaluated_eligible_contacts\": 2886,\n    \"registered\": 2886,\n    \"duplicates\": 0,\n    \"held_during_registration_or_revalidation_at_cut\": 0,\n    \"blocks\": [\n      53,\n      274,\n      130,\n      220,\n      385,\n      357,\n      331,\n      392,\n      408,\n      289,\n      47\n    ]\n  },\n  \"server_queue_cut\": {\n    \"registered\": 2886,\n    \"enrolled\": 297,\n    \"pending_revalidation\": 2589,\n    \"current_open_phases\": {\n      \"8h\": 22,\n      \"36h\": 5,\n      \"60h\": 226\n    },\n    \"next_due_at_bogota\": {\n      \"8h\": \"2026-12-21T10:31:34-05:00\",\n      \"36h\": \"2026-12-21T10:43:28-05:00\",\n      \"60h\": \"2026-12-21T10:31:11-05:00\"\n    },\n    \"due_date_is_not_a_delivery_promise\": true,\n    \"enrolled_does_not_mean_sent_or_delivered\": true,\n    \"provider_metrics_for_this_cohort_not_measured\": true\n  },\n  \"preserved_limits\": {\n    \"maximum_active_executions\": 500,\n    \"outbound_maximum_per_24h\": 3000,\n    \"seconds_between_messages\": 30,\n    \"quiet_hours_bogota\": \"21:00–08:00\"\n  },\n  \"independent_flow_observation\": {\n    \"flow\": \"CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026\",\n    \"version\": 4,\n    \"scope\": \"ALL VERSIONS; NOT the reviewed-assignment cohort\",\n    \"executions\": 130,\n    \"attempts\": 93,\n    \"accepted\": 93,\n    \"delivered\": 91,\n    \"read\": 15,\n    \"attributable_responses\": 6,\n    \"failed\": 2,\n    \"uncertain\": 0,\n    \"verified_today_execution_bogota\": {\n      \"enrolled\": \"2026-12-21T10:05:30-05:00\",\n      \"message_prepared\": \"2026-12-21T10:28:22-05:00\",\n      \"step_completed\": \"2026-12-21T11:30:11-05:00\",\n      \"followup_completed\": \"2026-12-21T11:31:22-05:00\"\n    }\n  },\n  \"fix_commits\": [\n    \"77b5e3ed4\",\n    \"b6248ad68\",\n    \"909443f69\",\n    \"8ebc800dd\"\n  ],\n  \"backend_deployment\": {\n    \"id\": \"wxnstdj3zekbmzcdrynywkkf\",\n    \"commit\": \"8ebc800ddd7871ae15c4348babd3ea808b49aa3a\",\n    \"healthy\": true,\n    \"rolling_update_completed\": true\n  },\n  \"frontend_deployment\": {\n    \"id\": \"xehnxfsg13plljdpvkg021jc\",\n    \"healthy\": true,\n    \"rolling_update_completed\": true\n  },\n  \"verification\": {\n    \"backend_focused_tests_passed\": 473,\n    \"frontend_assignment_tests_passed\": 7,\n    \"typescript_eslint_workspace_build_passed\": true,\n    \"workspace_build_modules\": 202,\n    \"ruff_f_e9_passed\": true,\n    \"global_test_suite_not_run\": true\n  },\n  \"completed_previous_actions_not_repeated\": {\n    \"classification_unique_profiles\": 1417,\n    \"classification_changes\": 1418,\n    \"sender_route_rows_previously_processed\": 1015,\n    \"sender_route_rows_not_asserted_as_created\": true,\n    \"prior_recoveries_resumed\": 33\n  },\n  \"no_manual_provider_retries\": true,\n  \"no_ddl_academic_financial_siie_price_or_model_changes\": true\n}\n"
+    },
+    {
+      "id": "dec21_assignment_0",
+      "label": "FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21T16:45:15Z",
+      "content": "# Rescate de seguimientos: revisión y registro completos — 21 diciembre 2026\n\nEl propietario pidió atender primero los contactos nuevos del Excel PREICFES ALTA COMPETENCIA (11) y después terminar la asignación pendiente. La campaña de quince nuevos se activó una sola vez antes de este rescate; su informe cerrado es PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md. No repetir sus altas, habilitaciones, preparación o activación. El archivo original conserva SHA-256 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5, recontrastado al terminar. Su corte nativo conserva 13 entregas incluyendo una lectura, un enviado sin entrega confirmada y un fallo posterior a aceptación de Meta; cero preparados y cero reintentos manuales. El historial de ese fallo muestra preparado 09:21:05, en cola 09:34:03, aceptado 09:34:06 y fallo observado 09:34:14, 21 Dic, Bogotá. No se obtuvo un código específico del proveedor en la interfaz.\n\nLa revisión de asignación y el registro de todos sus aptos quedaron completos. No equivale a 100% de envíos ni de entregas. El censo de asignación comprende las rutas WhatsApp con salida auténtica verificable y conversación abierta en IA; no es un nuevo censo global de todos los contactos CRM. Las protecciones también excluyen casos antes de entrar a este alcance. Se revisaron 5.825 rutas, con 2.886 fichas canónicas aptas, 2.938 casos retenidos y una ruta adicional ya representada por la misma ficha. No se creó otra ficha por esa ruta ni se fusionaron identidades en este rescate.\n\nSe registraron 2.886 aptos mediante la interfaz nativa y revisiones firmadas actuales. Cero duplicados y cero retenidos al registrar o revalidar en el corte observado. Se utilizó el mismo cohorte dfa67233-e5ee-46d2-ae73-19aa43af9a92. El estado inicial confirmado era cero registros: las 1.131 aptas de la revisión perdida del 20 Dic nunca fueron asignaciones ni mensajes. No se repitieron las 1.417 fichas clasificadas, 1.418 cambios, 1.015 filas de preparación de rutas ya procesadas ni 33 recuperaciones reanudadas del trabajo anterior.1.015 procesadas no acredita 1.015 rutas creadas.\n\nLos bloques duraderos fueron 53, 274, 130, 220, 385, 357, 331, 392, 408, 289 y 47. La interfaz excluye de cada bloque las identidades ya procesadas. El servidor aplica replay de operación y una cerca por ficha canónica y salida original, incluso entre cohortes. Ante el aviso de servidor ocupado se consultó el estado y se continuó la MISMA operación pendiente: no se generaron otro identificador, otro grant o un reintento del proveedor. Las confirmaciones periódicas usaron los campos guardados; sólo se inspeccionaron booleanos de campo lleno y correo, sin extraer secretos. No se eliminaron correcciones de autorización sin registrar, revocaciones ni modos Humano.\n\nCorte secuencial documentado el 21 Dic 2026, 16:45 UTC aproximadamente 11:45 Bogotá:2.886 registrados, 297 seguimientos asignados y 2.589 pendientes de revalidación. La cola duradera sigue ejecutándose; no espera al final del trabajo documental. Antes de cada inscripción vuelve a comprobar contacto, cuenta, autoridad, contexto, plantilla aprobada, bajas, respuestas, avances, pagos/SIIE, atención humana, recorrido previo y duplicados. Sólo una inscripción válida conserva la habilitación acotada al 30 Dic 23:59 Bogotá. Si rechaza la inscripción, el savepoint revierte el grant. No presentar los 2.886 como habilitados o enviados al momento del registro.\n\n| Lista abierta del cohorte al corte | Ejecuciones | Primera fecha pendiente registrada, Bogotá |\n|---|---:|---|\n|8 horas|22|21 Dic 2026, 10:31:34|\n|36 horas|5|21 Dic 2026, 10:43:28|\n|Cierre 60 horas|226|21 Dic 2026, 10:31:11|\n\nEstas 253 ejecuciones abiertas son un subconjunto de las 297 asignadas históricas; las restantes no se presentan como entregas ni como respuestas. Una fecha vencida indica trabajo pendiente en cola, sujeto al despacho. No se promete una hora de entrega para las 2.589 aún en revalidación. El reloj parte de la salida auténtica original; si transcurre tiempo durante la cola puede avanzar 8→36→60, nunca retroceder ni comenzar otra vez la secuencia. Un cierre ya realizado permanece excluido. Los tres seguimientos por avance conservan sus recorridos específicos; datos de pago o pago informado no reciben recordatorios de llenar formulario.\n\n| Motivo de retención nativo | Rutas |\n|---|---:|\n| Seguimiento ya registrado; conservar sin repetir | 981 |\n| Sin un único flujo con plantilla Meta aprobada | 930 |\n| Varios intereses; revisar programa | 432 |\n| Destinatario en otra ficha; revisar identidad | 327 |\n| Nos corresponde responder primero | 171 |\n| Falta recibo verificable del último envío | 59 |\n| Avance necesita seguimiento específico | 11 |\n| Persona ya respondió | 7 |\n| Excluido de seguimiento comercial | 4 |\n| Revisión individual; motivo genérico en la interfaz | 8 |\n| Conversación vinculada con asesor o cerrada | 8 |\n\nLos 930 sin un único flujo aprobado no se describen como 930 sin consentimiento o 930 sin programa: la interfaz expone ese motivo agregado, no el rechazo individual de cada alternativa. Los 327 conflictos de identidad tampoco son duplicados fusionados. Las 981 rutas con recorrido previo lo conservan; no se reabren automáticamente. Los 171 donde corresponde responder primero necesitan atención, no un recordatorio comercial. Los 432 intereses múltiples conservan su revisión de programa. Humano, bajas, matrículas, pagos y otros avances protegidos siguen excluidos aunque la ficha tenga la etapa general Seguimiento.\n\nLa etapa CRM Seguimiento, una inscripción al flujo, la preparación de un mensaje, la aceptación de Meta, la entrega, la lectura y una respuesta son hechos distintos. Al consultar el porcentaje se informó primero el 91% (2550/2801) y luego el 96% (2738/2839) del registro de los aptos detectados en esos cortes, NO del universo completo o de las entregas. El resultado final es 100% de revisión y registro de este alcance. No se obtuvo un informe de recibos por cohorte para los 2.886; no inferirlo de métricas históricas.\n\nSe comprobó nativamente el flujo CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60 h · 07 Dic 2026, v4: acumulado de TODAS las versiones 130 ejecuciones, 93 intentos, 93 aceptados, 91 entregados, 15 leídos, 6 respuestas atribuibles, 2 fallidos y 0 inciertos. Estas cifras no son el lote nuevo. Un detalle de hoy acredita inscripción 10:05:30, preparación 10:28:22, paso completado 11:30:11 y seguimiento completado 11:31:22 Bogotá. Confirma procesamiento antes del cierre de la tarea, sin afirmar una entrega individual que el detalle no muestra. No se reactivó ni reintentó ese flujo al consultar sus resultados.\n\nSe conservaron los cinco flujos y cinco activadores corregidos el 20 Dic, la vigencia 30 Dic 23:59 Bogotá, los mensajes de 8/36/cierre 60 horas y las variables de beca 17→30 ya verificadas. La copia alternativa general Meta v2 permanece pausada; el general original v4 ya usa Meta en 8 horas. No crear otra copia ni provocar ambigüedad. Se mantiene el remitente CBN 311 para las rutas aptas, también cuando la salida original provino del 0202 o 4060. Sin subir el máximo 500 ejecuciones activas, 3000 mensajes/24 h, 30 segundos entre mensajes o silencio 21–08.\n\nCorrección 77b5e3ed4: el registro puede persistir un bloque revisado mientras el censo está pausado, conservando confirmación, evidencia, firma y lista de procesadas. Pruebas cubren pausa/registro/continuación y dos bloques que no vuelven a enviar la primera selección.\n\nCorrección b6248ad68: un 503 de descubrimiento no impide intentar las etapas independientes de recuperación, asignación y mantenimiento; cada una conserva su transacción y guardas. El estado nativo informa capacidad real sin elevar el máximo 500. Corrección 909443f69: un 503 de preparación anterior a once tampoco impide esa oportunidad de trabajo independiente; 403 y errores inesperados siguen propagándose. No se alteró el dispatcher para repetir efectos del proveedor.\n\nLa causa concreta que mantenía los primeros 327 registros sin avanzar era SAVE TRANSACTION followup_assignment_item: el adaptador PostgreSQL no tenía ese nombre en su lista cerrada y rechazaba la instrucción con unported_statement antes de la habilitación. Corrección 8ebc800dd añade sólo ese callsite conocido a la traducción de SAVEPOINT/ROLLBACK TO SAVEPOINT. No elimina el rollback ni permite SQL arbitrario. Las pruebas del worker ahora pasan toda sentencia directa por el traductor y el parser PostgreSQL en los ocho desenlaces; una prueba con savepoints reales SQLite verifica que el rechazo de inscripción elimina el grant pero permite guardar el resultado retenido. El rechazo de nombres desconocidos continúa activo. Tras el despliegue la MISMA cola avanzó hasta 297 asignaciones en el corte; no se registraron nuevamente los 327 iniciales.\n\nLas correcciones se publicaron con push normal a codex/preinscritos-segmentacion y deploy/coolify-rinovaplus; main y trabajo ajeno preservados. Backend final 8ebc800ddd7871ae15c4348babd3ea808b49aa3a, despliegue wxnstdj3zekbmzcdrynywkkf healthy y Rolling update completed. Frontend xehnxfsg13plljdpvkg021jc healthy y Rolling update completed; no hay cambio funcional frontend posterior que requiera otro despliegue.473 pruebas backend focales y 7 pruebas de asignación frontend correctas; TypeScript, ESLint focal, RuffF/E 9 y build workspace 202 módulos correctos. La suite global no fue ejecutada. El informe del Excel y su grafo se guardaron en c92a2a826 sólo en trabajo, sin redesplegar por documentación.\n\nEvidencia nominal y checkpoints únicamente en.local/followup-rescue-20261221 y.local/preicfes-20261220-excel 11. Estos documentos y su grafo son agregados offline separados de la memoria CRM. No contienen teléfonos, nombres de destinatarios o secretos. Sin DDL, expedientes académicos, documentos legales, pagos/volantes SIIE, precios globales, modelos, límites, servicios o pilotos. La tarea operativa de revisión/registro está completa; la cola de revalidación y los envíos continúan automáticamente. Consultar el MISMO cohorte para ver progreso; no repetir altas, grants, preparación, activaciones, registro o reintentos para acelerar el contador.\n"
+    },
+    {
+      "id": "dec21_assignment_0_line_3",
+      "label": "Línea 3 · El propietario pidió atender primero los contactos nuevos del Excel PREICFES ALTA COMPETEN",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic",
+      "content": "El propietario pidió atender primero los contactos nuevos del Excel PREICFES ALTA COMPETENCIA (11) y después terminar la asignación pendiente. La campaña de quince nuevos se activó una sola vez antes de este rescate; su informe cerrado es PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md. No repetir sus altas, habilitaciones, preparación o activación. El archivo original conserva SHA-256 0ee7bb3a5d65203b4193e7afd96292a8f87b08ffc9a6a5775a85a29ba34547d5, recontrastado al terminar. Su corte nativo conserva 13 entregas incluyendo una lectura, un enviado sin entrega confirmada y un fallo posterior a aceptación de Meta; cero preparados y cero reintentos manuales. El historial de ese fallo muestra preparado 09:21:05, en cola 09:34:03, aceptado 09:34:06 y fallo observado 09:34:14, 21 Dic, Bogotá. No se obtuvo un código específico del proveedor en la interfaz."
+    },
+    {
+      "id": "dec21_assignment_0_line_5",
+      "label": "Línea 5 · La revisión de asignación y el registro de todos sus aptos quedaron completos. No equivale",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic",
+      "content": "La revisión de asignación y el registro de todos sus aptos quedaron completos. No equivale a 100% de envíos ni de entregas. El censo de asignación comprende las rutas WhatsApp con salida auténtica verificable y conversación abierta en IA; no es un nuevo censo global de todos los contactos CRM. Las protecciones también excluyen casos antes de entrar a este alcance. Se revisaron 5.825 rutas, con 2.886 fichas canónicas aptas, 2.938 casos retenidos y una ruta adicional ya representada por la misma ficha. No se creó otra ficha por esa ruta ni se fusionaron identidades en este rescate."
+    },
+    {
+      "id": "dec21_assignment_0_line_7",
+      "label": "Línea 7 · Se registraron 2.886 aptos mediante la interfaz nativa y revisiones firmadas actuales. Cer",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic",
+      "content": "Se registraron 2.886 aptos mediante la interfaz nativa y revisiones firmadas actuales. Cero duplicados y cero retenidos al registrar o revalidar en el corte observado. Se utilizó el mismo cohorte dfa67233-e5ee-46d2-ae73-19aa43af9a92. El estado inicial confirmado era cero registros: las 1.131 aptas de la revisión perdida del 20 Dic nunca fueron asignaciones ni mensajes. No se repitieron las 1.417 fichas clasificadas, 1.418 cambios, 1.015 filas de preparación de rutas ya procesadas ni 33 recuperaciones reanudadas del trabajo anterior.1.015 procesadas no acredita 1.015 rutas creadas."
+    },
+    {
+      "id": "dec21_assignment_0_line_9",
+      "label": "Línea 9 · Los bloques duraderos fueron 53, 274, 130, 220, 385, 357, 331, 392, 408, 289 y 47. La inte",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic",
+      "content": "Los bloques duraderos fueron 53, 274, 130, 220, 385, 357, 331, 392, 408, 289 y 47. La interfaz excluye de cada bloque las identidades ya procesadas. El servidor aplica replay de operación y una cerca por ficha canónica y salida original, incluso entre cohortes. Ante el aviso de servidor ocupado se consultó el estado y se continuó la MISMA operación pendiente: no se generaron otro identificador, otro grant o un reintento del proveedor. Las confirmaciones periódicas usaron los campos guardados; sólo se inspeccionaron booleanos de campo lleno y correo, sin extraer secretos. No se eliminaron correcciones de autorización sin registrar, revocaciones ni modos Humano."
+    },
+    {
+      "id": "dec21_assignment_0_line_11",
+      "label": "Línea 11 · Corte secuencial documentado el 21 Dic 2026, 16:45 UTC aproximadamente 11:45 Bogotá:2.886 ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic",
+      "content": "Corte secuencial documentado el 21 Dic 2026, 16:45 UTC aproximadamente 11:45 Bogotá:2.886 registrados, 297 seguimientos asignados y 2.589 pendientes de revalidación. La cola duradera sigue ejecutándose; no espera al final del trabajo documental. Antes de cada inscripción vuelve a comprobar contacto, cuenta, autoridad, contexto, plantilla aprobada, bajas, respuestas, avances, pagos/SIIE, atención humana, recorrido previo y duplicados. Sólo una inscripción válida conserva la habilitación acotada al 30 Dic 23:59 Bogotá. Si rechaza la inscripción, el savepoint revierte el grant. No presentar los 2.886 como habilitados o enviados al momento del registro."
+    },
+    {
+      "id": "dec21_assignment_0_line_13",
+      "label": "Línea 13 · | Lista abierta del cohorte al corte | Ejecuciones | Primera fecha pendiente registrada, B",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic",
+      "content": "| Lista abierta del cohorte al corte | Ejecuciones | Primera fecha pendiente registrada, Bogotá |"
+    },
+    {
+      "id": "dec21_assignment_0_line_14",
+      "label": "Línea 14 · |---|---:|---|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 14",
+      "_origin": "semantic",
+      "content": "|---|---:|---|"
+    },
+    {
+      "id": "dec21_assignment_0_line_15",
+      "label": "Línea 15 · |8 horas|22|21 Dic 2026, 10:31:34|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic",
+      "content": "|8 horas|22|21 Dic 2026, 10:31:34|"
+    },
+    {
+      "id": "dec21_assignment_0_line_16",
+      "label": "Línea 16 · |36 horas|5|21 Dic 2026, 10:43:28|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 16",
+      "_origin": "semantic",
+      "content": "|36 horas|5|21 Dic 2026, 10:43:28|"
+    },
+    {
+      "id": "dec21_assignment_0_line_17",
+      "label": "Línea 17 · |Cierre 60 horas|226|21 Dic 2026, 10:31:11|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic",
+      "content": "|Cierre 60 horas|226|21 Dic 2026, 10:31:11|"
+    },
+    {
+      "id": "dec21_assignment_0_line_19",
+      "label": "Línea 19 · Estas 253 ejecuciones abiertas son un subconjunto de las 297 asignadas históricas; las res",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic",
+      "content": "Estas 253 ejecuciones abiertas son un subconjunto de las 297 asignadas históricas; las restantes no se presentan como entregas ni como respuestas. Una fecha vencida indica trabajo pendiente en cola, sujeto al despacho. No se promete una hora de entrega para las 2.589 aún en revalidación. El reloj parte de la salida auténtica original; si transcurre tiempo durante la cola puede avanzar 8→36→60, nunca retroceder ni comenzar otra vez la secuencia. Un cierre ya realizado permanece excluido. Los tres seguimientos por avance conservan sus recorridos específicos; datos de pago o pago informado no reciben recordatorios de llenar formulario."
+    },
+    {
+      "id": "dec21_assignment_0_line_21",
+      "label": "Línea 21 · | Motivo de retención nativo | Rutas |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic",
+      "content": "| Motivo de retención nativo | Rutas |"
+    },
+    {
+      "id": "dec21_assignment_0_line_22",
+      "label": "Línea 22 · |---|---:|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 22",
+      "_origin": "semantic",
+      "content": "|---|---:|"
+    },
+    {
+      "id": "dec21_assignment_0_line_23",
+      "label": "Línea 23 · | Seguimiento ya registrado; conservar sin repetir | 981 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 23",
+      "_origin": "semantic",
+      "content": "| Seguimiento ya registrado; conservar sin repetir | 981 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_24",
+      "label": "Línea 24 · | Sin un único flujo con plantilla Meta aprobada | 930 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 24",
+      "_origin": "semantic",
+      "content": "| Sin un único flujo con plantilla Meta aprobada | 930 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_25",
+      "label": "Línea 25 · | Varios intereses; revisar programa | 432 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic",
+      "content": "| Varios intereses; revisar programa | 432 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_26",
+      "label": "Línea 26 · | Destinatario en otra ficha; revisar identidad | 327 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 26",
+      "_origin": "semantic",
+      "content": "| Destinatario en otra ficha; revisar identidad | 327 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_27",
+      "label": "Línea 27 · | Nos corresponde responder primero | 171 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic",
+      "content": "| Nos corresponde responder primero | 171 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_28",
+      "label": "Línea 28 · | Falta recibo verificable del último envío | 59 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 28",
+      "_origin": "semantic",
+      "content": "| Falta recibo verificable del último envío | 59 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_29",
+      "label": "Línea 29 · | Avance necesita seguimiento específico | 11 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic",
+      "content": "| Avance necesita seguimiento específico | 11 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_30",
+      "label": "Línea 30 · | Persona ya respondió | 7 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 30",
+      "_origin": "semantic",
+      "content": "| Persona ya respondió | 7 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_31",
+      "label": "Línea 31 · | Excluido de seguimiento comercial | 4 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 31",
+      "_origin": "semantic",
+      "content": "| Excluido de seguimiento comercial | 4 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_32",
+      "label": "Línea 32 · | Revisión individual; motivo genérico en la interfaz | 8 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 32",
+      "_origin": "semantic",
+      "content": "| Revisión individual; motivo genérico en la interfaz | 8 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_33",
+      "label": "Línea 33 · | Conversación vinculada con asesor o cerrada | 8 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 33",
+      "_origin": "semantic",
+      "content": "| Conversación vinculada con asesor o cerrada | 8 |"
+    },
+    {
+      "id": "dec21_assignment_0_line_35",
+      "label": "Línea 35 · Los 930 sin un único flujo aprobado no se describen como 930 sin consentimiento o 930 sin ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 35",
+      "_origin": "semantic",
+      "content": "Los 930 sin un único flujo aprobado no se describen como 930 sin consentimiento o 930 sin programa: la interfaz expone ese motivo agregado, no el rechazo individual de cada alternativa. Los 327 conflictos de identidad tampoco son duplicados fusionados. Las 981 rutas con recorrido previo lo conservan; no se reabren automáticamente. Los 171 donde corresponde responder primero necesitan atención, no un recordatorio comercial. Los 432 intereses múltiples conservan su revisión de programa. Humano, bajas, matrículas, pagos y otros avances protegidos siguen excluidos aunque la ficha tenga la etapa general Seguimiento."
+    },
+    {
+      "id": "dec21_assignment_0_line_37",
+      "label": "Línea 37 · La etapa CRM Seguimiento, una inscripción al flujo, la preparación de un mensaje, la acept",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 37",
+      "_origin": "semantic",
+      "content": "La etapa CRM Seguimiento, una inscripción al flujo, la preparación de un mensaje, la aceptación de Meta, la entrega, la lectura y una respuesta son hechos distintos. Al consultar el porcentaje se informó primero el 91% (2550/2801) y luego el 96% (2738/2839) del registro de los aptos detectados en esos cortes, NO del universo completo o de las entregas. El resultado final es 100% de revisión y registro de este alcance. No se obtuvo un informe de recibos por cohorte para los 2.886; no inferirlo de métricas históricas."
+    },
+    {
+      "id": "dec21_assignment_0_line_39",
+      "label": "Línea 39 · Se comprobó nativamente el flujo CBN 311 · Campañas sin respuesta · Otros programas y PREI",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 39",
+      "_origin": "semantic",
+      "content": "Se comprobó nativamente el flujo CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60 h · 07 Dic 2026, v4: acumulado de TODAS las versiones 130 ejecuciones, 93 intentos, 93 aceptados, 91 entregados, 15 leídos, 6 respuestas atribuibles, 2 fallidos y 0 inciertos. Estas cifras no son el lote nuevo. Un detalle de hoy acredita inscripción 10:05:30, preparación 10:28:22, paso completado 11:30:11 y seguimiento completado 11:31:22 Bogotá. Confirma procesamiento antes del cierre de la tarea, sin afirmar una entrega individual que el detalle no muestra. No se reactivó ni reintentó ese flujo al consultar sus resultados."
+    },
+    {
+      "id": "dec21_assignment_0_line_41",
+      "label": "Línea 41 · Se conservaron los cinco flujos y cinco activadores corregidos el 20 Dic, la vigencia 30 D",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 41",
+      "_origin": "semantic",
+      "content": "Se conservaron los cinco flujos y cinco activadores corregidos el 20 Dic, la vigencia 30 Dic 23:59 Bogotá, los mensajes de 8/36/cierre 60 horas y las variables de beca 17→30 ya verificadas. La copia alternativa general Meta v2 permanece pausada; el general original v4 ya usa Meta en 8 horas. No crear otra copia ni provocar ambigüedad. Se mantiene el remitente CBN 311 para las rutas aptas, también cuando la salida original provino del 0202 o 4060. Sin subir el máximo 500 ejecuciones activas, 3000 mensajes/24 h, 30 segundos entre mensajes o silencio 21–08."
+    },
+    {
+      "id": "dec21_assignment_0_line_43",
+      "label": "Línea 43 · Corrección 77b5e3ed4: el registro puede persistir un bloque revisado mientras el censo est",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 43",
+      "_origin": "semantic",
+      "content": "Corrección 77b5e3ed4: el registro puede persistir un bloque revisado mientras el censo está pausado, conservando confirmación, evidencia, firma y lista de procesadas. Pruebas cubren pausa/registro/continuación y dos bloques que no vuelven a enviar la primera selección."
+    },
+    {
+      "id": "dec21_assignment_0_line_45",
+      "label": "Línea 45 · Corrección b6248ad68: un 503 de descubrimiento no impide intentar las etapas independiente",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 45",
+      "_origin": "semantic",
+      "content": "Corrección b6248ad68: un 503 de descubrimiento no impide intentar las etapas independientes de recuperación, asignación y mantenimiento; cada una conserva su transacción y guardas. El estado nativo informa capacidad real sin elevar el máximo 500. Corrección 909443f69: un 503 de preparación anterior a once tampoco impide esa oportunidad de trabajo independiente; 403 y errores inesperados siguen propagándose. No se alteró el dispatcher para repetir efectos del proveedor."
+    },
+    {
+      "id": "dec21_assignment_0_line_47",
+      "label": "Línea 47 · La causa concreta que mantenía los primeros 327 registros sin avanzar era SAVE TRANSACTION",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 47",
+      "_origin": "semantic",
+      "content": "La causa concreta que mantenía los primeros 327 registros sin avanzar era SAVE TRANSACTION followup_assignment_item: el adaptador PostgreSQL no tenía ese nombre en su lista cerrada y rechazaba la instrucción con unported_statement antes de la habilitación. Corrección 8ebc800dd añade sólo ese callsite conocido a la traducción de SAVEPOINT/ROLLBACK TO SAVEPOINT. No elimina el rollback ni permite SQL arbitrario. Las pruebas del worker ahora pasan toda sentencia directa por el traductor y el parser PostgreSQL en los ocho desenlaces; una prueba con savepoints reales SQLite verifica que el rechazo de inscripción elimina el grant pero permite guardar el resultado retenido. El rechazo de nombres desconocidos continúa activo. Tras el despliegue la MISMA cola avanzó hasta 297 asignaciones en el corte; no se registraron nuevamente los 327 iniciales."
+    },
+    {
+      "id": "dec21_assignment_0_line_49",
+      "label": "Línea 49 · Las correcciones se publicaron con push normal a codex/preinscritos-segmentacion y deploy/",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 49",
+      "_origin": "semantic",
+      "content": "Las correcciones se publicaron con push normal a codex/preinscritos-segmentacion y deploy/coolify-rinovaplus; main y trabajo ajeno preservados. Backend final 8ebc800ddd7871ae15c4348babd3ea808b49aa3a, despliegue wxnstdj3zekbmzcdrynywkkf healthy y Rolling update completed. Frontend xehnxfsg13plljdpvkg021jc healthy y Rolling update completed; no hay cambio funcional frontend posterior que requiera otro despliegue.473 pruebas backend focales y 7 pruebas de asignación frontend correctas; TypeScript, ESLint focal, RuffF/E 9 y build workspace 202 módulos correctos. La suite global no fue ejecutada. El informe del Excel y su grafo se guardaron en c92a2a826 sólo en trabajo, sin redesplegar por documentación."
+    },
+    {
+      "id": "dec21_assignment_0_line_51",
+      "label": "Línea 51 · Evidencia nominal y checkpoints únicamente en.local/followup-rescue-20261221 y.local/preic",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 51",
+      "_origin": "semantic",
+      "content": "Evidencia nominal y checkpoints únicamente en.local/followup-rescue-20261221 y.local/preicfes-20261220-excel 11. Estos documentos y su grafo son agregados offline separados de la memoria CRM. No contienen teléfonos, nombres de destinatarios o secretos. Sin DDL, expedientes académicos, documentos legales, pagos/volantes SIIE, precios globales, modelos, límites, servicios o pilotos. La tarea operativa de revisión/registro está completa; la cola de revalidación y los envíos continúan automáticamente. Consultar el MISMO cohorte para ver progreso; no repetir altas, grants, preparación, activaciones, registro o reintentos para acelerar el contador."
     }
   ],
   "edges": [
@@ -149679,6 +149996,369 @@
       "confidence_score": 1,
       "source_file": "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
       "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 3",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_5",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 5",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_11",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 11",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_14",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 14",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_16",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 16",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_19",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 19",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_21",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 21",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_22",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 22",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_23",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 23",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_24",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 24",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_25",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 25",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_26",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 26",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_27",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 27",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_28",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 28",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_29",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 29",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_30",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 30",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_31",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 31",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_32",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 32",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_33",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 33",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_35",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 35",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_37",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 37",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_39",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 39",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 41",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_43",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 43",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_45",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 45",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_47",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 47",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_49",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 49",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec21_assignment_0",
+      "target": "dec21_assignment_0_line_51",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md",
+      "source_location": "Línea 51",
       "weight": 1,
       "_origin": "semantic"
     },

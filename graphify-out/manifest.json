@@ -2043,5 +2043,15 @@
     "mtime": 1797865227.5048258,
     "ast_hash": "cf32fb6c970f1a7fd7f2721fd5c25ffb",
     "semantic_hash": "cf32fb6c970f1a7fd7f2721fd5c25ffb"
+  },
+  "artifacts/live/followup-rescue-assignment-20261221.json": {
+    "mtime": 1797871660.1202211,
+    "ast_hash": "2628cf280f3cb0056f1baea6a861482c",
+    "semantic_hash": "2628cf280f3cb0056f1baea6a861482c"
+  },
+  "docs/adaptation/FOLLOWUP_RESCUE_ASSIGNMENT_20261221.md": {
+    "mtime": 1797871807.3722315,
+    "ast_hash": "6534c38c66dbed34b8940014be9d1b8a",
+    "semantic_hash": "6534c38c66dbed34b8940014be9d1b8a"
   }
 }

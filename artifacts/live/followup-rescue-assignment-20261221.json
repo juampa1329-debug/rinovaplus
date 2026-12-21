@@ -1,0 +1,157 @@
+{
+  "documented_at_utc": "2026-12-21T16:45:15Z",
+  "observation": "Sequential native UI observations; not an atomic census or a provider delivery report.",
+  "cohort": "dfa67233-e5ee-46d2-ae73-19aa43af9a92",
+  "sender": "WhatsApp · CBN 311",
+  "expiry_input_bogota": "2026-12-30T23:59",
+  "review": {
+    "complete": true,
+    "routes_scanned": 5825,
+    "unique_eligible_contacts": 2886,
+    "held_routes": 2938,
+    "additional_route_already_represented_by_same_canonical_contact": 1,
+    "held_reasons_ui": [
+      {
+        "reason": "Seguimiento ya registrado; conservar sin repetir",
+        "count": 981
+      },
+      {
+        "reason": "Sin un único flujo con plantilla Meta aprobada",
+        "count": 930
+      },
+      {
+        "reason": "Varios intereses; revisar programa",
+        "count": 432
+      },
+      {
+        "reason": "Destinatario en otra ficha; revisar identidad",
+        "count": 327
+      },
+      {
+        "reason": "Nos corresponde responder primero",
+        "count": 171
+      },
+      {
+        "reason": "Falta recibo verificable del último envío",
+        "count": 59
+      },
+      {
+        "reason": "Avance necesita seguimiento específico",
+        "count": 11
+      },
+      {
+        "reason": "Persona ya respondió",
+        "count": 7
+      },
+      {
+        "reason": "Excluido de seguimiento comercial",
+        "count": 4
+      },
+      {
+        "reason": "Revisión individual; motivo genérico en la interfaz",
+        "count": 8
+      },
+      {
+        "reason": "Conversación vinculada con asesor o cerrada",
+        "count": 8
+      }
+    ]
+  },
+  "registration": {
+    "complete": true,
+    "evaluated_eligible_contacts": 2886,
+    "registered": 2886,
+    "duplicates": 0,
+    "held_during_registration_or_revalidation_at_cut": 0,
+    "blocks": [
+      53,
+      274,
+      130,
+      220,
+      385,
+      357,
+      331,
+      392,
+      408,
+      289,
+      47
+    ]
+  },
+  "server_queue_cut": {
+    "registered": 2886,
+    "enrolled": 297,
+    "pending_revalidation": 2589,
+    "current_open_phases": {
+      "8h": 22,
+      "36h": 5,
+      "60h": 226
+    },
+    "next_due_at_bogota": {
+      "8h": "2026-12-21T10:31:34-05:00",
+      "36h": "2026-12-21T10:43:28-05:00",
+      "60h": "2026-12-21T10:31:11-05:00"
+    },
+    "due_date_is_not_a_delivery_promise": true,
+    "enrolled_does_not_mean_sent_or_delivered": true,
+    "provider_metrics_for_this_cohort_not_measured": true
+  },
+  "preserved_limits": {
+    "maximum_active_executions": 500,
+    "outbound_maximum_per_24h": 3000,
+    "seconds_between_messages": 30,
+    "quiet_hours_bogota": "21:00–08:00"
+  },
+  "independent_flow_observation": {
+    "flow": "CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026",
+    "version": 4,
+    "scope": "ALL VERSIONS; NOT the reviewed-assignment cohort",
+    "executions": 130,
+    "attempts": 93,
+    "accepted": 93,
+    "delivered": 91,
+    "read": 15,
+    "attributable_responses": 6,
+    "failed": 2,
+    "uncertain": 0,
+    "verified_today_execution_bogota": {
+      "enrolled": "2026-12-21T10:05:30-05:00",
+      "message_prepared": "2026-12-21T10:28:22-05:00",
+      "step_completed": "2026-12-21T11:30:11-05:00",
+      "followup_completed": "2026-12-21T11:31:22-05:00"
+    }
+  },
+  "fix_commits": [
+    "77b5e3ed4",
+    "b6248ad68",
+    "909443f69",
+    "8ebc800dd"
+  ],
+  "backend_deployment": {
+    "id": "wxnstdj3zekbmzcdrynywkkf",
+    "commit": "8ebc800ddd7871ae15c4348babd3ea808b49aa3a",
+    "healthy": true,
+    "rolling_update_completed": true
+  },
+  "frontend_deployment": {
+    "id": "xehnxfsg13plljdpvkg021jc",
+    "healthy": true,
+    "rolling_update_completed": true
+  },
+  "verification": {
+    "backend_focused_tests_passed": 473,
+    "frontend_assignment_tests_passed": 7,
+    "typescript_eslint_workspace_build_passed": true,
+    "workspace_build_modules": 202,
+    "ruff_f_e9_passed": true,
+    "global_test_suite_not_run": true
+  },
+  "completed_previous_actions_not_repeated": {
+    "classification_unique_profiles": 1417,
+    "classification_changes": 1418,
+    "sender_route_rows_previously_processed": 1015,
+    "sender_route_rows_not_asserted_as_created": true,
+    "prior_recoveries_resumed": 33
+  },
+  "no_manual_provider_retries": true,
+  "no_ddl_academic_financial_siie_price_or_model_changes": true
+}
