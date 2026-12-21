@@ -5,10 +5,24 @@ import re
 import threading
 from contextlib import asynccontextmanager
 
+from fastapi import HTTPException
+
 from app.institutional.channel_events import EventWorker
 from app.institutional.channel_outbox import Dispatcher
 
 logger = logging.getLogger(__name__)
+
+
+def run_flow_once(worker):
+    try:
+        worker.refresh()
+    except HTTPException as error:
+        if error.status_code != 503:
+            raise
+        # A rolled-back preparation cannot prevent separately guarded dispatch,
+        # recovery and reviewed assignments from getting their own attempt.
+        logger.warning("campaign_preparation_retry_required")
+    return worker.once()
 
 
 class Workers:
@@ -215,8 +229,7 @@ class Workers:
                             nonlocal flow_worker
                             if flow_worker is None:
                                 flow_worker = FlowWorker(self.settings)
-                            flow_worker.refresh()
-                            flow_worker.once()
+                            run_flow_once(flow_worker)
 
                         self.pulse.observe("campaigns", run_flow)
                     except Exception:

@@ -178,6 +178,67 @@ it("continues the identical operation after an uncertain response", async () => 
   expect(mock.call.mock.calls[2][2]).toEqual(pending);
 });
 
+it("never includes already processed sources when registering a later block", async () => {
+  let finishPage: (value: unknown) => void = () => undefined;
+  mock.call
+    .mockResolvedValueOnce({ ...page, next_cursor: "second" })
+    .mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finishPage = resolve;
+        }),
+    );
+  open();
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await waitFor(() => expect(mock.call).toHaveBeenCalledTimes(2));
+  fireEvent.click(screen.getByText("Pausar después del lote actual"));
+  finishPage({ ...page, items: [], next_cursor: "third" });
+  await waitFor(() =>
+    expect(
+      screen.getByText("Continuar revisión de asignaciones"),
+    ).toBeEnabled(),
+  );
+  mock.call
+    .mockResolvedValueOnce({ registered: 1, held: {}, duplicates: 0 })
+    .mockResolvedValueOnce(status);
+  fireEvent.click(
+    screen.getByLabelText(/Renovar sólo las fichas aptas revisadas/),
+  );
+  fireEvent.click(screen.getByText("Registrar asignaciones revisadas"));
+  await screen.findByText(/Registradas: 1 · En cola de revalidación: 1/);
+  const other = {
+    ...item,
+    contact_id: "other-contact",
+    source_identity: "other-source",
+  };
+  mock.call.mockResolvedValueOnce({
+    ...page,
+    items: [item, other],
+    scanned: 2,
+  });
+  fireEvent.click(screen.getByText("Continuar revisión de asignaciones"));
+  await screen.findByText(/Fichas aptas: 2/);
+  mock.call
+    .mockResolvedValueOnce({ registered: 1, held: {}, duplicates: 0 })
+    .mockResolvedValueOnce({ ...status, registered: 2 });
+  fireEvent.click(screen.getByText("Registrar asignaciones revisadas"));
+  await screen.findByText(/Registradas: 2/);
+  const batches = mock.call.mock.calls.filter((x) =>
+    x[0].endsWith("/register"),
+  );
+  expect(batches).toHaveLength(2);
+  expect(
+    batches[0][2].items.map(
+      (x: { source_identity: string }) => x.source_identity,
+    ),
+  ).toEqual(["source"]);
+  expect(
+    batches[1][2].items.map(
+      (x: { source_identity: string }) => x.source_identity,
+    ),
+  ).toEqual(["other-source"]);
+});
+
 it("deduplicates the same CRM person across source routes before registration", async () => {
   mock.call.mockResolvedValueOnce({
     ...page,
