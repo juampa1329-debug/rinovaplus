@@ -32,8 +32,14 @@ def expiry(value):
     return result
 
 
+def immutable(value):
+    # Only the server advances the clock. Scope and all approved message
+    # definitions remain inside the proof when a pending milestone advances.
+    return {k: v for k, v in value.items() if k not in {"step", "due_at", "message"}}
+
+
 def proof(s, value):
-    return db.bound_hash(s, value, PURPOSE).hex()
+    return db.bound_hash(s, immutable(value), PURPOSE).hex()
 
 
 def flows(c, s, target):
@@ -47,6 +53,7 @@ def flows(c, s, target):
         doc = json.loads(row["Document"])
         if (doc.get("followup_only") and doc.get("channel") == "whatsapp"
                 and doc.get("integration_id") == target and doc.get("exit_on_response")
+                and not doc.get("ab_test", {}).get("enabled")
                 and not doc.get("description", "").startswith("siie-applicant-intake-v1:")):
             try:
                 authority(c, s, row)
@@ -194,13 +201,32 @@ def plan(c, s, target, expires, identity, available):
             if template["ProviderStatus"] != "APPROVED" or template["Paused"] or template["Origin"] != "provider":
                 continue
             _, message = meta.parameters(template, selected, p, record["Name"])
-            choices.append((record, p, grant, index, origin["ObservedAt"], message))
+            choices.append((record, p, grant, index, origin["ObservedAt"], message,
+                            bool(steps and steps[0].get("crm_template_id"))))
         except HTTPException as exc:
             if exc.status_code >= 500:
                 raise
+    # Prefer the original hybrid journey when its due step is already Meta.
+    # A manual all-Meta alternative only fills a step that cannot use CRM text.
+    hybrid = [choice for choice in choices if choice[-1]]
+    if hybrid:
+        choices = hybrid
     if len(choices) != 1:
         raise HTTPException(409, "followup_assignment_unique_approved_flow_required")
-    record, p, grant, index, observed_at, message = choices[0]
+    record, p, grant, index, observed_at, message, _ = choices[0]
+    doc = json.loads(record["Document"])
+    descriptors = {}
+    for number, step in enumerate(doc["steps"]):
+        if step.get("kind") != "send" or not step.get("meta_template_id") or step.get("crm_template_id"):
+            continue
+        selected = campaigns.send_document(doc, step, "A", person=p)
+        template = meta.latest(c, s, selected["template_id"])
+        if template["ProviderStatus"] != "APPROVED" or template["Paused"] or template["Origin"] != "provider":
+            raise HTTPException(409, "followup_assignment_approved_sequence_required")
+        parameters, text = meta.parameters(template, selected, p, record["Name"])
+        descriptors[str(number)] = dict(template_id=selected["template_id"], version=selected["template_version"],
+                                        definition=meta.fingerprint(json.loads(template["Definition"])),
+                                        parameters=parameters, message=text)
     frozen = dict(source_identity=identity, target=target, expires=db.utc(expires),
                   canonical_contact=contact, identity_id=db.uid(str(p["IdentityId"])),
                   source_queue=queue, outgoing_id=db.uid(str(outgoing["MessageId"])),
@@ -209,6 +235,7 @@ def plan(c, s, target, expires, identity, available):
                   revision=record["Revision"], epoch=record["Epoch"], context=campaigns.snapshot(p),
                   grant_id=db.uid(str(grant["ConsentId"])) if grant else None,
                   grant_version=grant["VersionNo"] if grant else 0, step=index,
+                  observed_at=db.utc(observed_at), step_messages=descriptors,
                   due_at=observed_at.isoformat(), message=message)
     # Entry-phase due_at is "now" for an overdue step. Store the immutable
     # original threshold so signatures remain stable while the review runs.
@@ -303,14 +330,15 @@ def process_one(s):
             return False
         document = json.loads(queued["Document"])
         frozen = document["items"][document["index"]]
-        outcome, reason = "held", None
+        outcome, reason, enrollment_id = "held", None, None
         c.execute("SAVE TRANSACTION followup_assignment_item")
         try:
             actor = authority(c, s, document["approval"])
             if not {"crm.write", "inbox.write", "campaigns.manage"}.issubset(json.loads(actor["Actions"])):
                 raise HTTPException(403, "followup_assignment_authority_revoked")
-            current, _, _ = plan(c, s, frozen["target"], expiry(frozen["expires"]), frozen["source_identity"], flows(c, s, frozen["target"]))
-            if current != frozen:
+            available = [(r, d) for r, d in flows(c, s, frozen["target"]) if db.uid(str(r["RecordId"])) == frozen["flow"]]
+            current, _, _ = plan(c, s, frozen["target"], expiry(frozen["expires"]), frozen["source_identity"], available)
+            if immutable(current) != immutable(frozen) or current["step"] < frozen["step"]:
                 raise HTTPException(409, "followup_assignment_preview_changed")
             consent_id = str(uuid4())
             c.execute("INSERT crm_broadcast7.Consent(InstitutionId,ConsentId,IntegrationId,IdentityId,VersionNo,State,"
@@ -323,12 +351,13 @@ def process_one(s):
             if not result.get("enrolled") or result.get("duplicate"):
                 raise HTTPException(409, result.get("reason", "followup_assignment_existing_journey"))
             outcome = "enrolled"
+            enrollment_id = result["id"]
         except HTTPException as exc:
             c.execute("ROLLBACK TRANSACTION followup_assignment_item")
             if exc.status_code >= 500:
                 raise
             reason = str(exc.detail)
-        document["outcomes"].append(dict(outcome=outcome, reason=reason))
+        document["outcomes"].append(dict(outcome=outcome, reason=reason, enrollment_id=enrollment_id))
         document["index"] += 1
         if document["index"] == len(document["items"]):
             document["state"] = "complete"
@@ -381,6 +410,7 @@ def install(app, s):
                                "AND Section LIKE 'fa-%' AND JSON_VALUE(Document,'$.target')=? "
                                "AND JSON_VALUE(Document,'$.cohort')=?", db.institution(s), db.uid(target), db.uid(cohort))
             registered = pending = enrolled = duplicates = 0
+            enrollment_ids = []
             held = {}
             for row in documents:
                 d = json.loads(row["Document"])
@@ -391,6 +421,25 @@ def install(app, s):
                     held[reason] = held.get(reason, 0) + count
                 for item in d["outcomes"]:
                     enrolled += item["outcome"] == "enrolled"
+                    if item.get("enrollment_id"):
+                        enrollment_ids.append(db.uid(item["enrollment_id"]))
                     if item["reason"]:
                         held[item["reason"]] = held.get(item["reason"], 0) + 1
-            return dict(registered=registered, pending=pending, enrolled=enrolled, duplicates=duplicates, held=held, read_only=True)
+            if len(enrollment_ids) > 5000:
+                raise HTTPException(413, "followup_assignment_report_scope_limit")
+            phases, states, dates = {}, {}, {}
+            runs = db.rows(c, "SELECT EnrollmentId,State,StepIndex,DueAt FROM crm_campaign8.Enrollment WHERE InstitutionId=? "
+                           "AND EnrollmentId IN(SELECT CONVERT(uniqueidentifier,value) FROM OPENJSON(?))",
+                           db.institution(s), json.dumps(enrollment_ids)) if enrollment_ids else []
+            for run in runs:
+                state = run["State"]
+                states[state] = states.get(state, 0) + 1
+                if state not in {"waiting", "queued", "paused", "uncertain"}:
+                    continue
+                phase = "8h" if run["StepIndex"] == 0 else "36h" if run["StepIndex"] <= 2 else "60h"
+                phases[phase] = phases.get(phase, 0) + 1
+                if state in {"waiting", "queued"}:
+                    due = db.utc(run["DueAt"])
+                    dates[phase] = min(dates.get(phase, due), due)
+            return dict(registered=registered, pending=pending, enrolled=enrolled, duplicates=duplicates,
+                        held=held, phases=phases, next_due_at=dates, execution_states=states, read_only=True)

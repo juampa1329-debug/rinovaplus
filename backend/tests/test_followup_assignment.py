@@ -59,7 +59,7 @@ def case(monkeypatch):
     monkeypatch.setattr(campaigns,"reasons",lambda *_:["marketing_consent_required"])
     monkeypatch.setattr(campaigns,"snapshot",lambda p:dict(stage=p["Stage"],canonical_contact=p["CanonicalContactId"]))
     monkeypatch.setattr(campaigns,"send_document",lambda *a,**kw:dict(template_id=template,template_version=1))
-    monkeypatch.setattr(meta,"latest",lambda *_:dict(ProviderStatus="APPROVED",Paused=False,Origin="provider"))
+    monkeypatch.setattr(meta,"latest",lambda *_:dict(ProviderStatus="APPROVED",Paused=False,Origin="provider",Definition="[]"))
     monkeypatch.setattr(meta,"parameters",lambda *_:([],"Cierre revisado de prueba."))
     expires = moment+timedelta(days=10)
     available = [(record,doc)]
@@ -144,7 +144,7 @@ def test_registration_queues_only_signed_reviews_and_replays_same_operation(case
     assert f.register(None,body)==result and cursor.execute.call_count==calls
 
 
-@pytest.mark.parametrize("outcome",["enrolled","changed","revoked","rejected","busy","capacity"])
+@pytest.mark.parametrize("outcome",["enrolled","forward_phase","rewind_phase","changed","revoked","rejected","busy","capacity"])
 def test_worker_rechecks_before_grant_and_rolls_back_grant_on_rejected_enrollment(case,monkeypatch,outcome):
     frozen,_,_=f.plan(None,None,case.target,case.expires,case.identity,case.available)
     document=dict(items=[frozen],index=0,state="pending",cohort=str(uuid4()),target=case.target,evidence="Synthetic owner review",outcomes=[],held={},approval={})
@@ -153,21 +153,26 @@ def test_worker_rechecks_before_grant_and_rolls_back_grant_on_rejected_enrollmen
     monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
     monkeypatch.setattr(f.db,"one",lambda *_:queued)
     monkeypatch.setattr(f,"flows",lambda *_:case.available)
-    monkeypatch.setattr(f,"plan",lambda *_:(dict(frozen,message="changed") if outcome=="changed" else frozen,"Example","Flow"))
+    current = dict(frozen)
+    if outcome=="changed":current["step_messages"]={"4":{"message":"changed"}}
+    if outcome=="forward_phase":frozen["step"]=0;current["step"]=4
+    if outcome=="rewind_phase":current["step"]=0
+    queued["Document"]=json.dumps(document)
+    monkeypatch.setattr(f,"plan",lambda *_:(current,"Example","Flow"))
     if outcome=="busy":monkeypatch.setattr(f,"plan",Mock(side_effect=HTTPException(503,"busy")))
     actions=["crm.write","inbox.write","campaigns.manage"] if outcome!="revoked" else []
     monkeypatch.setattr(broadcasts,"authority",lambda *_:dict(Actions=json.dumps(actions),UserId="owner"))
     monkeypatch.setattr(campaigns,"enabled",lambda *_:True)
     monkeypatch.setattr(campaigns,"get",lambda *_:case.record)
-    enroll=Mock(return_value=dict(enrolled=outcome!="rejected",reason="no_contact"))
+    enroll=Mock(return_value=dict(enrolled=outcome!="rejected",reason="no_contact",id=str(uuid4())))
     monkeypatch.setattr(campaign_runtime,"enroll",enroll)
     if outcome=="busy":
         with pytest.raises(HTTPException):f.process_one(None)
     else:assert f.process_one(None) is (outcome!="capacity")
     writes=[call.args[0] for call in cursor.execute.call_args_list]
     granted=any(sql.startswith("INSERT crm_broadcast7.Consent") for sql in writes)
-    assert granted is (outcome in {"enrolled","rejected"})
-    if outcome in {"changed","revoked","rejected","busy"}:assert "ROLLBACK TRANSACTION followup_assignment_item" in writes
+    assert granted is (outcome in {"enrolled","forward_phase","rejected"})
+    if outcome in {"changed","rewind_phase","revoked","rejected","busy"}:assert "ROLLBACK TRANSACTION followup_assignment_item" in writes
     if outcome=="enrolled":assert enroll.call_args.kwargs["source_queue_id"]==case.queue
     if outcome in {"capacity","busy"}:assert not any(sql.startswith("UPDATE crm_access.Setting") for sql in writes)
 
@@ -194,3 +199,26 @@ def test_preview_is_keyset_paged_read_only_and_sql_portable(case,monkeypatch):
 @pytest.mark.parametrize("days",[-1,0,15])
 def test_expiry_is_current_and_bounded(case,days):
     with pytest.raises(HTTPException):f.expiry(f.db.utc(case.moment+timedelta(days=days)))
+
+
+def test_signature_scope_keeps_all_messages_and_source_when_clock_advances(case,monkeypatch):
+    case.outgoing["CreatedAt"] = case.moment-timedelta(hours=35)
+    before,_,_=f.plan(None,None,case.target,case.expires,case.identity,case.available)
+    monkeypatch.setattr(campaign_inactivity,"now",lambda:case.moment+timedelta(hours=2))
+    after,_,_=f.plan(None,None,case.target,case.expires,case.identity,case.available)
+    assert before["step"]==0 and after["step"]==2
+    assert f.immutable(before)==f.immutable(after)
+    assert set(before["step_messages"])=={"0","2","4"}
+    assert f.immutable(before)!=f.immutable(dict(after, canonical_contact=str(uuid4())))
+    assert f.immutable(before)!=f.immutable(dict(after,step_messages={"2":{"message":"different"}}))
+
+
+def test_hybrid_flow_is_preferred_for_later_meta_steps_over_manual_alternative(case):
+    case.doc["steps"][0]["crm_template_id"] = str(uuid4())
+    case.doc["steps"][0]["meta_template_id"] = None
+    case.record["Document"] = json.dumps(case.doc)
+    fallback = json.loads(json.dumps(case.doc))
+    fallback["steps"][0].update(crm_template_id=None,meta_template_id=case.template)
+    other={**case.record,"RecordId":str(uuid4()),"Document":json.dumps(fallback)}
+    value,_,_=f.plan(None,None,case.target,case.expires,case.identity,[(case.record,case.doc),(other,fallback)])
+    assert value["flow"] == case.flow

@@ -37,10 +37,13 @@ type Result = {
   duplicates: number;
   held: Record<string, number>;
   read_only: boolean;
+  phases?: Record<string, number>;
+  next_due_at?: Record<string, string>;
 };
 
 const reasons: Record<string, string> = {
-  followup_assignment_identity_review: "El mismo destinatario aparece en otra ficha; revisar identidad sin duplicar",
+  followup_assignment_identity_review:
+    "El mismo destinatario aparece en otra ficha; revisar identidad sin duplicar",
   followup_assignment_existing_journey:
     "Ya tiene un seguimiento registrado; conservarlo sin repetir",
   followup_assignment_unique_approved_flow_required:
@@ -377,6 +380,23 @@ function AssignmentReview() {
             Asignado no significa enviado ni entregado. Consulta las ejecuciones
             y recibos en Campañas.
           </p>
+          {Object.entries(result.phases || {}).map(([phase, count]) => (
+            <p key={phase}>
+              {phase === "60h"
+                ? "Cierre de 60 horas"
+                : `Seguimiento de ${phase}`}
+              : {count}
+              {result.next_due_at?.[phase]
+                ? ` · próxima fecha registrada ${date(result.next_due_at[phase])}`
+                : ""}
+            </p>
+          ))}
+          {!!Object.keys(result.next_due_at || {}).length && (
+            <p>
+              Una fecha vencida indica cola pendiente, sujeta a la cadencia y al
+              horario permitido.
+            </p>
+          )}
           {Object.entries(result.held).map(([reason, count]) => (
             <p key={reason}>
               {label(reason)}: {count}
