@@ -1,3 +1,13 @@
+<!-- FOLLOWUP_RESCUE_20261220_CURRENT_BEGIN -->
+## 20Dic2026: vigencias hasta30Dic, clasificación y rescate
+
+Orden owner corregir vigencias y encasillar por último mensaje. Cinco flujos/cinco activadores versionados/preflight/activos,30Dic23:59Bogotá;8body4 de beca17→30. 8/36/cierre60h,quiet21–08,cadencia3000-30 y exclusiones intactos. Asignación nueva PENDIENTE por reinicio de navegador: corte2364revisadas1131aptas1233held; fresh status mismo cohorte dfa67233-e5ee-46d2-ae73-19aa43af9a92=0registered0enrolled0pending. No son1131envíos ni asignaciones. Revisión y firmas parciales perdidas; faltan rereviewreadonly+register. Clasificación614páginas1417fichas1418cambios TERMINADA;33recuperaciones reanudadas;1015filas rutas procesadas en UIantigua NOafirmar1015creadas. No repetir estas escrituras. Resultados exactos en FOLLOWUP_RESCUE_30DIC_20261220.md y artifacts/live/followup-rescue-30dic-20261220.json. Consultar ambos antes de repetir cualquier operación.
+
+Fix consulta global timeout8s: commercial_followup pagina12identidades y acota contacto antes de mensajes; preserve90d/todoscanales/etapas,firmas/replay y guardas. followup_recovery recupera documento fuente inmutable al cambiar versión mismaficha de flujo; destino actual revalidado.445 focalesbackend+75frontend/TS/ESLint/Ruff/buildworkspace202 pasan. Merge producción c525d9e preservado;4f34b964c+9afdaea53+768ab8698+7105d231b+1c292f4a7+9292d7290+7a59bd2c1 pushnormal trabajo+deploy/mainintacta. Coolifyxsdqt4ouvmlxa3e1zqma9eta healthy/Rollingcomplete. SinDDL/preciosglobales/SIIEfinancialacademic/modeloslímitesserviciospilotos.
+
+No reiniciar secuencias cerradas ni incluir bajas,HUMANO,avances,pagos/SIIE,dudosos. Respuesta pendiente primeroatención. Registro/reanudado NOenviado/entregado. NativeApply503 continuar MISMA operación pendiente,no nueva. Auth sólo booleansfilled/email sinsecretos. Privados sólo.local/followup-rescue-20261220. No repetir altas/grants/versions/activaciones/registros/retries. Docs/grafo offline separadosCRM;no redeploy por docs. AGENTSbytes previos preservados.
+<!-- FOLLOWUP_RESCUE_20261220_CURRENT_END -->
+
 <!-- WP_PREICFES_20261218_CURRENT_BEGIN -->
 ## 18Dic2026: Excel10 cuatro entregados; WP3 71 altas y14campañas activadas
 

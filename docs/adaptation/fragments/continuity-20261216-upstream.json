@@ -1,23 +1,6 @@
 {
   "nodes": [
     {
-      "id": "docs_adaptation_siie_commercial_chat_test_document",
-      "label": "Piloto de volantes comerciales porchat — documentación concurrente",
-      "file_type": "document",
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Documento completo",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "_origin": "semantic",
-      "evidence_context": "Documento sinfecha incorporado por merge concurrente;no prueba de acciones ejecutadas por la preparación PRE-ICFES16Dic.",
-      "content": "# Piloto de volantes comerciales por chat\r\n\r\nUna ruta permite probar Inglés y los demás programas del flujo comercial en el mismo Inbox. El piloto usa inscripciones ficticias existentes. Si se prueban dos programas con el mismo documento, SIIE devuelve los planes por inscripción y la persona elige un código de plan para cada una. Cada inscripción tiene su propia orden y PDF.\r\n\r\n## Configuración en el backend\r\n\r\nEn Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de SIIE Test. La ruta usa `https://siieplus.online/SIIEWebPlusTest/` y el contrato comercial de catálogos, consulta por documento, planes, asignación, emisión y descarga. La base general `SIIE_BASE_URL` sigue apuntando a Producción. La automatización comercial debe estar habilitada.\r\n\r\nConfigura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada.\r\n\r\n```json\r\n{\r\n  \"<conversation-uuid>\": {\r\n    \"integration\": \"<integration-uuid>\",\r\n    \"identity\": \"<identity-uuid>\",\r\n    \"expires_at\": \"<fecha-y-hora-ISO-8601-UTC>\",\r\n    \"registration_ids\": [101, 102],\r\n    \"document_sha256\": \"<sha256-del-tipo-y-documento-ficticios>\"\r\n  }\r\n}\r\n```\r\n\r\nLas referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un plazo de hasta 24 horas. Calcula SHA-256 sobre el texto `TIPO:NÚMERO`, con el tipo normalizado por el sistema y el número en mayúsculas. Para cédula de ciudadanía, el tipo es `CC`. El identificador privado del documento ficticio se verifica antes de consultar SIIE. El flujo conserva la verificación del remitente de WhatsApp.\r\n\r\nPara un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `\"allow_test_document\": true`. La autorización queda limitada a la inscripción nativa y al documento ficticio incluidos en la configuración, con la conversación, integración e identidad de WhatsApp verificadas por Rinova. La opción sólo se aplica en SIIE Test y no guarda teléfonos en la inscripción.\r\n\r\n## Activación desde WhatsApp\r\n\r\nEl administrador habilita una sola vez los comandos para el hilo autorizado. Agrega a `SIIE_COMMERCIAL_TEST_CHATS` una entrada con estos campos y redespliega el backend. Conserva las demás entradas existentes.\r\n\r\n```json\r\n{\r\n  \"<conversation-uuid>\": {\r\n    \"integration\": \"<integration-uuid>\",\r\n    \"identity\": \"<identity-uuid>\",\r\n    \"allow_test_document\": true,\r\n    \"search_test_catalog\": true,\r\n    \"chat_commands\": true\r\n  }\r\n}\r\n```\r\n\r\nPara probar desde el 44, deja ese hilo abierto en modo IA en el Inbox. Envía **Activar modo Test** desde el WhatsApp del 44 a la línea institucional. Espera el mensaje **🧪 Modo Test activo** y luego envía el tipo y número usados en el formulario de SIIE Test. Rinova consulta las ofertas comerciales vigentes de Test. La misma cédula puede devolver varios programas, cada uno con sus propios planes. Cada nuevo documento invalida los códigos del documento anterior. Esta entrada admite ensayos con inscripciones de Test sin lista precargada.\r\n\r\nEnvía **Salir de modo Test** o **Test finalizado** para volver a Producción. La sesión también termina automáticamente a las dos horas. Las operaciones pendientes conservan el entorno y la generación con la que se encolaron. Cambiar de modo invalida una operación pendiente anterior. Quita la entrada y redespliega para retirar el permiso de usar los comandos.\r\n\r\n## Ensayo con una autorización fija\r\n\r\n1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test.\r\n2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test.\r\n3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y el recibo de entrega. Si el volante ya existe, comprueba que se recupere la misma orden.\r\n4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera de la automatización mientras quede configurada. Los trabajos que nacieron en Test conservan su entorno y se bloquean si cambia el permiso.\r\n\r\n## Contado de Aduanas en Test\r\n\r\nPara Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Para contado envía el mismo `idPlan` con un solo detalle, `MATRICULA`. Para financiado conserva los conceptos del catálogo `ABONO INICIAL`, `1/3 CUOTA`, `2/3 CUOTA` y `3/3 CUOTA`. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo.\r\n\r\nLas pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el importe y la detención ante un rechazo del concepto. La emisión real de esta variante depende de que SIIE confirme el detalle en una inscripción ficticia de la oferta 1191 sin plan asignado. En Producción la opción de contado conserva el importe del catálogo y espera un cronograma de pago único de SIIE.\r\n",
-      "source_sha256": "59b666b54a1069f735d020a3af8b1350c29f024d5b2f2c25ef18d566d63b0aee",
-      "source_bytes": 5394,
-      "lines_read_to_eof": 58
-    },
-    {
       "id": "docs_adaptation_whatsapp_service_line_fallback_document",
       "label": "Línea de respaldoWhatsApp — documentación concurrente",
       "file_type": "document",
@@ -33,115 +16,6 @@
       "source_sha256": "c266dd11013ebb38f5e3df551b2f6218333354d57084dfe6d7af849b80253410",
       "source_bytes": 2104,
       "lines_read_to_eof": 20
-    },
-    {
-      "id": "docs_adaptation_siie_commercial_chat_test_entorno_test_y_configuracion",
-      "label": "Piloto comercial usa inscripciones ficticiasSIIETest ycontrato porinscripción",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 3: Una ruta permite probar",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "_origin": "semantic",
-      "evidence_context": "Documento sinfecha incorporado por merge concurrente;no prueba de acciones ejecutadas por la preparación PRE-ICFES16Dic.",
-      "pilot_uses_existing_fictitious_registrations": true,
-      "each_registration_own_plan_order_pdf": true,
-      "runtime_private_token_variable": "SIIE_COMMERCIAL_TEST_API_TOKEN",
-      "test_base_url": "https://siieplus.online/SIIEWebPlusTest/",
-      "general_siie_base_stays_production": true,
-      "commercial_automation_required": true,
-      "specification_not_execution_receipt": true
-    },
-    {
-      "id": "docs_adaptation_siie_commercial_chat_test_autorizacion_acotada_test",
-      "label": "Config porconversación/integración/identidad ydocumentoSHA;máximo24h",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 9: Configura `SIIE_COMMERCIAL_TEST_CHATS`",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "_origin": "semantic",
-      "evidence_context": "Documento sinfecha incorporado por merge concurrente;no prueba de acciones ejecutadas por la preparación PRE-ICFES16Dic.",
-      "runtime_variable": "SIIE_COMMERCIAL_TEST_CHATS",
-      "contact_or_phone_substitutes_conversation_integration_identity": false,
-      "fixed_authorization_fields": [
-        "conversation",
-        "integration",
-        "identity",
-        "expires_at",
-        "registration_ids",
-        "document_sha256"
-      ],
-      "max_fixed_authorization_hours": 24,
-      "document_hash_input": "TIPO:NÚMERO con tipo normalizado y número en mayúsculas",
-      "document_verified_before_siie_lookup": true,
-      "whatsapp_sender_verification_preserved": true,
-      "allow_test_document_only_test": true,
-      "allow_test_document_does_not_write_phone": true
-    },
-    {
-      "id": "docs_adaptation_siie_commercial_chat_test_sesion_y_generacion",
-      "label": "ComandosTest acotados alhilo;sesión2h yoperaciones fijan entorno/generación",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 45: Envía **Salir de modo Test**",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "_origin": "semantic",
-      "evidence_context": "Documento sinfecha incorporado por merge concurrente;no prueba de acciones ejecutadas por la preparación PRE-ICFES16Dic.",
-      "commands": [
-        "Activar modo Test",
-        "Salir de modo Test",
-        "Test finalizado"
-      ],
-      "requires_admin_authorized_thread_config_and_ia": true,
-      "session_max_hours": 2,
-      "new_document_invalidates_prior_document_codes": true,
-      "mode_change_invalidates_prior_pending_operation": true,
-      "pending_operations_keep_original_environment_and_generation": true,
-      "removing_permission_requires_config_entry_removal_and_backend_redeploy_as_documented": true,
-      "expired_entry_excludes_automation_while_configured": true,
-      "pilot_closed_or_redeployed_by_this_extraction": false
-    },
-    {
-      "id": "docs_adaptation_siie_commercial_chat_test_aduanas_test_y_limites",
-      "label": "AduanasTest1191/129:contado derivado sujeto aemisión real sinconfirmar",
-      "file_type": "concept",
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 56: Para Aduanas, oferta 1191",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "_origin": "semantic",
-      "evidence_context": "Documento sinfecha incorporado por merge concurrente;no prueba de acciones ejecutadas por la preparación PRE-ICFES16Dic.",
-      "test_offer": 1191,
-      "test_period": 129,
-      "owner_confirmed_due_date": "2026-12-17",
-      "fallback_condition": "Sólo plan financiado749 y fecha de abono inicial coincidente",
-      "cash_amount": "valorOrdinario",
-      "cash_payload": "Mismo idPlan;único detalle MATRICULA",
-      "financed_concepts": [
-        "ABONO INICIAL",
-        "1/3 CUOTA",
-        "2/3 CUOTA",
-        "3/3 CUOTA"
-      ],
-      "native_cash_catalog_schedule_preferred": true,
-      "simulated_response_tests_reported": [
-        "Asignación",
-        "DescargaPDF si coincide importe",
-        "Detención ante rechazo de concepto"
-      ],
-      "real_issuance_variant_pending_siie_confirmation": true,
-      "production_cash_requires_siie_single_payment_schedule": true,
-      "rationale": "El documento diferencia respuestas simuladas de emisión real en inscripción ficticia sinplan;no acredita producción de volantes por esta tarea."
     },
     {
       "id": "docs_adaptation_whatsapp_service_line_fallback_disparador_respaldo",
@@ -235,53 +109,379 @@
       "out_of_window_initiation_requires_approved_service_template_and_contact_permissions": true,
       "those_cases_retained_for_advisor": true,
       "configuration_changed_by_this_extraction": false
+    },
+    {
+      "id": "dec20_upstream_siie_0",
+      "label": "SIIE_COMMERCIAL_CHAT_TEST.md",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21T04:51:52.812175+00:00",
+      "content": "# Piloto de volantes comerciales por chat\n\nUna ruta permite probar Inglés y los demás programas del flujo comercial en el mismo Inbox. El piloto usa inscripciones ficticias existentes. Si se prueban dos programas con el mismo documento, SIIE devuelve los planes por inscripción y la persona elige un código de plan para cada una. Cada inscripción tiene su propia orden y PDF.\n\n## Configuración en el backend\n\nEn Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de SIIE Test. La ruta usa `https://siieplus.online/SIIEWebPlusTest/` y el contrato comercial de catálogos, consulta por documento, planes, asignación, emisión y descarga. La base general `SIIE_BASE_URL` sigue apuntando a Producción. La automatización comercial debe estar habilitada.\n\nRinova consulta `Commercial/ConsultarPlan.aspx` con `idEstudiante` e `idProgramaOfrecido` antes de asignar o emitir un volante. Usa la asignación cuyo programa y período coinciden. Si la cuota inicial tiene un volante único, lo recupera con `Commercial/VolantePdf.aspx`. El catálogo sólo se ofrece si SIIE confirma que el estudiante puede elegir un plan. La presencia de un volante confirma su emisión. El endpoint de consulta actual de Test no confirma pagos.\n\nEl flujo de Test delega la selección de la cuota pendiente a `Commercial/GenerarVolante.aspx` cuando el contacto pide la siguiente cuota. Envía los identificadores verificados del estudiante y la asignación. SIIE puede devolver el PDF de la misma cuota si sigue pendiente o seleccionar la siguiente. Rinova conserva el recibo y consulta el estado si una emisión queda sin confirmar. Si SIIE responde `plan_pagado`, informa que no encontró otra cuota pendiente. Cuando el plan viene sin detalle de cuotas, Rinova no acredita el pago de un volante concreto.\n\nSe comprobó por HTTPS que la asignación Test `43882` devuelve `plan_pagado` y `detalles: null`. Las pruebas automatizadas cubren el reenvío de la misma cuota, el PDF de la siguiente y la recuperación tras una respuesta incierta. La comprobación de una cuota siguiente con datos completos de SIIE Test sigue pendiente.\n\nEl 16 de diciembre de 2026 se verificó la ruta en Test y se recibió un 404 HTML en SIIE Producción. La consulta se activa en Producción con `SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION=true` cuando SIIE publique la misma ruta y se confirme su contrato por HTTPS.\n\nConfigura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada.\n\n```json\n{\n  \"<conversation-uuid>\": {\n    \"integration\": \"<integration-uuid>\",\n    \"identity\": \"<identity-uuid>\",\n    \"expires_at\": \"<fecha-y-hora-ISO-8601-UTC>\",\n    \"registration_ids\": [101, 102],\n    \"document_sha256\": \"<sha256-del-tipo-y-documento-ficticios>\"\n  }\n}\n```\n\nLas referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un plazo de hasta 24 horas. Calcula SHA-256 sobre el texto `TIPO:NÚMERO`, con el tipo normalizado por el sistema y el número en mayúsculas. Para cédula de ciudadanía, el tipo es `CC`. El identificador privado del documento ficticio se verifica antes de consultar SIIE. El flujo conserva la verificación del remitente de WhatsApp.\n\nPara un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `\"allow_test_document\": true`. La autorización queda limitada a la inscripción nativa y al documento ficticio incluidos en la configuración, con la conversación, integración e identidad de WhatsApp verificadas por Rinova. La opción sólo se aplica en SIIE Test y no guarda teléfonos en la inscripción.\n\n## Activación desde WhatsApp\n\nEl administrador habilita una sola vez los comandos para el hilo autorizado. Agrega a `SIIE_COMMERCIAL_TEST_CHATS` una entrada con estos campos y redespliega el backend. Conserva las demás entradas existentes.\n\n```json\n{\n  \"<conversation-uuid>\": {\n    \"integration\": \"<integration-uuid>\",\n    \"identity\": \"<identity-uuid>\",\n    \"allow_test_document\": true,\n    \"search_test_catalog\": true,\n    \"chat_commands\": true\n  }\n}\n```\n\nPara probar desde el 44, deja ese hilo abierto en modo IA en el Inbox. Envía **Activar modo Test** desde el WhatsApp del 44 a la línea institucional. Espera el mensaje **🧪 Modo Test activo** y luego envía el tipo y número usados en el formulario de SIIE Test. Rinova consulta las ofertas comerciales vigentes de Test. La misma cédula puede devolver varios programas, cada uno con sus propios planes. Cada nuevo documento invalida los códigos del documento anterior. Esta entrada admite ensayos con inscripciones de Test sin lista precargada.\n\nEnvía **Salir de modo Test** o **Test finalizado** para volver a Producción. La sesión también termina automáticamente a las dos horas. Las operaciones pendientes conservan el entorno y la generación con la que se encolaron. Cambiar de modo invalida una operación pendiente anterior. Quita la entrada y redespliega para retirar el permiso de usar los comandos.\n\n## Ensayo con una autorización fija\n\n1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test.\n2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test.\n3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y el recibo de entrega. Si el volante ya existe, comprueba que se recupere la misma orden.\n4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera de la automatización mientras quede configurada. Los trabajos que nacieron en Test conservan su entorno y se bloquean si cambia el permiso.\n\n## Contado de Aduanas en Test\n\nPara Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Para contado envía el mismo `idPlan` con un solo detalle, `MATRICULA`. Para financiado conserva los conceptos del catálogo `ABONO INICIAL`, `1/3 CUOTA`, `2/3 CUOTA` y `3/3 CUOTA`. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo.\n\nLas pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el importe y la detención ante un rechazo del concepto. La emisión real de esta variante depende de que SIIE confirme el detalle en una inscripción ficticia de la oferta 1191 sin plan asignado. En Producción la opción de contado conserva el importe del catálogo y espera un cronograma de pago único de SIIE.\n"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_3",
+      "label": "Línea 3 · Una ruta permite probar Inglés y los demás programas del flujo comercial en el mismo Inbox. El pilot",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic",
+      "content": "Una ruta permite probar Inglés y los demás programas del flujo comercial en el mismo Inbox. El piloto usa inscripciones ficticias existentes. Si se prueban dos programas con el mismo documento, SIIE devuelve los planes por inscripción y la persona elige un código de plan para cada una. Cada inscripción tiene su propia orden y PDF."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_7",
+      "label": "Línea 7 · En Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic",
+      "content": "En Coolify, guarda `SIIE_COMMERCIAL_TEST_API_TOKEN` como variable privada de Runtime. Es la clave de SIIE Test. La ruta usa `https://siieplus.online/SIIEWebPlusTest/` y el contrato comercial de catálogos, consulta por documento, planes, asignación, emisión y descarga. La base general `SIIE_BASE_URL` sigue apuntando a Producción. La automatización comercial debe estar habilitada."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_9",
+      "label": "Línea 9 · Rinova consulta `Commercial/ConsultarPlan.aspx` con `idEstudiante` e `idProgramaOfrecido` antes de a",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic",
+      "content": "Rinova consulta `Commercial/ConsultarPlan.aspx` con `idEstudiante` e `idProgramaOfrecido` antes de asignar o emitir un volante. Usa la asignación cuyo programa y período coinciden. Si la cuota inicial tiene un volante único, lo recupera con `Commercial/VolantePdf.aspx`. El catálogo sólo se ofrece si SIIE confirma que el estudiante puede elegir un plan. La presencia de un volante confirma su emisión. El endpoint de consulta actual de Test no confirma pagos."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_11",
+      "label": "Línea 11 · El flujo de Test delega la selección de la cuota pendiente a `Commercial/GenerarVolante.aspx` cuando",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic",
+      "content": "El flujo de Test delega la selección de la cuota pendiente a `Commercial/GenerarVolante.aspx` cuando el contacto pide la siguiente cuota. Envía los identificadores verificados del estudiante y la asignación. SIIE puede devolver el PDF de la misma cuota si sigue pendiente o seleccionar la siguiente. Rinova conserva el recibo y consulta el estado si una emisión queda sin confirmar. Si SIIE responde `plan_pagado`, informa que no encontró otra cuota pendiente. Cuando el plan viene sin detalle de cuotas, Rinova no acredita el pago de un volante concreto."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_13",
+      "label": "Línea 13 · Se comprobó por HTTPS que la asignación Test `43882` devuelve `plan_pagado` y `detalles: null`. Las ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic",
+      "content": "Se comprobó por HTTPS que la asignación Test `43882` devuelve `plan_pagado` y `detalles: null`. Las pruebas automatizadas cubren el reenvío de la misma cuota, el PDF de la siguiente y la recuperación tras una respuesta incierta. La comprobación de una cuota siguiente con datos completos de SIIE Test sigue pendiente."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_15",
+      "label": "Línea 15 · El 16 de diciembre de 2026 se verificó la ruta en Test y se recibió un 404 HTML en SIIE Producción. ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic",
+      "content": "El 16 de diciembre de 2026 se verificó la ruta en Test y se recibió un 404 HTML en SIIE Producción. La consulta se activa en Producción con `SIIE_COMMERCIAL_PLAN_LOOKUP_PRODUCTION=true` cuando SIIE publique la misma ruta y se confirme su contrato por HTTPS."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_17",
+      "label": "Línea 17 · Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic",
+      "content": "Configura `SIIE_COMMERCIAL_TEST_CHATS` como JSON de Runtime. Agrega una entrada por conversación. El identificador del contacto y el número de teléfono no sustituyen el ID de la conversación, de su integración de WhatsApp ni de su identidad verificada."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_19",
+      "label": "Línea 19 · ```json",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic",
+      "content": "```json"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_20",
+      "label": "Línea 20 · {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 20",
+      "_origin": "semantic",
+      "content": "{"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_21",
+      "label": "Línea 21 ·   \"<conversation-uuid>\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic",
+      "content": "  \"<conversation-uuid>\": {"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_22",
+      "label": "Línea 22 ·     \"integration\": \"<integration-uuid>\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 22",
+      "_origin": "semantic",
+      "content": "    \"integration\": \"<integration-uuid>\","
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_23",
+      "label": "Línea 23 ·     \"identity\": \"<identity-uuid>\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 23",
+      "_origin": "semantic",
+      "content": "    \"identity\": \"<identity-uuid>\","
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_24",
+      "label": "Línea 24 ·     \"expires_at\": \"<fecha-y-hora-ISO-8601-UTC>\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 24",
+      "_origin": "semantic",
+      "content": "    \"expires_at\": \"<fecha-y-hora-ISO-8601-UTC>\","
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_25",
+      "label": "Línea 25 ·     \"registration_ids\": [101, 102],",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic",
+      "content": "    \"registration_ids\": [101, 102],"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_26",
+      "label": "Línea 26 ·     \"document_sha256\": \"<sha256-del-tipo-y-documento-ficticios>\"",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 26",
+      "_origin": "semantic",
+      "content": "    \"document_sha256\": \"<sha256-del-tipo-y-documento-ficticios>\""
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_27",
+      "label": "Línea 27 ·   }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic",
+      "content": "  }"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_28",
+      "label": "Línea 28 · }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 28",
+      "_origin": "semantic",
+      "content": "}"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_29",
+      "label": "Línea 29 · ```",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic",
+      "content": "```"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_31",
+      "label": "Línea 31 · Las referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 31",
+      "_origin": "semantic",
+      "content": "Las referencias del ejemplo son ilustrativas. Usa las de las inscripciones ficticias de Test, con un plazo de hasta 24 horas. Calcula SHA-256 sobre el texto `TIPO:NÚMERO`, con el tipo normalizado por el sistema y el número en mayúsculas. Para cédula de ciudadanía, el tipo es `CC`. El identificador privado del documento ficticio se verifica antes de consultar SIIE. El flujo conserva la verificación del remitente de WhatsApp."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_33",
+      "label": "Línea 33 · Para un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `\"a",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 33",
+      "_origin": "semantic",
+      "content": "Para un ensayo con una inscripción ficticia que carece de celular, el administrador puede añadir `\"allow_test_document\": true`. La autorización queda limitada a la inscripción nativa y al documento ficticio incluidos en la configuración, con la conversación, integración e identidad de WhatsApp verificadas por Rinova. La opción sólo se aplica en SIIE Test y no guarda teléfonos en la inscripción."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_37",
+      "label": "Línea 37 · El administrador habilita una sola vez los comandos para el hilo autorizado. Agrega a `SIIE_COMMERCI",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 37",
+      "_origin": "semantic",
+      "content": "El administrador habilita una sola vez los comandos para el hilo autorizado. Agrega a `SIIE_COMMERCIAL_TEST_CHATS` una entrada con estos campos y redespliega el backend. Conserva las demás entradas existentes."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_39",
+      "label": "Línea 39 · ```json",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 39",
+      "_origin": "semantic",
+      "content": "```json"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_40",
+      "label": "Línea 40 · {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 40",
+      "_origin": "semantic",
+      "content": "{"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_41",
+      "label": "Línea 41 ·   \"<conversation-uuid>\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 41",
+      "_origin": "semantic",
+      "content": "  \"<conversation-uuid>\": {"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_42",
+      "label": "Línea 42 ·     \"integration\": \"<integration-uuid>\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 42",
+      "_origin": "semantic",
+      "content": "    \"integration\": \"<integration-uuid>\","
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_43",
+      "label": "Línea 43 ·     \"identity\": \"<identity-uuid>\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 43",
+      "_origin": "semantic",
+      "content": "    \"identity\": \"<identity-uuid>\","
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_44",
+      "label": "Línea 44 ·     \"allow_test_document\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 44",
+      "_origin": "semantic",
+      "content": "    \"allow_test_document\": true,"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_45",
+      "label": "Línea 45 ·     \"search_test_catalog\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 45",
+      "_origin": "semantic",
+      "content": "    \"search_test_catalog\": true,"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_46",
+      "label": "Línea 46 ·     \"chat_commands\": true",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 46",
+      "_origin": "semantic",
+      "content": "    \"chat_commands\": true"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_47",
+      "label": "Línea 47 ·   }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 47",
+      "_origin": "semantic",
+      "content": "  }"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_48",
+      "label": "Línea 48 · }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 48",
+      "_origin": "semantic",
+      "content": "}"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_49",
+      "label": "Línea 49 · ```",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 49",
+      "_origin": "semantic",
+      "content": "```"
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_51",
+      "label": "Línea 51 · Para probar desde el 44, deja ese hilo abierto en modo IA en el Inbox. Envía **Activar modo Test** d",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 51",
+      "_origin": "semantic",
+      "content": "Para probar desde el 44, deja ese hilo abierto en modo IA en el Inbox. Envía **Activar modo Test** desde el WhatsApp del 44 a la línea institucional. Espera el mensaje **🧪 Modo Test activo** y luego envía el tipo y número usados en el formulario de SIIE Test. Rinova consulta las ofertas comerciales vigentes de Test. La misma cédula puede devolver varios programas, cada uno con sus propios planes. Cada nuevo documento invalida los códigos del documento anterior. Esta entrada admite ensayos con inscripciones de Test sin lista precargada."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_53",
+      "label": "Línea 53 · Envía **Salir de modo Test** o **Test finalizado** para volver a Producción. La sesión también termi",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 53",
+      "_origin": "semantic",
+      "content": "Envía **Salir de modo Test** o **Test finalizado** para volver a Producción. La sesión también termina automáticamente a las dos horas. Las operaciones pendientes conservan el entorno y la generación con la que se encolaron. Cambiar de modo invalida una operación pendiente anterior. Quita la entrada y redespliega para retirar el permiso de usar los comandos."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_57",
+      "label": "Línea 57 · 1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documen",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 57",
+      "_origin": "semantic",
+      "content": "1. Pide el volante desde el WhatsApp autorizado e indica el programa o los programas. Usa el documento ficticio con el que se llenó el formulario de Test."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_58",
+      "label": "Línea 58 · 2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asi",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 58",
+      "_origin": "semantic",
+      "content": "2. Confirma un código de plan por programa después de que WhatsApp entregue las opciones. Rinova asigna el plan cuando corresponde y solicita o recupera el volante en Test."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_59",
+      "label": "Línea 59 · 3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y e",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 59",
+      "_origin": "semantic",
+      "content": "3. Comprueba el nombre del programa, el valor que devuelve SIIE, el adjunto rotulado como prueba y el recibo de entrega. Si el volante ya existe, comprueba que se recupere la misma orden."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_60",
+      "label": "Línea 60 · 4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 60",
+      "_origin": "semantic",
+      "content": "4. Al cerrar el piloto, elimina su entrada y redespliega. Una entrada vencida mantiene el chat fuera de la automatización mientras quede configurada. Los trabajos que nacieron en Test conservan su entorno y se bloquean si cambia el permiso."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_64",
+      "label": "Línea 64 · Para Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 64",
+      "_origin": "semantic",
+      "content": "Para Aduanas, oferta 1191 y período 129, CBN confirmó el vencimiento del 17 de diciembre de 2026. Si el catálogo de Test devuelve únicamente el plan 749 financiado, Rinova ofrece además un pago de contado por `valorOrdinario` cuando el abono inicial trae esa fecha. Para contado envía el mismo `idPlan` con un solo detalle, `MATRICULA`. Para financiado conserva los conceptos del catálogo `ABONO INICIAL`, `1/3 CUOTA`, `2/3 CUOTA` y `3/3 CUOTA`. Si SIIE publica un cronograma propio para contado, Rinova usa el catálogo."
+    },
+    {
+      "id": "dec20_upstream_siie_0_line_66",
+      "label": "Línea 66 · Las pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el",
+      "file_type": "document",
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 66",
+      "_origin": "semantic",
+      "content": "Las pruebas con respuestas simuladas verifican la asignación, la descarga del PDF cuando coincide el importe y la detención ante un rechazo del concepto. La emisión real de esta variante depende de que SIIE confirme el detalle en una inscripción ficticia de la oferta 1191 sin plan asignado. En Producción la opción de contado conserva el importe del catálogo y espera un cronograma de pago único de SIIE."
     }
   ],
   "edges": [
-    {
-      "source": "docs_adaptation_siie_commercial_chat_test_document",
-      "target": "docs_adaptation_siie_commercial_chat_test_entorno_test_y_configuracion",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 3: Una ruta permite probar",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_siie_commercial_chat_test_document",
-      "target": "docs_adaptation_siie_commercial_chat_test_autorizacion_acotada_test",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 9: Configura `SIIE_COMMERCIAL_TEST_CHATS`",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_siie_commercial_chat_test_document",
-      "target": "docs_adaptation_siie_commercial_chat_test_sesion_y_generacion",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 45: Envía **Salir de modo Test**",
-      "weight": 1,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_adaptation_siie_commercial_chat_test_document",
-      "target": "docs_adaptation_siie_commercial_chat_test_aduanas_test_y_limites",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
-      "source_location": "Línea 56: Para Aduanas, oferta 1191",
-      "weight": 1,
-      "_origin": "semantic"
-    },
     {
       "source": "docs_adaptation_whatsapp_service_line_fallback_document",
       "target": "docs_adaptation_whatsapp_service_line_fallback_disparador_respaldo",
@@ -325,6 +525,446 @@
       "source_location": "Línea 14: Definir `WHATSAPP_SERVICE_FALLBACK`",
       "weight": 1,
       "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 3",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_11",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 11",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_19",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 19",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_20",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 20",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_21",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 21",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_22",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 22",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_23",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 23",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_24",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 24",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_25",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 25",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_26",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 26",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_27",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 27",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_28",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 28",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_29",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 29",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_31",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 31",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_33",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 33",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_37",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 37",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_39",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 39",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_40",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 40",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 41",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_42",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 42",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_43",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 43",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_44",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 44",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_45",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 45",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_46",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 46",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_47",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 47",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_48",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 48",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_49",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 49",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_51",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 51",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_53",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 53",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_57",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 57",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_58",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 58",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_59",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 59",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_60",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 60",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_64",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 64",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_upstream_siie_0",
+      "target": "dec20_upstream_siie_0_line_66",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md",
+      "source_location": "Línea 66",
+      "weight": 1,
+      "_origin": "semantic"
     }
   ],
   "hyperedges": [],
@@ -336,15 +976,15 @@
     "external_provider_calls_for_extraction": 0
   },
   "coverage": {
-    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": 58,
+    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": 66,
     "docs/adaptation/WHATSAPP_SERVICE_LINE_FALLBACK.md": 20
   },
   "source_sha256": {
-    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": "59b666b54a1069f735d020a3af8b1350c29f024d5b2f2c25ef18d566d63b0aee",
+    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": "c687dbb19eb67e4865c93351d8889c43397eb5627f89188aef343cb2cec6e34c",
     "docs/adaptation/WHATSAPP_SERVICE_LINE_FALLBACK.md": "c266dd11013ebb38f5e3df551b2f6218333354d57084dfe6d7af849b80253410"
   },
   "source_bytes": {
-    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": 5394,
+    "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": 7019,
     "docs/adaptation/WHATSAPP_SERVICE_LINE_FALLBACK.md": 2104
   }
 }

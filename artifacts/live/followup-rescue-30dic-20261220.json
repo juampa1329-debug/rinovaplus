@@ -1,0 +1,178 @@
+{
+  "audited_at_utc": "2026-12-21T04:51:52.812175+00:00",
+  "configuration": {
+    "date": "2026-12-20",
+    "flow_expiry_browser_local": "2026-12-30T23:59",
+    "flows": [
+      {
+        "name": "CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026",
+        "version": 4,
+        "trigger_version": 2,
+        "body_deadline_variables_updated": 0,
+        "active": true,
+        "trigger_active": true
+      },
+      {
+        "name": "CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026",
+        "version": 3,
+        "trigger_version": 2,
+        "body_deadline_variables_updated": 2,
+        "active": true,
+        "trigger_active": true
+      },
+      {
+        "name": "CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026",
+        "version": 3,
+        "trigger_version": 2,
+        "body_deadline_variables_updated": 2,
+        "active": true,
+        "trigger_active": true
+      },
+      {
+        "name": "CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h",
+        "version": 7,
+        "trigger_version": 5,
+        "body_deadline_variables_updated": 2,
+        "active": true,
+        "trigger_active": true
+      },
+      {
+        "name": "CBN · Beca Gastronomía · 8h, 36h y cierre 60h",
+        "version": 7,
+        "trigger_version": 5,
+        "body_deadline_variables_updated": 2,
+        "active": true,
+        "trigger_active": true
+      }
+    ],
+    "initial_stage_counts": {
+      "Nuevo": 838,
+      "Calificación": 1173,
+      "Programa definido": 32,
+      "Propuesta y financiación": 0,
+      "Dudas y objeciones": 0,
+      "Inscripción": 41,
+      "Matriculado": 30,
+      "Seguimiento": 4933,
+      "Cerrado sin matrícula": 83
+    },
+    "initial_total": 7130,
+    "initial_query_errors": 2,
+    "first_classification_checkpoint": {
+      "pages": 27,
+      "processed": 76,
+      "updated": 76
+    },
+    "functional_commit": "7a59bd2c1",
+    "deployment": "xsdqt4ouvmlxa3e1zqma9eta",
+    "tests_passed": 445,
+    "manual_messages": 0,
+    "manual_retries": 0,
+    "exclusions_preserved": true,
+    "frontend_tests_passed": 75,
+    "manual_meta_alternative": {
+      "name": "CBN 311 · Alternativa Meta · Conversaciones generales · 8-36-60h · Hasta30Dic2026",
+      "version": 2,
+      "active": false,
+      "new_trigger": false,
+      "expiry_local": "2026-12-30T23:59",
+      "first_template": "cbn_crm_reactivacion_formacion_v1",
+      "later_templates_unchanged": true,
+      "paused": true,
+      "reason": "Fresh editor confirms original general v4 already uses Meta in step0; redundant copy paused before any assignment registration.",
+      "executions_created": 0
+    },
+    "assignment_origin_regression_tests": 46
+  },
+  "results": {
+    "final_stage_counts": {
+      "Nuevo": 425,
+      "Calificación": 322,
+      "Programa definido": 32,
+      "Propuesta y financiación": 0,
+      "Dudas y objeciones": 0,
+      "Inscripción": 41,
+      "Matriculado": 30,
+      "Seguimiento": 6209,
+      "Cerrado sin matrícula": 83
+    },
+    "stage_total": 7142,
+    "stage_cutoff_local": "2026-12-20T18:48:00-05:00",
+    "classification": {
+      "pages": 614,
+      "unique_contacts": 1417,
+      "changes": 1418,
+      "complete": true
+    },
+    "census": {
+      "routes": 7143,
+      "contacts": 6814,
+      "cutoff_local": "2026-12-20T18:24:15-05:00",
+      "sequential": true,
+      "groups": {
+        "human_pending": 260,
+        "awaiting_reply": 4389,
+        "excluded": 162,
+        "our_reply_due": 296,
+        "uncertain_or_pending": 18,
+        "finished_do_not_restart": 403,
+        "progress_followup": 435,
+        "stopped_review": 337,
+        "no_verified_exchange": 842,
+        "student_procedure": 1
+      },
+      "proposed_timing_not_enrollments": {
+        "8h": 149,
+        "36h": 185,
+        "60h": 4041
+      }
+    },
+    "recovery": {
+      "candidates": 382,
+      "review_eligible": 35,
+      "review_held": 347,
+      "registered": 33,
+      "resumed": 33,
+      "changed_held_at_register": 2,
+      "pending": 0
+    },
+    "delivery_aggregate_all_three_cohorts": {
+      "executions": 464,
+      "includes_old_431": true,
+      "new_today_33": true,
+      "accepted_messages": 446,
+      "delivered_including_read": 395,
+      "read": 70,
+      "explicitly_attributed_replies": 0,
+      "provider_delivery_failed": 35,
+      "unreachable": 1,
+      "uncertain": 0,
+      "queued_sendjob": 1,
+      "cutoff_local": "2026-12-20T18:21:15-05:00"
+    },
+    "sender_route_preparation": {
+      "fresh_review_clear": 695,
+      "fresh_review_held_including_prepared_earlier": 342,
+      "processed_lifetime_in_old_tab": 1015,
+      "created_count_not_asserted": true,
+      "complete": true,
+      "contacts_created": 0,
+      "messages_created": 0,
+      "consents_created": 0
+    },
+    "assignment": {
+      "cohort": "dfa67233-e5ee-46d2-ae73-19aa43af9a92",
+      "complete": false,
+      "review_last_observed_routes": 2364,
+      "review_last_observed_eligible": 1131,
+      "review_last_observed_held": 1233,
+      "registered": 0,
+      "enrolled": 0,
+      "pending_server_queue": 0,
+      "reason": "Browser session reset closed review tab before registration. Fresh native status confirms zero records for this cohort; partial signatures and cursor were not persisted. Do not claim 1131 assigned or sent.",
+      "next_action": "Repeat read-only review in native CRM then register only apt fresh signed candidates; do not repeat completed classification, route creation, flow activations or 33 recovery registrations."
+    }
+  },
+  "evidence": "Native CRM, campaign editor, recovery review and Coolify UI. Aggregate only.",
+  "privacy": "Private contact data and downloaded census CSV remain in .local only."
+}

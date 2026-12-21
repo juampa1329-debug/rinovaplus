@@ -1,0 +1,2505 @@
+{
+  "nodes": [
+    {
+      "id": "dec20_followup_0",
+      "label": "FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21T04:51:52.812175+00:00",
+      "content": "# Clasificación y recuperación de seguimientos hasta el 30Dic — 20Dic2026\n\nEl titular pidió corregir vigencias y clasificar las fichas según sus últimos mensajes para que pasen a su campaña correspondiente. Se mantienen bajas, revocaciones, atención humana, avances, SIIE, pagos informados, identidad dudosa y deduplicación. Las secuencias terminadas no se reinician. Una consulta sin respuesta es trabajo de atención, no una persona que nos dejó en visto. El silencio no demuestra lectura.\n\nCinco flujos vencidos y sus cinco activadores se versionaron, comprobaron y activaron nativamente una vez por registro. Vigencia introducida 30Dic2026 23:59 en zona America/Bogota; ocho variables visibles de fecha de beca cambiaron del17 al30. Se conservan 8h,36h,cierre60h, filtros de programa/origen, exclusiones, quiet hours21–08 y cadencia3000/24h,30segundos. Guardar una nueva versión no equivale a enviar un mensaje.\n\n| Flujo | Versión activa | Activador activo |\n|---|---:|---:|\n| CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026 | 4 | 2 |\n| CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026 | 3 | 2 |\n| CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026 | 3 | 2 |\n| CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h | 7 | 5 |\n| CBN · Beca Gastronomía · 8h, 36h y cierre 60h | 7 | 5 |\n\nLa primera revisión falló dos veces antes de escribir fichas: PostgreSQL agotaba una sentencia global a los8segundos, source signals:196, write=False. backend/app/institutional/commercial_followup.py ahora pagina12identidades antes de abrir historiales, exige contacto y acota las rutas antes de unir los mensajes. Conserva todos los canales, etapas y avances para no perder formularios o pagos antiguos dentro del horizonte original90días. El fallback de conversación conserva sus propios controles. Apply revalida evidencia, firma y replay; no se subieron límites o timeouts.\n\nbackend/app/institutional/followup_recovery.py consulta la versión fuente inmutable cuando una corrección creó otra versión sobre el mismo flujo. La ejecución original sigue identificada por versión, época y contexto; el destino actual se revalida con las guardas de despacho. La recuperación sólo continúa el paso pendiente, usa la fecha original y no prepara otra vez un cierre existente. Se conserva el bloqueo si falta la versión fuente o su forma no es compatible.\n\nSe integró producción c525d9ee9f3b6789299213135c6e02251d86e671 antes de publicar los cambios, preservando los cambios ajenos de SIIE, voz y adjuntos. Correcciones4f34b964c,9afdaea53,768ab8698,7105d231b,1c292f4a7 9292d7290 y7a59bd2c1; push normal a trabajo y deploy/coolify-rinovaplus, main intacta. Despliegue finalxsdqt4ouvmlxa3e1zqma9eta, healthy, Rolling update completed. 445 pruebas focales backend y75 frontend pasaron; TypeScript, ESLint focal, RuffF/E9 y build workspace202módulos correctos; SQL PostgreSQL acotado parseado. La suite global no fue ejecutada.\n\nLa primera consulta de asignación falló antes de registrar: PostgreSQL42703 source=plan:160 por seleccionar AttemptId inexistente en crm_broadcast7.Attempt. Se corrigió aQueueId (columna real), prueba de regresión con tabla de columnas reales,42 pruebas de asignación pasan. Sin operaciones de escritura de asignación previas al fallo.\n\nLa revisión reutiliza la ficha de origen de la misma cuenta, la resolución de otras cuentas sólo para el mismo alcance revisado y el recibo de conversación dentro de una sola invocación. Proyecta el programa declarado y aplica filtros antes de lecturas costosas, conservando la revisión completa posterior. No hay caché entre contactos, transacciones, revisión/registro o worker. Pruebas cubren aislamiento del alcance, proyección sin modificar ficha y repetición de guardas.\n\nLa nueva asignación revisada mantiene una sola ficha canónica y un solo flujo aprobado para el último envío auténtico. Excluye teléfonos en otras fichas canónicas, múltiples intereses ambiguos, bajas/revocaciones/correcciones de autorización sin registrar, atención humana, respuestas, avances incompatibles, pagos/SIIE y todo recorrido previo de esa salida. Revisión sólo lectura, registro firmado e idempotente y cola del worker con revalidación por persona; habilitación limitada al30Dic únicamente cuando logra inscribirse. El paso puede avanzar de8 a36 o60 mientras espera, pero nunca retrocede; las versiones, mensajes aprobados, variables y contexto permanecen ligados a la revisión. La vista nueva confirmó que el recorrido general original v4 ya utiliza Meta en8h; la copia general Meta v2 quedó PAUSADA antes de todo registro, sin activador ni ejecuciones. Su creación temporal produjo ambigüedad en una revisión sólo lectura de324 rutas/14aptas; se detuvo y reinició únicamente esa revisión sin escrituras de asignación. El original permanece activo, sin cambios de versión. Se conservan límite500 ejecuciones abiertas,3000/24h,30s y silencio21–08. Los resultados inciertos no se reintentan.\n\nLa preparación de rutas retiene cambios de evidencia individuales en vez de abortar todo el lote; conserva el rechazo previo de conflictos de identidad. Crear ruta no crea contacto, mensaje ni consentimiento. La interfaz nueva distingue rutas creadas de filas procesadas; una pestaña antigua sólo acredita procesadas y no debe presentarse como creación sin confirmación.\n\nLa clasificación nativa conserva la misma operación pendiente cuando el servidor está ocupado. No reenvía mensajes; registra avance comercial, etapa inicial cuando corresponde y tarea. Respeta etapas avanzadas y elecciones posteriores del asesor. Reautenticaciones guardadas inspeccionadas sólo mediante booleanos de campo lleno/correo, sin extraer secretos.\n\nLa tarea de asignación masiva nueva NO quedó terminada. Una interrupción reinició el navegador y cerró la pestaña tras observar2364rutas/1131aptas/1233retenidas, antes de cualquier registro. Una vista nueva consultó el mismo lote dfa67233-e5ee-46d2-ae73-19aa43af9a92:0registradas/0asignadas/0cola. La revisión parcial residía en memoria del navegador y se perdió. No presentar1131como asignadas, enviadas o cola duradera. Falta repetir revisión sólo lectura y registrar sus aptos; conservar clasificación terminada, rutas procesadas y33recuperaciones sin repetirlas. La nueva vista conserva remitente, vigencia, evidencia y código, sin lanzar otra revisión aún.\n\nResultados agregados observados al cierre; no mezclar fichas, rutas, ejecuciones o mensajes:\n\n```json\n{\n  \"final_stage_counts\": {\n    \"Nuevo\": 425,\n    \"Calificación\": 322,\n    \"Programa definido\": 32,\n    \"Propuesta y financiación\": 0,\n    \"Dudas y objeciones\": 0,\n    \"Inscripción\": 41,\n    \"Matriculado\": 30,\n    \"Seguimiento\": 6209,\n    \"Cerrado sin matrícula\": 83\n  },\n  \"stage_total\": 7142,\n  \"stage_cutoff_local\": \"2026-12-20T18:48:00-05:00\",\n  \"classification\": {\n    \"pages\": 614,\n    \"unique_contacts\": 1417,\n    \"changes\": 1418,\n    \"complete\": true\n  },\n  \"census\": {\n    \"routes\": 7143,\n    \"contacts\": 6814,\n    \"cutoff_local\": \"2026-12-20T18:24:15-05:00\",\n    \"sequential\": true,\n    \"groups\": {\n      \"human_pending\": 260,\n      \"awaiting_reply\": 4389,\n      \"excluded\": 162,\n      \"our_reply_due\": 296,\n      \"uncertain_or_pending\": 18,\n      \"finished_do_not_restart\": 403,\n      \"progress_followup\": 435,\n      \"stopped_review\": 337,\n      \"no_verified_exchange\": 842,\n      \"student_procedure\": 1\n    },\n    \"proposed_timing_not_enrollments\": {\n      \"8h\": 149,\n      \"36h\": 185,\n      \"60h\": 4041\n    }\n  },\n  \"recovery\": {\n    \"candidates\": 382,\n    \"review_eligible\": 35,\n    \"review_held\": 347,\n    \"registered\": 33,\n    \"resumed\": 33,\n    \"changed_held_at_register\": 2,\n    \"pending\": 0\n  },\n  \"delivery_aggregate_all_three_cohorts\": {\n    \"executions\": 464,\n    \"includes_old_431\": true,\n    \"new_today_33\": true,\n    \"accepted_messages\": 446,\n    \"delivered_including_read\": 395,\n    \"read\": 70,\n    \"explicitly_attributed_replies\": 0,\n    \"provider_delivery_failed\": 35,\n    \"unreachable\": 1,\n    \"uncertain\": 0,\n    \"queued_sendjob\": 1,\n    \"cutoff_local\": \"2026-12-20T18:21:15-05:00\"\n  },\n  \"sender_route_preparation\": {\n    \"fresh_review_clear\": 695,\n    \"fresh_review_held_including_prepared_earlier\": 342,\n    \"processed_lifetime_in_old_tab\": 1015,\n    \"created_count_not_asserted\": true,\n    \"complete\": true,\n    \"contacts_created\": 0,\n    \"messages_created\": 0,\n    \"consents_created\": 0\n  },\n  \"assignment\": {\n    \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\",\n    \"complete\": false,\n    \"review_last_observed_routes\": 2364,\n    \"review_last_observed_eligible\": 1131,\n    \"review_last_observed_held\": 1233,\n    \"registered\": 0,\n    \"enrolled\": 0,\n    \"pending_server_queue\": 0,\n    \"reason\": \"Browser session reset closed review tab before registration. Fresh native status confirms zero records for this cohort; partial signatures and cursor were not persisted. Do not claim 1131 assigned or sent.\",\n    \"next_action\": \"Repeat read-only review in native CRM then register only apt fresh signed candidates; do not repeat completed classification, route creation, flow activations or 33 recovery registrations.\"\n  }\n}\n```\n\n| Etapa CRM al último corte | Fichas |\n|---|---:|\n| Nuevo | 425 |\n| Calificación | 322 |\n| Programa definido | 32 |\n| Propuesta y financiación | 0 |\n| Dudas y objeciones | 0 |\n| Inscripción | 41 |\n| Matriculado | 30 |\n| Seguimiento | 6209 |\n| Cerrado sin matrícula | 83 |\n\nEl censo se obtiene por lotes secuenciales y no constituye un corte atómico. Las cifras de rutas no garantizan personas únicas por teléfono. La clasificación de SIIE o un pago informado no acreditan una matrícula o pago financiero. Reanudado, registrado, preparado, aceptado, entregado y leído son estados diferentes. Las respuestas se atribuyen sólo con la evidencia nativa disponible.\n\nNo repetir versiones, activaciones, altas, grants, registros de recuperación ni mensajes después de una interrupción. Consultar el estado del mismo lote y su operación pendiente. Los casos retenidos conservan sus motivos; no borrar sus protecciones para aumentar el alcance. Sin DDL, cambios de precios globales, documentos legales, expedientes académicos, volantes/pagos SIIE, modelos, límites, servicios o pilotos. Documentación y Graphify offline separados de la memoria CRM; no redesplegar backend por los documentos finales.\n"
+    },
+    {
+      "id": "dec20_followup_0_line_3",
+      "label": "Línea 3 · El titular pidió corregir vigencias y clasificar las fichas según sus últimos mensajes para que pase",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 3",
+      "_origin": "semantic",
+      "content": "El titular pidió corregir vigencias y clasificar las fichas según sus últimos mensajes para que pasen a su campaña correspondiente. Se mantienen bajas, revocaciones, atención humana, avances, SIIE, pagos informados, identidad dudosa y deduplicación. Las secuencias terminadas no se reinician. Una consulta sin respuesta es trabajo de atención, no una persona que nos dejó en visto. El silencio no demuestra lectura."
+    },
+    {
+      "id": "dec20_followup_0_line_5",
+      "label": "Línea 5 · Cinco flujos vencidos y sus cinco activadores se versionaron, comprobaron y activaron nativamente un",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 5",
+      "_origin": "semantic",
+      "content": "Cinco flujos vencidos y sus cinco activadores se versionaron, comprobaron y activaron nativamente una vez por registro. Vigencia introducida 30Dic2026 23:59 en zona America/Bogota; ocho variables visibles de fecha de beca cambiaron del17 al30. Se conservan 8h,36h,cierre60h, filtros de programa/origen, exclusiones, quiet hours21–08 y cadencia3000/24h,30segundos. Guardar una nueva versión no equivale a enviar un mensaje."
+    },
+    {
+      "id": "dec20_followup_0_line_7",
+      "label": "Línea 7 · | Flujo | Versión activa | Activador activo |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 7",
+      "_origin": "semantic",
+      "content": "| Flujo | Versión activa | Activador activo |"
+    },
+    {
+      "id": "dec20_followup_0_line_8",
+      "label": "Línea 8 · |---|---:|---:|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 8",
+      "_origin": "semantic",
+      "content": "|---|---:|---:|"
+    },
+    {
+      "id": "dec20_followup_0_line_9",
+      "label": "Línea 9 · | CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026 | 4 | 2 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 9",
+      "_origin": "semantic",
+      "content": "| CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026 | 4 | 2 |"
+    },
+    {
+      "id": "dec20_followup_0_line_10",
+      "label": "Línea 10 · | CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026 | 3 | 2 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 10",
+      "_origin": "semantic",
+      "content": "| CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026 | 3 | 2 |"
+    },
+    {
+      "id": "dec20_followup_0_line_11",
+      "label": "Línea 11 · | CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026 | 3 | 2 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 11",
+      "_origin": "semantic",
+      "content": "| CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026 | 3 | 2 |"
+    },
+    {
+      "id": "dec20_followup_0_line_12",
+      "label": "Línea 12 · | CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h | 7 | 5 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 12",
+      "_origin": "semantic",
+      "content": "| CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h | 7 | 5 |"
+    },
+    {
+      "id": "dec20_followup_0_line_13",
+      "label": "Línea 13 · | CBN · Beca Gastronomía · 8h, 36h y cierre 60h | 7 | 5 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 13",
+      "_origin": "semantic",
+      "content": "| CBN · Beca Gastronomía · 8h, 36h y cierre 60h | 7 | 5 |"
+    },
+    {
+      "id": "dec20_followup_0_line_15",
+      "label": "Línea 15 · La primera revisión falló dos veces antes de escribir fichas: PostgreSQL agotaba una sentencia globa",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 15",
+      "_origin": "semantic",
+      "content": "La primera revisión falló dos veces antes de escribir fichas: PostgreSQL agotaba una sentencia global a los8segundos, source signals:196, write=False. backend/app/institutional/commercial_followup.py ahora pagina12identidades antes de abrir historiales, exige contacto y acota las rutas antes de unir los mensajes. Conserva todos los canales, etapas y avances para no perder formularios o pagos antiguos dentro del horizonte original90días. El fallback de conversación conserva sus propios controles. Apply revalida evidencia, firma y replay; no se subieron límites o timeouts."
+    },
+    {
+      "id": "dec20_followup_0_line_17",
+      "label": "Línea 17 · backend/app/institutional/followup_recovery.py consulta la versión fuente inmutable cuando una corre",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 17",
+      "_origin": "semantic",
+      "content": "backend/app/institutional/followup_recovery.py consulta la versión fuente inmutable cuando una corrección creó otra versión sobre el mismo flujo. La ejecución original sigue identificada por versión, época y contexto; el destino actual se revalida con las guardas de despacho. La recuperación sólo continúa el paso pendiente, usa la fecha original y no prepara otra vez un cierre existente. Se conserva el bloqueo si falta la versión fuente o su forma no es compatible."
+    },
+    {
+      "id": "dec20_followup_0_line_19",
+      "label": "Línea 19 · Se integró producción c525d9ee9f3b6789299213135c6e02251d86e671 antes de publicar los cambios, preser",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 19",
+      "_origin": "semantic",
+      "content": "Se integró producción c525d9ee9f3b6789299213135c6e02251d86e671 antes de publicar los cambios, preservando los cambios ajenos de SIIE, voz y adjuntos. Correcciones4f34b964c,9afdaea53,768ab8698,7105d231b,1c292f4a7 9292d7290 y7a59bd2c1; push normal a trabajo y deploy/coolify-rinovaplus, main intacta. Despliegue finalxsdqt4ouvmlxa3e1zqma9eta, healthy, Rolling update completed. 445 pruebas focales backend y75 frontend pasaron; TypeScript, ESLint focal, RuffF/E9 y build workspace202módulos correctos; SQL PostgreSQL acotado parseado. La suite global no fue ejecutada."
+    },
+    {
+      "id": "dec20_followup_0_line_21",
+      "label": "Línea 21 · La primera consulta de asignación falló antes de registrar: PostgreSQL42703 source=plan:160 por sele",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 21",
+      "_origin": "semantic",
+      "content": "La primera consulta de asignación falló antes de registrar: PostgreSQL42703 source=plan:160 por seleccionar AttemptId inexistente en crm_broadcast7.Attempt. Se corrigió aQueueId (columna real), prueba de regresión con tabla de columnas reales,42 pruebas de asignación pasan. Sin operaciones de escritura de asignación previas al fallo."
+    },
+    {
+      "id": "dec20_followup_0_line_23",
+      "label": "Línea 23 · La revisión reutiliza la ficha de origen de la misma cuenta, la resolución de otras cuentas sólo par",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 23",
+      "_origin": "semantic",
+      "content": "La revisión reutiliza la ficha de origen de la misma cuenta, la resolución de otras cuentas sólo para el mismo alcance revisado y el recibo de conversación dentro de una sola invocación. Proyecta el programa declarado y aplica filtros antes de lecturas costosas, conservando la revisión completa posterior. No hay caché entre contactos, transacciones, revisión/registro o worker. Pruebas cubren aislamiento del alcance, proyección sin modificar ficha y repetición de guardas."
+    },
+    {
+      "id": "dec20_followup_0_line_25",
+      "label": "Línea 25 · La nueva asignación revisada mantiene una sola ficha canónica y un solo flujo aprobado para el últim",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 25",
+      "_origin": "semantic",
+      "content": "La nueva asignación revisada mantiene una sola ficha canónica y un solo flujo aprobado para el último envío auténtico. Excluye teléfonos en otras fichas canónicas, múltiples intereses ambiguos, bajas/revocaciones/correcciones de autorización sin registrar, atención humana, respuestas, avances incompatibles, pagos/SIIE y todo recorrido previo de esa salida. Revisión sólo lectura, registro firmado e idempotente y cola del worker con revalidación por persona; habilitación limitada al30Dic únicamente cuando logra inscribirse. El paso puede avanzar de8 a36 o60 mientras espera, pero nunca retrocede; las versiones, mensajes aprobados, variables y contexto permanecen ligados a la revisión. La vista nueva confirmó que el recorrido general original v4 ya utiliza Meta en8h; la copia general Meta v2 quedó PAUSADA antes de todo registro, sin activador ni ejecuciones. Su creación temporal produjo ambigüedad en una revisión sólo lectura de324 rutas/14aptas; se detuvo y reinició únicamente esa revisión sin escrituras de asignación. El original permanece activo, sin cambios de versión. Se conservan límite500 ejecuciones abiertas,3000/24h,30s y silencio21–08. Los resultados inciertos no se reintentan."
+    },
+    {
+      "id": "dec20_followup_0_line_27",
+      "label": "Línea 27 · La preparación de rutas retiene cambios de evidencia individuales en vez de abortar todo el lote; co",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 27",
+      "_origin": "semantic",
+      "content": "La preparación de rutas retiene cambios de evidencia individuales en vez de abortar todo el lote; conserva el rechazo previo de conflictos de identidad. Crear ruta no crea contacto, mensaje ni consentimiento. La interfaz nueva distingue rutas creadas de filas procesadas; una pestaña antigua sólo acredita procesadas y no debe presentarse como creación sin confirmación."
+    },
+    {
+      "id": "dec20_followup_0_line_29",
+      "label": "Línea 29 · La clasificación nativa conserva la misma operación pendiente cuando el servidor está ocupado. No re",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 29",
+      "_origin": "semantic",
+      "content": "La clasificación nativa conserva la misma operación pendiente cuando el servidor está ocupado. No reenvía mensajes; registra avance comercial, etapa inicial cuando corresponde y tarea. Respeta etapas avanzadas y elecciones posteriores del asesor. Reautenticaciones guardadas inspeccionadas sólo mediante booleanos de campo lleno/correo, sin extraer secretos."
+    },
+    {
+      "id": "dec20_followup_0_line_31",
+      "label": "Línea 31 · La tarea de asignación masiva nueva NO quedó terminada. Una interrupción reinició el navegador y cer",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 31",
+      "_origin": "semantic",
+      "content": "La tarea de asignación masiva nueva NO quedó terminada. Una interrupción reinició el navegador y cerró la pestaña tras observar2364rutas/1131aptas/1233retenidas, antes de cualquier registro. Una vista nueva consultó el mismo lote dfa67233-e5ee-46d2-ae73-19aa43af9a92:0registradas/0asignadas/0cola. La revisión parcial residía en memoria del navegador y se perdió. No presentar1131como asignadas, enviadas o cola duradera. Falta repetir revisión sólo lectura y registrar sus aptos; conservar clasificación terminada, rutas procesadas y33recuperaciones sin repetirlas. La nueva vista conserva remitente, vigencia, evidencia y código, sin lanzar otra revisión aún."
+    },
+    {
+      "id": "dec20_followup_0_line_33",
+      "label": "Línea 33 · Resultados agregados observados al cierre; no mezclar fichas, rutas, ejecuciones o mensajes:",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 33",
+      "_origin": "semantic",
+      "content": "Resultados agregados observados al cierre; no mezclar fichas, rutas, ejecuciones o mensajes:"
+    },
+    {
+      "id": "dec20_followup_0_line_35",
+      "label": "Línea 35 · ```json",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 35",
+      "_origin": "semantic",
+      "content": "```json"
+    },
+    {
+      "id": "dec20_followup_0_line_36",
+      "label": "Línea 36 · {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 36",
+      "_origin": "semantic",
+      "content": "{"
+    },
+    {
+      "id": "dec20_followup_0_line_37",
+      "label": "Línea 37 ·   \"final_stage_counts\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 37",
+      "_origin": "semantic",
+      "content": "  \"final_stage_counts\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_38",
+      "label": "Línea 38 ·     \"Nuevo\": 425,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 38",
+      "_origin": "semantic",
+      "content": "    \"Nuevo\": 425,"
+    },
+    {
+      "id": "dec20_followup_0_line_39",
+      "label": "Línea 39 ·     \"Calificación\": 322,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 39",
+      "_origin": "semantic",
+      "content": "    \"Calificación\": 322,"
+    },
+    {
+      "id": "dec20_followup_0_line_40",
+      "label": "Línea 40 ·     \"Programa definido\": 32,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 40",
+      "_origin": "semantic",
+      "content": "    \"Programa definido\": 32,"
+    },
+    {
+      "id": "dec20_followup_0_line_41",
+      "label": "Línea 41 ·     \"Propuesta y financiación\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 41",
+      "_origin": "semantic",
+      "content": "    \"Propuesta y financiación\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_42",
+      "label": "Línea 42 ·     \"Dudas y objeciones\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 42",
+      "_origin": "semantic",
+      "content": "    \"Dudas y objeciones\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_43",
+      "label": "Línea 43 ·     \"Inscripción\": 41,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 43",
+      "_origin": "semantic",
+      "content": "    \"Inscripción\": 41,"
+    },
+    {
+      "id": "dec20_followup_0_line_44",
+      "label": "Línea 44 ·     \"Matriculado\": 30,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 44",
+      "_origin": "semantic",
+      "content": "    \"Matriculado\": 30,"
+    },
+    {
+      "id": "dec20_followup_0_line_45",
+      "label": "Línea 45 ·     \"Seguimiento\": 6209,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 45",
+      "_origin": "semantic",
+      "content": "    \"Seguimiento\": 6209,"
+    },
+    {
+      "id": "dec20_followup_0_line_46",
+      "label": "Línea 46 ·     \"Cerrado sin matrícula\": 83",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 46",
+      "_origin": "semantic",
+      "content": "    \"Cerrado sin matrícula\": 83"
+    },
+    {
+      "id": "dec20_followup_0_line_47",
+      "label": "Línea 47 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 47",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_48",
+      "label": "Línea 48 ·   \"stage_total\": 7142,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 48",
+      "_origin": "semantic",
+      "content": "  \"stage_total\": 7142,"
+    },
+    {
+      "id": "dec20_followup_0_line_49",
+      "label": "Línea 49 ·   \"stage_cutoff_local\": \"2026-12-20T18:48:00-05:00\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 49",
+      "_origin": "semantic",
+      "content": "  \"stage_cutoff_local\": \"2026-12-20T18:48:00-05:00\","
+    },
+    {
+      "id": "dec20_followup_0_line_50",
+      "label": "Línea 50 ·   \"classification\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 50",
+      "_origin": "semantic",
+      "content": "  \"classification\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_51",
+      "label": "Línea 51 ·     \"pages\": 614,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 51",
+      "_origin": "semantic",
+      "content": "    \"pages\": 614,"
+    },
+    {
+      "id": "dec20_followup_0_line_52",
+      "label": "Línea 52 ·     \"unique_contacts\": 1417,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 52",
+      "_origin": "semantic",
+      "content": "    \"unique_contacts\": 1417,"
+    },
+    {
+      "id": "dec20_followup_0_line_53",
+      "label": "Línea 53 ·     \"changes\": 1418,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 53",
+      "_origin": "semantic",
+      "content": "    \"changes\": 1418,"
+    },
+    {
+      "id": "dec20_followup_0_line_54",
+      "label": "Línea 54 ·     \"complete\": true",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 54",
+      "_origin": "semantic",
+      "content": "    \"complete\": true"
+    },
+    {
+      "id": "dec20_followup_0_line_55",
+      "label": "Línea 55 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 55",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_56",
+      "label": "Línea 56 ·   \"census\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 56",
+      "_origin": "semantic",
+      "content": "  \"census\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_57",
+      "label": "Línea 57 ·     \"routes\": 7143,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 57",
+      "_origin": "semantic",
+      "content": "    \"routes\": 7143,"
+    },
+    {
+      "id": "dec20_followup_0_line_58",
+      "label": "Línea 58 ·     \"contacts\": 6814,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 58",
+      "_origin": "semantic",
+      "content": "    \"contacts\": 6814,"
+    },
+    {
+      "id": "dec20_followup_0_line_59",
+      "label": "Línea 59 ·     \"cutoff_local\": \"2026-12-20T18:24:15-05:00\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 59",
+      "_origin": "semantic",
+      "content": "    \"cutoff_local\": \"2026-12-20T18:24:15-05:00\","
+    },
+    {
+      "id": "dec20_followup_0_line_60",
+      "label": "Línea 60 ·     \"sequential\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 60",
+      "_origin": "semantic",
+      "content": "    \"sequential\": true,"
+    },
+    {
+      "id": "dec20_followup_0_line_61",
+      "label": "Línea 61 ·     \"groups\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 61",
+      "_origin": "semantic",
+      "content": "    \"groups\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_62",
+      "label": "Línea 62 ·       \"human_pending\": 260,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 62",
+      "_origin": "semantic",
+      "content": "      \"human_pending\": 260,"
+    },
+    {
+      "id": "dec20_followup_0_line_63",
+      "label": "Línea 63 ·       \"awaiting_reply\": 4389,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 63",
+      "_origin": "semantic",
+      "content": "      \"awaiting_reply\": 4389,"
+    },
+    {
+      "id": "dec20_followup_0_line_64",
+      "label": "Línea 64 ·       \"excluded\": 162,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 64",
+      "_origin": "semantic",
+      "content": "      \"excluded\": 162,"
+    },
+    {
+      "id": "dec20_followup_0_line_65",
+      "label": "Línea 65 ·       \"our_reply_due\": 296,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 65",
+      "_origin": "semantic",
+      "content": "      \"our_reply_due\": 296,"
+    },
+    {
+      "id": "dec20_followup_0_line_66",
+      "label": "Línea 66 ·       \"uncertain_or_pending\": 18,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 66",
+      "_origin": "semantic",
+      "content": "      \"uncertain_or_pending\": 18,"
+    },
+    {
+      "id": "dec20_followup_0_line_67",
+      "label": "Línea 67 ·       \"finished_do_not_restart\": 403,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 67",
+      "_origin": "semantic",
+      "content": "      \"finished_do_not_restart\": 403,"
+    },
+    {
+      "id": "dec20_followup_0_line_68",
+      "label": "Línea 68 ·       \"progress_followup\": 435,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 68",
+      "_origin": "semantic",
+      "content": "      \"progress_followup\": 435,"
+    },
+    {
+      "id": "dec20_followup_0_line_69",
+      "label": "Línea 69 ·       \"stopped_review\": 337,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 69",
+      "_origin": "semantic",
+      "content": "      \"stopped_review\": 337,"
+    },
+    {
+      "id": "dec20_followup_0_line_70",
+      "label": "Línea 70 ·       \"no_verified_exchange\": 842,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 70",
+      "_origin": "semantic",
+      "content": "      \"no_verified_exchange\": 842,"
+    },
+    {
+      "id": "dec20_followup_0_line_71",
+      "label": "Línea 71 ·       \"student_procedure\": 1",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 71",
+      "_origin": "semantic",
+      "content": "      \"student_procedure\": 1"
+    },
+    {
+      "id": "dec20_followup_0_line_72",
+      "label": "Línea 72 ·     },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 72",
+      "_origin": "semantic",
+      "content": "    },"
+    },
+    {
+      "id": "dec20_followup_0_line_73",
+      "label": "Línea 73 ·     \"proposed_timing_not_enrollments\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 73",
+      "_origin": "semantic",
+      "content": "    \"proposed_timing_not_enrollments\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_74",
+      "label": "Línea 74 ·       \"8h\": 149,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 74",
+      "_origin": "semantic",
+      "content": "      \"8h\": 149,"
+    },
+    {
+      "id": "dec20_followup_0_line_75",
+      "label": "Línea 75 ·       \"36h\": 185,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 75",
+      "_origin": "semantic",
+      "content": "      \"36h\": 185,"
+    },
+    {
+      "id": "dec20_followup_0_line_76",
+      "label": "Línea 76 ·       \"60h\": 4041",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 76",
+      "_origin": "semantic",
+      "content": "      \"60h\": 4041"
+    },
+    {
+      "id": "dec20_followup_0_line_77",
+      "label": "Línea 77 ·     }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 77",
+      "_origin": "semantic",
+      "content": "    }"
+    },
+    {
+      "id": "dec20_followup_0_line_78",
+      "label": "Línea 78 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 78",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_79",
+      "label": "Línea 79 ·   \"recovery\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 79",
+      "_origin": "semantic",
+      "content": "  \"recovery\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_80",
+      "label": "Línea 80 ·     \"candidates\": 382,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 80",
+      "_origin": "semantic",
+      "content": "    \"candidates\": 382,"
+    },
+    {
+      "id": "dec20_followup_0_line_81",
+      "label": "Línea 81 ·     \"review_eligible\": 35,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 81",
+      "_origin": "semantic",
+      "content": "    \"review_eligible\": 35,"
+    },
+    {
+      "id": "dec20_followup_0_line_82",
+      "label": "Línea 82 ·     \"review_held\": 347,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 82",
+      "_origin": "semantic",
+      "content": "    \"review_held\": 347,"
+    },
+    {
+      "id": "dec20_followup_0_line_83",
+      "label": "Línea 83 ·     \"registered\": 33,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 83",
+      "_origin": "semantic",
+      "content": "    \"registered\": 33,"
+    },
+    {
+      "id": "dec20_followup_0_line_84",
+      "label": "Línea 84 ·     \"resumed\": 33,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 84",
+      "_origin": "semantic",
+      "content": "    \"resumed\": 33,"
+    },
+    {
+      "id": "dec20_followup_0_line_85",
+      "label": "Línea 85 ·     \"changed_held_at_register\": 2,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 85",
+      "_origin": "semantic",
+      "content": "    \"changed_held_at_register\": 2,"
+    },
+    {
+      "id": "dec20_followup_0_line_86",
+      "label": "Línea 86 ·     \"pending\": 0",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 86",
+      "_origin": "semantic",
+      "content": "    \"pending\": 0"
+    },
+    {
+      "id": "dec20_followup_0_line_87",
+      "label": "Línea 87 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 87",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_88",
+      "label": "Línea 88 ·   \"delivery_aggregate_all_three_cohorts\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 88",
+      "_origin": "semantic",
+      "content": "  \"delivery_aggregate_all_three_cohorts\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_89",
+      "label": "Línea 89 ·     \"executions\": 464,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 89",
+      "_origin": "semantic",
+      "content": "    \"executions\": 464,"
+    },
+    {
+      "id": "dec20_followup_0_line_90",
+      "label": "Línea 90 ·     \"includes_old_431\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 90",
+      "_origin": "semantic",
+      "content": "    \"includes_old_431\": true,"
+    },
+    {
+      "id": "dec20_followup_0_line_91",
+      "label": "Línea 91 ·     \"new_today_33\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 91",
+      "_origin": "semantic",
+      "content": "    \"new_today_33\": true,"
+    },
+    {
+      "id": "dec20_followup_0_line_92",
+      "label": "Línea 92 ·     \"accepted_messages\": 446,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 92",
+      "_origin": "semantic",
+      "content": "    \"accepted_messages\": 446,"
+    },
+    {
+      "id": "dec20_followup_0_line_93",
+      "label": "Línea 93 ·     \"delivered_including_read\": 395,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 93",
+      "_origin": "semantic",
+      "content": "    \"delivered_including_read\": 395,"
+    },
+    {
+      "id": "dec20_followup_0_line_94",
+      "label": "Línea 94 ·     \"read\": 70,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 94",
+      "_origin": "semantic",
+      "content": "    \"read\": 70,"
+    },
+    {
+      "id": "dec20_followup_0_line_95",
+      "label": "Línea 95 ·     \"explicitly_attributed_replies\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 95",
+      "_origin": "semantic",
+      "content": "    \"explicitly_attributed_replies\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_96",
+      "label": "Línea 96 ·     \"provider_delivery_failed\": 35,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 96",
+      "_origin": "semantic",
+      "content": "    \"provider_delivery_failed\": 35,"
+    },
+    {
+      "id": "dec20_followup_0_line_97",
+      "label": "Línea 97 ·     \"unreachable\": 1,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 97",
+      "_origin": "semantic",
+      "content": "    \"unreachable\": 1,"
+    },
+    {
+      "id": "dec20_followup_0_line_98",
+      "label": "Línea 98 ·     \"uncertain\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 98",
+      "_origin": "semantic",
+      "content": "    \"uncertain\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_99",
+      "label": "Línea 99 ·     \"queued_sendjob\": 1,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 99",
+      "_origin": "semantic",
+      "content": "    \"queued_sendjob\": 1,"
+    },
+    {
+      "id": "dec20_followup_0_line_100",
+      "label": "Línea 100 ·     \"cutoff_local\": \"2026-12-20T18:21:15-05:00\"",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 100",
+      "_origin": "semantic",
+      "content": "    \"cutoff_local\": \"2026-12-20T18:21:15-05:00\""
+    },
+    {
+      "id": "dec20_followup_0_line_101",
+      "label": "Línea 101 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 101",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_102",
+      "label": "Línea 102 ·   \"sender_route_preparation\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 102",
+      "_origin": "semantic",
+      "content": "  \"sender_route_preparation\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_103",
+      "label": "Línea 103 ·     \"fresh_review_clear\": 695,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 103",
+      "_origin": "semantic",
+      "content": "    \"fresh_review_clear\": 695,"
+    },
+    {
+      "id": "dec20_followup_0_line_104",
+      "label": "Línea 104 ·     \"fresh_review_held_including_prepared_earlier\": 342,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 104",
+      "_origin": "semantic",
+      "content": "    \"fresh_review_held_including_prepared_earlier\": 342,"
+    },
+    {
+      "id": "dec20_followup_0_line_105",
+      "label": "Línea 105 ·     \"processed_lifetime_in_old_tab\": 1015,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 105",
+      "_origin": "semantic",
+      "content": "    \"processed_lifetime_in_old_tab\": 1015,"
+    },
+    {
+      "id": "dec20_followup_0_line_106",
+      "label": "Línea 106 ·     \"created_count_not_asserted\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 106",
+      "_origin": "semantic",
+      "content": "    \"created_count_not_asserted\": true,"
+    },
+    {
+      "id": "dec20_followup_0_line_107",
+      "label": "Línea 107 ·     \"complete\": true,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 107",
+      "_origin": "semantic",
+      "content": "    \"complete\": true,"
+    },
+    {
+      "id": "dec20_followup_0_line_108",
+      "label": "Línea 108 ·     \"contacts_created\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 108",
+      "_origin": "semantic",
+      "content": "    \"contacts_created\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_109",
+      "label": "Línea 109 ·     \"messages_created\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 109",
+      "_origin": "semantic",
+      "content": "    \"messages_created\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_110",
+      "label": "Línea 110 ·     \"consents_created\": 0",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 110",
+      "_origin": "semantic",
+      "content": "    \"consents_created\": 0"
+    },
+    {
+      "id": "dec20_followup_0_line_111",
+      "label": "Línea 111 ·   },",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 111",
+      "_origin": "semantic",
+      "content": "  },"
+    },
+    {
+      "id": "dec20_followup_0_line_112",
+      "label": "Línea 112 ·   \"assignment\": {",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 112",
+      "_origin": "semantic",
+      "content": "  \"assignment\": {"
+    },
+    {
+      "id": "dec20_followup_0_line_113",
+      "label": "Línea 113 ·     \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\",",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 113",
+      "_origin": "semantic",
+      "content": "    \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\","
+    },
+    {
+      "id": "dec20_followup_0_line_114",
+      "label": "Línea 114 ·     \"complete\": false,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 114",
+      "_origin": "semantic",
+      "content": "    \"complete\": false,"
+    },
+    {
+      "id": "dec20_followup_0_line_115",
+      "label": "Línea 115 ·     \"review_last_observed_routes\": 2364,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 115",
+      "_origin": "semantic",
+      "content": "    \"review_last_observed_routes\": 2364,"
+    },
+    {
+      "id": "dec20_followup_0_line_116",
+      "label": "Línea 116 ·     \"review_last_observed_eligible\": 1131,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 116",
+      "_origin": "semantic",
+      "content": "    \"review_last_observed_eligible\": 1131,"
+    },
+    {
+      "id": "dec20_followup_0_line_117",
+      "label": "Línea 117 ·     \"review_last_observed_held\": 1233,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 117",
+      "_origin": "semantic",
+      "content": "    \"review_last_observed_held\": 1233,"
+    },
+    {
+      "id": "dec20_followup_0_line_118",
+      "label": "Línea 118 ·     \"registered\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 118",
+      "_origin": "semantic",
+      "content": "    \"registered\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_119",
+      "label": "Línea 119 ·     \"enrolled\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 119",
+      "_origin": "semantic",
+      "content": "    \"enrolled\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_120",
+      "label": "Línea 120 ·     \"pending_server_queue\": 0,",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 120",
+      "_origin": "semantic",
+      "content": "    \"pending_server_queue\": 0,"
+    },
+    {
+      "id": "dec20_followup_0_line_121",
+      "label": "Línea 121 ·     \"reason\": \"Browser session reset closed review tab before registration. Fresh native status conf",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 121",
+      "_origin": "semantic",
+      "content": "    \"reason\": \"Browser session reset closed review tab before registration. Fresh native status confirms zero records for this cohort; partial signatures and cursor were not persisted. Do not claim 1131 assigned or sent.\","
+    },
+    {
+      "id": "dec20_followup_0_line_122",
+      "label": "Línea 122 ·     \"next_action\": \"Repeat read-only review in native CRM then register only apt fresh signed candid",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 122",
+      "_origin": "semantic",
+      "content": "    \"next_action\": \"Repeat read-only review in native CRM then register only apt fresh signed candidates; do not repeat completed classification, route creation, flow activations or 33 recovery registrations.\""
+    },
+    {
+      "id": "dec20_followup_0_line_123",
+      "label": "Línea 123 ·   }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 123",
+      "_origin": "semantic",
+      "content": "  }"
+    },
+    {
+      "id": "dec20_followup_0_line_124",
+      "label": "Línea 124 · }",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 124",
+      "_origin": "semantic",
+      "content": "}"
+    },
+    {
+      "id": "dec20_followup_0_line_125",
+      "label": "Línea 125 · ```",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 125",
+      "_origin": "semantic",
+      "content": "```"
+    },
+    {
+      "id": "dec20_followup_0_line_127",
+      "label": "Línea 127 · | Etapa CRM al último corte | Fichas |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 127",
+      "_origin": "semantic",
+      "content": "| Etapa CRM al último corte | Fichas |"
+    },
+    {
+      "id": "dec20_followup_0_line_128",
+      "label": "Línea 128 · |---|---:|",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 128",
+      "_origin": "semantic",
+      "content": "|---|---:|"
+    },
+    {
+      "id": "dec20_followup_0_line_129",
+      "label": "Línea 129 · | Nuevo | 425 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 129",
+      "_origin": "semantic",
+      "content": "| Nuevo | 425 |"
+    },
+    {
+      "id": "dec20_followup_0_line_130",
+      "label": "Línea 130 · | Calificación | 322 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 130",
+      "_origin": "semantic",
+      "content": "| Calificación | 322 |"
+    },
+    {
+      "id": "dec20_followup_0_line_131",
+      "label": "Línea 131 · | Programa definido | 32 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 131",
+      "_origin": "semantic",
+      "content": "| Programa definido | 32 |"
+    },
+    {
+      "id": "dec20_followup_0_line_132",
+      "label": "Línea 132 · | Propuesta y financiación | 0 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 132",
+      "_origin": "semantic",
+      "content": "| Propuesta y financiación | 0 |"
+    },
+    {
+      "id": "dec20_followup_0_line_133",
+      "label": "Línea 133 · | Dudas y objeciones | 0 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 133",
+      "_origin": "semantic",
+      "content": "| Dudas y objeciones | 0 |"
+    },
+    {
+      "id": "dec20_followup_0_line_134",
+      "label": "Línea 134 · | Inscripción | 41 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 134",
+      "_origin": "semantic",
+      "content": "| Inscripción | 41 |"
+    },
+    {
+      "id": "dec20_followup_0_line_135",
+      "label": "Línea 135 · | Matriculado | 30 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 135",
+      "_origin": "semantic",
+      "content": "| Matriculado | 30 |"
+    },
+    {
+      "id": "dec20_followup_0_line_136",
+      "label": "Línea 136 · | Seguimiento | 6209 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 136",
+      "_origin": "semantic",
+      "content": "| Seguimiento | 6209 |"
+    },
+    {
+      "id": "dec20_followup_0_line_137",
+      "label": "Línea 137 · | Cerrado sin matrícula | 83 |",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 137",
+      "_origin": "semantic",
+      "content": "| Cerrado sin matrícula | 83 |"
+    },
+    {
+      "id": "dec20_followup_0_line_139",
+      "label": "Línea 139 · El censo se obtiene por lotes secuenciales y no constituye un corte atómico. Las cifras de rutas no ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 139",
+      "_origin": "semantic",
+      "content": "El censo se obtiene por lotes secuenciales y no constituye un corte atómico. Las cifras de rutas no garantizan personas únicas por teléfono. La clasificación de SIIE o un pago informado no acreditan una matrícula o pago financiero. Reanudado, registrado, preparado, aceptado, entregado y leído son estados diferentes. Las respuestas se atribuyen sólo con la evidencia nativa disponible."
+    },
+    {
+      "id": "dec20_followup_0_line_141",
+      "label": "Línea 141 · No repetir versiones, activaciones, altas, grants, registros de recuperación ni mensajes después de ",
+      "file_type": "document",
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 141",
+      "_origin": "semantic",
+      "content": "No repetir versiones, activaciones, altas, grants, registros de recuperación ni mensajes después de una interrupción. Consultar el estado del mismo lote y su operación pendiente. Los casos retenidos conservan sus motivos; no borrar sus protecciones para aumentar el alcance. Sin DDL, cambios de precios globales, documentos legales, expedientes académicos, volantes/pagos SIIE, modelos, límites, servicios o pilotos. Documentación y Graphify offline separados de la memoria CRM; no redesplegar backend por los documentos finales."
+    },
+    {
+      "id": "dec20_followup_1",
+      "label": "followup-rescue-30dic-20261220.json",
+      "file_type": "document",
+      "source_file": "artifacts/live/followup-rescue-30dic-20261220.json",
+      "source_location": "Documento completo hasta EOF",
+      "_origin": "semantic",
+      "captured_at": "2026-12-21T04:51:52.812175+00:00",
+      "content": "{\n  \"audited_at_utc\": \"2026-12-21T04:51:52.812175+00:00\",\n  \"configuration\": {\n    \"date\": \"2026-12-20\",\n    \"flow_expiry_browser_local\": \"2026-12-30T23:59\",\n    \"flows\": [\n      {\n        \"name\": \"CBN 311 · Campañas sin respuesta · Otros programas y PREICFES · 8-36-60h · 07Dic2026\",\n        \"version\": 4,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 0,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN 311 · Conversaciones con beca · Logística Aduanas Turismo · 8-36-60h · 07Dic2026\",\n        \"version\": 3,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN 311 · Conversaciones con beca · Gastronomía · 8-36-60h · 07Dic2026\",\n        \"version\": 3,\n        \"trigger_version\": 2,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN · Beca Logística, Aduanas y Turismo · 8h, 36h y cierre 60h\",\n        \"version\": 7,\n        \"trigger_version\": 5,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      },\n      {\n        \"name\": \"CBN · Beca Gastronomía · 8h, 36h y cierre 60h\",\n        \"version\": 7,\n        \"trigger_version\": 5,\n        \"body_deadline_variables_updated\": 2,\n        \"active\": true,\n        \"trigger_active\": true\n      }\n    ],\n    \"initial_stage_counts\": {\n      \"Nuevo\": 838,\n      \"Calificación\": 1173,\n      \"Programa definido\": 32,\n      \"Propuesta y financiación\": 0,\n      \"Dudas y objeciones\": 0,\n      \"Inscripción\": 41,\n      \"Matriculado\": 30,\n      \"Seguimiento\": 4933,\n      \"Cerrado sin matrícula\": 83\n    },\n    \"initial_total\": 7130,\n    \"initial_query_errors\": 2,\n    \"first_classification_checkpoint\": {\n      \"pages\": 27,\n      \"processed\": 76,\n      \"updated\": 76\n    },\n    \"functional_commit\": \"7a59bd2c1\",\n    \"deployment\": \"xsdqt4ouvmlxa3e1zqma9eta\",\n    \"tests_passed\": 445,\n    \"manual_messages\": 0,\n    \"manual_retries\": 0,\n    \"exclusions_preserved\": true,\n    \"frontend_tests_passed\": 75,\n    \"manual_meta_alternative\": {\n      \"name\": \"CBN 311 · Alternativa Meta · Conversaciones generales · 8-36-60h · Hasta30Dic2026\",\n      \"version\": 2,\n      \"active\": false,\n      \"new_trigger\": false,\n      \"expiry_local\": \"2026-12-30T23:59\",\n      \"first_template\": \"cbn_crm_reactivacion_formacion_v1\",\n      \"later_templates_unchanged\": true,\n      \"paused\": true,\n      \"reason\": \"Fresh editor confirms original general v4 already uses Meta in step0; redundant copy paused before any assignment registration.\",\n      \"executions_created\": 0\n    },\n    \"assignment_origin_regression_tests\": 46\n  },\n  \"results\": {\n    \"final_stage_counts\": {\n      \"Nuevo\": 425,\n      \"Calificación\": 322,\n      \"Programa definido\": 32,\n      \"Propuesta y financiación\": 0,\n      \"Dudas y objeciones\": 0,\n      \"Inscripción\": 41,\n      \"Matriculado\": 30,\n      \"Seguimiento\": 6209,\n      \"Cerrado sin matrícula\": 83\n    },\n    \"stage_total\": 7142,\n    \"stage_cutoff_local\": \"2026-12-20T18:48:00-05:00\",\n    \"classification\": {\n      \"pages\": 614,\n      \"unique_contacts\": 1417,\n      \"changes\": 1418,\n      \"complete\": true\n    },\n    \"census\": {\n      \"routes\": 7143,\n      \"contacts\": 6814,\n      \"cutoff_local\": \"2026-12-20T18:24:15-05:00\",\n      \"sequential\": true,\n      \"groups\": {\n        \"human_pending\": 260,\n        \"awaiting_reply\": 4389,\n        \"excluded\": 162,\n        \"our_reply_due\": 296,\n        \"uncertain_or_pending\": 18,\n        \"finished_do_not_restart\": 403,\n        \"progress_followup\": 435,\n        \"stopped_review\": 337,\n        \"no_verified_exchange\": 842,\n        \"student_procedure\": 1\n      },\n      \"proposed_timing_not_enrollments\": {\n        \"8h\": 149,\n        \"36h\": 185,\n        \"60h\": 4041\n      }\n    },\n    \"recovery\": {\n      \"candidates\": 382,\n      \"review_eligible\": 35,\n      \"review_held\": 347,\n      \"registered\": 33,\n      \"resumed\": 33,\n      \"changed_held_at_register\": 2,\n      \"pending\": 0\n    },\n    \"delivery_aggregate_all_three_cohorts\": {\n      \"executions\": 464,\n      \"includes_old_431\": true,\n      \"new_today_33\": true,\n      \"accepted_messages\": 446,\n      \"delivered_including_read\": 395,\n      \"read\": 70,\n      \"explicitly_attributed_replies\": 0,\n      \"provider_delivery_failed\": 35,\n      \"unreachable\": 1,\n      \"uncertain\": 0,\n      \"queued_sendjob\": 1,\n      \"cutoff_local\": \"2026-12-20T18:21:15-05:00\"\n    },\n    \"sender_route_preparation\": {\n      \"fresh_review_clear\": 695,\n      \"fresh_review_held_including_prepared_earlier\": 342,\n      \"processed_lifetime_in_old_tab\": 1015,\n      \"created_count_not_asserted\": true,\n      \"complete\": true,\n      \"contacts_created\": 0,\n      \"messages_created\": 0,\n      \"consents_created\": 0\n    },\n    \"assignment\": {\n      \"cohort\": \"dfa67233-e5ee-46d2-ae73-19aa43af9a92\",\n      \"complete\": false,\n      \"review_last_observed_routes\": 2364,\n      \"review_last_observed_eligible\": 1131,\n      \"review_last_observed_held\": 1233,\n      \"registered\": 0,\n      \"enrolled\": 0,\n      \"pending_server_queue\": 0,\n      \"reason\": \"Browser session reset closed review tab before registration. Fresh native status confirms zero records for this cohort; partial signatures and cursor were not persisted. Do not claim 1131 assigned or sent.\",\n      \"next_action\": \"Repeat read-only review in native CRM then register only apt fresh signed candidates; do not repeat completed classification, route creation, flow activations or 33 recovery registrations.\"\n    }\n  },\n  \"evidence\": \"Native CRM, campaign editor, recovery review and Coolify UI. Aggregate only.\",\n  \"privacy\": \"Private contact data and downloaded census CSV remain in .local only.\"\n}\n"
+    }
+  ],
+  "edges": [
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_3",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 3",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_5",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 5",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_7",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 7",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_8",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 8",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_9",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 9",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_10",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 10",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_11",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 11",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_12",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 12",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_13",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 13",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_15",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 15",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_17",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 17",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_19",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 19",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_21",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 21",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_23",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 23",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_25",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 25",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_27",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 27",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_29",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 29",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_31",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 31",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_33",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 33",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_35",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 35",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_36",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 36",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_37",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 37",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_38",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 38",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_39",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 39",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_40",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 40",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_41",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 41",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_42",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 42",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_43",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 43",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_44",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 44",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_45",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 45",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_46",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 46",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_47",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 47",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_48",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 48",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_49",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 49",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_50",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 50",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_51",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 51",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_52",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 52",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_53",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 53",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_54",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 54",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_55",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 55",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_56",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 56",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_57",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 57",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_58",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 58",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_59",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 59",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_60",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 60",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_61",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 61",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_62",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 62",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_63",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 63",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_64",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 64",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_65",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 65",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_66",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 66",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_67",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 67",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_68",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 68",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_69",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 69",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_70",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 70",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_71",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 71",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_72",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 72",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_73",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 73",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_74",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 74",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_75",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 75",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_76",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 76",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_77",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 77",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_78",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 78",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_79",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 79",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_80",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 80",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_81",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 81",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_82",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 82",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_83",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 83",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_84",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 84",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_85",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 85",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_86",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 86",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_87",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 87",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_88",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 88",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_89",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 89",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_90",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 90",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_91",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 91",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_92",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 92",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_93",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 93",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_94",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 94",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_95",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 95",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_96",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 96",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_97",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 97",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_98",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 98",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_99",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 99",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_100",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 100",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_101",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 101",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_102",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 102",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_103",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 103",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_104",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 104",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_105",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 105",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_106",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 106",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_107",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 107",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_108",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 108",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_109",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 109",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_110",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 110",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_111",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 111",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_112",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 112",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_113",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 113",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_114",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 114",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_115",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 115",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_116",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 116",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_117",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 117",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_118",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 118",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_119",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 119",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_120",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 120",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_121",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 121",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_122",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 122",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_123",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 123",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_124",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 124",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_125",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 125",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_127",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 127",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_128",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 128",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_129",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 129",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_130",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 130",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_131",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 131",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_132",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 132",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_133",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 133",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_134",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 134",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_135",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 135",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_136",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 136",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_137",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 137",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_139",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 139",
+      "weight": 1,
+      "_origin": "semantic"
+    },
+    {
+      "source": "dec20_followup_0",
+      "target": "dec20_followup_0_line_141",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
+      "source_location": "Línea 141",
+      "weight": 1,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_accounting": {
+    "host_agent_tokens": "not_measured",
+    "external_provider_calls_for_extraction": 0
+  },
+  "coverage": {
+    "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md": 141,
+    "artifacts/live/followup-rescue-30dic-20261220.json": 178
+  },
+  "source_sha256": {
+    "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md": "cf7778b9b6a8fcabaa5fbb06fefbb8944b90d512227d8a6565a29dd8fc01b3ed",
+    "artifacts/live/followup-rescue-30dic-20261220.json": "b052ceb949cdcb32c1483c6d66b883fd6627b3631e943c40e9c7552479913710"
+  },
+  "source_bytes": {
+    "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md": 10665,
+    "artifacts/live/followup-rescue-30dic-20261220.json": 6004
+  }
+}

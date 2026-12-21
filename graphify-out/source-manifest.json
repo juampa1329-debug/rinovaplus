@@ -112,6 +112,11 @@
       "lines": 80,
       "kind": "semantic"
     },
+    "artifacts/live/followup-rescue-30dic-20261220.json": {
+      "sha256": "b052ceb949cdcb32c1483c6d66b883fd6627b3631e943c40e9c7552479913710",
+      "lines": 178,
+      "kind": "semantic"
+    },
     "artifacts/live/followup-wp-new-contacts-30dic-launch-20261218.json": {
       "sha256": "ade210485f40c103717ac857b5038797a3d733f41a8ec00a1c785c563c0cba22",
       "lines": 416,
@@ -468,8 +473,8 @@
       "kind": "semantic"
     },
     "backend/app/institutional/api.py": {
-      "sha256": "6119129e9d8a697801d0bbef3e0d5ea209dc7be14b200da0436bb45166b0c711",
-      "lines": 729,
+      "sha256": "3a1660cc1aece6872de827e3679bbc0baf4e67a326bf5a6d454082a8a7ae7b73",
+      "lines": 731,
       "kind": "code"
     },
     "backend/app/institutional/automatic_optout.py": {
@@ -493,8 +498,8 @@
       "kind": "code"
     },
     "backend/app/institutional/broadcast_conversation.py": {
-      "sha256": "8076cb367ce06063f47286cce56a71eb7534679fd9c13f9d1394d6c3ec20d912",
-      "lines": 120,
+      "sha256": "4e8ab0265c590b3cd826a040fda9b5e46e5a96681d16a0ca24fb7cf28539b1f5",
+      "lines": 132,
       "kind": "code"
     },
     "backend/app/institutional/broadcast_dispatch.py": {
@@ -588,8 +593,8 @@
       "kind": "code"
     },
     "backend/app/institutional/campaign_runtime.py": {
-      "sha256": "24f4a20ebaabfd44f8056dfcea7f38119b485bc5808f6e67e62a052ff9bbad98",
-      "lines": 1355,
+      "sha256": "70f767d39abd00ad561f51e2dc7ebdec5a468a289cf2d8d1fe99a9cdaf056c7c",
+      "lines": 1356,
       "kind": "code"
     },
     "backend/app/institutional/campaign_sources.py": {
@@ -603,8 +608,8 @@
       "kind": "code"
     },
     "backend/app/institutional/cbn_profile.py": {
-      "sha256": "2565c066a84870f2d5c9c0122afad626afc4eefc4fc376eecb636137f79081cc",
-      "lines": 281,
+      "sha256": "943a4ce1825c2c8ca737f89543ad471c13e3411d4b3d96ec51a51d4d9c3af997",
+      "lines": 336,
       "kind": "code"
     },
     "backend/app/institutional/channel_edits.py": {
@@ -613,8 +618,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_events.py": {
-      "sha256": "3920c3a38c38d3393ff5aec9515b63d4619fc4e2a247aa13610f6414b7224aaf",
-      "lines": 1045,
+      "sha256": "4fb2cd17e4b46eadbe989c1afadcdb96f631550fa7b12ba2ab76830b8e9b1f51",
+      "lines": 1053,
       "kind": "code"
     },
     "backend/app/institutional/channel_outbox.py": {
@@ -643,8 +648,8 @@
       "kind": "code"
     },
     "backend/app/institutional/channel_workspace.py": {
-      "sha256": "d7152ae55388a7fcf13b6d9b751fdfe100943563a5f55b3c4557b9ea788ef944",
-      "lines": 646,
+      "sha256": "06ae69dec74b4ac303ddd3949963c6423a3274c084ebe61cc48e65470aaec14d",
+      "lines": 649,
       "kind": "code"
     },
     "backend/app/institutional/comment_ai.py": {
@@ -663,8 +668,8 @@
       "kind": "code"
     },
     "backend/app/institutional/commercial_followup.py": {
-      "sha256": "f2d3771b342c41e6ebb07e005b3e013ab45242a360b14468aef6e609c0133a6c",
-      "lines": 646,
+      "sha256": "3f35fe5b570cdf68e3dd17a8c608a78e4134401f73c7e47779a03ded43a10622",
+      "lines": 666,
       "kind": "code"
     },
     "backend/app/institutional/contact_changes.py": {
@@ -683,8 +688,8 @@
       "kind": "code"
     },
     "backend/app/institutional/context_recovery.py": {
-      "sha256": "f805539cbd2de51d168316b974066b014e13fbd2e25818061b26a45a4dc77f54",
-      "lines": 106,
+      "sha256": "c55a935e24e6f0a9ea5d5e680583cda14dc65baf7db8303021674469297102db",
+      "lines": 112,
       "kind": "code"
     },
     "backend/app/institutional/continuity_pilot.py": {
@@ -702,14 +707,19 @@
       "lines": 108,
       "kind": "code"
     },
+    "backend/app/institutional/followup_assignment.py": {
+      "sha256": "a889227aab9a79e1835436b0c15fd64896f9f525765dfc60ff36bdb66e8a4134",
+      "lines": 464,
+      "kind": "code"
+    },
     "backend/app/institutional/followup_census.py": {
       "sha256": "c66ba931799460ca2c4ebdd3d830182de13cc38e9c549e71d904c972186f8af3",
       "lines": 214,
       "kind": "code"
     },
     "backend/app/institutional/followup_recovery.py": {
-      "sha256": "b18430a4a4492d9dee787397c66ffd74d0d614899f3059b1819d357bae4ec60f",
-      "lines": 460,
+      "sha256": "2c944929c0596c9d1b9b2be87a8d3653d8b9126c8fe36d74feea161744452ea0",
+      "lines": 470,
       "kind": "code"
     },
     "backend/app/institutional/followup_recovery_report.py": {
@@ -718,13 +728,13 @@
       "kind": "code"
     },
     "backend/app/institutional/followup_routes.py": {
-      "sha256": "b1083d1dccff7c5ecd80f335515f5d8698378fcb9dcaa5a2ea6844129dfd3990",
-      "lines": 171,
+      "sha256": "9ed22ce39e8b9f0ef189d42cd56f63179fd58f207e006f7ad3b510531c5e00b7",
+      "lines": 172,
       "kind": "code"
     },
     "backend/app/institutional/grounded_replies.py": {
-      "sha256": "506e3c2fb5db4234a443e04c5d49cb824cf929d636a4fe3ebdfef2620b30ea26",
-      "lines": 525,
+      "sha256": "8c0265b391bddcf612ebb9782e18e733d570f88343037a6b95f517e75a60e372",
+      "lines": 534,
       "kind": "code"
     },
     "backend/app/institutional/identity_review.py": {
@@ -758,8 +768,8 @@
       "kind": "code"
     },
     "backend/app/institutional/program_commercial.py": {
-      "sha256": "0adce43aad7c5f207ad3c1f6de6137e101fd432c5efccc12641c442c2f4a6d69",
-      "lines": 425,
+      "sha256": "ec92c7187a387c3f2bdfe1bda98dd8fece958623556c5323ba1f55af71df4bbb",
+      "lines": 426,
       "kind": "code"
     },
     "backend/app/institutional/prospect_excel.py": {
@@ -798,8 +808,8 @@
       "kind": "code"
     },
     "backend/app/institutional/reply_turns.py": {
-      "sha256": "c9ac30056b48cc19e7ea675e9a13a1737370088bb3d3536b8e527478cf6a5023",
-      "lines": 234,
+      "sha256": "e3b49d08b9991179435ba5a3a02ad8acfa113c60745fe1730a68007b9dde2d87",
+      "lines": 235,
       "kind": "code"
     },
     "backend/app/institutional/sales_contact.py": {
@@ -828,13 +838,13 @@
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes.py": {
-      "sha256": "9a6741cfa5c88feb3abb4f0b30a5948ee5464416b94996012c3c35cceb898e10",
-      "lines": 935,
+      "sha256": "9c6595f1c20a528f44766dadf2f43fa9e0385f05241291a79411021f27129696",
+      "lines": 937,
       "kind": "code"
     },
     "backend/app/institutional/siie_preicfes_client.py": {
-      "sha256": "d3beb4c954c322dff9f6ad5f7753591d818e3ac2012c32ffd53e7de6370add04",
-      "lines": 524,
+      "sha256": "aed125d654e71ab8495a80524ebc0a3437fb59188866dba5b5759fe6c466496c",
+      "lines": 530,
       "kind": "code"
     },
     "backend/app/institutional/siie_records.py": {
@@ -853,8 +863,8 @@
       "kind": "code"
     },
     "backend/app/institutional/voice_transcripts.py": {
-      "sha256": "ca4646df2faa7778c8eb2ab9f3639f38211e71f2c23ccb65c938b49377b81f41",
-      "lines": 104,
+      "sha256": "19ad6b93d1c064aaaaf4770f7d67683f7d860b3ad8ebb05d9318c5fa214e4cec",
+      "lines": 119,
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_aliases.py": {
@@ -863,8 +873,8 @@
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_gemini.py": {
-      "sha256": "e088899bdd535ecc5ff03b79209454919011654d86bbb79ef7bcfa50f1253b69",
-      "lines": 1322,
+      "sha256": "d8771c2624613886016a79ffd5bcc46f7034d807f650b3c7e0bc153748bd1d3c",
+      "lines": 1374,
       "kind": "code"
     },
     "backend/app/institutional/whatsapp_identity_link.py": {
@@ -898,8 +908,8 @@
       "kind": "code"
     },
     "backend/app/modules/agents/skill_policy.py": {
-      "sha256": "7ececbc68ba6edf1adbba70268302d5d95a23e149793ef197c9e537120f67dd6",
-      "lines": 348,
+      "sha256": "dc8390d8b8726d1dbc4affe63574e5f78f2656f4a120234dbc40981528f7189e",
+      "lines": 358,
       "kind": "code"
     },
     "backend/app/modules/agents/skills/pricing/SKILL.md": {
@@ -908,8 +918,8 @@
       "kind": "semantic"
     },
     "backend/app/modules/ai/application/admissions_prompt.py": {
-      "sha256": "1cf13369da0743955fcf87c8685bc963a2f680fe4b153ea2a354ed04799d2aa6",
-      "lines": 151,
+      "sha256": "f1ebe79c97858c946c53c332650bd9ba09b5227b1137115d49d0336978954b2f",
+      "lines": 162,
       "kind": "code"
     },
     "backend/app/modules/ai/domain/resilience.py": {
@@ -938,8 +948,8 @@
       "kind": "code"
     },
     "backend/tests/test_campaign_bounded_worker.py": {
-      "sha256": "d79cb6bc95910785e28e0747498f8e0def686746c00de3b8d92eda7b15d76b85",
-      "lines": 139,
+      "sha256": "c75201ea11d9ae1d4bdddda9608da1bef339a9990acda4a60096ed6608b5801e",
+      "lines": 154,
       "kind": "code"
     },
     "backend/tests/test_campaign_replacement.py": {
@@ -977,19 +987,24 @@
       "lines": 121,
       "kind": "code"
     },
+    "backend/tests/test_followup_assignment.py": {
+      "sha256": "e8a56a815678f62aeed86174586aa06b19256209e1a688e37c18aa375a43b6c6",
+      "lines": 286,
+      "kind": "code"
+    },
     "backend/tests/test_followup_census.py": {
       "sha256": "b6c25d1107c370376745257014034fff8cbe3ad3e0b2a3ea50e1820c4e57a869",
       "lines": 142,
       "kind": "code"
     },
     "backend/tests/test_followup_lock_progress.py": {
-      "sha256": "ef54b99b47536d59c9dc72e7ad59536ad8c93888df7cc05fb54d65ef9d148960",
-      "lines": 124,
+      "sha256": "3e1a21a6385a36ddfb142c487b5b97db4152817e32526a26f1bbcd34c9bdc4ca",
+      "lines": 127,
       "kind": "code"
     },
     "backend/tests/test_followup_recovery.py": {
-      "sha256": "114464c2eea5a7f5c73de84ada4411fbe22754820859c8f27df5de55c67ca3ef",
-      "lines": 224,
+      "sha256": "d103ebf273f7b34f3df62e8bf9ecdeda5b02e52be389a5d3b5df18c55aa4c2c7",
+      "lines": 243,
       "kind": "code"
     },
     "backend/tests/test_followup_recovery_report.py": {
@@ -998,8 +1013,8 @@
       "kind": "code"
     },
     "backend/tests/test_followup_routes.py": {
-      "sha256": "c36bfc7fd84f774502159f4c8a1b996dd8dacd52330123c2cbf042fe0cbafde8",
-      "lines": 122,
+      "sha256": "8a0349b29044087cf86054d951bac57d39a154f10c940fa4c988efc60c9f2c88",
+      "lines": 125,
       "kind": "code"
     },
     "backend/tests/test_grounded_social_replies.py": {
@@ -1053,8 +1068,8 @@
       "kind": "code"
     },
     "backend/tests/test_reply_turns.py": {
-      "sha256": "32bc94f1cb3383c3432dc0be3c5fb9f896b6b9b688a63e6b4c701124532e58ad",
-      "lines": 210,
+      "sha256": "7df23577dd44a7f98f340a6cbf2b4e9e665f195bf32a4085b6926446e7566bcf",
+      "lines": 249,
       "kind": "code"
     },
     "backend/tests/test_sales_contact.py": {
@@ -1063,8 +1078,8 @@
       "kind": "code"
     },
     "backend/tests/test_siie_environment_finance.py": {
-      "sha256": "22a663c71ef375e2537bac1d4649a2cd8f819bd0bec6d145e9e65626dd784eb8",
-      "lines": 838,
+      "sha256": "505db023dd9588dd91846c91a4af5750aed1d8e3b8a71eb14ebee465b2643d39",
+      "lines": 840,
       "kind": "code"
     },
     "backend/tests/test_siie_validation_diagnostics.py": {
@@ -1103,8 +1118,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "a7d50dee3e7732fdf2073b1b447044a137ecc80a548c10488802b181d4f4684a",
-      "lines": 803,
+      "sha256": "2df03872c4558cbbb69172307af6e0cdbcaec78bbf089a2696d290f1eede35a2",
+      "lines": 808,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1245,6 +1260,11 @@
     "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md": {
       "sha256": "4f107bae609c771f636fc82c32e5bf12c5def182db3ac92962f405b60771ad39",
       "lines": 55,
+      "kind": "semantic"
+    },
+    "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md": {
+      "sha256": "cf7778b9b6a8fcabaa5fbb06fefbb8944b90d512227d8a6565a29dd8fc01b3ed",
+      "lines": 141,
       "kind": "semantic"
     },
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md": {
@@ -1693,8 +1713,8 @@
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_COMMERCIAL_CHAT_TEST.md": {
-      "sha256": "59b666b54a1069f735d020a3af8b1350c29f024d5b2f2c25ef18d566d63b0aee",
-      "lines": 58,
+      "sha256": "c687dbb19eb67e4865c93351d8889c43397eb5627f89188aef343cb2cec6e34c",
+      "lines": 66,
       "kind": "semantic"
     },
     "docs/adaptation/SIIE_ENVIRONMENT_FINANCE_20261127.md": {
@@ -2138,8 +2158,8 @@
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261216-upstream.json": {
-      "sha256": "2fbf4104bf46b644d0a67cd363ceb0503bb0c3872f68352046ee125f687ef1f0",
-      "lines": 350,
+      "sha256": "38ab0089e723fdfc07fea8acf7b69270c0b27f6ead5cde9e5c18ee8956009641",
+      "lines": 990,
       "kind": "build_input"
     },
     "docs/adaptation/fragments/continuity-20261217-01.json": {
@@ -2155,6 +2175,11 @@
     "docs/adaptation/fragments/continuity-20261218-01.json": {
       "sha256": "95e790bfca2967685154e223305dbf78923957e85a2c670363a9f1bbe92175f8",
       "lines": 946,
+      "kind": "build_input"
+    },
+    "docs/adaptation/fragments/continuity-20261220-01.json": {
+      "sha256": "c0f1c77014ce7ee7fe5bc796ac7b549a88aeec911eb43d0cde1ec2986a05efb6",
+      "lines": 2505,
       "kind": "build_input"
     },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
@@ -2217,6 +2242,16 @@
       "lines": 449,
       "kind": "code"
     },
+    "frontend/src/institution/FollowupAssignments.test.tsx": {
+      "sha256": "9b411044262790ddd9440cae4b1d27e158b1f9dbb07250476fa96f23714095b1",
+      "lines": 129,
+      "kind": "code"
+    },
+    "frontend/src/institution/FollowupAssignments.tsx": {
+      "sha256": "96c46a6ca7268570507161dd2c0cc741968a071d9315d812889368d134014355",
+      "lines": 413,
+      "kind": "code"
+    },
     "frontend/src/institution/FollowupCensus.test.tsx": {
       "sha256": "7f3be33dfc9b16235f2ea61b3516144f79b8d83ede9260dcf22cb5e342eae190",
       "lines": 116,
@@ -2238,13 +2273,13 @@
       "kind": "code"
     },
     "frontend/src/institution/FollowupRoutes.test.tsx": {
-      "sha256": "f6fab7707c1284e663c2c4e96016b938b61b91183c0e7e153aed16d11d963489",
-      "lines": 46,
+      "sha256": "a16799d01b3e793ec6597583e1be8a98adcdf638c22ebcd6e62a820298548178",
+      "lines": 58,
       "kind": "code"
     },
     "frontend/src/institution/FollowupRoutes.tsx": {
-      "sha256": "3dcc2746c5bc673962a7c67b6d1ce0839c80d9a4b02ce5768f1b1fa9a0529936",
-      "lines": 218,
+      "sha256": "5913d874dd349aae316845bebaf0d7b051ac7131b1c9da1d18d29d400ddbe083",
+      "lines": 221,
       "kind": "code"
     },
     "frontend/src/institution/IdentityReview.test.tsx": {
@@ -2258,8 +2293,8 @@
       "kind": "code"
     },
     "frontend/src/institution/InboxDelivery.tsx": {
-      "sha256": "117c5ec5fc914770309e71f24dd8d963e5169112086431a400215e2c39c810c1",
-      "lines": 373,
+      "sha256": "da46f3ce57465d8ce2862672a465703b1d0d06e98bf0646e5c44274da71e92d0",
+      "lines": 380,
       "kind": "code"
     },
     "frontend/src/institution/InboxPresentation.tsx": {
@@ -2318,8 +2353,8 @@
       "kind": "code"
     },
     "frontend/src/institution/Workspace.tsx": {
-      "sha256": "4393b1008c0027cc1c5802873414acbb62d22c1a3a6e629a8669e11311f4a801",
-      "lines": 2874,
+      "sha256": "740df0e1b04c33300f4ad474d8b2306df745abd15d69af4803e0ffcccf408e03",
+      "lines": 2875,
       "kind": "code"
     },
     "frontend/src/institution/api.tsx": {
@@ -2413,6 +2448,7 @@
     "docs/adaptation/FOLLOWUP_OPERATOR_CHECK_20261207.md",
     "docs/adaptation/FOLLOWUP_RECOVERY_DELIVERY_20261207.md",
     "docs/adaptation/FOLLOWUP_RECOVERY_LAUNCH_20261207.md",
+    "docs/adaptation/FOLLOWUP_RESCUE_30DIC_20261220.md",
     "docs/adaptation/FOLLOWUP_SEQUENCE_POLICY_20261127.md",
     "docs/adaptation/FOLLOWUP_WP_NEW_CONTACTS_30DIC_LAUNCH_20261218.md",
     "docs/adaptation/FORM_PAYMENT_CLOSURE_FOLLOWUP_20261127.md",
@@ -2588,36 +2624,65 @@
     "docs/adaptation/fragments/continuity-20261216-upstream.json",
     "docs/adaptation/fragments/continuity-20261217-01.json",
     "docs/adaptation/fragments/continuity-20261217-02.json",
-    "docs/adaptation/fragments/continuity-20261218-01.json"
+    "docs/adaptation/fragments/continuity-20261218-01.json",
+    "docs/adaptation/fragments/continuity-20261220-01.json"
   ],
   "counts": {
-    "semantic_sources": 228,
-    "code_sources": 171,
-    "semantic_nodes": 1433,
-    "semantic_edges": 1815,
-    "ast_nodes": 2017,
-    "ast_edges": 6971,
+    "semantic_sources": 230,
+    "code_sources": 175,
+    "semantic_nodes": 1594,
+    "semantic_edges": 1974,
+    "ast_nodes": 2072,
+    "ast_edges": 7210,
     "literal_code_references": 49,
-    "raw_edges": 8835,
-    "nodes": 3450,
-    "edges": 7241,
-    "communities": 218
+    "raw_edges": 9233,
+    "nodes": 3666,
+    "edges": 7598,
+    "communities": 226
   },
   "integrity_counts": {
-    "excluded_dangling_edges": 1562,
+    "excluded_dangling_edges": 1601,
     "excluded_self_loop_edges": 2,
     "dangling_by_relation": {
-      "imports_from": 1050,
-      "imports": 495,
-      "calls": 17
+      "imports": 506,
+      "imports_from": 1079,
+      "calls": 16
     },
-    "duplicate_pair_groups": 27,
-    "compacted_parallel_edges": 29,
+    "duplicate_pair_groups": 29,
+    "compacted_parallel_edges": 31,
     "raw_missing_endpoints": 0,
     "raw_self_loops": 2
   },
-  "input_fingerprint": "69075d1b05f62dc19d96cc065f00fe79ab9df02259ebf55f76401c213a4bb441",
+  "input_fingerprint": "25484f9a31d836217944f32129231ef1a1a38658ce0e6bd923870303bd5cfe95",
   "parallel_pair_summary": [
+    {
+      "source": "backend_app_institutional_followup_assignment",
+      "target": "backend_app_institutional_campaigns",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/followup_assignment.py",
+          "source_location": "L16"
+        },
+        {
+          "source_file": "backend/app/institutional/followup_assignment.py",
+          "source_location": "L88"
+        }
+      ]
+    },
+    {
+      "source": "backend_app_institutional_followup_assignment",
+      "target": "backend_app_institutional_followup_assignment_register",
+      "locations": [
+        {
+          "source_file": "backend/app/institutional/followup_assignment.py",
+          "source_location": "L275"
+        },
+        {
+          "source_file": "backend/app/institutional/followup_assignment.py",
+          "source_location": "L293"
+        }
+      ]
+    },
     {
       "source": "backend_tests_test_broadcast_registered_setup",
       "target": "backend_app_institutional_broadcast_prospects",
@@ -2638,11 +2703,11 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/followup_recovery.py",
-          "source_location": "L223"
+          "source_location": "L233"
         },
         {
           "source_file": "backend/app/institutional/followup_recovery.py",
-          "source_location": "L245"
+          "source_location": "L255"
         }
       ]
     },
@@ -2884,11 +2949,11 @@
       "locations": [
         {
           "source_file": "backend/tests/test_siie_environment_finance.py",
-          "source_location": "L368"
+          "source_location": "L370"
         },
         {
           "source_file": "backend/tests/test_siie_environment_finance.py",
-          "source_location": "L369"
+          "source_location": "L371"
         }
       ]
     },
@@ -2940,11 +3005,11 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/commercial_followup.py",
-          "source_location": "L551"
+          "source_location": "L559"
         },
         {
           "source_file": "backend/app/institutional/commercial_followup.py",
-          "source_location": "L596"
+          "source_location": "L616"
         }
       ]
     },
@@ -2968,11 +3033,11 @@
       "locations": [
         {
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L50"
+          "source_location": "L51"
         },
         {
           "source_file": "frontend/src/institution/Workspace.tsx",
-          "source_location": "L62"
+          "source_location": "L63"
         }
       ]
     },
@@ -2982,11 +3047,11 @@
       "locations": [
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L947"
+          "source_location": "L978"
         },
         {
           "source_file": "backend/app/institutional/whatsapp_gemini.py",
-          "source_location": "L951"
+          "source_location": "L982"
         }
       ]
     },
@@ -3005,12 +3070,12 @@
       ]
     }
   ],
-  "graph_sha256": "2972c3e4001e26f36c91649812a1abd5bf17a331bc4cee4a1848ffd34e7b3eaa",
+  "graph_sha256": "f5cb698672f2ccab705be9428dd34502609cf500571169c248878295760b6022",
   "graphify_version": "0.9.36",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "42a6cba6601aa523011fab88b6e5dd1563d8fd466e8236a6b9d9903281b91127"
+  "query_sha256": "7203883109cce91dc282b6c1bb1f12bcb81e837ef2a54f540c447b969dedaa57"
 }
