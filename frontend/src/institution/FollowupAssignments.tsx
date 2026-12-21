@@ -40,6 +40,7 @@ type Result = {
 };
 
 const reasons: Record<string, string> = {
+  followup_assignment_identity_review: "El mismo destinatario aparece en otra ficha; revisar identidad sin duplicar",
   followup_assignment_existing_journey:
     "Ya tiene un seguimiento registrado; conservarlo sin repetir",
   followup_assignment_unique_approved_flow_required:

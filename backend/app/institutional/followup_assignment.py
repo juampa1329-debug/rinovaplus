@@ -93,6 +93,12 @@ def plan(c, s, target, expires, identity, available):
     if channel["Channel"] != "whatsapp" or channel["RequestedStatus"] != "connected" or channel["VerifiedStatus"] != "verified":
         raise HTTPException(409, "followup_assignment_sender_not_ready")
     contact = db.uid(str(source["CanonicalContactId"]))
+    if db.one(c, "SELECT TOP(1) i.IdentityId FROM crm_channels2.ExternalIdentity i "
+              "JOIN crm_channels2.Integration a ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
+              "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+              "WHERE i.InstitutionId=? AND a.Channel='whatsapp' AND i.ExternalId=? "
+              "AND COALESCE(g.TargetContactId,i.ContactId)<>?", db.institution(s), str(source["ExternalId"]), contact):
+        raise HTTPException(409, "followup_assignment_identity_review")
     progress, _ = read(c, s, contact)
     profile = db.one(c, "SELECT Type FROM crm.Contact WHERE ContactId=?", contact) or {}
     incoming, outgoing, pending = latest(c, s, identity, source["ConversationId"])

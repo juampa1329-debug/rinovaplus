@@ -26,7 +26,7 @@ def case(monkeypatch):
     monkeypatch.setattr(campaign_inactivity,"now",lambda:moment)
     p = dict(IdentityId=identity, IntegrationId=target, CanonicalContactId=contact, ContactId=contact,
              OriginalContactId=contact, ConversationId=conversation, Name="Ejemplo sintético", Stage="Seguimiento",
-             ControlMode="ai", ControlEpoch=1, ConversationState="open", IncomingCount=1, CustomValues="{}", ProgramId=9)
+             ControlMode="ai", ControlEpoch=1, ConversationState="open", IncomingCount=1, CustomValues="{}", ProgramId=9, ExternalId="573001234567")
     outgoing = dict(QueueId=queue, MessageId=message, CreatedAt=moment-timedelta(hours=70), Sequence=2)
     incoming = dict(MessageId=str(uuid4()), CreatedAt=moment-timedelta(hours=80), Sequence=1)
     steps = [dict(kind="send", meta_template_id=template, crm_template_id=None),
@@ -76,8 +76,11 @@ def test_assignment_uses_receipted_original_clock_and_existing_approved_flow(cas
     assert "Cierre" in value["message"] and name == "Ejemplo sintético"
 
 
-@pytest.mark.parametrize("reason",["human","optout","revoked","unregistered","unregistered_sibling","response","uncertain","payment","deleted","multiple_interests","old_history","no_receipt","journey","sibling","ambiguous","unapproved","paused","no_flow","other_exclusion"])
+@pytest.mark.parametrize("reason",["identity_conflict","human","optout","revoked","unregistered","unregistered_sibling","response","uncertain","payment","deleted","multiple_interests","old_history","no_receipt","journey","sibling","ambiguous","unapproved","paused","no_flow","other_exclusion"])
 def test_protected_or_ambiguous_cases_never_become_assignment_candidates(case,monkeypatch,reason):
+    if reason=="identity_conflict":
+        previous=f.db.one
+        monkeypatch.setattr(f.db,"one",lambda c,sql,*a:{"IdentityId":case.identity} if "COALESCE(g.TargetContactId,i.ContactId)<>?" in sql else previous(c,sql,*a))
     if reason=="human":case.p["ControlMode"]="human"
     if reason=="optout":monkeypatch.setattr(contact_preference,"blocked",lambda *_:True)
     if reason=="revoked":monkeypatch.setattr(broadcasts,"consent",lambda *_:dict(State="revoked"))
