@@ -293,9 +293,12 @@ def audience(c, s, campaign, *, controlled=False, target_identity=None, sending_
     from app.institutional.commercial_followup import progress_map, exclusion
     progress = progress_map(c, s)
     from app.institutional import broadcast_registered_notice as registered_notice
+    from app.institutional import broadcast_interest_selection as interest_selection
 
     notice = document.get("purpose") == registered_notice.PURPOSE
     notice_effects = registered_notice.prior_effects(c, s, campaign["TemplateId"], document["filters"].get("contact_ids", []), **({"sending_queue": sending_queue} if sending_queue else {})) if notice else set()
+    orientation = document.get("purpose") == interest_selection.PURPOSE
+    orientation_effects = registered_notice.prior_effects(c, s, campaign["TemplateId"], document["filters"].get("contact_ids", []), **({"sending_queue": sending_queue} if sending_queue else {})) if orientation else set()
     candidates = []
     scoped_candidates = (
         candidate_rows(c, s, document, target_identity=target_identity)
@@ -305,6 +308,12 @@ def audience(c, s, campaign, *, controlled=False, target_identity=None, sending_
         if not segments.matches(person, document, as_of):
             continue
         reasons = list(global_reasons)
+        if orientation:
+            orientation_reason = interest_selection.exclusion(document, template, person)
+            if orientation_reason:
+                reasons.append(orientation_reason)
+            if str(person["ContactId"]).lower() in orientation_effects:
+                reasons.append("interest_selection_prior_effect")
         notice_reason = registered_notice.exclusion(
             document, template, person, progress.get(uid(str(person["ContactId"])), {}),
         ) if notice else None

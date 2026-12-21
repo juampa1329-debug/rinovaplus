@@ -88,6 +88,7 @@ def delivery_sql():
         "WHERE a.InstitutionId=q.InstitutionId AND a.QueueId=q.QueueId "
         "AND r.IdentityId=q.IdentityId AND b.IntegrationId=q.IntegrationId "
         "AND JSON_VALUE(b.Document,'$.flow_id') IS NULL "
+        "AND COALESCE(JSON_VALUE(b.Document,'$.purpose'),'promotion')<>'interest_selection' "
         "AND NOT EXISTS(SELECT 1 FROM crm_campaign8.Step fs WHERE fs.InstitutionId=b.InstitutionId AND fs.NativeCampaignId=b.CampaignId)) "
     )
 

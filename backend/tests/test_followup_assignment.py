@@ -260,6 +260,26 @@ def test_preview_is_keyset_paged_read_only_and_sql_portable(case,monkeypatch):
     cursor.execute.assert_not_called()
 
 
+def test_selected_review_uses_same_signed_plan_and_skips_registered_cohort(case, monkeypatch):
+    from app.institutional import followup_assignment_audit as audit
+    cursor = Mock()
+    monkeypatch.setattr(f, "transaction", lambda *a, **kw: nullcontext(cursor))
+    access = Mock()
+    monkeypatch.setattr(f, "authorize", access)
+    monkeypatch.setattr(f, "flows", lambda *_: case.available)
+    monkeypatch.setattr(audit, "registered_sources", lambda *a: (set(), set()))
+    settings = SimpleNamespace(connection={"database": "synthetic"}, review={"session_token": "synthetic"})
+    body = f.SelectedReview(target=case.target, expires=f.db.utc(case.expires), cohort=str(uuid4()), identities=[case.identity])
+    result = f.selected_preview(settings, body)
+    value, _, _ = f.plan(None, settings, case.target, case.expires, case.identity, case.available)
+    assert result["read_only"] and result["items"][0]["signature"] == f.proof(settings, value)
+    assert [call.args[-1] for call in access.call_args_list] == ["crm.read", "inbox.read", "campaigns.manage"]
+    monkeypatch.setattr(audit, "registered_sources", lambda *a: (set(), {case.contact}))
+    result = f.selected_preview(settings, body)
+    assert result["items"] == [] and result["held"] == {"followup_assignment_already_registered": 1}
+    cursor.execute.assert_not_called()
+
+
 @pytest.mark.parametrize("days",[-1,0,15])
 def test_expiry_is_current_and_bounded(case,days):
     with pytest.raises(HTTPException):f.expiry(f.db.utc(case.moment+timedelta(days=days)))

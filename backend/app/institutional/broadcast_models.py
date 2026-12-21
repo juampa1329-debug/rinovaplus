@@ -148,7 +148,7 @@ class Filters(Strict):
 
 
 class CampaignWrite(Command):
-    purpose: Literal["promotion", "registered_preicfes_voucher"] = "promotion"
+    purpose: Literal["promotion", "registered_preicfes_voucher", "interest_selection"] = "promotion"
     name: str = Field(min_length=1, max_length=160)
     integration_id: JsonUUID
     template_id: JsonUUID
@@ -186,6 +186,11 @@ class CampaignWrite(Command):
 
             if not scoped(self.model_dump(mode="json")):
                 raise ValueError("registered_notice_scope_required")
+        if self.purpose == "interest_selection":
+            from app.institutional.broadcast_interest_selection import scoped
+
+            if not scoped(self.model_dump(mode="json")):
+                raise ValueError("interest_selection_scope_required")
         if any(not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", v) for v in self.demographic_fields.values()):
             raise ValueError("demographic_field_invalid")
         for filter_key, mapping_key in [("genders", "gender"), ("regions", "region"), ("countries", "country")]:

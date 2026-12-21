@@ -424,7 +424,51 @@ def candidates(c, s, cursor):
                    db.institution(s), *((db.uid(cursor),) if cursor else ()))
 
 
+class SelectedReview(Strict):
+    target: str
+    expires: str
+    cohort: str | None = None
+    identities: list[str] = Field(min_length=1, max_length=BATCH)
+
+    @model_validator(mode="after")
+    def valid(self):
+        self.target = str(UUID(self.target))
+        self.cohort = str(UUID(self.cohort)) if self.cohort else None
+        self.identities = [str(UUID(v)) for v in self.identities]
+        if len(set(self.identities)) != len(self.identities):
+            raise ValueError("distinct_reviewed_identities_required")
+        return self
+
+
+def selected_preview(s, body):
+    from app.institutional.followup_assignment_audit import registered_sources
+
+    until = expiry(body.expires)
+    with transaction(s, False, permission="crm.read") as c:
+        for action in ("crm.read", "inbox.read", "campaigns.manage"):
+            authorize(c, s, request_authority.get(), action)
+        excluded, contacts = registered_sources(c, s, body.target, body.cohort)
+        available, items, held = flows(c, s, body.target), [], {}
+        from app.institutional.campaigns import person
+        for identity in body.identities:
+            try:
+                if identity in excluded or db.uid(str(person(c, s, identity)["CanonicalContactId"])) in contacts:
+                    raise HTTPException(409, "followup_assignment_already_registered")
+                value, name, flow = plan(c, s, body.target, until, identity, available)
+                items.append(dict(source_identity=identity, contact_id=value["canonical_contact"], name=name, flow=flow,
+                                  step=value["step"], due_at=value["due_at"], message=value["message"], signature=proof(s, value)))
+            except HTTPException as exc:
+                if exc.status_code >= 500:
+                    raise
+                held[str(exc.detail)] = held.get(str(exc.detail), 0) + 1
+        return dict(items=items, held=held, scanned=len(body.identities), next_cursor=None, read_only=True)
+
+
 def install(app, s):
+    @app.post("/api/institution/workspace/followup-assignments/preview-selected")
+    def selected(body: SelectedReview):
+        return selected_preview(s, body)
+
     @app.get("/api/institution/workspace/followup-assignments/preview")
     def preview(target: str, expires: str, cursor: str | None = None):
         target, until = db.uid(target), expiry(expires)

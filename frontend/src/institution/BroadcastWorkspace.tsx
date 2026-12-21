@@ -78,7 +78,7 @@ type Template = {
 };
 type Binding = VariableBinding;
 type Document = {
-  purpose?: "promotion" | "registered_preicfes_voucher";
+  purpose?: "promotion" | "registered_preicfes_voucher" | "interest_selection";
   name: string;
   integration_id: string;
   template_id: string;
@@ -188,6 +188,14 @@ const stateLabel: Record<string, string> = {
 const reasonLabel: Record<string, string> = {
   registered_notice_scope_required:
     "El aviso de inscritos requiere una selección de hasta 100 fichas y conservar la etapa",
+  interest_selection_scope_required:
+    "La orientación requiere hasta 500 fichas seleccionadas y conservar su etapa",
+  interest_selection_template_required:
+    "Selecciona la plantilla conjunta aprobada de Juan Pablo",
+  interest_selection_multiple_interests_required:
+    "La ficha ya no tiene varios intereses declarados",
+  interest_selection_prior_effect:
+    "Ya recibió esta orientación o hay un envío pendiente de verificar",
   registered_notice_template_required:
     "Selecciona la plantilla aprobada del volante de inscritos",
   registered_notice_expired: "El aviso del descuento venció el 17 de diciembre",
@@ -601,6 +609,10 @@ function CampaignEditor({
             options={[
               { value: "promotion", label: "Información y captación" },
               {
+                value: "interest_selection",
+                label: "Orientación para elegir entre varios intereses",
+              },
+              {
                 value: "registered_preicfes_voucher",
                 label:
                   "Inscritos PRE-ICFES · Aviso de volante hasta el 17 de diciembre",
@@ -609,7 +621,10 @@ function CampaignEditor({
             onChange={(e) =>
               update({
                 purpose: e.target.value as Document["purpose"],
-                ...(e.target.value === "registered_preicfes_voucher"
+                ...([
+                  "registered_preicfes_voucher",
+                  "interest_selection",
+                ].includes(e.target.value)
                   ? {
                       sent_stage: "",
                       filters: {
@@ -627,6 +642,15 @@ function CampaignEditor({
               Conserva la etapa, excluye bajas, atención humana, pagos
               informados o matrícula y envíos anteriores. No genera volantes ni
               confirma pagos. El envío vence el 17 de diciembre.
+            </Notice>
+          )}
+          {doc.purpose === "interest_selection" && (
+            <Notice>
+              Una invitación por persona con la plantilla conjunta aprobada.
+              Conserva la etapa y los intereses, excluye envíos anteriores y
+              mantiene bajas, avances y atención humana protegidos. Esta
+              orientación no inicia el recordatorio de una carrera: se espera
+              que la persona elija qué programa desea continuar.
             </Notice>
           )}
           <SelectField

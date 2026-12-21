@@ -47,6 +47,46 @@ const status = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it("reviews only an explicitly uploaded identity selection with the existing cohort", async () => {
+  open();
+  const identities = Array.from(
+    { length: 13 },
+    (_, n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+  );
+  const file = new File([], "selection.json", { type: "application/json" });
+  Object.defineProperty(file, "text", {
+    value: async () =>
+      JSON.stringify({
+        version: "rinovaplus-followup-selection-v1",
+        identity_ids: identities,
+      }),
+  });
+  fireEvent.change(
+    screen.getByLabelText("Identidades de WhatsApp revisadas (opcional)"),
+    { target: { files: [file] } },
+  );
+  await screen.findByText(/13 rutas seleccionadas/);
+  mock.call
+    .mockResolvedValueOnce({ ...page, items: [], scanned: 12 })
+    .mockResolvedValueOnce({ ...page, items: [], scanned: 1 });
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await screen.findByText(/Revisión completa/);
+  expect(mock.call.mock.calls.map((c) => c[0])).toEqual([
+    "workspace/followup-assignments/preview-selected",
+    "workspace/followup-assignments/preview-selected",
+  ]);
+  expect(mock.call.mock.calls[0][2].identities).toEqual(
+    identities.slice(0, 12),
+  );
+  expect(mock.call.mock.calls[1][2].identities).toEqual(identities.slice(12));
+  expect(mock.call.mock.calls[0][2].cohort).toBe(
+    mock.call.mock.calls[1][2].cohort,
+  );
+  expect(
+    screen.getByLabelText("Identidades de WhatsApp revisadas (opcional)"),
+  ).toBeDisabled();
+});
+
 it.each([499, 500])(
   "explains queued capacity at %i without enabling sends",
   async (active) => {

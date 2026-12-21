@@ -47,6 +47,8 @@ const reasons: Record<string, string> = {
     "El mismo destinatario aparece en otra ficha; revisar identidad sin duplicar",
   followup_assignment_existing_journey:
     "Ya tiene un seguimiento registrado; conservarlo sin repetir",
+  followup_assignment_already_registered:
+    "La ficha ya pertenece a este lote registrado; no se repite",
   followup_assignment_unique_approved_flow_required:
     "No se encontró un único flujo con plantilla Meta aprobada",
   followup_assignment_reply_pending: "Nos corresponde responder primero",
@@ -100,6 +102,8 @@ function AssignmentReview() {
   const [expires, setExpires] = useState("");
   const [evidence, setEvidence] = useState("");
   const [cohort, setCohort] = useState<string>(() => crypto.randomUUID());
+  const [selectedIdentities, setSelectedIdentities] = useState<string[]>([]);
+  const selectedOffset = useRef(0);
   const [items, setItems] = useState<Item[]>([]);
   const [held, setHeld] = useState<Record<string, number>>({});
   const [scanned, setScanned] = useState(0);
@@ -133,10 +137,31 @@ function AssignmentReview() {
       const current = new Map(items.map((i) => [i.contact_id, i]));
       const retained = { ...held };
       do {
-        const page = await call<Page>(
-          `workspace/followup-assignments/preview?target=${encodeURIComponent(target)}&expires=${encodeURIComponent(until())}${cursor.current ? `&cursor=${encodeURIComponent(cursor.current)}` : ""}`,
-        );
+        const page = selectedIdentities.length
+          ? await call<Page>(
+              "workspace/followup-assignments/preview-selected",
+              "POST",
+              {
+                target,
+                expires: until(),
+                cohort,
+                identities: selectedIdentities.slice(
+                  selectedOffset.current,
+                  selectedOffset.current + 12,
+                ),
+              },
+            )
+          : await call<Page>(
+              `workspace/followup-assignments/preview?target=${encodeURIComponent(target)}&expires=${encodeURIComponent(until())}${cursor.current ? `&cursor=${encodeURIComponent(cursor.current)}` : ""}`,
+            );
         if (!alive.current) return;
+        if (selectedIdentities.length) {
+          selectedOffset.current += page.scanned;
+          page.next_cursor =
+            selectedOffset.current < selectedIdentities.length
+              ? String(selectedOffset.current)
+              : null;
+        }
         if (
           !page.read_only ||
           (page.next_cursor && page.next_cursor === cursor.current)
@@ -258,6 +283,62 @@ function AssignmentReview() {
         maxLength={1000}
         onChange={(e) => setEvidence(e.target.value)}
       />
+      <label htmlFor="followup-selected-file">
+        Identidades de WhatsApp revisadas (opcional)
+      </label>
+      <input
+        id="followup-selected-file"
+        type="file"
+        accept=".json,application/json"
+        disabled={locked}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          void (async () => {
+            try {
+              if (file.size > 1_000_000) throw Error("El archivo supera 1 MB.");
+              const value = JSON.parse(await file.text()) as {
+                version?: string;
+                identity_ids?: unknown;
+              };
+              const ids = value.identity_ids;
+              if (
+                value.version !== "rinovaplus-followup-selection-v1" ||
+                !Array.isArray(ids) ||
+                !ids.length ||
+                ids.length > 5000 ||
+                ids.some(
+                  (v) =>
+                    typeof v !== "string" ||
+                    !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
+                      v,
+                    ),
+                ) ||
+                new Set(ids).size !== ids.length
+              )
+                throw Error(
+                  "Usa una selección revisada de identidades WhatsApp únicas.",
+                );
+              setSelectedIdentities(ids);
+              selectedOffset.current = 0;
+              setError("");
+            } catch (failure) {
+              setSelectedIdentities([]);
+              setError(
+                failure instanceof Error
+                  ? failure.message
+                  : "No se pudo leer la selección.",
+              );
+            }
+          })();
+        }}
+      />
+      {!!selectedIdentities.length && (
+        <p>
+          {selectedIdentities.length} rutas seleccionadas. Sólo se revisan estas
+          identidades; las fichas ya registradas en el lote se omiten.
+        </p>
+      )}
       <Button
         disabled={busy || uncertain || !target || !expires || complete}
         onClick={() => void review()}
