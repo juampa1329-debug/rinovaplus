@@ -94,6 +94,50 @@ def test_campaign_origin_lookup_executes_against_actual_attempt_columns(case, mo
     connection.close()
 
 
+def test_program_mismatch_skips_receipts_but_declared_projection_keeps_full_guards(case, monkeypatch):
+    case.doc["entry_conditions"] = {"program_ids": [42]}
+    receipt = Mock(return_value=dict(ObservedAt=case.outgoing["CreatedAt"]))
+    reasons = Mock(return_value=["marketing_consent_required"])
+    monkeypatch.setattr(campaign_sources, "observed", receipt)
+    monkeypatch.setattr(campaigns, "reasons", reasons)
+    with pytest.raises(HTTPException):
+        f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    receipt.assert_not_called()
+    reasons.assert_not_called()
+    monkeypatch.setattr(campaign_inactivity, "project_program", lambda c,s,d,p:p.update(ProgramId=42))
+    value, _, _ = f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    assert value["canonical_contact"] == case.contact
+    reasons.assert_called_once()
+    assert case.p["ProgramId"] == 9
+
+
+def test_same_account_receipt_read_is_shared_only_within_one_plan(case, monkeypatch):
+    receipt = Mock(return_value=dict(ObservedAt=case.outgoing["CreatedAt"]))
+    monkeypatch.setattr(campaign_sources, "observed", receipt)
+    case.available.append(case.available[0])
+    with pytest.raises(HTTPException):
+        f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    assert receipt.call_count == 1
+    with pytest.raises(HTTPException):
+        f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    assert receipt.call_count == 2
+
+
+@pytest.mark.parametrize("different_scope", [False, True])
+def test_cross_account_route_cache_keeps_reviewed_account_scopes_separate(case, monkeypatch, different_scope):
+    case.p["IntegrationId"] = str(uuid4())
+    case.doc.update(integration_id=case.target, source_integration_ids=[case.p["IntegrationId"]], contact_basis="marketing")
+    other_doc = json.loads(json.dumps(case.doc))
+    if different_scope:
+        other_doc["source_integration_ids"].append(str(uuid4()))
+    case.available.append((case.record, other_doc))
+    resolver = Mock(return_value=dict(case.p, IntegrationId=case.target))
+    monkeypatch.setattr(campaign_sources, "resolve", resolver)
+    with pytest.raises(HTTPException):
+        f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    assert resolver.call_count == (2 if different_scope else 1)
+
+
 @pytest.mark.parametrize("reason",["identity_conflict","human","optout","revoked","unregistered","unregistered_sibling","response","uncertain","payment","deleted","multiple_interests","old_history","no_receipt","journey","sibling","ambiguous","unapproved","paused","no_flow","other_exclusion"])
 def test_protected_or_ambiguous_cases_never_become_assignment_candidates(case,monkeypatch,reason):
     if reason=="identity_conflict":

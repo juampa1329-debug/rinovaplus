@@ -89,7 +89,7 @@ def plan(c, s, target, expires, identity, available):
     from app.institutional.broadcasts import consent
     from app.institutional.broadcast_prospects import prior_opt_out
     from app.institutional.campaign_sources import resolve, observed, guard as source_guard
-    from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase
+    from app.institutional.campaign_inactivity import campaign_origin, anchor, entry_phase, project_program
     from app.institutional.channel_operations import account
     from app.institutional.commercial_followup import read
     from app.institutional.contact_preference import blocked
@@ -160,7 +160,7 @@ def plan(c, s, target, expires, identity, available):
     from_campaign = bool(db.one(c,
         "SELECT TOP(1) a.QueueId FROM crm_broadcast7.Attempt a WHERE a.InstitutionId=? AND a.QueueId=?",
         db.institution(s), queue))
-    choices = []
+    choices, resolved_routes, observed_routes = [], {}, {}
     for record, doc in available:
         states = doc.get("entry_conditions", {}).get("followup_states", [])
         if group == "progress_followup":
@@ -169,12 +169,31 @@ def plan(c, s, target, expires, identity, available):
         elif states or campaign_origin(doc) != from_campaign:
             continue
         try:
-            p = resolve(c, s, doc, identity)
+            if db.uid(str(source["IntegrationId"])) == target:
+                p = dict(source)
+            else:
+                # Cache only this person's route within this plan invocation.
+                # Different reviewed account scopes still require resolution.
+                route_scope = (doc.get("integration_id"), tuple(sorted(doc.get("source_integration_ids", []))),
+                               doc.get("followup_only"), doc.get("contact_basis"), doc.get("followup_origin", "conversation"))
+                if route_scope not in resolved_routes:
+                    resolved_routes[route_scope] = resolve(c, s, doc, identity)
+                p = dict(resolved_routes[route_scope])
+            p["CommercialProgress"] = progress
+            project_program(c, s, doc, p)
+            if not campaigns.matches(p, doc.get("entry_conditions", {})):
+                continue
             target_identity = db.uid(str(p["IdentityId"]))
             grant = consent(c, s, target_identity)
             if prior_opt_out(c, s, target_identity) or (grant and grant["State"] != "granted"):
                 continue
-            origin = anchor(c, s, doc, p, queue) if campaign_origin(doc) else observed(c, s, p, queue)
+            if campaign_origin(doc):
+                origin = anchor(c, s, doc, p, queue)
+            else:
+                receipt_scope = (p.get("SourceIdentityId", p["IdentityId"]), p.get("SourceIntegrationId", p["IntegrationId"]))
+                if receipt_scope not in observed_routes:
+                    observed_routes[receipt_scope] = observed(c, s, p, queue)
+                origin = observed_routes[receipt_scope]
             if not origin:
                 continue
             if campaign_origin(doc):
