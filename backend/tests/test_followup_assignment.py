@@ -263,6 +263,24 @@ def test_expiry_is_current_and_bounded(case,days):
     with pytest.raises(HTTPException):f.expiry(f.db.utc(case.moment+timedelta(days=days)))
 
 
+@pytest.mark.parametrize("active", [499, 500])
+def test_status_reports_existing_capacity_without_changing_it(case, monkeypatch, active):
+    from fastapi import FastAPI
+    app=FastAPI();f.install(app,None)
+    endpoint=next(r.endpoint for r in app.routes if getattr(r,"path","").endswith("/status"))
+    cursor=Mock();cursor.execute.return_value.fetchval.return_value=active
+    monkeypatch.setattr(f,"transaction",lambda *a,**kw:nullcontext(cursor))
+    monkeypatch.setattr(f,"authorize",Mock())
+    def rows(c,sql,*args):
+        case.validate(sql,args)
+        return [dict(Document=json.dumps(dict(items=[{}],index=0,held={},outcomes=[],duplicates=0)))]
+    monkeypatch.setattr(f.db,"rows",rows)
+    result=endpoint(case.target,str(uuid4()))
+    assert result["pending"]==1 and result["enrolled"]==0 and result["read_only"]
+    assert result["capacity"]==dict(active=active,maximum=500)
+    assert all(x.args[0].startswith("SELECT COUNT(*)") for x in cursor.execute.call_args_list)
+
+
 def test_signature_scope_keeps_all_messages_and_source_when_clock_advances(case,monkeypatch):
     case.outgoing["CreatedAt"] = case.moment-timedelta(hours=35)
     before,_,_=f.plan(None,None,case.target,case.expires,case.identity,case.available)

@@ -75,6 +75,30 @@ def test_assignment_timeout_keeps_due_dispatch_and_other_maintenance_independent
     assert order==["dispatch","assignment","review","discover"]
 
 
+def test_due_writer_timeout_does_not_starve_reviewed_assignment_queue(monkeypatch):
+    order=[]
+    worker=runtime.Worker(SimpleNamespace())
+    def fail():
+        order.append("dispatch")
+        raise HTTPException(503,"general_storage_unavailable")
+    worker.advance_due=Mock(side_effect=fail)
+    worker.review_pending=Mock(side_effect=lambda:order.append("review"))
+    worker.maintenance=Mock(side_effect=lambda:order.append("discover"))
+    monkeypatch.setattr(followup_assignment,"process_one",lambda _:order.append("assignment") or True)
+    assert worker.once() is True
+    assert order==["dispatch","assignment","review","discover"]
+
+
+def test_due_authority_error_still_stops_worker_before_maintenance(monkeypatch):
+    worker=runtime.Worker(SimpleNamespace())
+    worker.advance_due=Mock(side_effect=HTTPException(403,"not_allowed"))
+    assigned=Mock()
+    monkeypatch.setattr(followup_assignment,"process_one",assigned)
+    with pytest.raises(HTTPException):
+        worker.once()
+    assigned.assert_not_called()
+
+
 def test_full_capacity_does_not_consume_receipts_or_create_unretryable_signals(monkeypatch):
     monkeypatch.setattr(runtime,"institution",lambda _:"inst")
     c=Mock()

@@ -47,6 +47,29 @@ const status = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it.each([499, 500])(
+  "explains queued capacity at %i without enabling sends",
+  async (active) => {
+    mock.call.mockResolvedValueOnce({
+      ...status,
+      capacity: { active, maximum: 500 },
+    });
+    open();
+    fireEvent.click(
+      screen.getByText("Consultar estado del lote de seguimientos"),
+    );
+    await screen.findByText(/Seguimientos activos en la institución/);
+    expect(
+      screen.getByText(/Asignado no significa enviado ni entregado/),
+    ).toBeInTheDocument();
+    const notice = screen.queryByText(
+      /Las asignaciones guardadas esperan espacio/,
+    );
+    if (active === 500) expect(notice).toBeInTheDocument();
+    else expect(notice).not.toBeInTheDocument();
+  },
+);
+
 it("registers only paused reviewed pages and resumes the untouched cursor", async () => {
   let finishPage: (value: unknown) => void = () => undefined;
   mock.call

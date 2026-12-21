@@ -39,6 +39,7 @@ type Result = {
   read_only: boolean;
   phases?: Record<string, number>;
   next_due_at?: Record<string, string>;
+  capacity?: { active: number; maximum: number };
 };
 
 const reasons: Record<string, string> = {
@@ -386,6 +387,15 @@ function AssignmentReview() {
             Asignado no significa enviado ni entregado. Consulta las ejecuciones
             y recibos en Campañas.
           </p>
+          {!!result.pending && result.capacity && (
+            <p>
+              Seguimientos activos en la institución: {result.capacity.active}{" "}
+              de {result.capacity.maximum}.
+              {result.capacity.active >= result.capacity.maximum
+                ? " Las asignaciones guardadas esperan espacio de ejecución."
+                : " La cola conserva la revalidación antes de cada asignación."}
+            </p>
+          )}
           {Object.entries(result.phases || {}).map(([phase, count]) => (
             <p key={phase}>
               {phase === "60h"

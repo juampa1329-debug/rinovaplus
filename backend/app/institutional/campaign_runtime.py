@@ -1095,7 +1095,16 @@ class Worker:
     def once(self):
         # Dispatch guards still execute under the serialized writer. Discovery
         # and periodic review cannot postpone this already-due work.
-        worked = self.advance_due()
+        try:
+            worked = self.advance_due()
+        except HTTPException as error:
+            if error.status_code != 503:
+                raise
+            # A rolled-back dispatch must not starve independent recovery and
+            # assignment queues. Their own writers and guards still apply.
+            import logging
+            logging.getLogger(__name__).warning("campaign_due_dispatch_retry_required")
+            worked = False
         from app.institutional.followup_recovery import process_one
         from app.institutional.followup_assignment import process_one as assign_followup
         for maintenance in (lambda: process_one(self.settings), lambda: assign_followup(self.settings), self.review_pending, self.maintenance):

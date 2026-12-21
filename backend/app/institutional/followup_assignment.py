@@ -460,5 +460,8 @@ def install(app, s):
                 if state in {"waiting", "queued"}:
                     due = db.utc(run["DueAt"])
                     dates[phase] = min(dates.get(phase, due), due)
+            active = c.execute("SELECT COUNT(*) FROM crm_campaign8.Enrollment WHERE InstitutionId=? "
+                               "AND State IN('waiting','queued','paused','uncertain')", db.institution(s)).fetchval()
             return dict(registered=registered, pending=pending, enrolled=enrolled, duplicates=duplicates,
+                        capacity=dict(active=active, maximum=500),
                         held=held, phases=phases, next_due_at=dates, execution_states=states, read_only=True)
