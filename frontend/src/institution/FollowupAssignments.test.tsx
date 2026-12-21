@@ -47,6 +47,45 @@ const status = {
 };
 beforeEach(() => mock.call.mockReset());
 
+it("registers only paused reviewed pages and resumes the untouched cursor", async () => {
+  let finishPage: (value: unknown) => void = () => undefined;
+  mock.call
+    .mockResolvedValueOnce({ ...page, next_cursor: "page-two" })
+    .mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finishPage = resolve;
+        }),
+    );
+  open();
+  fireEvent.click(screen.getByText("Revisar asignación de seguimientos"));
+  await waitFor(() => expect(mock.call).toHaveBeenCalledTimes(2));
+  fireEvent.click(screen.getByText("Pausar después del lote actual"));
+  finishPage({ ...page, items: [], next_cursor: "page-three" });
+  await waitFor(() =>
+    expect(
+      screen.getByText("Continuar revisión de asignaciones"),
+    ).toBeEnabled(),
+  );
+  expect(screen.getByText(/Revisión parcial/)).toBeInTheDocument();
+  expect(screen.getByText("Registrar asignaciones revisadas")).toBeDisabled();
+  mock.call
+    .mockResolvedValueOnce({ registered: 1, held: {}, duplicates: 0 })
+    .mockResolvedValueOnce(status);
+  fireEvent.click(
+    screen.getByLabelText(/Renovar sólo las fichas aptas revisadas/),
+  );
+  fireEvent.click(screen.getByText("Registrar asignaciones revisadas"));
+  await screen.findByText(/Registradas: 1 · En cola de revalidación: 1/);
+  expect(mock.call.mock.calls[2][2].items).toEqual([
+    { source_identity: item.source_identity, signature: item.signature },
+  ]);
+  mock.call.mockResolvedValueOnce({ ...page, items: [] });
+  fireEvent.click(screen.getByText("Continuar revisión de asignaciones"));
+  await waitFor(() => expect(mock.call).toHaveBeenCalledTimes(5));
+  expect(mock.call.mock.calls[4][0]).toContain("cursor=page-three");
+});
+
 function open() {
   render(<FollowupAssignments />);
   fireEvent.click(

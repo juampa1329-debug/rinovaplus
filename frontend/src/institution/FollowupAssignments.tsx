@@ -281,6 +281,13 @@ function AssignmentReview() {
         para registro: {processed.length}
         {complete ? " · Revisión completa" : " · Revisión parcial"}
       </p>
+      {!complete && items.length > 0 && !busy && (
+        <p>
+          Puedes registrar las fichas ya revisadas y continuar después con los
+          lotes restantes. Sólo se registran las fichas mostradas como aptas;
+          cada una vuelve a comprobarse en el servidor.
+        </p>
+      )}
       {!!items.length && (
         <div style={{ maxHeight: "24rem", overflow: "auto" }}>
           {items.slice(0, 50).map((i) => (
@@ -333,7 +340,6 @@ function AssignmentReview() {
           <Button
             disabled={
               busy ||
-              !complete ||
               !confirmed ||
               evidence.trim().length < 10 ||
               items.every((i) => processed.includes(i.source_identity))
