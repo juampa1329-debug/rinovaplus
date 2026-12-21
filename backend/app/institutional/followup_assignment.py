@@ -84,7 +84,7 @@ def history(c, s, contact, queue, outgoing_at):
         db.institution(s), contact, outgoing_at, queue, queue, queue, queue)
 
 
-def plan(c, s, target, expires, identity, available):
+def plan(c, s, target, expires, identity, available, *, diagnostics=None):
     from app.institutional import campaigns, broadcast_templates as meta
     from app.institutional.broadcasts import consent
     from app.institutional.broadcast_prospects import prior_opt_out
@@ -95,7 +95,13 @@ def plan(c, s, target, expires, identity, available):
     from app.institutional.contact_preference import blocked
     from app.institutional.followup_census import classify, latest
 
+    def explain(record, reason, **extra):
+        if diagnostics is not None:
+            diagnostics.setdefault("flows", []).append(dict(name=record["Name"], reason=reason, **extra))
+
     source = campaigns.person(c, s, identity)
+    if diagnostics is not None:
+        diagnostics["source"] = dict(source)
     channel = account(c, s, target)
     if channel["Channel"] != "whatsapp" or channel["RequestedStatus"] != "connected" or channel["VerifiedStatus"] != "verified":
         raise HTTPException(409, "followup_assignment_sender_not_ready")
@@ -109,6 +115,8 @@ def plan(c, s, target, expires, identity, available):
     progress, _ = read(c, s, contact)
     profile = db.one(c, "SELECT Type FROM crm.Contact WHERE ContactId=?", contact) or {}
     incoming, outgoing, pending = latest(c, s, identity, source["ConversationId"])
+    if diagnostics is not None:
+        diagnostics.update(progress=progress, incoming=incoming, outgoing=outgoing)
     group, _ = classify(dict(stage=source["Stage"], human=source["ControlMode"] == "human",
                             no_contact=blocked(c, s, contact), contact_type=profile.get("Type"), progress=progress,
                             incoming_at=incoming["CreatedAt"] if incoming else None,
@@ -123,7 +131,10 @@ def plan(c, s, target, expires, identity, available):
     if outgoing["CreatedAt"] < now() - timedelta(days=90):
         raise HTTPException(409, "followup_assignment_history_too_old")
     queue = db.uid(str(outgoing["QueueId"]))
-    if history(c, s, contact, queue, outgoing["CreatedAt"]):
+    previous = history(c, s, contact, queue, outgoing["CreatedAt"])
+    if diagnostics is not None:
+        diagnostics["previous"] = previous
+    if previous:
         raise HTTPException(409, "followup_assignment_existing_journey")
     if db.one(c, "SELECT TOP(1) i.IdentityId FROM crm_channels2.ExternalIdentity i "
               "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
@@ -165,8 +176,10 @@ def plan(c, s, target, expires, identity, available):
         states = doc.get("entry_conditions", {}).get("followup_states", [])
         if group == "progress_followup":
             if progress["state"] not in states:
+                explain(record, "progress_state_not_matched")
                 continue
         elif states or campaign_origin(doc) != from_campaign:
+            explain(record, "source_origin_not_matched")
             continue
         try:
             if db.uid(str(source["IntegrationId"])) == target:
@@ -182,10 +195,12 @@ def plan(c, s, target, expires, identity, available):
             p["CommercialProgress"] = progress
             project_program(c, s, doc, p)
             if not campaigns.matches(p, doc.get("entry_conditions", {})):
+                explain(record, "program_or_segment_not_matched")
                 continue
             target_identity = db.uid(str(p["IdentityId"]))
             grant = consent(c, s, target_identity)
             if prior_opt_out(c, s, target_identity) or (grant and grant["State"] != "granted"):
+                explain(record, "target_optout_or_revoked")
                 continue
             if campaign_origin(doc):
                 origin = anchor(c, s, doc, p, queue)
@@ -195,11 +210,13 @@ def plan(c, s, target, expires, identity, available):
                     observed_routes[receipt_scope] = observed(c, s, p, queue)
                 origin = observed_routes[receipt_scope]
             if not origin:
+                explain(record, "original_receipt_not_matched")
                 continue
             if campaign_origin(doc):
                 p["SourceCampaignQueueId"] = queue
             denied = campaigns.reasons(c, s, doc, p)
             if set(denied) - {"marketing_consent_required"}:
+                explain(record, "live_exclusions", exclusions=sorted(set(denied) - {"marketing_consent_required"}))
                 continue
             steps = doc.get("steps", [])
             if len(steps) == 5 and doc.get("followup_clock") == "last_outgoing":
@@ -210,26 +227,33 @@ def plan(c, s, target, expires, identity, available):
                 # Advance reminders are activated after their original 8-hour
                 # threshold, rather than delaying another eight hours now.
                 if origin["ObservedAt"] + timedelta(hours=8) > now():
+                    explain(record, "advance_threshold_not_due")
                     continue
                 index = 0
             step = steps[index]
             selected = campaigns.send_document(doc, step, "A", person=p)
             if not step.get("meta_template_id") or step.get("crm_template_id"):
+                explain(record, "current_step_is_not_meta", step=index)
                 continue  # this reviewed route uses an approved Meta template
             template = meta.latest(c, s, selected["template_id"])
             if template["ProviderStatus"] != "APPROVED" or template["Paused"] or template["Origin"] != "provider":
+                explain(record, "meta_template_not_ready", status=template["ProviderStatus"], paused=template["Paused"])
                 continue
             _, message = meta.parameters(template, selected, p, record["Name"])
             choices.append((record, p, grant, index, origin["ObservedAt"], message,
                             bool(steps and steps[0].get("crm_template_id"))))
+            explain(record, "eligible", step=index)
         except HTTPException as exc:
             if exc.status_code >= 500:
                 raise
+            explain(record, str(exc.detail))
     # Prefer the original hybrid journey when its due step is already Meta.
     # A manual all-Meta alternative only fills a step that cannot use CRM text.
     hybrid = [choice for choice in choices if choice[-1]]
     if hybrid:
         choices = hybrid
+    if diagnostics is not None:
+        diagnostics["eligible_flows"] = len(choices)
     if len(choices) != 1:
         raise HTTPException(409, "followup_assignment_unique_approved_flow_required")
     record, p, grant, index, observed_at, message, _ = choices[0]
@@ -241,6 +265,7 @@ def plan(c, s, target, expires, identity, available):
         selected = campaigns.send_document(doc, step, "A", person=p)
         template = meta.latest(c, s, selected["template_id"])
         if template["ProviderStatus"] != "APPROVED" or template["Paused"] or template["Origin"] != "provider":
+            explain(record, "meta_sequence_step_not_ready", step=number, status=template["ProviderStatus"], paused=template["Paused"])
             raise HTTPException(409, "followup_assignment_approved_sequence_required")
         parameters, text = meta.parameters(template, selected, p, record["Name"])
         descriptors[str(number)] = dict(template_id=selected["template_id"], version=selected["template_version"],
@@ -387,6 +412,18 @@ def process_one(s):
         return True
 
 
+def candidates(c, s, cursor):
+    return db.rows(c, "SELECT TOP(12) i.IdentityId,COALESCE(g.TargetContactId,i.ContactId) AS CanonicalContactId FROM crm_channels2.ExternalIdentity i "
+                   "LEFT JOIN crm_workspace.Merge g ON g.SourceContactId=i.ContactId AND g.Active=1 "
+                   "JOIN crm_channels2.Integration a ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
+                   "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ControlMode<>'human' AND v.State<>'closed' "
+                   "WHERE i.InstitutionId=? AND a.Channel='whatsapp' "
+                   "AND EXISTS(SELECT 1 FROM crm_channels2.SendJob q WHERE q.InstitutionId=i.InstitutionId "
+                   "AND q.IdentityId=i.IdentityId AND q.ExternalId IS NOT NULL AND q.State IN('sent','delivered','read')) "
+                   + ("AND i.IdentityId>? " if cursor else "") + "ORDER BY i.IdentityId",
+                   db.institution(s), *((db.uid(cursor),) if cursor else ()))
+
+
 def install(app, s):
     @app.get("/api/institution/workspace/followup-assignments/preview")
     def preview(target: str, expires: str, cursor: str | None = None):
@@ -394,14 +431,7 @@ def install(app, s):
         with transaction(s, False, permission="crm.read") as c:
             authorize(c, s, request_authority.get(), "crm.read")
             authorize(c, s, request_authority.get(), "campaigns.manage")
-            batch = db.rows(c, "SELECT TOP(12) i.IdentityId FROM crm_channels2.ExternalIdentity i "
-                            "JOIN crm_channels2.Integration a ON a.InstitutionId=i.InstitutionId AND a.IntegrationId=i.IntegrationId "
-                            "JOIN crm.Conversation v ON v.ConversationId=i.ConversationId AND v.ControlMode<>'human' AND v.State<>'closed' "
-                            "WHERE i.InstitutionId=? AND a.Channel='whatsapp' "
-                            "AND EXISTS(SELECT 1 FROM crm_channels2.SendJob q WHERE q.InstitutionId=i.InstitutionId "
-                            "AND q.IdentityId=i.IdentityId AND q.ExternalId IS NOT NULL AND q.State IN('sent','delivered','read')) "
-                            + ("AND i.IdentityId>? " if cursor else "") + "ORDER BY i.IdentityId",
-                            db.institution(s), *((db.uid(cursor),) if cursor else ()))
+            batch = candidates(c, s, cursor)
             available, items, held = flows(c, s, target), [], {}
             for candidate in batch:
                 identity = db.uid(str(candidate["IdentityId"]))

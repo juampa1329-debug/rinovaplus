@@ -617,6 +617,8 @@ def create_app(
             install_followup_recovery(app, settings)
             from app.institutional.followup_assignment import install as install_followup_assignment
             install_followup_assignment(app, settings)
+            from app.institutional.followup_assignment_audit import install as install_followup_assignment_audit
+            install_followup_assignment_audit(app, settings)
             from app.institutional.identity_review import install as install_identity_review
             install_identity_review(app, settings)
 
