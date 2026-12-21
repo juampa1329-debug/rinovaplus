@@ -38,6 +38,12 @@ FRAGMENT_GLOBS = (
     "continuity-20261221*.json",
 )
 CODE_SOURCES = (
+    "backend/app/institutional/followup_assignment_audit.py",
+    "backend/tests/test_followup_assignment_audit.py",
+    "frontend/src/institution/FollowupHeldAudit.tsx",
+    "frontend/src/institution/FollowupHeldAudit.test.tsx",
+    "backend/app/institutional/broadcast_interest_selection.py",
+    "backend/tests/test_broadcast_interest_selection.py",
     "backend/tests/test_campaign_preparation_isolation.py",
     "backend/tests/test_postgres_rehearsal.py",
     "backend/app/institutional/followup_assignment.py",

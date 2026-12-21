@@ -1,0 +1,240 @@
+{
+  "documented_at_utc": "2026-12-21T18:42:03Z",
+  "observation": "Sequential native UI and native exports; initial audit precedes the actions; not an atomic global census or delivery report.",
+  "cohort": "dfa67233-e5ee-46d2-ae73-19aa43af9a92",
+  "initial_audit": {
+    "observed_at_utc": "2026-12-21T18:10:52.738789Z",
+    "complete": true,
+    "routes_scanned": 5902,
+    "routes_of_registered_profiles_skipped": 2971,
+    "detailed_routes": 2931,
+    "reason_counts": {
+      "followup_assignment_existing_journey": 958,
+      "followup_assignment_unique_approved_flow_required": 948,
+      "followup_assignment_multiple_interests": 431,
+      "followup_assignment_identity_review": 326,
+      "followup_assignment_reply_pending": 170,
+      "followup_assignment_receipt_required": 59,
+      "followup_assignment_progress_followup": 11,
+      "campaign_response_received": 6,
+      "eligible": 1,
+      "followup_assignment_excluded": 4,
+      "followup_assignment_delivery_review": 9,
+      "followup_assignment_sibling_control": 8
+    }
+  },
+  "existing_journeys": {
+    "routes": 958,
+    "canonical_profiles": 955,
+    "latest_journey_states": {
+      "completed": 497,
+      "cancelled": 396,
+      "failed": 62
+    },
+    "active_8h": 0,
+    "active_36h": 0,
+    "active_60h": 0,
+    "cancelled_primary_reasons": {
+      "marketing_consent_required": 318,
+      "campaign_version_changed": 63,
+      "commercial_progress_requires_case_followup": 7,
+      "campaign_stage_changed": 4,
+      "campaign_followup_expired": 3,
+      "campaign_response_received": 1
+    },
+    "failed_primary_reasons": {
+      "provider_delivery_failed": 59,
+      "whatsapp_recipient_unreachable": 2,
+      "provider_permission_or_request_rejected": 1
+    },
+    "not_restarted_or_manually_retried": true
+  },
+  "no_unique_flow": {
+    "routes": 948,
+    "meta_not_approved_or_paused_blockers": 0,
+    "primary_reason_priority_order": "phone, destination_route, source_scope, live_exclusions, receipt, segment, threshold",
+    "primary_reason_counts": {
+      "cross_account_verified_phone_required": 415,
+      "destination311_route_required": 57,
+      "source_account_scope": 3,
+      "live_exclusions": 101,
+      "receipt_mismatch": 50,
+      "program_segment_mismatch": 320,
+      "advance_threshold_not_due": 2
+    },
+    "one_primary_reason_per_case_other_flow_rejections_may_coexist": true,
+    "program_examples": {
+      "AUXILIAR EN ENFERMERIA B": 61,
+      "COCINA COLOMBIANA: SABOR, ESENCIA Y TRADICIÓN": 47,
+      "Oferta Academica de todos los programas": 31,
+      "Oferta académica · Sin programa definido": 24
+    },
+    "not_948_missing_templates": true
+  },
+  "reply_pending": {
+    "routes": 170,
+    "brief_acknowledgements_detected": 62,
+    "reaction_deleted_edit_system_or_attachment_events": 69,
+    "programme_hours_questions_detected": 8,
+    "cost_payment_questions_detected": 1,
+    "other_text_requires_reading_including_acknowledgement_variants": 30,
+    "deleted_message_revoke_is_not_marketing_optout": true,
+    "no_general_campaign_sent_to_this_group": true
+  },
+  "specific_progress": {
+    "cases": 11,
+    "private_review_contains_all_cases_and_last_turns": true,
+    "case_treatments": [
+      "PRE-ICFES financing and voucher orientation",
+      "scholarship conditions dispute for admissions verification",
+      "third-semester student service for treasury",
+      "review image and admission status without asserting payment",
+      "reported receipt requires treasury verification",
+      "registered PRE-ICFES pending voucher",
+      "prior message reports expired payment schedule: verify before voucher follow-up",
+      "treasury verification before a further voucher",
+      "existing student previous-semester transfer service",
+      "Cocina financing question",
+      "registered PRE-ICFES pending voucher schedule verification"
+    ],
+    "no_general_marketing_sent": true,
+    "no_payment_or_enrollment_inferred": true
+  },
+  "exact_phone_unification": {
+    "initial_routes": 326,
+    "valid_phone_groups": 185,
+    "source_groups_with_declared_interests": 162,
+    "native_preview_match": 162,
+    "native_integrated": 162,
+    "reversible_links": 167,
+    "groups_without_interests_held": 23,
+    "non_numeric_route_rows_held": 18,
+    "new_contacts": 0,
+    "consents_by_unification": 0,
+    "messages_by_unification": 0,
+    "source_workbook_sha256": "6a9315dc4acf105bd1a964600ac57d2ed75089e8910a2e017b81db8af4aa2f2a",
+    "genuine_workbook_generated_from_native_crm_audit_not_fabricated_original_excel": true
+  },
+  "selected_followup_review": {
+    "selected_source_identities": 274,
+    "scope": "only identity-conflict routes of the 162 integrated groups plus one fresh eligible route; registered cohort omitted natively",
+    "eligible_canonical_profiles": 42,
+    "held_routes": 231,
+    "additional_route_same_canonical_not_duplicated": 1,
+    "proposed_steps": {
+      "8h_or_advance_first_step": 13,
+      "36h": 2,
+      "60h": 27
+    },
+    "new_registrations": 42,
+    "held_during_registration": 0,
+    "duplicate_registrations": 0,
+    "same_cohort_preserved": true,
+    "expiry_bogota": "2026-12-30T23:59",
+    "not_42_already_sent": true,
+    "retention_counts": {
+      "sibling_human_or_closed": 29,
+      "response_received": 97,
+      "multiple_interests": 62,
+      "individual_other": 3,
+      "receipt_required": 7,
+      "no_unique_flow": 8,
+      "reply_pending": 14,
+      "excluded": 2,
+      "specific_progress": 2,
+      "existing_journey": 6,
+      "unregistered_authorization_correction": 1
+    }
+  },
+  "multi_interest_campaign": {
+    "initial_routes": 431,
+    "non_numeric_unverified_route": 45,
+    "specific_progress_protected": 49,
+    "other_source_account_for_route_review": 40,
+    "source311_general_candidates": 297,
+    "operational_setup_processed": 297,
+    "operational_setup_enabled": 294,
+    "operational_setup_held": 3,
+    "operational_setup_expiry_browser_input": "2026-12-22T20:59",
+    "evidence": "Owner-confirmed CBN policies and explicit 21Dec orientation instruction; no fabricated individual Excel acceptance",
+    "aliases_or_unclear_programmes_held": 53,
+    "final_selected": 244,
+    "previous_effects_excluded": 38,
+    "prepared_unique_people": 206,
+    "activated_once": true,
+    "name": "CBN · Orientación de varios intereses · Revisión 21Dic2026",
+    "version": 3,
+    "sender": "WhatsApp · CBN 311",
+    "purpose": "interest_selection",
+    "template": "cbn_orientacion_varios_intereses_juan_pablo_v1",
+    "language": "es",
+    "category": "MARKETING",
+    "meta_status_native_sync": "APPROVED",
+    "new_meta_submissions": 0,
+    "stage_preserved": true,
+    "degree_inactivity_followup_not_started_by_this_comparison": true,
+    "v2_prepared_cancelled_on_audience_refinement_without_attempt": 49,
+    "csv_cut": {
+      "prepared": 206,
+      "cancelled_previous_revision": 49,
+      "attempts": 0,
+      "provider_ids": 0,
+      "delivered": 0,
+      "read": 0,
+      "attributable_responses": 0,
+      "current_send_errors": 0,
+      "cancelled_reason_broadcast_edited": 49
+    },
+    "waiting_for_shared_sender_fifo_cadence_not_claimed_sent": true
+  },
+  "cohort_queue_cut": {
+    "registered": 2928,
+    "enrolled_historically": 613,
+    "pending_revalidation": 2315,
+    "duplicates": 0,
+    "retained_at_registration_or_revalidation_at_cut": 0,
+    "active_phases": {
+      "8h": 40,
+      "36h": 12,
+      "60h": 446
+    },
+    "next_due_bogota": {
+      "8h": "2026-12-21T11:47:19-05:00",
+      "36h": "2026-12-21T11:50:33-05:00",
+      "60h": "2026-12-21T11:46:19-05:00"
+    },
+    "institution_active": 500,
+    "institution_maximum_active": 500,
+    "due_dates_are_not_delivery_promises": true
+  },
+  "engineering": {
+    "commits": [
+      "efd2da7c88492b6c1de7a91d4eafb67ee65cbfd3",
+      "9bf2866d3c5cd93a7a31ef01257289a41cc66676"
+    ],
+    "read_only_per_case_audit": true,
+    "selected_identity_preview_keeps_same_plan_signatures_and_all_guardrails": true,
+    "interest_selection_prior_effects_revalidated_at_dispatch": true,
+    "backend_deployment": "cvrxjokpeluzwwq9yujh99zz",
+    "frontend_deployment": "x5ygvdrsih6mntjydwbfmwyx",
+    "both_healthy_rolling_complete": true,
+    "backend_focused_tests": 753,
+    "frontend_tests": 14,
+    "typescript_eslint_ruff_build_pass": true,
+    "workspace_modules": 203,
+    "full_suite_not_claimed": true,
+    "main_untouched": true
+  },
+  "preserved": {
+    "daily_limit": 3000,
+    "interval_seconds": 30,
+    "quiet_bogota": "21:00–08:00",
+    "maximum_active_executions": 500,
+    "bajas_humano_avances_siie_payments_closed_journeys_uncertain_effects_protected": true,
+    "no_manual_provider_retries": true,
+    "no_ddl_legal_academic_financial_or_global_price_changes": true,
+    "previous_2886_assignments_15_excel11_imports_33_resumes_not_repeated": true,
+    "nominal_data_only_local": true,
+    "graph_is_offline_not_crm_memory": true
+  }
+}
