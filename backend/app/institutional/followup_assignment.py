@@ -158,7 +158,7 @@ def plan(c, s, target, expires, identity, available):
     if source_grant and source_grant["State"] != "granted":
         raise HTTPException(409, "followup_assignment_revoked")
     from_campaign = bool(db.one(c,
-        "SELECT TOP(1) a.AttemptId FROM crm_broadcast7.Attempt a WHERE a.InstitutionId=? AND a.QueueId=?",
+        "SELECT TOP(1) a.QueueId FROM crm_broadcast7.Attempt a WHERE a.InstitutionId=? AND a.QueueId=?",
         db.institution(s), queue))
     choices = []
     for record, doc in available:

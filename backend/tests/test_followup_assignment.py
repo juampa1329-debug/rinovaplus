@@ -76,6 +76,24 @@ def test_assignment_uses_receipted_original_clock_and_existing_approved_flow(cas
     assert "Cierre" in value["message"] and name == "Ejemplo sintético"
 
 
+def test_campaign_origin_lookup_executes_against_actual_attempt_columns(case, monkeypatch):
+    import sqlite3
+    connection = sqlite3.connect(":memory:")
+    connection.execute("ATTACH DATABASE ':memory:' AS crm_broadcast7")
+    connection.execute("CREATE TABLE crm_broadcast7.Attempt(InstitutionId TEXT, QueueId TEXT, RecipientId TEXT)")
+    previous = f.db.one
+
+    def query(c, sql, *args):
+        if "FROM crm_broadcast7.Attempt a WHERE" in sql:
+            return connection.execute(sql.replace("TOP(1)", "") + " LIMIT 1", args).fetchone()
+        return previous(c, sql, *args)
+
+    monkeypatch.setattr(f.db, "one", query)
+    value, _, _ = f.plan(None, None, case.target, case.expires, case.identity, case.available)
+    assert value["source_queue"] == case.queue
+    connection.close()
+
+
 @pytest.mark.parametrize("reason",["identity_conflict","human","optout","revoked","unregistered","unregistered_sibling","response","uncertain","payment","deleted","multiple_interests","old_history","no_receipt","journey","sibling","ambiguous","unapproved","paused","no_flow","other_exclusion"])
 def test_protected_or_ambiguous_cases_never_become_assignment_candidates(case,monkeypatch,reason):
     if reason=="identity_conflict":
