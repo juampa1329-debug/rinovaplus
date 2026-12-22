@@ -645,6 +645,7 @@ class Finance:
                 raise HTTPException(409, "siie_finance_assignment_required")
             scoped = private.get("scoped_job")
             approval = None
+            reviewed_quote = None
             authorized_quote = None
             if private.get("application_access") and kind == "binding":
                 raise HTTPException(409, "siie_finance_route_not_found")
@@ -655,6 +656,7 @@ class Finance:
                         or job[1].get("flow_id") != identity):
                     raise HTTPException(409, "siie_case_permission_required")
                 approval = job[1].get("case_review")
+                reviewed_quote = job[1].get("reviewed_quote")
                 if (not (approval or job[1].get("initial_vouchers"))
                         or approval and approval["registration_id"] != private["ids"]["idInscripcion"]
                         or kind == "assign" and private.get("assignment")
@@ -677,8 +679,12 @@ class Finance:
                             (body.plan_id,body.mode,body.quote_revision_id)),None)
                 if not chosen or not body.choice_message_id:
                     raise HTTPException(409,"siie_finance_explicit_choice_required")
+                if reviewed_quote:
+                    quoted = job[1]["outputs"].get(job[1].get("ready_key"), {}).get("reviewed_plan")
+                    if quoted != chosen:
+                        raise HTTPException(409, "siie_case_plan_mismatch")
                 if scoped:
-                    initial = scoped_installment(chosen, approval)
+                    initial = scoped_installment(chosen, approval or reviewed_quote)
                     authorized_quote = {"mode": chosen["mode"], "amount_cop": initial["amountCop"]}
                 source.future(chosen["expiresAtUtc"])
                 message=db.one(c,"SELECT m.Body FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
@@ -727,8 +733,14 @@ class Finance:
                  **({"pending_selection": selection} if selection else {}),
                  **({"source_message_id": selection["source_message_id"]} if selection else {}),
                  **({"source_message_id": db.uid(body.choice_message_id)} if kind == "order" and body.choice_message_id else {})})
+            updated = dict(private)
+            if reviewed_quote and kind == "assign":
+                updated["agent_permission"] = {
+                    **private["agent_permission"],
+                    "reviewed_abono_request": db.uid(body.choice_message_id),
+                }
             records.put(c,self.settings,"sf",identity,{**value["metadata"],"state":"pending_review"},
-                {**private,**({"reconcile_pending":private["pending"]} if renewing else {}),
+                {**updated,**({"reconcile_pending":private["pending"]} if renewing else {}),
                  **({"scoped_initial_quote": authorized_quote} if authorized_quote else {}), "pending":operation},value)
             db.audit(c,self.settings,who["UserId"],"siie.finance.intent",operation,kind=kind)
         finance_event(kind, "intent_saved", request_id=operation, state=result["state"], code=result["code"])

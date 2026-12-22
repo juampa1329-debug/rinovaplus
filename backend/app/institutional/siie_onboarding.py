@@ -32,6 +32,7 @@ from app.institutional.siie_identity import (
 )
 
 VERSION = "siie-preicfes-onboarding-v1"
+REVIEWED_QUOTE_DOCUMENT_HOURS = 72
 CHALLENGE = (
     "Para continuar con tu inscripción de PRE-ICFES, dime el documento que registraste "
     "en el formulario y si es cédula de ciudadanía, tarjeta de identidad u otro tipo. "
@@ -509,9 +510,18 @@ def proof_valid(c, settings, private):
     if not proof:
         return False
     if private.get("application_access"):
-        candidate = next(document_declarations(recent_declarations(c, settings, private["sender"])), None)
-        return bool(candidate and candidate[0] == private["declaration"]
-                    and proof == document_proof(settings, candidate[0], None, private["sender"], *candidate[1:]))
+        review = private.get("reviewed_quote")
+        if review:
+            try:
+                finance.source.future(review["expires_at"])
+            except HTTPException:
+                return False
+            control = db.one(c, "SELECT Epoch FROM crm_channels.ConversationControl WHERE ConversationId=?",
+                             private["sender"]["conversationId"])
+            if not control or control["Epoch"] != review["epoch"]:
+                return False
+            return same_application_document(c, settings, private, hours=REVIEWED_QUOTE_DOCUMENT_HOURS)
+        return same_application_document(c, settings, private)
     event = records.get(c, settings, "se", private["event_id"])["private"]["event"]
     sender = private["sender"]
     row = db.one(c, "SELECT m.Body,m.Sequence FROM crm.Message m JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId "
@@ -544,7 +554,17 @@ def document_proof(settings, declaration, event_id, sender, message, type_messag
                 {"document": declaration, "event": event_id, "sender": sender}, VERSION).hex()}
 
 
-def recent_declarations(c, settings, sender):
+def same_application_document(c, settings, private, *, hours=24):
+    sender = private["sender"]
+    notes = recent_declarations(c, settings, sender) if hours == 24 else recent_declarations(
+        c, settings, sender, hours=hours,
+    )
+    candidate = next(document_declarations(notes), None)
+    return bool(candidate and candidate[0] == private["declaration"]
+                and private["proof"] == document_proof(settings, candidate[0], None, sender, *candidate[1:]))
+
+
+def recent_declarations(c, settings, sender, *, hours=24):
     return db.rows(
         c,
         "SELECT TOP(30) m.MessageId,m.Body FROM crm.Message m "
@@ -553,10 +573,11 @@ def recent_declarations(c, settings, sender):
         "AND x.IntegrationId=r.IntegrationId AND x.MessageId=m.MessageId "
         "WHERE r.InstitutionId=? AND r.IntegrationId=? AND r.IdentityId=? "
         "AND m.ConversationId=? AND m.Direction='incoming' AND r.ActorKind='external' "
-        "AND m.CreatedAt>=DATEADD(hour,-24,SYSUTCDATETIME()) "
+        "AND m.CreatedAt>=? "
         "AND COALESCE(JSON_VALUE(x.Payload,'$.source'),'') NOT IN('wa_history_in','wa_history_out') "
         "ORDER BY m.Sequence DESC",
         db.institution(settings), sender["channelAccountId"], sender["identity_id"], sender["conversationId"],
+        (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(tzinfo=None),
     )
 
 
@@ -986,18 +1007,22 @@ class Worker:
             value = self.active(c)
             records.put(c, self.settings, "so", self.identity, value["metadata"], {**value["private"], **changes}, value)
 
-    def notify(self, phase, body, state, *, proof=False, numbered_modes=None):
+    def notify(self, phase, body, state, *, proof=False, numbered_modes=None, reviewed_plan=None):
         """Persist one outbox intent atomically with its workflow checkpoint."""
         from app.institutional.channel_outbox import enqueue as queue
         from app.institutional.whatsapp_gemini import ORIGIN
         with self.tx(True) as c:
             value = self.active(c)
             private = value["private"]
-            item, control, _ = chat(c, self.settings, private["sender"])
+            item, control, incoming = chat(c, self.settings, private["sender"])
             outputs = dict(private["outputs"])
             if phase in outputs:
                 self.save(c, state)
                 return
+            if private.get("reviewed_quote") and state == "ready" and (
+                db.uid(str(incoming["MessageId"])) != private["quote_refresh"]["message"]
+            ):
+                raise HTTPException(409, "siie_automation_history_changed")
             busy = c.execute("SELECT 1 FROM crm_channels2.ProviderOperation WHERE InstitutionId=? "
                              "AND Action='whatsapp_gemini_intro' AND Status IN('pending','running') "
                              "AND JSON_VALUE(ResultMetadata,'$.conversation')=?",
@@ -1026,6 +1051,8 @@ class Worker:
                               "epoch": control["Epoch"], "anchor": anchor, "requires_proof": proof}
             if numbered_modes:
                 outputs[phase]["numbered_modes"] = numbered_modes
+            if reviewed_plan:
+                outputs[phase]["reviewed_plan"] = reviewed_plan
             self.save(c, state, {"outputs": outputs,
                                 **({"challenge_key": phase} if state == "identity_requested" else {}),
                                 **({"ready_key": phase} if state == "ready" else {})})
@@ -1266,8 +1293,16 @@ class Worker:
             work = service.read(work["id"])
         native_assignment = (service.confirmed_assignment(work["id"]) if
                              finance.source.document_identity_enabled(private["environment"]) else None)
+        review_quote = private.get("reviewed_quote")
+        if review_quote and (work.get("assignment") or native_assignment is not None):
+            raise HTTPException(409, "siie_automation_delivery_review")
         if not work.get("assignment") and native_assignment is None:
             work = service.query(work["id"], "plans")
+        if review_quote:
+            reviewed_options = [option for option in work["plans"]["options"] if option["mode"] == review_quote["mode"]]
+            if len(reviewed_options) != 1:
+                raise HTTPException(409, "siie_automation_plan_ambiguous")
+            finance.scoped_installment(reviewed_options[0], review_quote)
         if reviewed:
             if native_assignment is not None and not work.get("assignment"):
                 raise HTTPException(409, "siie_automation_delivery_review")
@@ -1326,20 +1361,27 @@ class Worker:
         if document_number and private.get("proof", {}).get("document_type"):
             body += "\n🪪 Documento terminado en " + document_number[-4:] + "."
         numbered_modes = None
+        reviewed_plan = None
         if work.get("assignment") or native_assignment is not None:
             body += "\n\n📄 Tu plan ya está asignado. Puedes pedirme tu volante cuando lo necesites."
         else:
-            options = work["plans"]["options"]
+            options = reviewed_options if review_quote else work["plans"]["options"]
             if len({v["mode"] for v in options}) != len(options):
                 raise HTTPException(409, "siie_automation_plan_ambiguous")
             from app.institutional.siie_agent import payment_options_message
             body += "\n" + payment_options_message(options, numbered=True)
+            if review_quote:
+                body += "\nCon tu confirmación te envío el PDF del volante del abono."
+                reviewed_plan = options[0]
             numbered_modes = [v["mode"] for v in options]
         if environment_name(private["environment"]) == "test":
             body = "🧪 SIIE Test: no debes realizar pagos.\n" + body
         refresh = private.get("quote_refresh")
         phase = "ready-" + refresh["message"] if refresh else "ready"
-        self.notify(phase + "-r" + str(private.get("replans", 0)), body, "ready", proof=True, numbered_modes=numbered_modes)
+        self.notify(
+            phase + "-r" + str(private.get("replans", 0)), body, "ready", proof=True,
+            numbered_modes=numbered_modes, **({"reviewed_plan": reviewed_plan} if reviewed_plan else {}),
+        )
 
     def once(self):
         if not environments.configured():
