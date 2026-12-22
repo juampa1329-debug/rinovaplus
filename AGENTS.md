@@ -1,3 +1,18 @@
+<!-- PREICFES_DOWNLOADS1_20261222_CURRENT_BEGIN -->
+## 22Dic2026: seis nuevos de Descargas (1), campaña activa
+
+Owner «vamos con los nuevos» sobre C:/Users/Juampa/Downloads/PREICFES ALTA COMPETENCIA (1).xlsx; fuente distinta de archivos D:/ anteriores aunque comparte basename. SHA d8575c447d1b40d36f0265793e00d126cbef0f64caa9b8c44f01dcd863249ce2 revalidado intacto. Inscritos256filas2–257 todasPendiente/políticaSí NOmatrícula;251entradas247phonesválidos/8adicionalesvsExcel11 NO8altas. Map0nombre1correo4phone7políticanota8fechaadministrativa/defaultPRE-ICFES CBN · Alta Competencia/Calificación. SinIDslegales/asistencia/fecharespuestani fechafalsa conversación. Lectorlocal sólo requirió dependencia FastAPI existente vía .local/test-deps;0cambiosservidor.
+
+Native251→6ready245held=238possibleCRM4phoneinválido3gruposnombres/correoscompartidos. NO238duplicadosconfirmados ni238informados. Subset6ready→phone-preview0match6NoPhoneMatchinclrutasauténticas/0integraciones0merges;recontraste6ready0held→6importadasIDsphonesúnicosexactos. Nooverwriteexistentes. Setup sólo6/6/0CBN311/políticaSífuente+ordenowner22Dic/inputexpiry23Dic20:59(max2d), NOrenovarhistóricos/corregirrevocaciones/controlhumano. Login y reauth guardados únicamente booleansfilled=true/segundocamponoemail intacto/sinsecretos.
+
+Campaña literal PRE-ICFES · Alta Competencia · Nuevos Descargas (1) · 22Dic2026 /v1/CBN311/Encurso activada UNAvez. Plantilla existente cbn_bienvenida_cursos_interes_juan_pablo_v4/esMARKETING APPROVED/activa tras UNA sincronización Meta;JuanPablo/FirstName+custompre_programas. NO promociones15/16/17vencidas/NOaviso volanteInscritos/0nuevos submitsMeta/preciosfechasglobalesintactos. Preflight6/6/0→UNprepareCSV5076prepared0attempts/6RecipientIDsphonesrutasexactos,varsresueltas antesUNAactivación. Etapa Seguimiento sólo trasreciboauténticoMeta/protegecambioasesor/bajas-Humano-avances-SIIE-dedupe.3000-30/quiet21–08/max500intactos.
+
+CorteCSV50822Dic21:28:57UTC/16:28:57Bogotá:6prepared0attempts0ProviderIDs0delivery0read0reply0senderrors. ACTIVA NO6enviados;cola/cadencia compartidas,0retriesmanuales. NOrepetiraltas/grants/prepare/activation aunqueseinterrumpa. Privados exclusivamente .local/preicfes-20261222-downloads1:revisión94/phone19/import95/rutas29/CSV507–508,source,mapped,ready6,imported,enable,routes. Nativebrowser2 preDecImport entrega campaña activa; otros tabs históricos intactos.
+
+Informe PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md + artifacts/live/preicfes-downloads1-launch-20261222.json; grafo offline separadoCRM. Sólo constructoroffline agrega22Dic a scope/fragmentos y quita fecha fija obsoleta del encabezado;0appcodeDDL/SIIEacademicfinancial/modelos/serviciospilotos. Sinredeploybackendporconfig/documentación. Fuentes21-01/02/03 cerradas y bytesAGENTSprevios preservados.
+Graphify22-01 build/check validados4304nodos8536aristas238fuentessemánticas183código/scopecompleto0pendientes/fingerprint12794119a2df536ac9ff9b38fb44a0dba992f6631bc1031644b68e2bccfa41c8. Extracción delegada de dos fuentes agregadas leídasEOF17+122líneas,16nodos27aristas;hashes/bytes/contenidocompletoverificados.4pruebashashpasan. Documentación final sólo WORK; NOredeploybackend.
+<!-- PREICFES_DOWNLOADS1_20261222_CURRENT_END -->
+
 <!-- FOLLOWUP_HELD_20261221_CURRENT_BEGIN -->
 ## 21Dic2026: diagnóstico de retenidos y acciones verificadas
 

@@ -2512,5 +2512,17 @@
     "seen": 1797878765.1989517,
     "ast_hash": "4da70c260b78cf3e02c27754cf9a618e",
     "semantic_hash": "4da70c260b78cf3e02c27754cf9a618e"
+  },
+  "artifacts/live/preicfes-downloads1-launch-20261222.json": {
+    "mtime": 1797975014.6315787,
+    "seen": 1797975306.699064,
+    "ast_hash": "636fe2af19bfac7b1c746cdd2cc5d1dc",
+    "semantic_hash": "636fe2af19bfac7b1c746cdd2cc5d1dc"
+  },
+  "docs/adaptation/PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md": {
+    "mtime": 1797975015.729116,
+    "seen": 1797975306.7000644,
+    "ast_hash": "65b57900c6b2a631bb6a281bad2e1af2",
+    "semantic_hash": "65b57900c6b2a631bb6a281bad2e1af2"
   }
 }
