@@ -21,6 +21,7 @@ EVENTS = {
     "settings.save": ("Cambio de configuración", "users.manage"),
     "operations.failure": ("Fallo operativo", "users.manage"),
     "inbox.ai_handoff": ("Conversación pendiente de atención humana", "inbox.write"),
+    "inbox.ai_resumed": ("La IA retomó una conversación", "inbox.write"),
     "provider.balance_low": ("Saldo bajo de OpenRouter", "users.manage"),
     "operations.recovered": ("Servicio recuperado", "users.manage"),
     "report.daily": ("Informe diario", "users.manage"),
@@ -204,10 +205,10 @@ class MailHTML(HTMLParser):
         fail("email_unsafe_html")
 
 
-def template(value):
+def template(value, *, extra_variables=()):
     if not isinstance(value, str) or not 1 <= len(value.encode()) <= 100_000:
         fail("email_template_too_large")
-    if set(TOKEN.findall(value)) - VARIABLES or re.search(r"{{(?:(?!}}).)*$", value):
+    if set(TOKEN.findall(value)) - VARIABLES - set(extra_variables) or re.search(r"{{(?:(?!}}).)*$", value):
         fail("email_unknown_variable")
     parser = MailHTML()
     try:
@@ -220,8 +221,8 @@ def template(value):
     return "".join(parser.parts)
 
 
-def render(source, values):
-    clean = template(source)
+def render(source, values, *, extra_variables=()):
+    clean = template(source, extra_variables=extra_variables)
     missing = sorted(set(TOKEN.findall(clean)) - values.keys())
     if missing:
         fail("email_missing_variables")

@@ -169,6 +169,12 @@ def resume(c, settings, conversation, value, options, *, recover_pending=True):
                 continue
             schedule(c, settings, item, row, data["incoming"])
         c.execute("UPDATE crm_workspace.State SET Revision=Revision+1 WHERE StateId=1")
+        from app.institutional.email_notifications import queue_resume_alert
+
+        queue_resume_alert(
+            c, settings, conversation, f"inbox:resumed:{conversation}:{state['Epoch'] + 1}",
+            "ai_timer" if automatic else "phone_timer", integration=private.get("integration"),
+        )
     records.put(c, settings, "hp", conversation, {"active": False}, {**private, "state": "resumed" if eligible else "cancelled"}, value)
     return True
 

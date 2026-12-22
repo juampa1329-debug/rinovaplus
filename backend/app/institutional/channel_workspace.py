@@ -360,6 +360,11 @@ class Workspace(Parent):
                 )
                 return {"conversationId": resource}
         result = super().apply(c, action, resource, body, actor)
+        if (previous and previous[2] == "human" and body.mode == "ai"
+                and (action == "control" or body.state != "closed")):
+            from app.institutional.email_notifications import queue_resume_alert
+
+            queue_resume_alert(c, self.profile, resource, f"inbox:resumed:{body.operationId}", "manual")
         if previous and (
             previous[2] != body.mode
             or (action == "conversation" and previous[1] != "closed" and body.state == "closed")

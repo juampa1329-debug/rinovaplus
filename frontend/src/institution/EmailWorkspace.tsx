@@ -506,6 +506,7 @@ function Editor({
                         "password.reset",
                         "user.invited",
                         "inbox.ai_handoff",
+                        "inbox.ai_resumed",
                         "report.daily",
                         "report.weekly",
                       ].includes(id),

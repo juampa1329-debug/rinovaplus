@@ -20,6 +20,7 @@ from fastapi import HTTPException, Request
 from PIL import Image
 from pydantic import Field
 
+from app.institutional import inbox_email
 from app.institutional.auth import authorize, rate
 from app.institutional.crypto import seal, unseal
 from app.institutional.db import (
@@ -198,7 +199,7 @@ def validate(kind, body):
         )
         if set(re.findall(r"{{\s*([a-z_]+)\s*}}", body["subject"])) - VARIABLES:
             fail("email_unknown_variable")
-    if kind == "rule" and (body.get("event") not in EVENTS or body["event"] == "inbox.ai_handoff"):
+    if kind == "rule" and (body.get("event") not in EVENTS or body["event"] in inbox_email.EVENTS):
         fail("email_unknown_event")
     if kind == "preference" and set(body.get("disabled_events", [])) - EVENTS.keys():
         fail("email_unknown_event")
@@ -309,7 +310,10 @@ def enqueue(
         "periodo": "",
         **values,
     }
-    html = render(source["html"] + source.get("signature", ""), values)
+    html = render(
+        source["html"] + source.get("signature", ""), values,
+        extra_variables=inbox_email.VARIABLES if event in inbox_email.EVENTS else (),
+    )
     subject = re.sub(
         r"{{\s*([a-z_]+)\s*}}", lambda m: str(values[m[1]]), source["subject"]
     )
@@ -370,7 +374,7 @@ def emit(c, s, action, resource="", **context):
         "mail.test",
         "password.reset",
         "user.invited",
-        "inbox.ai_handoff",
+        *inbox_email.EVENTS,
     }:
         return
     for rule in documents(c, s, "rule"):
@@ -402,14 +406,21 @@ def emit(c, s, action, resource="", **context):
             )
 
 
-def queue_handoff_alert(c, s, task, assigned_user):
+def queue_handoff_alert(c, s, task, assigned_user, conversation, reason, integration):
     """Alert the active assignee, or the supervisors if nobody can take it."""
+    queue_inbox_alert(c, s, inbox_email.HANDOFF, task, conversation, reason, assigned_user, integration)
+
+
+def queue_resume_alert(c, s, conversation, dedup, reason, *, integration=None):
+    queue_inbox_alert(c, s, inbox_email.RESUMED, dedup, conversation, reason, None, integration)
+
+
+def queue_inbox_alert(c, s, event, dedup, conversation, reason, assigned_user, integration):
     if not enabled(s):
         return
     from psycopg2 import Error as PostgresError
 
-    event = "inbox.ai_handoff"
-    c.native("SAVEPOINT handoff_email")
+    c.native("SAVEPOINT inbox_email")
     try:
         prefs = {v["id"]: v["body"] for v in documents(c, s, "preference")}
         available = [
@@ -419,20 +430,25 @@ def queue_handoff_alert(c, s, task, assigned_user):
             and isinstance(person["Login"], str) and len(person["Login"]) <= 254
             and EMAIL.fullmatch(person["Login"])
         ]
-        target = [person for person in available if str(person["UserId"]) == str(assigned_user)]
+        if event == inbox_email.HANDOFF:
+            target = [person for person in available if str(person["UserId"]) == str(assigned_user)]
+            if not target:
+                target = [person for person in available if person["RoleKey"] in {"owner", "admin", "supervisor"}]
+        else:
+            target = [person for person in available if person["RoleKey"] == "owner"]
         if not target:
-            target = [person for person in available if person["RoleKey"] in {"owner", "admin", "supervisor"}]
+            return
+        context, count = inbox_email.context(c, s, conversation, reason, integration)
+        source = inbox_email.source(count)
+        context["evento"] = "Conversación en Humano" if event == inbox_email.HANDOFF else "La IA retomó una conversación"
+        context["fecha"] = inbox_email.status_time(datetime.now(timezone.utc))
         for person in target:
-            enqueue(c, s, event, task, person["Login"], {
-                "nombre": person["DisplayName"],
-                "detalle": "La IA pasó una conversación a atención humana. Revisa la tarea prioritaria en el CRM y continúa por el mismo chat.",
-                "enlace": s.public_origin + "/#/inbox",
-            }, user_id=person["UserId"])
+            enqueue(c, s, event, dedup, person["Login"], context, user_id=person["UserId"], source=source)
     except (HTTPException, PostgresError):
-        c.native("ROLLBACK TO SAVEPOINT handoff_email")
-        logging.getLogger(__name__).warning("inbox_handoff_email_queue_failed")
+        c.native("ROLLBACK TO SAVEPOINT inbox_email")
+        logging.getLogger(__name__).warning("inbox_control_email_queue_failed")
     finally:
-        c.native("RELEASE SAVEPOINT handoff_email")
+        c.native("RELEASE SAVEPOINT inbox_email")
 
 
 def observe_service(c, s, scope, *, failed, module="ai", channel="", account=""):
@@ -548,9 +564,17 @@ def build_message(c, s, item):
         payload["html"],
         flags=re.DOTALL,
     )
+    if item.get("event") in inbox_email.EVENTS:
+        plain = re.sub(r"</(?:p|h[12]|tr)>", "\n", plain)
     message.set_content(unescape(re.sub(r"<[^>]*>", " ", plain)))
     message.add_alternative(payload["html"], subtype="html")
     for asset in set(re.findall(r"cid:([a-f0-9-]{36})", payload["html"])):
+        if asset == inbox_email.LOGO_ID and item.get("event") in inbox_email.EVENTS:
+            message.get_payload()[1].add_related(
+                (inbox_email.ASSETS / "rinovaplus.png").read_bytes(),
+                maintype="image", subtype="png", cid=f"<{asset}>",
+            )
+            continue
         found = native(
             c,
             "SELECT mime,content FROM rinova_notify.asset WHERE institution=%s AND id=%s",

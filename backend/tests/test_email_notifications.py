@@ -590,10 +590,82 @@ def test_handoff_alert_targets_the_assignee_or_admissions_supervision(monkeypatc
         {"id": "disabled", "body": {"disabled_events": ["inbox.ai_handoff"]}},
     ])
     monkeypatch.setattr(mail, "enqueue", lambda _c, _s, *args, **kwargs: mails.append((args, kwargs)))
+    monkeypatch.setattr(mail.inbox_email, "context", lambda c, s, conversation, *_: (
+        {"enlace": s.public_origin + "/#/inbox/" + conversation}, 0,
+    ))
     mail.queue_handoff_alert(SimpleNamespace(native=lambda _: None),
-                             SimpleNamespace(public_origin="https://app.example.com"), "same-task", assigned)
+                             SimpleNamespace(public_origin="https://app.example.com"),
+                             "same-task", assigned, "thread", "handoff", "account")
 
     assert [kw["user_id"] for _, kw in mails] == expected
     for (event, dedup, _, content), _ in mails:
         assert (event, dedup) == ("inbox.ai_handoff", "same-task")
-        assert content["enlace"] == "https://app.example.com/#/inbox"
+        assert content["enlace"] == "https://app.example.com/#/inbox/thread"
+
+
+def test_resume_email_uses_active_inbox_owners_and_a_stable_dedup_key(monkeypatch):
+    from app.institutional import email_notifications as mail
+
+    def person(user, role):
+        return {"UserId": user, "RoleKey": role, "Active": True, "Actions": '["inbox.write"]',
+                "Login": user + "@example.com"}
+
+    people = [person("owner", "owner"), person("muted", "owner"), person("advisor", "agent")]
+    sent = []
+    monkeypatch.setattr(mail, "enabled", lambda _: True)
+    monkeypatch.setattr(mail, "users", lambda *_: people)
+    monkeypatch.setattr(mail, "documents", lambda *_: [
+        {"id": "muted", "body": {"disabled_events": ["inbox.ai_resumed"]}},
+    ])
+    monkeypatch.setattr(mail.inbox_email, "context", lambda *_: ({"motivo": "Pausa terminada"}, 0))
+    monkeypatch.setattr(mail, "enqueue", lambda _c, _s, *args, **kwargs: sent.append((args, kwargs)))
+
+    mail.queue_resume_alert(SimpleNamespace(native=lambda _: None), None, "thread", "thread:4", "phone_timer")
+
+    assert len(sent) == 1
+    args, kwargs = sent[0]
+    assert args[:3] == ("inbox.ai_resumed", "thread:4", "owner@example.com")
+    assert args[3]["motivo"] == "Pausa terminada"
+    assert kwargs["user_id"] == "owner"
+
+
+def test_inbox_email_mime_contains_branded_html_safe_excerpts_and_plain_link(monkeypatch):
+    import json
+    from app.institutional import email_notifications as mail
+    from app.institutional import inbox_email
+
+    created = datetime(2026, 12, 22, 21, 5, tzinfo=timezone.utc)
+    values = {
+        "evento": "La IA retomó una conversación",
+        "conversacion": "Caso de prueba",
+        "fecha": inbox_email.status_time(created),
+        "canal": "WhatsApp · CBN",
+        "motivo": inbox_email.REASONS["phone_timer"],
+        "enlace": "https://app.example.com/#/inbox/thread",
+        "institucion": "CBN",
+        **inbox_email.message_values([
+            {"Body": "Mi TI es 1.234.567.890", "Direction": "incoming", "ActorKind": "external", "CreatedAt": created},
+            {"Body": "¿En qué puedo ayudarte? <hola>", "Direction": "outgoing", "ActorKind": "human", "CreatedAt": created},
+        ]),
+    }
+    assert inbox_email.handoff_reason("¿Podría hablar con alguien del equipo de admisiónes?", False) == "requested"
+    assert inbox_email.excerpt("La clave es secreta", 170) == "[Contenido sensible]"
+    html = render(inbox_email.source(2)["html"], values, extra_variables=inbox_email.VARIABLES)
+    assert "16:05 (Bogotá)" in html
+    assert "1.234.567.890" not in html and "[dato privado]" in html
+    assert html.index("Asesor ·") < html.index("Contacto ·")
+    assert "&lt;hola&gt;" in html and "<hola>" not in html
+    monkeypatch.setattr(mail, "key", lambda _: bytes(32))
+    monkeypatch.setattr(mail, "institution", lambda _: "test")
+    monkeypatch.setattr(mail, "unseal", lambda *_: json.dumps({
+        "name": "RinovaPlus", "sender": "sender@example.com", "reply_to": "",
+        "subject": values["evento"], "html": html,
+    }))
+    message = mail.build_message(None, SimpleNamespace(connection={"database": "test"}), {
+        "id": "sample", "event": inbox_email.RESUMED, "nonce": b"n", "ciphertext": b"c",
+        "recipient": "owner@example.com", "message_id": "<sample@example.com>",
+    })
+    png = next(part for part in message.walk() if part.get_content_type() == "image/png")
+    assert png["Content-ID"] == f"<{inbox_email.LOGO_ID}>"
+    assert png.get_content() == (inbox_email.ASSETS / "rinovaplus.png").read_bytes()
+    assert values["enlace"] in message.get_body(("plain",)).get_content()

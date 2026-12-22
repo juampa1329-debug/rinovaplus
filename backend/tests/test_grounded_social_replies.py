@@ -469,7 +469,8 @@ def test_message_worker_sends_generated_text_or_hands_off(monkeypatch, answer, w
         expected_task = str(uuid5(UUID(operation), "admissions-handoff"))
         assert params[0] == params[-1] == recorded[-1]["handoff_task"] == expected_task
         assert params[2] == conversation and "NOT EXISTS" in sql
-        assert params[3] == advisor and alerts == [(expected_task, advisor)]
+        assert params[3] == advisor
+        assert alerts == [(expected_task, advisor, conversation, "handoff", integration)]
         assert "'pending','high',SYSUTCDATETIME()" in sql
         expected_notice = str(uuid5(UUID(operation), "admissions-handoff-notice"))
         assert recorded[-1]["handoff_notice"] == expected_notice

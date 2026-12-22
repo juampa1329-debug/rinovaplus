@@ -1230,6 +1230,7 @@ class Worker:
             if handoff:
                 from app.institutional.channel_outbox import enqueue
                 from app.institutional.email_notifications import queue_handoff_alert
+                from app.institutional.inbox_email import handoff_reason
                 from app.institutional.phone_handoff import start_ai_handoff
                 from app.modules.inbox.application.state import change_control
 
@@ -1266,7 +1267,11 @@ class Worker:
                     "IdentityId,QueueId,ActorKind,ControlEpoch) VALUES(?,?,?,?,?,'bot',?)",
                     inst, notice, integration, data["identity"], queue, context["Epoch"] + 1,
                 )
-                queue_handoff_alert(c, settings, handoff_task, assigned["UserId"] if assigned else None)
+                reason = handoff_reason(context["Body"], data.get("siie_needs_review"))
+                queue_handoff_alert(
+                    c, settings, handoff_task, assigned["UserId"] if assigned else None,
+                    data["conversation"], reason, integration,
+                )
             elif reply:
                 from app.institutional.channel_outbox import enqueue
 
