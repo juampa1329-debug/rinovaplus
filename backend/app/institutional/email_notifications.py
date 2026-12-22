@@ -565,7 +565,7 @@ def build_message(c, s, item):
         flags=re.DOTALL,
     )
     if item.get("event") in inbox_email.EVENTS:
-        plain = re.sub(r"</(?:p|h[12]|tr)>", "\n", plain)
+        plain = re.sub(r"</(?:p|h[12]|tr|summary)>|<br>", "\n", plain)
     message.set_content(unescape(re.sub(r"<[^>]*>", " ", plain)))
     message.add_alternative(payload["html"], subtype="html")
     for asset in set(re.findall(r"cid:([a-f0-9-]{36})", payload["html"])):

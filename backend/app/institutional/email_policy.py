@@ -64,6 +64,8 @@ TAGS = {
     "a",
     "img",
     "blockquote",
+    "details",
+    "summary",
 }
 ATTRS = {
     "style",

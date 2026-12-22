@@ -5,15 +5,18 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from app.institutional import db
+from app.institutional import db, whatsapp_notices
 
 HANDOFF = "inbox.ai_handoff"
 RESUMED = "inbox.ai_resumed"
 EVENTS = {HANDOFF, RESUMED}
 LOGO_ID = "24a8c5c8-cfd7-40c0-be47-ba4f8075f736"
 ASSETS = Path(__file__).with_name("email_assets")
-MESSAGE_FIELDS = ("mensaje_uno", "mensaje_dos", "mensaje_tres")
-VARIABLES = {"conversacion", "canal", "motivo", *MESSAGE_FIELDS}
+MESSAGE_SLOTS = ("uno", "dos", "tres")
+VARIABLES = {"conversacion", "canal", "motivo"} | {
+    f"{field}_{slot}" for field in ("autor", "mensaje") for slot in MESSAGE_SLOTS
+}
+AI_ORIGINS = {"gemini_whatsapp", "gemini_comment"}
 REASONS = {
     "requested": "El contacto pidió hablar con un asesor.",
     "siie_review": "La consulta requiere verificar el trámite de SIIE antes de seguir.",
@@ -66,36 +69,45 @@ def handoff_reason(body, siie_review):
     return "siie_review" if siie_review else "handoff"
 
 
-def message_values(messages):
-    return {
-        field: (
-            (
-                "Contacto"
-                if item["Direction"] == "incoming"
-                else "IA"
-                if item["ActorKind"] == "bot"
-                else "Asesor"
-            )
-            + " · "
-            + local_time(item["CreatedAt"]).strftime("%H:%M")
-            + " — "
-            + (excerpt(item["Body"], 170) or "[Adjunto o contenido sin texto]")
+def message_author(item, contact):
+    if item["Direction"] == "incoming":
+        return f"{contact} · Contacto" if contact else "Contacto"
+    if item["ActorKind"] == "bot":
+        return "IA" if item.get("Origin") in AI_ORIGINS else "Mensaje automático"
+    if item["ActorKind"] == "human":
+        advisor = excerpt(item.get("AdvisorName"), 80)
+        return f"{advisor} · Asesor" if advisor else "Asesor"
+    if item.get("ExternalSource") == "wa_app_echo":
+        return "Asesor desde WhatsApp"
+    return "Canal"
+
+
+def message_values(messages, contact):
+    values = {}
+    for slot, item in zip(MESSAGE_SLOTS, reversed(messages)):
+        stamp = local_time(item["CreatedAt"]).strftime("%d/%m · %H:%M")
+        values[f"autor_{slot}"] = f"{message_author(item, contact)} · {stamp}"
+        body = whatsapp_notices.display(item["Body"], item["Direction"])
+        values[f"mensaje_{slot}"] = (
+            excerpt(body, 170) or "[Adjunto o contenido sin texto]"
         )
-        for field, item in zip(MESSAGE_FIELDS, reversed(messages))
-    }
+    return values
 
 
 def source(count):
     markup = (ASSETS / "inbox-control.html").read_text(encoding="utf-8")
-    rows = "".join(
-        f'<p style="margin:0 0 8px 0;font-size:15px;line-height:22px">{{{{{field}}}}}</p>'
-        for field in MESSAGE_FIELDS[:count]
-    )
-    if not rows:
-        rows = '<p style="margin:0;font-size:15px;line-height:22px">Abre el Inbox para consultar el hilo.</p>'
+    recent = ""
+    if count:
+        rows = "".join(
+            '<p style="margin:10px 0 0 0;font-size:15px;line-height:22px">'
+            f"<strong>{{{{autor_{slot}}}}}</strong><br>{{{{mensaje_{slot}}}}}</p>"
+            for slot in MESSAGE_SLOTS[:count]
+        )
+        recent = (ASSETS / "inbox-recent-messages.html").read_text(encoding="utf-8")
+        recent = recent.replace("<!-- MESSAGE ROWS -->", rows)
     return {
         "subject": "{{evento}} · RinovaPlus",
-        "html": markup.replace("<!-- MESSAGE ROWS -->", rows),
+        "html": markup.replace("<!-- RECENT MESSAGES -->", recent),
         "signature": "",
     }
 
@@ -111,7 +123,7 @@ def context(c, settings, conversation, reason, integration=None):
     if integration:
         account = db.one(
             c,
-            "SELECT Channel,DisplayName FROM crm_channels2.Integration "
+            "SELECT IntegrationId,Channel,DisplayName FROM crm_channels2.Integration "
             "WHERE InstitutionId=? AND IntegrationId=?",
             inst,
             integration,
@@ -119,7 +131,7 @@ def context(c, settings, conversation, reason, integration=None):
     else:
         account = db.one(
             c,
-            "SELECT TOP(1) a.Channel,a.DisplayName FROM crm.Message m "
+            "SELECT TOP(1) a.IntegrationId,a.Channel,a.DisplayName FROM crm.Message m "
             "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? "
             "JOIN crm_channels2.Integration a ON a.InstitutionId=r.InstitutionId AND a.IntegrationId=r.IntegrationId "
             "WHERE m.ConversationId=? AND m.Direction='incoming' ORDER BY m.Sequence DESC",
@@ -128,16 +140,29 @@ def context(c, settings, conversation, reason, integration=None):
         )
     messages = db.rows(
         c,
-        "SELECT TOP(3) m.Body,m.Direction,m.CreatedAt,r.ActorKind FROM crm.Message m "
+        "SELECT TOP(3) m.Body,m.Direction,m.CreatedAt,r.ActorKind,u.DisplayName AS AdvisorName,"
+        "JSON_VALUE(j.Payload,'$.origin') AS Origin,x.Source AS ExternalSource FROM crm.Message m "
         "JOIN crm_channels2.MessageRoute r ON r.MessageId=m.MessageId AND r.InstitutionId=? "
         "LEFT JOIN crm_channels2.SendJob j ON j.InstitutionId=r.InstitutionId AND j.QueueId=r.QueueId "
-        "WHERE m.ConversationId=? AND (m.Direction='incoming' AND r.ActorKind='external' "
+        "AND j.MessageId=m.MessageId AND j.IntegrationId=r.IntegrationId AND j.IdentityId=r.IdentityId "
+        "LEFT JOIN crm_channels2.ProviderOperation op ON op.InstitutionId=j.InstitutionId AND op.OperationId=j.OperationId "
+        "LEFT JOIN crm_access.AccessUser u ON u.InstitutionId=op.InstitutionId "
+        "AND LOWER(CONVERT(nvarchar(36),u.UserId))=LOWER(op.ActorRef) "
+        "OUTER APPLY(SELECT TOP(1) JSON_VALUE(xm.Payload,'$.source') AS Source "
+        "FROM crm_channels2.ExternalMessage xm WHERE xm.InstitutionId=r.InstitutionId "
+        "AND xm.IntegrationId=r.IntegrationId AND xm.MessageId=m.MessageId ORDER BY xm.CreatedAt DESC) x "
+        "WHERE m.ConversationId=? "
+        + ("AND r.IntegrationId=? " if account else "")
+        + "AND (m.Direction='incoming' AND r.ActorKind='external' AND m.Body<>'[system]' "
         "OR m.Direction='outgoing' AND (j.State IN('accepted','sent','delivered','read') "
-        "OR r.QueueId IS NULL AND r.ActorKind='human')) ORDER BY m.Sequence DESC",
+        "OR r.QueueId IS NULL AND r.ActorKind='human' OR x.Source='wa_app_echo')) ORDER BY m.Sequence DESC",
         inst,
         conversation,
+        *((account["IntegrationId"],) if account else ()),
     )
     name = excerpt(contact["Name"], 100) if contact else ""
+    if name in {"[dato privado]", "[Contenido sensible]"}:
+        name = ""
     channel = CHANNELS.get(account["Channel"], "") if account else ""
     label = excerpt(account["DisplayName"], 80) if account else ""
     if label:
@@ -151,5 +176,5 @@ def context(c, settings, conversation, reason, integration=None):
         "canal": channel or "Canal sin identificar",
         "enlace": settings.public_origin + "/#/inbox/" + db.uid(conversation),
         "motivo": REASONS[reason],
-        **message_values(messages),
+        **message_values(messages, name),
     }, len(messages)

@@ -645,15 +645,20 @@ def test_inbox_email_mime_contains_branded_html_safe_excerpts_and_plain_link(mon
         "institucion": "CBN",
         **inbox_email.message_values([
             {"Body": "Mi TI es 1.234.567.890", "Direction": "incoming", "ActorKind": "external", "CreatedAt": created},
-            {"Body": "¿En qué puedo ayudarte? <hola>", "Direction": "outgoing", "ActorKind": "human", "CreatedAt": created},
-        ]),
+            {"Body": "¿En qué puedo ayudarte? <hola>", "Direction": "outgoing", "ActorKind": "human",
+             "AdvisorName": "Juan Pablo", "CreatedAt": created},
+            {"Body": "Hola, soy la asistente de CBN.", "Direction": "outgoing", "ActorKind": "bot",
+             "Origin": "gemini_whatsapp", "CreatedAt": created},
+        ], "Camila Pérez"),
     }
     assert inbox_email.handoff_reason("¿Podría hablar con alguien del equipo de admisiónes?", False) == "requested"
     assert inbox_email.excerpt("La clave es secreta", 170) == "[Contenido sensible]"
-    html = render(inbox_email.source(2)["html"], values, extra_variables=inbox_email.VARIABLES)
+    html = render(inbox_email.source(3)["html"], values, extra_variables=inbox_email.VARIABLES)
     assert "16:05 (Bogotá)" in html
     assert "1.234.567.890" not in html and "[dato privado]" in html
-    assert html.index("Asesor ·") < html.index("Contacto ·")
+    assert "<details>" in html and "Ver últimos mensajes</summary>" in html
+    assert html.index("IA ·") < html.index("Juan Pablo ·") < html.index("Camila Pérez ·")
+    assert "Ver últimos mensajes" not in inbox_email.source(0)["html"]
     assert "&lt;hola&gt;" in html and "<hola>" not in html
     monkeypatch.setattr(mail, "key", lambda _: bytes(32))
     monkeypatch.setattr(mail, "institution", lambda _: "test")
@@ -668,4 +673,43 @@ def test_inbox_email_mime_contains_branded_html_safe_excerpts_and_plain_link(mon
     png = next(part for part in message.walk() if part.get_content_type() == "image/png")
     assert png["Content-ID"] == f"<{inbox_email.LOGO_ID}>"
     assert png.get_content() == (inbox_email.ASSETS / "rinovaplus.png").read_bytes()
-    assert values["enlace"] in message.get_body(("plain",)).get_content()
+    plain = message.get_body(("plain",)).get_content()
+    assert values["enlace"] in plain
+    assert "Juan Pablo" in plain and "Camila Pérez" in plain
+
+
+def test_inbox_context_reads_author_from_verified_send_in_the_same_route(monkeypatch):
+    from pglast import parse_sql
+
+    from app.institutional import inbox_email
+    from app.institutional.operations_policy import layout
+    from app.institutional.postgres_dialect import postgres_sql
+
+    created = datetime(2026, 12, 22, 21, 5, tzinfo=timezone.utc)
+    conversation = "21fb2b66-d630-4a07-9598-ec6e0b9d60ab"
+    integration = "5c3ee76f-4c66-41d5-8dde-63d313c2aa86"
+    monkeypatch.setattr(inbox_email.db, "institution", lambda _: "institution")
+    monkeypatch.setattr(inbox_email.db, "one", lambda _c, sql, *_: (
+        {"Name": "Camila Pérez"} if "p.Name" in sql else {
+            "IntegrationId": integration, "Channel": "whatsapp", "DisplayName": "WhatsApp · CBN",
+        }
+    ))
+
+    def recent(_c, sql, *params):
+        assert params == ("institution", conversation, integration)
+        assert "r.IntegrationId=?" in sql
+        assert "j.MessageId=m.MessageId" in sql and "j.IntegrationId=r.IntegrationId" in sql
+        assert "u.InstitutionId=op.InstitutionId" in sql and "op.ActorRef" in sql
+        parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
+        return [
+            {"Body": "Hola, reviso tu consulta", "Direction": "outgoing", "ActorKind": "external",
+             "ExternalSource": "wa_app_echo", "CreatedAt": created},
+            {"Body": "¿Podemos hablar?", "Direction": "incoming", "ActorKind": "external",
+             "CreatedAt": created},
+        ]
+
+    monkeypatch.setattr(inbox_email.db, "rows", recent)
+    context, count = inbox_email.context(None, SimpleNamespace(public_origin="https://app.example.com"), conversation, "handoff")
+    assert count == 2 and context["canal"] == "WhatsApp · CBN"
+    assert context["autor_uno"] == "Camila Pérez · Contacto · 22/12 · 16:05"
+    assert context["autor_dos"] == "Asesor desde WhatsApp · 22/12 · 16:05"
