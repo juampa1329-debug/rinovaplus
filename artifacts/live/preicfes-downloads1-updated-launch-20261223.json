@@ -1,0 +1,125 @@
+{
+  "documented_at_utc": "2026-12-23T15:20:02Z",
+  "source_filename": "PREICFES ALTA COMPETENCIA (1).xlsx",
+  "source_path_kind": "C:/Users/Juampa/Downloads; same basename updated since22Dec, content SHA distinct",
+  "source_sha256": "803e771c9bac370cd9f4c4c7238f56407edb6d82aa34fc9715fb3c00502a72d5",
+  "source_intact": true,
+  "sheet": "Inscritos",
+  "source_rows": 259,
+  "entries": 254,
+  "unique_valid_phones": 250,
+  "source_state": "Pendiente",
+  "policy": "Sí in all259 rows",
+  "sheet_name_does_not_prove_enrollment": true,
+  "mapping": {
+    "sheet": "Inscritos",
+    "first_row": 2,
+    "last_row": 260,
+    "columns": {
+      "name": 0,
+      "email": 1,
+      "phone": 4,
+      "notes": 7,
+      "last_date": 8
+    },
+    "default_program": "PRE-ICFES CBN · Alta Competencia",
+    "default_stage": "Pendiente de calificación"
+  },
+  "official_ids_attendance_response_dates_omitted": true,
+  "administrative_date_not_conversation_date": true,
+  "native_initial_review": {
+    "ready": 1,
+    "held": 253,
+    "possible_crm_matches_not_confirmed_duplicates_or_prior_information": 246,
+    "invalid_phone": 4,
+    "shared_or_conflicting_groups": 3
+  },
+  "ready_phone_review": {
+    "entries": 1,
+    "exact_phone_matches": 0,
+    "no_phone_matches_including_authentic_routes": 1,
+    "merges": 0
+  },
+  "import_result": {
+    "created": 1,
+    "unique_ids": 1,
+    "unique_phones": 1,
+    "overwrite_existing": 0,
+    "disjoint_from_previous_imports": true
+  },
+  "operational_setup": {
+    "processed": 1,
+    "enabled": 1,
+    "held": 0,
+    "sender": "WhatsApp · CBN 311",
+    "evidence": "Source policy Sí and owner instruction23Dec2026 scoped only to one new contact",
+    "expiry_browser_input": "2026-12-24T20:59",
+    "maximum_two_days_preserved": true,
+    "other_profiles_not_renewed": true
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Alta Competencia · Nuevos Descargas (1) actualizado · 23Dic2026",
+    "version": 1,
+    "state": "running",
+    "activated_once": true,
+    "sender": "WhatsApp · CBN 311",
+    "template": "cbn_bienvenida_cursos_interes_juan_pablo_v4",
+    "language": "es",
+    "category": "MARKETING",
+    "meta_synced_once_and_approved": true,
+    "new_meta_submissions": 0,
+    "variables": {
+      "body1": "customer_first_name",
+      "body2": "custom_field:pre_programas"
+    },
+    "expired15_16_17_dec_promotions_not_used": true,
+    "voucher_notice_for_registered_not_used": true,
+    "preflight": {
+      "eligible": 1,
+      "excluded": 0
+    },
+    "prepared_once": 1,
+    "unique_recipients_and_source_phones_verified": true,
+    "sent_stage": "Seguimiento only after authentic Meta sent/delivered/read receipt; preserves subsequent adviser changes"
+  },
+  "csv_cut": {
+    "states": {
+      "prepared": 1
+    },
+    "recipients": 1,
+    "attempts": 0,
+    "provider_ids": 0,
+    "delivered": 0,
+    "read": 0,
+    "attributed_reply": 0,
+    "send_errors": 0,
+    "max_attempts": 0
+  },
+  "native_export_numbers": {
+    "initial_review": 98,
+    "phone_review": 21,
+    "imported": 99,
+    "routes": 31,
+    "prepared_csv": 511,
+    "launch_csv": 512
+  },
+  "manual_provider_retries": 0,
+  "login_saved_credentials_boolean_only": false,
+  "secrets_not_read": true,
+  "existing_historical_operations_not_repeated": true,
+  "preserved": {
+    "daily_limit": 3000,
+    "interval_seconds": 30,
+    "quiet_bogota": "21–08",
+    "maximum_active_executions": 500,
+    "bajas_humano_advances_payments_siie_deduplication": true
+  },
+  "no_app_code_ddl_academic_financial_or_global_price_changes": true,
+  "no_backend_redeploy_for_configuration_or_docs": true,
+  "nominal_evidence_only_local": true,
+  "graph_offline_separate_from_crm_memory": true,
+  "additional_phones_vs_downloads2_not_new_crm_count": 1,
+  "existing_session_valid": true,
+  "reauth_saved_credentials_boolean_only": true,
+  "second_reauth_field_nonemail_preserved": true
+}

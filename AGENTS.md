@@ -1,3 +1,16 @@
+<!-- PREICFES_DOWNLOADS1_UPDATED_20261223_CURRENT_BEGIN -->
+## 23Dic2026: Descargas (1) actualizado, una alta y campaña activa
+
+Owner «a los nuevos mandales». MISMO basename C:/Users/Juampa/Downloads/PREICFES ALTA COMPETENCIA (1).xlsx CAMBIÓ bytes desde22Dic; SHA803e771c9bac370cd9f4c4c7238f56407edb6d82aa34fc9715fb3c00502a72d5 intacto.259Pendiente/políticaSí/InscritosNOmatrícula→254entradas250phonesválidos/1phoneadicionalvsDescargas(2)NOasumiralta. Map0nombre1correo4phone7políticanota8fechaadministrativa/defaultPREAltaCompetenciaCalificación, sinIDslegales/asistencia/fecharespuesta/conversaciónfalsa.
+
+Native254→1ready253held=246possibleCRM4phoneinválido3shared. NO246duplicadosconfirmados/informados. Subset1→phone0match1NoPhoneMatchinclrutasauténticas/0integracionesmerges;recontraste1ready0held→1importadaIDphoneúnicos/disjunta6+2altasprevias. Setup1/1/0CBN311/políticaSífuente+ordenowner23Dic/expiryinput24Dic20:59/max2d. NOrenovarhistóricos/revocaciones/Humano. Sesiónválida;reauthguardadasólobooleansfilledtrue/secondnoemailpreservado/sinsecretos.
+
+Campaña literal PRE-ICFES · Alta Competencia · Nuevos Descargas (1) actualizado · 23Dic2026/v1/CBN311/Encurso ACTIVADAUNAvez. PlantillaEXISTENTE cbn_bienvenida_cursos_interes_juan_pablo_v4/esMARKETING APPROVEDactiva trasUNsyncMeta/JuanPablo/FirstName+pre_programas. NOpromos15/16/17vencidas/NOvolanteInscritos/0submitsMeta/preciosfechasglobalesintactos.1/1/0preflight→UNprepareCSV5111prepared0attempts/RecipientIDphoneexactos/varsresueltas→UNAactivación. Seguimiento sólo trasreciboauténticoMeta/protectasesor-bajas-Humano-avances-SIIE-dedupe/3000-30quiet21–08max500intactos.
+
+CorteCSV512documentado23Dic15:20:02UTC/10:20:02Bogotá1prepared0attempts0ProviderIDs0delivery0read0reply0errors. ACTIVA NOenviado;colacadenciacompartida/0retriesmanuales. NOrepetiraltas/grants/prepare/activationnireactivar6+2previos. Privados.local/preicfes-20261223-downloads1-update:revisión98/phone21/import99/rutas31/CSV511–512. InformePREICFES_DOWNLOADS1_UPDATED_NEW_CONTACTS_LAUNCH_20261223+artifacts/live/preicfes-downloads1-updated-launch-20261223.json. Grafooffline separadoCRM.0appcodeDDL/SIIEacademicfinancial/modelosservicios/precios/límites. NOredeploybackendporconfigdocs. Fuentesanteriorescerradas/AGENTSbytespreviospreservados.
+Graphify23-02 build/check validados4336nodos8590aristas242fuentessemánticas183código/scopecompleto0pendientes/fingerprint3b7175885cc0eb188bf792b9544268f203cde8b4702e996341015a30d1e01245. EOF17+125líneas/16nodos27aristasnuevos/hashbytescontenidocompletoverificados/4pruebashashpasan. DocumentaciónfinalsóloWORK;NOredeploybackend.
+<!-- PREICFES_DOWNLOADS1_UPDATED_20261223_CURRENT_END -->
+
 <!-- PREICFES_DOWNLOADS2_20261223_CURRENT_BEGIN -->
 ## 23Dic2026: dos nuevos de Descargas (2), campaña activa
 
