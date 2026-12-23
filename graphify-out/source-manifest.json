@@ -272,6 +272,11 @@
       "lines": 122,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-downloads2-launch-20261223.json": {
+      "sha256": "3b171c1de42ee26d3cd0e9af2a88eb7b2a88f859b5d2c37dd025987086a42c6e",
+      "lines": 123,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-excel10-new-contacts-launch-20261218.json": {
       "sha256": "65ef6ddb07356b21f32f6c4a0873cd0c40170d4c22f668a3ae5ae86a96110559",
       "lines": 94,
@@ -1168,8 +1173,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "5cdf5ac6886ce1e1f895e6ad5bc4c42c006173aff45d01d57e8d16c3d39d9f7b",
-      "lines": 818,
+      "sha256": "88b05dcc7b1d55de5c0bbe613bc1cb1daf1f32456c480b444b2e39b40528ee80",
+      "lines": 819,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1584,6 +1589,11 @@
     },
     "docs/adaptation/PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md": {
       "sha256": "a5d596beaa6cadfa0fcd40d680ae2f78ee75cd3c9e143b57938de652a5278daa",
+      "lines": 17,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_DOWNLOADS2_NEW_CONTACTS_LAUNCH_20261223.md": {
+      "sha256": "40372f12ca44fad868b149430713aecdf9ccc68f2157dd09657a3f2b45afec75",
       "lines": 17,
       "kind": "semantic"
     },
@@ -2272,6 +2282,11 @@
       "lines": 667,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261223-01.json": {
+      "sha256": "7b22ea1db439aa0c714d66e240ddd33b96503f766a50d23b7c0661f15abddfd0",
+      "lines": 671,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2597,6 +2612,7 @@
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md",
     "docs/adaptation/PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md",
+    "docs/adaptation/PREICFES_DOWNLOADS2_NEW_CONTACTS_LAUNCH_20261223.md",
     "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md",
     "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
     "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md",
@@ -2733,20 +2749,21 @@
     "docs/adaptation/fragments/continuity-20261221-01.json",
     "docs/adaptation/fragments/continuity-20261221-02.json",
     "docs/adaptation/fragments/continuity-20261221-03.json",
-    "docs/adaptation/fragments/continuity-20261222-01.json"
+    "docs/adaptation/fragments/continuity-20261222-01.json",
+    "docs/adaptation/fragments/continuity-20261223-01.json"
   ],
   "counts": {
-    "semantic_sources": 238,
+    "semantic_sources": 240,
     "code_sources": 183,
-    "semantic_nodes": 1691,
-    "semantic_edges": 2076,
+    "semantic_nodes": 1707,
+    "semantic_edges": 2103,
     "ast_nodes": 2613,
     "ast_edges": 8979,
     "literal_code_references": 49,
-    "raw_edges": 11104,
-    "nodes": 4304,
-    "edges": 8536,
-    "communities": 247
+    "raw_edges": 11131,
+    "nodes": 4320,
+    "edges": 8563,
+    "communities": 246
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1864,
@@ -2761,7 +2778,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 10
   },
-  "input_fingerprint": "12794119a2df536ac9ff9b38fb44a0dba992f6631bc1031644b68e2bccfa41c8",
+  "input_fingerprint": "a4b161a3f10d9545b8eb10e8d9664de091c3e3fd3945f44eb3f448d15eebe780",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_assignment_audit_inspect",
@@ -10370,12 +10387,12 @@
       ]
     }
   ],
-  "graph_sha256": "c73db172169da1f6f9999a1a2d509797fe6d6942ee0a296f23aa72d9f9ba8d33",
+  "graph_sha256": "f6cff4d70ad02c50ba4ecea6986f3bc3e46e18e844cd96a6ada7b8d11d24a99c",
   "graphify_version": "0.9.132",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "9adddb57e8accb9b0f4aa40af5b6251275cdc62b185d05c811ae39f443e3e7bf"
+  "query_sha256": "fb8904e3710a3a9c59443a345748e81749ae1e325aa968c25e045f70c0305143"
 }
