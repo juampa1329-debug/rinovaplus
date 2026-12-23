@@ -25,6 +25,7 @@ def text(body):
         return ""
     value = re.sub(r"\bC(?:\s*\.\s*|\s+)C\b\.?", "CC", value)
     value = re.sub(r"\bT(?:\s*\.\s*|\s+)I\b\.?", "TI", value)
+    value = re.sub(r"\b(CC|TI)\.(?=\s|[:#]|$)", r"\1", value)
     value = re.sub(r"\s+", " ", value).strip(" .!")
     value = re.sub(r"^TIPO (?:DE )?DOCUMENTO(?: ES)?(?:\s*[:#-]\s*|\s+)", "", value)
     return re.sub(r"[,;]?\s+(?:MUCHAS )?GRACIAS$", "", value).strip()
