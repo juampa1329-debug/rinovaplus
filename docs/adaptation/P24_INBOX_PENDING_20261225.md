@@ -21,3 +21,9 @@ La prueba independiente de la aplicación con p24_load_rehearsal, 4.500 conversa
 Regresión de bandeja y P24 en el entorno local con PostgreSQL habilitado para membresía: 292 aprobadas y 9 omitidas. En la comparación adicional de CRM hubo 5 aprobadas y 4 agotamientos al ejecutar la referencia histórica de búsqueda vacía. Las 9 comparaciones pasaron dando 45 segundos únicamente a la referencia antigua en la base desechable.
 
 Pendiente observar las cancelaciones durante un pico real tras el despliegue. Si se requiere revertir, basta revertir el cambio de consulta y redesplegar el backend. P24 continúa abierta.
+
+## Filtro explícito de Remarketing
+
+La verificación en el navegador encontró un segundo límite en el conteo de Remarketing. La sentencia de listing agotó 8 s al comprobar cada conversación frente a los intentos y eventos de campañas. PostgreSQL ahora junta los mensajes vinculados por institución y cola con UNION ALL y comprueba pertenencia con IN. La vista de pendientes exige que falte una entrada posterior al envío. El conteo y la página usan la misma condición y los resultados ya filtrados llevan la marca de origen sin repetir la consulta. Se mantienen los perfiles sin eventos nativos.
+
+En lectura acotada en el servidor, el conteo propuesto de pendientes devolvió 4.914 en 407,3 ms. En la base desechable con 70.086 mensajes, ambas vistas coincidieron con un cálculo independiente basado en secuencias máximas. Con 20 conexiones, p95 de 175 ms en pendientes y 184 ms en todos los orígenes. Una segunda prueba HTTP de ocho vistas de bandeja, usando la herramienta local con la lista de rutas ampliada en memoria, completó 576 solicitudes y otras 20 con un escritor activo, cero errores, p95 mixto de 539 ms con 20 usuarios. El conjunto ampliado de regresión pasó 574 pruebas con 9 omitidas y la última revisión focal pasó 95, incluidas las comparaciones del listado autenticado y los reintentos.

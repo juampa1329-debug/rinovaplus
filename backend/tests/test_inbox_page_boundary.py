@@ -104,6 +104,10 @@ def test_postgres_page_retains_all_membership_filters_before_enrichment(monkeypa
     )
     assert args == (*count_args, filters.get("offset", 0), workspace.PAGE)
     assert "JOIN base selectedPage ON selectedPage.ConversationId=v.ConversationId" in projections
+    if filters.get("queue") in {"remarketing_pending", "remarketing_origin"}:
+        assert "bm.MessageId IN (" in membership
+        assert "1 AS remarketingOrigin" in projections
+        assert "crm_broadcast7.Attempt" not in projections
     assert "previewDuration" in projections and "accountPhone" in projections
     assert "previewDuration" not in prefix and "accountPhone" not in prefix
     assert "FETCH NEXT" not in projections

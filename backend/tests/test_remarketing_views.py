@@ -78,3 +78,18 @@ def test_outreach_filters_are_portable_without_new_schema_for_old_channel_profil
     parse_sql(postgres_sql(sql, layout()['tables']))
     assert ('crm_campaign8.Event' in sql) is campaigns
     assert remarketing_view('all', campaigns=campaigns) is None
+
+
+@pytest.mark.parametrize("campaigns", [True, False])
+@pytest.mark.parametrize("queue", ["remarketing_pending", "remarketing_origin"])
+def test_set_membership_matches_original_even_for_duplicate_or_foreign_events(queue, campaigns):
+    with fixture() as c:
+        c.execute("INSERT INTO crm_broadcast7.Attempt VALUES('i','q')")
+        c.execute("""INSERT INTO crm_campaign8.Event VALUES('i','other','{"queue_id":"q4"}'),
+                      ('i','native_chat','{"queue_id":"q3"}'),('i','native_chat','{}')""")
+        old = remarketing_view(queue, campaigns=campaigns)
+        new = remarketing_view(queue, campaigns=campaigns, postgres=True)
+        assert visible(c, old) == visible(c, new)
+        assert "foreign" not in visible(c, new)
+        assert ("crm_campaign8.Event" in new) is campaigns
+        parse_sql(postgres_sql("SELECT 1 FROM crm.Conversation v WHERE " + new, layout()["tables"]))

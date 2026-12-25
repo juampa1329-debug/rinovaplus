@@ -696,9 +696,16 @@ class Workspace:
                 c.native("SET LOCAL jit=off")
             where = ["COALESCE(JSON_VALUE(p.CustomValues,'$._rinovaDeleted'),'false')<>'true'"]
             params = []
-            if area == "inbox" and not (
-                self.operational_channels and queue in {"remarketing_pending", "remarketing_origin"}
-            ):
+            outreach = None
+            if area == "inbox" and self.operational_channels:
+                from app.institutional.broadcast_inbox import remarketing_view
+
+                outreach = remarketing_view(
+                    queue,
+                    campaigns="crm_campaign8.Event" in self.profile.ticket.get("table_map", {}),
+                    postgres=getattr(c, "dialect", None) == "postgresql",
+                )
+            if area == "inbox" and not outreach:
                 # Imported prospects stay in CRM/campaigns until a real reply.
                 where.append(
                     "((COALESCE(JSON_VALUE(p.CustomValues,'$.pre_import_ref'),'')='' "
@@ -710,12 +717,9 @@ class Workspace:
                 )
                 params.append(db.institution(self.profile))
             if area == "inbox" and self.operational_channels:
-                from app.institutional.broadcast_inbox import BROADCAST_PENDING, remarketing_view
+                from app.institutional.broadcast_inbox import BROADCAST_PENDING
                 from app.institutional.conversation_origins import view_predicate
 
-                outreach = remarketing_view(queue, campaigns=(
-                    "crm_campaign8.Event" in self.profile.ticket.get("table_map", {})
-                ))
                 if outreach:
                     # Explicit audit view includes imported recipients with a
                     # real durable campaign message, without enrolling/sending.
@@ -1010,7 +1014,7 @@ class Workspace:
                     + (",CASE WHEN siie.Section IS NOT NULL THEN 'siie' WHEN COALESCE(JSON_VALUE(p.CustomValues,'$.pre_import_ref'),'')<>'' THEN 'imported' WHEN EXISTS(SELECT 1 FROM crm_channels2.ExternalIdentity social WHERE social.ContactId=p.ContactId) THEN 'social' ELSE 'crm' END AS contactOrigin,JSON_VALUE(siie.Document,'$.metadata.classification') AS academicState" if area == "clients" else "")
                     + (self.inbox_account_columns() if area == "inbox" else "")
                     + self.inbox_comment_columns(area)
-                    + self.inbox_outreach_columns(area)
+                    + (",1 AS remarketingOrigin" if outreach else self.inbox_outreach_columns(area))
                     + (
                         ",(SELECT TOP(1) LEFT(m.Body,220) FROM crm.Message m"
                         " WHERE m.ConversationId=v.ConversationId"

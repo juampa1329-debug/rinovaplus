@@ -1,6 +1,6 @@
 ## P24 · Bandeja y campañas pendientes — 2026-12-25
 
-El filtro de campañas pendientes usa EXCEPT para evitar búsquedas por envío. Las dos comparaciones conservaron 3.177 chats. Carga aislada con hasta 20 usuarios y 380 solicitudes sin errores. Falta observar un pico posterior al despliegue. P24 sigue abierta. [Evidencia y límites](adaptation/P24_INBOX_PENDING_20261225.md).
+El filtro de campañas pendientes usa EXCEPT para evitar búsquedas por envío. Las dos comparaciones conservaron 3.177 chats. Carga aislada con hasta 20 usuarios y 380 solicitudes sin errores. El conteo de Remarketing agrupa los mensajes de origen y conserva la secuencia de respuestas. Segundo ensayo de 596 solicitudes sin errores. Falta observar un pico posterior al despliegue. P24 sigue abierta. [Evidencia y límites](adaptation/P24_INBOX_PENDING_20261225.md).
 
 ## PRE-ICFES: chat activo, PDF automático y mensajes claros publicados — 2026-12-04
 
