@@ -8,7 +8,7 @@ import pytest
 from fastapi import HTTPException
 from pglast import parse_sql
 
-from app.institutional import workspace
+from app.institutional import inbox_membership, workspace
 from app.institutional.operations_policy import layout
 from app.institutional.postgres_dialect import postgres_sql
 
@@ -31,7 +31,9 @@ def capture(monkeypatch, *, dialect="postgresql", area="inbox", postgres_profile
             assert self.jit_disabled is postgres_profile
             # Auxiliary membership sets run before count/page. Their real SQL
             # is checked here; positive/negative equivalence has PG fixtures.
-            if sql.startswith(("SELECT DISTINCT bm.ConversationId", "SELECT DISTINCT om.ConversationId", "WITH base AS MATERIALIZED (SELECT DISTINCT om.ConversationId")):
+            if sql == inbox_membership.BROADCASTS_PENDING or sql.startswith(
+                ("SELECT DISTINCT om.ConversationId", "WITH base AS MATERIALIZED (SELECT DISTINCT om.ConversationId")
+            ):
                 assert sql.count("?") == len(args)
                 parse_sql(postgres_sql(sql, layout()["tables"]).replace("%s", "NULL"))
                 return self

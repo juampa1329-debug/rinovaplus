@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 
-from app.institutional.inbox_membership import filters
+from app.institutional.inbox_membership import BROADCASTS_PENDING, filters
 from app.institutional.conversation_origins import view_predicate
 from app.institutional.broadcast_inbox import BROADCAST_PENDING
 from app.institutional.postgres_dialect import Cursor
@@ -31,6 +31,26 @@ def cursor():
         for k,fields in FIELDS.items():raw.execute("CREATE TABLE rinovaplus_crm."+mapping[k].split('.')[1]+"("+fields+")")
         yield Cursor(raw,mapping,columns)
     finally:conn.rollback();raw.close();conn.close()
+
+
+def test_campaign_attempts_are_subtracted_once_per_conversation(cursor):
+    # Campaign retries can multiply join rows. An inbound in a different
+    # conversation of the same institution must not release the pending one.
+    inst, waiting, answered, unrelated = [str(uuid4()) for _ in range(4)]
+    for conv in (waiting, answered, unrelated):
+        cursor.execute("INSERT crm.Conversation VALUES(?)", conv)
+    for conv in (waiting, answered, waiting):
+        mid, job = str(uuid4()), str(uuid4())
+        cursor.execute("INSERT crm.Message VALUES(?,?,'outgoing','offer')", mid, conv)
+        cursor.execute("INSERT crm_channels2.SendJob VALUES(?,?,?)", inst, job, mid)
+        for _ in range(2):
+            cursor.execute("INSERT crm_broadcast7.Attempt VALUES(?,?)", inst, job)
+    for conv in (answered, answered, unrelated):
+        cursor.execute("INSERT crm.Message VALUES(?,?,'incoming','question')", str(uuid4()), conv)
+
+    assert cursor.execute(BROADCASTS_PENDING).fetchall() == [(waiting,)]
+    cursor.execute("INSERT crm.Message VALUES(?,?,'incoming','reply')", str(uuid4()), waiting)
+    assert cursor.execute(BROADCASTS_PENDING).fetchall() == []
 
 
 CASES=["none","private_queue","authority","private_id","bad_authority","legacy","wrong_channel",

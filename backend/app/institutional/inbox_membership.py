@@ -16,12 +16,14 @@ COMMENT_ORIGINS = (
     "OR (om.Direction='outgoing' AND JSON_VALUE(ox.Payload,'$.meta_outgoing')='true' "
     "AND om.Body LIKE '%Gracias por comentar nuestro video de PRE-ICFES CBN.%'))"
 )
+# PostgreSQL only: subtract inbound conversations once, not one index probe
+# per attempt. EXCEPT also collapses retries and repeated sends to the same chat.
 BROADCASTS_PENDING = (
-    "SELECT DISTINCT bm.ConversationId FROM crm.Message bm "
+    "SELECT bm.ConversationId FROM crm.Message bm "
     "JOIN crm_channels2.SendJob bq ON bq.MessageId=bm.MessageId "
     "JOIN crm_broadcast7.Attempt ba ON ba.InstitutionId=bq.InstitutionId AND ba.QueueId=bq.QueueId "
-    "WHERE bm.Direction='outgoing' AND NOT EXISTS(SELECT 1 FROM crm.Message bi "
-    "WHERE bi.ConversationId=bm.ConversationId AND bi.Direction='incoming')"
+    "WHERE bm.Direction='outgoing' "
+    "EXCEPT SELECT bi.ConversationId FROM crm.Message bi WHERE bi.Direction='incoming'"
 )
 
 
