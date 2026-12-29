@@ -292,6 +292,11 @@
       "lines": 145,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-downloads4-scheduled-20261228.json": {
+      "sha256": "f86580ca59956b0a94340f2f65185b5ba9a830a102d748ff20eb514aafdf3d46",
+      "lines": 155,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-excel10-new-contacts-launch-20261218.json": {
       "sha256": "65ef6ddb07356b21f32f6c4a0873cd0c40170d4c22f668a3ae5ae86a96110559",
       "lines": 94,
@@ -1188,8 +1193,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "d7d5fc2ff092b6a61efd943c91ad8916690b4548fed4359748b6d0d9018db3b8",
-      "lines": 821,
+      "sha256": "46e197ffef8e8d39bfce7639fb06d3486e634c0105fb2b3e8b8871e2f2c549e1",
+      "lines": 822,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1625,6 +1630,11 @@
     "docs/adaptation/PREICFES_DOWNLOADS3_NEW_CONTACTS_LAUNCH_20261226.md": {
       "sha256": "64a07d593bca1866825e761b344bb0bdad708327d8a268276d741bbc9e082c49",
       "lines": 15,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_DOWNLOADS4_NEW_CONTACTS_SCHEDULED_20261228.md": {
+      "sha256": "1b46f311c06d75b486176277b243dc70b871748bd989c27cdab57f2393743ab4",
+      "lines": 19,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md": {
@@ -2332,6 +2342,11 @@
       "lines": 919,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261228-01.json": {
+      "sha256": "8dde8ab19b816ff2e9afa2b656eb13dfd9b7929b0f89d5529298542c63692b20",
+      "lines": 1017,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2661,6 +2676,7 @@
     "docs/adaptation/PREICFES_DOWNLOADS2_NEW_CONTACTS_LAUNCH_20261223.md",
     "docs/adaptation/PREICFES_DOWNLOADS2_UPDATED_NEW_CONTACTS_LAUNCH_20261224.md",
     "docs/adaptation/PREICFES_DOWNLOADS3_NEW_CONTACTS_LAUNCH_20261226.md",
+    "docs/adaptation/PREICFES_DOWNLOADS4_NEW_CONTACTS_SCHEDULED_20261228.md",
     "docs/adaptation/PREICFES_EXCEL10_NEW_CONTACTS_LAUNCH_20261218.md",
     "docs/adaptation/PREICFES_EXCEL11_NEW_CONTACTS_LAUNCH_20261221.md",
     "docs/adaptation/PREICFES_EXCEL9_NEW_CONTACTS_LAUNCH_20261217.md",
@@ -2801,20 +2817,21 @@
     "docs/adaptation/fragments/continuity-20261223-01.json",
     "docs/adaptation/fragments/continuity-20261223-02.json",
     "docs/adaptation/fragments/continuity-20261224-01.json",
-    "docs/adaptation/fragments/continuity-20261226-01.json"
+    "docs/adaptation/fragments/continuity-20261226-01.json",
+    "docs/adaptation/fragments/continuity-20261228-01.json"
   ],
   "counts": {
-    "semantic_sources": 246,
+    "semantic_sources": 248,
     "code_sources": 183,
-    "semantic_nodes": 1767,
-    "semantic_edges": 2214,
+    "semantic_nodes": 1789,
+    "semantic_edges": 2255,
     "ast_nodes": 2613,
     "ast_edges": 8979,
     "literal_code_references": 49,
-    "raw_edges": 11242,
-    "nodes": 4380,
-    "edges": 8674,
-    "communities": 238
+    "raw_edges": 11283,
+    "nodes": 4402,
+    "edges": 8715,
+    "communities": 244
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1864,
@@ -2829,7 +2846,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 10
   },
-  "input_fingerprint": "5834656dbfb22923b91110be1066eeaec1c41eb1a911ba5b4ea65412ab94c3dd",
+  "input_fingerprint": "5b39b4d0ce4a9d957149eb8f98f2122c4953134905b37c7041285125154b7bd6",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_assignment_audit_inspect",
@@ -10438,12 +10455,12 @@
       ]
     }
   ],
-  "graph_sha256": "487dcc70c7700fd2f9749d44ea60acdf9a17281a71de33004b52ce23045fe2e2",
+  "graph_sha256": "e130392fe89c4b244b2b36953775e15602bd55047be03bca1a8f954e064b6895",
   "graphify_version": "0.9.132",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "e0494e5783177923b58f9a6906a7110063cbadac58c77caf3c9a117eb35abd59"
+  "query_sha256": "b91c06ecffc572300b2939cb278e202fc03d9fc3c5154910b6836f20f97c96fc"
 }

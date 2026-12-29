@@ -1,0 +1,155 @@
+{
+  "documented_at_utc": "2026-12-29T03:46:26Z",
+  "operational_date_bogota": "2026-12-28",
+  "owner_request": "Schedule only new contacts tomorrow08:00 Colombia; no immediate send",
+  "request_at_utc": "2026-12-29T03:37:36Z",
+  "request_at_bogota": "2026-12-28T22:37:36-05:00",
+  "source_filename": "PREICFES ALTA COMPETENCIA (4).xlsx",
+  "source_path_kind": "C:/Users/Juampa/Downloads; distinct from earlier D:/ basename",
+  "source_sha256": "b3ce301ea47a01716c19b1b8caa91fa5e71e5a44b5166547f218b5d1d6b92347",
+  "source_intact": true,
+  "source_rows": 289,
+  "entries": 283,
+  "unique_valid_phones": 279,
+  "additional_phones_vs26dec_not_crm_new_count": 18,
+  "source_state": "Pendiente",
+  "policy": "Sí in all289 rows",
+  "sheet_name_does_not_prove_enrollment": true,
+  "mapping": {
+    "sheet": "Inscritos",
+    "first_row": 2,
+    "last_row": 290,
+    "columns": {
+      "name": 0,
+      "email": 1,
+      "phone": 4,
+      "notes": 7,
+      "last_date": 8
+    },
+    "default_program": "PRE-ICFES CBN · Alta Competencia",
+    "default_stage": "Pendiente de calificación"
+  },
+  "official_ids_attendance_response_dates_omitted": true,
+  "administrative_date_not_conversation_date": true,
+  "native_review": {
+    "ready": 15,
+    "held": 268,
+    "possible_crm_matches_not_confirmed_duplicates_or_prior_information": 260,
+    "invalid_phone": 4,
+    "shared_conflicting_groups": 4
+  },
+  "phone_review": {
+    "entries": 15,
+    "exact_matches": 0,
+    "no_match_including_authentic_routes": 15,
+    "merges": 0,
+    "second_crm_contrast_ready": 15,
+    "second_crm_contrast_held": 0
+  },
+  "import_result": {
+    "created_once": 15,
+    "unique_ids": 15,
+    "unique_phones": 15,
+    "overwrite_existing": 0,
+    "disjoint_from_previous19": true
+  },
+  "setup": {
+    "processed": 15,
+    "enabled": 15,
+    "held": 0,
+    "sender": "WhatsApp · CBN 311",
+    "evidence": "Source policy Sí and owner28Dec request scoped only to15 newly imported contacts",
+    "expiry_browser_input": "2026-12-29T20:59",
+    "covers_scheduled_start": true,
+    "maximum_two_days_preserved": true,
+    "historical_profiles_not_renewed": true
+  },
+  "campaign": {
+    "name": "PRE-ICFES · Nuevos Descargas (4) · 29Dic2026 08:00 Bogotá",
+    "version": 1,
+    "state": "scheduled",
+    "native_state_label": "Programada",
+    "scheduled_once": true,
+    "sender": "WhatsApp · CBN 311",
+    "template": "cbn_retoma_programa_descuento_30dic_juan_pablo_v1",
+    "language": "es",
+    "category": "MARKETING",
+    "meta_synced_once_and_approved_active": true,
+    "new_meta_submissions": 0,
+    "variables": {
+      "body1": "PRE-ICFES CBN · Alta Competencia",
+      "body2": "120 horas presenciales, simulacros, material, plataforma más de5.000 preguntas y tutorIA24/7",
+      "body3": "50% contado y financiación:base1600000COP/contado800000/abono220000+3cuotas220000,totalfinanciado880000"
+    },
+    "deadline_literal": "30 de diciembre de 2026",
+    "cash_cop": 800000,
+    "financed_downpayment_cop": 220000,
+    "financed_installments": 3,
+    "financed_installment_cop": 220000,
+    "financed_total_cop": 880000,
+    "explicit_new_selection": 15,
+    "allowed_stages": [
+      "Calificación",
+      "Seguimiento"
+    ],
+    "preflight": {
+      "eligible": 15,
+      "excluded": 0
+    },
+    "prepared_once": 15,
+    "before_scheduling_attempts": 0,
+    "unique_recipient_ids_and_source_phones_verified": true,
+    "all15_messages_explicit30dec_correct_values_resolved": true,
+    "post_receipt_stage": "Seguimiento only after authentic Meta sent/delivered/read; preserve later adviser change",
+    "send_mode_native": "Programar fecha y hora local",
+    "scheduled_local": "2026-12-29T08:00",
+    "scheduled_timezone": "America/Bogota",
+    "scheduled_offset": "-05:00",
+    "scheduled_at_utc": "2026-12-29T13:00:00Z",
+    "local_and_timezone_persisted_before_and_after_scheduling": true,
+    "starts_at_eight_not_all_delivered_at_eight": true,
+    "immediate_send_not_authorized_or_performed": true,
+    "prior_campaigns_not_reactivated": true
+  },
+  "csv528_cut": {
+    "states": {
+      "prepared": 15
+    },
+    "recipients": 15,
+    "attempts": 0,
+    "provider_ids": 0,
+    "delivered": 0,
+    "read": 0,
+    "attributed_reply": 0,
+    "send_errors": 0,
+    "max_attempts": 0
+  },
+  "native_export_numbers": {
+    "initial_review": 104,
+    "phone_review": 24,
+    "imported": 105,
+    "routes": 35,
+    "prepared": 527,
+    "scheduled": 528
+  },
+  "manual_provider_retries": 0,
+  "saved_login_boolean_only": true,
+  "setup_separate_reauth_not_requested": true,
+  "saved_scheduling_reauth_boolean_only": true,
+  "second_reauth_field_nonemail_preserved": true,
+  "secrets_not_read": true,
+  "preserved": {
+    "daily_limit": 3000,
+    "interval_seconds": 30,
+    "quiet_bogota": "21–08",
+    "max_active": 500,
+    "bajas_humano_advances_siie_dedupe": true,
+    "closed_followup_journeys_not_restarted": true
+  },
+  "no_app_runtime_ddl_academic_financial_model_service_or_global_price_changes": true,
+  "offline_graph_builder_only_added28dec_document_scope": true,
+  "no_backend_redeploy_for_configuration_or_docs": true,
+  "historical_sources_immutable": true,
+  "nominal_evidence_only_local": true,
+  "graph_offline_separate_from_crm_memory": true
+}

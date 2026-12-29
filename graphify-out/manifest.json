@@ -2572,5 +2572,17 @@
     "seen": 1798294741.5285244,
     "ast_hash": "331b9ec56a45a268840142f7e990bc29",
     "semantic_hash": "331b9ec56a45a268840142f7e990bc29"
+  },
+  "artifacts/live/preicfes-downloads4-scheduled-20261228.json": {
+    "mtime": 1798516058.4081168,
+    "seen": 1798516175.0051446,
+    "ast_hash": "57490b1275fd259a4f00e362667c60a9",
+    "semantic_hash": "57490b1275fd259a4f00e362667c60a9"
+  },
+  "docs/adaptation/PREICFES_DOWNLOADS4_NEW_CONTACTS_SCHEDULED_20261228.md": {
+    "mtime": 1798516058.4081168,
+    "seen": 1798516175.0051446,
+    "ast_hash": "57242014430c79321ca0e10f1040a3e3",
+    "semantic_hash": "57242014430c79321ca0e10f1040a3e3"
   }
 }
