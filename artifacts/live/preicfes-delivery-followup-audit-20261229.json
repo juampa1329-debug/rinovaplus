@@ -1,0 +1,95 @@
+{
+  "documented_at_utc": "2026-12-29T16:28:06Z",
+  "operational_date_bogota": "2026-12-29",
+  "scope": "PRE-ICFES · Nuevos Descargas (4) · 29Dic2026 08:00 Bogotá",
+  "owner_request": "Investigate two failed deliveries and safe retry; verify ten responders' follow-up stages",
+  "production_access": "native UI only",
+  "campaign_status": "Completada",
+  "recipient_identity_rechecked_against_original15": true,
+  "delivery_cut_csv": 529,
+  "delivery_cut": {
+    "recipients": 15,
+    "attempts": 15,
+    "accepted_with_provider_id": 15,
+    "delivered_including_read": 12,
+    "read": 5,
+    "sent_without_delivery_receipt": 1,
+    "failed_after_provider_acceptance": 2,
+    "attributed_replies": 10,
+    "queued": 0,
+    "maximum_attempts_per_recipient": 1,
+    "first_accepted_utc": "2026-12-29T13:00:03.969372Z",
+    "last_accepted_utc": "2026-12-29T13:09:12.047935Z"
+  },
+  "failure_audit": {
+    "observed_code": "provider_delivery_failed",
+    "individual_provider_reason_available": false,
+    "case_a_accepted_utc": "2026-12-29T13:03:58.387753Z",
+    "case_a_failed_utc": "2026-12-29T13:04:06.327649Z",
+    "case_b_accepted_utc": "2026-12-29T13:05:49.664115Z",
+    "case_b_failed_utc": "2026-12-29T13:05:58.970988Z",
+    "native_direct_retry_disabled": true,
+    "existing_guard": "Definitive unaccepted failure only; ExternalId must be null; fresh exclusions revalidated",
+    "safe_resend_confirmed": false,
+    "manual_retry_attempts": 0,
+    "replacement_campaigns": 0,
+    "diagnostic_blockers": [
+      "Conversation diagnostic database query failed",
+      "Channel previous-failures query could not confirm result"
+    ],
+    "billing_limit_invalid_phone_not_inferred": true
+  },
+  "responders_reviewed": 10,
+  "csv_stage_is_preparation_snapshot": true,
+  "initial_live_stage": {"Seguimiento": 10},
+  "stage_changes_persisted": 9,
+  "final_live_stages": {
+    "Programa definido": 5,
+    "Propuesta y financiación": 4,
+    "Seguimiento": 1
+  },
+  "contextual_notes_persisted": 10,
+  "followup_cut": {
+    "at_utc": "2026-12-29T16:28:06Z",
+    "awaiting_our_program_response": 3,
+    "awaiting_our_financing_response": 4,
+    "form_sent_by_adviser_pending_completion_confirmation": 3,
+    "human_control_preserved": 3,
+    "advanced_stage_overwrites_observed": 0,
+    "initial_no_response_sequence_restarted": 0,
+    "new_automatic_journeys_registered": 0,
+    "observations_do_not_equal_automation_enrollment": true,
+    "inscription_payment_enrollment_not_inferred": true
+  },
+  "task_registration": {
+    "contacts_attempted": 1,
+    "initial_validation_rejection": "Title exceeded120 characters; corrected",
+    "corrected_attempt_rejected": "Version conflict including after current CRM consultation",
+    "created": 0,
+    "zero_tasks_verified": true,
+    "no_forced_or_uncertain_retry": true
+  },
+  "channel_observations": {
+    "cbn311_connected_verified": true,
+    "reception_enabled": true,
+    "general_openrouter_payment_required_events_seen": true,
+    "individual_link_to_these_ten_not_verified": true,
+    "no_payment_credentials_or_provider_changes": true
+  },
+  "production_writes": {
+    "new_contacts": 0,
+    "consent_or_operational_grants": 0,
+    "campaign_prepares": 0,
+    "campaign_activations": 0,
+    "messages_sent": 0,
+    "followup_enrollments": 0,
+    "crm_stage_changes": 9,
+    "contacts_with_contextual_notes": 10
+  },
+  "historical_sources_immutable": true,
+  "private_evidence_root": ".local/preicfes-20261229-delivery-followup-audit",
+  "offline_graph_not_crm_memory": true,
+  "app_functional_changes": 0,
+  "backend_redeploy": false,
+  "existing_exclusions_deduplication_and_cadence_preserved": true
+}

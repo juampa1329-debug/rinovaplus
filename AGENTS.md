@@ -1,3 +1,19 @@
+<!-- PREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229_CURRENT_BEGIN -->
+## 29Dic2026: campaña15 completada; auditoría2fallos/10respuestas
+
+Owner pide motivo de dos fallos, reenvío seguro y etapa de diez respuestas del lote Descargas(4)29Dic08. NO nuevas altas/grants/prepare/activación/envíos/retries. CSV529 contrasta15RecipientIDs de528:15attempts15acceptedIDs12delivered(incl5read)1sent2failedAfterAcceptance10replies0queue/max1; Completada, aceptados08:00–08:09Bogotá. NO15entregados. CapturaCSVCalificación era preparación; diez fichas live yaSeguimiento.
+
+Dos errores provider_delivery_failed conExternalId: Aaccepted13:03:58.387753UTC/fail13:04:06.327649; B13:05:49.664115/fail13:05:58.970988. No código específicoMeta expuesto; diagnósticoDB falló y consultaCanalesfallos anterioresno confirmóresultado. NOinferirsaldo/límite/teléfonoinválido. Retrydirectonativodeshabilitado y guard existente exige fallo definitivoSINExternalId. NOeludirguard/crearotracampañapararepetir;0retries, reenviabilidadseguraNOconfirmada.
+
+Diez hilos/fichas leídos;9etapascorregidasguardadas:5Programa definido/4Propuesta y financiación;1Seguimientoasesorconservada.10observacionescontextualesguardadas. Al corte29Dic16:28UTC/11:28Bogotá:7consultaspendientesdeNUESTRArespuesta(3programa4financiación),3formulariosenviadosporasesorpendientesconfirmacióndiligenciamiento. Dosatencioneshumanasocurrieronduranterevisión;notasactualizadas. TresmodosHumanoconservados,2Programa definido+1Seguimiento. NOacreditarpago/inscripcióncompletada/matrícula. NOreiniciar8/36/60ni ponerconsultapendienteen«nodejórespuesta»;0automatismosnuevosregistrados. NotasNOequivalenaenrollment.
+
+Intentotareaen1ficha:primertexto>120rechazadovalidación;corregidorechazadoporversióninclusotrasconsultafreshCRM.0tareasverificadas,NOforzarguardado/repetirescrituraincierta. EtapasynotasSÍpersistieron/listadosreconfirmados. Cuenta311Connected/verified/recepciónhabilitada;eventosgeneralesopenrouter_payment_requiredNOvinculadosindividualmenteaestos10. NOcambiospagos/credenciales/proveedores.
+
+Privadossólo.local/preicfes-20261229-delivery-followup-audit:responders10/audit-cases-private/graph-chunk;CSV529previo.local/preicfes-20261228-downloads4-scheduled/status-20261229. InformePREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229+artifacts/live/preicfes-delivery-followup-audit-20261229.json. Fuentes28Dic ybytesAGENTShistóricospreservados. SóloconfigCRM/docs/grafooffline separadoCRMmemoria;0appfuncionalDDL/SIIEacademicfinancial/preciosvigenciasmodeloslímitesservicios. NOredeploybackendporDocs. Cadencia3000-30/quiet21–08/max500/exclusionesintactas.
+
+Graphify29-01build/check4426nodos8755aristas250fuentessemánticas183código/scopecompleto0pendientes/fingerprintde716609495a4166f98b9a9ab98b230fc3c9facd493415d7d88d3e9c89731e83. EOF21+95líneas/24nodos40aristas/hashbytescontenidocompletoverificados/4pruebashashpasan. DocumentaciónsóloWORK;NOredeploybackend.
+<!-- PREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229_CURRENT_END -->
+
 <!-- PREICFES_DOWNLOADS4_SCHEDULED_20261228_CURRENT_BEGIN -->
 ## 28Dic2026: quince nuevos PROGRAMADOS29Dic08Bogotá, cero envíos
 

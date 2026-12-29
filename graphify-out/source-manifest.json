@@ -267,6 +267,11 @@
       "lines": 23,
       "kind": "semantic"
     },
+    "artifacts/live/preicfes-delivery-followup-audit-20261229.json": {
+      "sha256": "857447d5dad1a52017653fa070c1e5ba371fae572eb068a6a6c76a92e39acfa0",
+      "lines": 95,
+      "kind": "semantic"
+    },
     "artifacts/live/preicfes-downloads1-launch-20261222.json": {
       "sha256": "63c5a27dea2639a186191afd3931c8fe57159fd11e6ffa687753cbd985220195",
       "lines": 122,
@@ -1193,8 +1198,8 @@
       "kind": "code"
     },
     "backend/tools/conversation_continuity_graph.py": {
-      "sha256": "46e197ffef8e8d39bfce7639fb06d3486e634c0105fb2b3e8b8871e2f2c549e1",
-      "lines": 822,
+      "sha256": "89043a7919d0e34cd52602aef44556322f88bc0a22c59a9e6bd69a0f6435787a",
+      "lines": 823,
       "kind": "build_input"
     },
     "docs/adaptation/ACADEMIC_BROCHURE_20261126.md": {
@@ -1605,6 +1610,11 @@
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md": {
       "sha256": "b682319189b4824fc0e2508ae13eee6767aa6e8dc2b9174cd269338b61fa1337",
       "lines": 33,
+      "kind": "semantic"
+    },
+    "docs/adaptation/PREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229.md": {
+      "sha256": "20bfd84b37bf8d33221afdabbe272fd10804309e2213adb383b0e10fca65c105",
+      "lines": 21,
       "kind": "semantic"
     },
     "docs/adaptation/PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md": {
@@ -2347,6 +2357,11 @@
       "lines": 1017,
       "kind": "build_input"
     },
+    "docs/adaptation/fragments/continuity-20261229-01.json": {
+      "sha256": "98376aaad371745ff4dfc777f6ff81ddd22287e4cb75daa5485461b8517e4c10",
+      "lines": 986,
+      "kind": "build_input"
+    },
     "frontend/src/institution/BroadcastProspectSetup.tsx": {
       "sha256": "3c07c5556b0705b39f7a8bb79c9f04a25f9bfc89649a25236af5cc7cc89bab42",
       "lines": 405,
@@ -2671,6 +2686,7 @@
     "docs/adaptation/PENDING_CHAT_REPLIES_20261207.md",
     "docs/adaptation/PREICFES_AUTOMATIC_PREPARATION_20261202.md",
     "docs/adaptation/PREICFES_CAMPAIGN_LAUNCH_20261125.md",
+    "docs/adaptation/PREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229.md",
     "docs/adaptation/PREICFES_DOWNLOADS1_NEW_CONTACTS_LAUNCH_20261222.md",
     "docs/adaptation/PREICFES_DOWNLOADS1_UPDATED_NEW_CONTACTS_LAUNCH_20261223.md",
     "docs/adaptation/PREICFES_DOWNLOADS2_NEW_CONTACTS_LAUNCH_20261223.md",
@@ -2818,20 +2834,21 @@
     "docs/adaptation/fragments/continuity-20261223-02.json",
     "docs/adaptation/fragments/continuity-20261224-01.json",
     "docs/adaptation/fragments/continuity-20261226-01.json",
-    "docs/adaptation/fragments/continuity-20261228-01.json"
+    "docs/adaptation/fragments/continuity-20261228-01.json",
+    "docs/adaptation/fragments/continuity-20261229-01.json"
   ],
   "counts": {
-    "semantic_sources": 248,
+    "semantic_sources": 250,
     "code_sources": 183,
-    "semantic_nodes": 1789,
-    "semantic_edges": 2255,
+    "semantic_nodes": 1813,
+    "semantic_edges": 2295,
     "ast_nodes": 2613,
     "ast_edges": 8979,
     "literal_code_references": 49,
-    "raw_edges": 11283,
-    "nodes": 4402,
-    "edges": 8715,
-    "communities": 244
+    "raw_edges": 11323,
+    "nodes": 4426,
+    "edges": 8755,
+    "communities": 243
   },
   "integrity_counts": {
     "excluded_dangling_edges": 1864,
@@ -2846,7 +2863,7 @@
     "raw_missing_endpoints": 0,
     "raw_self_loops": 10
   },
-  "input_fingerprint": "5b39b4d0ce4a9d957149eb8f98f2122c4953134905b37c7041285125154b7bd6",
+  "input_fingerprint": "de716609495a4166f98b9a9ab98b230fc3c9facd493415d7d88d3e9c89731e83",
   "parallel_pair_summary": [
     {
       "source": "backend_app_institutional_followup_assignment_audit_inspect",
@@ -10455,12 +10472,12 @@
       ]
     }
   ],
-  "graph_sha256": "e130392fe89c4b244b2b36953775e15602bd55047be03bca1a8f954e064b6895",
+  "graph_sha256": "f4f6331197803389382b4f90396c00cedf428a1e1b815c3a3c971d3930b70722",
   "graphify_version": "0.9.132",
   "cost": {
     "external_model_calls": 0,
     "host_tokens": null,
     "note": "Session/subagent token consumption was not measured"
   },
-  "query_sha256": "b91c06ecffc572300b2939cb278e202fc03d9fc3c5154910b6836f20f97c96fc"
+  "query_sha256": "58bfb4937bc0487be6efbdf5bd597572641fb22dbca7fc90717dd653a7f91ef3"
 }

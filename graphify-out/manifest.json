@@ -2584,5 +2584,17 @@
     "seen": 1798516175.0051446,
     "ast_hash": "57242014430c79321ca0e10f1040a3e3",
     "semantic_hash": "57242014430c79321ca0e10f1040a3e3"
+  },
+  "artifacts/live/preicfes-delivery-followup-audit-20261229.json": {
+    "mtime": 1798561816.2452097,
+    "seen": 1798561890.7736459,
+    "ast_hash": "0e7f580e3b04fdf7cc99ddde74c84781",
+    "semantic_hash": "0e7f580e3b04fdf7cc99ddde74c84781"
+  },
+  "docs/adaptation/PREICFES_DELIVERY_FOLLOWUP_AUDIT_20261229.md": {
+    "mtime": 1798561765.7492568,
+    "seen": 1798561890.7736459,
+    "ast_hash": "9a1db8f99e8561429e2be79d245164ee",
+    "semantic_hash": "9a1db8f99e8561429e2be79d245164ee"
   }
 }
